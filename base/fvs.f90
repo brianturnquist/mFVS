@@ -3,6 +3,7 @@
 !===========================!
 ! BASE $Id$
 subroutine FVS(IRTNCD)
+  use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetCmdLine, fvsRestart, fvsStopPoint, getAmStopping, ClearRestartCode
   use VARCFG_MOD, only: CFG_MAXTP1
   implicit none
 

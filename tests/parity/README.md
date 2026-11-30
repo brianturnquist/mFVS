@@ -217,6 +217,24 @@ streams' COMMON includes do not depend on the variant, so it runs once.
 `--root DIR` builds the current side from another tree; planted changes to
 RANN_MOD's even-seed rule and to the RANNPUT wrapper are both reported.
 
+## Shared-library interfaces (MOD09)
+
+```sh
+python3 -B tests/parity/check_api_boundary.py /path/to/bin/FVSie.so
+python3 -B tests/parity/check_api_boundary.py /path/to/bin/FVSbc.so --variant bc --species-only
+python3 -B tests/APImemTables/memtables_ctypes.py /path/to/bin/FVSie.so
+```
+
+The boundary check opens a built GNU Make library through its existing C and
+Fortran symbols. It queries dimensions and species before setting a command
+line, then sets and reads species attributes through the two C entry paths
+with guards around a native-sized buffer. Use the same check against a build
+with padded storage. For IE, it uses the R client's existing input deck to
+check tree get/add, native tree limits, the cut stub, and the calling order
+of the legacy stop/restart entries. Each invocation runs in a temporary
+directory. The memory-table client separately compares the in-memory API's
+typed rows with the SQLite file output.
+
 ## Poisoned storage (SP03)
 
 ```sh

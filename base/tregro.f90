@@ -3,6 +3,7 @@
 !===================================!
 ! BASE $Id$
 subroutine TREGRO
+  use CMDLINE_MOD, only: fvsGetRestartCode, getAmStopping, fvsGetRtnCode
   implicit none
 
   !    CALLED FROM **MAIN** EACH CYCLE.

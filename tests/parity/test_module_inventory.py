@@ -195,6 +195,18 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(blocked, {"EVTACT": "blocked (bug 74)", "EXBM": "blocked (bug 13)",
                                    "VARVOL": "blocked (bug 75)"})
 
+    def test_api_restart_entries_retain_external_adapters(self) -> None:
+        # MOD09 moves each ENTRY with its host and keeps the four old symbols.
+        for host, entry in (("FVSGETRESTARTCODE", "CLEARRESTARTCODE"),
+                            ("FVSSTOPPOINT", "GETAMSTOPPING")):
+            implementation = self.unit("base/cmdline_mod.f90", host)
+            self.assertEqual({e["name"] for e in implementation["entries"]}, {entry})
+            for name in (host, entry):
+                wrapper = self.unit("base/cmdline.f90", name)
+                self.assertIsNone(wrapper["parent"])
+                self.assertIn(f"USE CMDLINE_MOD, ONLY: {name}_CHECKED => {name}",
+                              [use.upper() for use in wrapper["uses"]])
+
     def test_callbacks_are_checked_module_procedures(self) -> None:
         # MOD08a: RANN, ESRANN and SVRANN are the only procedures passed as
         # arguments, always to BACHLO. Their groups moved intact into modules;

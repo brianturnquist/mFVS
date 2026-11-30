@@ -28,7 +28,8 @@ REGIONS = {"ak", "bc", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls
            "nc", "ne", "oc", "on", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws"}
 LEAVES = {"algslp", "algexp", "alglim", "algmod", "algpnt", "algprc", "algout", "algarg",
           "sort", "sorts", "sortin", "sortre", "istlnb", "istfnb", "istfnb_mod", "rdanuw", "fvs_truncate"}
-API = {"main", "apisubs", "apisubsc", "cmdline", "dbstables", "version"}
+API = {"main", "apisubs", "apisubs_mod", "apisubsc", "cmdline", "cmdline_mod",
+       "dbstables", "fvs_api_links_mod", "version"}
 RUNTIME = {"SLEEP", "GET_COMMAND_ARGUMENT", "DATE_AND_TIME", "RANDOM_SEED",
            "RANDOM_NUMBER", "FLUSH", "SYSTEM_CLOCK", "SYSTEM", "GETPID"}
 FOREIGN = {"CFIM_DRIVER": "boundary:CFIM", "FM_FOFEM": "boundary:FOFEM"}

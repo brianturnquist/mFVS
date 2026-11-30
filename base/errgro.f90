@@ -3,6 +3,7 @@
 !==============================!
 ! BASE $Id$
 subroutine ERRGRO (LRETRN,IERRN)
+  use CMDLINE_MOD, only: fvsSetRtnCode
   implicit none
 
   !     ERROR PROCESSOR FOR THE FOREST VEGETATION SIMULATOR.

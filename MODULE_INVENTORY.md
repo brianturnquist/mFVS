@@ -109,6 +109,31 @@ character lengths, kinds, by-reference/value conventions and exported COMMON
 backing storage. The inventory includes 1,317 distinct top-level procedure
 names before ENTRY names; that is not a claim that each is a documented API.
 
+### MOD09 API and library boundaries
+
+| Consumer | Contract |
+|---|---|
+| Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces. The FVS and ERRGRO bodies belong to MOD13. |
+| R, C and other shared-library clients | `Cfvs*` character-pointer adapters and matching Fortran `BIND(C)` entries declared in `base/apisubsc.h`. Fortran callers retain the original external routines and character, array and by-reference conventions. |
+| File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
+| Exported data and supporting libraries | Retain the current COMMON symbols, the version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. Migrate their simulator adapters with the corresponding database, fire and volume families. |
+
+`CMDLINE_MOD` owns command-line and stop/restart procedure implementations.
+`fvsGetRestartCode` / `clearrestartcode` and `fvsStopPoint` /
+`getAmStopping` keep their original ENTRY groups in the module. External
+wrappers in `cmdline.f90` preserve both entry names from each group, and
+the block data for `GLBLCNTL` stays in that file at its existing linkage.
+The FVS and growth-control callers of these groups import the module.
+
+`APISUBS_MOD` contains the seven implementations shared by the Fortran and
+C attribute/file adapters. Their Fortran wrappers retain the DEC attributes
+and the original dummy argument declarations. C bindings retain their
+names and pass-by-reference signatures. `FVS_API_LINKS_MOD` declares the
+existing external model routines used by the checked API path. When a
+callee moves into its own module, replace its boundary declaration and
+update the API callers in that batch. Model callers outside the API and
+stop/restart paths can adopt the checked imports with their own families.
+
 ## Shared-state ownership and lifetime
 
 The index finds 99 named COMMON blocks in 103 source/scope layouts, assembled

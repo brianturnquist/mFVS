@@ -3,6 +3,7 @@
 !=======================================!
 ! BASE $Id$
 subroutine FILOPN
+  use CMDLINE_MOD, only: fvsGetKeywordFileName, fvsGetRestartCode, fvsSetRtnCode, fvsGetRtnCode
   implicit none
 
   ! BASE

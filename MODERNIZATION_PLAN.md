@@ -9,8 +9,9 @@ references in [FOUND_BUGS.md](FOUND_BUGS.md), the inventory and commit messages
 still resolve. Where the two plans covered the same code, the tasks are now one
 combined task. The original tasks in Phases 1 and 3–5 are complete. MOD06a
 tracks remaining build qualification. In Phase 6, MOD08 completed the ENTRY
-review and callback migration. The next task is MOD09. Phase 2 records the
-Stage A decisions, including retirement of the 24 separate builds.
+review and callback migration, and MOD09 established the checked API
+boundaries. The next task is MOD10. Phase 2 records the Stage A decisions,
+including retirement of the 24 separate builds.
 
 ## Objectives
 
@@ -1125,7 +1126,7 @@ several native implementations against the same configuration.
   - Not rerun: the original-F77 comparison (no arithmetic changed), poisoned
     storage (no COMMON layout changed) and Windows.
 
-- [ ] **MOD09 — Preserve external APIs and library boundaries.**
+- [x] **MOD09 — Preserve external APIs and library boundaries.**
   Depends on MOD07 and SP00(c)/(d). Identify external consumers of FVS, other
   exported procedures and any data symbols. Where module procedure names would
   change linkage, retain small external adapters with the existing symbols and
@@ -1139,6 +1140,42 @@ several native implementations against the same configuration.
   get/add and limit handling. Preserve the existing status of the
   `fvsCutTrees` stub. Internal adapter calls are checked, and exported
   symbol and calling-convention changes are accounted for.
+
+  Result, 30 November 2026 (macOS arm64, GNU Fortran 15.2.0):
+  `CMDLINE_MOD` holds ten command-line and restart procedures, including
+  the two original ENTRY groups. `APISUBS_MOD` holds the seven implementations
+  called through both the legacy Fortran and GNU C adapters. The old
+  external procedures keep their names, arguments and DEC directives.
+  `base/apisubsc.h` declares the existing direct C and `Cfvs*` signatures.
+  `FVS_API_LINKS_MOD` provides checked interfaces to the remaining external
+  model routines used by the adapters, including FVS, FVSGETICCODE and
+  DBSCLOSE. MAIN, the C bridges and the stop/restart callers use the checked
+  interfaces. See the [API inventory](MODULE_INVENTORY.md#mod09-api-and-library-boundaries)
+  for the remaining family ownership.
+
+  - The full suite with the current decks passes **24/24** against
+    corrected `513a51c5` and **24/24** against immediate `6b2d7649`, including
+    restart comparisons. All 22 U.S. variants match original F77, with the
+    documented BC and ON keyword-input differences. All 24 libraries retain
+    every earlier exported symbol name and kind, including COMMON data.
+    GNU Fortran exposes 19 additional module-procedure symbols per build.
+  - `check_api_boundary.py` passes first-call dimensions and guarded species
+    buffers for IE, BC and ON against both `6b2d7649` and the new build.
+    On IE, tree get/add, tree limits, the cut stub and both stop/restart
+    ENTRY pairs also pass with storage raised to 108 species, 6,000 trees
+    and 500 plots. Compiled C and legacy Fortran clients and a base-R
+    `.Fortran`/`.C` smoke test pass. The existing ctypes memory-table client
+    matches SQLite file output before and after.
+  - The API sources and MAIN pass `-Werror=implicit-interface`. Planted
+    wrong arguments to the checked species, stop-point and FVS interfaces
+    are rejected. The 13 inventory tests and build-support checks pass.
+    A Make no-op rebuild compiles nothing, and touching the new header
+    recompiles only the C shim before relinking IE.
+  - CMake 4.4.3 IE matches all 51 Make outputs under the Darwin build flags
+    `CFLAGS=-Dunix CXXFLAGS=-Dunix LDFLAGS=-Wl,-undefined,dynamic_lookup`.
+    Native Windows and Linux qualification remains in MOD06a. The base-R
+    check uses the existing symbols directly. The full R clients require
+    the rFVS and RSQLite packages, which are absent here.
 
 - [ ] **MOD10 — Migrate low-dependency shared helpers.**
   Depends on MOD07 and MOD08–MOD09 where applicable. Start with utilities and
