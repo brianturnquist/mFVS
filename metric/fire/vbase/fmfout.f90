@@ -3,6 +3,8 @@
 !================================!
 ! METRIC-FIRE-VBASE $Id$
 subroutine FMFOUT(IYR, FLAME, FMD, IFIRE, CFTMP)
+  use DBSFMFUEL_MOD, only: DBSFMFUEL
+  use DBSFMMORT_MOD, only: DBSFMMORT
   use FMBURNREPORT_MOD, only: FMBURNREPORT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none

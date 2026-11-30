@@ -3,6 +3,7 @@
 !=====================!
 ! FIRE-SO $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use COVOLP_MOD, only: COVOLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

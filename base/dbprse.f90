@@ -3,13 +3,15 @@
 !==============================!
 ! BASE $Id$
 subroutine DBPRSE (IREAD,RECORD,JOUT,ICYC,IRC)
+  use ISTLNB_MOD, only: ISTLNB
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   ! Common blocks
   include 'DBSTK.f90'
 
   ! Variables
-  integer :: IRC,ICYC,JOUT,IREAD,ISTLNB,IS,IE,IP,LP,NC,IQ,II
+  integer :: IRC,ICYC,JOUT,IREAD,IS,IE,IP,LP,NC,IQ,II
   character(len=*) :: RECORD
   character(len=1) :: BLANK
   character(len=1) :: AMPER

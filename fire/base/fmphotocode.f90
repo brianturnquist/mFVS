@@ -3,6 +3,7 @@
 !=============================!
 ! FIRE-BASE $Id$
 subroutine FMPHOTOCODE (FotoRef, CFotoCode, Fotocode, Icall)
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   !     TRANSLATES THE CHARACTER PHOTO SERIES PHOTO CODE INTO AN

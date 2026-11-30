@@ -3,6 +3,7 @@
 !=====================!
 ! FIRE-EM $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -51,7 +52,7 @@ subroutine FMCBA (IYR,ISWTCH)
   logical :: DEBUG
   integer :: MYACT(3)
   integer :: IYR,KSP,I,ISZ,J,NPRM,IACTK,ISWTCH,JYR,IDC
-  real    :: BIGDBH,TOTBA,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,CAREA,PRCL,ADD
 
   !  SPECIES ORDER:
   !   1=WB,  2=WL,  3=DF,  4=LM,  5=LL,  6=RM,  7=LP,  8=ES,

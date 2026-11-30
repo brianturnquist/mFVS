@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVSNAD(IYEAR,ISNADD,NSNGS,ISWTCH)
+  use RDPSRT_MOD, only: RDPSRT
   use SVRANN_MOD, only: SVRANN
   implicit none
 

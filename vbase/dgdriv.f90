@@ -3,6 +3,9 @@
 !===========================================!
 ! VBASE $Id$
 subroutine DGDRIV
+  use DBSCALIB_MOD, only: DBSCALIB
+  use GRDTIM_MOD, only: GRDTIM
+  use REVISE_MOD, only: REVISE
   use VARCFG_MOD, only: CFG_MAXSP
   use BACHLO_MOD, only: BACHLO
   use RANN_MOD, only: RANN

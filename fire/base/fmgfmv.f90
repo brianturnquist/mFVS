@@ -3,6 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMGFMV(IYR, IFMD)
+  use ALGSLP_MOD, only: ALGSLP
   implicit none
 
   !  PURPOSE:
@@ -35,7 +36,7 @@ subroutine FMGFMV(IYR, IFMD)
   integer :: IYR,IFMD,I,J,IRTNCD
   logical :: DEBUG
   real    :: SUMPS
-  real    :: X(2),Y(2),ALGSLP,WT
+  real    :: X(2),Y(2),WT
 
   !     FIXED VALUES FOR INTERPOLATION FUNCTION
 

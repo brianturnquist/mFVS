@@ -1,6 +1,6 @@
 
 all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
-	firedb climdb climate climatePutGet maxActs ccadj nested IELimit
+	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag
 
 iet01 :
 	@echo Test iet01, basic functionality
@@ -152,6 +152,12 @@ IELimit :
 	-../../bin/FVSie --keywordfile=IELimitRestart.key --stoppoint=2,2034,IELimitRestart.stop
 	-../../bin/FVSie --restart=IELimitRestart.stop
 	@echo "Test IELimit ended"
+
+IEDiag :
+	@echo Test IEDiag, keyword, expression and database diagnostics
+	rm -f IEDiag.db IEDiag.out IEDiag.trl IEDiag_RegenRpt.txt fort.15 fort.16
+	-../../bin/FVSie --keywordfile=IEDiag.key
+	@echo Test IEDiag ended
 
 clean : 
 #	remove calibStats files

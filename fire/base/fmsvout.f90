@@ -3,6 +3,7 @@
 !=========================!
 ! FIRE-BASE $Id$
 subroutine FMSVOUT(IYEAR,FLMHTIN,IFTYP)
+  use ISTLNB_MOD, only: ISTLNB
   use BACHLO_MOD, only: BACHLO
   use SVRANN_MOD, only: SVRANN
   implicit none
@@ -51,7 +52,7 @@ subroutine FMSVOUT(IYEAR,FLMHTIN,IFTYP)
   real    :: VOL(4)
   logical :: DEBUG
   character(len=40) :: TITLE
-  integer :: IFTYP,IYEAR,I,IFMSVPX,II,ISTLNB,MEDIAN
+  integer :: IFTYP,IYEAR,I,IFMSVPX,II,MEDIAN
   real    :: FLMHTIN,TEMPIOBJ,TEMPIS,HT12,HT6,HT3,XYMAX,XJUMP,XSD
 
   !     WRITE OUT DEBUG FUEL LOADS IF APPLICABLE.

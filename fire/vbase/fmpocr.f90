@@ -3,6 +3,7 @@
 !=========================!
 ! FIRE-VBASE $Id$
 subroutine FMPOCR(IYR,ICALL)
+  use DBSFMCANPR_MOD, only: DBSFMCANPR
   implicit none
 
   !     CALLED FROM: FMBURN

@@ -3,6 +3,9 @@
 !============================!
 ! METRIC-NEWMIST $Id$
 subroutine MISIN(PASKEY,ARRAY,LNOTBK,LKECHO)
+  use KEYDMP_MOD, only: KEYDMP
+  use KEYRDR_MOD, only: KEYRDR
+  use FNDKEY_MOD, only: FNDKEY
   use MISTPRT_MOD, only: MISTPRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none

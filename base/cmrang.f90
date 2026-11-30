@@ -2,28 +2,14 @@
 !   Find the range of indexed vector values   !
 !=============================================!
 ! BASE $Id$
-function CMRANG (LEN,INDX,ARR)
+! External compatibility wrapper for CMRANG_MOD's CMRANG (MOD10b). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+function CMRANG(LEN,INDX,ARR)
+  use CMRANG_MOD, only: CMRANG_CHECKED => CMRANG
   implicit none
-
-  !     FINDS THE MAX RANGE, CMRANG, OF THE VECTOR ARR.  ONLY THE
-  !     ELEMENTS OF ARR INDEXED BY INDX ARE CONSIDERED.
-
-  !     PART OF THE COMPRESSION ROUTINE COMPRS, WHICH IS PART OF THE
-  !     PROGNOSIS MODEL FOR STAND DEVELOPMENT.
-  !     N.L. CROOKSTON - FORESTRY SCIENCES LAB, MOSCOW, ID - JUNE 1982.
-
-  ! Variables
-  integer :: INDX(*),LEN,I,J
-  real    :: ARR(*),CMRANG,X1,X2
-
-  X1 = 1E30
-  X2 = -1E30
-  do J = 1,LEN
-     I = INDX(J)
-     if (ARR(I).lt.X1) X1 = ARR(I)
-     if (ARR(I).gt.X2) X2 = ARR(I)
-     10 continue
-  end do
-  CMRANG = X2-X1
+  integer :: LEN,INDX(*)
+  real    :: ARR(*),CMRANG
+  CMRANG = CMRANG_CHECKED(LEN,INDX,ARR)
   return
 end function CMRANG

@@ -3,6 +3,8 @@
 !=================!
 ! PG $Id$
 subroutine GETSTD
+  use DBSPPGET_MOD, only: DBSPPGET
+  use MYOPEN_MOD, only: MYOPEN
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use PUTGETSP_MOD, only: BFRDSP,IFRDSP
   implicit none

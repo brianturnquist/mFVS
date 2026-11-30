@@ -3,6 +3,7 @@
 !==================!
 ! COVR $Id$
 subroutine CVSUM (LTHIN)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !  COMPUTES CROWN PROJECTION AREA, NUMBER OF TREES, AND SUMS OF

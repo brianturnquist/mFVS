@@ -3862,6 +3862,7 @@ contains
   end subroutine PRGCON
 
   subroutine FIXMRT
+    use RDPSRT_MOD, only: RDPSRT
     implicit none
 
     !  FIXMORT PROCESSING, SHARED BY ALL 23 CONSUMERS.  BC AND ON PRINT

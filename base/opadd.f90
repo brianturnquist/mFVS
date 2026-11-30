@@ -3,6 +3,7 @@
 !==============================!
 ! BASE $Id$
 subroutine OPADD (IDT,IACTK,ISTUS,NPRMS,PRMS,KODE)
+  use OPSORT_MOD, only: OPSORT
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JUNE 1981 - MOSCOW

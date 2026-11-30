@@ -3,6 +3,7 @@
 !==================!
 ! STRP $Id$
 subroutine ESOUT (LFG)
+  use ISTLNB_MOD, only: ISTLNB
   implicit none
 
   !     PART OF THE ESTABLISHMENT MODEL SUBSYSTEM.  COPIES THE
@@ -14,7 +15,7 @@ subroutine ESOUT (LFG)
   include 'ESHAP.f90'
 
   ! Variables
-  integer :: ISTLNB,ISTAT,ICOUNT
+  integer :: ISTAT,ICOUNT
   character(len=132) :: RECORD
   logical :: LFG,LL
 

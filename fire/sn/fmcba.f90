@@ -3,6 +3,7 @@
 !=====================!
 ! FIRE-SN $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -39,7 +40,7 @@ subroutine FMCBA (IYR,ISWTCH)
   real    :: TBA(MAXSP),FULIV(2,4),FULIV2(8,6),FULIV3(8)
   real    :: FUINI(MXFLCL,9),PRMS(12),TOTBA,STFUEL(MXFLCL,2),PRCL,ADD
   real    :: BAMOST,BA1,Y(8),SHRUBAGE,FOTOVALS(9)
-  real    :: CAREA,BIGDBH,TOTCRA,CWIDTH,FOTOVAL(MXFLCL),ALGSLP
+  real    :: CAREA,BIGDBH,TOTCRA,CWIDTH,FOTOVAL(MXFLCL)
   integer :: IFFEFT,MYACT(3),IYR,KSP,I,J,ISZ,NPRM,IACTK,ISWTCH,IDC,JYR
   integer :: FTLIVEFU,FTDEADFU,L
   integer :: IFK

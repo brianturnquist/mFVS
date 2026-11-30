@@ -3,6 +3,7 @@
 !=================!
 ! PG $Id$
 subroutine PUTSTD
+  use DBSPPPUT_MOD, only: DBSPPPUT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use PUTGETSP_MOD, only: BFWRSP,IFWRSP
   implicit none

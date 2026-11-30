@@ -3,6 +3,7 @@
 !==========================!
 ! BASE $Id$
 subroutine LBINTR (LEN1,SET1,LEN2,SET2,LNINTR,INTRST,KODE)
+  use LB1MEM_MOD, only: LB1MEM
   implicit none
 
   !     SET INTERSECTION OPERATION

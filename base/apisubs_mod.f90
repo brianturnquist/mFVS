@@ -284,7 +284,7 @@ contains
   end subroutine fvsSpeciesAttr
 
   subroutine fvsEvmonAttr(name,nch,action,attr,rtnCode)
-    use FVS_API_LINKS_MOD, only: UPCASE
+    use UPCASE_MOD, only: UPCASE
     implicit none
 
     !     set and/or gets the named tree attributes

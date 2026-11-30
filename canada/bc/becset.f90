@@ -3,6 +3,7 @@
 !========================!
 ! CANADA-BC $Id$
 subroutine BECSET
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -100,7 +101,7 @@ subroutine BECSET
 
   !     ENTRY SEILTHG VARS
   integer :: ISP2
-  real    :: X02,XHT22,ALGSLP
+  real    :: X02,XHT22
 
   !     ENTRY SEIMORT VARS
   integer :: ISP3

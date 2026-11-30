@@ -3,6 +3,7 @@
 !=====================!
 ! FIRE-TT $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -62,7 +63,7 @@ subroutine FMCBA (IYR,ISWTCH)
   integer :: MYACT(3)
 
   integer :: IYR,KSP,I,ISZ,J,NPRM,IACTK,ISWTCH,JYR,IDC
-  real    :: BIGDBH,TOTBA,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,CAREA,PRCL,ADD
 
   ! SPECIES ORDER FOR TETONS VARIANT:
 

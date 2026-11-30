@@ -3,6 +3,7 @@
 !======================================!
 ! BASE $Id$
 subroutine DENSE
+  use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
 

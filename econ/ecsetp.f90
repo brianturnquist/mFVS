@@ -3,6 +3,7 @@
 !===================!
 ! ECON $Id$
 subroutine ECSETP(IY)
+  use RDPSRT_MOD, only: RDPSRT
 
   ! Author Fred Martin, WA DNR,
 

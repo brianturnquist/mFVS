@@ -3,6 +3,7 @@
 !=======================!
 ! FIRE-IE, KT, BC $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_VARIANTCD
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
@@ -57,7 +58,7 @@ subroutine FMCBA (IYR,ISWTCH)
   integer :: MAPDRY(2,NDRY),IHB
   integer :: MYACT(3)
   integer :: IYR,KSP,I,ISZ,J,NPRM,IACTK,ISWTCH,JYR,IDC
-  real    :: BIGDBH,TOTBA,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,CAREA,PRCL,ADD
 
   !  THE BANKS CONCATENATE IE'S 23, KT'S 11 AND BC'S 15 NATIVE ROWS.
   !  NO SPECIES ROW IS PADDED OR RESAMPLED. THE CONSTANT OFFSET SELECTS

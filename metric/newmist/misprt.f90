@@ -3,6 +3,7 @@
 !=============================!
 ! METRIC-NEWMIST $Id$
 subroutine MISPRT
+  use DBSMIS_MOD, only: DBSMIS1, DBSMIS2, DBSMIS3
   use MISCLASS_MOD, only: MISCLASS
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none

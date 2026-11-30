@@ -3,6 +3,7 @@
 !=================!
 ! ECON $Id$
 subroutine ECIN(IRECNT, IREAD, JOSTND, NSP, ICYC, LKECHO, ISPGRP)
+  use KEYRDR_MOD, only: KEYRDR
 
   !  Author Fred Martin, WA DNR,
 
@@ -764,6 +765,7 @@ subroutine ratesAndDurations(supplemental, numRates, rateCnt,&
 
   !    Loads keyword parameters submitted via PARMS on the Event Monitor
 subroutine loadParms(activityCode, field)
+  use KEYDMP_MOD, only: KEYDMP
   ! Variables
   integer,intent(in) :: activityCode,field
   if (parmsField /= field) then !Error, word PARMS does not begin in correct field

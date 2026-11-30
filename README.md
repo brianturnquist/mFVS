@@ -32,8 +32,10 @@ Defects found along the way are deliberately *not* fixed during modernization, b
 - **Consolidation: in progress.** So far, 122 duplicate source files have been merged into single shared routines, removing about 21,000 lines of code.
 - **Module migration: in progress.** Runtime configuration, active species,
   tree and plot limits, variant initializers, RNG callbacks and checked API
-  adapters are in place. The 24 variant programs still build separately.
-  The next step is to migrate the low-dependency helpers in MOD10.
+  adapters are in place, and the leaf helpers and the keyword, expression,
+  report and database procedures live in modules whose callers the compiler
+  checks. The 24 variant programs still build separately. The next step is
+  the per-variant equation families (MOD12 with SP10).
 - **Verification.** All 24 variants match the corrected reference on the
   current decks. The 22 U.S. variants also match the historical F77 reference.
   The original BC and ON builds stop during keyword input. The corrected

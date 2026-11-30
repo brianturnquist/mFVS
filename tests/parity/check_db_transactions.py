@@ -11,6 +11,9 @@ codes) and the final typed rows must match exactly. A few expected facts are
 asserted, so that each case is known to reach its path. Test-only controls:
 DBSCASE is a stub (CASEID is preset), and the busy case removes the busy
 handler so a refusal is immediate. No generated files remain in the checkout.
+Since MOD11 the current DBSREFERENCE and DBSFMCANPR live in modules that
+import DBSCASE_MOD, so the stub is also built as that module; the frozen
+routines still call the driver's external stub.
 
 R06 repaired bug 65's orphaned statements. The frozen routine therefore gets
 the same per-row finalize, a corrected reference as in check_stkval.py, and
@@ -81,6 +84,21 @@ int fx_count_(int *db)
 """
 
 
+# The driver's DBSCASE stub, as the module that the moved routines import.
+DBSCASE_STUB_MOD = """module DBSCASE_MOD
+  implicit none
+  private
+  public :: DBSCASE
+contains
+  subroutine DBSCASE(IFORSURE)
+    implicit none
+    integer :: IFORSURE
+    if (IFORSURE .lt. 0) stop 'unexpected DBSCASE argument'
+  end subroutine DBSCASE
+end module DBSCASE_MOD
+"""
+
+
 def build(directory: Path) -> Path:
     original = subprocess.check_output(
         ["git", "-C", str(ROOT), "show", f"{BASELINE}:vdbsqlite/dbsreference.f90"], text=True)
@@ -95,9 +113,13 @@ def build(directory: Path) -> Path:
     manifest = ROOT / "bin" / "FVSie_sourceList.txt"
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in manifest.read_text().split()}
+    # MOD11d/MOD11e moved both routines into modules; their legacy files are wrappers.
+    modules = [name for name in ("dbsreference_mod.f90", "dbsfmcanpr_mod.f90") if name in selected]
     for name in ("PRGPRM.f90", "DBSCOM.f90", "CONTRL.f90", "PLOT.f90", "VOLSTD.f90",
-                 "varcfg_mod.f90", "dbsreference.f90", "dbsfmcanpr.f90", "sqlite3.c", "fvsqlite3.c"):
+                 "varcfg_mod.f90", "dbsreference.f90", "dbsfmcanpr.f90", "sqlite3.c", "fvsqlite3.c",
+                 *modules):
         shutil.copy2(selected[name], directory / name)
+    (directory / "dbscase_stub_mod.f90").write_text(DBSCASE_STUB_MOD)
     shutil.copy2(ROOT / "dbsqlite" / "sqlite3.h", directory / "sqlite3.h")
     shutil.copy2(Path(__file__).with_name("db_transaction_cases.f90"), directory / "driver.f90")
     # The Makefile's SQLite settings on Unix; DBSCASE comes from the driver's stub.
@@ -105,7 +127,8 @@ def build(directory: Path) -> Path:
                     "-DSQLITE_OMIT_LOAD_EXTENSION", "sqlite3.c", "fvsqlite3.c", "probes.c"],
                    cwd=directory, check=True)
     subprocess.run(["gfortran", "-cpp", "-DCMPgcc", "-g", "-fcheck=all", "-fbacktrace",
-                    "-ffpe-trap=invalid,zero,overflow", "varcfg_mod.f90", "original.f90", "unrepaired.f90",
+                    "-ffpe-trap=invalid,zero,overflow", "varcfg_mod.f90", "dbscase_stub_mod.f90",
+                    "original.f90", "unrepaired.f90", *modules,
                     "dbsreference.f90", "dbsfmcanpr.f90", "driver.f90", "sqlite3.o", "fvsqlite3.o", "probes.o",
                     "-o", "check"], cwd=directory, check=True)
     return directory / "check"

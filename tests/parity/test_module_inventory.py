@@ -1,8 +1,10 @@
 """Check the live-source contracts that the MOD03/MOD04 index must retain."""
 
+from pathlib import Path
 import re
 import unittest
 
+from check_module_moves import BATCHES as MOVED_FILES, DEFERRED
 from module_inventory import (ENTRY_REVIEWS, ROOT, build_index, collision_inventory, configuration_inventory,
                               entry_inventory, manifest_views)
 
@@ -87,11 +89,12 @@ class ModuleInventoryChecks(unittest.TestCase):
             self.assertEqual(pilot["persistent_locals"], [])
             self.assertEqual(pilot["entries"], [])
             self.assertEqual(len(pilot["variants"]), 24)
-        sumhed = self.unit("vbase/sumhed.f90", "SUMHED")
+        # MOD11c moved SUMHED itself into SUMHED_MOD.
+        sumhed = self.unit("vbase/sumhed_mod.f90", "SUMHED")
         self.assertIn("use ISTFNB_MOD, only: ISTFNB", sumhed["uses"])
         callers = [(u["source"], c) for u in self.units for c in u["calls"] if c["name"] == "ISTFNB"]
         self.assertEqual(len(callers), 1)
-        self.assertEqual(callers[0][0], "vbase/sumhed.f90")
+        self.assertEqual(callers[0][0], "vbase/sumhed_mod.f90")
         self.assertEqual(callers[0][1]["arguments"], ["ITITLE"])
 
 
@@ -125,10 +128,11 @@ class ModuleInventoryChecks(unittest.TestCase):
                 self.assertEqual(native, storage, (prgprm, size))
         # SP06 moved every tree and plot active extent to CFG_MAXTRE,
         # CFG_MAXTP1 and CFG_MAXPLT. Only the reviewed storage uses remain:
-        # the SSTAGE helpers' dimension dummies and the STATS EQUIVALENCE.
+        # the SSTAGE helpers' dimension dummies and the STATS EQUIVALENCE
+        # (in STATS_MOD since MOD11c).
         remaining = {(s["source"], s["name"]) for s in self.configuration["sites"]
                      if s["name"] in ("MAXTRE", "MAXTP1", "MAXPLT") and s["kind"] == "active extent"}
-        self.assertEqual(remaining, {("base/sstage.f90", "MAXTRE"), ("base/stats.f90", "MAXPLT")})
+        self.assertEqual(remaining, {("base/sstage.f90", "MAXTRE"), ("base/stats_mod.f90", "MAXPLT")})
         flagged = {key for key in self.configuration["flagged"] if key.startswith(("MAXTRE", "MAXPLT"))}
         self.assertEqual(flagged, {"MAXTRE restart"})  # RDTREE's storage declaration in PUTSTD/GETSTD
 
@@ -241,6 +245,50 @@ class ModuleInventoryChecks(unittest.TestCase):
                         if not re.search(module_of[name] + r", ONLY:.*\b" + name + r"\b", uses)]
             self.assertEqual(set(unit["external"]) & set(module_of), set(), unit["id"])
         self.assertEqual(missing, [])
+
+    def test_moved_helpers_and_input_procedures_are_imported(self) -> None:
+        # MOD10/MOD11: each moved file's procedures live in <NAME>_MOD, the
+        # legacy file keeps one forwarding wrapper per name, and every caller
+        # outside the module imports exactly what it calls and declares none of
+        # it itself. The module and wrapper are each selected wherever the
+        # legacy file was. Callers whose call the checked interface rejects
+        # stay on the legacy external until their bug is fixed (DEFERRED).
+        by_id = {u["id"]: u for u in self.units}
+        views = manifest_views()
+        module_of, homes = {}, set()
+        for batch, paths in MOVED_FILES.items():
+            for path in paths:
+                module = Path(path).stem.upper() + "_MOD"
+                module_file = path[:-4] + "_mod.f90"
+                homes |= {path, module_file}
+                names = {u["name"] for u in self.units if u["source"] == module_file
+                         and u["kind"] in ("subroutine", "function") and u["parent"].endswith(":" + module)}
+                names |= {e["name"] for u in self.units if u["source"] == module_file for e in u["entries"]}
+                wrappers = {u["name"] for u in self.units if u["source"] == path and u["parent"] is None}
+                self.assertEqual(wrappers, names, path)
+                for name in names:
+                    self.assertNotIn(name, {f["name"] for f in self.collisions["families"]}, name)
+                    module_of[name] = module
+                    wrapper = self.unit(path, name)
+                    self.assertEqual(wrapper["uses"][0], f"use {module}, only: {name}_CHECKED => {name}")
+                for variant, view in views.items():
+                    self.assertEqual(Path(path).name.upper() in view, Path(module_file).name.upper() in view,
+                                     (variant, path))
+        missing = []
+        for unit in self.units:
+            if unit["source"] in homes and unit["source"].endswith("_mod.f90"):
+                same = {n for n, m in module_of.items() if m == Path(unit["source"]).stem.upper()}
+            else:
+                same = set()
+            if unit["source"] in homes and not unit["source"].endswith("_mod.f90"):
+                continue
+            used = {c["name"] for c in unit["calls"]} - same
+            uses = " ".join(x for h in unit["host_scopes"] for x in by_id[h]["uses"]).upper()
+            missing += [(unit["id"], name) for name in sorted(used & set(module_of))
+                        if not re.search(module_of[name] + r", ONLY:.*\b" + name + r"\b", uses)]
+            self.assertEqual(set(unit["external"]) & set(module_of), set(), unit["id"])
+        deferred = sorted((source.split(":")[0], name) for source, name in missing)
+        self.assertEqual(deferred, sorted(DEFERRED), missing)
 
 
 if __name__ == "__main__":

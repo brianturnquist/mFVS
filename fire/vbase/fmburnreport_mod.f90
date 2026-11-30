@@ -9,6 +9,7 @@ module FMBURNREPORT_MOD
 contains
 
   subroutine FMBURNREPORT(IYR,FLAME,FMD,IFIRE,CFTMP,JROUT)
+    use DBSFMBURN_MOD, only: DBSFMBURN
     implicit none
 
     include 'PRGPRM.f90'

@@ -3,6 +3,9 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMDOUT (IYR)
+  use DBSFMDWCOV_MOD, only: DBSFMDWCOV
+  use DBSFMDWVOL_MOD, only: DBSFMDWVOL
+  use DBSFUELS_MOD, only: DBSFUELS
   implicit none
 
   !     SINGLE-STAND VERSION

@@ -3,6 +3,7 @@
 !================!
 ! PG $Id$
 subroutine CHGET
+  use DBSPPGET_MOD, only: DBSCHGET
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

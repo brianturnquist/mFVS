@@ -347,7 +347,7 @@ subroutine tbl_drop(tname)
   !     call. Changing the setting closes the current output database, so
   !     switching memory mode off discards the tables. rtnCode is always 0.
 subroutine fvsSetMemoryTables(on, rtnCode)
-  use FVS_API_LINKS_MOD, only: DBSCLOSE
+  use DBSCLOSE_MOD, only: DBSCLOSE
   implicit none
   ! Common blocks
   include 'DBSCOM.f90'

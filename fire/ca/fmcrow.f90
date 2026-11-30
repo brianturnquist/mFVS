@@ -3,6 +3,8 @@
 !======================!
 ! FIRE-CA $Id$
 subroutine FMCROW
+  use PCTILE_MOD, only: PCTILE
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !     CALLED FROM: FMSDIT, FMPRUN

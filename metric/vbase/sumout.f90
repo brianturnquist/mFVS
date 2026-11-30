@@ -4,6 +4,9 @@
 ! METRIC-VBASE $Id: sumout.f 2494 2018-09-12 20:34:17Z lancedavid $
 subroutine SUMOUT(IOSUM,I20,ICALLF,JOPRT,JSTND2,JSUM2,&
      &LENG,MGMID,NPLT,SAMWT,ITITLE,IPTINV)
+  use GRDTIM_MOD, only: GRDTIM
+  use ISTLNB_MOD, only: ISTLNB
+  use REVISE_MOD, only: REVISE
   use SUMOUTREC_MOD, only: SUMOUTREC
   implicit none
 
@@ -68,7 +71,7 @@ subroutine SUMOUT(IOSUM,I20,ICALLF,JOPRT,JSTND2,JSUM2,&
   character(len=10) :: REV
   character(len=8) :: TIM
 
-  integer :: I,I12,I20,ICALLF,II,ISTLNB,JOPRT,JSTND2,JSUM2,K,LENG
+  integer :: I,I12,I20,ICALLF,II,JOPRT,JSTND2,JSUM2,K,LENG
 
   integer*4 :: IPTINV
 

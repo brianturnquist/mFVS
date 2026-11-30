@@ -1,20 +1,14 @@
 !====================!
 !   vbase : revise   !
 !====================!
-subroutine REVISE(VAR, REV)
-  use FVSVERSION
+! External compatibility wrapper for REVISE_MOD's REVISE (MOD10a). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+subroutine REVISE(VAR,REV)
+  use REVISE_MOD, only: REVISE_CHECKED => REVISE
   implicit none
-
-  ! VBASE
-
-  !  REVISE -- Returns the build date for use in run output headers.
-  !  CALLED FROM: GROHED, FILOPN, SUMHED, SUMOUT, ECVOLS, PRTRLS, DGDRIV
-
-  ! Variables
   character(len=2) :: VAR
   character(len=10) :: REV
-
-  REV = FVSVER_DATE
-
+  call REVISE_CHECKED(VAR,REV)
   return
-end
+end subroutine REVISE

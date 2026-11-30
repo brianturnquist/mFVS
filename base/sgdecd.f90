@@ -3,6 +3,7 @@
 !================================!
 ! BASE $Id$
 subroutine SGDECD (ISPC,KARD,IFLAG)
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   !     DECODE THE SPECIES GROUP CODE.

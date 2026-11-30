@@ -3,6 +3,10 @@
 !=================!
 ! COVR $Id$
 subroutine CVIN (PASKEY,ARRAY,LNOTBK,LKECHO)
+  use KEYRDR_MOD, only: KEYRDR
+  use CH4BSR_MOD, only: CH4BSR
+  use CH4SRT_MOD, only: CH4SRT
+  use FNDKEY_MOD, only: FNDKEY
   implicit none
 
   !  PROCESSES OPTIONS AND WRITES OPTION TABLE FOR COVER ROUTINES.

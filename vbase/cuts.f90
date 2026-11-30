@@ -3,6 +3,10 @@
 !==================!
 ! VBASE $Id$
 subroutine CUTS
+  use DBS_FIAVBC_ATRTLS_MOD, only: DBS_FIAVBC_ATRTLS
+  use DBS_FIAVBC_CUTLST_MOD, only: DBS_FIAVBC_CUTLST
+  use PCTILE_MOD, only: PCTILE
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
 

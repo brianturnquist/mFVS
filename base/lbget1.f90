@@ -3,6 +3,7 @@
 !============================!
 ! BASE $Id$
 subroutine LBGET1 (IREAD,IRECNT,RECORD,IRPS,LENMEM,MEM,KIND,KODE)
+  use ISTLNB_MOD, only: ISTLNB
   implicit none
 
   !     READ RECORDS FORM IREAD AND PUT THE FIRST MEMBER IN
@@ -29,7 +30,7 @@ subroutine LBGET1 (IREAD,IRECNT,RECORD,IRPS,LENMEM,MEM,KIND,KODE)
   character(len=250) :: MEM
   character(len=*) :: RECORD
   logical :: LBKADD,LPERD,LPDONE
-  integer :: KODE,KIND,LENMEM,IRPS,IRECNT,IREAD,MXLEN,I,ISTLNB
+  integer :: KODE,KIND,LENMEM,IRPS,IRECNT,IREAD,MXLEN,I
 
   !     INITIALIZE KODE AND MXLEN
 

@@ -26,8 +26,13 @@ DECL = re.compile(r"^(integer|real|double\s+precision|logical|character|complex|
 START = re.compile(r"\b(subroutine|function|program|block\s*data|module)\s+([A-Z]\w*)", re.I)
 REGIONS = {"ak", "bc", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls",
            "nc", "ne", "oc", "on", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws"}
-LEAVES = {"algslp", "algexp", "alglim", "algmod", "algpnt", "algprc", "algout", "algarg",
-          "sort", "sorts", "sortin", "sortre", "istlnb", "istfnb", "istfnb_mod", "rdanuw", "fvs_truncate"}
+# MOD10 leaf helpers: text, keyword-table and file helpers (MOD10a), and
+# interpolation, statistics, sort and search helpers (MOD10b). Each legacy file
+# and its <name>_mod.f90 belong to the family.
+LEAVES = {stem + suffix for stem in (
+    "istfnb", "istlnb", "upcase", "upkey", "unblnk", "ch2num", "lb1mem", "fndkey", "grdtim", "myopen",
+    "revise", "algslp", "pctile", "meansd", "cmrang", "covolp", "rdpsrt", "iapsrt", "iqrsrt", "opsort",
+    "opbisr", "ch4srt", "ch4bsr") for suffix in ("", "_mod")}
 API = {"main", "apisubs", "apisubs_mod", "apisubsc", "cmdline", "cmdline_mod",
        "dbstables", "fvs_api_links_mod", "version"}
 RUNTIME = {"SLEEP", "GET_COMMAND_ARGUMENT", "DATE_AND_TIME", "RANDOM_SEED",

@@ -9,6 +9,7 @@ module FMPOTCOND_MOD
 contains
 
   subroutine FMPOTCOND(IDPL)
+    use DBSFMPFC_MOD, only: DBSFMPFC
     implicit none
 
     include 'PRGPRM.f90'

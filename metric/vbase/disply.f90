@@ -3,6 +3,7 @@
 !===========================!
 ! METRIC-BASE $Id$
 subroutine DISPLY
+  use SUMHED_MOD, only: SUMHED
   use DISPTREES_MOD, only: DISPTREES
   implicit none
 

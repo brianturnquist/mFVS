@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-EM $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
   implicit none
 
   !     SINGLE-STAND VERSION
@@ -39,7 +40,7 @@ subroutine FMCFMD (IYR, FMD)
   integer :: FMD
   integer :: M1,M2
   integer :: IPTR(ICLSS),ITYP(ICLSS)
-  real    :: WT1(4),X(2),Y(2),ALGSLP,AFWT
+  real    :: WT1(4),X(2),Y(2),AFWT
   real    :: XPTS(ICLSS,2)
   real    :: EQWT(ICLSS)
   logical :: DEBUG

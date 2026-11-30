@@ -3,6 +3,7 @@
 !==================================================!
 ! ESTB $Id$
 subroutine ESNUTR
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 

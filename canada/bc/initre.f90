@@ -3,6 +3,16 @@
 !========================!
 ! CANADA-BC $Id$
 subroutine INITRE
+  use DBSINIT_MOD, only: DBSINIT
+  use DBSIN_MOD, only: DBSIN
+  use INTREE_MOD, only: INTREE
+  use KEYDMP_MOD, only: KEYDMP
+  use KEYOPN_MOD, only: KEYOPN
+  use KEYRDR_MOD, only: KEYRDR
+  use EVIF_MOD, only: EVIF
+  use EVUSRV_MOD, only: EVUSRV
+  use FNDKEY_MOD, only: FNDKEY
+  use UPCASE_MOD, only: UPCASE
   use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
   use INITDESIGN_MOD, only: INITDESIGN
   use INITREKEYS_MOD, only: INKTIMEINT, INKNUMCYCLE, INKTREELIST, INKDEBUG,&

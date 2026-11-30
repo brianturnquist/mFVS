@@ -1454,6 +1454,7 @@ contains
   end subroutine FMKCARBCUT
 
   subroutine FMKCANFPROF(KEYWRD,LKECHO,ICALL,ICANPR)
+    use DBSFMLINK_MOD, only: DBSFMLINK
     implicit none
 
     include 'PRGPRM.f90'

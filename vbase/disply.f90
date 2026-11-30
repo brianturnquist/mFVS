@@ -3,6 +3,8 @@
 !====================!
 ! VBASE $Id$
 subroutine DISPLY
+  use DBSCARBBIOSUMRY_MOD, only: DBSCARBBIOSUMRY
+  use SUMHED_MOD, only: SUMHED
   use DISPTREES_MOD, only: DISPTREES
   implicit none
 

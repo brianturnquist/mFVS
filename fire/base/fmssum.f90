@@ -3,6 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMSSUM (IYR)
+  use DBSFMSSNAG_MOD, only: DBSFMSSNAG
   implicit none
 
   !  Purpose:

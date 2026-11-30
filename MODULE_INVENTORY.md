@@ -68,9 +68,9 @@ different native definitions of the same external name.
 | Inventory family | Scoped units | Migration treatment |
 |---|---:|---|
 | MOD09 API | 60 | Executable, command-line, C/Fortran and memory-table adapters; preserve symbols and argument conventions. |
-| MOD10 helpers | 4 | Small shared helpers; the first bounded batch is ISTFNB only. |
-| MOD11 database | 80 | Input/output bindings and resources, one writer/reader family at a time. |
-| MOD11 input/report/expression | 66 | Keyword readers, reports and expression handling. |
+| MOD10 helpers | 4 | Small shared helpers: ISTFNB (MOD07), then 22 leaf helper files in MOD10; ALGEXP moved to MOD11 (see below). |
+| MOD11 database | 80 | Input/output bindings and resources, one writer/reader family at a time; procedures in modules since MOD11 (see below). |
+| MOD11 input/report/expression | 66 | Keyword readers, reports and expression handling; procedures in modules since MOD11 (see below). |
 | MOD12 equations | 487 | Native equation/volume/dispatch families, preserving selected species layouts. |
 | MOD13 core | 288 | Stand/cycle control, treatments, tree updates and initialization. |
 | MOD13 restart | 22 | Stop/restart adapters and primitive packing; preserve formats. |
@@ -322,9 +322,10 @@ Flags mark the restart serializers (`pg/putstd.f90`, `pg/getstd.f90`: MAXSP
 MAXPLT 1). The `VARIANTCD` parameter expressions that were in `vbase/dgf.f90`,
 `estb/esaddt.f90`, `estb/esfltr.f90`, `fire/base/fmcba.f90`,
 `fire/base/fmsnft.f90` and `vbase/crown_pn.f90`, and the `LMETRICVAR` ones in
-`base/evldx.f90`, `base/stats.f90` and `dbsqlite/dbsin.f90`, now read the
-runtime copies in VARCFG_MOD (`base/varcfg_mod.f90`, SP04); the inventory
-test requires that none return.
+`base/evldx.f90`, `base/stats.f90` and `dbsqlite/dbsin.f90` (whose bodies
+MOD11 moved into the matching `_mod.f90` files), now read the runtime copies
+in VARCFG_MOD (`base/varcfg_mod.f90`, SP04); the inventory test requires
+that none return.
 
 Link-time selection: of the files not linked by every variant, 709 hold
 alternate implementations of a colliding name, 10 are extension stubs
@@ -475,6 +476,61 @@ How a batch moves a group, as MOD08a did:
 5. Check the invocation order directly: seeds or state set by one entry and
    read by another, against the frozen pre-change sources, through both the
    module and the wrapper.
+
+### MOD10 and MOD11: whole-file module moves
+
+Added 30 November 2026. MOD10 moved 22 leaf helper files and MOD11 74
+input, expression, report and database files into modules, one module per
+legacy file (see the plan for the batches). Each move follows the MOD07
+conventions:
+
+- `dir/name.f90`'s top-level procedures, with their ENTRY points, internal
+  procedures, comments, labels and SAVE/DATA locals, move verbatim into
+  module `NAME_MOD` in `dir/name_mod.f90`, indented by two columns. A bare
+  `end` becomes `end subroutine NAME` or `end function NAME`. No `intent`
+  is added, so the bodies stay exactly as they were.
+- The legacy file keeps one external wrapper per procedure and ENTRY, with
+  the original name, dummy arguments and dummy declarations, forwarding to
+  `<NAME>_CHECKED`. Internal procedures get no wrapper.
+- Each manifest that selects the legacy file selects the module just before
+  it.
+- Every calling scope imports exactly the names it uses and loses its own
+  `external` and type declarations of them; scopes that only declared a
+  moved function lost the declaration too. Calls within one module use host
+  association, and an internal procedure imports only names its host does
+  not already import.
+  MOD09's boundary interfaces for UPCASE, RDPSRT and DBSCLOSE gave way to
+  the modules, whose API callers import them directly.
+
+A caller whose call the checked interface rejects keeps the legacy external
+until a separate fix: the two U.S. ESUCKR copies pass DBSSPRT a
+two-character label it reads as three (bug 77). `DEFERRED` in
+`check_module_moves.py` lists them, and the inventory test requires that
+they are the only callers without an import.
+
+The family assignment follows the files: the MOD10 helpers are listed in the
+indexer's `LEAVES`, and ALGEXP, which reads expressions from the keyword
+file, belongs to MOD11. `check_module_moves.py` lists every moved file by
+batch and proves that nothing else changed (see
+[the parity guidance](tests/parity/README.md#module-moves-mod10-mod11)); the
+inventory test requires each moved name's callers to import it.
+
+Deliberately not moved:
+
+- the eight SP10 metric twins in the MOD11 family (INITRE, DISPLY, FVSSTD,
+  SUMOUT, DBSSUMRY with DBSSUMRY2, DBSFMPF and DBSSTANDIN), which SP10
+  renames and dispatches; they already import the moved procedures;
+- EVTACT, blocked by bug 74;
+- the BLOCK DATA units KEYWDS and DBSBLKD, which SP07 left for MOD25;
+- leaf procedures that belong to another family: RCDSET (return codes,
+  MOD13), the stand-visualization geometry helpers SVCROL, SVDFLN, SVLSOL
+  and SVONLN (MOD13), SSTGHTPA (in SSTAGE's ENTRY file, MOD13), and the
+  equation helpers DGFJUN, DGFCOA, DGFCOB and RXDIBS (MOD12).
+
+The seven modules that already existed in the MOD11 family (FVSSTDREC_MOD,
+INITREKEYS_MOD, INITREVOL_MOD, SUMOUTREC_MOD, DBSFMPFBIND_MOD,
+DBSSTANDDESIGN_MOD and DBSSUMRYBIND_MOD) needed no change. SQLite's
+`fsql3_*` C functions stay implicit-interface foreign calls (MOD19).
 
 ## Target module layers and first pilot
 

@@ -191,6 +191,8 @@ blank, `a`, tab and NUL, which are also checked against `VERIFY`. The working
 tree's module function and wrapper must agree on every string. A call passing
 an INTEGER to the module function must be rejected by the compiler, while the
 same call to the legacy external still compiles. REVISE is the only stub.
+Since MOD10a and MOD11c the working-tree build compiles ISTLNB_MOD and
+SUMHED_MOD as well, and gets the stub as REVISE_MOD, which SUMHED imports.
 
 ## Random-number callbacks (MOD08a)
 
@@ -234,6 +236,52 @@ check tree get/add, native tree limits, the cut stub, and the calling order
 of the legacy stop/restart entries. Each invocation runs in a temporary
 directory. The memory-table client separately compares the in-memory API's
 typed rows with the SQLite file output.
+
+## Module moves (MOD10, MOD11)
+
+```sh
+python3 -B tests/parity/check_module_moves.py
+python3 -B tests/parity/check_module_moves.py --build-tree /path/to/built/tree --batch MOD11d
+```
+
+MOD10 and MOD11 moved whole source files into modules: `dir/name.f90`'s
+procedures, ENTRY points and internal procedures now live in module
+`NAME_MOD` in `dir/name_mod.f90`, the legacy file holds one external wrapper
+per procedure or ENTRY, and every caller imports what it uses. The check
+compares every changed Fortran source with the commit before MOD10
+(`--frozen`, default `d61b2400`). A module must hold the frozen units
+indented by two columns, with a bare `end` completed as `end subroutine
+NAME` or `end function NAME`. Any other source may differ only by inserted
+`use X_MOD, only: ...` lines naming migrated procedures and by declaration
+lines that lost only migrated names. A wrapper must have the frozen name,
+dummy arguments and dummy declarations and do nothing but forward every
+dummy, in order, to `<NAME>_CHECKED`. The few hand edits, MOD09's boundary
+interfaces for UPCASE, RDPSRT and DBSCLOSE, are listed in the tool, and so
+are the callers left on a legacy external because the checked interface
+rejects their call (`DEFERRED`: ESUCKR's DBSSPRT calls, bug 77). So no
+executable statement, FORMAT, DATA, COMMON or SAVE line can change
+unnoticed, whether or not a deck reaches it. `--root` reads the sources from
+a copy; planted changes to a module body, a caller statement, a wrapper's
+argument order and a wrapper's declaration, and an import of a name the
+module does not own, are all reported.
+
+The compiler controls use the `.mod` files of a built tree (the needed
+variants are built in a temporary copy unless `--build-tree` names one).
+For every migrated procedure and ENTRY, a call with one argument too many
+must fail with gfortran's "More actual than formal arguments" and a call of
+the right length with every argument of the wrong type or rank with
+"Type mismatch" or "Rank mismatch", while both compile against the legacy
+external. A probe that fails for another reason, such as a missing module,
+is a failure.
+
+The IE deck `IEDiag` covers MOD11's diagnostic paths that no other deck
+reaches: keyword, OPEN, COMPUTE, IF and SQL errors, expression functions,
+the FIAVBC database tables and their warnings, and a fatal COMPUTE name. It
+reads its trees from `FVS_Data.db`, because tree-file input would show bug
+12's repaired decay codes in the FIAVBC tree list, a difference from original
+F77 that the restart and tree-file allowance does not cover. Its `fort.15` and
+`fort.16` outputs are bug 76 in [FOUND_BUGS.md](../../FOUND_BUGS.md); the
+references produce them too.
 
 ## Poisoned storage (SP03)
 
@@ -493,7 +541,9 @@ each connection sees, close codes and final typed rows must match exactly.
 Expected facts are also asserted, so each case is known to reach its path:
 the caller's rollback removes the stand's rows, rows written before the
 failure persist, and a refused commit leaves no transaction open. DBSCASE is a
-stub because the cases preset CASEID. The lock case removes the wrapper's
+stub because the cases preset CASEID; since MOD11 it is also built as the
+DBSCASE_MOD that the moved DBSREFERENCE and DBSFMCANPR import, while the frozen
+routine still calls the external stub. The lock case removes the wrapper's
 busy handler, so each refusal is immediate rather than after its 20-second
 retry limit. The full suite and the IE file/memory API runs cover integrated
 output.

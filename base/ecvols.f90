@@ -3,6 +3,7 @@
 !====================================!
 ! BASE $Id$
 subroutine ECVOLS
+  use REVISE_MOD, only: REVISE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

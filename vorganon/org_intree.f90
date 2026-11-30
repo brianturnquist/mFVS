@@ -3,6 +3,7 @@
 !===========================!
 ! VORGANON $Id$
 subroutine ORG_INTREE (ORGINP,LKECHO)
+  use UPCASE_MOD, only: UPCASE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 

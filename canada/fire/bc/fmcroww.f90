@@ -3,6 +3,7 @@
 !==============================!
 ! CANADA-FIRE-BC $Id$
 subroutine FMCROWW (SPI,D,H,ITRNC,IC,HP,SG,XV)
+  use ALGSLP_MOD, only: ALGSLP
   implicit none
 
   !     CALLED FROM: FMCROW
@@ -97,7 +98,7 @@ subroutine FMCROWW (SPI,D,H,ITRNC,IC,HP,SG,XV)
   real    :: V,DBHCUT,LDM
   real    :: VM,XDUM2,XDUM3
   real    :: DBR1,DBR2,DBR3,DBR4,DBR5,DFOL
-  real    :: DCTLOW,DCTHGH,SMWGT,XVAL(3),YVAL(3),ALGSLP
+  real    :: DCTLOW,DCTHGH,SMWGT,XVAL(3),YVAL(3)
 
   !.... Variables for new Black Hills PP equations
   real    :: TFOL,T1HRL,T1HRD,TCR

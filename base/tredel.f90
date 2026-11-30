@@ -3,6 +3,7 @@
 !=========================!
 ! BASE $Id$
 subroutine TREDEL (IVACT,INDEX)
+  use IQRSRT_MOD, only: IQRSRT
   implicit none
 
   !     DELETES TREE RECORDS BY MOVING TREES FROM THE BOTTOM OF THE LIST

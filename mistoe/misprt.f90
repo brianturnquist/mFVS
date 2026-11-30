@@ -3,6 +3,7 @@
 !=====================!
 ! MISTOE $Id$
 subroutine MISPRT
+  use DBSMIS_MOD, only: DBSMIS1, DBSMIS2, DBSMIS3
 
   !  Purpose:
   !     Produces dwarf mistletoe infection information and mortality

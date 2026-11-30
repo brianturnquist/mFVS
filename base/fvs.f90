@@ -3,6 +3,11 @@
 !===========================!
 ! BASE $Id$
 subroutine FVS(IRTNCD)
+  use DBS_FIAVBC_TRLS_MOD, only: DBS_FIAVBC_TRLS
+  use DBSREFERENCE_MOD, only: DBSREFERENCE
+  use STATS_MOD, only: STATS
+  use EVTSTV_MOD, only: EVTSTV
+  use PCTILE_MOD, only: PCTILE
   use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetCmdLine, fvsRestart, fvsStopPoint, getAmStopping, ClearRestartCode
   use VARCFG_MOD, only: CFG_MAXTP1
   implicit none

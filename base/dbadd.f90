@@ -3,6 +3,7 @@
 !============================!
 ! BASE $Id$
 subroutine DBADD (SUBIN,NC,ICYC,IRC)
+  use CH2NUM_MOD, only: CH2NUM
   implicit none
 
   ! Common blocks

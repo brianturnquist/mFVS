@@ -226,7 +226,8 @@ end subroutine fvsEvmonAttr
 
 subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
      & in_plot,in_tpa,ntrees,rtnCode)
-  use FVS_API_LINKS_MOD, only: CWCALC, MISPUTZ, SPESRT, RDPSRT
+  use RDPSRT_MOD, only: RDPSRT
+  use FVS_API_LINKS_MOD, only: CWCALC, MISPUTZ, SPESRT
   use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 

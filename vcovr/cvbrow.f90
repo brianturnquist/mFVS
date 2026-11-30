@@ -3,6 +3,7 @@
 !====================!
 ! VCOVR $Id$
 subroutine CVBROW (LTHIN)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !   COMPUTES TOTAL SHRUB COVER, AND PROBABILITY OF OCCURRENCE, HEIGHT,

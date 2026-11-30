@@ -3,6 +3,7 @@
 !====================!
 ! VBASE $Id: gheads.f 2438 2018-07-05 16:54:21Z gedixon $
 subroutine GHEADS(NPLT,MGMID,KOSTND,KOTREE,ITITLE)
+  use ISTLNB_MOD, only: ISTLNB
   implicit none
 
   !     PRINTS HEADINGS. IF I/O UNIT(S) IS/ARE ZERO THE PRINTING
@@ -17,7 +18,7 @@ subroutine GHEADS(NPLT,MGMID,KOSTND,KOTREE,ITITLE)
   character(len=26) :: NPLT
   character(len=72) :: ITITLE
 
-  integer :: ISTLNB,KOSTND,KOTREE
+  integer :: KOSTND,KOTREE
 
   if (KOSTND.eq.0) go to 30
 

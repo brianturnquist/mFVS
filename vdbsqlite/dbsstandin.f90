@@ -3,6 +3,9 @@
 !============================!
 ! VDBSQLITE $Id$
 subroutine DBSSTANDIN(SQLSTR,LKECHO)
+  use DBSCASE_MOD, only: DBSCASE
+  use DBSOPEN_MOD, only: DBSOPEN
+  use UPCASE_MOD, only: UPCASE
   use DBSSTANDDESIGN_MOD, only: DBSSTANDDESIGN_READ,DBSSTANDDESIGN
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none

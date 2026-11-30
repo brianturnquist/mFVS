@@ -3,6 +3,8 @@
 !=======================!
 ! FIRE-WS $Id$
 subroutine FMSHRUB (IYR,FMD)
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !     SINGLE-STAND VERSION
@@ -51,7 +53,6 @@ subroutine FMSHRUB (IYR,FMD)
   integer :: FMOD2(MXFMOD+3),INDX(MXFMOD+3)
   real    :: R8,R9,FWT5,FWT8,FWT9,X
   real    :: XV1(2),XV2(2),YV(2),FWT2(MXFMOD+3)
-  real    :: ALGSLP
 
   data     XV1 / 0.0, 5.0 /
   data     XV2 / 5.0,15.0 /

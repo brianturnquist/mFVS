@@ -3,6 +3,7 @@
 !==========================!
 ! FIRE-VBASE $Id$
 subroutine FMCFMD2 (IYR, FMD)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !     CALLED FROM: FMBURN, FMPOFL

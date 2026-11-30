@@ -3,6 +3,9 @@
 !====================!
 ! MISTOE $Id$
 subroutine MISIN(PASKEY,ARRAY,LNOTBK,LKECHO)
+  use KEYDMP_MOD, only: KEYDMP
+  use KEYRDR_MOD, only: KEYRDR
+  use FNDKEY_MOD, only: FNDKEY
 
   !  Purpose:
   !     Reads in mistletoe keywords and processes the ones that aren't

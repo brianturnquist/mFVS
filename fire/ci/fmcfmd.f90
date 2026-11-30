@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-CI $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -51,7 +52,6 @@ subroutine FMCFMD (IYR, FMD)
   integer :: IPTR(ICLSS),ITYP(ICLSS)
   real    :: XPTS(ICLSS,2),EQWT(ICLSS),WT1(4),WT2(4)
   real    :: STNDBA,X(2),Y(2),AFWT
-  real    :: ALGSLP
   real    :: PRLONG,CCGF,CRGF,FMTPA
   real    :: CAREA,CWIDTH,TOTCRA
   logical :: DEBUG,LCRGF

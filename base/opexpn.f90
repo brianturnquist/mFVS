@@ -3,6 +3,7 @@
 !===============================!
 ! BASE $Id$
 subroutine OPEXPN (IOUT,NCYC,IY)
+  use OPSORT_MOD, only: OPSORT
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

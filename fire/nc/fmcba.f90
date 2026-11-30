@@ -3,6 +3,8 @@
 !=====================!
 ! FIRE-NC $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -69,7 +71,7 @@ subroutine FMCBA (IYR,ISWTCH)
 
   integer :: IYR,KSP,I,ISZ,J,NPRM,IACTK,ISWTCH,JYR,IDC
   integer :: IXS(8),COVCA(2),ICT(MAXSP)
-  real    :: BIGDBH,TOTBA,XX,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,XX,CAREA,PRCL,ADD
   real    :: XD(8),YD(8),XS(8),YS(8),XSR(8),YSR(8),DCYMLT
   real    :: COVCAWT(2)
 

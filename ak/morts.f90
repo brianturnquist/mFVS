@@ -3,6 +3,7 @@
 !============================!
 ! AK $Id$
 subroutine MORTS
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

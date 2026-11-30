@@ -3,6 +3,8 @@
 !=========================================!
 ! STRP $Id$
 subroutine ESTAB (KDT)
+  use DBSSITEPREP_MOD, only: DBSSITEPREP
+  use DBSTALLY_MOD, only: DBSTALLY
   use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
   use BACHLO_MOD, only: BACHLO
   use ESRANN_MOD, only: ESRANN, ESRNSD

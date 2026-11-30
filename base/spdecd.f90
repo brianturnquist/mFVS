@@ -4,6 +4,8 @@
 ! BASE $Id$
 subroutine SPDECD (IPOS,ISP,CNSP,JOSTND,IRECNT, &
      & KEYWRD,ARRAY,KARD)
+  use KEYDMP_MOD, only: KEYDMP
+  use UPCASE_MOD, only: UPCASE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

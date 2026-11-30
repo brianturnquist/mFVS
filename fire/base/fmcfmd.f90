@@ -3,6 +3,8 @@
 !=======================!
 ! FIRE-BASE $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -69,7 +71,6 @@ subroutine FMCFMD (IYR, FMD)
   real    :: XPTS(ICLSS,2),EQWT(ICLSS),WT1(2),WT2(4),WT3(3)
   real    :: ICTWT(2),TARGBA,SUMBA,LTREES,TREEBA,SNG1
   real    :: CTBA(UBCT),STNDBA,X(2),Y(2),X1,QMD80,AFWT
-  real    :: ALGSLP
   logical :: DEBUG,LQMD,LGRASS,LFORB,LSHRUB,LWET
 
   !     FIXED VALUES FOR INTERPOLATION FUNCTION

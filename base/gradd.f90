@@ -4,6 +4,8 @@
 ! BASE $Id$
 subroutine GRADD (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
      & LBWEGO,LCVATV)
+  use PCTILE_MOD, only: PCTILE
+  use RDPSRT_MOD, only: RDPSRT
   use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode, fvsStopPoint
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none

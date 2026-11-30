@@ -7,7 +7,7 @@ module FVS_API_LINKS_MOD
   private
 
   public :: FVS, fvsGetICCode, FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD
-  public :: UPCASE, CWCALC, MISPUTZ, SPESRT, RDPSRT, OPADD, OPINCR, DBSCLOSE
+  public :: CWCALC, MISPUTZ, SPESRT, OPADD, OPINCR
 
   !     These routines still belong to the simulator families that define
   !     them. Declare their existing external contracts here for the API
@@ -41,10 +41,6 @@ module FVS_API_LINKS_MOD
     subroutine PUTSTD
     end subroutine PUTSTD
 
-    subroutine UPCASE(C)
-      character(len=1) :: C
-    end subroutine UPCASE
-
     subroutine CWCALC(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)
       integer :: ISPC,IICR,IWHO,JOSTND
       real    :: P,D,H,CR,CW
@@ -57,12 +53,6 @@ module FVS_API_LINKS_MOD
     subroutine SPESRT
     end subroutine SPESRT
 
-    subroutine RDPSRT(N,A,INDEX,LSEQ)
-      integer :: N,INDEX(N)
-      real    :: A(*)
-      logical :: LSEQ
-    end subroutine RDPSRT
-
     subroutine OPADD(IDT,IACTK,ISTUS,NPRMS,PRMS,KODE)
       integer :: IDT,IACTK,ISTUS,NPRMS,KODE
       real    :: PRMS(NPRMS)
@@ -71,9 +61,5 @@ module FVS_API_LINKS_MOD
     subroutine OPINCR(IY,ICYC,NCYC)
       integer :: IY(1),ICYC,NCYC
     end subroutine OPINCR
-
-    subroutine DBSCLOSE(LCOUT,LCIN)
-      logical :: LCOUT,LCIN
-    end subroutine DBSCLOSE
   end interface
 end module FVS_API_LINKS_MOD

@@ -3,6 +3,7 @@
 !===================!
 ! VBASE $Id$
 subroutine SVOUT(IYEAR,IFMCLFG,AMSG)
+  use ISTLNB_MOD, only: ISTLNB
   use SVRANN_MOD, only: SVRANN
   implicit none
 
@@ -61,7 +62,7 @@ subroutine SVOUT(IYEAR,IFMCLFG,AMSG)
   ! Variables
   character(*),parameter :: SUFFIX = '_index.svs'
   character(*),parameter :: STDTAG = '"Stand='
-  integer :: IFMCLFG,IYEAR,KYLAST,ISTLNB,I,J,K,KYFRST,NOUT,ISVOBJ,IPS,IDIR,ITC,IPUT,IX,ISNAG
+  integer :: IFMCLFG,IYEAR,KYLAST,I,J,K,KYFRST,NOUT,ISVOBJ,IPS,IDIR,ITC,IPUT,IX,ISNAG
   real    :: X,CW,CRAD,XICR,SNDI,SNHT,SNCRTO,SNCRDI,RAD,X1,Y1,X2,Y2,XM1,XM2,XM3
   real    :: EXPSNGS,NFFESNGS,NSTNDNG,XPROB
   character(len=*) :: AMSG

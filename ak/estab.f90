@@ -3,6 +3,10 @@
 !=========================================!
 ! AK $Id$
 subroutine ESTAB (KDT)
+  use DBSINGROW_MOD, only: DBSINGROW
+  use DBSPLOTHAB_MOD, only: DBSPLOTHAB
+  use DBSSITEPREP_MOD, only: DBSSITEPREP
+  use DBSTALLY_MOD, only: DBSTALLY
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use BACHLO_MOD, only: BACHLO
   use ESRANN_MOD, only: ESRANN, ESRNSD

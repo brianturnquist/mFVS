@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-IE $Id$
 subroutine FMCONS(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)
+  use EVTSTV_MOD, only: EVSET4
   implicit none
 
   !     CALLED FROM: FMBURN

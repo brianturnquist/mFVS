@@ -3,6 +3,7 @@
 !=============================!
 ! FIRE-VBASE $Id$
 subroutine FMSOILHEAT (IYR, LNMOUT)
+  use ALGSLP_MOD, only: ALGSLP
   implicit none
 
   !     CALLED FROM: FMBURN
@@ -39,7 +40,7 @@ subroutine FMSOILHEAT (IYR, LNMOUT)
   logical :: debug
   integer :: i,jrout
   integer :: j,k,l,regnum,covnum,seasnum,moiscode
-  real    :: smcat(4),duffcat(4),algslp
+  real    :: smcat(4),duffcat(4)
   real    :: MOIS1(2,5),MOIS2(2,5),MOIS3(2,5),MOIS4(2,5),soilmois
   logical :: LDANUW
 

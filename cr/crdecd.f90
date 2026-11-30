@@ -3,6 +3,7 @@
 !=================!
 ! CR $Id$
 subroutine CRDECD (IHB,CNHB,MAXHB,ARRAY2,KARD2)
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   !  CALLED FROM SUBROUTINE **HABTYP**.

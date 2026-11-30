@@ -4,6 +4,7 @@
 ! FIRE-WS $Id$
 subroutine CWHR(ISP, DBH, FVS_HT, FMICR, FMPROB, CWID, FMITRN,&
      &CWXPTS,CCBP,DBHBP,SZDN,CWHR_MOD,CWHR_WT)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   ! Common blocks

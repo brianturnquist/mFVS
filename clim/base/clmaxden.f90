@@ -3,6 +3,7 @@
 !==========================!
 ! CLIM-BASE $Id$
 subroutine CLMAXDEN (SDIDEF,XMAX)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -17,7 +18,6 @@ subroutine CLMAXDEN (SDIDEF,XMAX)
   real    :: SDIDEF(MAXSP),XMAX
   real    :: SUMWTSFIRST,WEISUMFIRST,SUMWTSCURR,WEISUMCURR,FIRSTYEAR,CURRENTYEAR,FIRSTYRSCORE,&
        &CURRENTSCORE,MAXFIRST,MAXCURR,XX
-  real    :: ALGSLP
   integer :: I,I2
   logical :: DEBUG
 

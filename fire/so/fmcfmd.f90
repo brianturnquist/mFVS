@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-SO $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -58,7 +59,6 @@ subroutine FMCFMD (IYR, FMD)
   real    :: XSNG,XM,XMLP,XA,AFWT
   integer :: IYR,J,I,IPAG,IFMST
   real    :: DSTLG
-  real    :: ALGSLP
 
   !     THIS TABLE IS THE BASIS FOR THE IPASO VARIABLE. IT IS BASED ON
   !     THE 92 PLANT ASSOCIATIONS FROM NICK CROOKSTON, AND ANNOTATED BY

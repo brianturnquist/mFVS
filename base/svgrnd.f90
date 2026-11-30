@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVGRND (NOUT,KYLAST,KYFRST,IFIREFLG)
+  use MYOPEN_MOD, only: MYOPEN
   use SVRANN_MOD, only: SVRANN
   implicit none
 

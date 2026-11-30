@@ -17,7 +17,8 @@ module's ISTFNB must be rejected by the compiler, while the same call to the
 legacy external is not: that difference is what the pilot adds.
 
 REVISE is the only stub (a fixed revision string), so no Git metadata enters
-the output. Everything is built and run in a temporary directory.
+the output; the current build gets it as REVISE_MOD, which SUMHED imports
+since MOD10a. Everything is built and run in a temporary directory.
 """
 
 from __future__ import annotations
@@ -38,7 +39,10 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD07; its ISTFNB and SUMHED are the pre-pilot oracle.
 PRE_PILOT = "0cf347e4f58659de3b8f277fcb72d970d0a332f4"
 FROZEN_SOURCES = ("base/istfnb.f90", "vbase/sumhed.f90", "base/istlnb.f90")
-CURRENT_SOURCES = ("base/istfnb_mod.f90", "base/istfnb.f90", "vbase/sumhed.f90", "base/istlnb.f90")
+# MOD10a moved ISTLNB and REVISE into modules that SUMHED imports; MOD11c moved
+# SUMHED into SUMHED_MOD, whose wrapper the driver calls.
+CURRENT_SOURCES = ("base/istfnb_mod.f90", "base/istfnb.f90", "base/istlnb_mod.f90", "base/istlnb.f90",
+                   "vbase/sumhed_mod.f90", "vbase/sumhed.f90")
 
 REVISE = """subroutine REVISE(VAR, REV)
   implicit none
@@ -46,6 +50,14 @@ REVISE = """subroutine REVISE(VAR, REV)
   character(len=10) :: REV
   REV = 'PILOTREV  '
 end subroutine REVISE
+"""
+# The same stub as the module SUMHED imports since MOD10a.
+REVISE_MOD = """module REVISE_MOD
+  implicit none
+  private
+  public :: REVISE
+contains
+""" + "".join("  " + line + "\n" for line in REVISE.splitlines()) + """end module REVISE_MOD
 """
 
 DRIVER = """program PILOT
@@ -157,12 +169,12 @@ def compile_and_run(directory: Path, variant: str, sources: list[Path], includes
     directory.mkdir()
     driver = directory / "pilot.f90"
     driver.write_text(DRIVER)
-    (directory / "revise.f90").write_text(REVISE)
+    (directory / "revise.f90").write_text(REVISE_MOD if current else REVISE)
     program = directory / ("pilot.exe" if WINDOWS else "pilot")
     # SUMHED selects its header by the variant code (CR, eastern, western).
     command = ["gfortran", *FLAGS, *(["-DCURRENT"] if current else []),
                f"-DVARCODE='{variant.upper()}'", f"-I{includes}",
-               f"-J{directory}", *map(str, sources), str(directory / "revise.f90"), str(driver),
+               f"-J{directory}", str(directory / "revise.f90"), *map(str, sources), str(driver),
                *(["-static"] if WINDOWS else []), "-o", str(program)]
     subprocess.run(command, cwd=directory, env=env, check=True, capture_output=True)
     return subprocess.run([str(program)], cwd=directory, env=env, check=True,

@@ -3343,6 +3343,7 @@ contains
   !===============================!
   ! CANADA-BC $Id$
   subroutine REGBC(LCON)
+    use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
@@ -17739,6 +17740,7 @@ contains
 
 
   subroutine REGCALOUT(CORTEM,NUMCAL,KOUT,K,KK,ISPEC,SPEC)
+    use DBSCALIB_MOD, only: DBSCALIB
     implicit none
 
     ! SMALL-TREE HEIGHT CALIBRATION OUTPUT: DATABASE TABLE AND, WITH THE

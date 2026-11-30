@@ -3,6 +3,8 @@
 !===============!
 ! IE $Id$
 subroutine VOLS
+  use ALGSLP_MOD, only: ALGSLP
+  use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
@@ -52,7 +54,7 @@ subroutine VOLS
   real    :: SPCCC(MAXSP,3),SPCAC(MAXSP,3),SPCBV(MAXSP,3),SPCMC(MAXSP,3)
   real    :: SPCSC(MAXSP,3)
   real    :: DBHCLS(9),P,D,H,BARK,BRATIO,CARBFACTOR
-  real    :: D2H,VM,VN,VMAX,BFMAX,BBFV,ALGSLP,VOLCOR,TEMVOL,PULPV
+  real    :: D2H,VM,VN,VMAX,BFMAX,BBFV,VOLCOR,TEMVOL,PULPV
   real    :: TCF,MCF,SCF,BIOMAS(15)
   integer :: I,J,K,IPASS,ILOW,IHI,ISPC,IT,IM,ICDF,IBDF,IFIASP
   logical :: TKILL,LCONE,BTKFLG,CTKFLG

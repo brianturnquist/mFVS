@@ -4,6 +4,7 @@
 ! BASE $Id$
 subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
      & LBWEGO,LCVATV)
+  use EVMON_MOD, only: EVMON
   use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode, fvsStopPoint
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none

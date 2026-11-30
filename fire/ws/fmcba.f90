@@ -3,6 +3,8 @@
 !=====================!
 ! FIRE-WS $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -68,7 +70,7 @@ subroutine FMCBA (IYR,ISWTCH)
   real    :: FUINIE(MXFLCL,MAXSP),FUINII(MXFLCL,MAXSP)
   real    :: STFUEL(MXFLCL,2),XCOV(2),YLOAD(2),FOTOVAL(MXFLCL)
   real    :: PRMS(12),FOTOVALS(9)
-  real    :: BIGDBH,TOTBA,XX,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,XX,CAREA,PRCL,ADD
   real    :: XD(8),YD(8),XS(8),YS(8),XSR(8),YSR(8),DCYMLT
   real    :: COVCAWT(2),TEMSI
 

@@ -4,6 +4,8 @@
 ! BASE $Id$
 subroutine SDEFET (LNOTBK,ARRAY,KEYWRD, &
      & LOPEVN,IACTK,KARD,IPRMPT)
+  use KEYDMP_MOD, only: KEYDMP
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -22,7 +24,6 @@ subroutine SDEFET (LNOTBK,ARRAY,KEYWRD, &
   real    :: ARRAY(12),XX(6),YY(6)
   integer :: IPRMPT,IACTK,IDT,KODE,IS,N,I,ILEN,IGRP,IULIM,IG,IGSP
   integer :: I1,I2,IRTNCD
-  real    :: ALGSLP
 
   !     IF IPRMPT IS GT 0, THEN THE PARMS OPTION IS BEING USED.
 

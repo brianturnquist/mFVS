@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVSALV(IYR,MINDBH,MAXDBH,MAXAGE,OKSOFT,PROP,PROPLV)
+  use RDPSRT_MOD, only: RDPSRT
   use SVRANN_MOD, only: SVRANN
   implicit none
 

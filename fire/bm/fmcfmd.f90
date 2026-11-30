@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-BM $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -51,7 +52,7 @@ subroutine FMCFMD (IYR, FMD)
   integer :: IPTR(ICLSS),ITYP(ICLSS)
   real    :: XPTS(ICLSS,2),EQWT(ICLSS),WT1(2),WT2(4),WT3(2),WT4(2)
   real    :: STNDBA,X(2),Y(2),COVA,COVB,AFWT
-  real    :: ALGSLP,SZCLS,WD(13),SCLAB(13)
+  real    :: SZCLS,WD(13),SCLAB(13)
 
   real    :: PRDF,PRPP
   logical :: DEBUG,VL1(MAXTRE)
@@ -336,6 +337,8 @@ end
   !     THE FIRST CANOPY BREAKPOINT, IF ANY.
 
 subroutine BMSTAGE(CCA,CCB,LA)
+  use COVOLP_MOD, only: COVOLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 

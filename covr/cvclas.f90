@@ -3,6 +3,7 @@
 !===================!
 ! COVR $Id$
 subroutine CVCLAS (LTHIN)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !  THIS SUBROUTINE IS CALLED BY **CVBROW** OR **CVCNOP** TO COMPUTE A

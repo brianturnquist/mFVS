@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-EC $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -83,7 +84,7 @@ subroutine FMCFMD (IYR, FMD)
   integer :: IPTR(ICLSS),ITYP(ICLSS)
   real    :: XPTS(ICLSS,2),EQWT(ICLSS),WT1(4),WT2(4)
   real    :: CTBA(UBCT),STNDBA,X(2),Y(2),X1,Y1,QMD,AFWT
-  real    :: ALGSLP,X3
+  real    :: X3
   logical :: DEBUG,LSAFD,LSNGL
 
   !  FIXED VALUES FOR INTERPOLATION FUNCTION

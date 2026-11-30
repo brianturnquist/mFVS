@@ -3,6 +3,8 @@
 !=====================!
 ! VORGANON $Id$
 subroutine ORIN (DEBUG,LKECHO,LNOTRE)
+  use KEYRDR_MOD, only: KEYRDR
+  use FNDKEY_MOD, only: FNDKEY
   implicit none
 
   !     ORGANON EXTENSION KEYWORD PROCESSOR.

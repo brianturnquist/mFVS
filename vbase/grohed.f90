@@ -3,6 +3,8 @@
 !===================================!
 ! VBASE $Id$
 subroutine GROHED (IUNIT)
+  use GRDTIM_MOD, only: GRDTIM
+  use REVISE_MOD, only: REVISE
   use FVSVERSION
   implicit none
 

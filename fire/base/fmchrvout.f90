@@ -3,6 +3,7 @@
 !===========================!
 ! FIRE-BASE $Id$
 subroutine FMCHRVOUT (IYR)
+  use DBSFMHRPT_MOD, only: DBSFMHRPT
   implicit none
 
   !     SINGLE-STAND VERSION

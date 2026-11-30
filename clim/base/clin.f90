@@ -3,6 +3,10 @@
 !======================!
 ! CLIM-BASE $Id$
 subroutine CLIN (DEBUG,LKECHO)
+  use KEYDMP_MOD, only: KEYDMP
+  use KEYRDR_MOD, only: KEYRDR
+  use FNDKEY_MOD, only: FNDKEY
+  use UPCASE_MOD, only: UPCASE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

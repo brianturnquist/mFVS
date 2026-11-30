@@ -3,6 +3,7 @@
 !==========================!
 ! METRIC-STRP $Id$
 subroutine ESUCKR
+  use DBSSPRT_MOD, only: DBSSPRT
   use VARCFG_MOD, only: CFG_MAXTRE
   use ESSIZE_MOD, only: ESSIZE
   implicit none

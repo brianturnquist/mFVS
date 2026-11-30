@@ -3,6 +3,9 @@
 !=======================!
 ! FIRE-VUT $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
+  use COVOLP_MOD, only: COVOLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -72,7 +75,7 @@ subroutine FMCFMD (IYR, FMD)
   real    :: SSUMN,P,FMAVH,XWID(MAXTRE),SIBRK
   real    :: XPTS(ICLSS,2)
   real    :: X,Y,X3,Y1,Y2,Y3,Y4,Y5,Y6
-  real    :: BL,BD,SNVIH,SNVIS,VT,XVEC(2),YVEC(2),ALGSLP
+  real    :: BL,BD,SNVIH,SNVIS,VT,XVEC(2),YVEC(2)
   real    :: PSUM,USHT,TINY
   real    :: EQWT(ICLSS),XNEG1
   logical :: DEBUG,LDRY,LUNDER,LCUNDR

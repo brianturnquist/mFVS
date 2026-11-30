@@ -3,6 +3,7 @@
 !=============================!
 ! BASE $Id$
 subroutine UPDATE
+  use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

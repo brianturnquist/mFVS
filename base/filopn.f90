@@ -3,6 +3,13 @@
 !=======================================!
 ! BASE $Id$
 subroutine FILOPN
+  use DBSCASE_MOD, only: DBSVKFN
+  use DBSCLOSE_MOD, only: DBSCLOSE
+  use KEYRDR_MOD, only: KEYFN
+  use ISTLNB_MOD, only: ISTLNB
+  use MYOPEN_MOD, only: MYOPEN
+  use REVISE_MOD, only: REVISE
+  use UNBLNK_MOD, only: UNBLNK
   use CMDLINE_MOD, only: fvsGetKeywordFileName, fvsGetRestartCode, fvsSetRtnCode, fvsGetRtnCode
   implicit none
 
@@ -22,7 +29,7 @@ subroutine FILOPN
   include 'FVSSTDCM.f90'
 
   ! Variables
-  integer :: LENKEY,KODE,I,LENNAM,ISTLNB,IRTNCD
+  integer :: LENKEY,KODE,I,LENNAM,IRTNCD
   character(len=250) :: KEYFIL
   character(len=250) :: CNAME
   character(len=10) :: REV

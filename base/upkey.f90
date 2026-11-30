@@ -2,18 +2,13 @@
 !   Convert keywords to uppercase   !
 !===================================!
 ! BASE $Id$
-subroutine UPKEY (KEYWRD)
+! External compatibility wrapper for UPKEY_MOD's UPKEY (MOD10a). It keeps the
+! legacy external symbol and argument types for API clients and any caller not
+! yet using the module.
+subroutine UPKEY(KEYWRD)
+  use UPKEY_MOD, only: UPKEY_CHECKED => UPKEY
   implicit none
-
-  !  THESE ROUTINES CONVERT KEYWORDS THAT ARE INPUT IN LOWER CASE LETTERS
-  !  TO UPPER CASE LETTERS.
-
-  ! Variables
-  integer :: I
   character(len=8) :: KEYWRD
-  do I = 1,8
-     call UPCASE(KEYWRD(I:I))
-     40 continue
-  end do
+  call UPKEY_CHECKED(KEYWRD)
   return
 end subroutine UPKEY

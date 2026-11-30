@@ -3,6 +3,8 @@
 !=====================!
 ! FIRE-AK $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -60,7 +62,7 @@ subroutine FMCBA (IYR,ISWTCH)
 
   integer :: IYR,KSP,I,ISZ,J,NPRM,IACTK,ISWTCH,JYR,IDC
   integer :: ICT(MAXSP)
-  real    :: BIGDBH,TOTBA,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,CAREA,PRCL,ADD
 
   !     BREAKPOINTS (% CC) OF INTERPOLATION FUNCTION TO PROVIDE WEIGHTED
   !     ESTIMATE OF LIVE (EVERY TIMESTEP) AND DEAD (INITIAL) FUEL

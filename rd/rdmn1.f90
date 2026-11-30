@@ -3,6 +3,8 @@
 !================!
 ! RD $Id$
 subroutine RDMN1(INUM)
+  use PCTILE_MOD, only: PCTILE
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

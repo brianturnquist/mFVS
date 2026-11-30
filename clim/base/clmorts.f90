@@ -3,6 +3,7 @@
 !=========================!
 ! CLIM-BASE $Id$
 subroutine CLMORTS
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -17,7 +18,7 @@ subroutine CLMORTS
 
   ! Variables
   integer :: I,I2
-  real    :: THISYR,ALGSLP,X,XV,FYRMORT(MAXSP),CTHISYR(6),CBIRTH(6),DTV(6),DMORT,BIRTHYR,SPWTS(MAXSP),&
+  real    :: THISYR,X,XV,FYRMORT(MAXSP),CTHISYR(6),CBIRTH(6),DTV(6),DMORT,BIRTHYR,SPWTS(MAXSP),&
        &VS(2),SR(2)
   logical :: DEBUG,LDMORT
   data VS/.2,.5/,SR/0.,1./

@@ -3,6 +3,10 @@
 !==============================!
 ! BASE $Id$
 recursive subroutine OPLIST (LFIRST,NPLT,MGMID,ITITLE)
+  use DBSCMPU_MOD, only: DBSCMPU
+  use DBSIN_MOD, only: DBSKEY
+  use OPBISR_MOD, only: OPBISR
+  use OPSORT_MOD, only: OPSORT
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

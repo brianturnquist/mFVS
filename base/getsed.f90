@@ -3,6 +3,7 @@
 !===================================!
 ! BASE $Id$
 subroutine GETSED (SED)
+  use GRDTIM_MOD, only: GRDTIM
   implicit none
 
   !     GENERATES A SEED FOR THE RANDOM NUMBER GENERATOR.

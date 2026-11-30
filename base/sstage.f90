@@ -3,6 +3,10 @@
 !======================================!
 ! BASE $Id$
 subroutine SSTAGE(INBA,INICYCLE,LSUPRT)
+  use DBSSTRCLASS_MOD, only: DBSSTRCLASS
+  use EVTSTV_MOD, only: EVSET4, EVUST4
+  use COVOLP_MOD, only: COVOLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -771,6 +775,8 @@ end subroutine SSTAGE
 
 subroutine SSTGHP (I1,I2,INDEX,WK6,WK4,DBH,HT,TMPICR,ISP,TMPPRB, &
      & MAXTRE,MAXSP,DBHNOM,IHT,IHTS,IHTL,ICRB,MSP1,MSP2)
+  use PCTILE_MOD, only: PCTILE
+  use RDPSRT_MOD, only: RDPSRT
 
   !     THIS IS A PRIVATE HELPER ROUTINE CALLED BY SSTAGE
   !     (AND, PLEASE, NO OTHER ROUTINES SHOULD CALL THIS ROUTINE).

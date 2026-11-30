@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVRMOV (REMOVE,ISWTCH,SSNG,DSNG,CTCRWN,ICURYEAR)
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
   use SVRANN_MOD, only: SVRANN
   implicit none

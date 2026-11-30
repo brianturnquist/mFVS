@@ -3,6 +3,7 @@
 !==============================!
 ! BASE $Id$
 subroutine ERRGRO (LRETRN,IERRN)
+  use DBSERROR_MOD, only: DBSERROR
   use CMDLINE_MOD, only: fvsSetRtnCode
   implicit none
 

@@ -3,6 +3,7 @@
 !=====================!
 ! FIRE-CI $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -57,7 +58,7 @@ subroutine FMCBA (IYR,ISWTCH)
   real    :: FUINIE(MXFLCL,MAXSP),FUINII(MXFLCL,MAXSP)
   real    :: STFUEL(MXFLCL,2),XCOV(2),YLOAD(2),FOTOVAL(MXFLCL)
   real    :: PRMS(12),FOTOVALS(9)
-  real    :: BIGDBH,TOTBA,CAREA,ALGSLP,PRCL,ADD,DCYMLT
+  real    :: BIGDBH,TOTBA,CAREA,PRCL,ADD,DCYMLT
 
   !     SPECIES LIST FOR CENTRAL IDAHO VARIANT.
 

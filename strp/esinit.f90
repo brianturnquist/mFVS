@@ -3,6 +3,7 @@
 !===================!
 ! STRP $Id$
 subroutine ESINIT
+  use MYOPEN_MOD, only: MYOPEN
   use VARCFG_MOD, only: CFG_MAXSP
   use ESRANN_MOD, only: ESRNSD
   implicit none

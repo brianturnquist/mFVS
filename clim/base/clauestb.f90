@@ -3,6 +3,9 @@
 !==========================!
 ! CLIM-BASE $Id$
 subroutine CLAUESTB
+  use DBSCLSUM_MOD, only: DBSCLSUM
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -17,7 +20,7 @@ subroutine CLAUESTB
   include 'METRIC.f90'
 
   ! Variables
-  real    :: ALGSLP,TMAXTRS,XX,XMAX,PRMS(6),THISYR,PTREES,TTOADD,SPBA(MAXSP),SPTPA(MAXSP),SPIMP(MAXSP)
+  real    :: TMAXTRS,XX,XMAX,PRMS(6),THISYR,PTREES,TTOADD,SPBA(MAXSP),SPTPA(MAXSP),SPIMP(MAXSP)
   integer :: I,I1,I2,ISPINDX(MAXSP),NSPEC,KODE,JOUT
   logical :: DEBUG
 
@@ -269,6 +272,7 @@ subroutine CLAUESTB
 end
 
 subroutine CLSPVIAB(ISP,VIA,IRC)
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -286,7 +290,7 @@ subroutine CLSPVIAB(ISP,VIA,IRC)
   include 'PLOT.f90'
 
   ! Variables
-  real    :: ALGSLP,THISYR,VIA
+  real    :: THISYR,VIA
   integer :: ISP,IRC
 
   if (ISP.le.0.or. ISP.gt.CFG_MAXSP) then

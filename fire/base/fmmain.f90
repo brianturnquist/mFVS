@@ -3,6 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMMAIN
+  use EVTSTV_MOD, only: EVSET4, EVTSTV
   implicit none
 
   !     THIS ROUTINE IS THE 'MAIN' FIRE ROUTINE. IT LOOPS OVER

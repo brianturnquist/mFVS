@@ -2,17 +2,13 @@
 !   Convert strings to uppercase   !
 !==================================!
 ! BASE $Id$
-subroutine UPCASE (C)
+! External compatibility wrapper for UPCASE_MOD's UPCASE (MOD10a). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+subroutine UPCASE(C)
+  use UPCASE_MOD, only: UPCASE_CHECKED => UPCASE
   implicit none
-
-  ! Variables
-  integer :: IP
   character(len=1) :: C
-  character(len=26) :: UPPER
-  character(len=26) :: LOWER
-  data UPPER /'ABCDEFGHIJKLMNOPQRSTUVWXYZ'/
-  data LOWER /'abcdefghijklmnopqrstuvwxyz'/
-  IP = INDEX(LOWER,C)
-  if (IP.gt.0) C = UPPER(IP:IP)
+  call UPCASE_CHECKED(C)
   return
 end subroutine UPCASE

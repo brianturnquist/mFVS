@@ -3,6 +3,7 @@
 !======================!
 ! FIRE-IE $Id$
 subroutine FMCFMD (IYR, FMD)
+  use ALGSLP_MOD, only: ALGSLP
   implicit none
 
   !     SINGLE-STAND VERSION
@@ -44,7 +45,7 @@ subroutine FMCFMD (IYR, FMD)
   integer :: IPTR(ICLSS),ITYP(ICLSS)
   integer :: I,J,IDRY
 
-  real    :: X(2),Y(2),ALGSLP,WT1(2)
+  real    :: X(2),Y(2),WT1(2)
   real    :: XPTS(ICLSS,2),EQWT(ICLSS),AFWT
   logical :: DEBUG
 

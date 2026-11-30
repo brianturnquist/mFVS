@@ -9,9 +9,11 @@ references in [FOUND_BUGS.md](FOUND_BUGS.md), the inventory and commit messages
 still resolve. Where the two plans covered the same code, the tasks are now one
 combined task. The original tasks in Phases 1 and 3–5 are complete. MOD06a
 tracks remaining build qualification. In Phase 6, MOD08 completed the ENTRY
-review and callback migration, and MOD09 established the checked API
-boundaries. The next task is MOD10. Phase 2 records the Stage A decisions,
-including retirement of the 24 separate builds.
+review and callback migration, MOD09 established the checked API
+boundaries, and MOD10 and MOD11 moved the leaf helpers and the input,
+expression, report and database procedures into modules. The next task is
+MOD12 + SP10. Phase 2 records the Stage A decisions, including retirement of
+the 24 separate builds.
 
 ## Objectives
 
@@ -208,6 +210,8 @@ reaches them.
 | Poisoned-storage runs (SP06 on), SP11 | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in `fire/ls/fmvinit.f90`; `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, best with SP11's fire batch or as its own change. |
 | SP05–SP07, SP15 | 53, 56, 63 | Undefined values that depend on memory layout. None reaches standard outputs, but debug output and direct NVEL checks can change. Repeat runs before calling a difference a regression. |
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
+| ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
+| IEDiag deck (MOD11) | 76 | After the fatal FVS39, ALGEXP reads the closed keyword file; IEDiag's `fort.15` and `fort.16` record that. Fixing it changes those outputs, so make it a separate change. |
 | MOD11 (EVTACT), SP10/SP12 (ON's VARVOL), MOD14 (EXBM) | 74, 75, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
 | MOD19 | 66 | Settle transaction failure behavior before migrating database resource state. |
@@ -1177,20 +1181,179 @@ several native implementations against the same configuration.
     check uses the existing symbols directly. The full R clients require
     the rFVS and RSQLite packages, which are absent here.
 
-- [ ] **MOD10 — Migrate low-dependency shared helpers.**
+- [x] **MOD10 — Migrate low-dependency shared helpers.**
   Depends on MOD07 and MOD08–MOD09 where applicable. Start with utilities and
   small computational helpers identified by the inventory. Reuse existing
   modules instead of introducing competing definitions or broad utility
   modules. Acceptance for each batch: all selected callers are updated, local
   state lifetime is unchanged, dependencies remain acyclic and output matches.
 
-- [ ] **MOD11 — Migrate input, reporting and database procedures.**
+  Batches, expanded 30 November 2026. The inventory's helper family held
+  ISTFNB (MOD07's pilot), ISTLNB, ALGSLP and ALGEXP. ALGEXP reads
+  expressions from the keyword file and reports through ERRGRO, so it moved
+  with MOD11a. MOD10 added the other leaf procedures that MOD11 calls or that
+  have the same shape: linked by all 24 variants, with no COMMON, include or
+  ENTRY and no callee outside the batch.
+  - **MOD10a**, text, keyword-table and file helpers: ISTLNB, UPCASE, UPKEY,
+    UNBLNK, CH2NUM, LB1MEM, FNDKEY, GRDTIM, MYOPEN and REVISE. Done.
+  - **MOD10b**, interpolation, statistics, sort and search helpers: ALGSLP,
+    PCTILE, MEANSD, CMRANG, COVOLP, RDPSRT, IAPSRT, IQRSRT, OPSORT, OPBISR,
+    CH4SRT and CH4BSR. Done.
+
+  Leaf procedures of other families stay with them (RCDSET, the
+  stand-visualization geometry helpers, SSTGHTPA, and the equation helpers
+  DGFJUN, DGFCOA, DGFCOB and RXDIBS); the
+  [inventory](MODULE_INVENTORY.md#mod10-and-mod11-whole-file-module-moves)
+  lists them.
+
+  Result, 30 November 2026 (macOS arm64, GNU Fortran 15.2.0). Each of the
+  22 files moved whole into `<name>_mod.f90` as module `<NAME>_MOD`, one
+  module per file, by the method recorded in the inventory; its legacy file
+  keeps one forwarding wrapper. Callers import what they use: 68 scopes in
+  65 files for MOD10a and 112 scopes in 107 files for MOD10b, and 68
+  declaration lines lost their ISTLNB, ALGSLP or CMRANG. Local state is
+  unchanged: UPCASE's DATA tables stay procedure locals and no helper has
+  SAVE. The only import between the new modules is UPKEY's of UPCASE, so the
+  graph is acyclic. MOD09's boundary interfaces for UPCASE and RDPSRT are
+  gone; the API sources import the modules.
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `d61b2400` after each batch, restart files
+    included.
+  - New `tests/parity/check_module_moves.py` passes: every changed source
+    differs from `d61b2400` only by the moves, imports, removed declarations
+    and the reviewed API edits, and every wrapper only forwards. Planted
+    changes to a module body, a caller, a wrapper's argument order and
+    declarations, and an import of a name the module does not own are
+    reported. Its compiler controls (44 probes for MOD10) reject a call with
+    one argument too many and a call with every argument of the wrong type
+    through each module, while both compile against the legacy external.
+  - `check_istfnb_pilot.py` (IE, BC, ON) passes with the current build
+    compiling ISTLNB_MOD and a REVISE_MOD stub; the inventory tests pass,
+    with a new test that every caller of a moved name imports it.
+
+  Coverage limits: no `intent` was added, so the compiler checks type, kind,
+  rank, argument count and character length but not argument mutation.
+  Screen output that the suite does not compare is covered only by the
+  pilot's SUMHED check and the move check's proof that no statement changed.
+
+- [x] **MOD11 — Migrate input, reporting and database procedures.**
   Depends on the needed MOD10 batches. Cover keyword readers, initialization
   helpers, reports, SQLite bindings and database input/output in small
   groups. Preserve fixed field widths, units, error handling, transaction
   ownership and argument mutations. Acceptance: real keyword/database paths
   and relevant diagnostic paths exercise the checked calls, with identical
   report content and SQLite schemas and typed rows.
+
+  Batches, expanded 30 November 2026, leaf-first over the family's call
+  graph, which has no cycles:
+  - **MOD11a**, expression reader, compiler and evaluator: ALGEXP, ALGPTG,
+    ALGSPP, ALGKEY, ALGCMP and ALGEVL. Done.
+  - **MOD11b**, event monitor: EVKEY, EVMKV, EVLDX, EVAGE, EVALNK, EVPOST,
+    EVPRED with FISHER, EVCOMP, EVIF, EVUSRV, EVTSTV with EVSET4, EVUST4
+    and EVGET4, and EVMON. Done.
+  - **MOD11c**, keyword and tree input, statistics and the summary header:
+    KEYDMP, KEYRDR with KEYFN, KEYOPN, INTREE, STATS (with its internal
+    PTSTAT) and SUMHED. Done.
+  - **MOD11d**, database connection, case, command input and restart:
+    DBSCLOSE, DBSOPEN, UUIDGEN, DBSCASE with DBSVKFN and DBSWW2,
+    REMOVEQUOTES, DBSPRS, DBSPRSSQL, DBSEXECSQL, DBSERROR, DBSINIT with
+    DBSACTV, DBSIN with DBSKEY and DBSWW, DBSIN_GETCMD, DBSEVM,
+    DBSREFERENCE, and DBSPPGET/DBSCHGET and DBSPPPUT/DBSCHPUT. Done.
+  - **MOD11e**, fire and fuels writers: DBSFMBURN, DBSFMCANPR, DBSFMCRPT,
+    DBSFMDSNAG, DBSFMDWCOV, DBSFMDWVOL, DBSFMFUEL, DBSFMHRPT, DBSFMLINK,
+    DBSFMMORT, DBSFMSSNAG, DBSFUELS and DBSFMPFC. Done.
+  - **MOD11f**, tree, stand and calibration writers: DBS_FIAVBC_BINDTREE,
+    DBS_FIAVBC_ATRTLS, DBS_FIAVBC_CUTLST, DBS_FIAVBC_TRLS, DBSATRTLS,
+    DBSCUTS, DBSTRLS, DBSCALIB, DBSSTATS, DBSSTRCLASS, DBSCMPU with
+    INSERTCMPU, and DBSCARBBIOSUMRY. Done.
+  - **MOD11g**, extension writers and database readers: DBSCLSUM, the three
+    DBSECHARV routines, DBSECSUM with GETDBSECONSTATUS, DBSMIS1–3, DBSRD1–3,
+    DBSSPRT, DBSTALLY, DBSSITEPREP, DBSPLOTHAB, DBSINGROW and DBSTREESIN.
+    Done.
+
+  Not moved: the eight SP10 metric twins in the family (INITRE, DISPLY,
+  FVSSTD, SUMOUT, DBSSUMRY/DBSSUMRY2, DBSFMPF, DBSSTANDIN), which SP10
+  renames and dispatches; EVTACT (bug 74); and the BLOCK DATA units KEYWDS
+  and DBSBLKD. The seven MOD11 modules that already existed needed no change.
+
+  Result, 30 November 2026 (macOS arm64, GNU Fortran 15.2.0). The 74 files
+  moved by MOD10's method into 74 modules; their 96 procedures and ENTRY
+  points keep forwarding wrappers. Six of the family's seven ENTRY groups
+  (KEYRDR, EVPRED, EVTSTV, DBSCASE, DBSIN and DBSECSUM) moved intact, with
+  their shared locals and DBSIN's saved TABLEME. Importing scopes per batch:
+  10, 23, 34, 69, 11, 12 and 13 (MOD11a–g), including the SP10 twins,
+  EVTACT and the fire, extension and API callers. MOD09's DBSCLOSE
+  boundary interface gave way to DBSCLOSE_MOD, which `fvsSetMemoryTables`
+  imports. Field widths, units, error handling, transaction calls and
+  argument mutations are unchanged because every body is: the move check
+  shows that no statement outside the imports and declarations changed.
+
+  The checked interfaces rejected one call: the two U.S. ESUCKR copies pass
+  DBSSPRT a two-character species label that it declares and reads as three
+  characters (new **bug 77**; no species code makes the overread matter).
+  Following rule 4, those two callers stay on DBSSPRT's legacy external and
+  the inventory test lists them as deferred; BC and ON's copy, whose label
+  has three characters, imports the module.
+
+  New deck `tests/FVSie/IEDiag.key` covers MOD11's diagnostic paths that no
+  other deck reached: a COMMENT block, invalid keywords inside and outside
+  the DataBase block, OPEN with bad fields and missing files (FVS04, FVS31),
+  COMPUTE comments, continuation, a shortened name, a malformed expression
+  and a reserved name (FVS12, FVS15), many expression functions, malformed
+  and continued IF expressions, SQLOUT/SQLIN statements that cannot be
+  prepared, the FVS_Error table, the FIAVBC summary, tree, cut and
+  after-treatment tables with their missing-code warnings (FVS43, FVS44),
+  and a fatal COMPUTE name (FVS39). Its trees come from `FVS_Data.db`: read
+  from a tree file, two dead trees' FIAVBC decay codes differ from original
+  F77 because of bug 12's repair, which the original comparison's
+  tree-file allowance does not cover. Writing the deck found
+  **bug 76**: after FVS39, ALGEXP reads the keyword file that the error
+  already closed, leaving stray `fort.15` and `fort.16` files. Both suite
+  references produce them too, and the deck records them as outputs.
+
+  Verification:
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `d61b2400` after each batch, restart files
+    included; IE's 57 files include IEDiag's outputs from MOD11e on. All 22
+    U.S. variants also match original F77, with BC and ON's documented
+    keyword-input differences.
+  - `check_module_moves.py` passes for all nine MOD10/MOD11 batches: 96
+    modules, 202 other changed sources with only imports, removed
+    declarations and the reviewed API edits, and 224 compiler probes (180
+    for MOD11).
+  - A gcov build of IE run on IE's decks reached every MOD11 procedure IE
+    links except DBSACTV, DBSWW and DBSWW2 (no internal callers), EVPRED's
+    host entry, EVGET4, UUIDGEN's LCG fallback (used only without
+    `/dev/urandom`) and EVTACT's ALSOTRY entry (bug 74). IEDiag then added
+    the FIAVBC writers and DBSCARBBIOSUMRY, which no deck had reached.
+  - `check_db_transactions.py` passes 6/6 with DBSREFERENCE and DBSFMCANPR
+    in their modules (DBSCASE's stub is now also built as DBSCASE_MOD).
+    `check_focused_bugs.py` passes with EVLDX and the FIA writers rebuilt
+    from their modules under its bounds and NaN checks.
+  - `check_api_boundary.py` passes for IE (tree, limits, cut stub,
+    stop/restart) and BC/ON (first-call species), and the memory-table
+    client matches the SQLite file output. All 24 libraries keep every
+    symbol they exported at `d61b2400`, with its kind, and add 109–118
+    module-procedure symbols each.
+  - Make: a no-op rebuild compiles nothing; an implementation-only edit to
+    KEYRDR_MOD recompiles only it; an interface edit to DBSFMLINK_MOD
+    recompiles the module and exactly its two IE importers.
+  - CMake 4.4.3 (the Darwin flags of MOD09) builds IE with the modules
+    ahead of their consumers, and its program reproduces all 56 generated
+    IE outputs of the Make program.
+  - `check_istfnb_pilot.py` (24/24 and control), `check_rng_callbacks.py`,
+    the 14 inventory tests, `check_build_support.py`,
+    `check_canadian_repairs.py`, `check_nvel_parsing.py --component natcrs`,
+    `check_poison_storage.py`, `test_corrected_reference.py` and
+    `test_suite_status.py` pass. `git diff --check` reports only the CR
+    endings of the lines changed in the CRLF IE test makefile.
+
+  Coverage limits: no `intent` was added, so argument mutation is not
+  checked. Coverage was measured for IE only; the other variants' decks
+  were compared but not measured. EVTACT (bug 74) and the SP10 twins still
+  call through implicit interfaces where they are callees. The SQLite
+  `fsql3_*` C calls remain implicit foreign calls for MOD19. Windows and
+  Linux were not run (MOD06a).
 
 - [ ] **MOD12 + SP10 — Move the variant equation families into modules behind
   per-family dispatchers.**

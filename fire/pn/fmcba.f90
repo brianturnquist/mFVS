@@ -3,6 +3,8 @@
 !=====================!
 ! FIRE-PN $Id$
 subroutine FMCBA (IYR,ISWTCH)
+  use ALGSLP_MOD, only: ALGSLP
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -68,7 +70,7 @@ subroutine FMCBA (IYR,ISWTCH)
 
   integer :: IYR,KSP,I,ISZ,J,NPRM,IACTK,ISWTCH,JYR,IDC
   integer :: ICT(MAXSP),IFGS,IWET
-  real    :: BIGDBH,TOTBA,CAREA,ALGSLP,PRCL,ADD
+  real    :: BIGDBH,TOTBA,CAREA,PRCL,ADD
   integer :: PNWMC(75),PNWMD(75),TEMP,MOIST,K
   real    :: DKRADJ(3,3,3)
 

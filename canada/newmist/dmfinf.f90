@@ -3,6 +3,7 @@
 !=============================!
 ! CANADA-NEWMIST $Id$
 subroutine DMFINF (Ptr, Index)
+  use OPSORT_MOD, only: OPSORT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 

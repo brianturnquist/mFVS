@@ -3,6 +3,7 @@
 !=================!
 ! RD $Id$
 subroutine RDBOUT
+  use DBSRD_MOD, only: DBSRD3
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

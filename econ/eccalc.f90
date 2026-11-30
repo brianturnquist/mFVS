@@ -3,6 +3,7 @@
 !===================!
 ! ECON $Id$
 subroutine ECCALC(IY, ICYC, JSP, MGMID, NPLT, ITITLE)
+  use EVTSTV_MOD, only: EVSET4, EVUST4
 
   ! Author Fred Martin, WA DNR,
   ! Calculates costs & revenues associated with the FVS/ECON extension.
@@ -336,6 +337,8 @@ subroutine valueHarvest()
 
   !    Accumulate costs and revenues, compute ECON measures, and output results
 subroutine calcEcon()
+  use DBSECHARV_MOD, only: DBSECHARV_CLOSE, DBSECHARV_INSERT, DBSECHARV_OPEN
+  use DBSECSUM_MOD, only: DBSECSUM, GETDBSECONSTATUS
   implicit none
 
   ! Variables

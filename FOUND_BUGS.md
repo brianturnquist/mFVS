@@ -2406,3 +2406,60 @@ selects 5.
 not receive; GVRVOL ignores both, so results cannot change. Make it with
 the batch that renames ON's volume entries (SP10/SP12), as a separate
 correctness change.
+
+## 76. After an invalid COMPUTE name, ALGEXP keeps reading the closed keyword file
+
+**Variants:** all 24.
+
+**Location:** `base/algexp_mod.f90` (moved from `base/algexp.f90` by MOD11a),
+label 310: `call ERRGRO (.false.,39)` followed by `goto 1`.
+
+**Status:** found 30 November 2026 while writing MOD11's diagnostic deck
+`tests/FVSie/IEDiag.key`. Present in the pinned original F77
+(`base/algexp.f`: `310 CONTINUE`, `CALL ERRGRO (.FALSE.,39)`, `GOTO 1`).
+Unfixed.
+
+`ERRGRO(.false.,...)` passes the error code to `fvsSetRtnCode`, which closes
+every file once the code is nonzero (`CMDLINE_MOD`). ALGEXP then goes back
+to read the next expression record from the keyword unit it no longer has.
+gfortran reopens the unit under its default name, creating an empty
+`fort.15` in the working directory, reaches its end at once, and ALGEXP's
+end-of-file branch calls `ERRGRO(.false.,2)`. That FVS02 message ("NO
+"STOP" RECORD IN KEYWORD FILE") goes to the closed output unit, creating
+`fort.16`. The projection has already stopped, so no result changes; the
+run leaves two stray files and a misleading FVS02 message outside the
+output file. A coverage build confirms that ALGEXP's end-of-file branch is
+the only `ERRGRO(.false.,2)` reached. IEDiag's second stand reproduces it
+(`STOP 30`) in the working tree and in both suite references.
+
+**Suggested fix:** after `ERRGRO(.false.,39)`, call `fvsGetRtnCode` and
+return when the code is nonzero, as the end-of-file branch already does.
+That removes `fort.15`, `fort.16` and the stray FVS02 line from IEDiag's
+outputs, so it is a separate change.
+
+## 77. ESUCKR passes DBSSPRT a two-character species label it reads as three
+
+**Variants:** the 22 U.S. variants (`estb/esuckr.f90` and `strp/esuckr.f90`).
+BC and ON use `metric/strp/esuckr.f90`, whose label is already three
+characters.
+
+**Location:** ESUCKR declares `character(len=2) :: CLABEL` and calls
+`DBSSPRT(CLABEL,...)` for each sprouting species. DBSSPRT
+(`dbsqlite/dbssprt_mod.f90` since MOD11g) declares `character(len=3) :: CSP`
+and tests `CSP .eq. "ALL"`, which reads one byte past the caller's label.
+
+**Status:** found 30 November 2026 when MOD11g gave DBSSPRT a checked
+interface: gfortran warns "Character length of actual argument shorter than
+of dummy argument 'csp' (2/3)" in the 22 U.S. builds. Present in the pinned
+original F77 (`estb/esuckr.f` and `strp/esuckr.f`: `CHARACTER CLABEL*2`;
+`dbsqlite/dbssprt.f`: `CHARACTER*3 CSP`). Unfixed.
+
+The undefined byte only matters if the first two characters are `AL`; no
+variant defines a species code starting with `AL`, so the test is always
+false and the sprout rows are unaffected. The call is still invalid
+Fortran, so MOD11g leaves the two U.S. ESUCKR copies on DBSSPRT's legacy
+external, which does not check it; the BC/ON copy imports DBSSPRT_MOD.
+
+**Suggested fix:** declare `CLABEL` with length 3, as the metric copy does,
+and have the two U.S. copies import DBSSPRT_MOD. The written species codes
+cannot change, so the suite should still match; make it a separate change.

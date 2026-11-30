@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVESTB (I1)
+  use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
   use SVRANN_MOD, only: SVRANN
   implicit none

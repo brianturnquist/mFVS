@@ -3,6 +3,7 @@
 !===================================!
 ! BASE $Id$
 subroutine OPCSET (ICYC)
+  use IAPSRT_MOD, only: IAPSRT
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

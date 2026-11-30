@@ -4,6 +4,9 @@
 ! BASE $Id$
 subroutine OPNEWC (KODE,JOSTND,IREAD,IDT,IACTK,KEYWRD,KARD, &
      & IPRMPT,IRECNT,ICYC)
+  use ALGCMP_MOD, only: ALGCMP
+  use ISTLNB_MOD, only: ISTLNB
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JULY 1988 - MOSCOW
@@ -29,7 +32,7 @@ subroutine OPNEWC (KODE,JOSTND,IREAD,IDT,IACTK,KEYWRD,KARD, &
 
   ! Variables
   integer :: ICYC,IRECNT,IPRMPT,IACTK,IDT,IREAD,JOSTND,KODE,ICEX
-  integer :: J,K,I,IAMP,ISTLNB,IRC,IRTNCD
+  integer :: J,K,I,IAMP,IRC,IRTNCD
   character(len=80) :: RECORD
   equivalence (RECORD,WKSTR3)
   character(len=10) :: KARD(12)

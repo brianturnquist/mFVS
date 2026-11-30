@@ -3,6 +3,7 @@
 !=========================!
 ! FIRE-BASE $Id$
 subroutine FMUSRFM (IYR, FMD)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !     PROCESSES THE FUELMODL KEYWORD AND THE FUELTRET KEYWORD.

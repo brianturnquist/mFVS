@@ -3,6 +3,7 @@
 !=============================!
 ! CANADA-NEWMIST $Id$
 subroutine DMCYCL
+  use ALGSLP_MOD, only: ALGSLP
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -162,7 +163,6 @@ subroutine DMCYCL
   real    :: BCSUPP(MAXSP,ACTIVE,MXHT,MAXBC)
   real    :: PRM(3),ATTEN(MXHT)
 
-  real    :: ALGSLP
 
   data Spin   /  30/
   data MYACTS /2010/ ! Bio-control scheduling code

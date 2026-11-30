@@ -4,6 +4,7 @@
 ! BASE $Id$
   ! Variables
 logical function LBMEMR (LENMEM,MEM,LENSET,SET)
+  use LB1MEM_MOD, only: LB1MEM
   implicit none
 
   !     TRUE IF MEM IS A MEMBER OF SET, FALSE OTHERWISE.

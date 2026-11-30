@@ -3,6 +3,7 @@
 !===================================!
 ! BASE $Id$
 subroutine OPEVAL (IREFN,IRC)
+  use ALGEVL_MOD, only: ALGEVL
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JULY 1988 - MOSCOW

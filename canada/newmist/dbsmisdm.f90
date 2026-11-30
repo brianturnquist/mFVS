@@ -7,6 +7,7 @@
 
 
 subroutine DBSMIS5(IYEAR,KODE)
+  use DBSCASE_MOD, only: DBSCASE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

@@ -3,6 +3,10 @@
 !============================!
 ! BASE $Id$
 subroutine COMPRS (NCLAS,PN1)
+  use CMRANG_MOD, only: CMRANG
+  use IQRSRT_MOD, only: IQRSRT
+  use MEANSD_MOD, only: MEANSD
+  use RDPSRT_MOD, only: RDPSRT
   use RANN_MOD, only: RANN
   implicit none
 
@@ -70,7 +74,7 @@ subroutine COMPRS (NCLAS,PN1)
   real    :: XBAR,SSWC,TSSWC,PRANG,XSMAL,XRANG,X1,X2,DGI,DBHI,TERM1
   integer :: LN,I1,I2,ISIG,NCLS2,NCLS1,LEN2,LEN3,NCLAS,NRANK1,I,IJ
   integer :: IOBSRV,JOBSRV,J,JK,K,IZERS,LEN,NRANK,LEN1
-  real    :: PN1,ALGTOL,RNGMIN,TTPRB,TTWK2,HTI,XICRI,X,CMRANG
+  real    :: PN1,ALGTOL,RNGMIN,TTPRB,TTWK2,HTI,XICRI,X
   real    :: HT2TDBFI,HT2TDCFI,XNR,XIT,TXP,XP,DIV
 
   real    :: CULLI

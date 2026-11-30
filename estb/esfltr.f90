@@ -3,6 +3,7 @@
 !===================!
 ! ESTB $Id$
 subroutine ESFLTR
+  use IAPSRT_MOD, only: IAPSRT
   use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXPLT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none

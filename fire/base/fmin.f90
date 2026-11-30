@@ -2,6 +2,8 @@
 !   fire/base : fmin   !
 !======================!
 subroutine FMIN (ICALL,NSP,LKECHO)
+  use KEYDMP_MOD, only: KEYDMP
+  use FNDKEY_MOD, only: FNDKEY
   use FMDWDREQ_MOD, only: FMDWDREQ
   use FMDWCVREQ_MOD, only: FMDWCVREQ
   use FMFUELREQ_MOD, only: FMFUELREQ
@@ -1244,6 +1246,9 @@ end
 
 subroutine FMKEYRDR (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK,&
      &ARRAY,IRECNT,KODE,KARD,LFLAG,NVALS)
+  use ISTLNB_MOD, only: ISTLNB
+  use UPCASE_MOD, only: UPCASE
+  use UPKEY_MOD, only: UPKEY
   implicit none
 
   !  **FMKEYRDR DATE OF LAST REVISION:  10/20/09
@@ -1279,7 +1284,7 @@ subroutine FMKEYRDR (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK,&
   character(len=8) :: KEYWRD
   character(len=8) :: TMP
   logical :: LDEBUG,LNOTBK(NVALS),LCOM,LFLAG
-  integer :: IOUT,IRECNT,INUNIT,KODE,NF,IP,I,J,K,ISTLNB
+  integer :: IOUT,IRECNT,INUNIT,KODE,NF,IP,I,J,K
   real    :: ARRAY(NVALS)
 
   !  READ KEYWORD AND LOCATE BLANK PARAMETER FIELDS.

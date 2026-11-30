@@ -26,8 +26,11 @@ ROOT = Path(__file__).resolve().parents[2]
 CASES = {"bc": ("constants", "summary"),
          "on": ("constants", "summary", "live", "natcrs"),
          "em": ("regent",), "ie": ("constants", "fia")}
+# MOD11 moved EVLDX and the two FIA writers into modules; their bodies are
+# rebuilt with the checks through the module files.
 REPAIRED = {"evldx.f90", "vols.f90", "fmsvol.f90", "varvol.f90", "regent.f90",
-            "dbssumry.f90", "dbs_fiavbc_cutlst.f90", "dbs_fiavbc_atrtls.f90"}
+            "dbssumry.f90", "dbs_fiavbc_cutlst.f90", "dbs_fiavbc_atrtls.f90",
+            "evldx_mod.f90", "dbs_fiavbc_cutlst_mod.f90", "dbs_fiavbc_atrtls_mod.f90"}
 FLAGS = ["-g", "-fcheck=all", "-finit-real=snan", "-fbacktrace",
          "-ffpe-trap=invalid,zero,underflow,overflow"]
 

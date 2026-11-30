@@ -4,6 +4,7 @@
 ! CLIM-BC $Id$
   ! Variables
 real function CLCWD(Q10,REF)
+  use ALGSLP_MOD, only: ALGSLP
   implicit none
 
   !     CLIMATE EXTENSION -- COMPUTES MAT_BASED DECAY MODIFIER BASED ON HABITAT
@@ -24,7 +25,7 @@ real function CLCWD(Q10,REF)
 
   logical :: DEBUG,LOK
   real    :: X,Q10,REF,MULT
-  real    :: THISYR,ALGSLP,MAT_NOW
+  real    :: THISYR,MAT_NOW
 
   call DBCHK (DEBUG,'CLCWD',5,ICYC)
 

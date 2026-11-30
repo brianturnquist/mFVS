@@ -3,6 +3,7 @@
 !=======================================!
 ! CANADA-BC $Id$
 subroutine HABTYP (KARD2,ARRAY2)
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   !     TRANSLATES BEC STRINGS INTO VARIOUS USEFUL FORMATS;

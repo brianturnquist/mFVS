@@ -3,6 +3,7 @@
 !=====================!
 ! BASE $Id$
 subroutine LBSTRD (IREAD,LENSET,SET,IRECNT,RECORD,KODE,WRK1,WRK2)
+  use ISTLNB_MOD, only: ISTLNB
   implicit none
 
   !     READ RECORDS FORM IREAD AND FORM A SET IN STRING SET WITH
@@ -39,7 +40,7 @@ subroutine LBSTRD (IREAD,LENSET,SET,IRECNT,RECORD,KODE,WRK1,WRK2)
   character(len=250) :: WRK2
   character(len=*) :: RECORD
   integer :: KODE,IRECNT,LENSET,IREAD,IRPS,KGET,LNWRK1,LNWRK2,KINT
-  integer :: I,ISTLNB
+  integer :: I
 
   !     INITIALIZE RETURN CODE, LENSET, AND SET.
 

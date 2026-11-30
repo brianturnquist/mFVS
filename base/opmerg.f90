@@ -3,6 +3,7 @@
 !==========================!
 ! BASE $Id$
 subroutine OPMERG (NMYA,MYACTS,NTODO)
+  use OPSORT_MOD, only: OPSORT
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

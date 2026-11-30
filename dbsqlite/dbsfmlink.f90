@@ -2,20 +2,13 @@
 !   dbsqlite : dbsfmlink   !
 !==========================!
 ! DBSQLITE $Id$
+! External compatibility wrapper for DBSFMLINK_MOD's DBSFMLINK (MOD11e). It
+! keeps the legacy external symbol and argument types for API clients and any
+! caller not yet using the module.
 subroutine DBSFMLINK(I)
+  use DBSFMLINK_MOD, only: DBSFMLINK_CHECKED => DBSFMLINK
   implicit none
-
-  !     PURPOSE: TO PASS SOME INFORMATION FROM FFE TO THE DATABASE
-  !              EXTENSION, WITHOUT INCLUDING DBSCOM.F77 IN FFE SUBROUTINES.
-  !              THIS SEEMS NECESSARY IN ORDER TO COMPILE FFE FOR BOTH PC AND UNIX.
-  !     AUTH: S. REBAIN -- FMSC -- JUNE 2006
-
-  ! Common blocks
-  include 'DBSCOM.f90'
-
-  ! Variables
   integer :: I
-
-  ICANPR = I
-
-end
+  call DBSFMLINK_CHECKED(I)
+  return
+end subroutine DBSFMLINK

@@ -3,6 +3,8 @@
 !======================!
 ! CANADA-ON $Id$
 subroutine VOLS
+  use ALGSLP_MOD, only: ALGSLP
+  use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
@@ -57,7 +59,7 @@ subroutine VOLS
   real    :: SPCCC(MAXSP,3),SPCAC(MAXSP,3),SPCBV(MAXSP,3),SPCMC(MAXSP,3)
   real    :: DBHCLS(9)
   integer :: I,J,IPASS,ILOW,IHI,ISPC,IT,IM,ICDF,IBDF
-  real    :: P,D,H,BARK,BRATIO,D2H,VN,VM,VMAX,BBFV,TEMCFI,TEMVOL,ALGSLP
+  real    :: P,D,H,BARK,BRATIO,D2H,VN,VM,VMAX,BBFV,TEMCFI,TEMVOL
   real    :: VOLCOR,PULPV,SCF
   logical :: TKILL,LCONE,BTKFLG,CTKFLG
 

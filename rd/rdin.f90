@@ -3,6 +3,10 @@
 !===============!
 ! RD $Id$
 subroutine RDIN(PASKEY,ARRAY,LNOTBK,LKECHO)
+  use KEYOPN_MOD, only: KEYOPN
+  use KEYRDR_MOD, only: KEYRDR
+  use FNDKEY_MOD, only: FNDKEY
+  use UPCASE_MOD, only: UPCASE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 

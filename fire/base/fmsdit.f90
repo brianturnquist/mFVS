@@ -3,6 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMSDIT
+  use EVTSTV_MOD, only: EVSET4, EVUST4
   use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 

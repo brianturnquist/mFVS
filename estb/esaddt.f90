@@ -3,6 +3,7 @@
 !===================!
 ! ESTB $Id$
 subroutine ESADDT(ICALL)
+  use MYOPEN_MOD, only: MYOPEN
   use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
 

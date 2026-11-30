@@ -3,6 +3,8 @@
 !=========================!
 ! FIRE-VBASE $Id$
 subroutine FMPOFL (IYR, FMD, LNMOUT)
+  use EVTSTV_MOD, only: EVSET4
+  use ALGSLP_MOD, only: ALGSLP
   use FMPOTCOND_MOD, only: FMPOTCOND
   implicit none
 
@@ -54,7 +56,7 @@ subroutine FMPOFL (IYR, FMD, LNMOUT)
   data SWIND /20, 10, 5, 0/
 
   integer :: IYR,IK,JPOTFL,I,IDPL,DBSKODE,K
-  real    :: WMULT,ALGSLP,BYRAM,CRTFLM,FINTEN,FLB,FLT
+  real    :: WMULT,BYRAM,CRTFLM,FINTEN,FLB,FLT
   real    :: SFWT(MXFMOD)
   integer :: SFMOD(MXFMOD),SNFMODS
 
@@ -415,6 +417,7 @@ subroutine FMPOFL (IYR, FMD, LNMOUT)
 end
 
 subroutine FMPOFL_FMPTRH(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
+  use RDPSRT_MOD, only: RDPSRT
   use RANN_MOD, only: RANN, RANNGET, RANNPUT
   implicit none
 

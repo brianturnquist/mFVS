@@ -3,6 +3,7 @@
 !==============================!
 ! BASE $Id$
 subroutine PTGDECD(POINTNO,KARD,IFLAG)
+  use UPCASE_MOD, only: UPCASE
   implicit none
 
   !     DECODE THE POINT GROUP NAME CODE

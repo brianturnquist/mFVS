@@ -11,6 +11,7 @@ contains
 
   subroutine FMSRECORD(IYR,YRLAST,TOTDBH,TOTHTH,TOTHTS,&
        &TOTVLH,TOTVLS,TOTDH,TOTDS)
+    use DBSFMDSNAG_MOD, only: DBSFMDSNAG
     implicit none
 
     include 'PRGPRM.f90'

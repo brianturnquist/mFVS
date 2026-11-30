@@ -3,6 +3,11 @@
 !====================!
 ! VBASE $Id$
 subroutine PRTRLS (IWHO)
+  use DBSATRTLS_MOD, only: DBSATRTLS
+  use DBSCUTS_MOD, only: DBSCUTS
+  use DBSTRLS_MOD, only: DBSTRLS
+  use GRDTIM_MOD, only: GRDTIM
+  use REVISE_MOD, only: REVISE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 

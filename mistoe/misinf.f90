@@ -3,6 +3,7 @@
 !=====================!
 ! MISTOE $Id$
 subroutine MISINF
+  use RDPSRT_MOD, only: RDPSRT
 
   !  Purpose:
   !     This routine adds dwarf mistletoe infections to a proportion of

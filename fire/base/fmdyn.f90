@@ -3,6 +3,7 @@
 !=======================!
 ! FIRE-BASE $Id$
 subroutine FMDYN (SM,LG,ITYP,XPTS,EQWT,IPTR,ICLSS,LDYN,FMD)
+  use RDPSRT_MOD, only: RDPSRT
   implicit none
 
   !     CALLED FROM: FMCFMD

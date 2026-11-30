@@ -3,6 +3,7 @@
 !==================================!
 ! BASE $Id$
 subroutine DBSCAN (LDEBG,SUBIN,NC,ICYC)
+  use CH2NUM_MOD, only: CH2NUM
   implicit none
 
   ! Common blocks

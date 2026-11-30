@@ -3,6 +3,7 @@
 !==================================!
 ! BASE $Id$
 subroutine LBUNIN (LEN1,SET1,LEN2,SET2,LNUNIN,UNION,KODE)
+  use LB1MEM_MOD, only: LB1MEM
   implicit none
 
   !     SET UNION OPERATION
