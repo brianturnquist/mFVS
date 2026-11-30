@@ -2,7 +2,9 @@
 !   rd : rdblk1ci   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_CI
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -89,15 +91,15 @@ block data RDBLK1
   !.... The following IRTSPC is for the CI 19 species variant.
   !....              1   2   3   4   5   6   7   8   9   10  11  12  -- FVS index
   !....              WP  WL  DF  GF  WH  RC  LP  ES  AF  PP  WB  PY  -- FVS species
-  data IRTSPC(1:MAXSP_NATIVE) /1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 22, 38,&
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 22, 38,&
        !....              13  14  15  16  17  18  19                      -- FVS index
        !....              AS  WJ  MC  LM  CW  OS  OH                      -- FVS species
-       &19, 26, 40, 23, 24, 17, 18 /
+       &19, 26, 40, 23, 24, 17, 18]
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-end
+end subroutine RDBLK1_CI

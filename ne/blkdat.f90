@@ -2,7 +2,9 @@
 !   Initialize model coefficients and defaults   !
 !================================================!
 ! NE $Id$
-block data BLKDAT
+subroutine BLKDAT_NE
+  !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -24,32 +26,37 @@ block data BLKDAT
   include 'VARCOM.f90'
   include 'FVSSTDCM.f90'
 
-  ! Variables
-  integer :: I,J
-
   !  SPECIES SPECIFIC BARK RATIOS
 
-  data  BKRAT(1:MAXSP_NATIVE)/.9349,.9349,.956,4*.9324,.920,.920,.890,.964,&
-       &4*.950,2*.934,8*.964,.950,3*.920,3*.948,2*.948,&
-       &5*.900,.950,5*.900,3*.900,5*.900,.940,5*.910,4*.900,&
-       &3*.880,2*.900,2*.900,27*.900,11*.900/
+  BKRAT(1:MAXSP_NATIVE) = [real :: .9349,.9349,.956,spread(.9324,1,4),.920,.920,.890,.964,&
+       &spread(.950,1,4),spread(.934,1,2),spread(.964,1,8),.950,spread(.920,1,3),spread(.948,1,3),spread(.948,1,2),&
+       &spread(.900,1,5),.950,spread(.900,1,5),spread(.900,1,3),spread(.900,1,5),.940,spread(.910,1,5),spread(.900,1,4),&
+       &spread(.880,1,3),spread(.900,1,2),spread(.900,1,2),spread(.900,1,27),spread(.900,1,11)]
 
-  data COR2 /MAXSP*1./, HCOR2 /MAXSP*1./,RCOR2/MAXSP*1.0/
+  COR2 = 1.
+  HCOR2 = 1.
+  RCOR2 = 1.0
 
-  data TREFMT /&
-       &'(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
-       &2I1,F3.0)' /
+  TREFMT = '(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
+       &2I1,F3.0)'
 
-  data YR / 10.0 /, IRECNT/ 0 /,ICCODE/0/
+  YR = 10.0
+  IRECNT = 0
+  ICCODE = 0
 
-  data IREAD,ISTDAT,JOLIST,JOSTND,JOSUM,JOTREE/15,2,3,16,4,8 /
+  IREAD = 15
+  ISTDAT = 2
+  JOLIST = 3
+  JOSTND = 16
+  JOSUM = 4
+  JOTREE = 8
 
   !   COMMON STATEMENT FOR ESCOMN VARIABLE
 
   !   HHTMAX, IFORST, OCURHT, AND OCURNF HAVE ALL BEEN SET TO ONE
   !   VALUE FOR THE NE VARIANT.
 
-  data XMIN(1:MAXSP_NATIVE)/&
+  XMIN(1:MAXSP_NATIVE) = [real :: &
        &.33, .50, .25, .25, .25, .25, .25, .25, .33, .25,&
        &.42, .33, .33, .33, .33, .25, .25, .25, .33, .25,&
        &.25, .42, .25, .33, .25, 1.0, .25, .25, .42, .42,&
@@ -60,8 +67,8 @@ block data BLKDAT
        &.33, .25, .25, .25, .25, .25, .25, .33, .33, .25,&
        &.42, .42, .42, .33, .33, .33, .33, .58, .25, .58,&
        &1.0, .50, .33, .33, .33, .33, .33, .33, .33, .25,&
-       &1.0, .42, .42, .25, .25, .42, .33, .33/
-  data HHTMAX(1:MAXSP_NATIVE)/&
+       &1.0, .42, .42, .25, .25, .42, .33, .33]
+  HHTMAX(1:MAXSP_NATIVE) = [real :: &
        &20., 24., 18., 16., 18., 16., 16., 18., 20., 14.,&
        &14., 16., 16., 16., 16., 16., 16., 16., 14., 14.,&
        &16., 18., 12., 20., 16., 20., 16., 16., 18., 22.,&
@@ -72,29 +79,30 @@ block data BLKDAT
        &16., 12., 12., 12., 12., 12., 12., 18., 20., 12.,&
        &20., 20., 20., 20., 16., 16., 16., 24., 14., 24.,&
        &32., 18., 16., 16., 16., 16., 12., 10., 16., 18.,&
-       &30., 20., 20., 18., 16., 20., 20., 30./
-  data DBHMID/1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0/,&
-       &BNORML/3*1.0,1.046,1.093,1.139,1.186,1.232,&
+       &30., 20., 20., 18., 16., 20., 20., 30.]
+  DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
+  BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
-       &1.742,1.789/,IFORST/20*1/,&
-       &IFORCD/911,919,920,921,922,15*0/,&
-       &ISPSPE/20,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,&
+       &1.742,1.789]
+  IFORST = 1
+  IFORCD = [integer :: 911,919,920,921,922,spread(0,1,15)]
+  ISPSPE = [integer :: 20,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,&
        &43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,&
        &61,62,63,64,65,66,67,68,69,70,72,73,74,75,76,77,78,79,&
        &80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,&
-       &99,100,101,102,103,104,105,106,107,108/
+       &99,100,101,102,103,104,105,106,107,108]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
 
-  data ((OCURHT(I,J),I = 1,16),J = 1,MAXSP_NATIVE)/1728*1.0/
+  OCURHT(1:16,1:MAXSP_NATIVE) = 1.0
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
 
-  data ((OCURNF(I,J),I = 1,20),J = 1,MAXSP_NATIVE)/2160*1.0/
+  OCURNF(1:20,1:MAXSP_NATIVE) = 1.0
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  data JSP(1:MAXSP_NATIVE) /&
+  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
        &'BF ',   'TA ',   'WS ',   'RS ',   'NS ',   'BS ',   'PI ',&
        &'RN ',   'WP ',   'LP ',   'VP ',   'WC ',   'AW ',   'RC ',&
        &'JU ',   'EH ',   'HM ',   'OP ',   'JP ',   'SP ',   'TM ',&
@@ -110,9 +118,9 @@ block data BLKDAT
        &'BG ',   'SD ',   'PW ',   'SY ',   'WL ',   'BK ',   'BL ',&
        &'SS ',   'BW ',   'WB ',   'EL ',   'AE ',   'RL ',   'OH ',&
        &'BE ',   'ST ',   'AI ',   'SE ',   'AH ',   'DW ',   'HT ',&
-       &'HH ',   'PL ',   'PR '/
+       &'HH ',   'PL ',   'PR ']
 
-  data FIAJSP(1:MAXSP_NATIVE) /&
+  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
        &'012',   '071',   '094',   '097',   '091',   '095',   '090',&
        &'125',   '129',   '131',   '132',   '241',   '043',   '068',&
        &'057',   '261',   '260',   '100',   '105',   '110',   '123',&
@@ -128,9 +136,9 @@ block data BLKDAT
        &'693',   '711',   '712',   '731',   '831',   '901',   '922',&
        &'931',   '951',   '952',   '970',   '972',   '975',   '998',&
        &'313',   '315',   '341',   '356',   '391',   '491',   '500',&
-       &'701',   '760',   '761'/
+       &'701',   '760',   '761']
 
-  data PLNJSP(1:MAXSP_NATIVE) /&
+  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
        &'ABBA  ','LALA  ','PIGL  ','PIRU  ','PIAB  ','PIMA  ','PICEA ',&
        &'PIRE  ','PIST  ','PITA  ','PIVI2 ','THOC2 ','CHTH2 ','JUVI  ',&
        &'JUNIP ','TSCA  ','TSUGA ','PINUS ','PIBA2 ','PIEC2 ','PIPU5 ',&
@@ -146,13 +154,13 @@ block data BLKDAT
        &'NYSY  ','OXAR  ','PATO2 ','PLOC  ','QUPH  ','ROPS  ','SANI  ',&
        &'SAAL5 ','TIAM  ','TIAMH ','ULMUS ','ULAM  ','ULRU  ','2TB   ',&
        &'ACNE2 ','ACPE  ','AIAL  ','AMELA ','CACA18','COFL2 ','CRATA ',&
-       &'OSVI  ','PRUNU ','PRPE2 '/
+       &'OSVI  ','PRUNU ','PRPE2 ']
 
-  data JTYPE /130,170,250,260,280,290,310,320,330,420,&
+  JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&
-       &660,670,680,690,710,720,730,830,850,999,92*0 /
+       &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  data NSP(1:MAXSP_NATIVE,:) /'BF1','TA1','WS1','RS1','NS1','BS1','PI1','RN1','WP1',&
+  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'BF1','TA1','WS1','RS1','NS1','BS1','PI1','RN1','WP1',&
        &'LP1','VP1','WC1','AW1','RC1','JU1','EH1','HM1','OP1','JP1',&
        &'SP1','TM1','PP1','PD1','SC1','OS1','RM1','SM1','BM1','SV1',&
        &'YB1','SB1','RB1','PB1','GB1','HI1','PH1','SL1','SH1','MH1',&
@@ -184,7 +192,7 @@ block data BLKDAT
        &'BN3','WN3','OO3','MG3','MV3','AP3','WT3','BG3','SD3','PW3',&
        &'SY3','WL3','BK3','BL3','SS3','BW3','WB3','EL3','AE3','RL3',&
        &'OH3','BE3','ST3','AI3','SE3','AH3','DW3','HT3','HH3','PL3',&
-       &'PR3'/
+       &'PR3'], shape(NSP(1:MAXSP_NATIVE,:)))
 
   !     SPECIES LIST FOR NORTHEASTERN UNITED STATES
 
@@ -303,19 +311,48 @@ block data BLKDAT
   !  ERROR BY SPECIES IN THE CS-TWIGS PUBLICATIONS, AND EXPANDING
   !  THE NE-TWIGS ANNUAL VALUES BY THAT FACTOR.
 
-  data SIGMAR(1:MAXSP_NATIVE)/.016,.025,.025,4*.022,.058,.071,.053,.036,4*.019,&
-       &2*.025,8*.036,.112,3*.093,3*.102,2*.074,5*.029,.054,5*.063,&
-       &3*.189,5*.070,.075,5*.066,4*.091,3*.069,2*.153,2*.108,&
-       &27*.040,11*.027/
+  SIGMAR(1:MAXSP_NATIVE) = [real :: .016,.025,.025,spread(.022,1,4),.058,.071,.053,.036,spread(.019,1,4),&
+       &spread(.025,1,2),spread(.036,1,8),.112,spread(.093,1,3),spread(.102,1,3),spread(.074,1,2),spread(.029,1,5),.054,&
+       &spread(.063,1,5),&
+       &spread(.189,1,3),spread(.070,1,5),.075,spread(.066,1,5),spread(.091,1,4),spread(.069,1,3),spread(.153,1,2),&
+       &spread(.108,1,2),&
+       &spread(.040,1,27),spread(.027,1,11)]
 
-  data REGNBK/2.999/
+  REGNBK = 2.999
 
-  data S0/55329D0/,SS/55329./
+  S0 = 55329D0
+  SS = 55329.
 
-  data LSCRN,JOSCRN/.false.,6/
+  LSCRN = .false.
+  JOSCRN = 6
 
-  data JOSUME/13/
+  JOSUME = 13
 
-  data KOLIST,FSTOPEN /27,.false./
+  KOLIST = 27
+  FSTOPEN = .false.
 
-end
+end subroutine BLKDAT_NE
+
+
+!     SP07: RUN THIS VARIANT'S FORMER BLOCK DATA INITIALIZERS ONCE PER PROCESS.
+!     THE CONSTRUCTOR IN BASE/BLKINIT.C CALLS THIS WHEN THE PROGRAM OR SHARED
+!     LIBRARY IS LOADED, WHICH IS WHEN THE BLOCK DATA VALUES USED TO TAKE
+!     EFFECT. NOTHING RESETS THEM PER STAND: SOME ARE CHANGED DURING A RUN
+!     AND KEEP THEIR NEW VALUES, AS BEFORE.
+!
+!     EACH VARIANT DEFINES BLKINIT IN ITS OWN BLKDAT FILE WHILE THE 24
+!     PROGRAMS ARE BUILT SEPARATELY. THE INITIALIZERS WRITE DISJOINT
+!     STORAGE, AS THE BLOCK DATA UNITS DID, SO THEIR ORDER DOES NOT MATTER.
+
+subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
+  implicit none
+
+  logical, save :: LDONE = .false.
+
+  if (LDONE) return
+  LDONE = .true.
+  call BLKDAT_NE
+  call CUBRDS_NE
+  call FMCBLK_NE
+  call ESBLKD_STRP
+end subroutine BLKINIT

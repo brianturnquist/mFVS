@@ -2,7 +2,9 @@
 !   rd : rdblk1bc   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_BC
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -52,15 +54,15 @@ block data RDBLK1
 
   !     Assume birch = non-host (NH)(40) for i=11,15
 
-  data IRTSPC(1:MAXSP_NATIVE) / 1,  2,  3,  4,  5,  6,  7,  8,  9, 10,&
-       &40, 19, 24,  3, 40 /
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3,  4,  5,  6,  7,  8,  9, 10,&
+       &40, 19, 24,  3, 40]
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-  data LMTRIC / .true. /
+  LMTRIC = .true.
 
-end
+end subroutine RDBLK1_BC

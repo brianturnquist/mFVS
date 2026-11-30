@@ -2,7 +2,9 @@
 !   rd : rdblk1ec   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_EC
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -49,16 +51,16 @@ block data RDBLK1
 
   !.... The following IRTSPC is for the EC (32 species) variant.
   !....              WP  WL  DF  SF  RC  GF  LP  ES  AF  PP  WH
-  data IRTSPC(1:MAXSP_NATIVE) / 1,  2,  3, 16,  6,  4,  7,  8,  9, 10,  5,&
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3, 16,  6,  4,  7,  8,  9, 10,  5,&
        !....              MH  PY  WB  NF  WF  LL  YC  WJ  BM  VN  RA
        &11, 38, 22, 39, 13, 36, 34, 26, 40, 40, 40,&
        !....              PB  GC  DG  AS  CW  WO  PL  WI  OS  OH
-       &40, 40, 40, 19, 40, 40, 40, 40, 17, 18 /
+       &40, 40, 40, 19, 40, 40, 40, 40, 17, 18]
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-end
+end subroutine RDBLK1_EC

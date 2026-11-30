@@ -124,6 +124,27 @@ class ModuleInventoryChecks(unittest.TestCase):
         flagged = {key for key in self.configuration["flagged"] if key.startswith(("MAXTRE", "MAXPLT"))}
         self.assertEqual(flagged, {"MAXTRE restart"})  # RDTREE's storage declaration in PUTSTD/GETSTD
 
+    def test_block_data_initializers_run_from_blkinit(self) -> None:
+        # SP07: only the shared BLOCK DATA units remain, each a single copy.
+        # Every variant's BLKINIT calls exactly the former per-variant BLOCK
+        # DATA routines its manifest selects, and no DATA statement is left in
+        # them, so none is forgotten when a manifest changes.
+        block_data = self.configuration["block_data"]
+        self.assertEqual(set(block_data), {"DBSBLKD", "DMBLKD", "KEYWDS", "SETGLBLCNTL", "SVBLKD"})
+        self.assertTrue(all(len(sources) == 1 for sources in block_data.values()))
+        former = re.compile(r"(BLKDAT|CUBRDS|FMCBLK|RDBLK1|ESBLKD)_\w+$")
+        units = self.index["units"]
+        for variant in sorted(manifest_views()):
+            with self.subTest(variant=variant):
+                initializers = {u["name"] for u in units if former.match(u["name"]) and variant in u["variants"]}
+                dispatchers = [u for u in units if u["name"] == "BLKINIT" and variant in u["variants"]]
+                self.assertEqual(len(dispatchers), 1)
+                self.assertEqual({c["name"] for c in dispatchers[0]["calls"]}, initializers)
+                self.assertEqual(len(initializers), len({n.split("_")[0] for n in initializers}))
+        for unit in units:
+            if former.match(unit["name"]):
+                self.assertFalse(unit["data"], unit["name"])
+
     def test_collision_families_are_consistent(self) -> None:
         # SP02: no name is defined twice for one variant, proposed names are
         # unique and new, and every dependency sits at a lower level unless

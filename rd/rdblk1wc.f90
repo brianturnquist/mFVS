@@ -2,7 +2,9 @@
 !   rd : rdblk1wc   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_WC
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -98,19 +100,19 @@ block data RDBLK1
   !  40  NH    38 = ---
   !  40  NH    39 = OTHER (OT)
 
-  data IRTSPC(1:MAXSP_NATIVE) /    16,     13,      4,      9,     15,&
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: 16,     13,      4,      9,     15,&
        &40,     39,     34,     14,      8,&
        &7,     31,     12,      1,     10,&
        &3,     35,      6,      5,     11,&
        &40,     40,     40,     40,     40,&
        &19,     40,     40,     26,     36,&
        &22,     37,     38,     40,     40,&
-       &40,     40,     40,     40/
+       &40,     40,     40,     40]
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-end
+end subroutine RDBLK1_WC

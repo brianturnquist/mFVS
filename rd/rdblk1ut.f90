@@ -2,7 +2,9 @@
 !   rd : rdblk1ut   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_UT
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -97,15 +99,15 @@ block data RDBLK1
   !.... The following IRTSPC is for the UT 24 species variant.
   !....              1   2   3   4   5   6   7   8   9   10  11  12  -- FVS index
   !....              WB  LM  DF  WF  BS  AS  LP  ES  AF  PP  PI  WJ  -- FVS species
-  data IRTSPC(1:MAXSP_NATIVE) /22, 23, 3,  13, 20, 19, 7,  8,  9,  10, 33, 26,&
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: 22, 23, 3,  13, 20, 19, 7,  8,  9,  10, 33, 26,&
        !....              13  14  15  16  17  18  19  20  21  22  23  24  -- FVS index
        !....              GO  PM  RM  UJ  GB  NC  FC  MC  BI  BE  OS  OH  -- FVS species
-       &18, 33, 26, 26, 33, 24, 24, 40, 40, 40, 17, 18 /
+       &18, 33, 26, 26, 33, 24, 24, 40, 40, 40, 17, 18]
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-end
+end subroutine RDBLK1_UT

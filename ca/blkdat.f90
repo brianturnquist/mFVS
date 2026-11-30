@@ -2,7 +2,9 @@
 !   Initialize model coefficients and defaults   !
 !================================================!
 ! CA $Id$
-block data BLKDAT
+subroutine BLKDAT_CA
+  !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -21,50 +23,56 @@ block data BLKDAT
   include 'VARCOM.f90'
   include 'FVSSTDCM.f90'
 
-  ! Variables
-  integer :: I,J
-
   !     TYPE DECLARATIONS AND COMMON STATEMENT FOR CONTROL VARIABLES.
 
-  data COR2(1:MAXSP_NATIVE)/50*1./, HCOR2(1:MAXSP_NATIVE)/50*1./, RCOR2(1:MAXSP_NATIVE)/50*1.0/, BKRAT(1:MAXSP_NATIVE)/50*1.0/
+  COR2(1:MAXSP_NATIVE) = 1.
+  HCOR2(1:MAXSP_NATIVE) = 1.
+  RCOR2(1:MAXSP_NATIVE) = 1.0
+  BKRAT(1:MAXSP_NATIVE) = 1.0
 
-  data TREFMT /&
-       &'(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
-       &2I1,F3.0)' /
+  TREFMT = '(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
+       &2I1,F3.0)'
 
-  data YR / 10.0 /, IRECNT/ 0 /,ICCODE/0/
+  YR = 10.0
+  IRECNT = 0
+  ICCODE = 0
 
-  data IREAD,ISTDAT,JOLIST,JOSTND,JOSUM,JOTREE/ 15,2,3,16,4,8 /
+  IREAD = 15
+  ISTDAT = 2
+  JOLIST = 3
+  JOSTND = 16
+  JOSUM = 4
+  JOTREE = 8
 
   !   COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  data XMIN(1:MAXSP_NATIVE)/ 0.5, 0.5, 0.3, 0.8, 0.8, 0.8, 0.8, 0.3, 0.5, 1.2,&
+  XMIN(1:MAXSP_NATIVE) = [real :: 0.5, 0.5, 0.3, 0.8, 0.8, 0.8, 0.8, 0.3, 0.5, 1.2,&
        &1.0, 1.0, 1.0, 1.0, 1.0, 0.8, 0.8, 1.0, 0.8, 1.2,&
        &1.0, 0.5, 1.0, 0.3, 0.8, 1.0, 0.5, 1.0, 1.0, 0.8,&
        &1.0, 0.8, 1.0, 0.5, 0.8, 0.8, 0.5, 0.8, 0.5, 0.8,&
-       &1.0, 0.5, 1.0, 1.2, 1.2, 1.0, 0.3, 0.5,0.75, 1.0 /
+       &1.0, 0.5, 1.0, 1.2, 1.2, 1.0, 0.3, 0.5,0.75, 1.0]
 
-  data ISPSPE/24,26,27,28,29,30,31,32,33,34,&
+  ISPSPE = [integer :: 24,26,27,28,29,30,31,32,33,34,&
        &35,36,37,38,39,40,41,42,43,44,&
-       &45,46,47,48,50/
+       &45,46,47,48,50]
 
-  data HHTMAX(1:MAXSP_NATIVE)/ 50*20.0 /
+  HHTMAX(1:MAXSP_NATIVE) = 20.0
 
-  data DBHMID/1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0/,&
-       &BNORML/3*1.0,1.046,1.093,1.139,1.186,1.232,1.278,1.325,1.371,&
-       &1.418,1.464,1.510,1.557,1.603,1.649,1.696,1.742,1.789/,&
-       &IFORCD/  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,&
-       &0,  0,  0,  0,  0,  0,  0,  0,  0,  0/,&
-       &IFORST/  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,&
-       &0,  0,  0,  0,  0,  0,  0,  0,  0,  0/
+  DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
+  BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,1.278,1.325,1.371,&
+       &1.418,1.464,1.510,1.557,1.603,1.649,1.696,1.742,1.789]
+  IFORCD = [integer :: 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,&
+       &0,  0,  0,  0,  0,  0,  0,  0,  0,  0]
+  IFORST = [integer :: 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,&
+       &0,  0,  0,  0,  0,  0,  0,  0,  0,  0]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
 
-  data ((OCURHT(I,J),I = 1,16),J = 1,MAXSP_NATIVE)/800*0.0/
+  OCURHT(1:16,1:MAXSP_NATIVE) = 0.0
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
 
-  data ((OCURNF(I,J),I = 1,20),J = 1,MAXSP_NATIVE)/1000*0.0/
+  OCURNF(1:20,1:MAXSP_NATIVE) = 0.0
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
@@ -123,7 +131,7 @@ block data BLKDAT
   !    49 = OTHER HARDWOOD (OH)
   !    50 = REDWOOD (RW)                    SEQUIOA SEMPERVIRENS
 
-  data JSP(1:MAXSP_NATIVE) /&
+  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
        &'PC ',   'IC ',   'RC ',   'WF ',   'RF ',   'SH ',   'DF ',&
        &'WH ',   'MH ',   'WB ',   'KP ',   'LP ',   'CP ',   'LM ',&
        &'JP ',   'SP ',   'WP ',   'PP ',   'MP ',   'GP ',   'WJ ',&
@@ -131,9 +139,9 @@ block data BLKDAT
        &'EO ',   'WO ',   'BO ',   'VO ',   'IO ',   'BM ',   'BU ',&
        &'RA ',   'MA ',   'GC ',   'DG ',   'FL ',   'WN ',   'TO ',&
        &'SY ',   'AS ',   'CW ',   'WI ',   'CN ',   'CL ',   'OH ',&
-       &'RW '/
+       &'RW ']
 
-  data FIAJSP(1:MAXSP_NATIVE) /&
+  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
        &'041',   '081',   '242',   '015',   '020',   '021',   '202',&
        &'263',   '264',   '101',   '103',   '108',   '109',   '113',&
        &'116',   '117',   '119',   '122',   '124',   '127',   '064',&
@@ -141,9 +149,9 @@ block data BLKDAT
        &'811',   '815',   '818',   '821',   '839',   '312',   '333',&
        &'351',   '361',   '431',   '492',   '542',   '600',   '631',&
        &'730',   '746',   '747',   '920',   '251',   '981',   '998',&
-       &'211'/
+       &'211']
 
-  data PLNJSP(1:MAXSP_NATIVE) /&
+  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
        &'CHLA  ','CADE27','THPL  ','ABCO  ','ABMA  ','ABSH  ','PSME  ',&
        &'TSHE  ','TSME  ','PIAL  ','PIAT  ','PICO  ','PICO3 ','PIFL2 ',&
        &'PIJE  ','PILA  ','PIMO3 ','PIPO  ','PIRA2 ','PISA2 ','JUOC  ',&
@@ -151,37 +159,37 @@ block data BLKDAT
        &'QUEN  ','QUGA4 ','QUKE  ','QULO  ','QUWI2 ','ACMA3 ','AECA  ',&
        &'ALRU2 ','ARME  ','CHCHC4','CONU4 ','FRLA  ','JUGLA ','LIDE3 ',&
        &'PLRA  ','POTR5 ','POBAT ','SALIX ','TOCA  ','UMCA  ','2TB   ',&
-       &'SESE3 '/
+       &'SESE3 ']
 
-  data JTYPE /130,170,250,260,280,290,310,320,330,420,&
+  JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&
-       &660,670,680,690,710,720,730,830,850,999,92*0 /
+       &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  data (NSP(I,1),I = 1,MAXSP_NATIVE)/&
+  NSP(1:MAXSP_NATIVE,1) = [character(len=4) :: &
        &'PC1','IC1','RC1','WF1','RF1','SH1','DF1','WH1','MH1','WB1',&
        &'KP1','LP1','CP1','LM1','JP1','SP1','WP1','PP1','MP1','GP1',&
        &'WJ1','BR1','GS1','PY1','OS1','LO1','CY1','BL1','EO1','WO1',&
        &'BO1','VO1','IO1','BM1','BU1','RA1','MA1','GC1','DG1','FL1',&
-       &'WN1','TO1','SY1','AS1','CW1','WI1','CN1','CL1','OH1','RW1'/
-  data (NSP(I,2),I = 1,MAXSP_NATIVE)/&
+       &'WN1','TO1','SY1','AS1','CW1','WI1','CN1','CL1','OH1','RW1']
+  NSP(1:MAXSP_NATIVE,2) = [character(len=4) :: &
        &'PC2','IC2','RC2','WF2','RF2','SH2','DF2','WH2','MH2','WB2',&
        &'KP2','LP2','CP2','LM2','JP2','SP2','WP2','PP2','MP2','GP2',&
        &'WJ2','BR2','GS2','PY2','OS2','LO2','CY2','BL2','EO2','WO2',&
        &'BO2','VO2','IO2','BM2','BU2','RA2','MA2','GC2','DG2','FL2',&
-       &'WN2','TO2','SY2','AS2','CW2','WI2','CN2','CL2','OH2','RW2'/
-  data (NSP(I,3),I = 1,MAXSP_NATIVE)/&
+       &'WN2','TO2','SY2','AS2','CW2','WI2','CN2','CL2','OH2','RW2']
+  NSP(1:MAXSP_NATIVE,3) = [character(len=4) :: &
        &'PC3','IC3','RC3','WF3','RF3','SH3','DF3','WH3','MH3','WB3',&
        &'KP3','LP3','CP3','LM3','JP3','SP3','WP3','PP3','MP3','GP3',&
        &'WJ3','BR3','GS3','PY3','OS3','LO3','CY3','BL3','EO3','WO3',&
        &'BO3','VO3','IO3','BM3','BU3','RA3','MA3','GC3','DG3','FL3',&
-       &'WN3','TO3','SY3','AS3','CW3','WI3','CN3','CL3','OH3','RW3'/
+       &'WN3','TO3','SY3','AS3','CW3','WI3','CN3','CL3','OH3','RW3']
 
   !   COMMON STATEMENT FOR COEFFS VARIABLES
 
   !   HT1 AND HT2 ARE HEIGHT DUBBING COEFFICIENTS FOR TREES 5.0" DBH
   !   AND LARGER.
 
-  data HT1(1:MAXSP_NATIVE)/&
+  HT1(1:MAXSP_NATIVE) = [real :: &
        &4.7874,   5.2052,   4.7874,   5.2180,   5.2973,   5.2973,&
        &5.3076,   4.7874,   4.7874,   4.7874,   4.6843,   4.8358,&
        &4.7874,   4.7874,   5.1419,   5.3371,   5.2649,   5.3820,&
@@ -190,9 +198,9 @@ block data BLKDAT
        &4.4907,   4.6618,   4.6618,   4.6618,   4.6618,   4.6618,&
        &4.4809,   4.6618,   4.6618,   4.6618,   4.6618,   4.6618,&
        &4.6618,   4.6618,   4.6618,   4.6618,   4.6618,   4.6618,&
-       &4.6618,   5.3401 /
+       &4.6618,   5.3401]
 
-  data HT2(1:MAXSP_NATIVE)/&
+  HT2(1:MAXSP_NATIVE) = [real :: &
        &-7.3170, -20.1443,  -7.3170, -14.8682, -17.2042, -17.2042,&
        &-14.4740,  -7.3170,  -7.3170,  -7.3170,  -6.5516,  -9.2077,&
        &-7.3170,  -7.3170, -19.8143, -19.3151, -15.5907, -20.4097,&
@@ -201,13 +209,13 @@ block data BLKDAT
        &-7.7030,  -8.3312,  -8.3312,  -8.3312,  -8.3312,  -8.3312,&
        &-7.5989,  -8.3312,  -8.3312,  -8.3312,  -8.3312,  -8.3312,&
        &-8.3312,  -8.3312,  -8.3312,  -8.3312,  -8.3312,  -8.3312,&
-       &-8.3312, -15.9354 /
+       &-8.3312, -15.9354]
 
   !  RESIDUAL ERROR ESTIMATES MULTIPLIED BY 0.75 TO APPROXIMATE
   !  CORRECTION FOR MEASUREMENT ERROR
   !  GIANT SEQUOIA VALUE (#23) SAME AS REDWOOD (#50)
 
-  data SIGMAR(1:MAXSP_NATIVE)/&
+  SIGMAR(1:MAXSP_NATIVE) = [real :: &
        &0.4936, 0.4936, 0.4936, 0.4391, 0.4112, 0.4112, 0.4791,&
        &0.4687, 0.4687, 0.4169, 0.4392, 0.4169, 0.4392, 0.4392,&
        &0.4458, 0.4687, 0.4745, 0.4458, 0.4458, 0.4392, 0.4392,&
@@ -215,23 +223,50 @@ block data BLKDAT
        &0.5998, 0.5998, 0.5998, 0.5998, 0.5998, 0.5998, 0.5998,&
        &0.5998, 0.6608, 0.6608, 0.6608, 0.5998, 0.5998, 0.5166,&
        &0.5998, 0.5998, 0.5998, 0.5998, 0.4392, 0.5998, 0.5998,&
-       &0.6178/
+       &0.6178]
 
   !   DATA STATEMENTS FOR VARIABLES IN VARCOM COMMON BLOCK.
 
   !   LOAD ARRAY HTT1(MAXSP,9) WITH SINGLE DATA STATEMENT.
   !   ORDER OF LOAD IS ROWS 1-50, COL 1; ROWS 1-50, COL 2; ROWS 1-50, COL 3...
 
-  data HTT1(1:MAXSP_NATIVE,:)/ 450*0./
+  HTT1(1:MAXSP_NATIVE,:) = 0.
 
-  data REGNBK/2.999/
+  REGNBK = 2.999
 
-  data S0/55329D0/,SS/55329./
+  S0 = 55329D0
+  SS = 55329.
 
-  data LSCRN,JOSCRN/.false.,6/
+  LSCRN = .false.
+  JOSCRN = 6
 
-  data JOSUME/13/
+  JOSUME = 13
 
-  data KOLIST,FSTOPEN /27,.false./
+  KOLIST = 27
+  FSTOPEN = .false.
 
-end
+end subroutine BLKDAT_CA
+
+
+!     SP07: RUN THIS VARIANT'S FORMER BLOCK DATA INITIALIZERS ONCE PER PROCESS.
+!     THE CONSTRUCTOR IN BASE/BLKINIT.C CALLS THIS WHEN THE PROGRAM OR SHARED
+!     LIBRARY IS LOADED, WHICH IS WHEN THE BLOCK DATA VALUES USED TO TAKE
+!     EFFECT. NOTHING RESETS THEM PER STAND: SOME ARE CHANGED DURING A RUN
+!     AND KEEP THEIR NEW VALUES, AS BEFORE.
+!
+!     EACH VARIANT DEFINES BLKINIT IN ITS OWN BLKDAT FILE WHILE THE 24
+!     PROGRAMS ARE BUILT SEPARATELY. THE INITIALIZERS WRITE DISJOINT
+!     STORAGE, AS THE BLOCK DATA UNITS DID, SO THEIR ORDER DOES NOT MATTER.
+
+subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
+  implicit none
+
+  logical, save :: LDONE = .false.
+
+  if (LDONE) return
+  LDONE = .true.
+  call BLKDAT_CA
+  call CUBRDS_CA
+  call FMCBLK_CA
+  call ESBLKD_STRP
+end subroutine BLKINIT

@@ -131,6 +131,7 @@
 ../base/algslp.f90
 ../base/algspp.f90
 ../base/apisubsc.c
+../base/blkinit.c
 ../base/apisubs.f90
 ../base/autcor.f90
 ../base/bachlo.f90

@@ -134,14 +134,20 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD20 fire/fuels | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMOPCM, FMSVCM, FMBLK2, CWDCOM |
 | MOD20 establishment | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW, HVDNCM |
 | MOD20 mistletoe/NISI | MISTL, MISTL2, MISTL3, DMBCCM, DMMIST |
-| MOD20 root disease | PRPDAT, PRPDATD, RDADD, RDARRY, RDCOM, RDCRY |
+| MOD20 root disease | PRPDAT, PRPDATD, RDADD, RDARRY, RDCOM, RDCRY, METRIC |
 | MOD20 climate | CLIMATE, CLIMCHR |
 | MOD20 cover | CVCOM |
 | MOD20 economics | ECON, ECON1, ECONSAVE |
 | MOD20 other extensions | EMCOM, FFCOM, TWIGCOM |
 | MOD24 separate RNG streams | RANCOM, ESRNCM, DMRNCM, RRANN |
 | ORGANON boundary/shared adapters | ORGANON, GGCOM, INFO, SITEFPRM |
-| SP07 with the RDBLK1 BLOCK DATA (deferred from SP04's owner, VARCFG_MOD) | METRIC |
+
+METRIC holds only `LMTRIC`, the root-disease model's metric flag. SP04
+deferred it to SP07 as a configuration value, but RDINIT sets it from
+`VARACD` for every stand and the root-disease restart saves and restores it,
+so it is per-stand root-disease state; its BLOCK DATA value (BC's
+`RDBLK1`) only matters before RDINIT runs. It stays in COMMON with the other
+root-disease blocks.
 
 PRGPRM, FMPARM and declaration-only parameter definitions form the configuration
 layer. Preserve compiled VARIANTCD/LMETRICVAR and every native value/kind/bound;
@@ -236,8 +242,16 @@ Seven `PRGPRM` values differ by variant: `MAXSP` (11 to 108), `MAXTRE` (3,000,
 identities `VARIANTCD` and `LMETRICVAR`. The audit listed the first five;
 `NSPSPE` and `MXFRCDS` are extents too and are handled like `MAXSP`. Three
 includes differ by variant: `PRGPRM` (24 versions), `FMBIOGRP` (3) and
-`DGCONS_ENTRY` (2). BLOCK DATA has 87 units under 10 names, five of them
+`DGCONS_ENTRY` (2). BLOCK DATA had 87 units under 10 names, five of them
 per-variant: BLKDAT ×24, FMCBLK ×21, CUBRDS ×20, RDBLK1 ×15 and ESBLKD ×2.
+SP07 turned those 82 units into routines named as SP02 proposed
+(`BLKDAT_IE`, `FMCBLK_BASE`, `CUBRDS_WC`, `ESBLKD_STRP`, ...), with their DATA
+statements, and the three `FMBIOGRP` DATA statements they include, written as
+assignments of the same values. Each variant's `blkdat.f90` defines
+`BLKINIT`, which calls that variant's initializers; the load-time
+constructor in `base/blkinit.c` runs it once per process, when BLOCK DATA
+values used to take effect. Five single-copy BLOCK DATA units remain:
+KEYWDS, DBSBLKD, SVBLKD, SETGLBLCNTL and BC's DMBLKD.
 
 Every statement that names one of these inputs, or the runtime `VARACD`,
 has one kind and a use. The table gives the SP01 counts (4,729 statements
@@ -301,9 +315,11 @@ are 316 (audit 309, which counted lines); BLOCK DATA is 87 in both.
 
 ### SP02: names defined more than once
 
-211 external names (procedures, ENTRY points and named BLOCK DATA) have more
-than one definition across the 24 manifests, with 746 extra definitions and
-957 implementations; the audit estimated 211 and about 750. No name is
+211 external names (procedures, ENTRY points and named BLOCK DATA) had more
+than one definition across the 24 manifests at SP02, with 746 extra
+definitions and 957 implementations; the audit estimated 211 and about 750.
+After SP07 there are 207: the five BLOCK DATA families are gone, and
+`BLKINIT`, one per variant until SP15, is new. No name is
 defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since

@@ -480,9 +480,13 @@ def check_volinit(directory: Path, jobs: int) -> None:
 
 
 def block_data_codes(name: str) -> list[str]:
-    """Distinct 4-character values given to NAME by any variant's DATA statements."""
+    """Distinct 4-character values given to NAME by any variant's BLKDAT.
+
+    Since SP07 the former DATA statements are assignments of an array
+    constructor, for example `JSP(1:MAXSP_NATIVE) = [character(len=4) :: ...]`.
+    """
     values = set()
-    statement = re.compile(rf"^\s*data\s+{name}\s*/(.*?)/", re.I | re.M | re.S)
+    statement = re.compile(rf"^\s*{name}\s*(?:\([^)]*\))?\s*=\s*\[[^\]]*?::(.*?)\]", re.I | re.M | re.S)
     for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
         for entry in manifest.read_text().split():
             if entry.endswith("blkdat.f90"):

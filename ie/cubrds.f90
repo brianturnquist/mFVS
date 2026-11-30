@@ -2,7 +2,9 @@
 !   Initialize volume equation defaults   !
 !=========================================!
 ! IE $Id$
-block data CUBRDS
+subroutine CUBRDS_IE
+  !  FORMERLY BLOCK DATA CUBRDS (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  DEFAULT PARAMETERS FOR THE CUBIC AND BOARD FOOT VOLUME EQUATIONS.
@@ -14,7 +16,7 @@ block data CUBRDS
   !  COEFFICIENTS FOR CUBIC FOOT VOLUME FOR TREES THAT ARE SMALLER THAN
   !  THE TRANSITION SIZE
 
-  data CFVEQS(:,1:MAXSP_NATIVE)/&
+  CFVEQS(:,1:MAXSP_NATIVE) = reshape([real :: &
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
@@ -37,12 +39,12 @@ block data CUBRDS
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
-       &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0/
+       &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(CFVEQS(:,1:MAXSP_NATIVE)))
 
   !  COEFFICIENTS FOR CUBIC FOOT VOLUME FOR TREES THAT ARE LARGER THAN
   !  THE TRANSITION SIZE
 
-  data CFVEQL(:,1:MAXSP_NATIVE)/&
+  CFVEQL(:,1:MAXSP_NATIVE) = reshape([real :: &
        &0.0,      0.0,     0.0, 0.00233,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0, 0.00184,     0.0,     0.0,    0.0,&
        &0.0,      0.0,0.003865,0.001714,     0.0,     0.0,    0.0,&
@@ -65,23 +67,23 @@ block data CUBRDS
        &0.0,      0.0,     0.0, 0.00219,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0, 0.00219,     0.0,     0.0,    0.0,&
        &0.0,      0.0,     0.0, 0.00219,     0.0,     0.0,    0.0,&
-       &0.0,      0.0,     0.0, 0.00219,     0.0,     0.0,    0.0/
+       &0.0,      0.0,     0.0, 0.00219,     0.0,     0.0,    0.0], shape(CFVEQL(:,1:MAXSP_NATIVE)))
 
   !  FLAG IDENTIFYING THE SIZE TRANSITION VARIABLE; 0=D, 1=D2H
 
-  data ICTRAN(1:MAXSP_NATIVE)/0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 12*0/
+  ICTRAN(1:MAXSP_NATIVE) = [integer :: 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, spread(0,1,12)]
 
   !  TRANSITION SIZE.  TREES OF LARGER SIZE (D OR D2H) WILL COEFFICIENTS
   !  FOR LARGER SIZE TREES.
 
-  data CTRAN(1:MAXSP_NATIVE)/&
+  CTRAN(1:MAXSP_NATIVE) = [real :: &
        &0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0,&
-       &0.0,      0.0,  6000.0,     0.0,  12*0.0/
+       &0.0,      0.0,  6000.0,     0.0,  spread(0.0,1,12)]
 
   !  COEFFICIENTS FOR BOARD FOOT VOLUME FOR TREES THAT ARE SMALLER THAN
   !  THE TRANSITION SIZE
 
-  data BFVEQS(:,1:MAXSP_NATIVE)/&
+  BFVEQS(:,1:MAXSP_NATIVE) = reshape([real :: &
        &-26.729,      0.0,     0.0, 0.01189,     0.0,     0.0,    0.0,&
        &-29.790,      0.0,     0.0, 0.00997,     0.0,     0.0,    0.0,&
        &-25.332,      0.0,     0.0, 0.01003,     0.0,     0.0,    0.0,&
@@ -104,12 +106,12 @@ block data CUBRDS
        &-37.314,      0.0,     0.0, 0.01203,     0.0,     0.0,    0.0,&
        &-37.314,      0.0,     0.0, 0.01203,     0.0,     0.0,    0.0,&
        &-37.314,      0.0,     0.0, 0.01203,     0.0,     0.0,    0.0,&
-       &-37.314,      0.0,     0.0, 0.01203,     0.0,     0.0,    0.0/
+       &-37.314,      0.0,     0.0, 0.01203,     0.0,     0.0,    0.0], shape(BFVEQS(:,1:MAXSP_NATIVE)))
 
   !  COEFFICIENTS FOR BOARD FOOT VOLUME FOR TREES THAT ARE LARGER THAN
   !  THE TRANSITION SIZE
 
-  data BFVEQL(:,1:MAXSP_NATIVE)/&
+  BFVEQL(:,1:MAXSP_NATIVE) = reshape([real :: &
        &-32.516,      0.0,     0.0, 0.01181,     0.0,     0.0,    0.0,&
        &85.150,      0.0,     0.0, 0.00841,     0.0,     0.0,    0.0,&
        &-9.522,      0.0,     0.0, 0.01011,     0.0,     0.0,    0.0,&
@@ -132,16 +134,16 @@ block data CUBRDS
        &-50.680,      0.0,     0.0, 0.01306,     0.0,     0.0,    0.0,&
        &-50.680,      0.0,     0.0, 0.01306,     0.0,     0.0,    0.0,&
        &-50.680,      0.0,     0.0, 0.01306,     0.0,     0.0,    0.0,&
-       &-50.680,      0.0,     0.0, 0.01306,     0.0,     0.0,    0.0/
+       &-50.680,      0.0,     0.0, 0.01306,     0.0,     0.0,    0.0], shape(BFVEQL(:,1:MAXSP_NATIVE)))
 
   !  FLAG IDENTIFYING THE SIZE TRANSITION VARIABLE; 0=D, 1=D2H
 
-  data IBTRAN(1:MAXSP_NATIVE)/0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12*0/
+  IBTRAN(1:MAXSP_NATIVE) = [integer :: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, spread(0,1,12)]
 
   !  TRANSITION SIZE.  TREES OF LARGER SIZE (D OR D2H) WILL USE COEFFICIENTS
   !  FOR LARGER SIZE TREES.
 
-  data BTRAN(1:MAXSP_NATIVE)/&
+  BTRAN(1:MAXSP_NATIVE) = [real :: &
        &20.5,     20.5,    20.5,    20.5,    20.5,    20.5,   20.5,&
-       &20.5,     20.5,    20.5,    20.5, 12*20.5/
-end
+       &20.5,     20.5,    20.5,    20.5, spread(20.5,1,12)]
+end subroutine CUBRDS_IE

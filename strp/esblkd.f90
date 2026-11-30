@@ -2,7 +2,9 @@
 !   strp : esblkd   !
 !===================!
 ! STRP $Id$
-block data ESBLKD
+subroutine ESBLKD_STRP
+  !  FORMERLY BLOCK DATA ESBLKD (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   ! Common blocks
@@ -10,5 +12,7 @@ block data ESBLKD
   include 'ESRNCM.f90'
   include 'ESHAP.f90'
 
-  data JOREGT/17/,ESS0/55329D0/,ESSS/55329.0/
-end
+  JOREGT = 17
+  ESS0 = 55329D0
+  ESSS = 55329.0
+end subroutine ESBLKD_STRP

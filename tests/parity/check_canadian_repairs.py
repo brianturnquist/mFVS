@@ -95,8 +95,13 @@ def fixed_statements(text: str) -> list[str]:
 def format_items(statements: list[tuple[int, int, str]], label: str, line: int = 0) -> list[str]:
     """Text and descriptor items of FORMAT `label`, adjacent text merged."""
     pattern = re.compile(rf"^\s*{label}\s+format\s*\((.*)\)\s*$", re.I)
-    found = [m[1] for first, last, s in statements if (m := pattern.match(s))
-             and (not line or first <= line <= last)]
+    matches = [(first, last, m[1]) for first, last, s in statements if (m := pattern.match(s))]
+    if line and matches:
+        # The line only tells repeated labels apart (two FORMAT 351s in
+        # morts.f90). Later edits shift lines, so take the nearest match.
+        nearest = min(matches, key=lambda m: 0 if m[0] <= line <= m[1] else min(abs(m[0] - line), abs(m[1] - line)))
+        matches = [nearest]
+    found = [m[2] for m in matches]
     if len(found) != 1:
         raise ValueError(f"FORMAT {label}: found {len(found)}")
     body, items, index = found[0], [], 0

@@ -2,7 +2,9 @@
 !   Initialize model coefficients and defaults   !
 !================================================!
 ! EM $Id$
-block data BLKDAT
+subroutine BLKDAT_EM
+  !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -24,9 +26,6 @@ block data BLKDAT
   include 'SCREEN.f90'
   include 'VARCOM.f90'
   include 'FVSSTDCM.f90'
-
-  ! Variables
-  integer :: I,J
 
   !  SPECIES ORDER:
   !   1=WB,  2=WL,  3=DF,  4=LM,  5=LL,  6=RM,  7=LP,  8=ES,
@@ -65,120 +64,128 @@ block data BLKDAT
   ! 18 OS OTHER SOFTWOOD        299                   (WB FROM EM11)
   ! 19 OH OTHER HARDWOOD        998                   (CO FROM CR)
 
-  data  BKRAT/MAXSP*0./
+  BKRAT = 0.
 
   !     TYPE DECLARATIONS AND COMMON STATEMENT FOR CONTROL VARIABLES.
 
-  data COR2/MAXSP*1./, HCOR2/MAXSP*1./, RCOR2/MAXSP*1./
+  COR2 = 1.
+  HCOR2 = 1.
+  RCOR2 = 1.
 
-  data TREFMT /&
-       &'(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
-       &2I1,F3.0)' /
+  TREFMT = '(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
+       &2I1,F3.0)'
 
-  data YR/10.0/, IRECNT/0/, ICCODE/0/
+  YR = 10.0
+  IRECNT = 0
+  ICCODE = 0
 
-  data IREAD,ISTDAT,JOLIST,JOSTND,JOSUM,JOTREE /15,2,3,16,4,8/
+  IREAD = 15
+  ISTDAT = 2
+  JOLIST = 3
+  JOSTND = 16
+  JOSUM = 4
+  JOTREE = 8
 
   !   COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  data XMIN(1:MAXSP_NATIVE)/1.0, 1.0, 1.0, 1.0, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 3.0,&
-       &6.0, 3.0, 3.0, 3.0, 3.0, 6.0, 0.5, 3.0/
+  XMIN(1:MAXSP_NATIVE) = [real :: 1.0, 1.0, 1.0, 1.0, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 3.0,&
+       &6.0, 3.0, 3.0, 3.0, 3.0, 6.0, 0.5, 3.0]
 
-  data DBHMID/1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0/,&
-       &ISPSPE/11, 12, 13, 14, 15, 16, 17/,&
-       &BNORML/3*1.0,1.046,1.093,1.139,1.186,1.232,1.278,1.325,&
-       &1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,1.742,1.789/,&
-       &HHTMAX(1:MAXSP_NATIVE)/23.0, 27.0, 21.0, 27.0, 18.0,  6.0, 24.0, 18.0, 18.0,&
-       &17.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 22.0, 16.0/,&
-       &IFORCD/103,104,105,106,621,110,113,114,116,117,&
-       &118,109,111,112,412,402,108,102,115,  0/,&
-       &IFORST/  3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
-       &4,  9, 11, 12, 19, 20, 11,  9, 12,  4/
+  DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
+  ISPSPE = [integer :: 11, 12, 13, 14, 15, 16, 17]
+  BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,1.278,1.325,&
+       &1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,1.742,1.789]
+  HHTMAX(1:MAXSP_NATIVE) = [real :: 23.0, 27.0, 21.0, 27.0, 18.0,  6.0, 24.0, 18.0, 18.0,&
+       &17.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 22.0, 16.0]
+  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+       &118,109,111,112,412,402,108,102,115,  0]
+  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+       &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
   !     (DIMENSIONED 16,MAXSP WITH THE 16 BEING THE HABITAT TYPE GROUP
   !      AS SHOWN IN TABLE 3, PG 6, GTR INT-279)
 
-  data ((OCURHT(I,J),I = 1,16),J = 1,2)/&
+  OCURHT(1:16,1:2) = reshape([real :: &
        &0., 0., 0., 0., 1., 1., 1., 1., 1., 1., 0., 1., 1., 0., 1., 0.,&
-       &1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 1., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 3,4)/&
+       &1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 1., 0.], shape(OCURHT(1:16,1:2)))
+  OCURHT(1:16,3:4) = reshape([real :: &
        &1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0.,&
-       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 5,6)/&
+       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,3:4)))
+  OCURHT(1:16,5:6) = reshape([real :: &
        &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,&
-       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 7,8)/&
+       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,5:6)))
+  OCURHT(1:16,7:8) = reshape([real :: &
        &1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,&
-       &0., 0., 0., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1./
-  data ((OCURHT(I,J),I = 1,16),J = 9,10)/&
+       &0., 0., 0., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.], shape(OCURHT(1:16,7:8)))
+  OCURHT(1:16,9:10) = reshape([real :: &
        &0., 0., 0., 0., 1., 1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1.,&
-       &1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0., 0., 0., 0., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 11,12)/&
+       &1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,9:10)))
+  OCURHT(1:16,11:12) = reshape([real :: &
        &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,&
-       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 13,14)/&
+       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,11:12)))
+  OCURHT(1:16,13:14) = reshape([real :: &
        &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,&
-       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 15,16)/&
+       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,13:14)))
+  OCURHT(1:16,15:16) = reshape([real :: &
        &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,&
-       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0./
-  data ((OCURHT(I,J),I = 1,16),J = 17,MAXSP_NATIVE)/&
+       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,15:16)))
+  OCURHT(1:16,17:MAXSP_NATIVE) = reshape([real :: &
        &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,&
        &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,&
-       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0./
+       &0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.], shape(OCURHT(1:16,17:MAXSP_NATIVE)))
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
   !     (DIMENSIONED 20,MAXSP WITH THE 20 BEING 20 FOREST CODES SHOWN
   !      IN ARRAY IFORCD ABOVE AND MAPPED AS SHOWN IN ARRAY IFORST)
 
-  data ((OCURNF(I,J),I = 1,20),J = 1,2)/&
+  OCURNF(1:20,1:2) = reshape([real :: &
        &0.,0.,0.,1.,1.,0.,1.,0.,0.,1.,0.,0.,0.,1.,0.,1.,0.,0.,0.,0.,&
-       &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,0.,0.,0.,1.,0.,1.,1.,0.,1.,0./
-  data ((OCURNF(I,J),I = 1,20),J = 3,4)/&
+       &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,0.,0.,0.,1.,0.,1.,1.,0.,1.,0.], shape(OCURNF(1:20,1:2)))
+  OCURNF(1:20,3:4) = reshape([real :: &
        &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,1.,1.,0.,1.,0.,1.,1.,0.,1.,1.,&
-       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0./
-  data ((OCURNF(I,J),I = 1,20),J = 5,6)/&
+       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.], shape(OCURNF(1:20,3:4)))
+  OCURNF(1:20,5:6) = reshape([real :: &
        &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,&
-       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0./
-  data ((OCURNF(I,J),I = 1,20),J = 7,8)/&
+       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.], shape(OCURNF(1:20,5:6)))
+  OCURNF(1:20,7:8) = reshape([real :: &
        &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,1.,1.,0.,1.,0.,1.,1.,0.,1.,1.,&
-       &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,1.,1.,0.,1.,0.,1.,1.,0.,1.,1./
-  data ((OCURNF(I,J),I = 1,20),J = 9,10)/&
+       &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,1.,1.,0.,1.,0.,1.,1.,0.,1.,1.], shape(OCURNF(1:20,7:8)))
+  OCURNF(1:20,9:10) = reshape([real :: &
        &0.,0.,1.,1.,1.,0.,1.,0.,1.,1.,1.,1.,0.,1.,0.,1.,1.,0.,1.,1.,&
-       &0.,0.,1.,1.,1.,0.,1.,0.,1.,0.,0.,0.,0.,1.,0.,1.,1.,0.,1.,1./
-  data ((OCURNF(I,J),I = 1,20),J = 11,12)/&
+       &0.,0.,1.,1.,1.,0.,1.,0.,1.,0.,0.,0.,0.,1.,0.,1.,1.,0.,1.,1.], shape(OCURNF(1:20,9:10)))
+  OCURNF(1:20,11:12) = reshape([real :: &
        &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,&
-       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0./
-  data ((OCURNF(I,J),I = 1,20),J = 13,14)/&
+       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.], shape(OCURNF(1:20,11:12)))
+  OCURNF(1:20,13:14) = reshape([real :: &
        &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,&
-       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0./
-  data ((OCURNF(I,J),I = 1,20),J = 15,16)/&
+       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.], shape(OCURNF(1:20,13:14)))
+  OCURNF(1:20,15:16) = reshape([real :: &
        &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,&
-       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0./
-  data ((OCURNF(I,J),I = 1,20),J = 17,MAXSP_NATIVE)/&
+       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.], shape(OCURNF(1:20,15:16)))
+  OCURNF(1:20,17:MAXSP_NATIVE) = reshape([real :: &
        &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,&
        &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,&
-       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0./
+       &0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.], shape(OCURNF(1:20,17:MAXSP_NATIVE)))
 
   !  COMMON STATEMENT FOR PLOT VARIABLES.
 
-  data JSP(1:MAXSP_NATIVE) /&
+  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
        &'WB ',   'WL ',   'DF ',   'LM ',   'LL ',   'RM ',   'LP ',&
        &'ES ',   'AF ',   'PP ',   'GA ',   'AS ',   'CW ',   'BA ',&
-       &'PW ',   'NC ',   'PB ',   'OS ',   'OH '/
+       &'PW ',   'NC ',   'PB ',   'OS ',   'OH ']
 
-  data FIAJSP(1:MAXSP_NATIVE) /&
+  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
        &'101',   '073',   '202',   '113',   '072',   '066',   '108',&
        &'093',   '019',   '122',   '544',   '746',   '747',   '741',&
-       &'745',   '749',   '375',   '299',   '998'/
+       &'745',   '749',   '375',   '299',   '998']
 
-  data PLNJSP(1:MAXSP_NATIVE) /&
+  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
        &'PIAL  ','LAOC  ','PSME  ','PIFL2 ','LALY  ','JUSC2 ','PICO  ',&
        &'PIEN  ','ABLA  ','PIPO  ','FRPE  ','POTR5 ','POBAT ','POBA2 ',&
-       &'PODEM ','POAN3 ','BEPA  ','2TN   ','2TB   '/
+       &'PODEM ','POAN3 ','BEPA  ','2TN   ','2TB   ']
 
-  data JTYPE /&
+  JTYPE = [integer :: &
        &10, 65, 70, 74, 79, 91, 92, 93, 95,100,&
        &110,120,130,140,141,161,170,171,172,180,&
        &181,182,200,210,220,221,230,250,260,261,&
@@ -190,60 +197,88 @@ block data BLKDAT
        &660,661,662,663,670,674,690,691,692,700,&
        &710,720,730,731,732,733,740,750,751,770,&
        &780,790,791,792,810,820,830,832,850,860,&
-       &870,900,910,920,930,940,950,999,4*0 /
+       &870,900,910,920,930,940,950,999,spread(0,1,4)]
 
-  data NSP(1:MAXSP_NATIVE,:) /'WB1','WL1','DF1','LM1','LL1','RM1','LP1','ES1','AF1',&
+  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'WB1','WL1','DF1','LM1','LL1','RM1','LP1','ES1','AF1',&
        &'PP1','GA1','AS1','CW1','BA1','PW1','NC1','PB1','OS1','OH1',&
        &'WB2','WL2','DF2','LM2','LL2','RM2','LP2','ES2','AF1',&
        &'PP2','GA2','AS2','CW2','BA2','PW2','NC2','PB2','OS2','OH2',&
        &'WB3','WL3','DF3','LM3','LL3','RM3','LP3','ES3','AF3',&
-       &'PP3','GA3','AS3','CW3','BA3','PW3','NC3','PB3','OS3','OH3'/
+       &'PP3','GA3','AS3','CW3','BA3','PW3','NC3','PB3','OS3','OH3'], shape(NSP(1:MAXSP_NATIVE,:)))
 
   !  COMMON STATEMENT FOR COEFFS VARIABLES
 
-  data HT1(1:MAXSP_NATIVE)/&
+  HT1(1:MAXSP_NATIVE) = [real :: &
        &4.1539, 4.1539, 4.4161, 4.1920, 4.76537,    3.2, 4.5356, 4.7537,&
        &4.5788, 4.414,  4.4421, 4.4421,  4.4421, 4.4421, 4.4421, 4.4421,&
-       &4.4421, 4.1539, 4.4421/
-  data HT2(1:MAXSP_NATIVE)/&
+       &4.4421, 4.1539, 4.4421]
+  HT2(1:MAXSP_NATIVE) = [real :: &
        &-4.212, -4.212, -6.962,-5.1651,-7.61062,   -5.0, -5.692, -8.356,&
        &-7.138, -8.907,-6.5405,-6.5405, -6.5405,-6.5405,-6.5405,-6.5405,&
-       &-6.5405, -4.212,-6.5405/
+       &-6.5405, -4.212,-6.5405]
 
-  data SIGMAR(1:MAXSP_NATIVE)/&
+  SIGMAR(1:MAXSP_NATIVE) = [real :: &
        &0.11645, 0.11645, 0.14465, 0.4671,  0.4345,  0.2,     0.14465,&
        &0.15850, 0.14465, 0.13420, 0.2,     0.3750,  0.2,     0.2,&
-       &0.2,     0.2,     0.3750,  0.11645, 0.2   /
+       &0.2,     0.2,     0.3750,  0.11645, 0.2]
 
   !   DATA STATEMENTS FOR VARIABLES IN VARCOM COMMON BLOCK
 
-  data B0ACCF(1:MAXSP_NATIVE)/&
-       &1.17527,1.17527,-4.35709,3*0.0,-0.90086,-0.55052,&
-       &-4.35709,0.405,7*0.0,1.17527,0.0/
-  data B1ACCF(1:MAXSP_NATIVE)/&
-       &-0.42124,-0.42124,0.67307,3*0.0,0.16996,-0.02858,&
-       &0.67307,0.,7*0.0,-0.42124,0.0/
-  data B0BCCF(1:MAXSP_NATIVE)/&
-       &-2.56002,-2.56002,-2.49682,3*0.0,-1.50963,-2.26007,&
-       &-2.49682,-1.50963,7*0.0,-2.56002,0.0/
-  data B1BCCF(1:MAXSP_NATIVE)/&
-       &-0.58642,-0.58642,-0.51938,3*0.0,-0.61825,-0.67115,&
-       &-0.51938,-0.61825,7*0.0,-0.58642,0.0/
-  data B0ASTD(1:MAXSP_NATIVE)/&
-       &1.08720,1.08720,1.13785,3*0.0,1.00749,1.09730,1.13785,&
-       &0.57707,7*0.0,1.08720,0.0/
-  data B1BSTD(1:MAXSP_NATIVE)/&
-       &-0.00230,-0.00230,-0.00185,3*0.0,-0.00435,-0.00130,&
-       &-0.00185,0.00055,7*0.0,-0.00230,0.0/
+  B0ACCF(1:MAXSP_NATIVE) = [real :: &
+       &1.17527,1.17527,-4.35709,spread(0.0,1,3),-0.90086,-0.55052,&
+       &-4.35709,0.405,spread(0.0,1,7),1.17527,0.0]
+  B1ACCF(1:MAXSP_NATIVE) = [real :: &
+       &-0.42124,-0.42124,0.67307,spread(0.0,1,3),0.16996,-0.02858,&
+       &0.67307,0.,spread(0.0,1,7),-0.42124,0.0]
+  B0BCCF(1:MAXSP_NATIVE) = [real :: &
+       &-2.56002,-2.56002,-2.49682,spread(0.0,1,3),-1.50963,-2.26007,&
+       &-2.49682,-1.50963,spread(0.0,1,7),-2.56002,0.0]
+  B1BCCF(1:MAXSP_NATIVE) = [real :: &
+       &-0.58642,-0.58642,-0.51938,spread(0.0,1,3),-0.61825,-0.67115,&
+       &-0.51938,-0.61825,spread(0.0,1,7),-0.58642,0.0]
+  B0ASTD(1:MAXSP_NATIVE) = [real :: &
+       &1.08720,1.08720,1.13785,spread(0.0,1,3),1.00749,1.09730,1.13785,&
+       &0.57707,spread(0.0,1,7),1.08720,0.0]
+  B1BSTD(1:MAXSP_NATIVE) = [real :: &
+       &-0.00230,-0.00230,-0.00185,spread(0.0,1,3),-0.00435,-0.00130,&
+       &-0.00185,0.00055,spread(0.0,1,7),-0.00230,0.0]
 
-  data REGNBK/2.999/
+  REGNBK = 2.999
 
-  data S0/55329D0/,SS/55329./
+  S0 = 55329D0
+  SS = 55329.
 
-  data LSCRN,JOSCRN/.false., 6/
+  LSCRN = .false.
+  JOSCRN = 6
 
-  data JOSUME/13/
+  JOSUME = 13
 
-  data KOLIST,FSTOPEN /27,.false./
+  KOLIST = 27
+  FSTOPEN = .false.
 
-end
+end subroutine BLKDAT_EM
+
+
+!     SP07: RUN THIS VARIANT'S FORMER BLOCK DATA INITIALIZERS ONCE PER PROCESS.
+!     THE CONSTRUCTOR IN BASE/BLKINIT.C CALLS THIS WHEN THE PROGRAM OR SHARED
+!     LIBRARY IS LOADED, WHICH IS WHEN THE BLOCK DATA VALUES USED TO TAKE
+!     EFFECT. NOTHING RESETS THEM PER STAND: SOME ARE CHANGED DURING A RUN
+!     AND KEEP THEIR NEW VALUES, AS BEFORE.
+!
+!     EACH VARIANT DEFINES BLKINIT IN ITS OWN BLKDAT FILE WHILE THE 24
+!     PROGRAMS ARE BUILT SEPARATELY. THE INITIALIZERS WRITE DISJOINT
+!     STORAGE, AS THE BLOCK DATA UNITS DID, SO THEIR ORDER DOES NOT MATTER.
+
+subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
+  implicit none
+
+  logical, save :: LDONE = .false.
+
+  if (LDONE) return
+  LDONE = .true.
+  call BLKDAT_EM
+  call CUBRDS_EM
+  call FMCBLK_EM
+  call RDBLK1_EM
+  call ESBLKD_ESTB
+end subroutine BLKINIT

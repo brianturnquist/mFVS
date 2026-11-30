@@ -834,7 +834,7 @@ reaches them.
     original BC/ON stop at keyword input (bug 5).
   - Verified on macOS only; Windows was not rerun for this task.
 
-- [ ] **SP07 — Convert BLOCK DATA to initialization routines.**
+- [x] **SP07 — Convert BLOCK DATA to initialization routines.**
   Turn each per-variant BLOCK DATA into a uniquely named routine that assigns
   the same values, run once per process at the point where BLOCK DATA values
   took effect. Keep their process lifetime: some values are changed during a
@@ -842,6 +842,88 @@ reaches them.
   `base/keywds.f90`, `dbsqlite/dbsblkd.f90`) may remain. Acceptance: a COMMON
   memory image taken right after initialization matches the old one byte for
   byte (shadow recipe), and multi-stand decks are identical.
+
+  Result, 29 November 2026 (macOS arm64, Homebrew GNU Fortran 15.2.0): the 82
+  per-variant BLOCK DATA units are now subroutines with the names SP02
+  proposed: `BLKDAT_xx` (24), `FMCBLK_xx` (21; `FMCBLK_BASE` serves BC, IE
+  and KT, `FMCBLK_CA` CA and OC), `CUBRDS_xx` (20; `CUBRDS_CA` serves CA and
+  OC, `CUBRDS_WC` OP, PN and WC), `RDBLK1_xx` (15), and `ESBLKD_ESTB` and
+  `ESBLKD_STRP`. Their 1,270 DATA statements, and the DATA statement in each
+  of the three `FMBIOGRP` includes that `FMCBLK_BASE` includes, became
+  assignments of the same values:
+  - a scalar, an element, or a list that is one repeat item:
+    `X = v` (`data COR2 /MAXSP*1./` became `COR2 = 1.`);
+  - other lists: an array constructor with the declared type, so each value
+    is converted as DATA converted it (`XMIN(1:MAXSP_NATIVE) = [real :: ...]`),
+    wrapped in `reshape(..., shape(X))` for higher ranks; repeat counts became
+    `spread(v,1,n)`;
+  - the 476 implied-do lists, all in array element order, became the
+    equivalent sections (`((OCURHT(I,J),I=1,16),J=1,2)` is `OCURHT(1:16,1:2)`).
+
+  Value lists keep their line layout. Thirteen lines that `spread` pushed past
+  132 characters were re-broken between items, and 49 implied-do index
+  declarations left unused were removed. Each unit now begins with a
+  two-line note naming the BLOCK DATA it replaces.
+
+  How they run: each variant's `blkdat.f90` defines `BLKINIT` (bound to the
+  name `fvsBlockDataInit`), which calls that variant's four or five
+  initializers once per process. The new `base/blkinit.c`, in every
+  manifest, calls it from a load-time constructor. BLOCK DATA values were in
+  place when an FVS program or shared library was loaded, and any exported
+  routine (the FVS API, the NVEL volume entries, GENRPT) can be a caller's
+  first, so load time is the only point that matches. Nothing resets the
+  values per stand. The file uses the GCC/Clang constructor attribute and
+  stops any other C compiler with `#error`; MSVC was never verified. The
+  CMake recipe builds it into the variant's Fortran library, not the separate
+  FFE C library, so the constructor loads with the routines it calls.
+  `BLKINIT` is one colliding name per variant until SP15 selects the list by
+  configured variant; the collision report now has 207 names (the five BLOCK
+  DATA families are gone). KEYWDS, DBSBLKD, SVBLKD, SETGLBLCNTL and BC's
+  DMBLKD, each a single copy, remain BLOCK DATA.
+
+  Verification:
+  - New `tests/parity/check_block_data_init.py`. For all 24 variants it
+    links a dumper in place of MAIN that writes every member of every COMMON
+    block in the variant's includes. The pre-SP07 (`89f36161`) and new images
+    match byte for byte: 1,297 to 1,732 members, 5.3 to 9.4 MB per variant. A
+    C driver loads each shared library and, as its first call, reads every
+    species' codes through `fvsSpeciesCodeC`; the old and new libraries agree.
+    A planted change to one `XMIN` value in IE's BLKDAT is reported as that
+    one member.
+  - The full suite with `--with-new-decks` passes **24/24** against
+    corrected `513a51c5` and **24/24** against immediate `89f36161`,
+    multi-stand decks included. With all three storage sizes poisoned, 23
+    match both; ON differs only in the two bug 73 restart files, at the same
+    offsets as in SP06.
+  - CMake (4.4.3, Apple clang for C): an IE build through the recipe puts
+    `blkinit.c` in `libFVS_ie`, and its program reproduces all 50 outputs of
+    IE's decks from the Make build.
+  - The inventory tests pass, with a new SP07 test: only the five shared
+    BLOCK DATA units remain, each variant's BLKINIT calls exactly the
+    initializers its manifest selects, and none of them has DATA left.
+    `check_focused_bugs.py`, `check_nvel_parsing.py --component natcrs`,
+    `check_canadian_repairs.py`, `check_poison_storage.py` and
+    `check_build_support.py` pass. `git diff --check` reports only the CR
+    endings of the four lines added to the CRLF part of `bin/CMakeLists.txt`.
+
+  Decisions and findings:
+  - `LMTRIC`, the METRIC selector SP04 deferred here, stays where it is.
+    RDINIT sets it from `VARACD` for every stand and the root-disease restart
+    saves and restores it, so it is root-disease state, not a configuration
+    value; its BLOCK DATA value only matters before RDINIT runs. The
+    inventory now lists METRIC with the root-disease blocks.
+  - The MISINT tables (bug 4) are local DATA in ordinary routines, not BLOCK
+    DATA, and are untouched.
+  - Two test tools broken by earlier edits are repaired.
+    `check_nvel_parsing.py` read species codes with a `data JSP /` pattern
+    that SP05's sections no longer matched; it now reads the assignments, and
+    its 249 FIA and 226 alpha codes equal the pre-SP05 extraction.
+    `check_canadian_repairs.py` found its 13 FORMATs by line numbers that the
+    `use` lines added in SP04–SP06 had shifted; it now takes the nearest
+    FORMAT with the label.
+  - Coverage limits: the image check covers COMMON declared in includes (no
+    BLOCK DATA declared COMMON inline) at program start; the library check
+    reads only BLKDAT's species codes. Windows and MSVC were not verified.
 
 ## Phase 6. Checked interfaces and per-variant dispatch (still 24 programs)
 

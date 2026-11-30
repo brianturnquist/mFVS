@@ -2,7 +2,9 @@
 !   rd : rdblk1so   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_SO
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -49,7 +51,7 @@ block data RDBLK1
 
   !.... The following IRTSPC is for the SO 33 species variant.
 
-  data IRTSPC(1:MAXSP_NATIVE) /&
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: &
        !....     1    2    3    4    5    6    7    8    9   10   11   -- SO index
        !....    WP   SP   DF   WF   MH   IC   LP   ES   SH   PP   JU   -- SO specie
        &1,  12,   3,  13,  11,  14,   7,   8,  15,  10,  26,& !-- RD index
@@ -58,12 +60,12 @@ block data RDBLK1
        &4,   9,  16,  39,  22,   2,   6,   5,  38,  40,  40,& !-- RD index
        !....    23   24   25   26   27   28   29   30   31   32   33   -- SO index
        !....    BM   AS   CW   CH   WO   WI   GC   MC   MB   OS   OH   -- SO specie
-       &40,  19,  24,  40,  40,  40,  40,  40,  40,  17,  18/ !-- RD index
+       &40,  19,  24,  40,  40,  40,  40,  40,  40,  17,  18] !-- RD index
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-end
+end subroutine RDBLK1_SO

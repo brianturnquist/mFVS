@@ -2,7 +2,9 @@
 !   rd : rdblk1ws   !
 !===================!
 ! RD $Id$
-block data RDBLK1
+subroutine RDBLK1_WS
+  !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
+  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
 
   !  Purpose :
@@ -112,15 +114,15 @@ block data RDBLK1
 
   !.... The following IRTSPC is for the WS variant 43 species.
 
-  data IRTSPC(1:MAXSP_NATIVE) /12,  3, 13, 28, 14, 31, 15, 10,  7, 22,  1,&
+  IRTSPC(1:MAXSP_NATIVE) = [integer :: 12,  3, 13, 28, 14, 31, 15, 10,  7, 22,  1,&
        &33, 16, 37, 37, 37, 23, 10, 37, 37, 33,  3,&
        &35, 11, 26, 26, 26, 29, 29, 29, 29, 29, 29,&
-       &32, 32, 19, 40, 40, 40, 40, 40, 17, 18 /
+       &32, 32, 19, 40, 40, 40, 40, 40, 17, 18]
 
-  data DICLAS /0.0, 5.0, 12.0, 24.0/
-  data DSFAC  /1.0, 0.75/
+  DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
+  DSFAC = [real :: 1.0, 0.75]
 
-  data IOUNIT /22/
-  data IRUNIT /18/
+  IOUNIT = 22
+  IRUNIT = 18
 
-end
+end subroutine RDBLK1_WS
