@@ -3,6 +3,7 @@
 !===================!
 ! ESTB $Id$
 subroutine ESPLT1 (ITREI,IMC1,NPNVRS,IPVARS)
+  use VARCFG_MOD, only: CFG_MAXPLT
   implicit none
 
   !     CALLED BY INTREE TO PASS PLOT SPECIFIC VARIABLES TO THE
@@ -38,7 +39,7 @@ subroutine ESPLT1 (ITREI,IMC1,NPNVRS,IPVARS)
 
   !     IF TOO MANY POINTS, ERROR.
 
-  if (NPTIDS.gt.MAXPLT) call ERRGRO(.false.,13)
+  if (NPTIDS.gt.CFG_MAXPLT) call ERRGRO(.false.,13)
   call fvsGetRtnCode(IRTNCD)
   if (IRTNCD.ne.0) return
 

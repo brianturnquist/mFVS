@@ -3,6 +3,7 @@
 !=========================!
 ! FIRE-BASE $Id$
 subroutine FMEVMON
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !     CALLED FROM: EVLDX
@@ -358,7 +359,7 @@ subroutine FMEVMON
 
   if (.not. LFMON) return
   ITRNL = ITRN
-  do J = 1,MAXTRE
+  do J = 1,CFG_MAXTRE
      PREMST(J) = 0.
      PREMCR(J) = 0.
      DBHC(J) = 0.
@@ -418,7 +419,7 @@ subroutine FMEVMON
      !  PREMCR ARRAYS.
 
      if ((ICYCRM.ne.ICYC).or.(.not.LREMT)) then
-        do I = 1,MAXTRE
+        do I = 1,CFG_MAXTRE
            PREMST(I) = 0.
            PREMCR(I) = 0.
         end do

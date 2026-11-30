@@ -4,7 +4,7 @@
 ! METRIC-VBASE $Id$
 subroutine FVSSTD (IWHO)
   use FVSSTDREC_MOD, only: FVSSTDREC
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.
@@ -308,8 +308,8 @@ subroutine FVSSTD (IWHO)
      !  FOR CYCLE 0 LIST, PRINT DEAD TREES WHICH WERE PRESENT IN
      !  THE INVENTORY DATA AT THE BOTTOM OF THE FVSSTAND LIST
 
-     if (IREC2.gt.MAXTRE .or. ITPLAB.eq.2) go to 200
-     do I = IREC2,MAXTRE
+     if (IREC2.gt.CFG_MAXTRE .or. ITPLAB.eq.2) go to 200
+     do I = IREC2,CFG_MAXTRE
         P = (PROB(I) / GROSPC) / (FINT/FINTM)
         IICR = ((ICR(I)-1)/10)+1
         if (IICR.gt.9) IICR = 9

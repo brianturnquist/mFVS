@@ -3,6 +3,7 @@
 !=====================!
 ! MISTOE $Id$
 subroutine MISIN0
+  use VARCFG_MOD, only: CFG_MAXTRE
 
   !  Purpose:
   !     Mistletoe parameter initialization routine. This routine is
@@ -101,7 +102,7 @@ subroutine MISIN0
   DMMMLT(I) = 1.0
   30 continue
 
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      IMIST(I) = 0
      DMMTPA(I) = 0.0
      50 continue

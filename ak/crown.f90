@@ -3,7 +3,7 @@
 !============================================!
 ! AK $Id$
 subroutine CROWN
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !  THIS ROUTINE IS CALLED FROM **CRATET** TO DUB
@@ -78,7 +78,7 @@ subroutine CROWN
   ! INITIALIZE CROWN VARIABLES TO BEGINNING OF CYCLE VALUES.
 
   if (LSTART) then
-     do JJ = 1,MAXTRE
+     do JJ = 1,CFG_MAXTRE
         CRNEW(JJ) = 0.0
         ISORT(JJ) = 0
         10 continue
@@ -87,7 +87,7 @@ subroutine CROWN
 
   !  GO TO DUB CROWNS ON DEAD TREES IF NO LIVE TREES IN INVENTORY
 
-  if ((ITRN.le.0).and.(IREC2.lt.MAXTP1))go to 74
+  if ((ITRN.le.0).and.(IREC2.lt.CFG_MAXTP1))go to 74
 
   ! IF THERE ARE NO TREE RECORDS, THEN RETURN
 
@@ -388,10 +388,10 @@ subroutine CROWN
   !  DUB MISSING CROWNS ON CYCLE 0 DEAD TREES.
 
   !  DETERMINE IF CR NEEDS TO BE CALCULATED FOR DEAD TREES
-  if (IREC2 .gt. MAXTRE) go to 80
+  if (IREC2 .gt. CFG_MAXTRE) go to 80
 
   !  LOOP THROUGH DEAD TREE RECORDS
-  do I = IREC2,MAXTRE
+  do I = IREC2,CFG_MAXTRE
      if (ICR(I) .gt. 0) go to 79
      ISPC = ISP(I)
      D = DBH(I)

@@ -1810,6 +1810,7 @@ contains
   end subroutine DGFTU
 
   subroutine DGFSTG(DEBUG)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     !  CR, TT AND UT: AGE RANGE (AGERNG) AND STAGNATION MULTIPLIER (DSTAG)
@@ -1864,7 +1865,7 @@ contains
     ! ADD IN RECENT MORTALITY TREES IF CALIBRATING
 
     if (LSTART) then
-       do II = IREC2,MAXTRE
+       do II = IREC2,CFG_MAXTRE
           ISPC = ISP(II)
           DPROB = PROB(II)/(FINT/FINTM)
           if (DEBUG)write(JOSTND,*)' II,ISPC,IMC,DBH,DPROB= ',&
@@ -9094,6 +9095,7 @@ contains
   end subroutine DGFSN
 
   subroutine DGFNE(LCONS)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     !  NE: TEN ANNUAL POTENTIAL BASAL-AREA ITERATIONS PER TREE, MODIFIED BY
@@ -9158,7 +9160,7 @@ contains
 
     !  STORE DIAMETERS FOR ITERATIVE PROCESSING
 
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        TEMD(I) = DIAM(I)
        4 continue
     end do
@@ -9262,6 +9264,7 @@ contains
   end subroutine DGFNE
 
   subroutine DGFON(LCONS)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     !  ON: IF SPECIES HAVE BEEN CALIBRATED FOR ONTARIO (FORKOD 915)
@@ -9461,7 +9464,7 @@ contains
 
     !     STORE DIAMETERS FOR ITERATIVE PROCESSING
 
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        TEMD(I) = DIAM(I)
        4 continue
     end do

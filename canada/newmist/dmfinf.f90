@@ -3,7 +3,7 @@
 !=============================!
 ! CANADA-NEWMIST $Id$
 subroutine DMFINF (Ptr, Index)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   ! **DMFINF --  DATE OF LAST REVISION: 02/16/96
@@ -85,7 +85,7 @@ subroutine DMFINF (Ptr, Index)
   integer :: Sp,DMR
   integer :: PrSp,PrDMR
 
-  do i = 1, MAXTRE
+  do i = 1, CFG_MAXTRE
      Index(i) = 0
   end do
 

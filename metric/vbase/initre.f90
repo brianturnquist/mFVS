@@ -3,6 +3,7 @@
 !===========================!
 ! METRIC-VBASE $Id$
 subroutine INITRE
+  use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
   use INITDESIGN_MOD, only: INITDESIGN
   use INITREKEYS_MOD, only: INKTIMEINT, INKNUMCYCLE, INKTREELIST, INKDEBUG,&
        &INKADDFILE, INKTHINAUTO, INKNOCALIB, INKNOHTDREG, INKCHEAPO,&
@@ -313,7 +314,7 @@ subroutine INITRE
   if ( IPTINV .eq. -9999 ) IPTINV = IPTKNT
   if ( NONSTK .eq. -9999 ) NONSTK = NSTKNT
   if (IPTINV.le.0) IPTINV = 1
-  if (IPTINV.gt.MAXPLT) IPTINV = IPTKNT
+  if (IPTINV.gt.CFG_MAXPLT) IPTINV = IPTKNT
   if ((IPTINV.ne.IPTKNT.or.NONSTK.ne.NSTKNT).and..not.LNOTRE)&
        &call ERRGRO (.true.,9)
 
@@ -438,7 +439,7 @@ subroutine INITRE
   !  WIPE OUT DEFECT PERCENTAGES READ ON INPUT DATA IF REQUESTED.
 
   if (IGNDEF .gt.0) then
-     do I = 1,MAXTRE
+     do I = 1,CFG_MAXTRE
         DEFECT(I) = 0
         209 continue
      end do

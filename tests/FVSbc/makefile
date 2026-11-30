@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -162,6 +162,15 @@ BCBiocontrol :
 	rm -f BCBiocontrol.db BCBiocontrol.out BCBiocontrol.sum
 	-../../bin/FVSbc --keywordfile=BCBiocontrol.key
 	@echo "Test BCBiocontrol ended"
+
+BCLimit :
+	@echo "Test BCLimit (3920 and 1680 tree records; BCLIM1 stopped in 2028 and restarted)"
+	rm -f BCLimit.db BCLimitOut.db BCLimit.out BCLimit.sum BCLimitRestart.db BCLimitRestart.out BCLimitRestart.sum BCLimitRestart.stop
+	sqlite3 BCLimit.db "ATTACH 'FVS-BC.YSM-SkyRanch.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-246' UNION ALL SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-246'; UPDATE FVS_StandInit SET Stand_ID = 'BCLIM' || rowid, Stand_CN = 'BCLIM' || rowid; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE 0; INSERT INTO FVS_TreeInit SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<70) SELECT k FROM r) WHERE t.Stand_ID = 'YSM029-246' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'BCLIM1', Stand_CN = 'BCLIM1', Tree_ID = rowid, Tree_Count = Tree_Count/70.0 WHERE Stand_ID = 'YSM029-246'; INSERT INTO FVS_TreeInit SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<30) SELECT k FROM r) WHERE t.Stand_ID = 'YSM029-246' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'BCLIM2', Stand_CN = 'BCLIM2', Tree_ID = rowid - 3920, Tree_Count = Tree_Count/30.0 WHERE Stand_ID = 'YSM029-246';"
+	-../../bin/FVSbc --keywordfile=BCLimit.key
+	-../../bin/FVSbc --keywordfile=BCLimitRestart.key --stoppoint=2,2028,BCLimitRestart.stop
+	-../../bin/FVSbc --restart=BCLimitRestart.stop
+	@echo "Test BCLimit ended"
 
 clean:
 # Do nothing, no rule

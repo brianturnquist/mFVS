@@ -3,7 +3,7 @@
 !=======================================!
 ! BASE $Id$
 subroutine EVLDX (XLDREG,NXLDX,INSTR,IRC)
-  use VARCFG_MOD, only: CFG_LMETRICVAR
+  use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_MAXTRE
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -285,7 +285,7 @@ subroutine EVLDX (XLDREG,NXLDX,INSTR,IRC)
      if (CUT.gt.0. .and. IPHASE.lt.2) go to 1001
      if (RES.gt.0. .and. IPHASE.lt.2) go to 1001
      ILIM = ITRN
-     if (CUT .ne. 0) ILIM = MAXTRE
+     if (CUT .ne. 0) ILIM = CFG_MAXTRE
      if (ILIM.gt.0) then
         do I = 1,ILIM
            LINCL = .false.
@@ -1050,7 +1050,7 @@ subroutine EVLDX (XLDREG,NXLDX,INSTR,IRC)
      if (J.lt. 1 .or. J .gt. 100) goto 1002
      HTPCT = 1-(FLOAT(J)/100)
 
-     do I = 1,MAXTRE
+     do I = 1,CFG_MAXTRE
         if (I .le. ITRN) then
            INDEX(I) = I
         else

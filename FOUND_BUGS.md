@@ -2287,3 +2287,67 @@ giving up. Other platforms keep the single atomic `rename`.
 `check_build_support.py` still passes. Commits before the repair keep the
 old helper, so a reference build can still fail this way; rerunning it is
 the remedy.
+
+## 72. The economics restart moves the wrong part of the per-tree log arrays
+
+**Variants:** every variant that links the economics extension (all but BC
+and ON); reached by `--stoppoint`/`--restart` with ECON active.
+
+**Location:** `pg/ecnput.f90` and `pg/ecnget.f90`, the four transfers of
+`logBfVol`, `logDibBf`, `logFt3Vol` and `logDibFt3` (`common/ECNCOM.f90`,
+dimensioned `(MAXTRE,MAX_LOGS)`, `MAX_LOGS` = 20).
+
+**Status:** found 29 November 2026 during SP06, by inspection. Present in
+the pinned original F77 reference. Unfixed; the transfer is kept word for
+word, and SP06 made it independent of the storage size.
+
+Each array is written and read as one run of `ITRN*MAX_LOGS` words starting
+at element `(1,1)`. In storage order that run is the first column (log 1)
+of every record, then the start of the second column, and so on, not logs
+1–20 of the `ITRN` live trees. A restart therefore restores log 1 of every
+tree but loses logs 2–20 of most trees, and carries values of record slots
+beyond `ITRN`. Before SP06 the words moved also depended on `MAXTRE` once
+`ITRN*MAX_LOGS` exceeded it (`ITRN` above 150 at 3,000 records); SP06's
+`BFWRTR`/`BFRDTR` (`pg/putgettr_mod.f90`) move the same words as the native
+layout at any storage size.
+
+ECVOL refills each tree's logs from VOLS, and CUTS calls ECVOLS before a
+harvest when the extension is active, so the restored values may always be
+overwritten before ECHARV reads them. Whether a restarted economic
+projection can differ from the straight run has not been measured.
+
+**Suggested fix:** transfer `(1:ITRN, 1:MAX_LOGS)` column by column (or not
+at all, if ECVOLS always recomputes them first), then check an ECON
+stop/restart deck against its straight run. This changes the restart file
+layout, so it needs its own decision.
+
+## 73. ON's fire initialization leaves four species' snag classes undefined
+
+**Variants:** ON; LS shares the routine but has only the 68 species it
+covers.
+
+**Location:** `fire/ls/fmvinit.f90`, the species loop `do I = 1,CFG_MAXSP`
+(originally `MAXSP`).
+
+**Status:** found 29 November 2026 during SP06, when ON's `ONRestart.stop`
+differed in 16 bytes under poisoned storage (all three sizes raised).
+Present in the pinned original F77 reference. Unfixed.
+
+ON has 72 species, and its first 68 follow LS's order, but the routine's
+`select case (I)` stops at case 68. For ON's species 69–72 (`JP`, `WP`,
+`SP`, `BP`) nothing assigns `V2T`, `LEAFLF` or `DKRCLS` (they keep their
+initial or previous COMMON values), or the locals `TFALLCLS` and `SNAGCLS`,
+which are then read undefined by the `select case` statements that set
+`TFALL`, `DECAYX`, `FALLX`, `ALLDWN` and `HTX`. Which branch those reads
+take depends on whatever the stack holds, so it changes with memory layout.
+In the native build they matched no case, leaving zeros; with poisoned
+storage two of the four species took the first `TFALLCLS` branch, giving
+`TFALL` 2, 2, 5, 10, 10 instead of 0 for classes 1–5. That is the whole
+difference in `ONRestart.stop` and in SP06's `ONLimitRestart.stop`: with
+both locals zeroed in a disposable copy, ON's poisoned run matched both
+references in all 27 files. No other output changed: ON's decks use only
+BE, MH and IW (Hardwood data) and plant nothing.
+
+**Suggested fix:** give species 69–72 explicit cases, presumably those of
+their counterparts among the first 68, which is a science choice; then rerun
+ON's fire, snag and restart decks.

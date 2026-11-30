@@ -3,7 +3,7 @@
 !=========================================!
 ! AK $Id$
 subroutine ESTAB (KDT)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
 
   ! AK estab.f
@@ -348,12 +348,12 @@ subroutine ESTAB (KDT)
   if (DEBUG) write(JOSTND,*)'TARGET NUMBER OF REPLICATES. MINREP:', &
        & MINREP
   if (DEBUG) write(JOSTND,*)'MAXPLT IS: ', &
-       & MAXPLT
+       & CFG_MAXPLT
   DUP = 0.0
   do I = 1,MINREP
      DUP = DUP+1.0
      N = NPTIDS*I
-     if (NPTIDS*(I+1).gt.MAXPLT) go to 139
+     if (NPTIDS*(I+1).gt.CFG_MAXPLT) go to 139
      if (N.ge.MINREP) go to 139
      138 continue
   end do
@@ -1996,7 +1996,7 @@ subroutine ESTAB (KDT)
            !     NEEDED BY THE ROOT DISEASE MODEL.  RDESCP RETURNS THE MAXIMUM
            !     NUMBER OF TREES THAT ROOT DISEASE CAN HANDLE.  IF RROT IS NOT
            !     BEING RUN, MXRR IS RETURNED AS MAXTRE.
-           call RDESCP (MAXTRE,  MXRR)
+           call RDESCP (CFG_MAXTRE,  MXRR)
            if (ITRN.ge.MXRR-99) then
               call ESGENT (ITRNIN)
               ITEMP = MXRR/2

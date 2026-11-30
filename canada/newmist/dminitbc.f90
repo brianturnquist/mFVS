@@ -3,7 +3,7 @@
 !===============================!
 ! CANADA-NEWMIST $Id$
 subroutine DMINIT
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   ! **DMINIT--NI  DATE OF LAST REVISION: 02/22/96
@@ -135,7 +135,7 @@ subroutine DMINIT
 
   !.... Zero 0-6 DM rating and all DM pools
 
-  do i = 1, MAXTRE
+  do i = 1, CFG_MAXTRE
      DMRATE(i) = 0
      do j = 1, CRTHRD
         do k = 1, DEAD_BC
@@ -144,7 +144,7 @@ subroutine DMINIT
      end do
   end do
 
-  do i = 1, MAXTRE
+  do i = 1, CFG_MAXTRE
      do j = 1, CRTHRD
         do k = 1, ACTIVE
            do L = 1,MAXBC

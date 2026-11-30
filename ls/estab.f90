@@ -3,6 +3,7 @@
 !=========================================!
 ! LS $Id$
 subroutine ESTAB (KDT)
+  use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
   implicit none
 
   ! Common blocks
@@ -106,7 +107,7 @@ subroutine ESTAB (KDT)
   do I = 1,MINREP
      DUP = DUP+1.0
      N = NPTIDS*I
-     if (NPTIDS*(I+1).gt.MAXPLT) go to 139
+     if (NPTIDS*(I+1).gt.CFG_MAXPLT) go to 139
      if (N.ge.MINREP) go to 139
      138 continue
   end do
@@ -562,7 +563,7 @@ subroutine ESTAB (KDT)
            !     NUMBER OF TREES THAT ROOT DISEASE CAN HANDLE.  IF RROT IS NOT
            !     BEING RUN, MXRR IS RETURNED AS MAXTRE.
 
-           call RDESCP (MAXTRE, MXRR)
+           call RDESCP (CFG_MAXTRE, MXRR)
 
            if (ITRN.ge.MXRR-99) then
               call ESGENT (ITRNIN)

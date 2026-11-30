@@ -3,7 +3,7 @@
 !======================!
 ! CANADA-BC $Id$
 subroutine VOLS
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY
@@ -73,7 +73,7 @@ subroutine VOLS
 
   call DBCHK (DEBUG,'VOLS',4,ICYC)
   do J = 1,2
-     do I = 1,MAXTRE
+     do I = 1,CFG_MAXTRE
         HT2TD(I,J) = 0.
      end do
   end do
@@ -267,10 +267,10 @@ subroutine VOLS
 
   !  CALCULATE VOLUMES FOR CYCLE 0 DEAD TREES.
 
-  if (IREC2.gt. MAXTRE) go to 250
+  if (IREC2.gt. CFG_MAXTRE) go to 250
   IPASS = 2
   ILOW = IREC2
-  IHI = MAXTRE
+  IHI = CFG_MAXTRE
   go to 10
 
   !  END OF VOLS.

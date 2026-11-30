@@ -4,7 +4,7 @@
 ! BASE $Id$
 subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
      & LBWEGO,LCVATV)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
 
   !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.
@@ -56,7 +56,7 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
 
   !     SET CYCLE DEPENDENT SWITCHES
 
-  LTRIP = (ICYC.le.ICL4.and.ITRN.le.(MAXTRE/3).and..not.NOTRIP)
+  LTRIP = (ICYC.le.ICL4.and.ITRN.le.(CFG_MAXTRE/3).and..not.NOTRIP)
 
   !     GET THE RESTART CODE AND BRANCH ACCORDINGLY
 
@@ -88,7 +88,7 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
            CPVREF = '          '
            call HABTYP (KARD,PRM(1))
            if (KODTYP .gt. 0)ICL5 = KODTYP
-           do I = 1,MAXPLT
+           do I = 1,CFG_MAXPLT
               IPHAB(I) = ITYPE
               4 continue
            end do
@@ -303,7 +303,7 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
   !     STORE THE REMOVED TPA IN WK4 FOR USE IN THE SECOND CALL TO THE
   !     EVENT MONITOR (SPMCDBH INVOLVING CUT TREES).
 
-  do IC = 1,MAXTRE
+  do IC = 1,CFG_MAXTRE
      WK4(IC) = WK3(IC)
      21 continue
   end do

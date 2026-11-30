@@ -3,7 +3,7 @@
 !=========================================!
 ! VBASE $Id$
 subroutine CRATET
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE IS CALLED PRIOR TO PROJECTION.  IT HAS THE
@@ -926,7 +926,7 @@ subroutine CRATET
      IUSED(J) = NSP(I,1)
      5 continue
   end do
-  if ((ITRN.le.0).and.(IREC2.ge.MAXTP1))go to 245
+  if ((ITRN.le.0).and.(IREC2.ge.CFG_MAXTP1))go to 245
   if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
        &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
        &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
@@ -1038,7 +1038,7 @@ subroutine CRATET
   call RDPSRT(ITRN,DBH,IND,.false.)
   ONTREM(7) = 0.0
   if (VARIANTCD.eq.'KT') then
-     do I = 1,MAXTRE
+     do I = 1,CFG_MAXTRE
         HTKEEP(I) = 0.
         20 continue
      end do
@@ -1086,8 +1086,8 @@ subroutine CRATET
   !  DELETE NON-PROJECTABLE RECORDS, AND REALIGN POINTERS TO THE
   !  SPECIES ORDERED SORT.
 
-  if (IREC2.eq.MAXTP1) go to 60
-  do I = IREC2,MAXTRE
+  if (IREC2.eq.CFG_MAXTP1) go to 60
+  do I = IREC2,CFG_MAXTRE
      ISPC = ISP(I)
      IPTR = IREF(ISPC)
      if (IMC(I).eq.7)KNT(IPTR) = KNT(IPTR)+1
@@ -1140,7 +1140,7 @@ subroutine CRATET
   !  RESET TREE RECORD COUNTERS AND SAVE THE NUMBER OF SPECIES.
 
   ITRN = IREC1
-  if ((ITRN.le.0).and.(IREC2.ge.MAXTP1))go to 245
+  if ((ITRN.le.0).and.(IREC2.ge.CFG_MAXTP1))go to 245
   if (ITRN.le.0)go to 60
   ISPC = NUMSP
 
@@ -2449,8 +2449,8 @@ subroutine CRATET
      !  LOOP THROUGH DEAD TREES AND DUB MISSING HEIGHTS FOR THIS SPECIES.
 
      141 continue
-     if (IREC2.gt. MAXTRE) go to 150
-     do II = IREC2,MAXTRE
+     if (IREC2.gt. CFG_MAXTRE) go to 150
+     do II = IREC2,CFG_MAXTRE
         if (ISP(II).ne.ISPC) go to 145
         if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
              &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
@@ -3231,8 +3231,8 @@ subroutine CRATET
 
   !  CHECK FOR MISSING CROWNS ON CYCLE 0 DEAD TREES.
 
-  if (IREC2.gt. MAXTRE) go to 192
-  do I = IREC2,MAXTRE
+  if (IREC2.gt. CFG_MAXTRE) go to 192
+  do I = IREC2,CFG_MAXTRE
      if (ICR(I).le.0)MISSCR = .true.
      191 continue
   end do

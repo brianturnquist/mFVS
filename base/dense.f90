@@ -3,7 +3,7 @@
 !======================================!
 ! BASE $Id$
 subroutine DENSE
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
 
   !   THIS SUBROUTINE CALCULATES THE AVERAGE HEIGHT OF THE STAND,
@@ -64,8 +64,8 @@ subroutine DENSE
   !  THE LAST FIVE YEARS (TREE HISTORY 6,7 = IMC() OF 7)
   !  OLDER DEAD (TREE HISTORY 8,9 = IMC() OF 9) LOAD DBH OF 0.
 
-  if (IREC2.gt.MAXTRE) go to 12
-  do I = IREC2,MAXTRE
+  if (IREC2.gt.CFG_MAXTRE) go to 12
+  do I = IREC2,CFG_MAXTRE
      WK3(I) = DBH(I)
      if (IMC(I) .eq. 9) WK3(I) = 0.
      11 continue
@@ -123,7 +123,7 @@ subroutine DENSE
   !  DO NOT WIPE OUT THE POINT DENSITY STATS.
 
   if (LBKDEN.and..not.LREDO) go to 15
-  do IP = 1,MAXPLT
+  do IP = 1,CFG_MAXPLT
      BAAA(IP) = 0.0
      PCCF(IP) = 0.0
      PTPA(IP) = 0.0
@@ -231,8 +231,8 @@ subroutine DENSE
   end do
   if (.not.LREDO) go to 53
   LREDO = .false.
-  if (IREC2.gt.MAXTRE) goto 49
-  do I = IREC2,MAXTRE
+  if (IREC2.gt.CFG_MAXTRE) goto 49
+  do I = IREC2,CFG_MAXTRE
      WK3(I) = 0.01
      52 continue
   end do

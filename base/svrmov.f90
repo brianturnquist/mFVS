@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVRMOV (REMOVE,ISWTCH,SSNG,DSNG,CTCRWN,ICURYEAR)
+  use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
   implicit none
 
   !     STAND VISUALIZATION GENERATION
@@ -85,7 +86,7 @@ subroutine SVRMOV (REMOVE,ISWTCH,SSNG,DSNG,CTCRWN,ICURYEAR)
 
   !     INITIALIZE THE PLOT-BASED VECTORS
 
-  do II = 1, MAXPLT
+  do II = 1, CFG_MAXPLT
      WPP(II) = 0
      PPP(II) = 0
      IPLCNT(II) = 0
@@ -113,7 +114,7 @@ subroutine SVRMOV (REMOVE,ISWTCH,SSNG,DSNG,CTCRWN,ICURYEAR)
 
   !     CLEAR OUT OTHER VECTORS
 
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      NTOADD(I) = 0
      FRACAD(I) = 0
      NOBTS(I) = 0

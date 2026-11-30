@@ -3,7 +3,7 @@
 !========================!
 ! DBSQLITE $Id$
 subroutine DBSTRLS(IWHO,KODE,TEM)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !     PURPOSE: TO OUTPUT THE TREELIST DATA TO THE DATABASE
@@ -460,14 +460,14 @@ subroutine DBSTRLS(IWHO,KODE,TEM)
   !     THE INVENTORY DATA AT THE BOTTOM OF THE TREELIST.
 
   if (ITREELIST .eq.0) return
-  if ((IREC2.ge.MAXTP1).or.(ITPLAB.eq.3).or.&
+  if ((IREC2.ge.CFG_MAXTP1).or.(ITPLAB.eq.3).or.&
        &(ICYC.ge.1)) then
      iRet = fsql3_finalize(IoutDBref)
      iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
      return
   end if
 
-  do I = IREC2,MAXTRE
+  do I = IREC2,CFG_MAXTRE
 
      P = (PROB(I) / GROSPC) / (FINT/FINTM)
      write(TID,'(I8)') IDTREE(I)

@@ -196,6 +196,8 @@ reaches them.
 | SP04 | 3, 10 | `IDF` in `estb/esaddt.f90` and `LTPAINV` in `estb/esfltr.f90` are among the parameter expressions to convert. Convert them unchanged; do not fix them in the same batch. |
 | SP05, SP07, SP10/SP12 for `MISINT` | 4 | Renaming is safe. Do not rewrite the mislabelled CA/OC/WS DATA blocks as assignments until the fix is decided: assignment makes the last value win, which would change `ADGP`. |
 | SP06, SP17, MOD17 | 60, 70 and the root-disease restart limit | Compare restarted runs with restarted runs. IE restarted and continuous runs already differ in six tables, and BC and ON restarted projections diverge from the straight run (bug 70, recorded by the SP19 restart decks). |
+| MOD17, SP17 | 72 | The economics restart moves the first `ITRN*MAX_LOGS` words of each `(MAXTRE,MAX_LOGS)` log array, not every log of the live trees. SP06's PUTGETTR_MOD keeps those words at any storage size; fixing it changes the restart layout. |
+| Poisoned-storage runs (SP06 on), SP11 | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in `fire/ls/fmvinit.f90`; `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, best with SP11's fire batch or as its own change. |
 | SP05–SP07, SP15 | 53, 56, 63 | Undefined values that depend on memory layout. None reaches standard outputs, but debug output and direct NVEL checks can change. Repeat runs before calling a difference a regression. |
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
@@ -732,13 +734,105 @@ reaches them.
   detection. It was restored by copying the prefixed driver in the same
   folder (same GNU Fortran 14.3.0, so the suite cache stayed valid).
 
-- [ ] **SP06 — Do the same for trees and plots.**
+- [x] **SP06 — Do the same for trees and plots.**
   Give `MAXTRE` an active limit, including the `IREC2..MAXTRE` dead-record
   region, compression thresholds and API limits. Treat `MAXPLT` the same way.
   Storage is sized for the largest configuration: 6,000 trees (ON) and 500
   plots. Acceptance: identical results and byte-identical `.stop` files under
   both modes, including the SP19 deck near ON's tree limit and decks near the
   3,000 and 4,000 limits.
+
+  Result, 29 November 2026 (macOS arm64, Homebrew GNU Fortran 15.2.0): each
+  `PRGPRM` gains `MAXTRE_NATIVE` and `MAXPLT_NATIVE`, with the same literals
+  as `MAXTRE` and `MAXPLT` (the inventory test checks they agree). `MAXTRE`,
+  `MAXTP1` and `MAXPLT` now mean storage only. The active limits are
+  `CFG_MAXTRE`, `CFG_MAXTP1` (always `CFG_MAXTRE+1`, IREC2's "no dead
+  records" value) and `CFG_MAXPLT` in VARCFG_MOD, `protected` and
+  initialized from the native values.
+
+  Of the 298 tree and plot active-extent statements, 287 were moved:
+  - loops over records and plots, and the dead-record region
+    `IREC2..CFG_MAXTRE` with its starting value;
+  - bound checks, the tripling limit (`CFG_MAXTRE/3`), ESNUTR's room checks
+    (70% of the limit, and room for sprouts), ESTUMP's stump cap and
+    RDESCP's establishment limit;
+  - the COMPRESS keyword's default target, the root-disease `IRINIT` default,
+    EVLDX's loop over cut records and FMSADD's initial snag pass;
+  - restart counts: PHT and the plot arrays in PUTSTD/GETSTD, and the fire,
+    root-disease, mistletoe and VARPUT/VARGET transfers;
+  - the API's `fvsDimSizes` results and tree-count checks.
+
+  ESNUTR's compression target `NCLAS` (40% of the limit) was a parameter on
+  `MAXTRE` in `estb` and `strp`; it is now assigned from `CFG_MAXTRE` at
+  entry (IELimit's COMPRESS to 1,200 shows the same value). Restart
+  transfers that moved a run of words through a `(MAXTRE,...)` array,
+  CROWNWC's six columns (two more of the 298) and the economics extension's
+  four log arrays, now go through the new PUTGETTR_MOD (`pg/putgettr_mod.f90`). It moves the same
+  words as the native layout, column by column on `CFG_MAXTRE`, at any
+  storage size. Which words the economics transfer moves is itself wrong;
+  that is bug 72, kept as it was.
+
+  Nine statements stay on storage deliberately: the SSTAGE helpers'
+  dimension dummies with their six call arguments, and the STATS
+  EQUIVALENCE offsets. A scope-aware scan for whole-array uses of tree- and
+  plot-shaped arrays found 12 scalar fills (left: they only write the
+  inactive tail), CMRANG's indexed argument and no whole-array I/O,
+  reduction or expression. The configuration report now has 2,477 sites, no
+  MAXPLT restart or API flags, and MAXTRE restart flags only on RDTREE's
+  storage declaration. The inventory test pins the nine.
+
+  New decks (outputs recorded by running them on both references):
+  - `IELimit`: stand IELIM1 has 2,945 records against IE's 3,000; a
+    regeneration tally above 70% of the limit compresses it to 1,200
+    classes. IELIM2 has 1,092 live records, between one third of the active
+    limit and one third of the largest storage, where tripling would start if
+    the storage size were used. IELIM1 is also stopped and restarted with
+    the fire and economics extensions.
+  - `BCLimit`: BCLIM1 has 3,920 records against 4,000; aspen sprouts after
+    a partial thinning compress it to 2,880 and 2,800. BCLIM2 has 1,650 live
+    records (BC's tripling window). BCLIM1 is also stopped and restarted.
+  - `ONLimit` now also stops and restarts its 5,828-record stand.
+
+  Verification:
+  - The full suite with `--with-new-decks` passes **24/24** against
+    corrected `513a51c5` and **24/24** against immediate `91bcf632`.
+  - Under poisoned storage with all three sizes raised (MAXSP 108, MAXTRE
+    6,000, MAXPLT 500), 23 variants match both references in every file,
+    restart files byte for byte included. ON differs only in its two
+    fire-model restart files, `ONRestart.stop` and the new
+    `ONLimitRestart.stop`, 16 bytes each: TFALL for two of the four ON
+    species that LS's fire initialization never assigns (bug 73, an
+    undefined local read that depends on memory layout). With those two
+    locals zeroed in a disposable copy, ON's poisoned run matched both
+    references in all 27 files, both runs repeated. This is the one
+    exception to the acceptance, and it is not an SP06 change.
+  - Negative controls, in disposable copies: unconverted HEAD with the new
+    decks under MAXTRE/MAXPLT poisoning fails IE, BC and ON (IE hangs in a
+    climate restart; ON's restart files grow because plot arrays are written
+    at storage size). With only the 70% room check, the tripling limit and
+    BC's sprout check put back, IE fails in its 8 IELimit outputs alone. With
+    only BC's sprout check put back, BC fails in its 6 BCLimit outputs alone.
+    Existing decks do not catch the IE thresholds or the BC sprout check.
+  - The inventory tests, `check_poison_storage.py` (5/5) and
+    `check_build_support.py` pass. `git diff --check` reports only the CR
+    line endings of the three CRLF test makefiles, as SP19's commit did.
+
+  Two macOS problems in `check_poison_storage.py` (SP03 was verified on
+  Windows) were repaired: its module directories and programs had the same
+  names, and Apple silicon reports a floating-point trap as SIGILL rather
+  than SIGFPE. Its inventory test now reads the PRGPRM files the manifests
+  select, so stale copies in build directories are ignored.
+
+  Coverage limits and decisions:
+  - ON's tree storage and NE's species storage are already the largest, so
+    poisoning does not exercise them. Only TT, BC and ON have plot storage
+    raised.
+  - As in SP05, poisoning covers COMMON arrays in includes only, and
+    restarted runs are not re-poisoned. The API tree routines and debug
+    paths are not run by the suite.
+  - The original-F77 comparison was not rerun: no arithmetic changed, and
+    original BC/ON stop at keyword input (bug 5).
+  - Verified on macOS only; Windows was not rerun for this task.
 
 - [ ] **SP07 — Convert BLOCK DATA to initialization routines.**
   Turn each per-variant BLOCK DATA into a uniquely named routine that assigns

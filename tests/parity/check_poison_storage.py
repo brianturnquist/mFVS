@@ -16,6 +16,7 @@ and the programs are compiled with the makefile's optimization and trap flags.
 from __future__ import annotations
 
 import os
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from poison_storage import native_values, poison_routine, raise_storage  # noqa: E402
 
 WINDOWS = sys.platform == "win32"
+APPLE_SILICON = sys.platform == "darwin" and platform.machine() == "arm64"
 FLAGS = ["-O2", "-ffp-contract=off", "-cpp",
          "-ffpe-trap=invalid,zero,underflow,overflow,denormal", "-fbacktrace"]
 
@@ -79,7 +81,7 @@ end program FIXTURE
 def build_and_run(work: Path, name: str, defines: list[str], poison: bool) -> subprocess.CompletedProcess:
     program = work / (name + (".exe" if WINDOWS else ""))
     sources = [str(work / "fixture.f90")] + ([str(work / "poison_inactive.f90")] if poison else [])
-    subprocess.run(["gfortran", *FLAGS, *defines, f"-I{work}", f"-J{work / name}", *sources,
+    subprocess.run(["gfortran", *FLAGS, *defines, f"-I{work}", f"-J{work / (name + '_mod')}", *sources,
                     *(["-static"] if WINDOWS else []), "-o", str(program)],
                    cwd=work, check=True, capture_output=True, env=dict(os.environ))
     return subprocess.run([str(program)], cwd=work, capture_output=True, text=True, env=dict(os.environ))
@@ -98,8 +100,10 @@ def main() -> int:
         native = native_values(work / "PRGPRM.f90")
         assert native == {"MAXSP": 5, "MAXTRE": 40, "MAXPLT": 3}, native
         # Native build: the default as it is today, no poisoning.
+        # One module directory per build; named apart from the program, which
+        # has no .exe suffix outside Windows.
         for sub in ("native", "clean", "real", "int"):
-            (work / sub).mkdir()
+            (work / (sub + "_mod")).mkdir()
         baseline = build_and_run(work, "native", ["-DNACTIVE=5", "-DREADTO=5"], poison=False)
         storage = {"MAXSP": 12, "MAXTRE": 60, "MAXPLT": 3}
         raise_storage(work / "PRGPRM.f90", storage)
@@ -115,7 +119,10 @@ def main() -> int:
         results.append(("active-extent reads run unchanged under poisoning",
                         baseline.returncode == 0 and clean.returncode == 0 and clean.stdout == baseline.stdout))
         planted = build_and_run(work, "real", ["-DPOISON", "-DNACTIVE=5", "-DREADTO=MAXSP"], poison=True)
-        trapped = planted.returncode != 0 and "Floating-point exception" in planted.stderr
+        # gfortran reports the trap as SIGFPE ("Floating-point exception"); on
+        # Apple silicon an enabled floating-point trap arrives as SIGILL instead.
+        signal = "SIGILL: Illegal instruction" if APPLE_SILICON else "Floating-point exception"
+        trapped = planted.returncode != 0 and signal in planted.stderr
         results.append(("planted real read of an inactive species slot traps", trapped))
         integer = build_and_run(work, "int", ["-DPOISON", "-DINTREAD", "-DNACTIVE=5", "-DREADTO=5"], poison=True)
         results.append(("planted integer read of an inactive slot changes output",

@@ -3338,6 +3338,7 @@ contains
   !===============================!
   ! CANADA-BC $Id$
   subroutine REGBC(LCON)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     logical :: LCON
@@ -5422,7 +5423,7 @@ contains
 
     end if
 
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        ZRAND(I) = -999.0
     end do
 
@@ -5434,6 +5435,7 @@ contains
   !===============================!
   ! CANADA-ON $Id: regent.f 3958 2022-04-14 07:53:29Z nickcrookston $
   subroutine REGON(LCON)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     logical :: LCON
@@ -6082,7 +6084,7 @@ contains
             &RHCON(ISPC) = RCOR2(ISPC)
        90 continue
     end do
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        ZRAND(I) = -999.0
     end do
     return
@@ -6093,6 +6095,7 @@ contains
   !===============================!
   ! CI $Id$
   subroutine REGCI(LCON)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     logical :: LCON
@@ -7666,7 +7669,7 @@ contains
        110 continue
     end do
 
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        ZRAND(I) = -999.0
     end do
 
@@ -16060,6 +16063,7 @@ contains
   !===============================!
   ! UT $Id$
   subroutine REGUT(LCON)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     logical :: LCON
@@ -16803,7 +16807,7 @@ contains
             &RHCON(ISPC) = RCOR2(ISPC)
        90 continue
     end do
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        ZRAND(I) = -999.0
     end do
     return
@@ -16814,6 +16818,7 @@ contains
   !===============================!
   ! WS $Id$
   subroutine REGWS(LCON)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     logical :: LCON
@@ -17652,7 +17657,7 @@ contains
        90 continue
     end do
 
-    do I = 1,MAXTRE
+    do I = 1,CFG_MAXTRE
        ZRAND(I) = -999.0
     end do
 

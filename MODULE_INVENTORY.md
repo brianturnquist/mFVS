@@ -241,7 +241,8 @@ per-variant: BLKDAT ×24, FMCBLK ×21, CUBRDS ×20, RDBLK1 ×15 and ESBLKD ×2.
 
 Every statement that names one of these inputs, or the runtime `VARACD`,
 has one kind and a use. The table gives the SP01 counts (4,729 statements
-outside `PRGPRM`); after SP05, 2,766 remain (see below):
+outside `PRGPRM`); 2,766 remained after SP05 and 2,477 after SP06 (see
+below):
 
 | Kind | Statements | Uses |
 |---|---:|---|
@@ -260,6 +261,20 @@ the FMSCUT leading dimension (1) and NVEL's local MAXSP in `r8init.f90` (1).
 MAXSP initialisers fell from 316 to 137 storage-wide fills (`X/MAXSP*v/`),
 and the restart and API flags on MAXSP are gone. The restart transfers of
 species-leading arrays go through PUTGETSP_MOD (`pg/putgetsp_mod.f90`).
+
+SP06 did the same for tree records and plots. PRGPRM gained
+`MAXTRE_NATIVE` and `MAXPLT_NATIVE`, and VARCFG_MOD the active limits
+`CFG_MAXTRE`, `CFG_MAXTP1` and `CFG_MAXPLT`; `MAXTRE`, `MAXTP1` and `MAXPLT`
+now mean storage only. Of the 298 tree and plot active-extent statements,
+287 moved to the active limits and the two restart transfers of `CROWNWC`
+go through PUTGETTR_MOD (`pg/putgettr_mod.f90`). Nine remain, deliberately
+on storage: the SSTAGE helpers' dimension dummies and their call arguments
+(8) and the STATS EQUIVALENCE offsets (1). Two size parameter expressions,
+ESNUTR's compression target `NCLAS` in `estb` and `strp`, became runtime
+values, and the economics restart's four log-array transfers, which never
+name `MAXTRE`, also go through PUTGETTR_MOD (bug 72). No MAXPLT restart or
+API flag remains; the two MAXTRE restart flags are RDTREE's storage
+declaration in PUTSTD and GETSTD.
 
 Flags mark the restart serializers (`pg/putstd.f90`, `pg/getstd.f90`: MAXSP
 210, MAXPLT 12, MAXTRE 4 statements) and the API adapters (MAXSP 31, MAXTRE 4,

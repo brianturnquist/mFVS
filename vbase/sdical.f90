@@ -3,7 +3,7 @@
 !====================!
 ! VBASE $Id$
 subroutine SDICAL (IWHO,XMAX)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE COMPUTES THE MAXIMUM SDI IN EFFECT FOR A STAND.
@@ -125,7 +125,7 @@ subroutine SDICAL (IWHO,XMAX)
 
   if (DEBUG)write(JOSTND,*)' IWHO,LSTART,IREC2= ',IWHO,LSTART,IREC2
   if ((IWHO .eq.1) .and. LSTART) then
-     do II = IREC2,MAXTRE
+     do II = IREC2,CFG_MAXTRE
         ISPC = ISP(II)
         DPROB = PROB(II)/(FINT/FINTM)
         if (DEBUG)write(JOSTND,*)' II,ISPC,IMC,DBH,DPROB= ',&

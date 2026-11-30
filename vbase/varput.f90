@@ -52,6 +52,7 @@ subroutine VARPUT (WK3,IPNT,ILIMIT,REALS,LOGICS,INTS)
 contains
 
   subroutine PUTAK
+    use VARCFG_MOD, only: CFG_MAXPLT
 
     !  AK
 
@@ -84,7 +85,7 @@ contains
     call BFWRIT (WK3, IPNT, ILIMIT, HTT11,     CFG_MAXSP,    2) ! from ESCOMN.F77
     call BFWRIT (WK3, IPNT, ILIMIT, HTT12,     CFG_MAXSP,    2)
     call BFWRIT (WK3, IPNT, ILIMIT, HTT13,     CFG_MAXSP,    2)
-    call BFWRIT (WK3, IPNT, ILIMIT, XMAXPT,    MAXPLT,   2)
+    call BFWRIT (WK3, IPNT, ILIMIT, XMAXPT,    CFG_MAXPLT,   2)
   end subroutine PUTAK
 
   subroutine PUTBC

@@ -3,7 +3,7 @@
 !============================================!
 ! CR $Id$
 subroutine CROWN
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -51,7 +51,7 @@ subroutine CROWN
 
   call BADIST(DEBUG)
   if (LSTART) then
-     do JJ = 1,MAXTRE
+     do JJ = 1,CFG_MAXTRE
         CRNEW(JJ) = 0.0
         10 continue
      end do
@@ -59,7 +59,7 @@ subroutine CROWN
 
   !  DUB CROWNS ON DEAD TREES IF NO LIVE TREES IN INVENTORY
 
-  if ((ITRN.le.0).and.(IREC2.lt.MAXTP1))go to 74
+  if ((ITRN.le.0).and.(IREC2.lt.CFG_MAXTP1))go to 74
 
   ! IF THERE ARE NO TREE RECORDS, THEN RETURN
 
@@ -230,8 +230,8 @@ subroutine CROWN
 
   !  DUB MISSING CROWNS ON CYCLE 0 DEAD TREES.
 
-  if (IREC2.gt. MAXTRE) go to 80
-  do I = IREC2,MAXTRE
+  if (IREC2.gt. CFG_MAXTRE) go to 80
+  do I = IREC2,CFG_MAXTRE
      if (ICR(I) .gt.0) go to 79
      ISPC = ISP(I)
      D = DBH(I)

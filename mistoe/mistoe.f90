@@ -3,6 +3,7 @@
 !=====================!
 ! MISTOE $Id$
 subroutine MISTOE
+  use VARCFG_MOD, only: CFG_MAXPLT
 
   !  Purpose:
   !     This is the main dwarf mistletoe processing routine. It reads the
@@ -196,7 +197,7 @@ subroutine MISTOE
   DMFLAG = .false.
 
   do ISPC = 1, CFG_MAXSP
-     do IPLT = 1, MAXPLT
+     do IPLT = 1, CFG_MAXPLT
         DMTALL(ISPC,IPLT) = 0.0
         SPPDMI(ISPC,IPLT) = 0.0
         SPPTPA(ISPC,IPLT) = 0.0
@@ -302,7 +303,7 @@ subroutine MISTOE
      !....    (DMRs of infected trees only) by the total number of infected
      !....    trees.
 
-     do IPLT = 1, MAXPLT
+     do IPLT = 1, CFG_MAXPLT
         if (SPPDMI(ISPC,IPLT) .gt.0.0&
              &.and. SPPTPA(ISPC,IPLT) .gt.0.0) then
            SPPDMI(ISPC,IPLT) = SPPDMI(ISPC,IPLT)/SPPTPA(ISPC,IPLT)

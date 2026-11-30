@@ -3,8 +3,9 @@
 !==================!
 ! PG $Id$
 subroutine FMPPGET (WK3, IPNT, ILIMIT)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   use PUTGETSP_MOD, only: BFRDSP
+  use PUTGETTR_MOD, only: BFRDTR
   implicit none
 
   !  Purpose:
@@ -150,9 +151,9 @@ subroutine FMPPGET (WK3, IPNT, ILIMIT)
   call IFREAD (WK3, IPNT, ILIMIT, SPSSALV, NSNAGZ     , 2)
   call IFREAD (WK3, IPNT, ILIMIT, SURFVL, MXDFMD*2*4  , 2)
   call IFREAD (WK3, IPNT, ILIMIT, YRDEAD, NSNAGZ      , 2)
-  call IFREAD (WK3, IPNT, ILIMIT, FMICR, MAXTRE       , 2)
+  call IFREAD (WK3, IPNT, ILIMIT, FMICR, CFG_MAXTRE       , 2)
   call IFREAD (WK3, IPNT, ILIMIT, IFUELMON, MXDFMD    , 2)
-  call IFREAD (WK3, IPNT, ILIMIT, ISPCC, MAXTRE       , 2)
+  call IFREAD (WK3, IPNT, ILIMIT, ISPCC, CFG_MAXTRE       , 2)
 
   call LFREAD (WK3, IPNT, ILIMIT, LOGICS,   MXL, 2)
   LANHED = LOGICS ( 1)
@@ -322,8 +323,8 @@ subroutine FMPPGET (WK3, IPNT, ILIMIT)
   call BFREAD (WK3, IPNT, ILIMIT, V2T,     CFG_MAXSP       , 2)
   call BFREAD (WK3, IPNT, ILIMIT, BURNED,  3*MXFLCL    , 2)
   call BFREAD (WK3, IPNT, ILIMIT, BURNLV,  2           , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, FIRKIL,  MAXTRE      , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, FMPROB,  MAXTRE      , 2)
+  call BFREAD (WK3, IPNT, ILIMIT, FIRKIL,  CFG_MAXTRE      , 2)
+  call BFREAD (WK3, IPNT, ILIMIT, FMPROB,  CFG_MAXTRE      , 2)
   call BFREAD (WK3, IPNT, ILIMIT, OLDICTWT, 2          , 2)
   !------- Carbon reporting REAL variables --------
   call BFREAD (WK3, IPNT, ILIMIT, CDBRK,   2           , 2)
@@ -336,11 +337,11 @@ subroutine FMPPGET (WK3, IPNT, ILIMIT)
   call BFREAD (WK3, IPNT, ILIMIT, UBD,      2          , 2)
   call BFREAD (WK3, IPNT, ILIMIT, CWDVOL,  3*10*2*5    , 2)
   call BFREAD (WK3, IPNT, ILIMIT, CWDCOV,  3*10*2*5    , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, PREMST,  MAXTRE      , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, PREMCR,  MAXTRE      , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, DBHC,  MAXTRE        , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, HTC,  MAXTRE         , 2)
-  call BFREAD (WK3, IPNT, ILIMIT, CROWNWC, MAXTRE*6    , 2)
+  call BFREAD (WK3, IPNT, ILIMIT, PREMST,  CFG_MAXTRE      , 2)
+  call BFREAD (WK3, IPNT, ILIMIT, PREMCR,  CFG_MAXTRE      , 2)
+  call BFREAD (WK3, IPNT, ILIMIT, DBHC,  CFG_MAXTRE        , 2)
+  call BFREAD (WK3, IPNT, ILIMIT, HTC,  CFG_MAXTRE         , 2)
+  call BFRDTR (WK3, IPNT, ILIMIT, CROWNWC, CFG_MAXTRE*6, 2)
   call BFREAD (WK3, IPNT, ILIMIT, SETDECAY, MXFLCL*4   , 2)
   !------- new CFIM variables --------
   call BFREAD (WK3, IPNT, ILIMIT, CFIM_INPUT, 26       , 2)

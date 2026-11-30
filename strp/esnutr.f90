@@ -3,7 +3,7 @@
 !==================================================!
 ! STRP $Id$
 subroutine ESNUTR
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.
@@ -20,9 +20,13 @@ subroutine ESNUTR
   integer :: NCLAS,MYACT2(5),IESTB(3),NTODO,KDT,I,NP,IACTK,IDT,J,IGRP
   integer :: IULIM,IG,IGSP,ITRGT,ISQ,KD,IST,NP1,NT,ITODO,NPNATS
   real    :: PRMS(3)
-  parameter (NCLAS = INT(real(MAXTRE)*.4))
   logical :: DEBUG,LONE
   data IESTB/427,428,429/,MYACT2/95,440,442,430,431/
+
+  !     NCLAS, THE COMPRESSION TARGET, IS 40% OF THE ACTIVE TREE LIMIT. IT
+  !     WAS A PARAMETER ON MAXTRE; IT FOLLOWS CFG_MAXTRE SINCE SP06.
+
+  NCLAS = INT(real(CFG_MAXTRE)*.4)
   LONE = .false.
 
   !     SET THE DEBUG OPTION
@@ -104,8 +108,8 @@ subroutine ESNUTR
   70 format ('IN ESNUTR: ITRNRM=',I5,'; LSPRUT=',L2)
   if (LSPRUT) then
      if (ITRNRM.ge.1) then
-        if (ITRN+ITRNRM.gt.MAXTRE) then
-           ITRGT = MAXTRE-ITRNRM
+        if (ITRN+ITRNRM.gt.CFG_MAXTRE) then
+           ITRGT = CFG_MAXTRE-ITRNRM
            if (NCLAS.gt.ITRGT) ITRGT = NCLAS
            call ESCPRS (ITRGT,DEBUG)
         end if
@@ -302,7 +306,7 @@ subroutine ESNUTR
 
   !     MAKE SURE THERE IS ROOM IN THE TREELIST TO HOLD NEW TREES.
 
-  if (ITRN.gt.MAXTRE*.7.and. NTODO.gt.0) call ESCPRS (NCLAS,DEBUG)
+  if (ITRN.gt.CFG_MAXTRE*.7.and. NTODO.gt.0) call ESCPRS (NCLAS,DEBUG)
 
   !     ESTABLISH NEW TREES
 

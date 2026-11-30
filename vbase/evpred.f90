@@ -3,6 +3,7 @@
 !====================!
 ! VBASE $Id$
 subroutine EVPRED
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE COMPUTES VALUES OF PRE-DEFINED EVENT MONITOR
@@ -77,7 +78,7 @@ subroutine EVPRED
   !  FIRST SORT BY HT. NEXT LOOP THROUGH THE TREES AND COMPUTE PERCENT
   !  CANOPY COVER.
 
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      if (I .le. ITRN) then
         INDEX(I) = I
      else

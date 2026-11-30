@@ -3,7 +3,7 @@
 !===========================!
 ! VORGANON $Id$
 subroutine ORG_INTREE (ORGINP,LKECHO)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -72,15 +72,15 @@ subroutine ORG_INTREE (ORGINP,LKECHO)
 
      !        SET INITIAL VALUES
 
-     do II = 1,MAXTRE
+     do II = 1,CFG_MAXTRE
         do I = 1,6
            DAMSEV(I,II) = 0
         end do
      end do
 
      IRECRD = 0
-     IREC2 = MAXTP1
-     IMAX = MAXTP1
+     IREC2 = CFG_MAXTP1
+     IMAX = CFG_MAXTP1
      LSTKNT = 1
      NSTKNT = 0
   end if
@@ -313,7 +313,7 @@ subroutine ORG_INTREE (ORGINP,LKECHO)
   end do
   50 continue
   IPTKNT = IPTKNT + 1
-  if (IPTKNT .gt. MAXPLT) go to 15
+  if (IPTKNT .gt. CFG_MAXPLT) go to 15
   IPVEC(IPTKNT) = ITREI
   ITRE(I) = IPTKNT
 

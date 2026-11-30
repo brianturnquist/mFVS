@@ -3,7 +3,7 @@
 !====================!
 ! VBASE $Id$
 subroutine PRTRLS (IWHO)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !     PRINT THE TREE LIST.
@@ -592,9 +592,9 @@ subroutine PRTRLS (IWHO)
      !  FOR CYCLE 0 TREELIST, PRINT DEAD TREES WHICH WERE PRESENT IN
      !  THE INVENTORY DATA AT THE BOTTOM OF THE TREELIST.
 
-     if ((IREC2.ge.MAXTP1).or.(ITPLAB.eq.3).or.(ICYC.ge.1))go to 200
+     if ((IREC2.ge.CFG_MAXTP1).or.(ITPLAB.eq.3).or.(ICYC.ge.1))go to 200
 
-     do I = IREC2,MAXTRE
+     do I = IREC2,CFG_MAXTRE
 
         !  WRITE HEADER FOR CASE WHERE NO LIVE TREES IN INVENTORY
 

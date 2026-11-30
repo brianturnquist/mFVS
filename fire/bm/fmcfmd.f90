@@ -336,6 +336,7 @@ end
   !     THE FIRST CANOPY BREAKPOINT, IF ANY.
 
 subroutine BMSTAGE(CCA,CCB,LA)
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   ! Common blocks
@@ -369,7 +370,7 @@ subroutine BMSTAGE(CCA,CCB,LA)
   XHT = 0.0
   CRS1 = 0.0
   CRS2 = 0.0
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      LA(I) = .false.
   end do
 

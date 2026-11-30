@@ -3,6 +3,7 @@
 !=============================!
 ! CANADA-NEWMIST $Id$
 subroutine DMOPTS
+  use VARCFG_MOD, only: CFG_MAXPLT
   implicit none
 
   ! **DMOPTS -- NISI  Date of last revision: April 10 1994
@@ -124,7 +125,7 @@ subroutine DMOPTS
 
      if (IPTINV .gt.1) then
 
-        do i = 1, MAXPLT
+        do i = 1, CFG_MAXPLT
            PltDns(i) = 0.0
            20 continue
         end do
@@ -141,7 +142,7 @@ subroutine DMOPTS
 
         Var = 0.0
         n = 0
-        do i = 1, MAXPLT
+        do i = 1, CFG_MAXPLT
            if (PltDns(i) .gt.0.0) then
               Var = Var + (PltDns(i) - Mean)**2
               n = n + 1

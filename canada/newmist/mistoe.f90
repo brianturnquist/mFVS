@@ -3,7 +3,7 @@
 !=============================!
 ! CANADA-NEWMIST $Id$
 subroutine MISTOE
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT
   implicit none
 
   !  **MISTOE--MS  Date of last revision:  03/10/05
@@ -206,7 +206,7 @@ subroutine MISTOE
   if (NEWMOD .and. MISFLG) NEWSI = .true.
 
   do ISPC = 1, CFG_MAXSP
-     do IPLT = 1, MAXPLT
+     do IPLT = 1, CFG_MAXPLT
         DMTALL(ISPC,IPLT) = 0.0
         SPPDMI(ISPC,IPLT) = 0.0
         SPPTPA(ISPC,IPLT) = 0.0
@@ -326,7 +326,7 @@ subroutine MISTOE
         !....     (DMRs of infected trees only) by the total number of infected
         !....     trees.
 
-        do IPLT = 1, MAXPLT
+        do IPLT = 1, CFG_MAXPLT
            if (SPPDMI(ISPC,IPLT) .gt.0.0&
                 &.and. SPPTPA(ISPC,IPLT) .gt.0.0) then
               SPPDMI(ISPC,IPLT) = SPPDMI(ISPC,IPLT)/SPPTPA(ISPC,IPLT)

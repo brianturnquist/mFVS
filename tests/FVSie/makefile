@@ -1,6 +1,6 @@
 
 all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
-	firedb climdb climate climatePutGet maxActs ccadj nested
+	firedb climdb climate climatePutGet maxActs ccadj nested IELimit
 
 iet01 :
 	@echo Test iet01, basic functionality
@@ -143,6 +143,15 @@ nested :
 	rm -f NestedAddFile.tmp NestedAddFile.tmp.save
 	@echo Test Nested Addfile keyword ended
 	@echo Tests\FVSie\makefile finished
+
+IELimit :
+	@echo "Test IELimit (2945 and 1235 tree records; IELIM1 stopped in 2034 and restarted)"
+	rm -f IELimit.db IELimitOut.db IELimit.out IELimit.sum IELimitRestart.db IELimitRestart.out IELimitRestart.sum IELimitRestart.stop
+	sqlite3 IELimit.db "ATTACH 'FVS_Data.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = '01160805050028' UNION ALL SELECT * FROM s.FVS_StandInit WHERE Stand_ID = '01160805050028'; UPDATE FVS_StandInit SET Stand_ID = 'IELIM' || rowid, Stand_CN = 'IELIM' || rowid; CREATE TABLE FVS_TreeInit AS SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<31) SELECT k FROM r) WHERE t.Stand_ID = '01160805050028' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'IELIM1', Stand_CN = 'IELIM1', Tree_ID = rowid, Tree_Count = Tree_Count/31.0; INSERT INTO FVS_TreeInit SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<13) SELECT k FROM r) WHERE t.Stand_ID = '01160805050028' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'IELIM2', Stand_CN = 'IELIM2', Tree_ID = rowid - 2945, Tree_Count = Tree_Count/13.0 WHERE Stand_ID = '01160805050028';"
+	-../../bin/FVSie --keywordfile=IELimit.key
+	-../../bin/FVSie --keywordfile=IELimitRestart.key --stoppoint=2,2034,IELimitRestart.stop
+	-../../bin/FVSie --restart=IELimitRestart.stop
+	@echo "Test IELimit ended"
 
 clean : 
 #	remove calibStats files

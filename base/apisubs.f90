@@ -16,7 +16,7 @@
 
 subroutine fvsDimSizes(ntrees,ncycles,nplots,maxtrees,maxspecies, &
      & maxplots,maxcycles)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
   ! Common blocks
   include "PRGPRM.f90"
@@ -36,9 +36,9 @@ subroutine fvsDimSizes(ntrees,ncycles,nplots,maxtrees,maxspecies, &
   end if
   ncycles = NCYC
   nplots = IPTINV
-  maxtrees = MAXTRE
+  maxtrees = CFG_MAXTRE
   maxspecies = CFG_MAXSP
-  maxplots = MAXPLT
+  maxplots = CFG_MAXPLT
   maxcycles = MAXCYC
   return
 end subroutine fvsDimSizes
@@ -104,6 +104,7 @@ end subroutine fvsTreeAttrC
 #endif
 
 subroutine fvsTreeAttr(name,nch,action,ntrees,attr,rtnCode)
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !     set and/or gets the named tree attributes
@@ -138,7 +139,7 @@ subroutine fvsTreeAttr(name,nch,action,ntrees,attr,rtnCode)
   action = action(1:3)
 
   rtnCode = 0
-  if (ntrees > MAXTRE) then
+  if (ntrees > CFG_MAXTRE) then
      attr = 0
      rtnCode = 2
      return
@@ -839,6 +840,7 @@ end subroutine fvsEvmonAttr
 
 subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
      & in_plot,in_tpa,ntrees,rtnCode)
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !     rtnCode = 0 when all is OK
@@ -866,7 +868,7 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
   integer :: ntrees,rtnCode,i
 
   rtnCode = 0
-  if (ntrees == 0 .or. ntrees+itrn > MAXTRE) then
+  if (ntrees == 0 .or. ntrees+itrn > CFG_MAXTRE) then
      rtnCode = 1
      return
   end if
@@ -1034,6 +1036,7 @@ end subroutine fvsSpeciesCodeC
 #endif
 
 subroutine fvsCutTrees(pToCut,ntrees,rtnCode)
+  use VARCFG_MOD, only: CFG_MAXTRE
 
   ! Common blocks
   include "PRGPRM.f90"
@@ -1047,7 +1050,7 @@ subroutine fvsCutTrees(pToCut,ntrees,rtnCode)
   integer :: ntrees,rtnCode
   double precision :: pToCut(ntrees)
   pToCut = 0.
-  if (ntrees <= 0 .or. ntrees > maxtre) then
+  if (ntrees <= 0 .or. ntrees > CFG_MAXTRE) then
      rtnCode = 1
      return
   end if

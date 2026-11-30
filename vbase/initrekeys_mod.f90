@@ -433,6 +433,7 @@ contains
   end subroutine INKCHEAPO
 
   subroutine INKCOMPRESS(LNOTBK,ARRAY,IDT,KODE,LKECHO,KEYWRD,I)
+    use VARCFG_MOD, only: CFG_MAXTRE
     implicit none
 
     include 'PRGPRM.f90'
@@ -446,7 +447,7 @@ contains
     character(len=8) :: KEYWRD
     integer :: I
 
-    if (.not.LNOTBK(2)) ARRAY(2) = MAXTRE/2
+    if (.not.LNOTBK(2)) ARRAY(2) = CFG_MAXTRE/2
     if (.not.LNOTBK(3)) ARRAY(3) = 50.
     IDT = 1
     if (LNOTBK(1)) IDT = IFIX(ARRAY(1))

@@ -3,6 +3,7 @@
 !=====================!
 ! MISTOE $Id$
 subroutine MSPPPT (WK3, IPNT, ILIMIT)
+  use VARCFG_MOD, only: CFG_MAXPLT
 
   !  Purpose:
   !     Put (store) the mistletoe model data for a given stand.
@@ -124,7 +125,7 @@ subroutine MSPPPT (WK3, IPNT, ILIMIT)
   call IFWRIT (WK3, IPNT, ILIMIT, IMIST,  ITRN,  2)
   call IFWRIT (WK3, IPNT, ILIMIT, IDMSOUT, 4, 2)
   call IFWRIT (WK3, IPNT, ILIMIT, ISVSP4,  4, 2)
-  call IFWRIT (WK3, IPNT, ILIMIT, DMPLT, MAXPLT, 2)
+  call IFWRIT (WK3, IPNT, ILIMIT, DMPLT, CFG_MAXPLT, 2)
 
   call LFWRIT (WK3, IPNT, ILIMIT, MISCYC, MAXCYC*2, 2)
   call LFWRIT (WK3, IPNT, ILIMIT, MISTBL, CFG_MAXSP, 2)

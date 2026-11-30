@@ -3,7 +3,7 @@
 !===================!
 ! ESTB $Id$
 subroutine ESFLTR
-  use VARCFG_MOD, only: CFG_VARIANTCD
+  use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXPLT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -36,7 +36,7 @@ subroutine ESFLTR
 
   LTPAINV = CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'CI'.or.&
        &CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'KT'
-  do I = 1,MAXPLT
+  do I = 1,CFG_MAXPLT
      BAAINV(I) = 0.0
      if (LTPAINV) TPAAINV(I) = 0.0
      10 continue

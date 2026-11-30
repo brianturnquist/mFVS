@@ -3,6 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMSDIT
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !     PART OF THE FIRE MODEL EXTENSION. THIS ROUTINE IS ENTERED
@@ -79,7 +80,7 @@ subroutine FMSDIT
      FMPROB(I) = PROB(I)
      FMICR(I) = ICR(I)
   end do
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      FIRKIL(I) = 0.0
   end do
 

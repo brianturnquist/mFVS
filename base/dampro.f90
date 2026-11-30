@@ -3,6 +3,7 @@
 !============================================!
 ! BASE $Id$
 subroutine DAMPRO
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE CONTROLS THE PROCESSING DAMAGE AND SEVERITY CODES
@@ -58,9 +59,9 @@ subroutine DAMPRO
 
   !     If dead trees are present, set indices and process.
 
-  if (I1 .eq. 1 .and. IREC2 .ne. (MAXTRE + 1)) then
+  if (I1 .eq. 1 .and. IREC2 .ne. (CFG_MAXTRE + 1)) then
      I1 = IREC2
-     I2 = MAXTRE
+     I2 = CFG_MAXTRE
      go to 100
   end if
 

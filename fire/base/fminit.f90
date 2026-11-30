@@ -3,7 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMINIT
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !  PURPOSE:
@@ -45,7 +45,7 @@ subroutine FMINIT
   ITRNL = ITRN
   NSNAGSALV = 0
 
-  do J = 1,MAXTRE
+  do J = 1,CFG_MAXTRE
      ISPCC(J) = 0
   end do
 
@@ -943,7 +943,7 @@ subroutine FMINIT
      end do
   end do
 
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      FMPROB(I) = 0.0
      OLDHT(I) = 0.0
      OLDCRL(I) = 0.0

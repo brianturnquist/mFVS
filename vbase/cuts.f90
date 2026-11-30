@@ -3,7 +3,7 @@
 !==================!
 ! VBASE $Id$
 subroutine CUTS
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE IS CALLED ONCE PER CYCLE.  IT INITIALIZES THE
@@ -334,7 +334,7 @@ subroutine CUTS
 
   ! ZERO OUT THE REMOVED TREES (WK3), SNAG ARRAYS, YARDLOSS ARRAY
 
-  do IC = 1,MAXTRE
+  do IC = 1,CFG_MAXTRE
      WK3(IC) = 0.
      SSNG(IC) = 0.
      DSNG(IC) = 0.
@@ -416,7 +416,7 @@ subroutine CUTS
      go to 1950
   end if
   if (DEBUG) then
-     do I = 1,MAXPLT
+     do I = 1,CFG_MAXPLT
         if (PTBAA(I).eq.0..and. PCCF(I).eq.0..and. PTPA(I).eq.0.)&
              &go to 701
         write(JOSTND,*)' I,IPVEC(I),PTBAA,PCCF,PTPA = ',&
@@ -1569,7 +1569,7 @@ subroutine CUTS
 
   ! RESET YARD LOSS ACCUMULATOR TO 0.
 
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      YRDLOS(I) = 0.
      1455 continue
   end do
@@ -1739,7 +1739,7 @@ subroutine CUTS
 
   ! RESET YARD LOSS ACCUMULATOR TO 0.
 
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      YRDLOS(I) = 0.
      1710 continue
   end do

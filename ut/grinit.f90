@@ -3,7 +3,7 @@
 !=======================================!
 ! UT $Id$
 subroutine GRINIT
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1
   implicit none
 
   !  INITIALIZE PROGNOSIS MODEL VARIABLES
@@ -116,7 +116,7 @@ subroutine GRINIT
   PTPAWT = 0.
   IREC1 = 0
   RMAI = 50.0
-  IREC2 = MAXTP1
+  IREC2 = CFG_MAXTP1
   ITHNPI = 1
   ITHNPN = -1
   ITHNPA = 0

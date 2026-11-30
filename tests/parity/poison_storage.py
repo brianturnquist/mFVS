@@ -25,7 +25,10 @@ SP05 moved the species loops, checks, restart transfers and DATA statements
 to the active count (CFG_MAXSP) and the native count (MAXSP_NATIVE), so real
 variants run with MAXSP alone raised (`check_suite.py --poison-storage
 MAXSP`); only MAXSP's PRGPRM parameter is rewritten, never MAXSP_NATIVE.
-Raising MAXTRE and MAXPLT as well waits for SP06.
+SP06 did the same for tree records and plots (CFG_MAXTRE, CFG_MAXTP1 and
+CFG_MAXPLT, defaulting to MAXTRE_NATIVE and MAXPLT_NATIVE), so the default,
+all three sizes raised, now runs on real variants too. MAXTP1 follows the
+raised MAXTRE; the *_NATIVE parameters are never rewritten.
 `check_poison_storage.py` proves the mechanism on a planted fixture.
 """
 

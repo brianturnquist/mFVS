@@ -3,6 +3,7 @@
 !===============================!
 ! BASE $Id$
 subroutine CWIDTH
+  use VARCFG_MOD, only: CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE COMPUTES A CROWN WIDTH FOR EACH TREE RECORD USING
@@ -106,8 +107,8 @@ subroutine CWIDTH
   !  PROB IS NOT USED IN ESTIMATION OF CROWN WIDTH SO DON'T
   !  WORRY ABOUT INFLATION OF DEAD-TREE PROB HERE.
 
-  if (IREC2.gt.MAXTRE) go to 200
-  do I = IREC2,MAXTRE
+  if (IREC2.gt.CFG_MAXTRE) go to 200
+  do I = IREC2,CFG_MAXTRE
      ISPC = ISP(I)
      P = PROB(I)
      D = DBH(I)
@@ -199,8 +200,8 @@ subroutine CWIDTH
               290 continue
            end do
         end if
-        if (IREC2.gt.MAXTRE)go to 295
-        do I = IREC2,MAXTRE
+        if (IREC2.gt.CFG_MAXTRE)go to 295
+        do I = IREC2,CFG_MAXTRE
            LINCL = .false.
            if (ISPCC.eq.0 .or. ISPCC.eq.ISP(I)) then
               LINCL = .true.

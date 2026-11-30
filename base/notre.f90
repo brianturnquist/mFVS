@@ -3,6 +3,7 @@
 !==============================================!
 ! BASE $Id$
 subroutine NOTRE
+  use VARCFG_MOD, only: CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !  THIS SUBROUTINE CALCULATES THE NUMBER OF TREES PER ACRE EACH
@@ -30,7 +31,7 @@ subroutine NOTRE
   real    :: FP,FP2,VP,P,D
   integer :: I1,I2,I
 
-  if ((ITRN.le.0).and.(IREC2.ge.MAXTP1)) return
+  if ((ITRN.le.0).and.(IREC2.ge.CFG_MAXTP1)) return
   FP = FPA/PI
   FP2 = 0.0
   if (TFPA.gt.0.0) FP = 1.0/TFPA
@@ -82,13 +83,13 @@ subroutine NOTRE
      40 continue
   end do
   if ( I1 .ne. 1 ) go to 60
-  if ( IREC2 .eq. MAXTP1 ) go to  60
+  if ( IREC2 .eq. CFG_MAXTP1 ) go to  60
 
   !  RETURN TO STATEMENT 10 TO PROCESS THE NON-PROJECTABLE RECORDS
   !  AT THE END OF THE LIST.
 
   I1 = IREC2
-  I2 = MAXTRE
+  I2 = CFG_MAXTRE
 
   !  MULTIPLY THE PROB OF MORTALITY TREES BY THE RATIO OF THE GROWTH
   !  MEASUREMENT PERIOD LENGTH TO THE MORTALITY OBSERVATION PERIOD

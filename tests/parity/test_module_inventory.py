@@ -3,7 +3,7 @@
 import re
 import unittest
 
-from module_inventory import ROOT, build_index, collision_inventory, configuration_inventory
+from module_inventory import ROOT, build_index, collision_inventory, configuration_inventory, manifest_views
 
 
 class ModuleInventoryChecks(unittest.TestCase):
@@ -101,14 +101,28 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(constant, set())
         # SP05: each PRGPRM's native species count (the default active count)
         # equals its storage size; only the poisoned-storage mode raises MAXSP.
-        for prgprm in sorted(ROOT.glob("**/PRGPRM.f90")):
-            if "tests" in prgprm.relative_to(ROOT).parts:
-                continue
+        # The PRGPRM files are the manifests' selections, not every copy on
+        # disk (build directories hold staged, possibly stale, copies).
+        for prgprm in sorted({ROOT / view["PRGPRM.F90"] for view in manifest_views().values()}):
             text = prgprm.read_text(encoding="latin1")
             storage = re.findall(r"parameter\s*\(\s*MAXSP\s*=\s*(\d+)\s*\)", text, re.I)
             native = re.findall(r"parameter\s*\(\s*MAXSP_NATIVE\s*=\s*(\d+)\s*\)", text, re.I)
             self.assertEqual(len(storage), 1, prgprm)
             self.assertEqual(native, storage, prgprm)
+            # SP06: the same for the tree-record and plot limits.
+            for size in ("MAXTRE", "MAXPLT"):
+                storage = re.findall(rf"parameter\s*\(\s*{size}\s*=\s*(\d+)\s*\)", text, re.I)
+                native = re.findall(rf"parameter\s*\(\s*{size}_NATIVE\s*=\s*(\d+)\s*\)", text, re.I)
+                self.assertEqual(len(storage), 1, (prgprm, size))
+                self.assertEqual(native, storage, (prgprm, size))
+        # SP06 moved every tree and plot active extent to CFG_MAXTRE,
+        # CFG_MAXTP1 and CFG_MAXPLT. Only the reviewed storage uses remain:
+        # the SSTAGE helpers' dimension dummies and the STATS EQUIVALENCE.
+        remaining = {(s["source"], s["name"]) for s in self.configuration["sites"]
+                     if s["name"] in ("MAXTRE", "MAXTP1", "MAXPLT") and s["kind"] == "active extent"}
+        self.assertEqual(remaining, {("base/sstage.f90", "MAXTRE"), ("base/stats.f90", "MAXPLT")})
+        flagged = {key for key in self.configuration["flagged"] if key.startswith(("MAXTRE", "MAXPLT"))}
+        self.assertEqual(flagged, {"MAXTRE restart"})  # RDTREE's storage declaration in PUTSTD/GETSTD
 
     def test_collision_families_are_consistent(self) -> None:
         # SP02: no name is defined twice for one variant, proposed names are

@@ -3,6 +3,7 @@
 !=====================!
 ! MISTOE $Id$
 subroutine MISRAN(IARRAY,ISIZE)
+  use VARCFG_MOD, only: CFG_MAXTRE
 
   !  Purpose:
   !     Randomly inserts integers from 1 to ISIZE into the first ISIZE
@@ -79,7 +80,7 @@ subroutine MISRAN(IARRAY,ISIZE)
 
   !.... Check on ISIZE boundaries.
 
-  if (ISIZE.gt.MAXTRE.or.ISIZE.lt.1) then
+  if (ISIZE.gt.CFG_MAXTRE.or.ISIZE.lt.1) then
      print*,' *MISRAN* Error. Invalid ISIZE: ',ISIZE
      go to 9000
   end if

@@ -3,7 +3,7 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMSADD (YEAR,ITYP)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   ! PURPOSE:
@@ -252,7 +252,7 @@ subroutine FMSADD (YEAR,ITYP)
 
   if (ITYP .eq.3) then
      OLDITN = ITRN
-     ITRN = MAXTRE
+     ITRN = CFG_MAXTRE
   end if
 
   !     If this routine is called from keyword initialization, then skip the

@@ -3,7 +3,7 @@
 !=============================!
 ! BASE $Id$
 subroutine INTREE (RECORD,IRDPLV,ISDSP,SDLO,SDHI,LKECHO)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -82,15 +82,15 @@ subroutine INTREE (RECORD,IRDPLV,ISDSP,SDLO,SDHI,LKECHO)
      !        SET INITIAL VALUES
 
      IRECRD = 0
-     IREC2 = MAXTP1
-     IMAX = MAXTP1
+     IREC2 = CFG_MAXTP1
+     IMAX = CFG_MAXTP1
      LSTKNT = 1
      NSTKNT = 0
      IOSTAT = 0
 
      !     INITIALIZE DAMAGE/SEVERITY ARRAY.
 
-     do II = 1,MAXTRE
+     do II = 1,CFG_MAXTRE
         do I = 1,6
            DAMSEV(I,II) = 0
         end do
@@ -382,7 +382,7 @@ subroutine INTREE (RECORD,IRDPLV,ISDSP,SDLO,SDHI,LKECHO)
   end do
   50 continue
   IPTKNT = IPTKNT + 1
-  if (IPTKNT .gt. MAXPLT) go to 15
+  if (IPTKNT .gt. CFG_MAXPLT) go to 15
   IPVEC(IPTKNT) = ITREI
   ITRE(I) = IPTKNT
 

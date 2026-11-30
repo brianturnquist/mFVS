@@ -3,7 +3,7 @@
 !====================================!
 ! BASE $Id$
 subroutine STATS
-  use VARCFG_MOD, only: CFG_LMETRICVAR
+  use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_MAXPLT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -95,7 +95,7 @@ subroutine STATS
 
      1 continue
   end do
-  do I = 1,MAXPLT
+  do I = 1,CFG_MAXPLT
      SUMT(I) = 0.0
      SUMBA(I) = 0.0
      SUMBF(I) = 0.0

@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVCDBH (REMOV,IST)
+  use VARCFG_MOD, only: CFG_MAXPLT
   implicit none
 
   !     STAND VISUALIZATION GENERATION
@@ -46,7 +47,7 @@ subroutine SVCDBH (REMOV,IST)
   real    :: TPPP,RMV,TCDBHO,TCDBH,TDIFF,DIFF
 
   TPPP = 0
-  do II = 1, MAXPLT
+  do II = 1, CFG_MAXPLT
      WPP(II) = 0.
      PPP(II) = 0.
      IPLCNT(II) = 0

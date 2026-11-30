@@ -3,6 +3,7 @@
 !==========================!
 ! METRIC-STRP $Id$
 subroutine ESUCKR
+  use VARCFG_MOD, only: CFG_MAXTRE
   use ESSIZE_MOD, only: ESSIZE
   implicit none
 
@@ -172,7 +173,7 @@ subroutine ESUCKR
      !  NUMBER OF TREES THAT ROOT DISEASE CAN HANDLE.  IF RROT IS NOT
      !  BEING RUN, MXRR IS RETURNED AS MAXTRE.
 
-     call RDESCP (MAXTRE, MXRR)
+     call RDESCP (CFG_MAXTRE, MXRR)
 
      !     SET SPROUT KEYWORD MULTIPLIERS BASED ON DBH RANGE
 

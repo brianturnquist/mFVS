@@ -3,7 +3,7 @@
 !=================!
 ! RD $Id$
 subroutine RDPPGT (WK3, IPNT, ILIMIT)
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !  Purpose:
@@ -217,12 +217,12 @@ subroutine RDPPGT (WK3, IPNT, ILIMIT)
      call IFREAD (WK3, IPNT, ILIMIT, ICENSP(1,I),   ITOTRR, 2) !(ITOTRR,100)
      22 continue
   end do
-  call IFREAD (WK3, IPNT, ILIMIT, IDPLOT,        MAXTRE, 2)
+  call IFREAD (WK3, IPNT, ILIMIT, IDPLOT,        CFG_MAXTRE, 2)
   do I = 1, 50
      call IFREAD (WK3, IPNT, ILIMIT, INFISD(1,I),   ITOTRR, 2) !(ITOTRR,50)
      24 continue
   end do
-  call IFREAD (WK3, IPNT, ILIMIT, IPRFL,         MAXTRE, 2)
+  call IFREAD (WK3, IPNT, ILIMIT, IPRFL,         CFG_MAXTRE, 2)
   do I = 1, 50
      call IFREAD (WK3, IPNT, ILIMIT, IRDPLT(1,I),   ITOTRR, 2) !(ITOTRR,50)
      26 continue

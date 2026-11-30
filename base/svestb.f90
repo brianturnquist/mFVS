@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVESTB (I1)
+  use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
   implicit none
 
   !     STAND VISUALIZATION GENERATION
@@ -68,11 +69,11 @@ subroutine SVESTB (I1)
 
   !     INITIALIZATION OF VECTORS
 
-  do II = 1,MAXPLT
+  do II = 1,CFG_MAXPLT
      PPP(II) = 0
      IPLCNT(II) = 0
   end do
-  do I = 1,MAXTRE
+  do I = 1,CFG_MAXTRE
      NOBTS(I) = 0
      NTOADD(I) = 0
      FRACAD(I) = 0
@@ -375,7 +376,7 @@ subroutine SVESTB (I1)
      end do
      write (JOSTND,*) 'LEFT NOT ADDED=', X
      TPPP = 0
-     do II = 1, MAXPLT
+     do II = 1, CFG_MAXPLT
         PPP(II) = 0
         IPLCNT(II) = 0
      end do
@@ -471,15 +472,15 @@ subroutine SVESTB (I1)
 
   !     PROCESS THE SNAGS THAT MAY BE IN THE TREE LIST
 
-  if (IREC2.lt.MAXTP1) then
+  if (IREC2.lt.CFG_MAXTP1) then
 
      !     INITIALIZATION OF VECTORS
 
-     do II = 1,MAXPLT
+     do II = 1,CFG_MAXPLT
         PPP(II) = 0
         IPLCNT(II) = 0
      end do
-     do I = 1,MAXTRE
+     do I = 1,CFG_MAXTRE
         NOBTS(I) = 0
         NTOADD(I) = 0
         RMVSUM(I) = 0
@@ -487,7 +488,7 @@ subroutine SVESTB (I1)
      end do
 
      TPPP = 0
-     do II = IREC2,MAXTRE
+     do II = IREC2,CFG_MAXTRE
         I = ITRE(II)
 
         if (IMETRIC.eq.0) then
@@ -505,7 +506,7 @@ subroutine SVESTB (I1)
      !       NOTE: NOBTS IS ALWAYS 0 HERE FOR THE GIVEN RECORD
 
      ITOTAL = 0
-     do I = IREC2,MAXTRE
+     do I = IREC2,CFG_MAXTRE
         if (I1.eq.0) then
 
            if (IMETRIC.eq.0) then
@@ -535,14 +536,14 @@ subroutine SVESTB (I1)
 
         !         INITALIZE RMVSUM
 
-        do I = IREC2,MAXTRE
+        do I = IREC2,CFG_MAXTRE
            RMVSUM(I) = 0
         end do
 
         !         FIND TOTAL NUMBER OF TREES PER THIS PLOT
 
         N = 0
-        do I = IREC2,MAXTRE
+        do I = IREC2,CFG_MAXTRE
            if (ITRE(I).eq.IPLT) then
               N = N + 1
               NTRPLT(N) = I
@@ -622,7 +623,7 @@ subroutine SVESTB (I1)
      NN = 2
      NSNAGS = 0
      do II = 1,NN
-        do I = IREC2,MAXTRE
+        do I = IREC2,CFG_MAXTRE
            NP = NTOADD(I)
            if (NP.gt.0) then
 

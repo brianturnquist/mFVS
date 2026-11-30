@@ -3,7 +3,7 @@
 !=================!
 ! RD $Id$
 subroutine RDINIT
-  use VARCFG_MOD, only: CFG_MAXSP
+  use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
   implicit none
 
   !  Purpose :
@@ -436,7 +436,7 @@ subroutine RDINIT
      900 continue
   end do
 
-  do ITREC = 1, MAXTRE
+  do ITREC = 1, CFG_MAXTRE
      IDPLOT(ITREC) = 0
      IPRFL(ITREC) = 0
      1000 continue
@@ -755,7 +755,7 @@ subroutine RDINIT
   IRDOUT = 0
   IRFLAG = 0
   IRHAB = 1
-  IRINIT = 10*MAXTRE
+  IRINIT = 10*CFG_MAXTRE
   IRIPTY = 1
   IROOT = 0
   IRRSP = 1

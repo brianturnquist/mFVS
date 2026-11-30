@@ -66,10 +66,13 @@ ONRestart :
 	@echo "Test ONRestart ended"
 
 ONLimit :
-	@echo "Test ONLimit (5828 tree records)"
+	@echo "Test ONLimit (5828 tree records; then stopped in 2019 and restarted)"
 	rm -f ONLimit.db ONLimitOut.db ONLimit.out ONLimit.sum
 	sqlite3 ONLimit.db "ATTACH 'FVSDataHardwood.db' AS s;   CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit;   CREATE TABLE FVS_TreeInit AS SELECT t.* FROM s.FVS_TreeInit t,   (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<62) SELECT k FROM r)   ORDER BY k, t.Tree_ID;   UPDATE FVS_TreeInit SET Tree_ID = rowid, Tree_Count = Tree_Count/62.0;"
 	-../../bin/FVSon --keywordfile=ONLimit.key
+	rm -f ONLimitRestartOut.db ONLimitRestart.out ONLimitRestart.sum ONLimitRestart.stop
+	-../../bin/FVSon --keywordfile=ONLimitRestart.key --stoppoint=2,2019,ONLimitRestart.stop
+	-../../bin/FVSon --restart=ONLimitRestart.stop
 	@echo "Test ONLimit ended"
 
 ONCrnmult :
