@@ -3,6 +3,8 @@
 !==================================!
 ! BASE $Id$
 subroutine SVSNAGE(IYEAR,IDEAD,SNCRDI,SNCRTO,SNHT,SNDI)
+  use RANN_MOD, only: RANNGET, RANNPUT
+  use SVRANN_MOD, only: SVRANN
   implicit none
 
   !     STAND VISUALIZATION GENERATION

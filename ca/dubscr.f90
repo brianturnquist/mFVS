@@ -3,6 +3,8 @@
 !====================================================!
 ! CA $Id$
 subroutine DUBSCR(ISPC,D,H,PRD,QMDPLT,CR,TPCT,TPCCF)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES
@@ -25,10 +27,9 @@ subroutine DUBSCR(ISPC,D,H,PRD,QMDPLT,CR,TPCT,TPCCF)
 
   ! Variables
   logical :: DEBUG
-  external RANN
   real    :: BCR0(7),BCR1(7),BCR2(7),CRSD(7)
   integer :: IMAP(MAXSP),ISPC,IISPC
-  real    :: TPCCF,TPCT,CR,H,D,SD,FCR,BACHLO,PRD,QMDPLT
+  real    :: TPCCF,TPCT,CR,H,D,SD,FCR,PRD,QMDPLT
   real    :: HDR
   real    :: RDANUW
 

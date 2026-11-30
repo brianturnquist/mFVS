@@ -3,6 +3,7 @@
 !============================!
 ! BASE $Id$
 subroutine COMPRS (NCLAS,PN1)
+  use RANN_MOD, only: RANN
   implicit none
 
   !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS

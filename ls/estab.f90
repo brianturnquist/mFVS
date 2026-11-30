@@ -4,6 +4,8 @@
 ! LS $Id$
 subroutine ESTAB (KDT)
   use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
+  use BACHLO_MOD, only: BACHLO
+  use ESRANN_MOD, only: ESRANN, ESRNSD
   implicit none
 
   ! Common blocks
@@ -24,7 +26,6 @@ subroutine ESTAB (KDT)
   !     1221 S. MAIN, MOSCOW, IDAHO  83843   (208) 882-3557
   !     ******* THIS SUBROUTINE FOR USE IN VARIANTS *******
 
-  external ESRANN
   ! Variables
   logical :: DEBUG
   integer*4 :: IDCMP1,ITMP,ITEMP,ITOOMP
@@ -49,7 +50,7 @@ subroutine ESTAB (KDT)
   integer :: IACTK,NP,IZERO,MYDO,II,ISER,J,NN,ITODO,NTODO,IDUP,N,I
   integer :: KDT,NOFSPE,ITRNIN,NEWTPP
   real    :: ZHARV,FLOKDT,FLONPT,TCROP1,TCROP2,TTOTTP,DUP,DUPNPT,PNONE
-  real    :: DRAW,SUM,FTEMP,FTEMP2,GENTIM,BACHLO,SUM1,SUM2,TBAAA,SUMPRB
+  real    :: DRAW,SUM,FTEMP,FTEMP2,GENTIM,SUM1,SUM2,TBAAA,SUMPRB
   character(len=3) :: FINAL
 
   data CBLANK/'  '/,CPREP/'NONE','MECH','BURN','ROAD'/,CTOPO/&

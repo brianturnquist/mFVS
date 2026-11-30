@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVGRND (NOUT,KYLAST,KYFRST,IFIREFLG)
+  use SVRANN_MOD, only: SVRANN
   implicit none
 
   !     SVS BASIC GROUND DEFINITION GENERATION

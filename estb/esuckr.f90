@@ -26,7 +26,6 @@ subroutine ESUCKR
   include 'STDSTK.f90'
   include 'VARCOM.f90'
 
-  external ESRANN
   ! Variables
   logical :: DEBUG
   character(len=2) :: CLABEL
@@ -38,7 +37,7 @@ subroutine ESUCKR
   integer :: NTODO,KDT,NP,IACTK,IDT,IGRP
   integer :: IULIM,IG,IGSP,IYEAR
   real    :: RANDEV,DSTMP,ASPRTR,HTI
-  real    :: CW,CRDUM,AX,BX,BACHLO,PREM,TPATOT,COUNTR,TPASUM,HTAVE
+  real    :: CW,CRDUM,AX,BX,PREM,TPATOT,COUNTR,TPASUM,HTAVE
   real    :: PRMS(6),SPRMLT(NSPSPE,100),HTMSPR(NSPSPE,100),SMULT,HMULT
   real    :: DMIN(NSPSPE,100),DMAX(NSPSPE,100),WTAVEHT
   dimension COUNTR(NSPSPE),TPASUM(NSPSPE),HTAVE(NSPSPE)

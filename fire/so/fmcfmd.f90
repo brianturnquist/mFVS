@@ -669,6 +669,7 @@ end
 
 subroutine SOSPDM(D,P,SP,N,WDOM)
   use VARCFG_MOD, only: CFG_MAXSP
+  use RANN_MOD, only: RANN, RANNGET, RANNPUT
   implicit none
 
   ! Common blocks

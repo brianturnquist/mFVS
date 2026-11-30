@@ -4,6 +4,7 @@
 ! WS $Id$
 subroutine CROWN
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND

@@ -138,6 +138,7 @@
 ../base/apisubsc.c
 ../base/blkinit.c
 ../base/autcor.f90
+../base/bachlo_mod.f90
 ../base/bachlo.f90
 ../base/basdam.f90
 ../base/behprm.f90
@@ -243,6 +244,7 @@
 ../base/opstus.f90
 ../base/pctile.f90
 ../base/ptgdecd.f90
+../base/rann_mod.f90
 ../base/rann.f90
 ../base/rcdset.f90
 ../base/rdpsrt.f90
@@ -278,6 +280,7 @@
 ../base/svntr.f90
 ../base/svobol.f90
 ../base/svonln.f90
+../base/svrann_mod.f90
 ../base/svrann.f90
 ../base/svrmov.f90
 ../base/svsalv.f90
@@ -381,6 +384,7 @@
 ../estb/esplt2.f90
 ../strp/esprep.f90
 ../estb/esprin.f90
+../estb/esrann_mod.f90
 ../estb/esrann.f90
 ../strp/essubh.f90
 ../estb/estime.f90

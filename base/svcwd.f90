@@ -4,6 +4,8 @@
 ! BASE $Id$
 subroutine SVCWD(IYEAR)
   use VARCFG_MOD, only: CFG_MAXSP
+  use RANN_MOD, only: RANN, RANNGET, RANNPUT
+  use SVRANN_MOD, only: SVRANNGET, SVRANNPUT
   implicit none
 
   !     STAND VISUALIZATION GENERATION

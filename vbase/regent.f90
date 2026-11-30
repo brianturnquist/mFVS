@@ -92,6 +92,8 @@ contains
   !===============================!
   ! CA $Id$
   subroutine REGCAOC(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -152,14 +154,13 @@ contains
     !             ARE AVERAGED.
     !     DIAM -- BUD WIDTH (I.E. MINIMUM DIAMETER)
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     real    :: DIAM(50),CORTEM(50),XMAX(50),XMIN(50)
     integer :: NUMCAL(50)
     integer :: N,IREFI,KOUT,ISPEC,KK,I3,I
     integer :: ISPC,I1,I2,IPCCF,K,L
-    real    :: REGYR,FNT,BACHLO,BRATIO,DGSM,DDS,HTNEW,SCALE3,CORNEW
+    real    :: REGYR,FNT,BRATIO,DGSM,DDS,HTNEW,SCALE3,CORNEW
     real    :: SNP,SNX,SNY,EDH,P,TERM
     real    :: SCALE,SCALE2,XRHGRO,XRDGRO,CON,XMX,XMN,SI,D,CR,RAN,BAL,H
     real    :: RELHT,BARK,HTGRR,HTGR,ZZRAN,XWT,HK,BX,AX,DK,DKK,XDWT,LTHG
@@ -628,6 +629,8 @@ contains
   !===============================!
   ! VLS $Id$
   subroutine REGCLS(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -696,7 +699,6 @@ contains
     !  DECLARATIONS
     !  SCALARS
 
-    external RANN
     ! Variables
     real    :: AGET,AX,BARK,BAL,BX,CORNEW,CR,D,DDS,DK,DKK,DGMX
     real    :: EDH,H,HK,HTNEW,HTGR,HTG1,HTMAX,P,PTCCF,FNT,RAN
@@ -716,7 +718,7 @@ contains
 
     !  FUNCTIONS
 
-    real    :: BACHLO,BRATIO
+    real    :: BRATIO
 
     !  INITIALIZATIONS
 
@@ -1289,6 +1291,8 @@ contains
   !===============================!
   ! OP $Id$
   subroutine REGPAC(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -1323,7 +1327,6 @@ contains
     !             ARE AVERAGED.
     !     DIAM -- BUD WIDTH FOR SEEDLINGS, MINIMUM DBH OF ESTAB TREES.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     real    :: CORTEM(39)
@@ -1334,7 +1337,7 @@ contains
     real    :: AB(6)
     integer :: IREFI,ISPEC,KOUT,KK
     real    :: H,BARK,HTGR,ZZRAN,XWT
-    real    :: CON,XMX,XMN,DGMX,D,CR,RAN,BACHLO,BRATIO,HK,DK,DKK
+    real    :: CON,XMX,XMN,DGMX,D,CR,RAN,BRATIO,HK,DK,DKK
     real    :: DDS,HTNEW,SCALE3,CORNEW,SNP,SNX,SNY,EDH,P,TERM
     real    :: REGYR,FNT,SCALE,SCALE2,CCF,AVHT,XRHGRO,XRDGRO
     integer :: ISPC,I1,I2,I3,I,IPCCF,K,L,N,MODE
@@ -1938,6 +1941,8 @@ contains
   !===============================!
   ! AK $Id$
   subroutine REGAK(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -1982,7 +1987,6 @@ contains
     !             ARE AVERAGED.
 
     ! Variables
-    external RANN
 
     ! Variables
     logical :: DEBUG,LSKIPH
@@ -1993,7 +1997,7 @@ contains
     integer :: K,KK,KOUT,L,N,MODE0,MODE2
     integer :: NUMCAL(23)
 
-    real    :: BACHLO,BARK,BRATIO,CON,CORNEW,D,DDS,DK,DKK,EDH
+    real    :: BARK,BRATIO,CON,CORNEW,D,DDS,DK,DKK,EDH
     real    :: FNT,H,HK,HTGR,HTNEW,P,RANC,RCR
     real    :: REGYR,RSI,SCALE1,SCALE2,SCALE3,SNP,SNX,SNY
     real    :: TERM,XMN,XMX,XRDGRO,XRHGRO,ZZRAN
@@ -2524,6 +2528,8 @@ contains
   !===============================!
   ! BM $Id$
   subroutine REGBM(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -2575,7 +2581,6 @@ contains
     !             ARE AVERAGED.
 
     ! Variables
-    external RANN
 
     ! Variables
     logical :: DEBUG,LSKIPH
@@ -2587,7 +2592,7 @@ contains
 
     integer :: NUMCAL(18)
 
-    real    :: AG1,AG2,AGMAX,ALHK,ALHT,AVHT,AX,BACHLO,BARK,BKPT,BRATIO
+    real    :: AG1,AG2,AGMAX,ALHK,ALHT,AVHT,AX,BARK,BKPT,BRATIO
     real    :: BX,CCF,CON,CORNEW,CR,CRCODE,D,D2,DAT45,DDS,DDUM,DGMX,DK
     real    :: DKK,DLESS3,EDH,FNT,H,H2,HITE1,HITE2,HK,HLESS4,HTGR,HTMAX
     real    :: HTMAX2,HTNEW,P,PCTRED,POTHTG,PPCCF,RAN,REGYR,RELSI,RSIMOD
@@ -3339,6 +3344,8 @@ contains
   ! CANADA-BC $Id$
   subroutine REGBC(LCON)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -3438,7 +3445,6 @@ contains
     parameter (P_ST = 30)
     parameter (P_ZN = 27)
 
-    external RANN
     character(len=2) :: SPEC
     character(len=15) :: PAT1
     character(len=15) :: PAT2
@@ -3446,7 +3452,7 @@ contains
     integer :: I,KPER,IYR,ITOT,NPER,N,J1,IS,K,NYR,IPCCF,KY
     integer :: ISPC,I1,I2,L,ICRK,NUMCAL,KOUT,ISPEC,KK,M,IREFI,J
     integer :: IPOS(15),INDX(MAXTRE),NTYR,IPAS,I3
-    real    :: BRATIO,BACHLO
+    real    :: BRATIO
     real    :: DIAM,HHT1,HHT2,XMAXv3,XMINv3,REGYR
     real    :: BACON,RDNEXT,BANEXT,SCALE,D1,P,D2,B1,B2,C1,C2,CW
     real    :: BI,CI,PN,BAYR,CCFYR,CR,RAN,R,AH,DELMAX,BAJ
@@ -5436,6 +5442,8 @@ contains
   ! CANADA-ON $Id: regent.f 3958 2022-04-14 07:53:29Z nickcrookston $
   subroutine REGON(LCON)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -5500,7 +5508,6 @@ contains
     !  DECLARATIONS
     !  SCALARS
 
-    external RANN
     ! Variables
     real    :: AGET,AX,BARK,BX,CORNEW,CR,D,DDS,DK,DKK,DGMX
     real    :: EDH,H,HK,HTNEW,HTGR,HTG1,HTMAX,P,PTCCF,FNT,RAN
@@ -5520,7 +5527,7 @@ contains
 
     !  FUNCTIONS
 
-    real    :: BACHLO,BRATIO
+    real    :: BRATIO
 
     !  INITIALIZATIONS
 
@@ -6096,6 +6103,8 @@ contains
   ! CI $Id$
   subroutine REGCI(LCON)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -6173,7 +6182,6 @@ contains
 
     !  NOTE: UT AND CR LOGIC IS BASED ON A 10-YEAR REGYR; SO IS ASPEN
 
-    external RANN
     ! Variables
     character(len=2) :: SPEC
     logical :: DEBUG,LSKIPH,CIVAR,UTVAR,TTVAR
@@ -6186,7 +6194,7 @@ contains
     integer :: N,NPER,NTYR,NUMCAL(19),NYR
 
     real    :: AG1,AG2,AH,AGMAX,AX
-    real    :: B1,B2,BACHLO,BACON,BAJ,BAL(19),BANEXT(10),BARK,BAYR
+    real    :: B1,B2,BACON,BAJ,BAL(19),BANEXT(10),BARK,BAYR
     real    :: BI,BRATIO,BKPT,BX
     real    :: C1,C2,CCFYR,CI,CNST(19),CON,CORNEW,CORTEM(19)
     real    :: CR(19),CRCODE,CRI,CRSQ(19),CW
@@ -7681,6 +7689,8 @@ contains
   !===============================!
   ! CR $Id$
   subroutine REGCR(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -7712,7 +7722,6 @@ contains
     !    HTADJ -- SPECIES SPECIFIC ADJUSTMENT FACTOR TO POTENTIAL
     !             HEIGHT CALCULATON
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     real    :: CORTEM(38),XMAX(38),XMIN(38),AB(9),DGMAX(38)
@@ -7722,7 +7731,7 @@ contains
     real    :: D,H,BARK,RAN,HTGR,ZZRAN
     real    :: XWT,HK,REGYR,FNT,SCALE
     real    :: SCALE2,XRHGRO,XRDGRO,CON,XMX,XMN
-    real    :: BRATIO,BACHLO,DK,DKK,DDS,HTNEW,SCALE3,CORNEW,SNP
+    real    :: BRATIO,DK,DKK,DDS,HTNEW,SCALE3,CORNEW,SNP
     real    :: SNX,SNY,EDH,P,TERM,CCF,AVHT,X,PCTRED,BKPT,SI,RELSI,RSIMOD
     real    :: POTHTG,CR,AG1,HITE1,HITE2,AG2,VIGOR,BX,AX,H2,DGMX
     integer :: J,IPCCF
@@ -8273,6 +8282,8 @@ contains
   !===============================!
   ! EC $Id$
   subroutine REGEC(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -8323,7 +8334,6 @@ contains
     !             INCREMENT PREDICTIONS FROM THE SMALL AND LARGE TREE
     !             ARE AVERAGED.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     character(len=2) :: SPEC
@@ -8331,7 +8341,7 @@ contains
     integer :: IREFI,ISPEC,KOUT,KK,MODE1
     integer :: ISPC,I1,I2,I3,I,IPCCF,K,L,N
     real    :: H,BARK,VIGOR,TEMT,POTHTG,HTGR,ZZRAN,XWT,DAT45
-    real    :: CON,XMX,XMN,SI,DGMX,D,CR,RAN,BACHLO,BRATIO,HK,DK,DKK
+    real    :: CON,XMX,XMN,SI,DGMX,D,CR,RAN,BRATIO,HK,DK,DKK
     real    :: BX,AX,DDS,HTNEW,SCALE3,CORNEW,SNP,SNX,SNY,EDH,P,TERM
     real    :: REGYR,FNT,SCALE,SCALE2,CCF,AVHT,X,PCTRED,XRHGRO,XRDGRO
     real    :: CORTEM(32)
@@ -8947,6 +8957,8 @@ contains
   !===============================!
   ! EM $Id$
   subroutine REGEM(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -9013,7 +9025,6 @@ contains
     !             INCREMENT PREDICTIONS FROM THE SMALL AND LARGE TREE
     !             ARE AVERAGED.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH,CRVAR,NIVAR,UTVAR,TTVAR,EMVAR
     real    :: CORTEM(19)
@@ -9029,7 +9040,7 @@ contains
     real    :: RDJ,PPCCF,XRHGRO,XRDGRO,CON,BH,BCCF,BBAL,XMX,XMN,AX,BX,D
     real    :: H1,H,BAL,BARK,SI,RSIMOD,POTHTG,TPCCF,XWT,CR,RAN,R
     real    :: AH,DELMAX,CORNEW,SNP,SNX,SNY,BHAB,BLH,EDH,AG1,TERM
-    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,BACHLO,D1,P,D2,BRATIO,B1,B2
+    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,D1,P,D2,BRATIO,B1,B2
     real    :: CW,C1,C2,BI,CI,PN,BACON,HSIGMA,REGYR,TEMBA,TEMCCF,TEMAHT
     real    :: SCALE,RELSI,HTGRR,HKK
     integer :: I,NTYR,IYR,NPER,ITOT,N,J,IS,K,NYR,IPCCF,KY
@@ -10393,6 +10404,8 @@ contains
   !===============================!
   ! IE $Id$
   subroutine REGIE(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -10481,7 +10494,6 @@ contains
 
     !  NOTE: UT AND CR LOGIC WAS MODIFIED FROM 10-YEAR REGYR TO 5-YEAR
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH,CRVAR,NIVAR,UTVAR,TTVAR
     real    :: CORTEM(23)
@@ -10498,7 +10510,7 @@ contains
     real    :: RDJ,PPCCF,XRHGRO,XRDGRO,CON,BH,BCCF,BBAL,XMX,XMN,AX,BX,D
     real    :: H1,H,BAL,BARK,SI,RSIMOD,POTHTG,TPCCF,XWT,CR,RAN,R
     real    :: AH,DELMAX,CORNEW,SNP,SNX,SNY,BHAB,BLH,EDH,AG1,TERM
-    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,BACHLO,D1,P,D2,BRATIO,B1,B2
+    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,D1,P,D2,BRATIO,B1,B2
     real    :: CW,C1,C2,BI,CI,PN,BACON,HSIGMA,REGYR,TEMBA,TEMCCF,TEMAHT
     real    :: SCALE,RELSI,SJ,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,D1F,D2F
     integer :: I,NTYR,IYR,NPER,ITOT,N,J,IS,K,NYR,IPCCF,KY
@@ -11834,6 +11846,8 @@ contains
   !===============================!
   ! KT $Id$
   subroutine REGKT(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -11908,7 +11922,6 @@ contains
     !   HT2MOD -- FACTOR ADJUSTING THE HEIGHT SQUARED TERM IN HEIGHT
     !             INCREMENT EQUATION.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     real    :: CORTEM(11)
@@ -11932,7 +11945,7 @@ contains
     real    :: HTHS2,HTCRS,HTCRS2,BBA,BCCF,RHCONS,BBALMH,XMX,XMN,D
     real    :: DUM1,HTPC1,PCCF1,TEMBA,TEMCCF,TEMAHT,SCALE,D1,P,D2,B1,B2
     real    :: CW,C1,C2,BI,CI,PN,BAYR,CCFYR,BBAL,BACON,HSIGMA,REGYR
-    real    :: BRATIO,BACHLO,SNP,SNX,SNY,BHAB,BLH,EDH,TERM
+    real    :: BRATIO,SNP,SNX,SNY,BHAB,BLH,EDH,TERM
     real    :: RSAB2,RSAB1,RSAB0
     integer :: I,NTYR,IYR,NPER,ITOT,N,J,IS,K,NYR,IPCCF,KY,ISPC
     integer :: I1,I2,I3,L,IREFI,KOUT,ISPEC,KK,IRHFOR
@@ -12827,6 +12840,8 @@ contains
   !===============================!
   ! NC $Id$
   subroutine REGNC(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -12864,7 +12879,6 @@ contains
     !             INCREMENT PREDICTIONS FROM THE SMALL AND LARGE TREE
     !             ARE AVERAGED. ALSO DBH INCREMENT.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     real    :: CORTEM(12)
@@ -12872,7 +12886,7 @@ contains
     real    :: XMAX(12),XMIN(12),DIAM(12)
     real    :: P,EDH,XHTGR,SNY,SNX,SSITE,DDS,SCALE,SCALE2,SCALE3,FNT
     integer :: ISPEC,KK,KOUT,N,IREFI,I3,I2,I1,ISPC,I,IPCCF
-    real    :: REGYR,CR,RAN,BACHLO,XRHGRO,XRDGRO,CON,XMX,XMN,BX,AX,XSITE
+    real    :: REGYR,CR,RAN,XRHGRO,XRDGRO,CON,XMX,XMN,BX,AX,XSITE
     real    :: D,H,XBA,RELHT,TPCCF,HTGR,XWT,HK,DK,BARK
     real    :: BRATIO,CORNEW,SNP,TERM,DKK
     character(len=2) :: SPEC
@@ -13261,6 +13275,8 @@ contains
   !===============================!
   ! SN $Id$
   subroutine REGSN(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -13309,7 +13325,6 @@ contains
     !  DECLARATIONS
     !  SCALARS
 
-    external RANN
     ! Variables
     real    :: AGET,AX,BARK,BX,CORNEW,CR,D,DDS,DDUM,DK,DKK,DGMX
     real    :: EDH,H,HK,HTNEW,HTGR,HTG1,HTMAX,P,PTCCF,FNT,RAN
@@ -13328,7 +13343,7 @@ contains
 
     !  FUNCTIONS
 
-    real    :: BACHLO,BRATIO
+    real    :: BRATIO
 
     !  INITIALIZATIONS
 
@@ -13791,6 +13806,8 @@ contains
   !===============================!
   ! SO $Id$
   subroutine REGSO(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -13847,7 +13864,6 @@ contains
     ! 21=WA, 22=RA, 23=BM, 24=AS, 25=CW, 26=CH, 27=WO, 28=WI, 29=GC,  30=MC,
     ! 31=MB, 32=OS, 33=OH
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     character(len=2) :: SPEC
@@ -13860,7 +13876,7 @@ contains
     real    :: D,CR,RAN,H,BARK,VIGOR,RSIMOD,HITE1,HTGR,TEMT
     real    :: POTHTG,ZZRAN,XWT,BKPT,HK,BX,AX,DK,DKK,PPCCF,DDUM
     real    :: CRCODE,ALHT,TERM,P,EDH,H2,AG1,SCALE,SNY,SNX,SNP,CORNEW,HTNEW
-    real    :: DDS,DGSM,XDWT,DAT45,ALHK,TPCCF,HITE2,AG2,RELSI,BRATIO,BACHLO
+    real    :: DDS,DGSM,XDWT,DAT45,ALHK,TPCCF,HITE2,AG2,RELSI,BRATIO
     real    :: DGMX,SCALE2,SI,XMN,XMX,CON,FNT,CCF,AVHT,PCTRED,XRHGRO
     real    :: XRDGRO,SCALE3,X,HLESS4,DLESS3
     real    :: SITHT,SITAGE,AGMAX,HTMAX,HTMAX2,D2
@@ -14695,6 +14711,8 @@ contains
   !===============================!
   ! TT $Id$
   subroutine REGTT(LCON)
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -14778,7 +14796,6 @@ contains
 
     !  NOTE: UT AND CR LOGIC IS BASED ON A 10-YEAR REGYR
 
-    external RANN
     ! Variables
     character(len=2) :: SPEC
     logical :: DEBUG,LSKIPH,CIVAR,UTVAR,TTVAR
@@ -14791,7 +14808,7 @@ contains
     integer :: N,NPER,NTYR,NUMCAL(18),NYR
 
     real    :: AB(9),AG1,AG2,AH,AGMAX,AX
-    real    :: B1,B2,BACHLO,BACON,BAJ,BAL,BANEXT(10),BARK,BAYR
+    real    :: B1,B2,BACON,BAJ,BAL,BANEXT(10),BARK,BAYR
     real    :: BI,BRATIO,BKPT,BX
     real    :: C1,C2,CCFYR,CI,CON,CORNEW,CORTEM(18),CR,CRCODE,CW
     real    :: D,D1,D1F,D2,D2F,DAT45,DDS,DELMAX
@@ -16064,6 +16081,8 @@ contains
   ! UT $Id$
   subroutine REGUT(LCON)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -16099,7 +16118,6 @@ contains
     !             INCREMENT PREDICTIONS FROM THE SMALL AND LARGE TREE
     !             ARE AVERAGED.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     character(len=2) :: SPEC
@@ -16112,7 +16130,7 @@ contains
     real    :: DGMX,CR,RAN,TERM,EDH,SNY,SNX,SNP
     real    :: CORNEW,SCALE3,DDS,BARK,DKK,XWT,HTGR,HK,DK,H,H2
     real    :: RSIMOD,RELSI,D,XMN,XMX,XRDGRO,XRHGRO
-    real    :: CON,BACHLO,BRATIO,P,SCALE
+    real    :: CON,BRATIO,P,SCALE
     real    :: REGYR,CORTEM(24),CRCODE
     real    :: FNT,SCALE2,CCF,AVHT,X,PCTRED,SI,POTHTG,HITE1,AG2,HITE2,SJ
     real    :: VIGOR,ZZRAN,BKPT,BX,AX,HTNEW,HTMAX,HTMAX2
@@ -16819,6 +16837,8 @@ contains
   ! WS $Id$
   subroutine REGWS(LCON)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BACHLO_MOD, only: BACHLO
+    use RANN_MOD, only: RANN
     implicit none
 
     logical :: LCON
@@ -16871,7 +16891,6 @@ contains
     !             INCREMENT PREDICTIONS FROM THE SMALL AND LARGE TREE
     !             ARE AVERAGED.
 
-    external RANN
     ! Variables
     logical :: DEBUG,LSKIPH
     character(len=2) :: SPEC
@@ -16881,7 +16900,7 @@ contains
     integer :: ISPC,I1,I2,IPCCF,K,L,MSP,IHDW
     real    :: CORTEM(43)
     real    :: XMAX(43),XMIN(43),DIAM(43),AB(9)
-    real    :: REGYR,FNT,BACHLO,BRATIO,DGSM,DDS,HTNEW,SCALE3,CORNEW
+    real    :: REGYR,FNT,BRATIO,DGSM,DDS,HTNEW,SCALE3,CORNEW
     real    :: SNP,SNX,SNY,EDH,P,TERM,X,VIGOR,DGMX,BKPT,CCF,AVHT,PCTRED
     real    :: SCALE,SCALE2,XRHGRO,XRDGRO,CON,XMX,XMN,SI,D,CR,RAN,BAL,H
     real    :: BARK,HTGRR,HTGR,ZZRAN,XWT,HK,BX,AX,DK,DKK,XDWT

@@ -3,7 +3,14 @@
 import re
 import unittest
 
-from module_inventory import ROOT, build_index, collision_inventory, configuration_inventory, manifest_views
+from module_inventory import (ENTRY_REVIEWS, ROOT, build_index, collision_inventory, configuration_inventory,
+                              entry_inventory, manifest_views)
+
+# MOD08a: the random-number groups and BACHLO, by module and legacy wrapper file.
+RNG_GROUPS = {"RANN_MOD": ("base/rann.f90", ("RANN", "RANSED", "RANNGET", "RANNPUT")),
+              "ESRANN_MOD": ("estb/esrann.f90", ("ESRANN", "ESRNSD")),
+              "SVRANN_MOD": ("base/svrann.f90", ("SVRANN", "SVRSED", "SVRANNGET", "SVRANNPUT")),
+              "BACHLO_MOD": ("base/bachlo.f90", ("BACHLO",))}
 
 
 class ModuleInventoryChecks(unittest.TestCase):
@@ -13,6 +20,7 @@ class ModuleInventoryChecks(unittest.TestCase):
         cls.units = cls.index["units"]
         cls.collisions = collision_inventory(cls.index)
         cls.configuration = configuration_inventory(cls.index, cls.collisions)
+        cls.entries = entry_inventory(cls.index, cls.collisions)
 
     def unit(self, source: str, name: str) -> dict:
         return next(u for u in self.units if u["source"] == source and u["name"] == name)
@@ -162,6 +170,65 @@ class ModuleInventoryChecks(unittest.TestCase):
         # NVEL already defines FORMCL_BM, so the FVS implementation needs the fallback.
         proposed = {r["source"]: r["proposed"] for r in families["FORMCL"]["implementations"]}
         self.assertEqual(proposed["bm/formcl.f90"], "FORMCL_FVS_BM")
+
+    def test_entry_groups_have_owners_and_treatments(self) -> None:
+        # MOD08: every ENTRY group has an owner batch and a treatment. None is
+        # left for review, each recorded review explains a group the analysis
+        # flags, and a blocked group names the bug that blocks it.
+        groups = self.entries["groups"]
+        self.assertEqual(self.entries["summary"]["entries"], sum(len(u["entries"]) for u in self.units))
+        flagged = {u for u in (c["unit"] for c in self.entries["dummy_calls"]
+                               if c["boundary"] == "entry-dummy")}
+        keys = set()
+        for group in groups:
+            key = f"{group['source']}:{group['name']}"
+            keys.add(key)
+            with self.subTest(group=key):
+                self.assertTrue(group["owner"])
+                self.assertNotEqual(group["treatment"], "review")
+                if group["treatment"].startswith("blocked"):
+                    self.assertRegex(group["treatment"], r"^blocked \(bug \d+\)$")
+                if key in ENTRY_REVIEWS:
+                    self.assertTrue(group["foreign_dummies"] or group["unit"] in flagged, key)
+        self.assertLessEqual(set(ENTRY_REVIEWS), keys)
+        blocked = {g["name"]: g["treatment"] for g in groups if g["treatment"].startswith("blocked")}
+        self.assertEqual(blocked, {"EVTACT": "blocked (bug 74)", "EXBM": "blocked (bug 13)",
+                                   "VARVOL": "blocked (bug 75)"})
+
+    def test_callbacks_are_checked_module_procedures(self) -> None:
+        # MOD08a: RANN, ESRANN and SVRANN are the only procedures passed as
+        # arguments, always to BACHLO. Their groups moved intact into modules;
+        # every internal caller imports what it uses, BACHLO's RANGEN has the
+        # UNIFORM_DRAW interface, and the legacy files keep only wrappers.
+        callbacks = self.entries["callbacks"]
+        self.assertEqual({c["callee"] for c in callbacks}, {"BACHLO"})
+        self.assertEqual({c["procedure"] for c in callbacks}, {"RANN", "ESRANN", "SVRANN"})
+        moved = {g["name"]: g["module"] for g in self.entries["groups"] if g["owner"].startswith("MOD08a")}
+        self.assertEqual(moved, {"RANN": "RANN_MOD", "ESRANN": "ESRANN_MOD", "SVRANN": "SVRANN_MOD"})
+        bachlo = (ROOT / "base/bachlo_mod.f90").read_text()
+        self.assertIn("    procedure(UNIFORM_DRAW) :: RANGEN\n", bachlo)
+        self.assertIn("      real, intent(out) :: SEL\n", bachlo)
+        by_id = {u["id"]: u for u in self.units}
+        module_of = {name: module for module, (_, names) in RNG_GROUPS.items() for name in names}
+        homes = {source for source, _ in RNG_GROUPS.values()}
+        homes |= {source.replace(".f90", "_mod.f90") for source in homes}
+        for module, (source, names) in RNG_GROUPS.items():
+            for name in names:
+                wrapper = self.unit(source, name)
+                self.assertIsNone(wrapper["parent"])
+                self.assertTrue(wrapper["uses"][0].startswith(f"use {module}, only: {name}_CHECKED => {name}"))
+                self.assertEqual(self.unit(source.replace(".f90", "_mod.f90"), names[0])["parent"].split(":")[-1],
+                                 module)
+        missing = []
+        for unit in self.units:
+            if unit["source"] in homes:
+                continue
+            used = {c["name"] for c in unit["calls"]} | {p["procedure"] for p in unit["procedure_arguments"]}
+            uses = " ".join(x for h in unit["host_scopes"] for x in by_id[h]["uses"]).upper()
+            missing += [(unit["id"], name) for name in sorted(used & set(module_of))
+                        if not re.search(module_of[name] + r", ONLY:.*\b" + name + r"\b", uses)]
+            self.assertEqual(set(unit["external"]) & set(module_of), set(), unit["id"])
+        self.assertEqual(missing, [])
 
 
 if __name__ == "__main__":

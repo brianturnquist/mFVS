@@ -415,6 +415,7 @@ subroutine FMPOFL (IYR, FMD, LNMOUT)
 end
 
 subroutine FMPOFL_FMPTRH(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
+  use RANN_MOD, only: RANN, RANNGET, RANNPUT
   implicit none
 
   !  **FMPTRH FIRE-BASE-DATE OF LAST REVISION:  05/18/2004
@@ -445,7 +446,6 @@ subroutine FMPOFL_FMPTRH(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
   parameter (PSIZE = .025)
 
   double precision :: SAVES0
-  external RANN
   integer :: MXI,I,IREP,JC,YES(MXI),IYR,NYES,INDX(MAX(MXI,MXREPS)),II
 
   integer :: ITOP,J,JJ

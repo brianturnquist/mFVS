@@ -545,6 +545,7 @@ end
   !     WDOM = WEIGHTED DOMINANT CATEGORY [ RETURNED ]
 
 subroutine BMSZCLS(D,P,VL,N,WDOM)
+  use RANN_MOD, only: RANN, RANNGET, RANNPUT
   implicit none
 
   ! Variables

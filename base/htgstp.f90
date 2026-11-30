@@ -4,6 +4,8 @@
 ! BASE $Id$
 subroutine HTGSTP
   use VARCFG_MOD, only: CFG_MAXSP
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   ! Common blocks
@@ -11,12 +13,11 @@ subroutine HTGSTP
   include 'ARRAYS.f90'
   include 'CONTRL.f90'
 
-  external RANN
   ! Variables
   integer :: MYACT(2)
   integer :: NEW,IOD,ITRC1,ITRC2,I,K,IG,IULIM,IGRP,I1,I2,IS,IS1,IS2
   integer :: ISPC,IDT,IACT,NP,ITODO,NTODO
-  real    :: STDPBR,AVEPRB,PRB,HT1,HT2,H,BRK,BRATIO,X,PKIL,BACHLO
+  real    :: STDPBR,AVEPRB,PRB,HT1,HT2,H,BRK,BRATIO,X,PKIL
   real    :: TOPK,TOPH,D,AF,DTK,CN
   equivalence (WK6(2),HT1),(WK6(3),HT2),(WK6(4),PRB), &
        & (WK6(5),AVEPRB),(WK6(6),STDPBR)

@@ -3,6 +3,8 @@
 !=============================================!
 ! BASE $Id$
 subroutine DGSCOR (SSIG,FRM,RHO,RHOCP,IT)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE CALCULATES THE ERROR IN DIAMETER GROWTH PREDICTION
@@ -14,11 +16,10 @@ subroutine DGSCOR (SSIG,FRM,RHO,RHOCP,IT)
   include 'CONTRL.f90'
   include 'PLOT.f90'
 
-  external RANN
 
   ! Variables
   integer :: IT
-  real    :: RHOCP,RHO,FRM,SSIG,BACHLO,DDS
+  real    :: RHOCP,RHO,FRM,SSIG,DDS
 
   !   IF NOT TRIPLING, ASSIGN DIAMETER GROWTH FROM A NORMAL
   !   DISTRIBUTION ABOUT PREDICTED LN(DDS). DISTRIBUTION IS BOUNDED

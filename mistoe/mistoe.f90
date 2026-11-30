@@ -138,6 +138,7 @@ subroutine MISTOE
   !        Also removed it as argument in call to MISINF.
 
   use VARCFG_MOD, only: CFG_MAXSP
+  use RANN_MOD, only: RANN
   implicit none
 
   !.... Parameter statements.

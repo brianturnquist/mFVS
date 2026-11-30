@@ -2351,3 +2351,58 @@ BE, MH and IW (Hardwood data) and plant nothing.
 **Suggested fix:** give species 69–72 explicit cases, presumably those of
 their counterparts among the first 68, which is a science choice; then rerun
 ON's fire, snag and restart decks.
+
+## 74. The ALSOTRY keyword reads an echo flag that EVALSO does not receive
+
+**Variants:** all 24.
+
+**Location:** `base/evtact.f90`, entry `EVALSO`: its `goto 5` joins
+`EVTHEN`'s code, which reads `LKECHO` (`if (LKECHO) write(JOSTND,6)` and
+later). `LKECHO` is a dummy argument of `EVTHEN` and `EVEND`, not of
+`EVALSO (DEBUG,JOSTND,IREAD,IRECNT,KEYWRD,ARRAY,LNOTBK,KARD,IPRMPT)`. The
+three INITRE copies (`vbase`, `metric/vbase`, `canada/bc`) call `EVALSO`
+with those nine arguments.
+
+**Status:** found 29 November 2026 by MOD08's ENTRY-group review
+(`module_inventory.py --entries`). Present in the pinned original F77
+(`base/evtact.f`, the same entry, `GOTO 5` and `IF(LKECHO)`). Unfixed.
+
+A dummy argument that the called entry does not list has no actual argument;
+gfortran passes a null address for it. An IE deck with `IF`, `THEN`,
+`THINBBA`, `ALSOTRY`, `THINBBA` and `ENDIF` stops with a segmentation fault
+(exit 139) on the macOS arm64 build of `ae45f35a`; the same deck without the
+`ALSOTRY` line and its activity completes. No test deck uses `ALSOTRY`, so
+the suite never reaches the path.
+
+**Suggested fix:** give `EVALSO` the trailing `LKECHO` argument that
+`EVTHEN` and `EVEND` already have, and pass it from the three INITRE
+callers. That changes the entry's argument list, so it is a separate
+correctness change; MOD08 leaves the EVTACT group blocked until it is made.
+
+## 75. ON's Gevorkiantz volume path passes GVRVOL a flag its entry does not receive
+
+**Variants:** ON.
+
+**Location:** `canada/on/varvol.f90`, entries `OCFVOL` and `OBFVOL`. When
+`METHC(ISPC)` (cubic) or `METHB(ISPC)` (board-foot) is 5, each calls
+`GVRVOL(...,CTKFLG,BTKFLG,IT)`. `OCFVOL` receives `CTKFLG` but not
+`BTKFLG`; `OBFVOL` receives `BTKFLG` but not `CTKFLG`. `ls/gvrvol.f90`
+reads both only in its unused-argument suppression (`LDANUW = BTKFLG`,
+`LDANUW = CTKFLG`).
+
+**Status:** found 29 November 2026 by MOD08's ENTRY-group review. Present in
+the pinned original F77 (`canada/on/varvol.f`, both `CALL GVRVOL`
+statements). Unfixed and, in the current build, without effect.
+
+The missing dummy is passed as a null address, so GVRVOL's two reads are
+reads through it. They are dead stores, which `-O2` removes: ON's Hardwood
+deck with `VOLUME 0 0 9.0 7.6 30.0 80.0 5.0` completes on the macOS build of
+`ae45f35a`, and its volumes change as method 5 should. An unoptimized build,
+another compiler, or any GVRVOL change that uses either flag would read or
+write through the null address. ON's default methods are 8, and no test deck
+selects 5.
+
+**Suggested fix:** pass a local logical in place of the flag the entry does
+not receive; GVRVOL ignores both, so results cannot change. Make it with
+the batch that renames ON's volume entries (SP10/SP12), as a separate
+correctness change.

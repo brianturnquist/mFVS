@@ -200,6 +200,7 @@ reaches them.
 | Poisoned-storage runs (SP06 on), SP11 | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in `fire/ls/fmvinit.f90`; `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, best with SP11's fire batch or as its own change. |
 | SP05–SP07, SP15 | 53, 56, 63 | Undefined values that depend on memory layout. None reaches standard outputs, but debug output and direct NVEL checks can change. Repeat runs before calling a difference a regression. |
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
+| MOD11 (EVTACT), SP10/SP12 (ON's VARVOL), MOD14 (EXBM) | 74, 75, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
 | MOD19 | 66 | Settle transaction failure behavior before migrating database resource state. |
 | SP19 (repaired 19 November 2026) | 22, 28, 44, 47 | Repaired before Phase 5: 44 and 47 were undefined, layout-dependent reads (44 also wrote out of bounds); 28's biocontrol handlers read an unassigned flag and stopped on a type mismatch; 22 was introduced by the free-form conversion. Their decks are now part of the BC/ON suites. |
@@ -932,7 +933,7 @@ SP02, ordered by actual dependencies. MOD08 and MOD09 must precede any batch
 that encounters their contracts. SP05–SP07 come first so that every
 implementation's tables and initializers compile under any configuration.
 
-- [ ] **MOD08 — Handle ENTRY groups and procedure arguments.**
+- [x] **MOD08 — Handle ENTRY groups and procedure arguments.**
   Depends on MOD07. Review one coupled ENTRY group or callback family at a
   time. Decide whether it can move intact into a module or needs a carefully
   separated implementation. Preserve shared locals, saved state,
@@ -944,6 +945,108 @@ implementation's tables and initializers compile under any configuration.
   with focused invocation-order coverage; unresolved legacy defects remain
   separate blocked batches. Eliminating all ENTRY statements is not a
   prerequisite.
+
+  Batches, expanded 29 November 2026:
+  - **MOD08a**, the callback family: BACHLO and the three generators passed
+    to it (RANN, ESRANN and SVRANN with their ENTRY points). Done.
+  - Every other ENTRY group moves with the batch that migrates its family.
+    `module_inventory.py --entries` names that batch and the group's
+    treatment; the batch follows the method in
+    [the inventory](MODULE_INVENTORY.md) and owes the same invocation-order
+    check. Three groups are blocked until a bug is fixed: EVTACT (bug 74),
+    ON's VARVOL (bug 75) and EXBM (bug 13).
+
+  Result, 29 November 2026 (macOS arm64, Homebrew GNU Fortran 15.2.0).
+
+  *Review.* The new `--entries` report covers all 148 procedures with ENTRY
+  statements (366 ENTRY points). It follows each entry's fall-through and
+  branches statement by statement:
+  - 69 groups are coupled (entries run each other's code or share SAVE/DATA
+    locals) and must move intact;
+  - 78 are independent, but move intact too, which keeps their bodies
+    verbatim;
+  - none needs a separated implementation, since ENTRY is valid in a module
+    procedure and each name gets its own explicit interface;
+  - SP08–SP12 own 107 groups, MOD12 4, MOD13 15, MOD11 7, MOD09 2 and MOD14's
+    stub-only extensions 7; NVEL's 3 are preserved.
+
+  Six groups named a dummy argument on a path from an entry that does not
+  receive it, and each was reviewed:
+  - EVTACT: new **bug 74**. ALSOTRY's EVALSO jumps into EVTHEN's code and
+    reads `LKECHO`. An IF/THEN/ALSOTRY/ENDIF deck stops IE with a
+    segmentation fault, and the same deck without ALSOTRY completes.
+  - ON's VARVOL: new **bug 75**. With volume method 5, OCFVOL and OBFVOL
+    pass GVRVOL the flag they do not receive. It is latent: GVRVOL only reads
+    the flags in dead stores, which `-O2` removes, and a method-5 ON run
+    completes with changed volumes.
+  - EXBM: bug 13.
+  - SSTAGE and FMCWD: guarded by FMFLAG and LPAIR, which only the receiving
+    entry sets.
+  - SO's SNGCOE: its reads need FFE activities that cannot exist when it is
+    called.
+
+  Separately, EXMIST's stub MSCHPUT and MSCHGET name `CBUFF(1)` in dead
+  code, which makes their CBUFF a dummy function; SP08 must correct that
+  declaration. The decisions are recorded in the indexer's `ENTRY_REVIEWS`.
+  The only procedure arguments in the source are the 98 sites passing RANN
+  (80), SVRANN (11) or ESRANN (7) to BACHLO.
+
+  *MOD08a.* The three generator groups moved intact, with their ENTRY points
+  and comments, into RANN_MOD (`base/rann_mod.f90`), ESRANN_MOD
+  (`estb/esrann_mod.f90`) and SVRANN_MOD (`base/svrann_mod.f90`). BACHLO
+  moved into BACHLO_MOD (`base/bachlo_mod.f90`), whose abstract interface
+  UNIFORM_DRAW (one default REAL, `intent(out)`) types the RANGEN dummy.
+  Intents follow each dummy's use:
+  - `SEL` is `out`, `LSET` `in` and `SEED` `inout`;
+  - BACHLO's `XBAR` and `STDEV` are `in`;
+  - `PASSS0` has none, since RANNGET writes it and RANNPUT reads it.
+
+  The legacy files now hold eleven external wrappers, one per name, each
+  importing `<NAME>_CHECKED`. The four modules are in all 24 manifests,
+  before their sources. The 101 calling scopes in 82 files import exactly
+  the names they use, and their own `external` and `real :: BACHLO`
+  declarations were removed. Seven files that declared these names without
+  using them lost those declarations too: the three ESUCKR copies, BM and SO
+  SMHTGF, WS DGBND and a routine in `vbase/dgf.f90`. ESRANN's ending `end`
+  became `end subroutine ESRANN`, as a module procedure requires.
+
+  Verification:
+  - The full suite with `--with-new-decks` passes **24/24** against
+    corrected `513a51c5` and **24/24** against immediate `ae45f35a`, restart
+    files included.
+  - New `tests/parity/check_rng_callbacks.py` passes 6/6. Its fixed order
+    covers reseeding with odd and even seeds, restarting from the stored
+    seed, 20,000 interleaved draws per stream, saving and restoring state,
+    and 10,000 BACHLO calls per generator, zero and negative deviations
+    included. The frozen `ae45f35a` sources, the module procedures and the
+    wrappers print the same 3,482,554 bytes. The module interfaces reject an
+    INTEGER draw, a REAL argument to RANNGET, a constant RANSED seed, and
+    RANSED or RANNGET passed to BACHLO; the legacy externals accept all five.
+    Planted changes to the even-seed rule and to the RANNPUT wrapper are
+    both reported.
+  - Make, in a scratch copy: a no-op rebuild compiles nothing. An
+    implementation-only edit to BACHLO_MOD recompiles only it. An interface
+    edit recompiles the module and exactly its 13 IE consumers.
+  - CMake (4.4.3): an IE build through the recipe compiles the four modules
+    ahead of their consumers, and its program reproduces all 50 outputs of
+    IE's decks from the Make build.
+  - The source-list check and the inventory tests pass. Two inventory tests
+    are new: no ENTRY group is left for review, and every callback site and
+    caller imports the checked procedures. The indexer now resolves a
+    wrapper's renamed import. `check_istfnb_pilot.py` (IE, BC, ON),
+    `check_focused_bugs.py`, `check_nvel_parsing.py --component natcrs`,
+    `check_canadian_repairs.py`, `check_poison_storage.py` and
+    `check_build_support.py` pass, and `git diff --check` is clean.
+
+  Coverage limits:
+  - Only MOD08a's 7 ENTRY points are migrated; the other groups are decided
+    but not moved.
+  - The suite never runs ALSOTRY or a method-5 ON volume, which is why
+    bugs 74 and 75 went unnoticed.
+  - The review is lexical; its six flags were checked by hand, but a path
+    through a computed GO TO or a flag guard it cannot see would be missed.
+  - Not rerun: the original-F77 comparison (no arithmetic changed), poisoned
+    storage (no COMMON layout changed) and Windows.
 
 - [ ] **MOD09 — Preserve external APIs and library boundaries.**
   Depends on MOD07 and SP00(c)/(d). Identify external consumers of FVS, other

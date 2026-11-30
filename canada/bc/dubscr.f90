@@ -3,6 +3,8 @@
 !====================================================!
 ! CANADA-BC $Id$
 subroutine DUBSCR(LVER,ISPC,XC,D,H,BAX,BAL,CR)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES INSERTED BY
@@ -33,8 +35,7 @@ subroutine DUBSCR(LVER,ISPC,XC,D,H,BAX,BAL,CR)
   real    :: XC,D,H,BAX,BAL,CR
 
   !     V2
-  external RANN
-  real    :: SD,FCR,BACHLO
+  real    :: SD,FCR
   real    :: BCR0(MAXSP),BCR1(MAXSP),BCR2(MAXSP),BCR3(MAXSP)
   real    :: CRSDX(MAXSP)
 

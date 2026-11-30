@@ -3,6 +3,7 @@
 !=====================!
 ! VBASE $Id$
 subroutine SVSTART
+  use RANN_MOD, only: RANNGET
   implicit none
 
   !     STAND VISUALIZATION GENERATION

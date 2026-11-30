@@ -4,6 +4,8 @@
 ! ESTB $Id$
 subroutine ESTAB (KDT)
   use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
+  use BACHLO_MOD, only: BACHLO
+  use ESRANN_MOD, only: ESRANN, ESRNSD
   implicit none
 
   ! Common blocks
@@ -42,7 +44,6 @@ subroutine ESTAB (KDT)
   !      10    PP   PIPO   1.0 FT | NEZPERCE  (117) 17 | PAYETTE  (412) 19
   !      11    MH   TSME   0.5 FT | ST. JOE   (118)  4-| BOISE    (402) 20
 
-  external ESRANN
   ! Variables
   logical :: DEBUG
   integer :: K,L,JJ,IBRKUP,ISHADE,IPNSPE,IDO,ITP,NDRAW,NSPNZ,NEWTPP,M
@@ -53,7 +54,7 @@ subroutine ESTAB (KDT)
   integer :: NTIMES,IPOLD,ITYPEP,IEND,ISTART,NCOUNT,IPYEAR,IACTK,NP
   integer :: IZERO,MYDO,II,ISER,J,NN,MATCH,ITODO,NTODO,IDUP,N,I,INGRO
   integer :: ITRNIN,NOFSPE,KDT
-  real    :: BACHLO,DRAW,SHORTY,PNONE,DUPNPT,DUP,TTOTTP,TCROP1,TCROP2
+  real    :: DRAW,SHORTY,PNONE,DUPNPT,DUP,TTOTTP,TCROP1,TCROP2
   real    :: PASMAX,FLONPT,FLOKDT,ZHARV,SUMHTS(MAXSP)
   integer*4 :: IDCMP1,ITMP,ITEMP,ITOOMP
   character(len=4) :: CPREP(4)

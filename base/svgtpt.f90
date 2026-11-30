@@ -3,6 +3,7 @@
 !=================================!
 ! BASE $Id$
 subroutine SVGTPT (IPGLEM,X1R1,X2R2,Y1A1,Y2A2,X,Y,IMETRIC)
+  use SVRANN_MOD, only: SVRANN
   implicit none
 
   !     STAND VISUALIZATION GENERATION

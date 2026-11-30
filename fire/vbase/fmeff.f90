@@ -4,6 +4,7 @@
 ! FIRE-VBASE $Id$
 subroutine FMEFF (IYR, FM, FLAME, ICALL, POMORT, PVOLKL, MKODE,&
      &PSBURN)
+  use RANN_MOD, only: RANN, RANNGET, RANNPUT
   implicit none
 
   !     SINGLE-STAND VERSION

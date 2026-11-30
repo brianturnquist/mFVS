@@ -13,7 +13,6 @@ subroutine DGBND (ISPC,DBH,DDG)
   include 'PRGPRM.f90'
   include 'CONTRL.f90'
 
-  external RANN
   ! Variables
   integer :: ISPC
   real    :: DGAMAX(MAXSP),DGBMAX(MAXSP),DGCMAX(MAXSP),DDG,DBH,DGMAX

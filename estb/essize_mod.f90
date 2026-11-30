@@ -9,6 +9,8 @@ module ESSIZE_MOD
 contains
 
   subroutine ESSIZE(ISSP,ISHAG,PREM,SMULT,HMULT,DEBUG)
+    use BACHLO_MOD, only: BACHLO
+    use ESRANN_MOD, only: ESRANN
     implicit none
 
     include 'PRGPRM.f90'
@@ -21,8 +23,7 @@ contains
     integer, intent(in) :: ISSP,ISHAG
     real, intent(in) :: PREM,SMULT,HMULT
     logical, intent(in) :: DEBUG
-    real :: HTI,RANDEV,AX,BX,BACHLO
-    external :: ESRANN
+    real :: HTI,RANDEV,AX,BX
 
     ! These equations use feet, inches and trees per acre in every variant.
     ! Keep each rejected random draw and the arithmetic order unchanged;

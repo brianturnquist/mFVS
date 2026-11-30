@@ -4,6 +4,8 @@
 ! CR $Id$
 subroutine HTGF
   use VARCFG_MOD, only: CFG_MAXSP
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !   THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -23,10 +25,9 @@ subroutine HTGF
   include 'VARCOM.f90'
   include 'GGCOM.f90'
 
-  external RANN
   ! Variables
   logical :: DEBUG
-  real    :: HTOSI(6,MAXSP),TEMHTG,BACHLO,ZZRAN,ASPFAC,TEMSI,HGU,HGE
+  real    :: HTOSI(6,MAXSP),TEMHTG,ZZRAN,ASPFAC,TEMSI,HGU,HGE
   real    :: THTG,H30,TCCF,DFUT,AGEFUT,HTGI,TSITE,AP,DGI,PCCFI,XWT,SCALE
   real    :: HHU2,HHU1,HHE2,HHE1,HNOW,BAUTBA,BRATIO,BARK,D,ADJUST,SSITE
   real    :: MISHGF

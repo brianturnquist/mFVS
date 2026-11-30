@@ -3,6 +3,8 @@
 !=================!
 ! EM $Id$
 subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   ! THIS SUBROUTINE COMPUTES THE HEIGHT GROWTH FOR SMALL TREES (HTGRTH)
@@ -19,11 +21,10 @@ subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF)
   include 'PDEN.f90'
   include 'VARCOM.f90'
 
-  external RANN
 
   ! Variables
   integer :: I,ISPC
-  real    :: TPCCF,CR,HTGRTH,BACHLO,D,BETA1,BETA2,HTG1,STDDEV
+  real    :: TPCCF,CR,HTGRTH,D,BETA1,BETA2,HTG1,STDDEV
 
   !  SPECIES ORDER:
   !   1=WB,  2=WL,  3=DF,  4=LM,  5=LL,  6=RM,  7=LP,  8=ES,

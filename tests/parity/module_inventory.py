@@ -109,10 +109,16 @@ def split_fields(text: str, separator: str = ",") -> list[str]:
 @lru_cache(maxsize=None)
 def statements(path: str) -> tuple[tuple[int, str], ...]:
     """Join free-form continuations without mistaking quoted ! or ; for code."""
+    return tuple((line, code) for line, _, code in labelled_statements(path))
+
+
+@lru_cache(maxsize=None)
+def labelled_statements(path: str) -> tuple[tuple[int, str, str], ...]:
+    """As statements(), with each statement's label kept separately ("" if none)."""
     result, pending, first, quote = [], "", 0, ""
     for line_number, line in enumerate((ROOT / path).read_text(encoding="latin1").splitlines(), 1):
         if line.lstrip().startswith("#"):
-            result.append((line_number, line.strip()))
+            result.append((line_number, "", line.strip()))
             continue
         if not pending:
             first = line_number
@@ -142,7 +148,9 @@ def statements(path: str) -> tuple[tuple[int, str], ...]:
         pending += code + ("" if quote else " ")
         if not continued:
             for statement in split_fields(pending.strip(), ";"):
-                result.append((first, re.sub(r"^\d+\s+", "", statement)))
+                label = re.match(r"^(\d+)\s+", statement)
+                result.append((first, label[1].lstrip("0") or "0" if label else "",
+                               statement[label.end():] if label else statement))
             pending, quote = "", ""
     if pending:
         raise ValueError(f"Unfinished continuation: {path}:{first}")
@@ -358,6 +366,10 @@ def build_index() -> dict:
         unit["common"] = sorted({b["name"] for b in visible})
         names = {name for b in visible for name in b["members"]}
         entry_arguments = {name for entry in unit["entries"] for name in entry["arguments"]}
+        # A USE rename (LOCAL => ORIGINAL), such as a wrapper's <NAME>_CHECKED
+        # import, names the module procedure, not an external of that name.
+        renamed = {match[1].upper(): match[2].upper() for ancestor in ancestors for use in ancestor["uses"]
+                   for match in re.finditer(r"(\w+)\s*=>\s*(\w+)", use)}
         arrays = {name for name, declaration in unit["declarations"].items()
                   if re.search(r"\bdimension\s*\(", declaration, re.I)
                   or re.search(r"\b" + name + r"\s*\(", declaration.split("::")[-1], re.I)}
@@ -420,8 +432,10 @@ def build_index() -> dict:
                                            else "SQLite" if target.startswith("FSQL3_")
                                            else "compiler-runtime" if target in RUNTIME
                                            else FOREIGN.get(target)),
-                              "definitions": [] if target in local_names else [uid for uid in definitions[target]
-                                              if set(by_id[uid]["variants"]) & set(unit["variants"])]})
+                              "definitions": [] if target in local_names else [
+                                  uid for uid in definitions[renamed.get(target, target)]
+                                  if set(by_id[uid]["variants"]) & set(unit["variants"])
+                                  and (target not in renamed or by_id[uid]["parent"])]})
         imported_declarations = set()
         for source in sorted(imported):
             imported_declarations.update(files[source].get("declarations", {}))
@@ -851,6 +865,222 @@ def collision_inventory(index: dict) -> dict:
                         "levels": max((f["level"] for f in families), default=-1) + 1}}
 
 
+# MOD08: each ENTRY group's migration owner. Collisions go to their SP02 task;
+# equation and fire groups move with their family batch; these sources are the
+# remaining special cases.
+CALLBACK_GROUPS = {"base/rann.f90", "base/rann_mod.f90", "estb/esrann.f90", "estb/esrann_mod.f90",
+                   "base/svrann.f90", "base/svrann_mod.f90"}
+STUB_ONLY = {"base/exbgc.f90", "base/exbm.f90", "base/exbrus.f90", "base/exbudl.f90",
+             "base/exdfb.f90", "base/exdftm.f90", "base/exmpb.f90"}
+FAMILY_OWNERS = {"MOD09:API": "MOD09", "MOD10:helpers": "MOD10", "MOD11:database": "MOD11",
+                 "MOD11:input-report-expression": "MOD11", "MOD12:equations": "MOD12 + SP10",
+                 "MOD13:core": "MOD13", "MOD13:restart": "MOD13", "MOD14:fire": "SP11 + MOD14 (fire)",
+                 "MOD14:mistoe": "SP08 (mistletoe)", "MOD14:newmist": "SP08 (mistletoe)",
+                 "boundary:NVEL": "boundary:NVEL", "boundary:ORGANON": "boundary:ORGANON"}
+# Reviewed groups whose lexical flags are explained by a recorded decision.
+# Keys are "source:NAME" of the group's host procedure. A blocked group keeps
+# its ENTRY form and is migrated only after the named bug is repaired.
+ENTRY_REVIEWS = {
+    "base/evtact.f90:EVTACT": {
+        "treatment": "blocked (bug 74)",
+        "note": "EVALSO branches to EVTHEN's label 5 and reads LKECHO, which EVALSO does not receive; "
+                "an ALSOTRY keyword stops the program with a segmentation fault."},
+    "base/sstage.f90:SSTAGE": {
+        "treatment": "intact",
+        "note": "Guarded by FMFLAG: SSTAGE sets it to 0, so FMSTCL and FMDBH are written only after "
+                "FMSSTAGE; FMSSTAGE sets it to 1 and returns at label 100 before LSUPRT is read."},
+    "base/exbm.f90:EXBM": {
+        "treatment": "blocked (bug 13)",
+        "note": "BMIN writes with BMPPIN's dummies IRECNT and JOPPRT."},
+    "canada/on/varvol.f90:VARVOL": {
+        "treatment": "blocked (bug 75)",
+        "note": "With METHC or METHB 5, OCFVOL passes BTKFLG and OBFVOL passes CTKFLG to GVRVOL, "
+                "although neither entry receives that dummy."},
+    "fire/so/fmcba.f90:FMCBA": {
+        "treatment": "intact",
+        "note": "SNGCOE reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "
+                "FMIN schedules them and FMIN sets LFMON, while SVSTART calls SNGCOE only when LFMON "
+                "is false, so the reads are dormant. SP11 keeps the path as it is."},
+    "base/exmist.f90:EXMIST": {
+        "treatment": "intact",
+        "note": "MSCHPUT and MSCHGET declare CBUFF CHARACTER(LEN=1) but name CBUFF(1) after "
+                "'if (.true.) return', so gfortran takes CBUFF for a dummy function. The dead line never "
+                "runs; the real mistoe routines take CHARACTER(LEN=1) CBUFF(LNCBUF). SP08 must declare "
+                "the stub's buffer the same way before one dispatcher serves both."},
+    "fire/base/fmcwd.f90:FMCWD": {
+        "treatment": "intact",
+        "note": "Guarded by LPAIR: CWD1 sets it false before joining CWD1V's code at label 1010, and "
+                "PAIRVOL and PAIRREADY are used only when it is true."},
+}
+NON_EXECUTABLE = re.compile(r"^(INCLUDE|USE|COMMON|DIMENSION|IMPLICIT|EXTERNAL|INTRINSIC|DATA|SAVE|"
+                            r"EQUIVALENCE|PARAMETER|FORMAT|ENTRY|NAMELIST)\b")
+TERMINAL = re.compile(r"^(RETURN|STOP|ERROR\s+STOP|GO\s*TO\s*\d+)\s*(\(.*\)|'.*'|\d+)?$")
+
+
+def entry_segments(unit: dict) -> list[dict] | None:
+    """Split a procedure's executable statements at its ENTRY statements.
+
+    Segment 0 starts at the procedure statement; each later segment starts at
+    an ENTRY statement and runs to the next one. Each executable statement keeps
+    its label, the names it uses and the labels it can branch to. Returns None
+    when an ENTRY statement comes from an include fragment (DGCONS), which a
+    lexical split of the host source cannot follow.
+    """
+    if any(entry.get("source") for entry in unit["entries"]):
+        return None
+    rows = labelled_statements(unit["source"])
+    start = next(i for i, (line, _, _) in enumerate(rows) if line == unit["line"])
+    segments = [{"entry": unit["name"], "arguments": unit["arguments"], "line": unit["line"], "statements": []}]
+    depth = 0
+    for line, label, code in rows[start + 1:]:
+        masked = STRINGS.sub(lambda m: " " * len(m[0]), code).upper().strip()
+        if re.match(r"^(ABSTRACT\s+)?INTERFACE\b", masked):
+            depth += 1
+        if depth:
+            depth -= bool(re.match(r"^END\s*INTERFACE\b", masked))
+            continue
+        if masked == "CONTAINS" or re.match(r"^END\s*((SUBROUTINE|FUNCTION)\b.*)?$", masked):
+            break
+        if match := re.match(r"^ENTRY\s+(\w+)\s*(?:\(([^)]*)\))?", masked):
+            segments.append({"entry": match[1], "arguments": split_fields(match[2] or ""), "line": line,
+                             "statements": []})
+            continue
+        if DECL.match(code) or NON_EXECUTABLE.match(masked) or masked.startswith("#"):
+            if label and not masked.startswith("FORMAT"):
+                segments[-1]["statements"].append({"line": line, "label": label, "code": masked,
+                                                   "words": set(), "targets": set()})
+            continue
+        targets = set()
+        for match in re.finditer(r"\bGO\s*TO\s*(?:\(([\d\s,]+)\)|(\d+))", masked):
+            targets.update(t.strip().lstrip("0") or "0" for t in (match[1] or match[2]).split(","))
+        targets.update(t.lstrip("0") or "0" for t in re.findall(r"\b(?:ERR|END|EOR)\s*=\s*(\d+)", masked))
+        if match := re.match(r"^IF\s*\(.*\)\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)$", masked):
+            targets.update(t.lstrip("0") or "0" for t in match.groups())
+        if masked.startswith("CALL"):
+            targets.update(t.lstrip("0") or "0" for t in re.findall(r"\*\s*(\d+)", masked))
+        segments[-1]["statements"].append({"line": line, "label": label, "code": masked,
+                                           "words": set(WORD.findall(masked)), "targets": targets})
+    return segments
+
+
+def entry_reach(segments: list[dict]) -> list[set[tuple[int, int]]]:
+    """For each entry, the (segment, first statement) runs its calls can execute.
+
+    A run continues to the end of its segment. It continues into the next
+    segment unless the segment's last statement is a RETURN, STOP or
+    unconditional GO TO, and a branch starts a run at its target label.
+    """
+    home = {s["label"]: (i, k) for i, segment in enumerate(segments)
+            for k, s in enumerate(segment["statements"]) if s["label"]}
+    reach = []
+    for first in range(len(segments)):
+        seen, pending = {(first, 0)}, [(first, 0)]
+        while pending:
+            i, k = pending.pop()
+            run = segments[i]["statements"][k:]
+            nexts = {home[t] for s in run for t in s["targets"] if t in home}
+            last = segments[i]["statements"][-1]["code"] if segments[i]["statements"] else ""
+            if i + 1 < len(segments) and not TERMINAL.match(last):
+                nexts.add((i + 1, 0))
+            for item in nexts - seen:
+                seen.add(item)
+                pending.append(item)
+        reach.append(seen)
+    return reach
+
+
+def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
+    """MOD08: every ENTRY group with its owner, coupling and treatment, and every passed procedure.
+
+    The coupling analysis is lexical. A segment is reached from an entry by
+    falling through from the segment before it or by a branch to one of its
+    labels. Entries that reach each other's code, or that share SAVE/DATA
+    locals, are coupled and must move intact; an entry whose reachable code
+    names another entry's dummy argument needs review, because that dummy is
+    not associated on that path.
+    """
+    collisions = collisions or collision_inventory(index)
+    task_of = {r["unit"]: f["task"] for f in collisions["families"] for r in f["implementations"]}
+    by_name = {f["name"]: f for f in collisions["families"]}
+    called = Counter(c["name"] for u in index["units"] for c in u["calls"])
+    called.update(p["procedure"] for u in index["units"] for p in u["procedure_arguments"])
+    groups = []
+    for unit in index["units"]:
+        if not unit["entries"]:
+            continue
+        names = [unit["name"]] + [e["name"] for e in unit["entries"]]
+        tasks = sorted({by_name[n]["task"] for n in names if n in by_name and unit["id"] in
+                        {r["unit"] for r in by_name[n]["implementations"]}} | ({task_of[unit["id"]]} if unit["id"] in task_of else set()))
+        parent = next((u for u in index["units"] if u["id"] == unit["parent"]), None)
+        if unit["source"] in CALLBACK_GROUPS:
+            owner = "MOD08a (callbacks)"
+        elif tasks:
+            owner = " + ".join(tasks)
+        elif unit["source"] in STUB_ONLY:
+            owner = "MOD14 (stub-only extensions)"
+        else:
+            owner = FAMILY_OWNERS.get(unit["family"], "MOD14")
+        segments = entry_segments(unit)
+        group = {"unit": unit["id"], "source": unit["source"], "name": unit["name"], "kind": unit["kind"],
+                 "family": unit["family"], "variants": unit["variants"], "owner": owner,
+                 "module": parent["name"] if parent and parent["kind"] == "module" else None,
+                 "entries": [{"name": e["name"], "line": e["line"], "arguments": e["arguments"]} for e in unit["entries"]],
+                 "persistent_locals": unit["persistent_locals"]}
+        if segments is None:
+            group.update(coupling="entry in include fragment", shared_code=[], shared_state=[],
+                         foreign_dummies=[], uncalled_foreign_dummies=[],
+                         uncalled_entries=[n for n in names if not called[n]],
+                         treatment="family batch (include-fragment ENTRY)", review=None)
+            groups.append(group)
+            continue
+        reach = entry_reach(segments)
+        used = [set().union(*(s["words"] for j, k in runs for s in segments[j]["statements"][k:]))
+                for runs in reach]
+        dummies = {a for s in segments for a in s["arguments"]} - {"*"}
+        results = set(names) if unit["kind"] == "function" else set()
+        shared_code = sorted({f"{segments[i]['entry']}->{segments[j]['entry']}"
+                              for i in range(len(segments)) for j, _ in reach[i] if j != i})
+        shared_state = sorted(name for name in unit["persistent_locals"]
+                              if sum(name in words for words in used) > 1)
+        # A dummy named on a path from an entry that never receives it. Paths
+        # from an entry nothing calls (usually a host name whose body is the
+        # first ENTRY's code) are listed separately: they are dormant.
+        flags = {(segments[i]["entry"], name) for i in range(len(segments))
+                 for name in (used[i] & dummies) - set(segments[i]["arguments"]) - results}
+        foreign = sorted(f"{e}:{n}" for e, n in flags if called[e])
+        uncalled = sorted(f"{e}:{n}" for e, n in flags if not called[e])
+        review = ENTRY_REVIEWS.get(f"{unit['source']}:{unit['name']}")
+        if owner.startswith("boundary"):
+            treatment = "preserve (library boundary)"
+        elif foreign and not review:
+            treatment = "review"
+        elif review:
+            treatment = review["treatment"]
+        elif shared_code or shared_state:
+            treatment = "intact"
+        else:
+            treatment = "intact (separable)"
+        group.update(coupling="coupled" if shared_code or shared_state else "independent",
+                     shared_code=shared_code, shared_state=shared_state, foreign_dummies=foreign,
+                     uncalled_foreign_dummies=uncalled,
+                     uncalled_entries=[n for n in names if not called[n]],
+                     treatment=treatment, review=review)
+        groups.append(group)
+    callbacks = [{"unit": u["id"], "line": p["line"], "callee": p["callee"], "position": p["position"],
+                  "procedure": p["procedure"]} for u in index["units"] for p in u["procedure_arguments"]]
+    # OPBISR's integer dummy is named IF, so its IF statements look like calls.
+    dummy_calls = [{"unit": u["id"], "line": c["line"], "name": c["name"], "boundary": c["boundary"]}
+                   for u in index["units"] for c in u["calls"]
+                   if c["boundary"] in ("procedure-dummy", "entry-dummy")
+                   and not (u["name"] == "OPBISR" and c["name"] == "IF")]
+    return {"groups": groups, "callbacks": callbacks, "dummy_calls": dummy_calls,
+            "summary": {"groups": len(groups), "entries": sum(len(g["entries"]) for g in groups),
+                        "by_owner": dict(sorted(Counter(g["owner"] for g in groups).items())),
+                        "by_treatment": dict(sorted(Counter(g["treatment"] for g in groups).items())),
+                        "migrated": sum(bool(g["module"]) for g in groups),
+                        "callback_sites": len(callbacks)}}
+
+
 def print_configuration(report: dict) -> None:
     print("PRGPRM values that differ by variant:")
     for name, values in report["parameters"].items():
@@ -891,6 +1121,25 @@ def print_collisions(report: dict) -> None:
                 f"({shape.split(':', 1)[0]} args)" for shape in shapes))
 
 
+def print_entries(report: dict) -> None:
+    summary = report["summary"]
+    print(f"ENTRY groups: {summary['groups']} with {summary['entries']} ENTRY points; "
+          f"{summary['migrated']} in modules; {summary['callback_sites']} passed-procedure sites")
+    print("By owner: " + ", ".join(f"{k} {v}" for k, v in summary["by_owner"].items()))
+    print("By treatment: " + ", ".join(f"{k} {v}" for k, v in summary["by_treatment"].items()))
+    for owner in sorted({g["owner"] for g in report["groups"]}):
+        print(f"{owner}:")
+        for g in (g for g in report["groups"] if g["owner"] == owner):
+            flags = [f"code {len(g['shared_code'])}" if g["shared_code"] else "",
+                     "state " + ",".join(g["shared_state"]) if g["shared_state"] else "",
+                     "foreign " + ",".join(g["foreign_dummies"]) if g["foreign_dummies"] else ""]
+            print(f"  {g['source']}:{g['name']} [{len(g['entries'])}] {g['treatment']}"
+                  + (f" ({'; '.join(f for f in flags if f)})" if any(flags) else "")
+                  + (f" in {g['module']}" if g["module"] else ""))
+    print("Passed procedures: " + ", ".join(f"{k} {v}" for k, v in sorted(
+        Counter(f"{c['procedure']}->{c['callee']}" for c in report["callbacks"]).items())))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Print the complete source index to stdout")
@@ -900,10 +1149,19 @@ def main() -> None:
                         help="SP01: classify every compile-time variant input (summary; --detail for all sites)")
     parser.add_argument("--collisions", action="store_true",
                         help="SP02: family table of names defined more than once (summary; --detail for JSON)")
-    parser.add_argument("--detail", action="store_true", help="With --configuration/--collisions, print full JSON")
+    parser.add_argument("--entries", action="store_true",
+                        help="MOD08: ENTRY groups and passed procedures with owners and treatments")
+    parser.add_argument("--detail", action="store_true",
+                        help="With --configuration/--collisions/--entries, print full JSON")
     args = parser.parse_args()
     index = build_index()
-    if args.configuration or args.collisions:
+    if args.entries:
+        report = entry_inventory(index)
+        if args.detail:
+            print(json.dumps(report, indent=1))
+        else:
+            print_entries(report)
+    elif args.configuration or args.collisions:
         collisions = collision_inventory(index)
         report = configuration_inventory(index, collisions) if args.configuration else collisions
         if args.detail:

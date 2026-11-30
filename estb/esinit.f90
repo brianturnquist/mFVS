@@ -4,6 +4,7 @@
 ! ESTB $Id$
 subroutine ESINIT
   use VARCFG_MOD, only: CFG_MAXSP
+  use ESRANN_MOD, only: ESRNSD
   implicit none
 
   !     CALLED FROM INITRE, ONLY ONCE, TO INITIALIZE REGEN. MODEL.

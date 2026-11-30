@@ -4,6 +4,7 @@
 ! CANADA-NEWMIST $Id$
 subroutine MISTOE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT
+  use RANN_MOD, only: RANN
   implicit none
 
   !  **MISTOE--MS  Date of last revision:  03/10/05

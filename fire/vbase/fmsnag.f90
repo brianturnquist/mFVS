@@ -3,6 +3,7 @@
 !=========================!
 ! FIRE-VBASE $Id$
 subroutine FMSNAG (IYR, YR1)
+  use RANN_MOD, only: RANNGET, RANNPUT
   implicit none
 
   !     CALLED FROM: FMMAIN

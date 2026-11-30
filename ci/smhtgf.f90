@@ -3,6 +3,8 @@
 !=================!
 ! CI $Id$
 subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF,LESTB,DEBUG)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   ! THIS SUBROUTINE COMPUTES THE HEIGHT GROWTH FOR SMALL TREES (HTGRTH)
@@ -20,12 +22,11 @@ subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF,LESTB,DEBUG)
   include 'OUTCOM.f90'
   include 'PDEN.f90'
 
-  external RANN
   ! Variables
   logical :: DEBUG,LESTB
   integer :: I,ISPC
   real    :: D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2
-  real    :: TPCCF,CR,HTGRTH,BACHLO,D,BETA1,BETA2,HTG1,STDDEV,HITE1
+  real    :: TPCCF,CR,HTGRTH,D,BETA1,BETA2,HTG1,STDDEV,HITE1
   real    :: HITE2,AG2,HTGR
 
   !     SPECIES LIST FOR CENTRAL IDAHO VARIANT.

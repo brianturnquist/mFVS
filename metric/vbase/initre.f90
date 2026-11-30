@@ -13,6 +13,7 @@ subroutine INITRE
   use INITREVOL_MOD, only: INVVOLEQNUM, INVMCFDLN, INVBFFDLN,&
        &INVMCDEFECT, INVBFDEFECT
   use VARCFG_MOD, only: CFG_MAXSP
+  use RANN_MOD, only: RANSED
   implicit none
 
   ! Exit taken by a shared keyword handler (0: next keyword)

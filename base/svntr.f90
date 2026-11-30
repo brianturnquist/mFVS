@@ -3,6 +3,7 @@
 !================================!
 ! BASE $Id$
 subroutine SVNTR (XP,NP)
+  use SVRANN_MOD, only: SVRANN
   implicit none
 
   !     STAND VISUALIZATION GENERATION

@@ -3,6 +3,7 @@
 !===================!
 ! VBASE $Id$
 subroutine SVOUT(IYEAR,IFMCLFG,AMSG)
+  use SVRANN_MOD, only: SVRANN
   implicit none
 
   !     STAND VISUALIZATION GENERATION

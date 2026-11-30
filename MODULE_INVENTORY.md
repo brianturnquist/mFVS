@@ -93,12 +93,13 @@ casting arguments.
 Name resolution also distinguishes COMMON/component arrays, local statement
 functions and external functions: for example BC's BB coefficient array is
 not NVEL's BB function. The real procedure arguments found in the live source
-are RANN, ESRANN and SVRANN, passed at 98 sites. BACHLO's RANGEN dummy calls
-need a checked callback contract under MOD08. Keep each stream's identity,
-argument mutation and draw sequence. EXMIST's unreachable CBUFF references
-belong to its ENTRY-buffer contract review, rather than an inferred callback
-migration. Compiler/runtime calls and CFIM_DRIVER/FM_FOFEM/SQLite calls are
-named boundaries in the index.
+are RANN, ESRANN and SVRANN, passed at 98 sites, all to BACHLO. MOD08a gave
+BACHLO's RANGEN dummy the checked interface UNIFORM_DRAW and moved the three
+generators into modules, keeping each stream's identity, argument mutation
+and draw sequence (see the MOD08 section below). EXMIST's unreachable CBUFF
+references are a stub declaration that SP08 must correct, not a callback.
+Compiler/runtime calls and CFIM_DRIVER/FM_FOFEM/SQLite calls are named
+boundaries in the index.
 
 All existing top-level/ENTRY Fortran symbols are compatibility candidates,
 including names not marked DLLEXPORT in source: GNU shared libraries expose
@@ -380,6 +381,75 @@ implementations reachable only from callers of the matching variant, as
 ON's NATCRS already is through the bug 55 adapter. The stub mismatches end
 when SP08 replaces the stubs.
 
+### MOD08: ENTRY groups and passed procedures
+
+Added 29 November 2026 at `ae45f35a`:
+
+```sh
+python3 -B tests/parity/module_inventory.py --entries [--detail]
+```
+
+The 148 procedures with ENTRY statements (366 ENTRY points) each have an
+owner batch and a treatment. The report splits each procedure at its ENTRY
+statements and follows fall-through and branches (GO TO, computed GO TO,
+`ERR=`/`END=`/`EOR=`, arithmetic IF and alternate returns) statement by
+statement from each entry. Entries that run each other's code (54 groups) or
+share SAVE/DATA locals (30) are coupled; 69 groups are coupled and must move
+intact. The other 78 are independent and could be separated, but moving
+intact is the default. A dummy argument named on a path from an entry that
+does not receive it is flagged. Paths from an entry nothing calls, usually a
+host name whose body is the first ENTRY's code, are listed separately (20
+groups) as dormant. 45 ENTRY and host names have no internal caller (SVRSED,
+GRSTOP, OPDEL2 and OPDEL3 among them); like every external name they stay
+until MOD09 accounts for their consumers.
+
+| Owner | Groups | ENTRY points | Contents |
+|---|---:|---:|---|
+| SP10 | 54 | 66 | colliding equation families (CROWN/CRCONS, HTGF/HTCONS, CUTSTK, VARVOL, FVSVOL...) |
+| SP11 | 23 | 32 | per-variant fire (FMCBA and its entries, FMIN, FMSVOL) |
+| SP11 + MOD14 (fire) | 3 | 23 | shared fire without a collision: FMCWD, FMEVMON, FMINIT |
+| SP08 | 18 | 93 | extension stubs and their real counterparts |
+| SP08 (mistletoe) | 1 | 1 | BC's DMRANN, dispatched with the mistletoe batch |
+| SP09 | 7 | 15 | establishment and sprouting alternates |
+| SP12 | 1 | 2 | DGF, whose DGCONS entries come from the `DGCONS_ENTRY` includes |
+| MOD12 + SP10 | 4 | 10 | equations without a collision: BECSET, HTONT, VOLONT, FVSHANNBARE |
+| MOD13 | 15 | 40 | core: ERRGRO, OPFIND, OPADD, GENRPT, SDICAL, GHEADS, ECVOLS... |
+| MOD11 | 7 | 13 | input, expressions and database: EVTACT, EVTSTV, KEYRDR, DBSCASE, DBSIN... |
+| MOD09 | 2 | 2 | FVSGETRESTARTCODE and FVSSTOPPOINT |
+| MOD14 (stub-only extensions) | 7 | 59 | BM, BR, BW, DFB, DFTM, MPB and BGC stubs, which have no real implementation here |
+| MOD08a | 3 | 7 | RANN, ESRANN and SVRANN, now in modules |
+| NVEL boundary | 3 | 3 | SF_ZFD3–5 in `f_west.f90`, preserved |
+
+Every group's treatment is `intact` (63 coupled), `intact (separable)` (78),
+preserved (NVEL, 3), the include-fragment case (DGF), or blocked by a bug:
+EVTACT (bug 74: ALSOTRY's EVALSO reads EVTHEN's `LKECHO`), ON's VARVOL (bug
+75: OCFVOL and OBFVOL pass GVRVOL the flag they do not receive) and EXBM
+(bug 13). The other flagged groups were reviewed and move intact: SSTAGE and
+FMCWD are guarded by a flag that only the receiving entry sets (FMFLAG,
+LPAIR), and SO's SNGCOE reaches FMCBA's dummies only through FFE activities
+that cannot exist when it is called. EXMIST's MSCHPUT and MSCHGET name
+`CBUFF(1)` in dead code, which makes their scalar CBUFF a dummy function to
+gfortran; SP08 must declare it as the real routines do, `CBUFF(LNCBUF)`.
+Each decision and its reason is in `ENTRY_REVIEWS` in the indexer, and the
+inventory tests require that no group is left for review.
+
+How a batch moves a group, as MOD08a did:
+
+1. Move the procedure verbatim, ENTRY statements included, into
+   `<name>_mod.f90`. ENTRY in a module procedure is standard (obsolescent)
+   Fortran; gfortran compiles it as before, one shared body with an entry
+   point per name, and gives each name its own explicit interface.
+2. Add `intent` only where it holds for every entry that receives the dummy.
+   RANNGET writes `PASSS0` and RANNPUT reads it, so it has none.
+3. Keep every name as an external wrapper in the legacy file, each a separate
+   procedure importing `<NAME>_CHECKED`, until MOD09.
+4. Have each caller import exactly the names it uses, and remove its own
+   `external` and type declarations of them, including declarations that
+   nothing uses.
+5. Check the invocation order directly: seeds or state set by one entry and
+   read by another, against the frozen pre-change sources, through both the
+   module and the wrapper.
+
 ## Target module layers and first pilot
 
 Arrows mean imports. Callback contracts belong below implementations, and
@@ -435,3 +505,5 @@ index's call resolution is lexical: it lists SUMHED's call against both the
 module function and the external wrapper, and it does not follow the
 wrapper's renamed import. Later batches should not read a second listed
 definition as a second implementation without checking the caller's USE.
+Since MOD08 the index resolves a renamed import used in a CALL statement
+(`call RANN_CHECKED(SEL)` in a wrapper) to the module procedure alone.

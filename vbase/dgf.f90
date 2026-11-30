@@ -6646,7 +6646,6 @@ contains
     ! IF SPECIES IS 3, 4, 8, OR 9, USE SEPERATE EQUATIONS FOR TREES
     ! SMALLER THAN 10" DBH.
 
-    external RANN
     ! Variables
     logical :: DEBUG
     integer :: OBSERV(43),MAPLOC(7,43)

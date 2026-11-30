@@ -4,6 +4,8 @@
 ! CANADA-BC $Id$
 subroutine CROWN
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -68,7 +70,6 @@ subroutine CROWN
      real               :: SEE(MAXSP_NATIVE) ! STD ERR EST
   end TYPE
 
-  external RANN
   logical :: DEBUG
 
   real    :: CRNMLT(MAXSP),DLOW(MAXSP),DHI(MAXSP),PRM(5),CHG,PDIFPY
@@ -87,7 +88,7 @@ subroutine CROWN
   !     REAL     CRNEW(MAXTRE)
   real    :: B7,B8,B9,B10,B11,B12,B13,B14
   integer :: MAPHAB(30,MAXSP)
-  real    :: PCR,DCR,XCR,BACHLO !,CRLN,CRMAX
+  real    :: PCR,DCR,XCR !,CRLN,CRMAX
 
   !     THESE USE NI-OTHER (11) FOR 12,13,15, AND NI-FD (3) FOR 14
   data PARM(1:MAXSP_NATIVE,:)/&
@@ -736,6 +737,8 @@ end
   !     PRIVATE SUBROUTINE TO CALCULATE CROWN PROPORTION
 
 subroutine CRNMD(IISP, YCON, YD, YH, YBAL, YCR, YSD)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   ! Common blocks
@@ -744,13 +747,11 @@ subroutine CRNMD(IISP, YCON, YD, YH, YBAL, YCR, YSD)
   include 'BCPLOT.f90'
   include 'METRIC.f90'
 
-  external RANN
 
   ! Variables
   integer :: IISP
   real    :: YCON,YH,YD,YBAL,YCR,YSD
   real    :: YDM,YHM,YBALM,YD2,YH2
-  real    :: BACHLO
 
   YDM = YD   * INtoCM
   YHM = YH   * FTtoM

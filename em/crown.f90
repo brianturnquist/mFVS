@@ -4,6 +4,8 @@
 ! EM $Id$
 subroutine CROWN
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -47,7 +49,6 @@ subroutine CROWN
   include 'VARCOM.f90'
   include 'GGCOM.f90'
 
-  external RANN
   ! Variables
   logical :: DEBUG,NIVAR,CRVAR,UTTVAR,LPIJU,EMVAR
   real    :: PARM(14)
@@ -61,7 +62,7 @@ subroutine CROWN
   integer :: ISPC,I1,I2,I3,IITRE,I,JJ,NTODO,NP,IACTK
   integer :: IDATE,IDT,ISPCC,IGRP,IULIM,IG,IGSP,J1,ICRI
   real    :: CRSD,X1,X2,RDM1,BRATIO,P,PCR,EXPPCR,EXPDCR
-  real    :: DCR,CHG,PDIFPY,XCR,BACHLO,CRLN,CRMAX,HN,HD,TPCCF,TPCT
+  real    :: DCR,CHG,PDIFPY,XCR,CRLN,CRMAX,HN,HD,TPCCF,TPCT
 
   !  SPECIES ORDER:
   !   1=WB,  2=WL,  3=DF,  4=LM,  5=LL,  6=RM,  7=LP,  8=ES,

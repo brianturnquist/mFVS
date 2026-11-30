@@ -29,7 +29,6 @@ subroutine SMHTGF (I,HHT,H,MODE,DTIME,ICYC,JOSTND,DEBUG)
   include 'PLOT.f90'
 
   ! Variables
-  external RANN
 
   ! Variables
   logical :: DEBUG

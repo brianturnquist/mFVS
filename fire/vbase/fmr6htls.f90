@@ -3,6 +3,7 @@
 !===========================!
 ! FIRE-VBASE $Id$
 subroutine FMR6HTLS (KSP,X)
+  use RANN_MOD, only: RANN
   implicit none
 
   !     CALLED FROM: FMSNAG

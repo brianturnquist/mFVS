@@ -187,6 +187,31 @@ tree's module function and wrapper must agree on every string. A call passing
 an INTEGER to the module function must be rejected by the compiler, while the
 same call to the legacy external still compiles. REVISE is the only stub.
 
+## Random-number callbacks (MOD08a)
+
+```sh
+python3 -B tests/parity/check_rng_callbacks.py
+```
+
+RANN, ESRANN and SVRANN moved intact, with their ENTRY points, into RANN_MOD,
+ESRANN_MOD and SVRANN_MOD; BACHLO moved into BACHLO_MOD, whose RANGEN dummy
+has the interface UNIFORM_DRAW; the legacy files keep external wrappers. One
+driver runs a fixed order against the three streams: reseeding with odd and
+even seeds, restarting from the stored seed, 20,000 draws of each stream
+interleaved, saving the state mid-stream and restoring it, and 2,000 BACHLO
+calls per generator for each of five means and standard deviations (zero and
+negative included). It prints every value and the stream's state after every
+call as bit patterns. It is built with the frozen sources (`--frozen`, default
+`ae45f35a`, the commit before MOD08a) and with the working tree, where the
+order runs once through the module procedures and once through the legacy
+names; all three passes must print the same bytes. Five compiler controls
+require the module interfaces to reject an INTEGER draw, a REAL argument to
+RANNGET, a constant seed to RANSED, and RANSED or RANNGET passed to BACHLO,
+while the same statements against the legacy externals still compile. The
+streams' COMMON includes do not depend on the variant, so it runs once.
+`--root DIR` builds the current side from another tree; planted changes to
+RANN_MOD's even-seed rule and to the RANNPUT wrapper are both reported.
+
 ## Poisoned storage (SP03)
 
 ```sh

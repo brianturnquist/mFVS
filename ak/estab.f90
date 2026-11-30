@@ -4,6 +4,8 @@
 ! AK $Id$
 subroutine ESTAB (KDT)
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
+  use BACHLO_MOD, only: BACHLO
+  use ESRANN_MOD, only: ESRANN, ESRNSD
   implicit none
 
   ! AK estab.f
@@ -59,7 +61,6 @@ subroutine ESTAB (KDT)
   !  23     OH   other hardwoods     998  2TB                              1.0 FT
 
   ! Variables
-  external ESRANN
 
   ! Variables
   logical :: DEBUG
@@ -85,7 +86,7 @@ subroutine ESTAB (KDT)
   integer :: MAXTPP(14),MYACTS(4),MYHABG(16),NNPREP(4)
   integer :: NOTE(99),JNULL(MAXSP)
 
-  real    :: BAAOLD,BACHLO,BRKUP,CRDUM,CW,DELAY,DILATE,DRAW,DUP,DUPNPT
+  real    :: BAAOLD,BRKUP,CRDUM,CW,DELAY,DILATE,DRAW,DUP,DUPNPT
   real    :: EMSQR,ESAVE,EXPAND,FLOKDT,FLONPT,FTEMP,FTEMP2,GENTIM,HHT
   real    :: PASMAX,PN,PNONE,PTREE,RADIAN,SHADE,SHORTY
   real    :: SUM0,SUM1,SUM2,TBAAA,TCROP1,TCROP2,TMTIME,TPP,TRAGE,TREEHT

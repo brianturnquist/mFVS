@@ -4,6 +4,8 @@
 ! CANADA-ON $Id$
 subroutine RGNTSW(LESTB,ITRNIN)
   use VARCFG_MOD, only: CFG_MAXSP
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE PREDICTS DIAMETER AND HT GROWTH FOR SOFTWOODS THAT
@@ -82,8 +84,7 @@ subroutine RGNTSW(LESTB,ITRNIN)
   real    :: XMAX(MAXSP),XMIN(MAXSP),DIAM(MAXSP)
   real    :: BANEXT(10),RDNEXT(10)
 
-  real    :: BACHLO,BRATIO
-  external RANN
+  real    :: BRATIO
 
   ! Data statements
   data DIAM(1:MAXSP_NATIVE)/2*0.3,0.2,11*0.3,54*0.2,4*0.3/

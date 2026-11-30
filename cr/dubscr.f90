@@ -3,6 +3,8 @@
 !====================================================!
 ! CR $Id$
 subroutine DUBSCR(ISPC,D,H,CR,TPCT,TPCCF)
+  use BACHLO_MOD, only: BACHLO
+  use RANN_MOD, only: RANN
   implicit none
 
   !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES INSERTED BY
@@ -19,12 +21,11 @@ subroutine DUBSCR(ISPC,D,H,CR,TPCT,TPCCF)
   include 'CONTRL.f90'
   include 'PDEN.f90'
 
-  external RANN
   ! Variables
   real    :: BCR0(11),BCR1(11),BCR2(11),BCR3(11),CRSD(11),BCR5(11),BCR6(11),BCR8(11),BCR9(11),BCR10(11)
   integer :: MAP1(MAXSP),MAP2(MAXSP),MAP3(MAXSP),MAP4(MAXSP),MAP5(MAXSP)
   integer :: ISPC,IMAP
-  real    :: TPCCF,TPCT,CR,H,D,SD,FCR,BACHLO
+  real    :: TPCCF,TPCT,CR,H,D,SD,FCR
   real    :: RDANUW
 
   !  SPECIES ORDER:
