@@ -24,7 +24,7 @@ Use a cache directory under your temporary folder rather than `/private/tmp`.
 Run this from the repository root before committing a change:
 
 ```sh
-python3 tests/parity/check_suite.py --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
 ```
 
 It does four things:
@@ -35,9 +35,10 @@ It does four things:
 2. **Builds two versions** of each variant: original F77 with the R04 square
    rewrites described below, and your working tree (including uncommitted and
    untracked files).
-3. **Runs each variant's `tests/FVSxx` makefile** in both versions. That is
-   the full existing suite, including the stop/restart, database, climate,
-   economics and fire tests.
+3. **Runs each variant's current `tests/FVSxx` makefile** in both versions,
+   including the stop/restart, database, climate, economics and fire tests.
+   It records the status of every FVS invocation and flags any process
+   terminated by a signal or a Windows exception.
 4. **Compares every generated file.** Everything must match original F77,
    including the binary restart (`.stop`) files.
 
@@ -57,11 +58,10 @@ Options:
 | `--program TEMPLATE` | Run each variant's decks against another program configuration of the working tree, `{variant}` substituted (default `FVS{variant}`). The first word is built with `make WORD.setup` and the test makefile is pointed at the command. Until SP15/SP16 add a combined target, it must be one of the `FVSxx` programs. |
 | `--poison-storage [SIZE ...]` | Raise the working tree's storage sizes and poison inactive COMMON slots (see below). Naming sizes raises only those: `--poison-storage MAXSP` is SP05's species check. With no size, all three are raised (SP06's check). |
 
-Results are cached in `--cache-dir` by the content of each variant's source
-list, selected files, test folder and compiler version. The original is built
-once. A variant whose inputs your change does not touch is not rebuilt, so
-after the first run a check costs only the variants you changed. Delete the
-cache directory at any time to start again; it holds nothing that must be kept.
+Results are cached in `--cache-dir` by each variant's source list, selected
+files, test folder, tool versions and the result format. The first run with
+per-invocation status capture rebuilds old results. A variant with matching
+inputs and result format reuses its results. The cache is disposable.
 
 When a variant fails, the output names the files that differ and the cached
 folders that hold each version's outputs, so you can `diff` them directly.
@@ -71,7 +71,7 @@ folders that hold each version's outputs, so you can `diff` them directly.
 Use this for module/procedure/state restructuring after the selected bug fixes:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --cache-dir /private/tmp/mfvs-corrected
 ```
 
 The fixed corrected source is main
@@ -108,7 +108,12 @@ run-identifier normalization:
 
 ```sh
 python3 -B tests/parity/test_corrected_reference.py
+python3 -B tests/parity/test_suite_status.py
 ```
+
+The status control runs a small compiled program through the test makefile.
+It verifies that a crash after writing the expected output still fails the
+run and that an ordinary nonzero exit is recorded for comparison.
 
 The [module inventory](../../MODULE_INVENTORY.md) records the supported scope,
 known defects, restart/Canadian coverage limits and the first pilot. Run the
@@ -129,7 +134,7 @@ exponents are default real, so each result keeps its kind, including double
 precision in SF_TAPER. No other reference arithmetic is changed. The comparison
 remains exact, with the existing masks and no numerical tolerance; it now tests
 against this explicitly adjusted reference rather than pristine arithmetic.
-See [R04](../../OPTIMIZATION_TASKS.md) for the separately verified stages and
+See R04 at `399dfef7:OPTIMIZATION_TASKS.md` for the separately verified stages and
 the output changes caused by the authorized rounding change.
 
 ## What is compared
@@ -240,7 +245,7 @@ from its programs, so it also runs where programs have no `.exe` suffix.
 Since SP05 the species check runs on real variants:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --poison-storage MAXSP --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage MAXSP --cache-dir /private/tmp/mfvs-corrected
 ```
 
 It raises only MAXSP (to 108), leaves `MAXSP_NATIVE` and so the active count

@@ -10,7 +10,7 @@ Please read the [README](README.md) first. It explains the project's goals, its 
 
 **2. Keep model changes separate.** Bug fixes and other changes that alter results are welcome, but each should be its own commit and pull request. It should explain what changes and why, and show the before and after results for the affected tests. Never combine one with restructuring, or the regression comparison can no longer separate the two.
 
-R04 in [OPTIMIZATION_TASKS.md](OPTIMIZATION_TASKS.md) is an explicitly authorized
+R04 in the retired checklist at `399dfef7:OPTIMIZATION_TASKS.md` is an explicitly authorized
 rounding-level arithmetic exception. The parity tools apply its real-square
 rewrite to the pinned original too, while keeping comparisons exact. This does
 not authorize other arithmetic changes; see the [parity guidance](tests/parity/README.md).
@@ -24,10 +24,16 @@ not authorize other arithmetic changes; see the [parity guidance](tests/parity/R
 The `.save` files in `tests/` contain results from upstream FVS releases, and some tests differ from them or stop with a non-zero code even in unmodified code. They therefore cannot show whether *your* change altered results. For module/procedure/state restructuring, compare with the fixed post-repair source and the immediate pre-change commit:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --cache-dir /private/tmp/mfvs-corrected
 ```
 
-It checks source membership, builds the fixed corrected/immediate/current sources, runs every `tests/FVSxx` makefile and compares all generated files, including restart bytes. `--immediate REV` selects a committed pre-change version (default HEAD); `--baseline` still controls only new-source discovery. The fixed corrected reference is `d31a9ff0` with NVEL `2503c0de`. Quote both final comparison lines in the commit or pull request. Results are cached by selected inputs. See [tests/parity/README.md](tests/parity/README.md) for exact identities, comparison rules and compiler-cache limits.
+The suite checks source membership, runs the current decks on all three
+builds, and compares FVS exit statuses and generated files, including restart
+bytes. `--immediate REV` selects a committed pre-change version (default HEAD).
+`--baseline` controls new-source discovery. The fixed corrected reference is
+`513a51c5` with NVEL `2503c0de`. Quote both final comparison lines in the commit
+or pull request. See [the parity guidance](tests/parity/README.md) for exact
+identities, comparison rules and compiler-cache limits.
 
 Also run the existing command without `--reference corrected` to retain the separate original-F77 comparison. Its manual equivalent is:
 
@@ -46,12 +52,13 @@ Also run the existing command without `--reference corrected` to retain the sepa
    BC also needs `../volume/NVEL/wdbkwtdata.inc`.
    For the R04 comparison, also apply the real-square rewrite performed by
    `reference_accommodations` in `tests/parity/prepare_builds.py`.
-2. **Run the tests in both trees.** In each tree, build the variants your change affects and run `make` in the matching `tests/FVSxx` folders. When in doubt, build and test all variants: a change to shared code can affect any of them.
+2. **Run the tests in both trees.** Use the working tree's decks and test
+   makefiles on both builds. Run all 24 variants for a shared change.
 3. **Compare every generated file:** listing (`.out`), summary (`.sum`), tree lists, and database dumps. Ignore only lines that differ in run identifiers (UUIDs), dates, times and version strings. Anything else must match exactly.
 
 The original BC/ON test decks stop while reading keywords. Both variants now have separately verified keyword, volume, expression and summary repairs, so their pristine-reference comparisons differ. BC StandStructure now completes without its expression-related STOP 20 (see [FOUND_BUGS.md](FOUND_BUGS.md)). Compare restructuring against a reproducible corrected reference and its immediate baseline, while keeping the original-F77 comparison separate. Using a deliberately repaired baseline does not establish pristine-original Canadian simulation parity.
 
-Run comparisons in temporary directories and discard generated outputs and build copies when finished. Update the cleanup checklist and record newly found bugs in `FOUND_BUGS.md`. Do not keep test-result archives, logs, compiler dumps, receipts or separate completion reports in the repository.
+Run comparisons in temporary directories and discard generated outputs and build copies when finished. Update [the modernization plan](MODERNIZATION_PLAN.md) and record newly found bugs in `FOUND_BUGS.md`. Do not keep test-result archives, logs, compiler dumps, receipts or separate completion reports in the repository.
 
 ## How the build works
 

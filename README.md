@@ -20,7 +20,7 @@ mFVS aims to make FVS:
 
 ## Same answers, cleaner code
 
-The guiding rule is that modernization must not change model results. Module restructuring is checked against fixed post-repair main `d31a9ff0` with NVEL `2503c0de`, and against the immediate pre-change version. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
+The guiding rule is that modernization must not change model results. Module restructuring is checked against fixed post-repair main `513a51c5` with NVEL `2503c0de`, and against the immediate pre-change version. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
 
 Defects found along the way are deliberately *not* fixed during modernization, because a fix changes results and would mix model changes with code restructuring. Instead they are recorded in [FOUND_BUGS.md](FOUND_BUGS.md), to be fixed later as separate, documented changes.
 
@@ -30,13 +30,23 @@ Defects found along the way are deliberately *not* fixed during modernization, b
 
 - **Free-form conversion: done.** All Fortran source compiled by the build has been converted from fixed-form `.f` to free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
 - **Consolidation: in progress.** So far, 122 duplicate source files have been merged into single shared routines, removing about 21,000 lines of code.
-- **Verification.** All 24 variants build. For 22 variants, the regression tests produce output identical to the reference. BC and ON have separately verified keyword, volume, expression and summary repairs, so their results deliberately differ from the failing original. BC StandStructure now completes without its expression-related STOP 20. Neither Canadian variant has pristine-original simulation parity (see [FOUND_BUGS.md](FOUND_BUGS.md)); both now have focused regression decks for stop/restart, multiple stands, fire and snag reports, volume options and ON's tree limit.
+- **Module migration: in progress.** Runtime configuration, active species,
+  tree and plot limits, variant initializers and the RNG callback migration
+  are in place. The 24 variant programs still build separately. The next
+  step is to verify the existing library interfaces in MOD09.
+- **Verification.** All 24 variants match the corrected reference on the
+  current decks. The 22 U.S. variants also match the historical F77 reference.
+  The original BC and ON builds stop during keyword input. The corrected
+  BC and ON suites exercise stop/restart, multiple stands, fire and snag
+  reports, volume options and ON's tree limit. See [FOUND_BUGS.md](FOUND_BUGS.md)
+  for repairs and remaining coverage limits.
 
 Planned next steps:
 
 1. Finish consolidating duplicated routines, including the remaining metric copies used by BC and ON.
 2. Move shared data and routines from common blocks and include files into modules, so the compiler checks every call, and combine the variants into one program in which each variant is a default configuration. See [MODERNIZATION_PLAN.md](MODERNIZATION_PLAN.md).
-3. Restore BC and ON regression testing, then fix the recorded bugs one at a time, each as a documented model change.
+3. Address recorded bugs in separate documented model changes as their
+   affected batches come up.
 
 ## Variants
 
@@ -101,12 +111,14 @@ CMake compiles the helper at configure time with the project's GNU C compiler.
 Cross-compiling projects, and projects whose C compiler is not GNU, build
 without reuse.
 
-CMake uses the same GNU Fortran defaults in empty/Debug configurations, while
-preserving explicit optimization switches and Release/size settings. For an
-unoptimized Debug build, configure from `bin/` with
-`cmake -G "Unix Makefiles" -DFVS_VARIANTS=FVSie -DCMAKE_BUILD_TYPE=Debug -DFVS_OPTIMIZE_FORTRAN=OFF .`,
-then build `FVSie_CmakeDir`. The option is also available when configuring a
-generated variant project directly. Other Fortran compilers retain their flags.
+GNU Make is the primary build path on macOS, Linux and Windows with MinGW-w64.
+The CMake recipe requires CMake 4.3 or later and is undergoing platform
+verification. The default macOS and MinGW builds have compile or link gaps.
+SP07's load-time initialization requires a GCC- or Clang-compatible C compiler.
+[MOD06a in the modernization plan](MODERNIZATION_PLAN.md#phase-3-module-builds-and-the-pilot)
+tracks CMake, Windows and Linux verification, including the first call to a
+loaded shared library. Where CMake builds work, they use the same GNU Fortran
+defaults in empty/Debug configurations and honor `FVS_OPTIMIZE_FORTRAN=OFF`.
 
 On Windows, the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVSie.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.
 
@@ -154,7 +166,7 @@ Each test runs a variant on the keyword files in its `tests/FVSxx` folder. It th
 The unsupported Acadian sources were retired on 16 November 2026; they
 remain available in Git history. Separate Acadian development is available
 in [fvs-modern](https://github.com/advanced-forestry-systems/fvs-modern).
-See F25 in [CLEANUP_FINDINGS.md](CLEANUP_FINDINGS.md) for the retirement decision.
+The retirement decision is recorded under F25 at `411271c1:CLEANUP_FINDINGS.md`.
 
 ## Known issues
 

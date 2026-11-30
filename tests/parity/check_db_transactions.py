@@ -96,7 +96,7 @@ def build(directory: Path) -> Path:
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in manifest.read_text().split()}
     for name in ("PRGPRM.f90", "DBSCOM.f90", "CONTRL.f90", "PLOT.f90", "VOLSTD.f90",
-                 "dbsreference.f90", "dbsfmcanpr.f90", "sqlite3.c", "fvsqlite3.c"):
+                 "varcfg_mod.f90", "dbsreference.f90", "dbsfmcanpr.f90", "sqlite3.c", "fvsqlite3.c"):
         shutil.copy2(selected[name], directory / name)
     shutil.copy2(ROOT / "dbsqlite" / "sqlite3.h", directory / "sqlite3.h")
     shutil.copy2(Path(__file__).with_name("db_transaction_cases.f90"), directory / "driver.f90")
@@ -105,7 +105,7 @@ def build(directory: Path) -> Path:
                     "-DSQLITE_OMIT_LOAD_EXTENSION", "sqlite3.c", "fvsqlite3.c", "probes.c"],
                    cwd=directory, check=True)
     subprocess.run(["gfortran", "-cpp", "-DCMPgcc", "-g", "-fcheck=all", "-fbacktrace",
-                    "-ffpe-trap=invalid,zero,overflow", "original.f90", "unrepaired.f90",
+                    "-ffpe-trap=invalid,zero,overflow", "varcfg_mod.f90", "original.f90", "unrepaired.f90",
                     "dbsreference.f90", "dbsfmcanpr.f90", "driver.f90", "sqlite3.o", "fvsqlite3.o", "probes.o",
                     "-o", "check"], cwd=directory, check=True)
     return directory / "check"

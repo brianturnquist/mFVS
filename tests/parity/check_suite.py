@@ -21,6 +21,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -34,9 +35,13 @@ from prepare_builds import (CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
                             REFERENCE, REFERENCE_NVEL, ROOT, archive,
                             copy_working_tree, git, reference_accommodations,
                             selected_inputs, sha256)
+from run_fvs import STATUS_PREFIX, crashed
 
 SOURCE_SUFFIXES = (".f90", ".f", ".f77", ".for", ".inc", ".c", ".cpp", ".h")
 STATUS_LINE = re.compile(r"^(make.*Error \d+|STOP\b.*|Test .* ended)")
+PROCESS_STATUS = re.compile(re.escape(STATUS_PREFIX) + r"(-?\d+)")
+# Earlier stores have no per-invocation status and must be rebuilt.
+RUN_RESULT_VERSION = 2
 UUID_BYTES = re.compile(UUID.pattern.encode())
 WINDOWS = sys.platform == "win32"
 
@@ -153,10 +158,43 @@ def run_key(tree: Path, variant: str, toolchain: str,
     """Identify a run by everything that can change its outputs."""
     tests = inventory(tree / "tests" / f"FVS{variant}")
     target = program_target((mode or {}).get("program") or DEFAULT_PROGRAM, variant)[1]
-    identity = {"toolchain": toolchain, "build": selected_inputs(tree, target[3:5]), "tests": tests}
+    identity = {"result_version": RUN_RESULT_VERSION, "toolchain": toolchain,
+                "build": selected_inputs(tree, target[3:5]), "tests": tests}
     if mode:
         identity["mode"] = mode
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:24], tests
+
+
+def run_decks(directory: Path, variant: str, command: str, program: Path,
+              log_path: Path, env: dict[str, str]) -> list[str]:
+    """Run the disposable test makefile and record every model exit."""
+    makefile = directory / "makefile"
+    wrapper = Path(__file__).with_name("run_fvs.py")
+    arguments = (Path(sys.executable).as_posix(), "-B", wrapper.as_posix(), f"../../bin/{program.name}")
+    launcher = " ".join(shlex.quote(arg).replace("$", "$$") for arg in arguments)
+    # Preserve each recipe's Make prefixes and deck arguments. A chosen
+    # program can insert configuration arguments before the deck arguments.
+    option_suffix = command[len(command.split()[0]):]
+    recipe = rf"(?m)^(\t[-@+ \t]*)\.\./\.\./bin/FVS{variant}(?=\s|$)"
+    rewritten, invocations = re.subn(recipe, lambda m: m[1] + launcher + option_suffix, makefile.read_text())
+    if not invocations:
+        raise RuntimeError(f"{makefile} does not run ../../bin/FVS{variant}")
+    makefile.write_text(rewritten)
+
+    with log_path.open("wb") as log:
+        run = subprocess.run(make_command("--ignore-errors", "-j1"), cwd=directory, env=env,
+                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
+    if run.returncode:
+        raise RuntimeError(f"test make failed with status {run.returncode}; see {log_path}")
+    lines = log_path.read_text(errors="replace").splitlines()
+    exit_codes = [int(match[1]) for line in lines if (match := PROCESS_STATUS.fullmatch(line))]
+    if len(exit_codes) != invocations:
+        raise RuntimeError(f"recorded {len(exit_codes)} of {invocations} FVS invocations; see {log_path}")
+    for invocation, code in enumerate(exit_codes, 1):
+        if crashed(code):
+            raise RuntimeError(f"FVS invocation {invocation} crashed (status {code}); see {log_path}")
+    # Keep ordinary nonzero model exits for comparison with the references.
+    return [line for line in lines if PROCESS_STATUS.fullmatch(line) or STATUS_LINE.match(line)]
 
 
 def build_and_run(tree: Path, variant: str, tests: dict[str, str], store: Path,
@@ -174,22 +212,9 @@ def build_and_run(tree: Path, variant: str, tests: dict[str, str], store: Path,
     if built.returncode or not program.is_file():
         raise RuntimeError(f"build failed; see {scratch / 'build.log'}")
     directory = tree / "tests" / f"FVS{variant}"
-    if command != f"FVS{variant}":
-        # Point this variant's decks at the chosen program configuration. The
-        # rewritten makefile is an input, not a result.
-        makefile = directory / "makefile"
-        text = makefile.read_text()
-        rewritten = re.sub(rf"\.\./\.\./bin/FVS{variant}\b", lambda _: "../../bin/" + command, text)
-        if rewritten == text:
-            raise RuntimeError(f"tests/FVS{variant}/makefile does not run ../../bin/FVS{variant}")
-        makefile.write_text(rewritten)
-        tests = {**tests, "makefile": sha256(makefile)}
-    with (scratch / "suite.log").open("wb") as log:
-        subprocess.run(make_command("--ignore-errors"), cwd=directory, env=env, stdin=subprocess.DEVNULL,
-                       stdout=log, stderr=subprocess.STDOUT, timeout=3600)
-    # Program stop codes and ignored make errors are results too.
-    status = [line for line in (scratch / "suite.log").read_text(errors="replace").splitlines()
-              if STATUS_LINE.match(line)]
+    status = run_decks(directory, variant, command, program, scratch / "suite.log", env)
+    # The rewritten makefile is an input, not a result.
+    tests = {**tests, "makefile": sha256(directory / "makefile")}
     (scratch / "files" / "suite-status.txt").write_text("\n".join(status) + "\n")
     outputs = ["suite-status.txt"]
     for name, digest in inventory(directory).items():
@@ -342,7 +367,7 @@ def main() -> int:
         if not shutil.which(tool):
             parser.error(f"{tool} is required")
     toolchain = " | ".join(subprocess.check_output([tool, "--version"], text=True).splitlines()[0]
-                           for tool in ("gfortran", "gcc", "sqlite3"))
+                           for tool in ("gfortran", "gcc", "make", "sqlite3"))
     # Strip ambient switches the makefile reads, and fix locale and time zone.
     env = {k: v for k, v in os.environ.items()
            if k not in ("OS", "OSARCH", "OSTYPE", "mingw64", "sourceFileList", "sourceList")}

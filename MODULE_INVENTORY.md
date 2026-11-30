@@ -9,11 +9,11 @@ declaration, equation, initialization or restart layout changes in this phase.
 
 The principal migration covers the internal Fortran selected by all 24 live
 `bin/FVSxx_sourceList.txt` manifests, including metric paths, linked extension
-stubs, existing modules and the executable/library adapters. GNU Make and the
-GNU CMake path remain supported build inputs. Compiler-specific Windows/Intel
-aliases and annotations remain compatibility boundaries; native Windows and
-Intel execution were not verified here. MOD06 must verify dependency changes
-on each build path before a migration uses them.
+stubs, existing modules and the executable/library adapters. GNU Make is the
+primary build path. MOD06a tracks GNU CMake and current platform qualification.
+Compiler-specific Windows/Intel aliases and annotations remain compatibility
+boundaries. Verify dependency changes on each build path before a migration
+relies on it.
 
 NVEL and ORGANON implementation internals, SQLite, FOFEM and CFIM remain named
 library boundaries. Their selected Fortran procedures, shared state and import
@@ -241,7 +241,8 @@ Seven `PRGPRM` values differ by variant: `MAXSP` (11 to 108), `MAXTRE` (3,000,
 4,000, 6,000, with `MAXTP1` = `MAXTRE`+1), `MAXPLT` (200 or 500), `NSPSPE`
 (sprouting species, 1 to 87), `MXFRCDS` (forest codes, 20 or 23), and the
 identities `VARIANTCD` and `LMETRICVAR`. The audit listed the first five;
-`NSPSPE` and `MXFRCDS` are extents too and are handled like `MAXSP`. Three
+`NSPSPE` and `MXFRCDS` are also extents. SP14a separates their native lengths
+from shared storage before the manifests converge. Three
 includes differ by variant: `PRGPRM` (24 versions), `FMBIOGRP` (3) and
 `DGCONS_ENTRY` (2). BLOCK DATA had 87 units under 10 names, five of them
 per-variant: BLKDAT ×24, FMCBLK ×21, CUBRDS ×20, RDBLK1 ×15 and ESBLKD ×2.

@@ -7,7 +7,10 @@ are in Git at `28fb3ad9` as `MODULE_MODERNIZATION_PLAN.md` and
 from the module plan and `SPnn` tasks from the single-program plan, so
 references in [FOUND_BUGS.md](FOUND_BUGS.md), the inventory and commit messages
 still resolve. Where the two plans covered the same code, the tasks are now one
-combined task. Phase 1 (MOD01–MOD05) is complete. Everything else is pending.
+combined task. The original tasks in Phases 1 and 3–5 are complete. MOD06a
+tracks remaining build qualification. In Phase 6, MOD08 completed the ENTRY
+review and callback migration. The next task is MOD09. Phase 2 records the
+Stage A decisions, including retirement of the 24 separate builds.
 
 ## Objectives
 
@@ -165,16 +168,20 @@ implementations and consumers before using them.
 Original-F77 comparison:
 
 ```sh
-python3 tests/parity/check_suite.py --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
 ```
 
 Corrected and immediate comparison, used for every migration:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --cache-dir /private/tmp/mfvs-corrected
 ```
 
-`--immediate REV` selects a committed pre-change version (default HEAD)
+Both commands run the current decks on every build. The suite records each
+FVS invocation's exit status, including ordinary nonzero STOP codes. A
+signal or other abnormal termination fails verification even if output files
+match. Run `python3 -B tests/parity/test_suite_status.py` after changing that
+capture. `--immediate REV` selects a committed pre-change version (default HEAD)
 without changing the fixed corrected reference. If an immediate baseline
 includes uncommitted work, make its source state reproducible before beginning
 a batch. Use a distinct temporary cache/build location for each reference and
@@ -311,8 +318,8 @@ reaches them.
 
 ## Phase 2. Decisions
 
-- [ ] **SP00 — Settle scope, sequencing and interfaces.**
-  Six decisions are needed; none of the open ones blocks the next phases.
+- [x] **SP00 — Settle scope, sequencing and interfaces.**
+  The Stage A decisions needed for MOD09 and SP15–SP18 are recorded below.
 
   - (a) Stage A only, or Stage A followed by Stage B. *Decided 19 November
     2026:* Stage A now. Whether to start Stage B is decided after SP17.
@@ -320,22 +327,57 @@ reaches them.
     *Decided 19 November 2026:* BC and ON join, and are converted alongside
     the U.S. variants in every phase so that the result is one cohesive
     program. SP19 is moved ahead of SP04 to prepare them.
-  - (c) How a run selects its default configuration: program name
-    (`argv[0]` = `FVSxx`), `--variant=xx`, an API call, and/or the `Variant`
-    column of `FVS_StandInit`. Needed before MOD09.
-  - (d) How the existing names `FVSxx` and `FVSxx.so` are kept, using links or
-    launchers. For the library, the options are `dladdr` on its own path or a
-    required selection call. Needed before MOD09.
+  - (c) *Decided 30 November 2026:* The canonical executable `FVSall`
+    requires `--variant=xx`. A legacy executable name `FVSxx` supplies that
+    default and accepts an explicit selection if it agrees. Resolve the
+    two-letter code case-insensitively, ignoring the executable suffix on
+    Windows. Reject absent, unknown or conflicting selections before
+    configuration-dependent initialization, keyword input or restart.
+    An explicit option makes the variant part of the command recorded for
+    a batch run or restart. Read the input, including any
+    `FVS_StandInit.Variant` field, after the default has been fixed.
+  - (d) *Decided 30 November 2026:* Keep the legacy executable names and the
+    existing `FVSxx.so`/`FVSxx.dll` names.
+
+    **Executables.** Use links to `FVSall` where the invoked name reaches
+    the program. A native launcher can supply the same default on platforms
+    that need it. Each invocation starts a process with its own configuration
+    and simulation state.
+
+    **Shared libraries.** New clients load the canonical `FVSall` library
+    and call the checked variant-selection API before any
+    configuration-dependent API call. Legacy clients already identify their
+    variant by the file they load. For example, the
+    [R test client](tests/APIviaR/Rapi.R) loads `FVSie` and immediately
+    queries dimensions, before setting a command line. Build and link the
+    library implementation once and install a separate copy of that artifact
+    under each legacy library name. A legacy copy finds its basename using a
+    private address in the loaded library and the platform's loader API
+    (`dladdr` on Unix-like systems, module lookup by address on Windows).
+    It selects and initializes that default on load. Selection is fixed
+    for the lifetime of the loaded image. Repeating the same selection
+    succeeds, and a conflicting selection returns an error.
+
+    **Why copies.** A dynamic loader can reuse one loaded image for several
+    filenames that refer to the same file. A disposable macOS probe loaded
+    the canonical file first and found that both a hard link and a symbolic
+    link returned its handle, pathname and mutable state. A separate copy
+    retained its own pathname and state. Copies use additional installation
+    space and reuse one compiled and linked artifact. The probe establishes the
+    loader behavior for a small library. SP16 must verify the packaged FVS
+    libraries themselves, including first-call behavior and whether shared
+    dependencies or symbol resolution affect two legacy libraries loaded
+    into the same process.
   - (e) The module-plan amendments and their ordering. *Resolved* by this
     combined plan (see "How the two strands fit together").
-  - (f) Whether the 24 separate builds remain supported once SP15 lands.
-    Needed before SP18.
+  - (f) *Decided 30 November 2026:* Retire the 24 per-variant builds in SP18
+    after the single program passes SP17. Keep the SP14 revision as a
+    reproducible comparison baseline. The supported build produces one
+    program and one library implementation, with the 24 variants expressed
+    as runtime defaults. Legacy names are packaged from those outputs.
 
-  Acceptance: (c) and (d) recorded here before MOD09, (f) before SP18, and
-  the Stage B decision after SP17.
-
-  Result, 19 November 2026: (a), (b) and (e) decided as above. (c), (d) and
-  (f) remain open; none blocks Phases 3–5.
+  Result, 30 November 2026: all Stage A decisions are recorded. The Stage B
+  decision remains scheduled after SP17.
 
 ## Phase 3. Module builds and the pilot
 
@@ -390,6 +432,26 @@ reaches them.
   comparator closes its SQLite connections, and `check_build_support.py`
   tolerates DLLs that ctypes still holds. The seven comparator controls and
   the seven inventory tests pass on Windows.
+
+- [ ] **MOD06a — Qualify the supported build and load paths.**
+  GNU Make with GNU Fortran, C and C++ is the primary build path on
+  macOS, Linux and Windows (MinGW-w64/Rtools). The 30 November macOS
+  Make comparisons covered all 24 variants. The first-call library
+  check matched initialized species codes for IE, BC and ON. Windows
+  Make passed through SP05 and needs a current clean build and first-call
+  check after SP07. Obtain current Linux evidence as well.
+
+  Close the GNU CMake build gaps before SP16. The default macOS BC build
+  fails at Windows-only `__declspec` declarations on both the pre-migration
+  source and HEAD. Adding the Unix define reaches unresolved Fortran
+  references in `FVSsql`. The MinGW split-library link gap from MOD06 is
+  still open. Preserve the exposed C and Fortran entry points when resolving
+  library ownership or linkage. Visual Studio/MSVC with Intel Fortran
+  remains a compatibility boundary, with an explicit compiler error in
+  SP07's constructor. Qualify that path separately before claiming support.
+  Acceptance for each supported path: clean and incremental Make/CMake
+  builds as applicable, and a legacy shared-library client reading initialized
+  data on its first call. Include BC (CFIM/C++) and at least one U.S. variant.
 
 - [x] **MOD07 — Migrate and verify the procedure pilot.**
   Depends on MOD06. Move ISTFNB into `base/istfnb_mod.f90` (ISTFNB_MOD) and
@@ -532,6 +594,15 @@ reaches them.
   DATA statements in 17 files fail, which is SP05's DATA list for IE.
   `--with-new-decks` (added for SP19) runs the working tree's test folders on
   the references too.
+
+  Follow-up, 30 November 2026: the runner records each FVS invocation's
+  exit status and rejects crashes or missing statuses before comparing files.
+  Its new cache format forces fresh runs. The status controls cover a
+  crash after writing the expected output, an ordinary nonzero exit and
+  a recipe that never runs the model. On macOS, the current decks and exit
+  statuses match for all 24 variants against both corrected `513a51c5`
+  and immediate `eab2aee3`. All 22 U.S. variants also match the original F77
+  reference, with the documented keyword-input differences in BC and ON.
 
 - [x] **SP19 — Canadian readiness** (moved from the end of the one-program
   phase).
@@ -725,8 +796,8 @@ reaches them.
     Their changes rest on the scan and review.
   - The `MXSP1 = MAXSP + 1` totals slots in DBSFMMORT and FMFOUT stay
     storage-relative. Their reports skip zero rows and passed poisoned.
-  - `NSPSPE` and `MXFRCDS`, extents like `MAXSP` (SP01), are not raised by
-    any mode and were not converted.
+  - `NSPSPE` and `MXFRCDS`, extents like `MAXSP` (SP01), retain their
+    native sizes in every current mode. SP14a owns their conversion.
   - The METRIC selector (`LMTRIC`) remains deferred to SP07, as recorded
     under SP04.
 
@@ -734,6 +805,11 @@ reaches them.
   Rtools' `gfortran.exe` disappeared mid-run (14:19). Defender showed no
   detection. It was restored by copying the prefixed driver in the same
   folder (same GNU Fortran 14.3.0, so the suite cache stayed valid).
+
+  Follow-up, 30 November 2026: the two standalone checks affected by the
+  new configuration dependency now build `VARCFG_MOD` from the selected
+  manifest. STKVAL passes 60 cases for each of the 24 variants, and the
+  SQLite transaction check passes all six cases.
 
 - [x] **SP06 — Do the same for trees and plots.**
   Give `MAXTRE` an active limit, including the `IREC2..MAXTRE` dead-record
@@ -930,8 +1006,9 @@ reaches them.
 
 Each task here is a family to expand into small named batches from MOD03 and
 SP02, ordered by actual dependencies. MOD08 and MOD09 must precede any batch
-that encounters their contracts. SP05–SP07 come first so that every
-implementation's tables and initializers compile under any configuration.
+that encounters their contracts. SP05–SP07 provide the active extents and
+initializers that these batches use. Apply SP14a when a batch needs to compile
+several native implementations against the same configuration.
 
 - [x] **MOD08 — Handle ENTRY groups and procedure arguments.**
   Depends on MOD07. Review one coupled ENTRY group or callback family at a
@@ -1057,8 +1134,11 @@ implementation's tables and initializers compile under any configuration.
   and the `FVSxx` compatibility names are added later in SP15/SP16; design the
   adapters here so those additions do not require redesigning them.
   Acceptance: existing clients can still call the executable/shared-library
-  entry paths; internal adapter calls are checked and exported
-  symbol/calling-convention changes are accounted for.
+  entry paths, including before setting a command line. Check dimensions,
+  species get/set with a native-sized buffer at padded storage, and tree
+  get/add and limit handling. Preserve the existing status of the
+  `fvsCutTrees` stub. Internal adapter calls are checked, and exported
+  symbol and calling-convention changes are accounted for.
 
 - [ ] **MOD10 — Migrate low-dependency shared helpers.**
   Depends on MOD07 and MOD08–MOD09 where applicable. Start with utilities and
@@ -1163,29 +1243,54 @@ implementation's tables and initializers compile under any configuration.
   results. Acceptance: an agreed bound, or the hot dispatch points named for a
   decision.
 
+- [ ] **SP14a — Separate the remaining native extents from common storage.**
+  Start with the establishment families in SP09, before compiling all
+  implementations into every variant. Give `NSPSPE` and `MXFRCDS`
+  storage maxima of 87 and 23, and preserve each default's active sprouting
+  and forest-code extents in its loops, lookups and initializers. Check the
+  shapes and ordering of `ISPSPE`, `IFORCD`, `IFORST` and `OCURNF`
+  in `ESCOMN`. Keep the native length of each variant-specific coefficient
+  list with that implementation, including former BLOCK DATA tables. Shared
+  initializers select the applicable native length. IE and NE need
+  different species-list lengths in the same build.
+  Record compile-time identity reads that must switch in SP15, including
+  `FILOPN`'s metric banner and pre-GRINIT identity consumers.
+  Acceptance: common-storage builds compile all initializers, exercise the
+  active establishment extents and preserve native outputs and restart
+  bytes. Test padded tails on defaults with smaller tables.
+
 - [ ] **SP14 — Converge the manifests (checkpoint).**
+  Depends on SP14a.
   Give all 24 variants one common source list plus their own `PRGPRM`, and
   build all 24 programs from it. Acceptance: 24/24 identical, including the
-  SP19 Canadian decks. Stopping here is a valid outcome: one source set, 24
-  builds, and only the default configuration differs.
+  SP19 Canadian decks. Record the revision as the per-variant comparison
+  baseline for SP17.
 
 ## Phase 7. One program
 
 - [ ] **SP15 — Single program with a configuration table.**
-  Use one `PRGPRM` holding the storage maxima, and a table of the 24
-  defaults: identity, active extents, metric flag, extension flags and
-  initialization routines. Implement the selection mechanism chosen in
-  SP00(c), including the variant-selection API call, and fail clearly when no
-  variant is selected. Acceptance: the program builds, and every default
-  selects correctly.
+  Depends on SP14 and its extent/initializer work. Use one `PRGPRM` holding
+  the storage maxima and a table of the 24 defaults with identity, active
+  extents, metric flag, extension flags and initialization routines.
+  Implement the command-line and library selection from SP00(c)/(d),
+  including the variant-selection API call, and fail clearly when no
+  variant is selected. Route remaining behavioral identity reads through the
+  runtime configuration before their first use. Acceptance: every default
+  selects and initializes correctly, including the metric startup header,
+  and incompatible selections fail before altering state.
 
 - [ ] **SP16 — Build and compatibility names.**
-  Use one build directory for Make and CMake, and provide `FVSxx` and
-  `FVSxx.so` as SP00(d) decided, working on Windows as well. `make FVSxx` and
-  `make all` keep working. BC's CFIM C++ code is now linked into the one
-  program, so the link step needs the C++ runtime for every configuration.
+  Depends on MOD06a for each supported build path.
+  Each build path compiles and links the canonical executable and library
+  once, then packages the legacy names as specified in SP00(d).
+  `make FVSxx` and `make all` keep working through those outputs. BC's CFIM
+  C++ code is now linked into the one program, so the link step needs the
+  C++ runtime for every configuration.
   Acceptance: fresh, incremental and parallel builds succeed, and the test
-  makefiles run unchanged.
+  makefiles run unchanged. Test the packaged libraries through the existing
+  client entry points on each supported platform. Open two legacy libraries
+  with different defaults in both orders and confirm distinct defaults on
+  the first call and separation of their selected configuration and state.
 
 - [ ] **SP17 — Verify the single program.**
   Run the full suite for each default against original F77, the corrected
@@ -1194,10 +1299,13 @@ implementation's tables and initializers compile under any configuration.
   (`fvsDimSizes`, species attributes, tree add/cut), timing and memory.
   Acceptance: bit-identical results; coverage limits recorded honestly.
 
-- [ ] **SP18 — Retire the per-variant builds,** if SP00(f) says so.
-  Remove the per-variant `PRGPRM` files and source lists, and update the
-  README, Contributing.md and parity guidance. Acceptance: no dangling
-  references, and the suite is unchanged.
+- [ ] **SP18 — Retire the per-variant builds.**
+  Depends on SP17. Remove the per-variant `PRGPRM` files, source lists and
+  build recipes. Keep the SP14 revision available as a parity reference and
+  update the README, Contributing.md and parity guidance. Acceptance: Make
+  and CMake build one canonical executable and library implementation,
+  legacy targets package those outputs, and all 24 defaults run through the
+  same build and pass the suite.
 
 ## Phase 8. State ownership in the single source set
 
@@ -1300,7 +1408,7 @@ cycle.
 ## Phase 9. Acceptance
 
 - [ ] **MOD27 — Complete the module and shared-data acceptance review.**
-  Depends on MOD15, MOD26 and SP17. Reconcile both inventories, run the full
+  Depends on MOD15, MOD26 and SP18. Reconcile both inventories, run the full
   corrected-reference suite for every default configuration and report the
   separate original-F77 result. Exercise the supported build paths, public
   library calls, relevant extensions, multi-stand execution and stop/restart.

@@ -58,11 +58,12 @@ def main() -> None:
             manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
             selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                         for name in manifest.read_text().split()}
-            for name in ("PRGPRM.f90", "CONTRL.f90", "ARRAYS.f90", "PLOT.f90"):
+            for name in ("PRGPRM.f90", "CONTRL.f90", "ARRAYS.f90", "PLOT.f90", "varcfg_mod.f90"):
                 shutil.copy2(selected[name], directory / name)
+            # STKVAL takes its active species count from this variant's VARCFG_MOD.
             subprocess.run(["gfortran", "-g", "-ffpe-trap=invalid,zero,underflow,overflow",
-                            "-fbacktrace", "-fcheck=bounds", "original.f90", "current.f90",
-                            "driver.f90", "-o", "check"], cwd=directory, check=True)
+                            "-fbacktrace", "-fcheck=bounds", "varcfg_mod.f90", "original.f90",
+                            "current.f90", "driver.f90", "-o", "check"], cwd=directory, check=True)
             subprocess.run([str(directory / "check")], cwd=directory, check=True)
 
 
