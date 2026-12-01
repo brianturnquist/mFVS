@@ -10,6 +10,9 @@ subroutine FVS(IRTNCD)
   use PCTILE_MOD, only: PCTILE
   use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetCmdLine, fvsRestart, fvsStopPoint, getAmStopping, ClearRestartCode
   use VARCFG_MOD, only: CFG_MAXTP1
+  use FVSSTD_MOD, only: FVSSTD
+  use DISPLY_MOD, only: DISPLY
+  use INITRE_MOD, only: INITRE
   implicit none
 
   !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT

@@ -347,7 +347,9 @@ are 316 (audit 309, which counted lines); BLOCK DATA is 87 in both.
 than one definition across the 24 manifests at SP02, with 746 extra
 definitions and 957 implementations; the audit estimated 211 and about 750.
 After SP07 there are 207: the five BLOCK DATA families are gone, and
-`BLKINIT`, one per variant until SP15, is new. No name is
+`BLKINIT`, one per variant until SP15, is new. After MOD12 + SP10 there are
+157: each dispatched equation name has one definition, its dispatcher (see
+below), and SP10's remaining 21 are the names it deferred. No name is
 defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since
@@ -525,12 +527,88 @@ Deliberately not moved:
 - leaf procedures that belong to another family: RCDSET (return codes,
   MOD13), the stand-visualization geometry helpers SVCROL, SVDFLN, SVLSOL
   and SVONLN (MOD13), SSTGHTPA (in SSTAGE's ENTRY file, MOD13), and the
-  equation helpers DGFJUN, DGFCOA, DGFCOB and RXDIBS (MOD12).
+  equation helpers DGFJUN, DGFCOA, DGFCOB and RXDIBS (moved by MOD12f).
 
 The seven modules that already existed in the MOD11 family (FVSSTDREC_MOD,
 INITREKEYS_MOD, INITREVOL_MOD, SUMOUTREC_MOD, DBSFMPFBIND_MOD,
 DBSSTANDDESIGN_MOD and DBSSUMRYBIND_MOD) needed no change. SQLite's
 `fsql3_*` C functions stay implicit-interface foreign calls (MOD19).
+
+### MOD12 + SP10: per-variant dispatchers
+
+Added 30 November 2026. The equation families that SP02 assigned to SP10 now
+reach their implementations through dispatchers that each variant binds at
+load (see the plan for the decision and batches):
+
+- Each implementation file `dir/name.f90` of a dispatched name became module
+  `NAME_TAG_MOD` in `dir/name_tag_mod.f90`, with NAME and its ENTRY points
+  renamed to SP02's proposed `NAME_TAG` (FORMCL's six NVEL clashes take
+  `FORMCL_FVS_TAG`). The bodies are the frozen ones, indented by two
+  columns; a renamed function keeps its result variable through
+  `result(NAME)`. Units in such a file that are not dispatched keep their
+  names, and the old file keeps their external wrappers (BC's CRNMD, LOCASE
+  and V3HTG).
+- Module `HOST_MOD` in `dispatch/host_mod.f90` serves each group of names
+  that share implementation files (CUTSTK with AUTSTK and CLSSTK, HTGF with
+  HTCONS...). For each name it declares an abstract interface copied from
+  the implementations' dummy declarations, a procedure pointer, a binding
+  routine `NAME_BIND` and a checked module procedure NAME that forwards every
+  dummy, in order, to the bound implementation. `dispatch/host_ext.f90`
+  keeps an external procedure NAME with the legacy symbol and argument
+  types for callers outside the model and for the deferred callers. It is a
+  separate file because a file that uses the module it defines lists that
+  `.mod` among its own prerequisites, which Make drops as circular.
+- A name whose implementations have different argument lists (BALMOD,
+  DBSSUMRY, DUBSCR, FNDAG, HTCALC, LOGS, PVREF1, PVREF4, SICHG, SMHTGF,
+  VARMRT) is a generic interface with one specific per argument list,
+  `NAME_ARGSn` (`NAME_ARGSn_TAG` when two lists have n arguments), each
+  with its own pointer and `NAME_ARGSn_BIND`. Each call resolves to its
+  specific at compile time, so shared files such as `vbase/regent.f90` no
+  longer need local interface blocks, and a variant binds only the specific
+  its implementation has. These names have no legacy external symbol: one
+  program cannot export one name with several ABIs. HABTYP's
+  implementations differ only in a character length (10, or 20 in BC). Its
+  one dispatcher takes `character(len=*)` and calls whichever of
+  `HABTYP_LEN10_IMPL` and `HABTYP_LEN20_IMPL` is bound.
+- `<variant dir>/bindimpl_xx_mod.f90` holds `BINDIMPL_XX`, which binds every
+  dispatched name to the implementation that variant's manifest selects.
+  The variant's BLKINIT calls it first, so the dispatchers are bound when
+  base/blkinit.c runs BLKINIT at load. Each binding is checked by the
+  compiler against the dispatcher's abstract interface. A dispatcher called
+  before anything is bound stops through DISPATCH_UNBOUND
+  (`dispatch/dispatch_mod.f90`).
+- Every manifest selects `dispatch/dispatch_mod.f90` and all dispatchers
+  with their `_ext.f90` files (after VARCFG_MOD), and its own binder (before
+  `blkdat.f90`). An
+  implementation module replaces its file at the same position.
+- Callers import the names they use from the dispatchers. The exceptions,
+  each listed in `check_equation_dispatch.py`, are `DEFERRED` (CUTQFA's
+  CLSSTK calls, bug 78, and IE BFVOL's RXDIBS call, bug 79) and
+  `LEFT_EXTERNAL`: 21 calls in shared files, in
+  branches guarded by the compile-time variant code, to helpers that only
+  some of the file's variants link. An import would need the helper's
+  module in every build, which SP14 provides.
+
+MOD12f moved the 63 equation-family files without a name collision, and the
+two shared helper files `base/rxdibs.f90` and `vbase/dgfeqs.f90` that MOD10
+left for MOD12, by MOD10's method: one module per file, named after the file
+or, for the 22 per-variant `cubrds.f90`, after its CUBRDS_XX routine, with
+one legacy wrapper per procedure and ENTRY. `check_equation_dispatch.py`
+lists them as `WHOLE_FILES`.
+
+Not dispatched (`NOT_DISPATCHED`):
+- BLKINIT, the binding point;
+- VOLEQDEF, GETVARIANT, FIAVOLEQDEF and the thirteen R*_EQN routines, which
+  the U.S. variants take from NVEL's `voleqdef.f90` and BC from an older
+  copy, `volume/voleqdef.f90` (SP12);
+- NATCRS, OCFVOL, OBFVOL and GETEQN, ENTRY points of ON's VARVOL, which is
+  blocked by bug 75 (SP12 also renames ON's 13-argument NATCRS).
+
+The indexer resolves a call through a generic interface to its specifics.
+It treats a call through a dispatcher's pointer as a `procedure-pointer`
+boundary. It reports BINDIMPL's procedure arguments as `bindings`, apart
+from the callbacks, and counts a bound implementation as called only when
+its dispatched name is called.
 
 ## Target module layers and first pilot
 

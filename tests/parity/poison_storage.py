@@ -41,7 +41,7 @@ from module_inventory import ROOT, build_index, common_blocks, declarations, man
 
 STORAGE = {"MAXSP": 108, "MAXTRE": 6000, "MAXPLT": 500}
 HOOK = re.compile(r"^(\s*)call\s+GRINIT\s*$", re.I | re.M)
-INITRE_SOURCES = ("vbase/initre.f90", "metric/vbase/initre.f90", "canada/bc/initre.f90")
+INITRE_SOURCES = ("vbase/initre_vbase_mod.f90", "metric/vbase/initre_on_mod.f90", "canada/bc/initre_bc_mod.f90")
 
 
 def native_values(prgprm: Path) -> dict[str, int]:

@@ -4,6 +4,7 @@
 ! BASE $Id$
 subroutine CWIDTH
   use VARCFG_MOD, only: CFG_MAXTRE
+  use CWCALC_MOD, only: CWCALC
   implicit none
 
   !  THIS SUBROUTINE COMPUTES A CROWN WIDTH FOR EACH TREE RECORD USING

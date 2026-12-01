@@ -80,6 +80,7 @@ subroutine DGF(DIAM)
 contains
 
   subroutine DGFPAC(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  PACIFIC FAMILY (CA, OC, OP, PN, WC).  COEFFICIENT BANK IB:
@@ -178,7 +179,7 @@ contains
     ! Variables
     integer :: ISPC,I1,I2,JSPC,I3,I,IPCCF,IWHO,JFOR,KSP,IDSQ,J,K
     real    :: CONSPP,D,CR,BAL,RELHT,PBAL,DDS,TDDS,SASP,XSITE,TEMEL
-    real    :: PRD,DLO,DHI,SDICS,SDICZ,A,B,XMAX,BARK,BRATIO,DIAGR
+    real    :: PRD,DLO,DHI,SDICS,SDICZ,A,B,XMAX,BARK,DIAGR
     real    :: ZRD(MAXPLT)
     real    :: DGLD(20,3),DGLBA(20,3),DGCR(20,3),DGCRSQ(20,3),DGDBAL(20,3)
     real    :: DGBAL(20,3),DGFOR(6,20,3),DGDS(3,20,3),DGEL(20,3),DGEL2(20,3)
@@ -912,6 +913,7 @@ contains
   end subroutine DGFPAC
 
   subroutine DGFTU(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  TETONS (TT) AND UTAH (UT).  COEFFICIENT BANK IB: 1 = TT (18 SPECIES),
@@ -944,7 +946,7 @@ contains
     integer :: ICLS,MAPHAB,ISI,ISC,ISPC,I1,I2,KSI,I3,I,LSI,ISIC,ISIC2,J,K
     real    :: BA100,CONSPP,DGLDS,DGBALS,DGCRS,DGCRS2,DGDSQS,SI,D,CR
     real    :: ASPDG,BAL,DDS,XSITE,DGDBLS
-    real    :: ALD,DGLCCF,DGPTCC,BARK,BRATIO,DPP,BATEM
+    real    :: ALD,DGLCCF,DGPTCC,BARK,DPP,BATEM
     real    :: DF,DIAGR,BAUTBA,ASPTEM,TEMEL,TEMBA,PBAL,DGFCOB,DGFJUN
     integer :: KGR(24,2),ISMAP(24,2),IBSERV(5,24,2),MAPLOC(6,24,2)
     integer :: MAPDSQ(6,24,2),IDGSIM(7,24,2)
@@ -1811,6 +1813,7 @@ contains
 
   subroutine DGFSTG(DEBUG)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BADIST_MOD, only: BADIST
     implicit none
 
     !  CR, TT AND UT: AGE RANGE (AGERNG) AND STAGNATION MULTIPLIER (DSTAG)
@@ -1901,6 +1904,8 @@ contains
   end subroutine DGFSTG
 
   subroutine DGFIE(LCONS)
+    use BADIST_MOD, only: BADIST
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  INLAND EMPIRE (IE) AND EASTERN MONTANA (EM).  COEFFICIENT BANK IB:
@@ -1940,7 +1945,7 @@ contains
     logical :: DEBUG
     integer :: I,I1,I2,I3,ISIC,ICLS,ISPC,LSI,IPCCF,JDTYPE,J,K,L
     real    :: YOUNG,OLD,BA100,CONSPP,DGLDS,DGBALS,DGCRS,DGCRS2,DGDSQS
-    real    :: DGDBLS,SI,D,ALD,BARK,BRATIO,DPP,BATEM,DF,DIAGR,DDS,CR
+    real    :: DGDBLS,SI,D,ALD,BARK,DPP,BATEM,DF,DIAGR,DDS,CR
     real    :: ASPDG,BAL,XSITE,TMPASP,ALCCF,DUM1,DUM2,XSLOPE,DGFCOA,DGFJUN
     integer :: KGR(23,2),MAPHAB(117,23,2),MAPLOC(11,23,2),MAPDSQ(11,23,2)
     integer :: MAPCCF(30,23),MAPCCE(30)
@@ -2846,6 +2851,7 @@ contains
   end subroutine DGFIE
 
   subroutine DGFCI(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  CI: ITS OWN NATIVE EQUATIONS, BANKS AND DIAGNOSTICS.
@@ -2887,7 +2893,7 @@ contains
          &19),DGDS(19),DGEL2(19),DGSASP(19),DGCASP(19),DGSLOP(19),DGLBA(19),DGBA(19),&
          &DGPCCF(19),DGEL(19),DGSLSQ(19),DGBAL(19),DGCCFA(19)
     real    :: CONSPP,DGLDS,DGCRS,DGDSQS,DGDBLS,DGLBAS,DGPCFS,DGBAS
-    real    :: D,CR,BAL,PBAL,DDS,DHAB,DGCRS2,BRATIO
+    real    :: D,CR,BAL,PBAL,DDS,DHAB,DGCRS2
     real    :: TMPASP,XSITE,TEMEL,DGBALS,BARK,SI,ASPDG,DPP,DF,DIAGR,BATEM
     real    :: DGFCOA,DGFJUN
 
@@ -3785,6 +3791,7 @@ contains
   end subroutine DGFKT
 
   subroutine DGFCLS(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  CS AND LS: ONE EQUATION FORM WITH EACH VARIANT'S OWN COEFFICIENT
@@ -3897,7 +3904,7 @@ contains
 
     integer :: I,IK,ISPC,I1,I2,I3,J
 
-    real    :: BAGE5,BAL,BARK,BRATIO,CONSPP,CR,D,DDS,DIAGRO,DIAGRI
+    real    :: BAGE5,BAL,BARK,CONSPP,CR,D,DDS,DIAGRO,DIAGRI
     real    :: D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11
     real    :: P,QMDGE5,RELDBH,RELDBHSQ,SDQGE5,T
 
@@ -4574,6 +4581,7 @@ contains
   end subroutine DGFCLS
 
   subroutine DGFEC(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  EC: ORIGINAL EC CONIFER EQUATIONS AND EQUATIONS BORROWED FROM WC,
@@ -4667,7 +4675,7 @@ contains
     logical :: DEBUG
     integer :: ISPC,I1,I2,I3,I,IPCCF
     integer :: MAPDSQ(7,32),MAPLOC(7,32)
-    real    :: BARK,BRATIO,DIAGR
+    real    :: BARK,DIAGR
     real    :: CONSPP,D,CR,BAL,DUMMY,RELHT,DDS,SASP,XSITE,TEMEL
     real    :: DGLD(32),DGDUM(32),DGCR(32),DGCRSQ(32),DGDBAL(32),&
          &DGHCCF(32),DGFOR(6,32),DGDS(4,32),DGEL(32),DGEL2(32),DGSASP(32),DGCASP(32),&
@@ -5191,6 +5199,7 @@ contains
   end subroutine DGFEC
 
   subroutine DGFSO(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  SO: NATIVE GENERAL EQUATION WITH IFOR=10 OVERRIDES; JUNIPER, ASPEN
@@ -5240,7 +5249,7 @@ contains
     integer :: MAPDSQ(10,33),MAPLOC(10,33)
     integer :: IBSERV(5,33),I,J,ISPC,I1,I2,I3,IPCCF,ISIC
     real    :: ALCCF,CONSPP,DGLDS,DGBALS,DGCRS,DGCRS2,DGDSQS,DGDBLS,SI,D
-    real    :: BARK,BRATIO,RELHT,DPP,BATEM,DF,DIAGR,DDS,CR,ASPDG
+    real    :: BARK,RELHT,DPP,BATEM,DF,DIAGR,DDS,CR,ASPDG
     real    :: DGFJUN
     real    :: DUMMY,ALD,BAL,HOAVH,DGLCCF,DGPCF2,XSITE,LSI
     real    :: XSLOPE,ASPTEM,TEMEL,SASP,OBSERV(33)
@@ -6611,6 +6620,7 @@ contains
   end subroutine DGFNC
 
   subroutine DGFWS(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  WS: CALIFORNIA, DEFAULT AND SPECIES-SPECIFIC EQUATIONS; GS/RW
@@ -6658,7 +6668,7 @@ contains
     real    :: PBA,PBAL,ALBA,DDS,TDDS,DDSMAX,TSITE,DGDSQS,DGBAL
     real    :: BATEM,DF,DIAGR,BARK,SUMD2,SUMTRE,DGQMD,STDSDI,RELSDI
     real    :: DGFJUN
-    real    :: DDSMX1(43),DDSMX2(43),BRATIO,TEMEL
+    real    :: DDSMX1(43),DDSMX2(43),TEMEL
     real    :: PRD,DLO,DHI,SDICS,SDICZ,A,B,XMAX
     real    :: ZRD(MAXPLT)
 
@@ -7397,6 +7407,7 @@ contains
   end subroutine DGFWS
 
   subroutine DGFAK(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  AK: ANNUAL OUTSIDE-BARK DIAMETER INCREMENT (DGPRED, CHANGE IN
@@ -7479,7 +7490,7 @@ contains
     logical :: DEBUG
     integer :: I ,I1,I2,I3,ISPC,IWHO
 
-    real    :: PBAL,BRAT,BRATIO,CR,D,XMAX
+    real    :: PBAL,BRAT,CR,D,XMAX
 
     real    :: SSITE,TEMEL
 
@@ -7969,6 +7980,7 @@ contains
   end subroutine DGFAK
 
   subroutine DGFSN(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  SN: NATIVE SPECIES EQUATIONS WITH FOREST-TYPE, PLANTATION AND
@@ -8058,7 +8070,7 @@ contains
     real    :: INTERC(90),LDBH(90),DBH2(90),LCRWN(90),HREL(90),ISIO(90),&
          &OBSERV(90),PLTB(90),PNTBL(90),TANS(90),FCOS(90),FSIN(90)
     real    :: D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11
-    real    :: DDS,CONSPP,D,RELHT,BAL,PBA,PBAL,BARK,BRATIO,DG5
+    real    :: DDS,CONSPP,D,RELHT,BAL,PBA,PBAL,BARK,DG5
     integer :: KLOHD,KNOHD,KOKPN,KSFHP,KUPHD,KUPOK,KYLPN,KPLANT
     integer :: ISPC,I1,I2,I3,I,IK
 
@@ -9095,6 +9107,9 @@ contains
 
   subroutine DGFNE(LCONS)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BADIST_MOD, only: BADIST
+    use BRATIO_MOD, only: BRATIO
+    use BALMOD_MOD, only: BALMOD
     implicit none
 
     !  NE: TEN ANNUAL POTENTIAL BASAL-AREA ITERATIONS PER TREE, MODIFIED BY
@@ -9133,7 +9148,7 @@ contains
 
     real    :: B1(108),B2(108),TEMD(MAXTRE)
     integer :: I,ISPC,I1,I2,I3,ILOOP
-    real    :: DGB1,DGB2,D,POTBAG,BAGMOD,DELD,QTRBA,QDBH,BARK,BRATIO
+    real    :: DGB1,DGB2,D,POTBAG,BAGMOD,DELD,QTRBA,QDBH,BARK
     real    :: DIAGR,DDS
     data B1/&
          &.0008829,.0009933,.0008721,4*.0008236, 0.0009252,&
@@ -9264,6 +9279,7 @@ contains
 
   subroutine DGFON(LCONS)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  ON: IF SPECIES HAVE BEEN CALIBRATED FOR ONTARIO (FORKOD 915)
@@ -9302,7 +9318,6 @@ contains
     integer :: I,J,I1,I2,I3,ISPC,KSP,ILOOP,AGS,ITCR,ITCR2,ICUT,JI
     integer :: OSPMAP(72),OBSERV(MAXEQ)
 
-    real    :: BRATIO
 
     !     MAPPING OF FVS SPECIES INTO ONTARIO GROWTH SPECIES.
 
@@ -9833,6 +9848,7 @@ contains
   end subroutine DGFON
 
   subroutine DGFCR(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  CR: **GEMDG** HOLDS THE EQUATIONS AND COEFFICIENTS FOR EVERY SPECIES
@@ -9844,7 +9860,7 @@ contains
     logical :: DEBUG
     integer :: I,ISPC,I1,I2,I3,IPCCF,ICLS
     real    :: SSITE
-    real    :: D,BARK,BRATIO,CR,BAUTBA,SPBA,PBAL,BAL,DDS
+    real    :: D,BARK,CR,BAUTBA,SPBA,PBAL,BAL,DDS
 
     if (LCONS) go to 1000
 
@@ -9938,6 +9954,7 @@ contains
   end subroutine DGFCR
 
   subroutine DGFBC(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  BC: COMPUTES THE VALUE OF DDS (CHANGE IN DIAMETER) [NOT SQUARED
@@ -10022,7 +10039,6 @@ contains
     integer :: I,J,K,M,I1,I2,I3,IP,JP,ISPC,IPAS,iSeries
     integer :: IPOS(15),JPOS(15)
     real    :: D,CR,BAL,BALD1,BALD2,DDS,CONSPP,PELEV,D2
-    real    :: BRATIO
 
     logical :: DEBUG
     logical :: LSPPOK(15)
@@ -12138,6 +12154,7 @@ contains
   end subroutine DGFBC
 
   subroutine DGFBM(LCONS)
+    use BRATIO_MOD, only: BRATIO
     implicit none
 
     !  BM: LARGE-TREE EQUATIONS, BLENDED WITH THE SMALL-TREE EQUATIONS
@@ -12186,7 +12203,7 @@ contains
 
     integer :: IBSERV(5,3),SMMAPH(92,5),SMMAPS(18)
 
-    real    :: ALBA,ASPDG,ASPTEM,BAL,BARK,BATEM,BRATIO,CCR,CCR2
+    real    :: ALBA,ASPDG,ASPTEM,BAL,BARK,BATEM,CCR,CCR2
     real    :: CDBAL,CDSQ,CLBA,CLD,CONSPP,CPCCF,CR,D,DDS,DDSL,DDSS,DF
     real    :: DGFJUN
     real    :: DIAGR,DPP,DSQ,DSQNEW,HOAVH,SI,SMCONS,TEMDG,TEMEL,TSITE

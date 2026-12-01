@@ -3,6 +3,9 @@
 !========================!
 ! FIRE-BASE $Id$
 subroutine FMSVOL (II, XHT, VOL2HT, DEBUG, IOUT)
+  use BRATIO_MOD, only: BRATIO
+  use CFTOPK_MOD, only: CFTOPK
+  use CFVOL_MOD, only: CFVOL
   implicit none
 
   !     CALLED FROM: FMSOUT
@@ -56,7 +59,7 @@ subroutine FMSVOL (II, XHT, VOL2HT, DEBUG, IOUT)
   real    :: D,H,BARK,XHT,VOL2HT
   integer :: IOUT,II,JSP,IHT
   integer :: CRWNRTO,CWN,DCY,WSTM
-  real    :: XH,XD,BRATIO,D2H,BBFV,X,CL,BIODRY(15)
+  real    :: XH,XD,D2H,BBFV,X,CL,BIODRY(15)
   character(len=1) :: LIVEDEAD
   character(len=1) :: LVD
 

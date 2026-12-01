@@ -6,6 +6,7 @@ subroutine ESUCKR
   use DBSSPRT_MOD, only: DBSSPRT
   use VARCFG_MOD, only: CFG_MAXTRE
   use ESSIZE_MOD, only: ESSIZE
+  use CWCALC_MOD, only: CWCALC
   implicit none
 
   !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.

@@ -6,6 +6,11 @@ subroutine CRATET
   use PCTILE_MOD, only: PCTILE
   use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+  use MAICAL_MOD, only: MAICAL
+  use CCFCAL_MOD, only: CCFCAL
+  use CROWN_MOD, only: CROWN
+  use FINDAG_MOD, only: FINDAG
+  use RCON_MOD, only: RCON
   implicit none
 
   !  THIS SUBROUTINE IS CALLED PRIOR TO PROJECTION.  IT HAS THE

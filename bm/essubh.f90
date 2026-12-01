@@ -4,6 +4,7 @@
 ! BM $Id$
 subroutine ESSUBH (I,HHT,EMSQR,DILATE,DELAY,ELEV,IHTSER,GENTIM,&
      &TRAGE)
+  use SMHTGF_MOD, only: SMHTGF
   implicit none
 
   !     CALLED FROM ***ESTAB

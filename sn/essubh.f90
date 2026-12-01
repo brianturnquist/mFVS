@@ -4,6 +4,7 @@
 ! SN $Id$
 subroutine ESSUBH (I,HHT,EMSQR,DILATE,DELAY,ELEV,IHTSER,GENTIM,&
      &TRAGE)
+  use HTCALC_MOD, only: HTCALC
   implicit none
 
   ! Common blocks

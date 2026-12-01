@@ -6,6 +6,10 @@ subroutine VOLS
   use ALGSLP_MOD, only: ALGSLP
   use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+  use BRATIO_MOD, only: BRATIO
+  use CFTOPK_MOD, only: CFTOPK
+  use BFVOL_MOD, only: BFVOL
+  use CFVOL_MOD, only: CFVOL
   implicit none
 
   !  THIS SUBROUTINE CALCULATES TREE VOLUMES AND COMPUTES
@@ -59,20 +63,12 @@ subroutine VOLS
   real    :: SPCCC(MAXSP,3),SPCAC(MAXSP,3),SPCBV(MAXSP,3),SPCMC(MAXSP,3)
   real    :: DBHCLS(9)
   integer :: I,J,IPASS,ILOW,IHI,ISPC,IT,IM,ICDF,IBDF
-  real    :: P,D,H,BARK,BRATIO,D2H,VN,VM,VMAX,BBFV,TEMCFI,TEMVOL
+  real    :: P,D,H,BARK,D2H,VN,VM,VMAX,BBFV,TEMCFI,TEMVOL
   real    :: VOLCOR,PULPV,SCF
   logical :: TKILL,LCONE,BTKFLG,CTKFLG
 
   !  ON RETAINS ITS TWO CUBIC PRODUCTS. DO NOT PASS VMAX IN THE NEW
   !  SAWTIMBER-CUBIC SLOT OR SHIFT THE REMAINING TOP-KILL ARGUMENTS.
-  interface
-     subroutine CFTOPK(ISPC,D,H,TCF,MCF,SCF,VMAX,LCONE,BARK,ITHT)
-       implicit none
-       integer :: ISPC,ITHT
-       real :: D,H,TCF,MCF,SCF,VMAX,BARK
-       logical :: LCONE
-     end subroutine CFTOPK
-  end interface
 
   !  INITIALIZE DBH CLASSES.
 

@@ -6,6 +6,9 @@ subroutine VOLS
   use ALGSLP_MOD, only: ALGSLP
   use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+  use BRATIO_MOD, only: BRATIO
+  use CFTOPK_MOD, only: CFTOPK
+  use CFVOL_MOD, only: CFVOL
   implicit none
 
   !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY
@@ -51,21 +54,13 @@ subroutine VOLS
   integer :: DLIEQN,DLLMOD
   logical :: DEBUG
   real    :: SPCCC(MAXSP,3),SPCAC(MAXSP,3),SPCBV(MAXSP,3),SPCMC(MAXSP,3)
-  real    :: DBHCLS(9),P,D,H,BARK,BRATIO
+  real    :: DBHCLS(9),P,D,H,BARK
   real    :: D2H,VM,VN,VMAX,VOLCOR,SCF
   integer :: I,J,IPASS,ILOW,IHI,ISPC,IT,IM,ICDF
   logical :: TKILL,LCONE,CTKFLG
 
   !  BC HAS NO SEPARATE SAWTIMBER-CUBIC PRODUCT. KEEP ITS CORRECTION
   !  ZERO AND CHECK THE COMPLETE TOP-KILL CONTRACT (FOUND_BUGS.md 54).
-  interface
-     subroutine CFTOPK(ISPC,D,H,TCF,MCF,SCF,VMAX,LCONE,BARK,ITHT)
-       implicit none
-       integer :: ISPC,ITHT
-       real :: D,H,TCF,MCF,SCF,VMAX,BARK
-       logical :: LCONE
-     end subroutine CFTOPK
-  end interface
 
   !  INITIALIZE DBH CLASSES.
 

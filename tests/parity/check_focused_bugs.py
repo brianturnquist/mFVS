@@ -26,11 +26,12 @@ ROOT = Path(__file__).resolve().parents[2]
 CASES = {"bc": ("constants", "summary"),
          "on": ("constants", "summary", "live", "natcrs"),
          "em": ("regent",), "ie": ("constants", "fia")}
-# MOD11 moved EVLDX and the two FIA writers into modules; their bodies are
-# rebuilt with the checks through the module files.
+# MOD11 moved EVLDX and the two FIA writers into modules, and MOD12 + SP10
+# moved the metric DBSSUMRY into DBSSUMRY_METRIC_MOD; their bodies are rebuilt
+# with the checks through the module files.
 REPAIRED = {"evldx.f90", "vols.f90", "fmsvol.f90", "varvol.f90", "regent.f90",
-            "dbssumry.f90", "dbs_fiavbc_cutlst.f90", "dbs_fiavbc_atrtls.f90",
-            "evldx_mod.f90", "dbs_fiavbc_cutlst_mod.f90", "dbs_fiavbc_atrtls_mod.f90"}
+            "dbs_fiavbc_cutlst.f90", "dbs_fiavbc_atrtls.f90", "evldx_mod.f90",
+            "dbs_fiavbc_cutlst_mod.f90", "dbs_fiavbc_atrtls_mod.f90", "dbssumry_metric_mod.f90"}
 FLAGS = ["-g", "-fcheck=all", "-finit-real=snan", "-fbacktrace",
          "-ffpe-trap=invalid,zero,underflow,overflow"]
 
@@ -84,7 +85,7 @@ def link_driver(tree: Path, variant: str, directory: Path) -> Path:
             raise RuntimeError(f"Missing built object: {obj}")
         objects.append(str(obj))
     program = directory / "check"
-    run(["gfortran", "-I", str(directory), *FLAGS,
+    run(["gfortran", "-I", str(directory), "-I", str(build), *FLAGS,
          str(Path(__file__).with_name("focused_bug_cases.f90")), *objects, "-o", str(program)], directory)
     return program
 

@@ -2463,3 +2463,59 @@ external, which does not check it; the BC/ON copy imports DBSSPRT_MOD.
 **Suggested fix:** declare `CLABEL` with length 3, as the metric copy does,
 and have the two U.S. copies import DBSSPRT_MOD. The written species codes
 cannot change, so the suite should still match; make it a separate change.
+
+## 78. CUTQFA passes CLSSTK an integer as its real lower height limit
+
+**Variants:** every variant (`base/cutqfa.f90`).
+
+**Location:** CUTQFA's two `CLSSTK` calls pass `...,DCLS(I)+DIACW/2.,0,999.,0)`.
+The sixth argument is CLSSTK's lower height limit `HL`, declared REAL in
+every CUTSTK implementation (`ie/cutstk_ie_mod.f90` and its five siblings
+since MOD12a); CUTQFA passes the INTEGER constant `0`.
+
+**Status:** found 30 November 2026 when MOD12a gave CUTSTK's ENTRY points a
+checked interface: gfortran rejects both calls ("Type mismatch in argument
+'hl'; passed INTEGER(4) to REAL(4)"). Present in the pinned original F77
+(`base/cutqfa.f`: `CALL CLSSTK (CSTOCK,1,ISPCUT,DCLS(I)-DIACW/2.,
+DCLS(I)+DIACW/2.,0,999.,0)`). Unfixed.
+
+CLSSTK only compares heights with it (`H.lt.HL`). The integer zero and the
+real zero have the same 32-bit representation, so CLSSTK reads 0.0 and the
+Q-factor targets are unaffected. The call is still invalid Fortran, so
+MOD12a leaves CUTQFA on CLSSTK's legacy external, which the dispatcher file
+keeps and which does not check it.
+
+**Suggested fix:** pass `0.` and have CUTQFA import CUTSTK_MOD. The value
+read cannot change, so the suite should still match; make it a separate
+change.
+
+## 79. IE's BFVOL reads RXDIBS's integer log count as a REAL
+
+**Variants:** IE (`ie/bfvol_ie_mod.f90` since MOD12c, formerly
+`ie/bfvol.f90`).
+
+**Location:** BFVOL declares `real :: ...,NUMLOG,...` and calls
+`RXDIBS(D,FC,H,TD,SMDIA,GLOGLN,NUMLOG,JOSTND)`; RXDIBS (`base/rxdibs_mod.f90`
+since MOD12f) declares and returns `integer :: NUMLOG`, the number of 16-foot
+logs. BFVOL then loops `do I = 1,INT(NUMLOG)` and tests `I .lt. INT(NUMLOG)`.
+Every other caller (the BM, EM, NC, SO, UT, WC and shared BFVOL copies, and
+IE's and KT's CFVOL) declares it INTEGER.
+
+**Status:** found 30 November 2026 when MOD12f gave RXDIBS a checked
+interface: gfortran rejects IE's call ("Type mismatch in argument 'numlog';
+passed REAL(4) to INTEGER(4)"). Present in the pinned original F77
+(`ie/bfvol.f`: `REAL DIB,FC,NUMLOG,...`; `base/rxdibs.f`: `INTEGER
+JOSTND,NUMLOG,I`). Unfixed and not reproduced.
+
+The call is on the Region 6 log-rule path, board-foot methods 3 and 4. IE's
+GRINIT sets every species' method to 999, and no IE deck selects 3 or 4.
+On that path BFVOL would read the integer count's bits as a REAL, a
+subnormal number close to zero, so `INT(NUMLOG)` is 0 and the log loops
+would not use the logs RXDIBS found; builds that trap subnormal operands
+could stop there instead. MOD12f leaves IE's BFVOL on RXDIBS's legacy
+external, which does not check the call.
+
+**Suggested fix:** declare NUMLOG INTEGER in IE's BFVOL, as the other copies
+do, and have it import RXDIBS_MOD. Board-foot volumes with methods 3 and 4
+would change in IE, so this is a model correction, made separately with a
+deck that selects those methods.

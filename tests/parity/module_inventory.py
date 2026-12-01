@@ -86,6 +86,8 @@ def family(path: str) -> str:
             return "MOD14:" + domain
     if parts[0] == "pg":
         return "MOD13:restart"
+    if parts[0] == "dispatch":
+        return "MOD12:equations"   # MOD12 + SP10 per-variant dispatchers
     if (parts[0] in ("volume", "vvolume", "fiavbc") or parts[0] in {"v" + r for r in REGIONS}
             or any(p in REGIONS for p in parts[:-1])):
         return "MOD12:equations"
@@ -228,7 +230,8 @@ def scan(path: str) -> tuple[list[dict], list[dict], list[dict]]:
                     "name": name, "kind": kind, "parent": stack[-1]["id"] if stack else None,
                     "arguments": [s.upper() for s in split_fields(args[1])] if args else [],
                     "signature": code, "family": family(path), "entries": [], "interfaces": [],
-                    "declarations": {}, "derived_types": [], "includes": [], "uses": [], "external": [], "code": []}
+                    "declarations": {}, "derived_types": [], "includes": [], "uses": [], "external": [], "code": [],
+                    "procedure_pointers": []}
             units.append(unit)
             stack.append(unit)
             continue
@@ -245,6 +248,11 @@ def scan(path: str) -> tuple[list[dict], list[dict], list[dict]]:
         unit = stack[-1]
         unit["code"].append((line, code))
         unit["declarations"].update(declarations(code))
+        # MOD12 + SP10 dispatchers call their bound implementation through a
+        # procedure pointer; calls through it have no static definition.
+        if match := re.match(r"procedure\s*\(\s*\w+\s*\)\s*,\s*pointer\s*::\s*(.+)$", code, re.I):
+            unit["procedure_pointers"].extend(re.match(r"\w+", s.strip())[0].upper()
+                                              for s in split_fields(match[1]))
         if match := re.match(r"include\s*['\"]([^'\"]+)", code, re.I):
             unit["includes"].append(match[1])
         if match := re.match(r"entry\s+(\w+)\s*(?:\(([^)]*)\))?", code, re.I):
@@ -340,6 +348,23 @@ def build_index() -> dict:
         for entry in unit["entries"]:
             if unit["id"] not in definitions[entry["name"]]:
                 definitions[entry["name"]].append(unit["id"])
+    # A module's generic interface (MOD12 + SP10 dispatchers whose
+    # implementations have different argument lists) resolves to its specific
+    # module procedures.
+    for unit in units:
+        if unit["kind"] != "module":
+            continue
+        generic = None
+        for declaration in unit["interfaces"]:
+            code = declaration["code"]
+            if match := re.match(r"^interface\s+(\w+)\s*$", code, re.I):
+                generic = match[1].upper()
+            elif re.match(r"^end\s*interface\b", code, re.I):
+                generic = None
+            elif generic and (match := re.match(r"^module\s+procedure\s+(.+)$", code, re.I)):
+                for specific in split_fields(match[1].upper()):
+                    definitions[generic].extend(u["id"] for u in units
+                                                if u["parent"] == unit["id"] and u["name"] == specific)
     function_names = {u["name"] for u in units if u["kind"] == "function"}
     function_names.update(e["name"] for u in units if u["kind"] == "function" for e in u["entries"])
     function_names.update(match[1].upper() for u in units for declaration in u["interfaces"]
@@ -392,6 +417,7 @@ def build_index() -> dict:
                                         "arguments": split_fields(match[2].upper()), "code": code})
         unit["statement_functions"] = local_functions
         local_names = {f["name"] for ancestor in ancestors for f in ancestor.get("statement_functions", [])}
+        pointers = {name for ancestor in ancestors for name in ancestor["procedure_pointers"]}
         words, assigned, io_mutations, calls, data, saves, aliases = set(), set(), set(), [], [], [], []
         params, initialized = set(), set()
         for line, code in unit["code"]:
@@ -433,6 +459,7 @@ def build_index() -> dict:
                     continue  # scalar character substring, not a function
                 calls.append({"name": target, "line": line, "arguments": actuals,
                               "boundary": ("statement-function" if target in local_names
+                                           else "procedure-pointer" if target in pointers
                                            else "procedure-dummy" if target in unit["arguments"]
                                            else "entry-dummy" if target in entry_arguments
                                            else "SQLite" if target.startswith("FSQL3_")
@@ -1009,7 +1036,18 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
     task_of = {r["unit"]: f["task"] for f in collisions["families"] for r in f["implementations"]}
     by_name = {f["name"]: f for f in collisions["families"]}
     called = Counter(c["name"] for u in index["units"] for c in u["calls"])
-    called.update(p["procedure"] for u in index["units"] for p in u["procedure_arguments"])
+    called.update(p["procedure"] for u in index["units"] for p in u["procedure_arguments"]
+                  if not p["callee"].endswith("_BIND"))
+    # MOD12 + SP10: a variant's BINDIMPL passes each implementation to its
+    # dispatcher's X_BIND routine. The implementation is called only if the
+    # dispatched name is (a generic's specifics are named NAME_ARGSn[_TAG] or
+    # NAME_LENn).
+    bindings = [{"unit": u["id"], "line": p["line"], "bind": p["callee"], "procedure": p["procedure"]}
+                for u in index["units"] for p in u["procedure_arguments"] if p["callee"].endswith("_BIND")]
+    for binding in bindings:
+        base = binding["bind"][:-len("_BIND")]
+        if called[base] or called[re.sub(r"_(ARGS\d+(_\w+)?|LEN\d+)$", "", base)]:
+            called[binding["procedure"]] += 1
     groups = []
     for unit in index["units"]:
         if not unit["entries"]:
@@ -1073,13 +1111,14 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
                      treatment=treatment, review=review)
         groups.append(group)
     callbacks = [{"unit": u["id"], "line": p["line"], "callee": p["callee"], "position": p["position"],
-                  "procedure": p["procedure"]} for u in index["units"] for p in u["procedure_arguments"]]
+                  "procedure": p["procedure"]} for u in index["units"] for p in u["procedure_arguments"]
+                 if not p["callee"].endswith("_BIND")]
     # OPBISR's integer dummy is named IF, so its IF statements look like calls.
     dummy_calls = [{"unit": u["id"], "line": c["line"], "name": c["name"], "boundary": c["boundary"]}
                    for u in index["units"] for c in u["calls"]
                    if c["boundary"] in ("procedure-dummy", "entry-dummy")
                    and not (u["name"] == "OPBISR" and c["name"] == "IF")]
-    return {"groups": groups, "callbacks": callbacks, "dummy_calls": dummy_calls,
+    return {"groups": groups, "callbacks": callbacks, "bindings": bindings, "dummy_calls": dummy_calls,
             "summary": {"groups": len(groups), "entries": sum(len(g["entries"]) for g in groups),
                         "by_owner": dict(sorted(Counter(g["owner"] for g in groups).items())),
                         "by_treatment": dict(sorted(Counter(g["treatment"] for g in groups).items())),

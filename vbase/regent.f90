@@ -94,25 +94,13 @@ contains
   subroutine REGCAOC(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(NSPC,D,H,CR,BA,BAL,SI,HTGR,RELHT,DEBUG,JOSTND)
-         integer :: NSPC
-         real :: D
-         real :: H
-         real :: CR
-         real :: BA
-         real :: BAL
-         real :: SI
-         real :: HTGR
-         real :: RELHT
-         logical :: DEBUG
-         integer :: JOSTND
-       end subroutine SMHTGF
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -160,7 +148,7 @@ contains
     integer :: NUMCAL(50)
     integer :: N,IREFI,KOUT,ISPEC,KK,I3,I
     integer :: ISPC,I1,I2,IPCCF,K,L
-    real    :: REGYR,FNT,BRATIO,DGSM,DDS,HTNEW,SCALE3,CORNEW
+    real    :: REGYR,FNT,DGSM,DDS,HTNEW,SCALE3,CORNEW
     real    :: SNP,SNX,SNY,EDH,P,TERM
     real    :: SCALE,SCALE2,XRHGRO,XRDGRO,CON,XMX,XMN,SI,D,CR,RAN,BAL,H
     real    :: RELHT,BARK,HTGRR,HTGR,ZZRAN,XWT,HK,BX,AX,DK,DKK,XDWT,LTHG
@@ -631,35 +619,14 @@ contains
   subroutine REGCLS(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use BALMOD_MOD, only: BALMOD
+    use HTCALC_MOD, only: HTCALC
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine HTCALC(N,IVAR,ISPC,SI,YRS,H,AGET,HTMAX,HTG1,JOSTND,DEBUG)
-         integer :: N
-         integer :: IVAR
-         integer :: ISPC
-         real :: SI
-         real :: YRS
-         real :: H
-         real :: AGET
-         real :: HTMAX
-         real :: HTG1
-         integer :: JOSTND
-         logical :: DEBUG
-       end subroutine HTCALC
-    end interface
-    interface
-       subroutine BALMOD(ISPC,D,BAL,BA,GMOD,DEBUG)
-         integer :: ISPC
-         real :: D
-         real :: BAL
-         real :: BA
-         real :: GMOD
-         logical :: DEBUG
-       end subroutine BALMOD
-    end interface
 
 
     !  SHARED BY CS, LS AND NE.  THE VARIANTS DIFFER ONLY IN THE HTCALC
@@ -718,7 +685,6 @@ contains
 
     !  FUNCTIONS
 
-    real    :: BRATIO
 
     !  INITIALIZATIONS
 
@@ -1293,6 +1259,8 @@ contains
   subroutine REGPAC(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
     implicit none
 
     logical :: LCON
@@ -1337,7 +1305,7 @@ contains
     real    :: AB(6)
     integer :: IREFI,ISPEC,KOUT,KK
     real    :: H,BARK,HTGR,ZZRAN,XWT
-    real    :: CON,XMX,XMN,DGMX,D,CR,RAN,BRATIO,HK,DK,DKK
+    real    :: CON,XMX,XMN,DGMX,D,CR,RAN,HK,DK,DKK
     real    :: DDS,HTNEW,SCALE3,CORNEW,SNP,SNX,SNY,EDH,P,TERM
     real    :: REGYR,FNT,SCALE,SCALE2,CCF,AVHT,XRHGRO,XRDGRO
     integer :: ISPC,I1,I2,I3,I,IPCCF,K,L,N,MODE
@@ -1943,22 +1911,13 @@ contains
   subroutine REGAK(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use HTCALC_MOD, only: HTCALC
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine HTCALC(N,ISPC,AGET,H,HTMAX,HTG,JOSTND,DEBUG)
-         integer :: N
-         integer :: ISPC
-         real :: AGET
-         real :: H
-         real :: HTMAX
-         real :: HTG
-         integer :: JOSTND
-         logical :: DEBUG
-       end subroutine HTCALC
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -1997,7 +1956,7 @@ contains
     integer :: K,KK,KOUT,L,N,MODE0,MODE2
     integer :: NUMCAL(23)
 
-    real    :: BARK,BRATIO,CON,CORNEW,D,DDS,DK,DKK,EDH
+    real    :: BARK,CON,CORNEW,D,DDS,DK,DKK,EDH
     real    :: FNT,H,HK,HTGR,HTNEW,P,RANC,RCR
     real    :: REGYR,RSI,SCALE1,SCALE2,SCALE3,SNP,SNX,SNY
     real    :: TERM,XMN,XMX,XRDGRO,XRHGRO,ZZRAN
@@ -2530,22 +2489,14 @@ contains
   subroutine REGBM(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use FINDAG_MOD, only: FINDAG
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(I,HHT,H,MODE,DTIME,ICYC,JOSTND,DEBUG)
-         integer :: I
-         real :: HHT
-         real :: H
-         integer :: MODE
-         real :: DTIME
-         integer :: ICYC
-         integer :: JOSTND
-         logical :: DEBUG
-       end subroutine SMHTGF
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -2592,7 +2543,7 @@ contains
 
     integer :: NUMCAL(18)
 
-    real    :: AG1,AG2,AGMAX,ALHK,ALHT,AVHT,AX,BARK,BKPT,BRATIO
+    real    :: AG1,AG2,AGMAX,ALHK,ALHT,AVHT,AX,BARK,BKPT
     real    :: BX,CCF,CON,CORNEW,CR,CRCODE,D,D2,DAT45,DDS,DDUM,DGMX,DK
     real    :: DKK,DLESS3,EDH,FNT,H,H2,HITE1,HITE2,HK,HLESS4,HTGR,HTMAX
     real    :: HTMAX2,HTNEW,P,PCTRED,POTHTG,PPCCF,RAN,REGYR,RELSI,RSIMOD
@@ -3347,22 +3298,14 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use DUBSCR_MOD, only: DUBSCR
+    use CCFCAL_MOD, only: CCFCAL
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine DUBSCR(LVER,ISPC,XC,D,H,BAX,BAL,CR)
-         logical :: LVER
-         integer :: ISPC
-         real :: XC
-         real :: D
-         real :: H
-         real :: BAX
-         real :: BAL
-         real :: CR
-       end subroutine DUBSCR
-    end interface
 
 
     !  **REGENT** COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR SMALL
@@ -3453,7 +3396,6 @@ contains
     integer :: I,KPER,IYR,ITOT,NPER,N,J1,IS,K,NYR,IPCCF,KY
     integer :: ISPC,I1,I2,L,ICRK,NUMCAL,KOUT,ISPEC,KK,M,IREFI,J
     integer :: IPOS(15),INDX(MAXTRE),NTYR,IPAS,I3
-    real    :: BRATIO
     real    :: DIAM,HHT1,HHT2,XMAXv3,XMINv3,REGYR
     real    :: BACON,RDNEXT,BANEXT,SCALE,D1,P,D2,B1,B2,C1,C2,CW
     real    :: BI,CI,PN,BAYR,CCFYR,CR,RAN,R,AH,DELMAX,BAJ
@@ -5445,38 +5387,14 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use BALMOD_MOD, only: BALMOD
+    use HTCALC_MOD, only: HTCALC
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine HTCALC(N,IVAR,ISPC,SI,BA,YRS,H,AGET,HTMAX,HTG1,JOSTND,DEBUG,D,PCT1)
-         integer :: N
-         integer :: IVAR
-         integer :: ISPC
-         real :: SI
-         real :: BA
-         real :: YRS
-         real :: H
-         real :: AGET
-         real :: HTMAX
-         real :: HTG1
-         integer :: JOSTND
-         logical :: DEBUG
-         real :: D
-         real :: PCT1
-       end subroutine HTCALC
-    end interface
-    interface
-       subroutine BALMOD(ISPC,D,BA,RMSQD,GM,DEBUG)
-         integer :: ISPC
-         real :: D
-         real :: BA
-         real :: RMSQD
-         real :: GM
-         logical :: DEBUG
-       end subroutine BALMOD
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -5528,7 +5446,6 @@ contains
 
     !  FUNCTIONS
 
-    real    :: BRATIO
 
     !  INITIALIZATIONS
 
@@ -6106,21 +6023,15 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use CCFCAL_MOD, only: CCFCAL
+    use FINDAG_MOD, only: FINDAG
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF,LESTB,DEBUG)
-         integer :: ISPC
-         integer :: I
-         real :: HTGRTH
-         real :: CR
-         real :: TPCCF
-         logical :: LESTB
-         logical :: DEBUG
-       end subroutine SMHTGF
-    end interface
 
 
     !  **REGENT** COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR SMALL TREES.
@@ -6196,7 +6107,7 @@ contains
 
     real    :: AG1,AG2,AH,AGMAX,AX
     real    :: B1,B2,BACON,BAJ,BAL(19),BANEXT(10),BARK,BAYR
-    real    :: BI,BRATIO,BKPT,BX
+    real    :: BI,BKPT,BX
     real    :: C1,C2,CCFYR,CI,CNST(19),CON,CORNEW,CORTEM(19)
     real    :: CR(19),CRCODE,CRI,CRSQ(19),CW
     real    :: D,D1,D1F,D2,D2F,DAT45,DDS,DELMAX
@@ -7692,6 +7603,8 @@ contains
   subroutine REGCR(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
     implicit none
 
     logical :: LCON
@@ -7732,7 +7645,7 @@ contains
     real    :: D,H,BARK,RAN,HTGR,ZZRAN
     real    :: XWT,HK,REGYR,FNT,SCALE
     real    :: SCALE2,XRHGRO,XRDGRO,CON,XMX,XMN
-    real    :: BRATIO,DK,DKK,DDS,HTNEW,SCALE3,CORNEW,SNP
+    real    :: DK,DKK,DDS,HTNEW,SCALE3,CORNEW,SNP
     real    :: SNX,SNY,EDH,P,TERM,CCF,AVHT,X,PCTRED,BKPT,SI,RELSI,RSIMOD
     real    :: POTHTG,CR,AG1,HITE1,HITE2,AG2,VIGOR,BX,AX,H2,DGMX
     integer :: J,IPCCF
@@ -8285,22 +8198,13 @@ contains
   subroutine REGEC(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(MODE,ICYC,ISPC,H,DTIME,HHT,JOSTND,DEBUG)
-         integer :: MODE
-         integer :: ICYC
-         integer :: ISPC
-         real :: H
-         real :: DTIME
-         real :: HHT
-         integer :: JOSTND
-         logical :: DEBUG
-       end subroutine SMHTGF
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -8342,7 +8246,7 @@ contains
     integer :: IREFI,ISPEC,KOUT,KK,MODE1
     integer :: ISPC,I1,I2,I3,I,IPCCF,K,L,N
     real    :: H,BARK,VIGOR,TEMT,POTHTG,HTGR,ZZRAN,XWT,DAT45
-    real    :: CON,XMX,XMN,SI,DGMX,D,CR,RAN,BRATIO,HK,DK,DKK
+    real    :: CON,XMX,XMN,SI,DGMX,D,CR,RAN,HK,DK,DKK
     real    :: BX,AX,DDS,HTNEW,SCALE3,CORNEW,SNP,SNX,SNY,EDH,P,TERM
     real    :: REGYR,FNT,SCALE,SCALE2,CCF,AVHT,X,PCTRED,XRHGRO,XRDGRO
     real    :: CORTEM(32)
@@ -8960,23 +8864,16 @@ contains
   subroutine REGEM(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use SMDGF_MOD, only: SMDGF
+    use DUBSCR_MOD, only: DUBSCR
+    use CCFCAL_MOD, only: CCFCAL
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine DUBSCR(ISPC,D,H,CR,TPCT,TPCCF)
-         integer :: ISPC
-         real :: D,H,CR,TPCT,TPCCF
-       end subroutine DUBSCR
-       subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF)
-         integer :: ISPC
-         integer :: I
-         real :: HTGRTH
-         real :: CR
-         real :: TPCCF
-       end subroutine SMHTGF
-    end interface
 
 
     !  **REGENT** COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR SMALL
@@ -9041,7 +8938,7 @@ contains
     real    :: RDJ,PPCCF,XRHGRO,XRDGRO,CON,BH,BCCF,BBAL,XMX,XMN,AX,BX,D
     real    :: H1,H,BAL,BARK,SI,RSIMOD,POTHTG,TPCCF,XWT,CR,RAN,R
     real    :: AH,DELMAX,CORNEW,SNP,SNX,SNY,BHAB,BLH,EDH,AG1,TERM
-    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,D1,P,D2,BRATIO,B1,B2
+    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,D1,P,D2,B1,B2
     real    :: CW,C1,C2,BI,CI,PN,BACON,HSIGMA,REGYR,TEMBA,TEMCCF,TEMAHT
     real    :: SCALE,RELSI,HTGRR,HKK
     integer :: I,NTYR,IYR,NPER,ITOT,N,J,IS,K,NYR,IPCCF,KY
@@ -10407,22 +10304,15 @@ contains
   subroutine REGIE(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use DUBSCR_MOD, only: DUBSCR
+    use CCFCAL_MOD, only: CCFCAL
+    use FINDAG_MOD, only: FINDAG
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine DUBSCR(ISPC,D,H,BA,CR,TPCCF,AVH,TMAI)
-         integer :: ISPC
-         real :: D
-         real :: H
-         real :: BA
-         real :: CR
-         real :: TPCCF
-         real :: AVH
-         real :: TMAI
-       end subroutine DUBSCR
-    end interface
 
 
     !  **REGENT** COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR SMALL
@@ -10511,7 +10401,7 @@ contains
     real    :: RDJ,PPCCF,XRHGRO,XRDGRO,CON,BH,BCCF,BBAL,XMX,XMN,AX,BX,D
     real    :: H1,H,BAL,BARK,SI,RSIMOD,POTHTG,TPCCF,XWT,CR,RAN,R
     real    :: AH,DELMAX,CORNEW,SNP,SNX,SNY,BHAB,BLH,EDH,AG1,TERM
-    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,D1,P,D2,BRATIO,B1,B2
+    real    :: RSAB2,RSAB1,RSAB0,BAYR,CCFYR,D1,P,D2,B1,B2
     real    :: CW,C1,C2,BI,CI,PN,BACON,HSIGMA,REGYR,TEMBA,TEMCCF,TEMAHT
     real    :: SCALE,RELSI,SJ,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,D1F,D2F
     integer :: I,NTYR,IYR,NPER,ITOT,N,J,IS,K,NYR,IPCCF,KY
@@ -11849,19 +11739,14 @@ contains
   subroutine REGKT(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use DUBSCR_MOD, only: DUBSCR
+    use CCFCAL_MOD, only: CCFCAL
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine DUBSCR(ISPC,D,H,BA,CR)
-         integer :: ISPC
-         real :: D
-         real :: H
-         real :: BA
-         real :: CR
-       end subroutine DUBSCR
-    end interface
 
 
     !  **REGENT** COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR SMALL
@@ -11946,7 +11831,7 @@ contains
     real    :: HTHS2,HTCRS,HTCRS2,BBA,BCCF,RHCONS,BBALMH,XMX,XMN,D
     real    :: DUM1,HTPC1,PCCF1,TEMBA,TEMCCF,TEMAHT,SCALE,D1,P,D2,B1,B2
     real    :: CW,C1,C2,BI,CI,PN,BAYR,CCFYR,BBAL,BACON,HSIGMA,REGYR
-    real    :: BRATIO,SNP,SNX,SNY,BHAB,BLH,EDH,TERM
+    real    :: SNP,SNX,SNY,BHAB,BLH,EDH,TERM
     real    :: RSAB2,RSAB1,RSAB0
     integer :: I,NTYR,IYR,NPER,ITOT,N,J,IS,K,NYR,IPCCF,KY,ISPC
     integer :: I1,I2,I3,L,IREFI,KOUT,ISPEC,KK,IRHFOR
@@ -12843,6 +12728,8 @@ contains
   subroutine REGNC(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
     implicit none
 
     logical :: LCON
@@ -12889,7 +12776,7 @@ contains
     integer :: ISPEC,KK,KOUT,N,IREFI,I3,I2,I1,ISPC,I,IPCCF
     real    :: REGYR,CR,RAN,XRHGRO,XRDGRO,CON,XMX,XMN,BX,AX,XSITE
     real    :: D,H,XBA,RELHT,TPCCF,HTGR,XWT,HK,DK,BARK
-    real    :: BRATIO,CORNEW,SNP,TERM,DKK
+    real    :: CORNEW,SNP,TERM,DKK
     character(len=2) :: SPEC
     real    :: DGSM,XDWT,DGLT,LTHG,HTGR2
     real    :: DGMIN(12)
@@ -13278,22 +13165,13 @@ contains
   subroutine REGSN(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use HTCALC_MOD, only: HTCALC
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine HTCALC(N,ISPC,AGET,H,HTMAX,HTG1,JOSTND,DEBUG)
-         integer :: N
-         integer :: ISPC
-         real :: AGET
-         real :: H
-         real :: HTMAX
-         real :: HTG1
-         integer :: JOSTND
-         logical :: DEBUG
-       end subroutine HTCALC
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -13344,7 +13222,6 @@ contains
 
     !  FUNCTIONS
 
-    real    :: BRATIO
 
     !  INITIALIZATIONS
 
@@ -13809,23 +13686,14 @@ contains
   subroutine REGSO(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use FINDAG_MOD, only: FINDAG
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(MODE,ICYC,I,H,CR1,DTIME,HHT,JOSTND,DEBUG)
-         integer :: MODE
-         integer :: ICYC
-         integer :: I
-         real :: H
-         real :: CR1
-         real :: DTIME
-         real :: HHT
-         integer :: JOSTND
-         logical :: DEBUG
-       end subroutine SMHTGF
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -13877,7 +13745,7 @@ contains
     real    :: D,CR,RAN,H,BARK,VIGOR,RSIMOD,HITE1,HTGR,TEMT
     real    :: POTHTG,ZZRAN,XWT,BKPT,HK,BX,AX,DK,DKK,PPCCF,DDUM
     real    :: CRCODE,ALHT,TERM,P,EDH,H2,AG1,SCALE,SNY,SNX,SNP,CORNEW,HTNEW
-    real    :: DDS,DGSM,XDWT,DAT45,ALHK,TPCCF,HITE2,AG2,RELSI,BRATIO
+    real    :: DDS,DGSM,XDWT,DAT45,ALHK,TPCCF,HITE2,AG2,RELSI
     real    :: DGMX,SCALE2,SI,XMN,XMX,CON,FNT,CCF,AVHT,PCTRED,XRHGRO
     real    :: XRDGRO,SCALE3,X,HLESS4,DLESS3
     real    :: SITHT,SITAGE,AGMAX,HTMAX,HTMAX2,D2
@@ -14714,21 +14582,16 @@ contains
   subroutine REGTT(LCON)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use SMDGF_MOD, only: SMDGF
+    use CCFCAL_MOD, only: CCFCAL
+    use FINDAG_MOD, only: FINDAG
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(ISPC,I,HTGRTH,CR,TPCCF,LESTB,DEBUG)
-         integer :: ISPC
-         integer :: I
-         real :: HTGRTH
-         real :: CR
-         real :: TPCCF
-         logical :: LESTB
-         logical :: DEBUG
-       end subroutine SMHTGF
-    end interface
 
 
     !  **REGENT** COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR SMALL TREES.
@@ -14810,7 +14673,7 @@ contains
 
     real    :: AB(9),AG1,AG2,AH,AGMAX,AX
     real    :: B1,B2,BACON,BAJ,BAL,BANEXT(10),BARK,BAYR
-    real    :: BI,BRATIO,BKPT,BX
+    real    :: BI,BKPT,BX
     real    :: C1,C2,CCFYR,CI,CON,CORNEW,CORTEM(18),CR,CRCODE,CW
     real    :: D,D1,D1F,D2,D2F,DAT45,DDS,DELMAX
     real    :: DGMX,DIAM(18),DK,DKK,EDH,FNT,DGMAX(18)
@@ -16084,6 +15947,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use FINDAG_MOD, only: FINDAG
     implicit none
 
     logical :: LCON
@@ -16131,7 +15997,7 @@ contains
     real    :: DGMX,CR,RAN,TERM,EDH,SNY,SNX,SNP
     real    :: CORNEW,SCALE3,DDS,BARK,DKK,XWT,HTGR,HK,DK,H,H2
     real    :: RSIMOD,RELSI,D,XMN,XMX,XRDGRO,XRHGRO
-    real    :: CON,BRATIO,P,SCALE
+    real    :: CON,P,SCALE
     real    :: REGYR,CORTEM(24),CRCODE
     real    :: FNT,SCALE2,CCF,AVHT,X,PCTRED,SI,POTHTG,HITE1,AG2,HITE2,SJ
     real    :: VIGOR,ZZRAN,BKPT,BX,AX,HTNEW,HTMAX,HTMAX2
@@ -16840,24 +16706,13 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use BRATIO_MOD, only: BRATIO
+    use DGBND_MOD, only: DGBND
+    use SMHTGF_MOD, only: SMHTGF
     implicit none
 
     logical :: LCON
     ! Regional callees retain their native argument lists.
-    interface
-       subroutine SMHTGF(NSPC,D,CR,BA,BAL,SI,H,JOSTND,DEBUG,HTGR)
-         integer :: NSPC
-         real :: D
-         real :: CR
-         real :: BA
-         real :: BAL
-         real :: SI
-         real :: H
-         integer :: JOSTND
-         logical :: DEBUG
-         real :: HTGR
-       end subroutine SMHTGF
-    end interface
 
 
     !  THIS SUBROUTINE COMPUTES HEIGHT AND DIAMETER INCREMENTS FOR
@@ -16901,7 +16756,7 @@ contains
     integer :: ISPC,I1,I2,IPCCF,K,L,MSP,IHDW
     real    :: CORTEM(43)
     real    :: XMAX(43),XMIN(43),DIAM(43),AB(9)
-    real    :: REGYR,FNT,BRATIO,DGSM,DDS,HTNEW,SCALE3,CORNEW
+    real    :: REGYR,FNT,DGSM,DDS,HTNEW,SCALE3,CORNEW
     real    :: SNP,SNX,SNY,EDH,P,TERM,X,VIGOR,DGMX,BKPT,CCF,AVHT,PCTRED
     real    :: SCALE,SCALE2,XRHGRO,XRDGRO,CON,XMX,XMN,SI,D,CR,RAN,BAL,H
     real    :: BARK,HTGRR,HTGR,ZZRAN,XWT,HK,BX,AX,DK,DKK,XDWT
@@ -17685,18 +17540,13 @@ contains
   end subroutine REGWS
 
   subroutine NEBALM(ISPC,D,GMOD)
+    use BALMOD_MOD, only: BALMOD
     implicit none
 
     ! NE'S THREE-ARGUMENT BALMOD IS DISTINCT FROM CS/LS'S SIX-ARGUMENT
     ! FORM. THE LOCAL INTERFACE KEEPS THAT EXTERNAL CONTRACT EXPLICIT.
     integer :: ISPC
     real :: D,GMOD
-    interface
-       subroutine BALMOD(ISPC,D,GMOD)
-         integer :: ISPC
-         real :: D,GMOD
-       end subroutine BALMOD
-    end interface
 
     call BALMOD(ISPC,D,GMOD)
   end subroutine NEBALM

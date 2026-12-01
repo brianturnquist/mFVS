@@ -11,9 +11,11 @@ combined task. The original tasks in Phases 1 and 3–5 are complete. MOD06a
 tracks remaining build qualification. In Phase 6, MOD08 completed the ENTRY
 review and callback migration, MOD09 established the checked API
 boundaries, and MOD10 and MOD11 moved the leaf helpers and the input,
-expression, report and database procedures into modules. The next task is
-MOD12 + SP10. Phase 2 records the Stage A decisions, including retirement of
-the 24 separate builds.
+expression, report and database procedures into modules. MOD12 + SP10
+moved the equation families into per-variant modules behind dispatchers
+that each variant binds at load. The next task is SP11 + MOD14 (fire).
+Phase 2 records the Stage A decisions, including retirement of the 24
+separate builds.
 
 ## Objectives
 
@@ -210,6 +212,8 @@ reaches them.
 | Poisoned-storage runs (SP06 on), SP11 | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in `fire/ls/fmvinit.f90`; `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, best with SP11's fire batch or as its own change. |
 | SP05–SP07, SP15 | 53, 56, 63 | Undefined values that depend on memory layout. None reaches standard outputs, but debug output and direct NVEL checks can change. Repeat runs before calling a difference a regression. |
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
+| IE BFVOL's RXDIBS call (MOD12f) | 79 | IE's BFVOL declares RXDIBS's integer log count REAL. It stays on RXDIBS's legacy external until a separate model correction, with a deck for board-foot methods 3 and 4. |
+| CUTQFA's CLSSTK calls (MOD12a) | 78 | CUTQFA passes the integer `0` for CLSSTK's real lower height limit. It stays on CLSSTK's legacy external, listed as deferred, until a separate fix passes `0.`. |
 | ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
 | IEDiag deck (MOD11) | 76 | After the fatal FVS39, ALGEXP reads the closed keyword file; IEDiag's `fort.15` and `fort.16` record that. Fixing it changes those outputs, so make it a separate change. |
 | MOD11 (EVTACT), SP10/SP12 (ON's VARVOL), MOD14 (EXBM) | 74, 75, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. |
@@ -1355,7 +1359,7 @@ several native implementations against the same configuration.
   `fsql3_*` C calls remain implicit foreign calls for MOD19. Windows and
   Linux were not run (MOD06a).
 
-- [ ] **MOD12 + SP10 — Move the variant equation families into modules behind
+- [x] **MOD12 + SP10 — Move the variant equation families into modules behind
   per-family dispatchers.**
   Depends on SP02's batch order, SP04–SP07 and the relevant MOD08–MOD10
   batches. Covers the 72 colliding equation-family names (about 113k lines),
@@ -1375,6 +1379,177 @@ several native implementations against the same configuration.
   to the dispatcher is rejected by the compiler; unexercised branches remain
   explicit coverage gaps rather than being inferred safe from another
   variant's results.
+
+  *Dispatch decision, 30 November 2026.* A shared dispatcher that selects
+  among all implementations needs every implementation in every build. A
+  compile of each implementation file in every other variant's build
+  failed for 169 of the 371 files (3,751 of 8,030 pairs): native-length
+  species tables, BLKDAT assignments into smaller COMMON storage, and
+  variant-only includes and callees. That work belongs to SP14a/SP14. The
+  user chose dispatch bound per variant instead. Each family has one
+  dispatcher module, `dispatch/<host>_mod.f90`, with the original names and
+  checked interfaces; `dispatch/<host>_ext.f90` keeps the legacy externals. It calls through a procedure pointer that the
+  variant's `BINDIMPL_XX` (`<variant dir>/bindimpl_xx_mod.f90`) binds to its
+  own implementation. BLKINIT calls BINDIMPL_XX first, when base/blkinit.c
+  runs it at load, so every dispatcher is bound before any model code runs.
+  A dispatcher called while unbound stops through DISPATCH_UNBOUND
+  (`dispatch/dispatch_mod.f90`). Each build still links only its own
+  implementations, and bodies and storage are unchanged. SP15's per-default
+  initialization takes over the binding; BLKINIT itself stays per variant
+  until then. A metric twin is bound like any other implementation: BC and
+  ON bind the metric one.
+
+  Batches, expanded 30 November 2026, leaf-first over SP02's levels:
+  - **MOD12a**, level 0, one argument list: BADIST, BRATIO, CFTOPK,
+    CUTSTK with AUTSTK and CLSSTK, CWCALC, DBSFMPF, DGBND, DUNN with
+    GETDUNN, ECOCLS, FORKOD, FORMCL, GRINIT, MAICAL, NBOLT, R6CRWD, SMDGF and
+    SPCTRN (122 implementation files). Done.
+  - **MOD12b**, level 0, different argument lists: BALMOD, DBSSUMRY with
+    DBSSUMRY2, DUBSCR, FNDAG, HTCALC, LOGS, PVREF1, PVREF4, SICHG and VARMRT
+    (64 files). Done.
+  - **MOD12c**, level 1: BFVOL, CCFCAL, CFVOL, CROWN with CRCONS, FINDAG,
+    FVSSTD, HABTYP, MORTS with MORCON, and SUMOUT (95 files). Done.
+  - **MOD12d**, level 2: DBSSTANDIN, DISPLY, HTGF with HTCONS, SITSET and
+    SMHTGF (57 files). Done.
+  - **MOD12e**, level 3: INITRE and RCON (5 files). Done.
+  - **MOD12f**, the equation-family files without a name collision: 63
+    files moved whole by MOD10's method, including the per-variant CUBRDS
+    initializers and the BECSET, HTONT, VOLONT and FVSHANNBARE ENTRY groups,
+    plus the shared helper files `base/rxdibs.f90` and `vbase/dgfeqs.f90`
+    (DGFJUN, DGFCOA, DGFCOB and three more) that MOD10 left for MOD12. Done.
+
+  Not dispatched: 21 of SP02's 71 SP10 names. BLKINIT is the binding point
+  itself. VOLEQDEF, GETVARIANT, FIAVOLEQDEF and the thirteen R*_EQN names are
+  NVEL's: the U.S. variants link NVEL's `voleqdef.f90` and BC an older copy,
+  `volume/voleqdef.f90`, so they wait for SP12 to link NVEL into BC. NATCRS,
+  OCFVOL, OBFVOL and GETEQN are ENTRY points of ON's VARVOL, blocked by bug
+  75, and SP12 gives ON's 13-argument NATCRS its own name.
+  `check_equation_dispatch.py` lists them with their reasons as
+  `NOT_DISPATCHED`.
+
+  Result, 30 November 2026 (macOS arm64, GNU Fortran 15.2.0). The 50
+  dispatched names had 343 implementation files. Each became module
+  `NAME_TAG_MOD` in `<dir>/name_tag_mod.f90`, with the procedure and its
+  ENTRY points renamed to SP02's proposals (FORMCL's six NVEL clashes take
+  `FORMCL_FVS_XX`). Only the SUBROUTINE, FUNCTION, ENTRY and END lines
+  changed. BRATIO, the one function family, keeps its body's result
+  variable through `result(BRATIO)`. Three BC helpers that share a file
+  with a dispatched routine (CRNMD, LOCASE and V3HTG) keep their names. Each
+  keeps an external wrapper in the old file, and BC's DUBSCR imports CRNMD.
+  Modules whose units use implicit typing (ON's DGBND and DUNN, BC's
+  HABTYP, BC's Kozak LOG and MIN) have no module-level IMPLICIT NONE.
+  - 39 names have one argument list. Their dispatcher's `_ext.f90` file
+    keeps an external wrapper with the legacy name and argument types. It is
+    a separate file because gfortran lists a module's own `.mod` among the
+    prerequisites of a file that both defines and uses it. Make then drops
+    that edge as circular and rebuilt importers one run late; found by the
+    incremental check below.
+  - HABTYP's implementations differ only in KARD2's length (10, or 20 in
+    BC). Its dispatcher takes `character(len=*)` and calls whichever is
+    bound.
+  - Eleven names have different argument lists: BALMOD, DBSSUMRY, DUBSCR,
+    FNDAG, HTCALC, LOGS, PVREF1, PVREF4, SICHG, SMHTGF and VARMRT. Each is a
+    generic interface with one specific per argument list (for example
+    `DUBSCR_ARGS6`, `DUBSCR_ARGS8_BC`), and a variant binds only the
+    specific its implementation has. A single program cannot export one
+    name with several ABIs, so these eleven lose their legacy external
+    symbols. MOD09's API inventory lists no outside consumer of them.
+
+  Callers import the dispatchers: 102, 78, 41, 12 and 3 caller files in
+  MOD12a–e. The 24 local interface blocks that kept the native argument
+  lists apart (18 in `vbase/regent.f90`, two in `vbase/htgf_ls.f90`, and
+  one each in MORON, BC's and ON's VOLS, and BC's FMSVOL) gave way to the
+  generic interfaces. So did CWCALC's MOD09 boundary interface in
+  FVS_API_LINKS_MOD. Two comments that described the removed blocks were
+  reworded. HTGF_BC's local `real :: V3HTG` was removed so that its calls
+  use the module function. MOD12f's 65 modules have 88 importing caller
+  files. 21 calls in shared files (`vbase/cratet.f90`, `dgdriv.f90`,
+  `dgf.f90`, `morts_vbase_mod.f90` and `regent.f90`) stay on legacy
+  externals. They sit in branches guarded by the compile-time variant code,
+  and the helpers they call (BMTMRT, DGFASP, DGFCOA, HTONT, SEILTDG...) are
+  linked only by some of the file's variants, so an import would need their
+  modules in every build. They are listed as `LEFT_EXTERNAL` until SP14.
+
+  The checked interfaces rejected two calls, both present in original F77.
+  CUTQFA passes CLSSTK the integer `0` for its real lower height limit HL
+  (new **bug 78**; harmless, because both zeros have the same bits). IE's
+  BFVOL declares RXDIBS's integer log count REAL (new **bug 79**, on the
+  board-foot methods 3 and 4 that IE's default and decks never select).
+  Under rule 4 both callers stay on the legacy externals, listed as
+  `DEFERRED`.
+
+  Verification:
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `a30adfc4` for MOD12a and for MOD12b, each
+    on its own, restart files included. MOD12c and MOD12d were verified by
+    one run (both 24/24), as were MOD12e with the 63 MOD12f files, the two
+    helper files, and the final tree after the `_ext.f90` split. All 22
+    U.S. variants also match original F77, with BC and ON's documented
+    keyword-input differences.
+  - Under poisoned storage, IE, BC, NE, SN, WS and AK match corrected
+    and immediate (this exercises INITRE's poisoning hook in all three
+    INITRE modules). ON differs only by the 16 bytes of `ONRestart.stop`
+    and `ONLimitRestart.stop` that bug 73 explains, as since SP06.
+  - New `tests/parity/check_equation_dispatch.py` passes. It shows that
+    each implementation module holds its frozen `a30adfc4` units with only
+    the renamed lines, imports and removed declarations or interface blocks.
+    It checks that each dispatcher only forwards every dummy in order and
+    keeps its legacy external, that each variant's BINDIMPL binds exactly
+    the implementations its frozen manifest selected, and that the
+    manifests differ only by the moves. No other definition of a dispatched
+    name remains, and every other changed source holds only imports,
+    removed declarations and the reviewed edits. Its compiler probes
+    reject a call with one argument too many and a call with every argument
+    of the wrong type, through every dispatcher, generic and MOD12f module,
+    while the legacy externals accept both (268 probes in all). Binding a procedure with
+    another interface is rejected, and a dispatcher called unbound stops
+    with its message. Eight planted changes are all reported: an
+    implementation statement, a dispatcher's argument order, a binder
+    target, a caller statement, a foreign import, a wrapper's argument
+    order, a MOD12f body and a manifest line.
+  - Every variant's binding compiles: gfortran checks each implementation
+    against its dispatcher's abstract interface in all 24 builds. No build
+    shows a new argument-mismatch warning.
+  - The 15 inventory tests pass. The indexer now resolves generic
+    interfaces to their specifics, treats calls through a dispatcher's
+    pointer as a boundary, and reports BINDIMPL's bindings apart from
+    callbacks. A new test requires that the dispatched names are no longer
+    collision families, that the SP10 families left are exactly
+    `NOT_DISPATCHED`, and that every caller imports what it calls, except
+    `DEFERRED` and `LEFT_EXTERNAL`. The collision report falls from 207 to
+    157 names.
+  - All 24 libraries keep every symbol they exported at `a30adfc4`, with
+    its kind, except the eleven generic names, and add 201–219 module
+    symbols each.
+  - Make (IE): a no-op rebuild compiles nothing; an implementation-only
+    edit to HTGF_IE_MOD recompiles only it; an interface edit to BADIST_MOD
+    recompiles the module and exactly its three IE importers (its `_ext.f90`
+    file, the binder and `vbase/dgf.f90`). Make reports no circular module
+    dependency except DBSTABLES_MOD's, which predates this task.
+  - CMake 4.4.3 (MOD09's Darwin flags) builds IE, and its program
+    reproduces all 56 generated IE outputs of the Make program.
+  - `check_module_moves.py` now checks MOD10/MOD11 as committed in
+    `a30adfc4` (`--candidate`). It passes, with 224 probes, as do
+    `check_istfnb_pilot.py` (25/25), `check_rng_callbacks.py`,
+    `check_build_support.py`, `check_canadian_repairs.py` (14/14 FORMATs,
+    4/4 decks; three FORMAT lines moved), `check_nvel_parsing.py`,
+    `check_nvel_repairs.py`, `check_poison_storage.py` (INITRE's hook now
+    targets the INITRE modules), `check_focused_bugs.py` (its driver calls
+    DBSSUMRY through the generic; the metric module is rebuilt with
+    checks), `check_db_transactions.py`, `check_block_data_init.py` (24
+    variants), `check_snag_volumes.py` (the fixture binds its stub
+    providers and the real CFTOPK_IE), `check_stkval.py`,
+    `check_cwd_reuse.py`, `check_api_boundary.py` (IE, BC, ON), the
+    memory-table client, `test_corrected_reference.py` and
+    `test_suite_status.py`.
+
+  Coverage limits: no `intent` was added, so argument mutation is not
+  checked. The suite shows that each variant's bound implementations give
+  identical results where its decks reach them; it does not show that
+  every implementation is reached. Implementations shared by several
+  variants are exercised only in variants whose decks reach them, and no
+  result is inferred from another variant. The 19 `LEFT_EXTERNAL` calls and
+  CUTQFA's call stay unchecked. Windows and Linux were not run (MOD06a).
 
 - [ ] **SP11 + MOD14 (fire) — Fire per-variant families.**
   Apply the MOD12/SP10 pattern to 13 names in about 46k lines, including the
@@ -1418,7 +1593,10 @@ several native implementations against the same configuration.
   has a different contract from the U.S. twenty-one-argument NATCRS, so it
   cannot share a dispatcher: give it its own name and keep it reached only
   through the ON adapter added for bug 55. NVEL is linked into the single
-  program, but the BC/ON defaults never call it. Acceptance: the SP02 table
+  program, but the BC/ON defaults never call it. This also covers the SP10
+  names MOD12 + SP10 left: VOLEQDEF, GETVARIANT, FIAVOLEQDEF and the R*_EQN
+  routines, which BC takes from an older copy of NVEL's `voleqdef.f90`, and
+  ON's VARVOL entry points once bug 75 is fixed. Acceptance: the SP02 table
   has no open rows.
 
 - [ ] **MOD13 — Migrate core simulation orchestration.**

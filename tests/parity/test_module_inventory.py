@@ -5,6 +5,7 @@ import re
 import unittest
 
 from check_module_moves import BATCHES as MOVED_FILES, DEFERRED
+import check_equation_dispatch as dispatch
 from module_inventory import (ENTRY_REVIEWS, ROOT, build_index, collision_inventory, configuration_inventory,
                               entry_inventory, manifest_views)
 
@@ -55,10 +56,10 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertNotIn("MODEL", debug["declarations"])
 
     def test_statement_functions_and_entry_dummies_are_scoped(self) -> None:
-        logs = self.unit("ak/logs.f90", "LOGS")
+        logs = self.unit("ak/logs_ak_mod.f90", "LOGS_AK")
         self.assertIn("DIBAHI", {f["name"] for f in logs["statement_functions"]})
         self.assertTrue(any(c["name"] == "DIBAHI" and c["boundary"] == "statement-function" for c in logs["calls"]))
-        crown = self.unit("canada/bc/crown.f90", "CRNMD")
+        crown = self.unit("canada/bc/crown_bc_mod.f90", "CRNMD")
         self.assertFalse(any(c["name"] == "BB" for c in crown["calls"]))  # COMMON array
         stub = self.unit("base/exmist.f90", "EXMIST")
         self.assertEqual(sum(c["name"] == "CBUFF" for c in stub["calls"]), 2)
@@ -148,10 +149,13 @@ class ModuleInventoryChecks(unittest.TestCase):
         units = self.index["units"]
         for variant in sorted(manifest_views()):
             with self.subTest(variant=variant):
-                initializers = {u["name"] for u in units if former.match(u["name"]) and variant in u["variants"]}
+                initializers = {u["name"] for u in units if former.match(u["name"]) and variant in u["variants"]
+                                and u["kind"] != "module"}
                 dispatchers = [u for u in units if u["name"] == "BLKINIT" and variant in u["variants"]]
                 self.assertEqual(len(dispatchers), 1)
-                self.assertEqual({c["name"] for c in dispatchers[0]["calls"]}, initializers)
+                # MOD12 + SP10: BINDIMPL_XX binds the variant's equation implementations first.
+                self.assertEqual({c["name"] for c in dispatchers[0]["calls"]},
+                                 initializers | {f"BINDIMPL_{variant.upper()}"})
                 self.assertEqual(len(initializers), len({n.split("_")[0] for n in initializers}))
         for unit in units:
             if former.match(unit["name"]):
@@ -170,10 +174,11 @@ class ModuleInventoryChecks(unittest.TestCase):
             for dependency in family["depends_on"]:
                 self.assertTrue(families[dependency]["level"] < family["level"]
                                 or dependency in family["cycle"], (family["name"], dependency))
-        self.assertEqual(families["BALMOD"]["signature"], "argument count")
-        # NVEL already defines FORMCL_BM, so the FVS implementation needs the fallback.
-        proposed = {r["source"]: r["proposed"] for r in families["FORMCL"]["implementations"]}
-        self.assertEqual(proposed["bm/formcl.f90"], "FORMCL_FVS_BM")
+        self.assertEqual(families["NATCRS"]["signature"], "argument count")
+        # NVEL already defines FORMCL_BM, so the FVS implementation took the
+        # fallback name when MOD12 + SP10 moved it.
+        self.assertEqual(self.unit("bm/formcl_fvs_bm_mod.f90", "FORMCL_FVS_BM")["parent"].split(":")[-1],
+                         "FORMCL_FVS_BM_MOD")
 
     def test_entry_groups_have_owners_and_treatments(self) -> None:
         # MOD08: every ENTRY group has an owner batch and a treatment. None is
@@ -289,6 +294,57 @@ class ModuleInventoryChecks(unittest.TestCase):
             self.assertEqual(set(unit["external"]) & set(module_of), set(), unit["id"])
         deferred = sorted((source.split(":")[0], name) for source, name in missing)
         self.assertEqual(deferred, sorted(DEFERRED), missing)
+
+    def test_equation_families_are_dispatched_and_imported(self) -> None:
+        # MOD12 + SP10: every dispatched name is defined once, by its dispatcher
+        # (an external wrapper, or a generic with no external), so it is no
+        # longer a collision family; the SP10 families left are the deferred
+        # ones. Every caller of a dispatched name, or of a procedure MOD12f
+        # moved into a module, imports it, except the reviewed DEFERRED and
+        # LEFT_EXTERNAL calls.
+        dispatched = {n for names in dispatch.BATCHES.values() for n in names}
+        families = {f["name"]: f for f in self.collisions["families"]}
+        self.assertEqual(dispatched & set(families), set())
+        left = {n for n, f in families.items() if f["task"] == "SP10"}
+        self.assertEqual(left, set(dispatch.NOT_DISPATCHED))
+        by_id = {u["id"]: u for u in self.units}
+        module_of = {}
+        for unit in self.units:
+            if unit["source"].startswith("dispatch/") and unit["kind"] == "module":
+                for name in dispatched:
+                    if any(u["parent"] == unit["id"] and (u["name"] == name or u["name"].startswith(name + "_"))
+                           for u in self.units) or re.search(r"\binterface " + name + r"\b",
+                                                             " ".join(d["code"] for d in unit["interfaces"])):
+                        if (ROOT / unit["source"]).read_text().count(f"public :: ") and \
+                                re.search(r"public ::[^\n]*\b" + name + r"\b", (ROOT / unit["source"]).read_text()):
+                            module_of[name] = unit["name"]
+        self.assertEqual(set(module_of), dispatched)
+        homes = {}
+        for path in (p for files in dispatch.WHOLE_FILES.values() for p in files):
+            # The legacy file's first wrapper names the module it forwards to.
+            wrapper = next(u for u in self.units if u["source"] == path and u["parent"] is None)
+            module = re.match(r"use (\w+), only:", wrapper["uses"][0])[1].upper()
+            module_file = str(Path(path).parent / f"{module[:-4].lower()}_mod.f90")
+            for unit in self.units:
+                if unit["source"] == module_file and unit["parent"] and unit["parent"].endswith(f":{module}"):
+                    module_of[unit["name"]] = module
+                    homes[unit["name"]] = module_file
+                    module_of.update({e["name"]: module for e in unit["entries"]})
+                    homes.update({e["name"]: module_file for e in unit["entries"]})
+        missing = []
+        for unit in self.units:
+            if unit["source"].startswith("dispatch/") or unit["source"].startswith("volume/NVEL/"):
+                continue
+            uses = " ".join(x for h in unit["host_scopes"] for x in by_id[h]["uses"]).upper()
+            for call in unit["calls"]:
+                name = call["name"]
+                if name not in module_of or call["boundary"] or homes.get(name) == unit["source"]:
+                    continue
+                if unit["source"] == homes.get(name, "").replace("_mod.f90", ".f90"):
+                    continue    # the legacy wrapper itself
+                if not re.search(module_of[name] + r", ONLY:.*\b" + name + r"\b", uses):
+                    missing.append((unit["source"], name))
+        self.assertEqual(sorted(set(missing)), sorted(set(dispatch.DEFERRED) | dispatch.LEFT_EXTERNAL))
 
 
 if __name__ == "__main__":

@@ -2,27 +2,16 @@
 !   volume : fvsoldsec   !
 !========================!
 ! VOLUME $Id$
-
+! External compatibility wrapper for FVSOLDSEC_MOD's FVSOLDSEC (MOD12f). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
 subroutine FVSOLDSEC(ISPC,VN,D,H)
+  use FVSOLDSEC_MOD, only: FVSOLDSEC_CHECKED => FVSOLDSEC
   implicit none
-  ! Variables
   integer :: ISPC
-  real    :: H,D,VN
-  integer :: IDANUW
-
-  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-  IDANUW = ISPC
-
-  ! ENTRY SECGRO COMPUTES VOLUMES FOR SECOND GROWTH TREES
-  ! (D GE 4 AND H GE 18) UP TO (D LE 9 AND H LT 40)
-
-  VN = -5.577 + 1.9067 * ALOG(D) + 0.9416 * ALOG(H)
-  if (VN .le.0.0) go to 120
-  VN = EXP(VN)
-  go to 130
-  120 continue
-  VN = 0.0
-  130 continue
+  real :: VN
+  real :: D
+  real :: H
+  call FVSOLDSEC_CHECKED(ISPC,VN,D,H)
   return
-end
+end subroutine FVSOLDSEC

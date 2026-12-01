@@ -4,6 +4,9 @@
 ! Link with the selected real model objects. Each invocation isolates one
 ! repaired contract; the Python runner checks the resulting SQLite contents.
 program FOCUSED_BUG_CASES
+  ! DBSSUMRY has no legacy external since MOD12 + SP10 (its metric and U.S.
+  ! argument lists differ); the dispatcher's generic interface reaches it.
+  use DBSSUMRY_MOD, only: DBSSUMRY
   implicit none
   include 'PRGPRM.f90'
   include 'CONTRL.f90'

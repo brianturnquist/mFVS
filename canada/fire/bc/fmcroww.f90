@@ -4,6 +4,7 @@
 ! CANADA-FIRE-BC $Id$
 subroutine FMCROWW (SPI,D,H,ITRNC,IC,HP,SG,XV)
   use ALGSLP_MOD, only: ALGSLP
+  use CFVOL_MOD, only: CFVOL
   implicit none
 
   !     CALLED FROM: FMCROW

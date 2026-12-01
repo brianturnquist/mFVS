@@ -6,6 +6,7 @@ subroutine FMCBA (IYR,ISWTCH)
   use ALGSLP_MOD, only: ALGSLP
   use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
+  use DUNN_MOD, only: GETDUNN
   implicit none
 
   !     SINGLE-STAND VERSION

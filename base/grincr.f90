@@ -7,6 +7,10 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
   use EVMON_MOD, only: EVMON
   use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode, fvsStopPoint
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
+  use HABTYP_MOD, only: HABTYP
+  use MORTS_MOD, only: MORTS
+  use HTGF_MOD, only: HTGF
+  use RCON_MOD, only: RCON
   implicit none
 
   !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.

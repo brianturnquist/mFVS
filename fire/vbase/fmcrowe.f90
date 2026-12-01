@@ -3,6 +3,7 @@
 !==========================!
 ! FIRE-VBASE $Id$
 subroutine FMCROWE (SPILS,SPIYV,D,H,IC,SG,XV)
+  use BRATIO_MOD, only: BRATIO
   implicit none
 
   !     CALLED FROM: FMCROW
@@ -136,7 +137,7 @@ subroutine FMCROWE (SPILS,SPIYV,D,H,IC,SG,XV)
   real    :: C,ANGLE,XNEG1
   real    :: TTOPW,FOL,DBRK(0:3),TOTABV,BARK,WOOD,BRANCH
   real    :: P1,P2,P3,TEMP,F1,F2,F3,F4,HTF,TEMPHT,MYPI,UMBTW(4)
-  real    :: LILPCE,DIB,DOBF,HTLP,TEMPD,BRATIO,VT,VT1,VT2
+  real    :: LILPCE,DIB,DOBF,HTLP,TEMPD,VT,VT1,VT2
   real    :: DX,HX
   logical :: DEBUG,LMERCH
 

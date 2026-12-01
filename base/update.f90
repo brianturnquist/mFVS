@@ -5,6 +5,7 @@
 subroutine UPDATE
   use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP
+  use BRATIO_MOD, only: BRATIO
   implicit none
 
   !  UPDATE:
@@ -23,7 +24,7 @@ subroutine UPDATE
 
   ! Variables
   logical :: DEBUG
-  real    :: SPCMO(MAXSP,3),WKI,BRATIO
+  real    :: SPCMO(MAXSP,3),WKI
   integer :: I,IS,I1,I2,J,IM
 
   ! Check whether debugging is enabled

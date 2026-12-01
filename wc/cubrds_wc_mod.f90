@@ -1,0 +1,65 @@
+!=========================================!
+!   Initialize volume equation defaults   !
+!=========================================!
+! WC $Id$
+! Checked home of CUBRDS_WC (MOD12f). Internal callers import it from this
+! module, so the compiler checks their arguments; wc/cubrds.f90 keeps the
+! legacy external procedure.
+module CUBRDS_WC_MOD
+  implicit none
+  private
+  public :: CUBRDS_WC
+
+contains
+
+  subroutine CUBRDS_WC
+    !  FORMERLY BLOCK DATA CUBRDS (SP07): ITS DATA STATEMENTS ARE NOW
+    !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+    implicit none
+
+    !  DEFAULT PARAMETERS FOR THE CUBIC AND BOARD FOOT VOLUME EQUATIONS.
+
+    ! Common blocks
+    include 'PRGPRM.f90'
+    include 'VOLSTD.f90'
+
+    !  COEFFICIENTS FOR CUBIC FOOT VOLUME FOR TREES THAT ARE SMALLER THAN
+    !  THE TRANSITION SIZE
+
+    CFVEQS(:,1:MAXSP_NATIVE) = 0.0
+
+    !  COEFFICIENTS FOR CUBIC FOOT VOLUME FOR TREES THAT ARE LARGER THAN
+    !  THE TRANSITION SIZE
+
+    CFVEQL(:,1:MAXSP_NATIVE) = 0.0
+
+    !  FLAG IDENTIFYING THE SIZE TRANSITION VARIABLE; 0=D, 1=D2H
+
+    ICTRAN(1:MAXSP_NATIVE) = 0
+
+    !  TRANSITION SIZE.  TREES OF LARGER SIZE (D OR D2H) WILL COEFFICIENTS
+    !  FOR LARGER SIZE TREES.
+
+    CTRAN(1:MAXSP_NATIVE) = 0.0
+
+    !  COEFFICIENTS FOR BOARD FOOT VOLUME FOR TREES THAT ARE SMALLER THAN
+    !  THE TRANSITION SIZE
+
+    BFVEQS(:,1:MAXSP_NATIVE) = 0.0
+
+    !  COEFFICIENTS FOR BOARD FOOT VOLUME FOR TREES THAT ARE LARGER THAN
+    !  THE TRANSITION SIZE
+
+    BFVEQL(:,1:MAXSP_NATIVE) = 0.0
+
+    !  FLAG IDENTIFYING THE SIZE TRANSITION VARIABLE; 0=D, 1=D2H
+
+    IBTRAN(1:MAXSP_NATIVE) = 0
+
+    !  TRANSITION SIZE.  TREES OF LARGER SIZE (D OR D2H) WILL USE COEFFICIENTS
+    !  FOR LARGER SIZE TREES.
+
+    BTRAN(1:MAXSP_NATIVE) = 0.0
+  end subroutine CUBRDS_WC
+
+end module CUBRDS_WC_MOD

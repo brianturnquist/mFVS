@@ -3,6 +3,7 @@
 !=================================!
 ! AK $Id$
 subroutine ESXCSH (TIME2,II,HHT,JOSTND,DEBUG)
+  use HTCALC_MOD, only: HTCALC
   implicit none
 
   !     SUBROUTINE TO ASSIGN HEIGHTS TO EXCESS TREES

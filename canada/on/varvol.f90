@@ -3,6 +3,9 @@
 !========================!
 ! CANADA-ON $Id$
 RECURSIVE subroutine VARVOL
+  use BRATIO_MOD, only: BRATIO
+  use GVRVOL_MOD, only: GVRVOL
+  use VOLONT_MOD, only: HONER, MOWRASKI, ZAKHT, ZAKVOL
   implicit none
 
   !  THIS SUBROUTINE CALLS THE APPROPRIATE VOLUME CALCULATION ROUTINE
@@ -41,7 +44,7 @@ RECURSIVE subroutine VARVOL
   character(len=1) :: HTTYP
   character(len=2) :: PROD
   integer :: I1,I01,I,ISPC,IERR,IT,ITRNC,TLOGS
-  real    :: BRATIO,TDIBC,TDIBB,SAWBF,SAWCU,X01,TOTCU
+  real    :: TDIBC,TDIBB,SAWBF,SAWCU,X01,TOTCU
   real    :: VM,VN,BBFV,H,D,BARK,VMAX,X02,X03
   real    :: VM2,ZHT
   real    :: OVM,OVN,NUMLOGP,NUMLOGS

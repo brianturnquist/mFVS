@@ -10,6 +10,7 @@ subroutine ESTAB (KDT)
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use BACHLO_MOD, only: BACHLO
   use ESRANN_MOD, only: ESRANN, ESRNSD
+  use CWCALC_MOD, only: CWCALC
   implicit none
 
   ! AK estab.f

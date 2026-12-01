@@ -3,6 +3,7 @@
 !==========================================!
 ! AK $Id$
 subroutine ESADVH (I,HHT,DELAY,GENTIM,TRAGE,JOSTND,DEBUG)
+  use HTCALC_MOD, only: HTCALC
   implicit none
 
   !     CALCULATES HEIGHTS OF ADVANCE TREES CREATED BY THE

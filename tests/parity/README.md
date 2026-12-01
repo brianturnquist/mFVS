@@ -248,8 +248,10 @@ MOD10 and MOD11 moved whole source files into modules: `dir/name.f90`'s
 procedures, ENTRY points and internal procedures now live in module
 `NAME_MOD` in `dir/name_mod.f90`, the legacy file holds one external wrapper
 per procedure or ENTRY, and every caller imports what it uses. The check
-compares every changed Fortran source with the commit before MOD10
-(`--frozen`, default `d61b2400`). A module must hold the frozen units
+compares every Fortran source changed by the commit that completed MOD10
+and MOD11 (`--candidate`, default `a30adfc4`) with the commit before MOD10
+(`--frozen`, default `d61b2400`); later changes are checked by their own
+tasks' tools, such as `check_equation_dispatch.py` below. A module must hold the frozen units
 indented by two columns, with a bare `end` completed as `end subroutine
 NAME` or `end function NAME`. Any other source may differ only by inserted
 `use X_MOD, only: ...` lines naming migrated procedures and by declaration
@@ -282,6 +284,49 @@ reads its trees from `FVS_Data.db`, because tree-file input would show bug
 F77 that the restart and tree-file allowance does not cover. Its `fort.15` and
 `fort.16` outputs are bug 76 in [FOUND_BUGS.md](../../FOUND_BUGS.md); the
 references produce them too.
+
+## Equation dispatchers (MOD12 + SP10)
+
+```sh
+python3 -B tests/parity/check_equation_dispatch.py
+python3 -B tests/parity/check_equation_dispatch.py --build-tree /path/to/built/tree --batch MOD12b
+```
+
+MOD12 + SP10 moved each implementation of a colliding equation family into
+module `NAME_TAG_MOD` (`dir/name_tag_mod.f90`), with the procedure and its
+ENTRY points renamed to SP02's `NAME_TAG`. Callers reach it through the
+family's dispatcher `HOST_MOD` (`dispatch/host_mod.f90`), which calls the
+implementation that the variant's `BINDIMPL_XX` bound at load;
+`dispatch/host_ext.f90` keeps the legacy externals. MOD12f moved the
+equation files without a collision whole, by MOD10's method. The check
+compares the working tree with the commit before MOD12 (`--frozen`, default
+`a30adfc4`). An implementation module must hold the frozen units indented
+by two columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and
+END lines (a renamed function keeps its result variable through `result`).
+Other changes allowed there are imports and removed declarations or
+interface blocks of moved names. A dispatcher may only forward every dummy,
+in order, to its bound pointer, and its external wrappers must keep the
+frozen names, arguments and types. Each variant's binder must bind exactly
+the implementations its frozen manifest selected. The manifests may differ
+only by the moves, no other definition of a dispatched name may remain,
+and every other changed source may hold only imports, removed declarations
+and the edits listed in `REVIEWED`. `NOT_DISPATCHED`, `DEFERRED` (bugs 78
+and 79) and `LEFT_EXTERNAL` record the names and calls left out, with their
+reasons; the inventory test requires every other caller to import what it
+calls.
+
+The compiler controls use the `.mod` files of a built tree (IE is built in a
+temporary copy unless `--build-tree` names one). For every dispatched name,
+generic or not, and every MOD12f procedure, a call with one argument too
+many and a call with every argument of the wrong type must be rejected
+through the module, while names with a legacy external still accept both.
+Binding a procedure with another interface must be rejected, and a
+dispatcher called before anything is bound must stop with its message.
+`--root` reads the tree from a copy, which also checks the copy's own
+changed files; planted changes to an implementation statement, a
+dispatcher's argument order, a binder target, a caller statement, an
+import of a name the module does not own, a wrapper's argument order, a
+MOD12f body and a manifest line are all reported.
 
 ## Poisoned storage (SP03)
 

@@ -1,7 +1,45 @@
 !=====================================!
 !   Canadian snag-volume regressions   !
 !=====================================!
+! Since MOD12 + SP10, FMSVOL reaches CFVOL, CFTOPK and BRATIO through their
+! dispatchers. The program binds the two stub providers below and the real
+! CFTOPK_IE before any case runs, as each variant's BINDIMPL does at load.
+module SNAG_STUBS
+  implicit none
+  private
+  public :: STUB_CFVOL, STUB_BRATIO
+
+contains
+
+  subroutine STUB_CFVOL(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,CTKFLG)
+    implicit none
+    include 'PRGPRM.f90'
+    integer :: ISPC,ITHT
+    real :: D,H,D2H,VN,VM,VMAX,BARK
+    logical :: TKILL,LCONE,CTKFLG
+    VN = 40.0
+    VM = 30.0
+    VMAX = VN
+    if (VARIANTCD.eq.'BC') VMAX = 0.0
+    CTKFLG = .true.
+  end subroutine STUB_CFVOL
+
+  function STUB_BRATIO(ISPC,D,H)
+    implicit none
+    integer :: ISPC
+    real :: D,H
+    real :: STUB_BRATIO
+    STUB_BRATIO = 0.9
+  end function STUB_BRATIO
+
+end module SNAG_STUBS
+
 program SNAG_VOLUME_CASES
+  use SNAG_STUBS, only: STUB_CFVOL, STUB_BRATIO
+  use BRATIO_MOD, only: BRATIO_BIND
+  use CFVOL_MOD, only: CFVOL_BIND
+  use CFTOPK_MOD, only: CFTOPK_BIND
+  use CFTOPK_IE_MOD, only: CFTOPK_IE
   implicit none
   include 'PRGPRM.f90'
   include 'FMPARM.f90'
@@ -13,6 +51,9 @@ program SNAG_VOLUME_CASES
   real :: D,H,XHT,VOL,TCF,MCF,SCF,VMAX,BARK,EXPECTED
   logical :: LCONE
 
+  call BRATIO_BIND(STUB_BRATIO)
+  call CFVOL_BIND(STUB_CFVOL)
+  call CFTOPK_BIND(CFTOPK_IE)
   VARACD = VARIANTCD
   ICYC = 0
   JOSTND = 6
@@ -79,19 +120,6 @@ program SNAG_VOLUME_CASES
   write(*,*) 'PASS snag volumes ',VARACD,': ',NCASE,' exact entry/height/merchant cases'
 end program SNAG_VOLUME_CASES
 
-subroutine CFVOL(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,CTKFLG)
-  implicit none
-  include 'PRGPRM.f90'
-  integer :: ISPC,ITHT
-  real :: D,H,D2H,VN,VM,VMAX,BARK
-  logical :: TKILL,LCONE,CTKFLG
-  VN = 40.0
-  VM = 30.0
-  VMAX = VN
-  if (VARIANTCD.eq.'BC') VMAX = 0.0
-  CTKFLG = .true.
-end subroutine CFVOL
-
 subroutine OCFVOL(VN,VM,ISPC,D,H,TKILL,BARK,ITHT,VMAX,LCONE,CTKFLG,IT)
   implicit none
   integer :: ISPC,ITHT,IT
@@ -102,13 +130,6 @@ subroutine OCFVOL(VN,VM,ISPC,D,H,TKILL,BARK,ITHT,VMAX,LCONE,CTKFLG,IT)
   VMAX = VN
   CTKFLG = .true.
 end subroutine OCFVOL
-
-real function BRATIO(ISPC,D,H)
-  implicit none
-  integer :: ISPC
-  real :: D,H
-  BRATIO = 0.9
-end function BRATIO
 
 subroutine DBCHK(DEBUG,NAME,NCHAR,CYCLE)
   implicit none

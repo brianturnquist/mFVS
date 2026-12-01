@@ -5,6 +5,8 @@
 subroutine DENSE
   use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
+  use BRATIO_MOD, only: BRATIO
+  use CCFCAL_MOD, only: CCFCAL
   implicit none
 
   !   THIS SUBROUTINE CALCULATES THE AVERAGE HEIGHT OF THE STAND,
@@ -28,7 +30,7 @@ subroutine DENSE
   ! Variables
   integer :: I,IS,IP,ISPC,I1,I2,I3,II
   real    :: SSUMN,TEMP1,TEMP2,RAT,TOTAL,CCFT,CW,BATREE,DP,P,BAT,RELDT
-  real    :: TSUMD2,R,BRATIO,D,G,SN,BAGR
+  real    :: TSUMD2,R,D,G,SN,BAGR
   real    :: SUMDR0
   real :: TARG
   logical :: LREDO

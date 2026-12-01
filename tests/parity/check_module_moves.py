@@ -26,14 +26,20 @@ only callers of a moved name without an import.
 So no executable statement, FORMAT, DATA, COMMON or SAVE line can change
 unnoticed, whether or not a test deck reaches it.
 
+The changed sources are those of the commit that completed MOD10 and MOD11
+(--candidate, default MOD11_DONE). Later work, such as MOD12 + SP10's
+dispatchers and imports, is checked against that commit by its own checker
+(check_equation_dispatch.py).
+
 Compiler controls then use the .mod files of a built tree: for every migrated
 procedure, a call with one argument too many and a call of the right length
 whose every argument has the wrong type must be rejected through the module,
 while both still compile against the legacy external. --build-tree reuses a
 tree built with `make FVSxx.setup`; otherwise the needed variants are built in a
 temporary copy of the working tree. --batch limits the check to named batches.
---root reads the changed sources from a copy of the working tree instead, which
-is how planted changes are shown to be reported.
+--root reads the changed sources from a directory instead (for example a
+worktree of the candidate with a planted change), which is how planted changes
+are shown to be reported.
 """
 
 from __future__ import annotations
@@ -55,6 +61,8 @@ from prepare_builds import copy_working_tree  # noqa: E402
 
 # Last commit before MOD10; its sources are the oracle for every batch below.
 PRE_MOD10 = "d61b24000a043ef98345a4fbe5db7952621e3e06"
+# The commit that completed MOD10 and MOD11; its sources are what is checked.
+MOD11_DONE = "a30adfc43070934f043e0110d075628b4fdcf1eb"
 
 # Legacy files moved by each batch. Each `dir/name.f90` gained `dir/name_mod.f90`.
 BATCHES = {
@@ -310,6 +318,13 @@ def only_names(line: str, names: set[str]) -> bool:
     return bool(body.strip()) and all(n.strip().upper() in names for n in body.split(","))
 
 
+def candidate(path: str) -> list[str]:
+    """A changed source as the candidate commit (or the --root directory) has it."""
+    if ARGS.root is not None:
+        return (ARGS.root / path).read_text(encoding="latin1").splitlines()
+    return git("show", f"{ARGS.candidate}:{path}").splitlines()
+
+
 def check_edits(path: str, old: list[str], new: list[str], modules: dict[str, dict],
                 ends: set[tuple[str, str]] = frozenset()) -> list[str]:
     """Differences other than imports, removed declarations and completed ENDs."""
@@ -362,7 +377,7 @@ def check_module_file(info: dict, modules: dict[str, dict]) -> list[str]:
     """The module holds the frozen units, indented, under the expected header."""
     path, legacy = info["module_file"], info["legacy"]
     module = Path(legacy).stem.upper() + "_MOD"
-    text = (ARGS.root / path).read_text(encoding="latin1").splitlines()
+    text = candidate(path)
     frozen = git("show", f"{ARGS.frozen}:{legacy}").splitlines()
     first = units(frozen)[0]["start"]
     try:
@@ -402,7 +417,7 @@ def check_wrappers(info: dict) -> list[str]:
     legacy = info["legacy"]
     module = Path(legacy).stem.upper() + "_MOD"
     frozen = git("show", f"{ARGS.frozen}:{legacy}").splitlines()
-    new = (ARGS.root / legacy).read_text(encoding="latin1").splitlines()
+    new = candidate(legacy)
     expected = {}
     for unit in units(frozen):
         types = dummy_types(frozen, unit)
@@ -525,7 +540,9 @@ def main() -> int:
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES), default=sorted(BATCHES))
     parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSxx.setup")
     parser.add_argument("--static-only", action="store_true", help="Skip the compiler controls")
-    parser.add_argument("--root", type=Path, default=ROOT,
+    parser.add_argument("--candidate", default=MOD11_DONE,
+                        help="Commit whose sources are checked (default MOD11_DONE)")
+    parser.add_argument("--root", type=Path, default=None,
                         help="Read the working tree's changed sources from this copy")
     ARGS = parser.parse_args()
 
@@ -538,8 +555,8 @@ def main() -> int:
     for info in selected.values():
         problems += check_module_file(info, every)
         problems += check_wrappers(info)
-    changed = [line.split("\t") for line in git("diff", "--name-status", ARGS.frozen, "--", "*.f90").splitlines()]
-    changed += [["A", p] for p in git("ls-files", "--others", "--exclude-standard", "--", "*.f90").split()]
+    changed = [line.split("\t") for line in
+               git("diff", "--name-status", ARGS.frozen, ARGS.candidate, "--", "*.f90").splitlines()]
     others = 0
     for status, path, *_ in changed:
         if path in moved_paths or path.startswith("tests/"):
@@ -549,11 +566,11 @@ def main() -> int:
             continue
         others += 1
         old = git("show", f"{ARGS.frozen}:{path}").splitlines()
-        new = (ARGS.root / path).read_text(encoding="latin1").splitlines()
+        new = candidate(path)
         problems += check_edits(path, old, new, every)
     for path, left in REVIEWED.items():
         old = git("show", f"{ARGS.frozen}:{path}").splitlines()
-        new = (ARGS.root / path).read_text(encoding="latin1").splitlines()
+        new = candidate(path)
         missing = [pair for pair in left if (pair[0] is not None and pair[0] not in old)
                    or (pair[1] is not None and pair[1] not in new)]
         problems += [f"{path}: reviewed edit {pair} not present" for pair in missing]

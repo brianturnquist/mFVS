@@ -2,16 +2,13 @@
 !   canada/bc : natcrz   !
 !========================!
 ! CANADA-BC $Id$
-subroutine NATCRZ (IWHO)
+! External compatibility wrapper for NATCRZ_MOD's NATCRZ (MOD12f). It keeps
+! the legacy external symbol and argument types for any caller not using the
+! module.
+subroutine NATCRZ(IWHO)
+  use NATCRZ_MOD, only: NATCRZ_CHECKED => NATCRZ
   implicit none
-
-  !     CREATE A FILE FOR PROCESSING THROUGH THE NATIONAL CRUISE SYSTEM
-  !     VOLUME ROUTINE
-
-  !     IWHO=1 IF CALLED FROM MAIN, IWHO=2 IF CALLED FROM CUTS
-  !     **THIS VERSION IS A STUB: NATCRZ NOTE USED IN BC**
-
-  ! Variables
   integer :: IWHO
+  call NATCRZ_CHECKED(IWHO)
   return
-end
+end subroutine NATCRZ

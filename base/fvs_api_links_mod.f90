@@ -7,7 +7,7 @@ module FVS_API_LINKS_MOD
   private
 
   public :: FVS, fvsGetICCode, FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD
-  public :: CWCALC, MISPUTZ, SPESRT, OPADD, OPINCR
+  public :: MISPUTZ, SPESRT, OPADD, OPINCR
 
   !     These routines still belong to the simulator families that define
   !     them. Declare their existing external contracts here for the API
@@ -40,11 +40,6 @@ module FVS_API_LINKS_MOD
 
     subroutine PUTSTD
     end subroutine PUTSTD
-
-    subroutine CWCALC(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)
-      integer :: ISPC,IICR,IWHO,JOSTND
-      real    :: P,D,H,CR,CW
-    end subroutine CWCALC
 
     subroutine MISPUTZ(ITREE,IDMR)
       integer :: ITREE,IDMR

@@ -1,0 +1,120 @@
+!=================!
+!   ca : varmrt   !
+!=================!
+! CA $Id$
+! CA, OC implementation of VARMRT (MOD12 + SP10), renamed VARMRT_CA. Each of
+! these variants' BINDIMPL routine binds it to the dispatcher in
+! dispatch/varmrt_mod.f90 when the program is loaded; callers use the
+! dispatcher. The bodies are unchanged.
+module VARMRT_CA_MOD
+  implicit none
+  private
+  public :: VARMRT_CA
+
+contains
+
+  subroutine VARMRT_CA(TOKILL,DEBUG,SUMKIL)
+    implicit none
+
+    ! SUBROUTINE TO DISTRIBUTE MORTALITY ACCORDING TO PERCENTILE AND
+    ! SPECIES TOLERANCE.
+
+    ! Common blocks
+    include 'PRGPRM.f90'
+    include 'ARRAYS.f90'
+    include 'CONTRL.f90'
+    include 'OUTCOM.f90'
+    include 'PLOT.f90'
+    include 'COEFFS.f90'
+    include 'ESTREE.f90'
+    include 'MULTCM.f90'
+    include 'PDEN.f90'
+
+    ! Variables
+    real    :: VARADJ(MAXSP),TEMWK2(MAXTRE),EFFTR(MAXTRE)
+    real    :: SUMKIL,TOKILL,PEFF
+    integer :: I,JPASS
+    integer :: JSPC,IG
+    real    :: TEMKIL,PASS1
+    logical :: DEBUG
+
+    ! SPECIES ORDER IN CA VARIANT:
+    !  1=PC  2=IC  3=RC  4=WF  5=RF  6=SH  7=DF  8=WH  9=MH 10=WB
+    ! 11=KP 12=LP 13=CP 14=LM 15=JP 16=SP 17=WP 18=PP 19=MP 20=GP
+    ! 21=JU 22=BR 23=GS 24=PY 25=OS 26=LO 27=CY 28=BL 29=EO 30=WO
+    ! 31=BO 32=VO 33=IO 34=BM 35=BU 36=RA 37=MA 38=GC 39=DG 40=FL
+    ! 41=WN 42=TO 43=SY 44=AS 45=CW 46=WI 47=CN 48=CL 49=OH 50=RW
+
+    data VARADJ(1:MAXSP_NATIVE)/&
+         &0.60, 0.60, 0.60, 0.55, 0.50, 0.50, 0.65, 0.65, 0.75, 0.90,&
+         &0.90, 0.90, 1.10, 0.90, 0.85, 0.70, 0.75, 0.85, 0.85, 1.10,&
+         &1.10, 0.65, 0.80, 0.55, 0.65, 1.00, 1.00, 1.00, 1.00, 1.00,&
+         &1.00, 1.00, 1.00, 0.80, 0.80, 1.00, 0.80, 0.80, 0.80, 0.80,&
+         &0.80, 0.55, 0.80, 0.80, 0.80, 1.00, 1.00, 1.00, 1.00, 0.80/
+
+    ! ADJUST = FINAL SCALAR ADJUSTMENT NEEDED TO SCALE MORTALITY VALUES
+    !          TO ACHIEVE THE DESIRED MORTALITY LEVEL
+    !  SHORT = TPA SHORT OF REACHING THE DESIRED MORTALITY LEVEL (DUE TO
+    !          ALL THE TREE'S PROB BEING ATTRIBUTED TO MORTALITY BEFORE THE
+    !          DESIRED STAND LEVEL MORTALITY LEVEL IS REACHED)
+    ! TOKILL = NUMBER OF TREES TO KILL THIS CYCLE
+    ! SUMKIL = RUNNING TOTAL OF NUMBER OF TREES KILLED SO FAR
+    !  PASS1 = NUMBER OF TREES KILLED IN ONE PASS THROUGH THE TREELIST
+    !          WITH THE SPECIFIED TREE LEVEL MORTALITY EFFICIENCIES
+    ! VARADJ = TREE SHADE TOLERANCE (1.0 = MOST INTOLERANT)
+    !  JPASS = VARIABLE TO TRACK THE NUMBER OF PASSES THROUGH THE LOGIC
+    ! TPALFT = DIFFERENCE BETWEEN INITIAL TPA AND MORTALITY TPA
+
+    if (DEBUG)write(JOSTND,20)ICYC,TOKILL
+    20 format('0ENTERING VARMRT CYCLE =',I3,' DENSITY RELATED TOKILL = ',&
+         &F6.1)
+
+    ! DETERMINE TOTAL NUMBER OF TREES TO KILL IF BACKGROUND MORTALITY
+    ! IS STILL IN EFFECT.
+
+    if (TOKILL .eq.0.0) then
+       do I = 1,ITRN
+          TOKILL = TOKILL+WK2(I)
+       end do
+       if (DEBUG)write(JOSTND,*)' BACKGROUND TOKILL = ',TOKILL
+    end if
+
+    ! INITIALIZE SCALARS AND ARRAYS.
+
+    TEMKIL = TOKILL
+    JPASS = 0
+    PASS1 = 0.
+    SUMKIL = 0.
+    do I = 1,ITRN
+       WK2(I) = 0.
+       TEMWK2(I) = 0.
+       EFFTR(I) = 0.
+    end do
+
+    ! PASS THROUGH THE TREELIST AND LOAD MORTALITY EFFICIENCY VALUES FOR
+    ! EACH TREE RECORD.
+    ! CALCULATE HOW MANY TPA WILL BE KILLED IN ONE PASS THROUGH THE TREELIST
+    ! WITH EFFICIENCY VALUES SET AT THIS LEVEL.
+
+    do I = 1,ITRN
+       JSPC = ISP(I)
+       PEFF = 0.84525 - 0.01074*PCT(I) + 0.0000002*PCT(I)**3.0
+       if (PEFF .gt.1.0) PEFF = 1.0
+       if (PEFF .lt.0.01) PEFF = 0.01
+       EFFTR(I) = PEFF * VARADJ(JSPC) * 0.1
+       PASS1 = PASS1 + PROB(I)*EFFTR(I)
+    end do
+    if (DEBUG)write(JOSTND,30)ITRN,(EFFTR(IG),IG = 1,ITRN)
+    30 format(' MORTALITY EFFICIENCY VALUES, ITRN = ',I7,&
+         &(/10F10.5))
+    if (DEBUG)write(JOSTND,*)' TREES KILLED IN ONE PASS = ',PASS1
+
+    !  CALCULATE THE APPROXIMATE NUMBER OF PASSES NEEDED TO ACHIEVE THE
+    !  DESIRED MORTALITY.
+
+    call MORTALLOC(TOKILL,DEBUG,SUMKIL,PASS1,TEMKIL,JPASS,EFFTR,TEMWK2)
+
+    return
+  end subroutine VARMRT_CA
+
+end module VARMRT_CA_MOD

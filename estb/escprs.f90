@@ -6,6 +6,7 @@ subroutine ESCPRS (ITRGT,DEBUG)
   use PCTILE_MOD, only: PCTILE
   use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXSP
+  use FINDAG_MOD, only: FINDAG
   implicit none
 
   ! Common blocks

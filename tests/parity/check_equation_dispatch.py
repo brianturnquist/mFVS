@@ -1,0 +1,985 @@
+"""Check MOD12 + SP10: equation families behind per-variant dispatchers.
+
+Each MOD12 + SP10 batch moved every implementation of some colliding
+equation families into its own module and put one dispatcher per family in
+dispatch/. For an implementation file `dir/name.f90` that defined NAME (and
+perhaps ENTRY points), module NAME_TAG_MOD in `dir/name_tag_mod.f90` now holds
+its units, with NAME renamed NAME_TAG and each ENTRY E renamed E_TAG (TAG is
+SP02's proposed suffix). Module `HOST_MOD` in `dispatch/host_mod.f90` gives
+callers a checked interface for every name of the family group; it calls
+through a procedure pointer that the variant's BINDIMPL routine, called first
+by BLKINIT when the program or library is loaded, binds to that variant's
+implementation. Names whose implementations have different argument lists
+are generic interfaces with one specific per argument list.
+
+The check compares the working tree with the frozen commit before MOD12
+(--frozen, default PRE_MOD12) and requires:
+
+* each implementation module to hold the frozen units, indented by two
+  columns, changed only by the renamed SUBROUTINE/FUNCTION/ENTRY/END lines
+  (a renamed function keeps its result variable with RESULT), imports of the
+  dispatchers, and removed declarations or interface blocks of dispatched
+  names; units that are not dispatched keep their names and an external
+  wrapper in the legacy file;
+* each dispatcher to forward every dummy, in order, to its bound pointer and
+  to declare the frozen dummy arguments, and `dispatch/host_ext.f90` to keep
+  an external wrapper with the legacy name, arguments and types for every
+  name that is not generic (a separate file, so that no file uses a module
+  it defines);
+* each variant's BINDIMPL routine to bind exactly the implementations its
+  frozen manifest selected, once each;
+* each manifest to be the frozen one with the moved files replaced by their
+  modules plus the dispatcher and binder files;
+* no other definition of a dispatched name, and every caller importing it
+  (DEFERRED lists the callers whose call the checked interface rejects);
+* every other changed source to hold only imports, removed declarations and
+  the edits in REVIEWED.
+
+Compiler controls then use the .mod files of a built tree: for every
+dispatched name, a call with one argument too many and, where it has
+arguments, a call whose arguments all have the wrong type, are rejected
+through the dispatcher, while a name with a legacy external still accepts
+both; binding a procedure with a different interface is rejected; and a
+dispatcher called before anything is bound stops with a message.
+"""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import difflib
+from functools import lru_cache
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_module_moves import (DECL, END_UNIT, TYPE_DECL, code_part, dummy_types,  # noqa: E402
+                                only_names, statements, strip_names, units, wrong_literal)
+from module_inventory import implementation_tag  # noqa: E402
+from prepare_builds import copy_working_tree  # noqa: E402
+
+# Last commit before MOD12 + SP10; its sources are the oracle for every batch.
+PRE_MOD12 = "a30adfc43070934f043e0110d075628b4fdcf1eb"
+
+# Dispatched family names by batch (a group's ENTRY names are listed too).
+BATCHES = {
+    "MOD12a": ("BADIST", "BRATIO", "CFTOPK", "CUTSTK", "AUTSTK", "CLSSTK", "CWCALC", "DBSFMPF",
+               "DGBND", "DUNN", "GETDUNN", "ECOCLS", "FORKOD", "FORMCL", "GRINIT", "MAICAL", "NBOLT",
+               "R6CRWD", "SMDGF", "SPCTRN"),
+    "MOD12b": ("BALMOD", "DBSSUMRY", "DBSSUMRY2", "DUBSCR", "FNDAG", "HTCALC", "LOGS", "PVREF1", "PVREF4",
+               "SICHG", "VARMRT"),
+    "MOD12c": ("BFVOL", "CCFCAL", "CFVOL", "CROWN", "CRCONS", "FINDAG", "FVSSTD", "HABTYP", "MORTS",
+               "MORCON", "SUMOUT"),
+    "MOD12d": ("DBSSTANDIN", "DISPLY", "HTGF", "HTCONS", "SITSET", "SMHTGF"),
+    "MOD12e": ("INITRE", "RCON"),
+}
+
+# SP10's colliding names that this task does not dispatch, with the reason.
+NOT_DISPATCHED = {
+    "BLKINIT": "the binding point itself: each variant's load-time initializer binds the dispatchers; "
+               "SP15 selects it per default",
+    **{name: "NVEL boundary: US variants link NVEL's voleqdef.f90 and BC an older copy "
+             "(volume/voleqdef.f90); SP12 links NVEL into BC with the Canadian volume code"
+       for name in ("VOLEQDEF", "GETVARIANT", "FIAVOLEQDEF", "R1_EQN", "R2_EQN", "R3_EQN", "R4_EQN",
+                    "R5_EQN", "R6_EQN", "R7_EQN", "R8_BEQN", "R8_CEQN", "R9_EQN", "R10_EQN",
+                    "R5_PNWEQN", "R6_PNWEQN")},
+    **{name: "ENTRY of ON's VARVOL, blocked by bug 75; SP12 gives ON's 13-argument NATCRS its own name"
+       for name in ("NATCRS", "OCFVOL", "OBFVOL", "GETEQN")},
+}
+
+# Equation-family files with no name collision, moved whole into modules by
+# the MOD10/MOD11 method: `dir/name.f90` -> module MAIN_MOD in
+# `dir/main_mod.f90`, MAIN being the file's first procedure (so the 22
+# per-variant cubrds.f90 files give unique CUBRDS_XX_MOD modules); the legacy
+# file keeps one external wrapper per procedure and ENTRY.
+WHOLE_FILES = {
+    "MOD12f": ("ak/cubrds.f90", "ak/seamrt.f90", "bm/bmtmrt.f90", "bm/cubrds.f90", "ca/cubrds.f90",
+               "ca/pvref5.f90", "canada/bc/becset.f90", "canada/bc/log.f90", "canada/bc/min.f90",
+               "canada/bc/natcrz.f90", "canada/on/cubrds.f90", "canada/on/htont.f90",
+               "canada/on/onsthg.f90", "canada/on/rgnthw.f90", "canada/on/rgntsw.f90",
+               "canada/on/volont.f90", "ci/cubrds.f90", "cr/crdecd.f90", "cr/cubrds.f90",
+               "cr/gemcr.f90", "cr/gemdg.f90", "cr/gemht.f90", "cr/pvref2.f90", "cr/pvref3.f90",
+               "cs/cubrds.f90", "ec/cubrds.f90", "em/cubrds.f90", "em/pothtg.f90",
+               "fiavbc/nvb_region_check.f90", "fiavbc/nvbeqdef.f90", "ie/cubrds.f90", "kt/cubrds.f90",
+               "kt/ktfctr.f90", "kt/smhtrg.f90", "ls/cubrds.f90", "ls/gvrvol.f90", "ls/pvref9.f90",
+               "nc/cubrds.f90", "nc/htgr5.f90", "nc/nwcmrt.f90", "ne/cubrds.f90", "sn/cubrds.f90",
+               "so/adjmai.f90", "so/avht40.f90", "so/cubrds.f90", "so/scomrt.f90", "tt/cubrds.f90",
+               "tt/ttmrt.f90", "ut/cubrds.f90", "ut/dgfasp.f90", "ut/utmrt.f90",
+               "volume/fvsbrucedemars.f90", "volume/fvshannbare.f90", "volume/fvsoldfst.f90",
+               "volume/fvsoldgro.f90", "volume/fvsoldsec.f90", "volume/fvssierralog.f90",
+               "vvolume/twigbf.f90", "vvolume/twigcf.f90", "vwc/smhgdg.f90", "vws/r5crwd.f90",
+               "wc/cubrds.f90", "ws/cubrds.f90",
+               # Shared leaf helpers MOD10 left for MOD12.
+               "base/rxdibs.f90", "vbase/dgfeqs.f90"),
+}
+
+# Calls in shared files, in branches guarded by the compile-time variant code,
+# to a moved procedure that only some of the file's variants link. Importing
+# it would need its module in every build, so the call stays on the legacy
+# external until SP14 compiles every module everywhere.
+LEFT_EXTERNAL = {
+    ("vbase/cratet.f90", "AVHT40"), ("vbase/cratet.f90", "HTONT"), ("vbase/cratet.f90", "SMHTRG"),
+    ("vbase/dgdriv.f90", "SEIMORT"), ("vbase/dgf.f90", "SEILTDG"), ("vbase/dgf.f90", "DGFASP"),
+    ("vbase/dgf.f90", "GEMDG"), ("vbase/morts_vbase_mod.f90", "BMTMRT"),
+    ("vbase/morts_vbase_mod.f90", "NWCMRT"), ("vbase/morts_vbase_mod.f90", "SCOMRT"),
+    ("vbase/morts_vbase_mod.f90", "TTMRT"), ("vbase/morts_vbase_mod.f90", "UTMRT"),
+    ("vbase/regent.f90", "SEISTHG"), ("vbase/regent.f90", "HTGR5"), ("vbase/regent.f90", "SMHGDG"),
+    ("vbase/dgf.f90", "DGFCOA"), ("vbase/dgf.f90", "DGFCOB"), ("vbase/dgf.f90", "DGFJUN"),
+    ("vbase/dgf.f90", "DGFRA"), ("vbase/dgf.f90", "DGFRWGS"), ("vbase/dgf.f90", "RWGSDG"),
+}
+
+# Callers left on the legacy external because the checked interface rejects
+# their call (FOUND_BUGS.md); each stays deferred until its bug is fixed.
+DEFERRED = {
+    ("base/cutqfa.f90", "CLSSTK"): "bug 78: integer 0 passed for the real lower height limit HL",
+    ("ie/bfvol_ie_mod.f90", "RXDIBS"): "bug 79: RXDIBS's integer NUMLOG received as a REAL",
+}
+
+# Edits outside the moved files that are not import/declaration edits, reviewed
+# by hand: (path, frozen line, new line); None stands for an inserted or
+# deleted line. BLKINIT's edits in the 24 blkdat.f90 files are generated below.
+REVIEWED = {
+    # CWCALC's API boundary interface gave way to its dispatcher (MOD12a).
+    "base/fvs_api_links_mod.f90": [
+        ("  public :: CWCALC, MISPUTZ, SPESRT, OPADD, OPINCR", "  public :: MISPUTZ, SPESRT, OPADD, OPINCR"),
+        ("    subroutine CWCALC(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)", None),
+        ("      integer :: ISPC,IICR,IWHO,JOSTND", None), ("      real    :: P,D,H,CR,CW", None),
+        ("    end subroutine CWCALC", None), ("", None),
+    ],
+    "base/apisubs.f90": [("  use FVS_API_LINKS_MOD, only: CWCALC, MISPUTZ, SPESRT",
+                          "  use FVS_API_LINKS_MOD, only: MISPUTZ, SPESRT")],
+    # Comments that described the local interface blocks the generic
+    # dispatchers replaced (MOD12b).
+    "vbase/htgf_ls.f90": [("    ! FORM. THE LOCAL INTERFACE KEEPS THAT EXTERNAL CONTRACT EXPLICIT.",
+                           "    ! FORM. BALMOD_MOD'S GENERIC INTERFACE CHECKS THIS CALL AGAINST IT.")],
+    "vbase/morts.f90": [("    ! ON'S PUBLIC VARMRT TAKES DQ10 AS A FOURTH ARGUMENT. THIS LOCAL",
+                         "    ! ON'S PUBLIC VARMRT TAKES DQ10 AS A FOURTH ARGUMENT. VARMRT_MOD'S"),
+                        ("    ! INTERFACE KEEPS ITS CONTRACT DISTINCT FROM MORSDI'S VARMRT CALLS.",
+                         "    ! GENERIC INTERFACE KEEPS ITS CONTRACT DISTINCT FROM MORSDI'S CALLS.")],
+}
+
+VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
+                               "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
+VARIANT_DIRS.update({"bc": "canada/bc", "on": "canada/on"})
+
+
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True, encoding="latin1")
+
+
+FROZEN_CACHE: dict[str, tuple[str, ...]] = {}
+
+
+def preload(paths) -> None:
+    """Read many frozen files with one git cat-file process."""
+    wanted = [p for p in paths if p not in FROZEN_CACHE]
+    if not wanted:
+        return
+    query = "".join(f"{ARGS.frozen}:{p}\n" for p in wanted).encode()
+    out = subprocess.run(["git", "-C", str(ROOT), "cat-file", "--batch"], input=query,
+                         capture_output=True, check=True).stdout
+    pos = 0
+    for path in wanted:
+        header_end = out.index(b"\n", pos)
+        header = out[pos:header_end].split()
+        if header[-1] == b"missing":
+            pos = header_end + 1
+            continue
+        size = int(header[2])
+        body = out[header_end + 1:header_end + 1 + size]
+        FROZEN_CACHE[path] = tuple(body.decode("latin1").split("\n"))
+        pos = header_end + 1 + size + 1
+
+
+def frozen(path: str) -> tuple[str, ...]:
+    if path not in FROZEN_CACHE:
+        FROZEN_CACHE[path] = tuple(git("show", f"{ARGS.frozen}:{path}").split("\n"))
+    return FROZEN_CACHE[path]
+
+
+def current(path: str) -> list[str]:
+    return (ARGS.root / path).read_text(encoding="latin1").split("\n")
+
+
+@lru_cache(maxsize=None)
+def frozen_views() -> dict[str, list[str]]:
+    views = {}
+    for name in git("ls-tree", "--name-only", ARGS.frozen, "bin/").split():
+        if re.fullmatch(r"bin/FVS\w\w_sourceList\.txt", name):
+            views[name[7:9]] = [p for p in git("show", f"{ARGS.frozen}:{name}").split("\n")]
+    return views
+
+
+@lru_cache(maxsize=None)
+def frozen_definitions() -> dict[str, dict[str, set[str]]]:
+    """Name -> {frozen source: selecting variants}, top-level units and ENTRY points."""
+    includes = set(git("show", f"{ARGS.frozen}:bin/fortran_includes.txt").split())
+    selected: dict[str, set[str]] = {}
+    for variant, paths in frozen_views().items():
+        for entry in paths:
+            path = entry[3:] if entry.startswith("../") else entry
+            if path.endswith(".f90") and not path.startswith("volume/NVEL/") and entry not in includes:
+                selected.setdefault(path, set()).add(variant)
+    preload(sorted(selected))
+    result: dict[str, dict[str, set[str]]] = {}
+    for path, variants in selected.items():
+        for unit in units(list(frozen(path))):
+            for name in [unit["name"]] + [e["name"] for e in unit["entries"]]:
+                result.setdefault(name, {})[path] = variants
+    return result
+
+
+def dispatched(batches) -> list[str]:
+    return [n for b in batches for n in BATCHES[b]]
+
+
+def plan(names: list[str]) -> dict:
+    """Implementation files, new names and modules of the dispatched names."""
+    defs = frozen_definitions()
+    every = set(dispatched(BATCHES))
+    sources: dict[str, dict] = {}
+    for name in names:
+        for path, variants in defs[name].items():
+            info = sources.setdefault(path, {"variants": set(), "rename": {}})
+            info["variants"] |= variants
+    for path, info in sources.items():
+        variants = sorted(info["variants"])
+        top = units(list(frozen(path)))
+        for unit in top:
+            for name in [unit["name"]] + [e["name"] for e in unit["entries"]]:
+                if name in every:
+                    tag = implementation_tag(path, sorted(defs[name][path]), name)
+                    info["rename"][name] = (f"{name}_{tag}", f"{name}_FVS_{tag}")
+        main = next(u["name"] for u in top if u["name"] in info["rename"])
+        info["main"] = main
+        info["others"] = [u["name"] for u in top if u["name"] not in info["rename"]]
+        info["implicit"] = all(any(re.match(r"^implicit\b", c, re.I) for _, _, c in
+                                   statements(list(frozen(path))[u["header_end"] + 1:u["end"]])) for u in top)
+        info["variants"] = variants
+    return sources
+
+
+def resolve_names(path: str, info: dict) -> list[str]:
+    """Pick each name's actual new spelling (NAME_TAG, or NAME_FVS_TAG after an NVEL clash)."""
+    problems = []
+    chosen = {}
+    for candidate in (0, 1):
+        main_new = info["rename"][info["main"]][candidate]
+        module_file = str(Path(path).parent / (main_new.lower() + "_mod.f90"))
+        if (ARGS.root / module_file).exists():
+            info["module_file"], info["module"] = module_file, main_new + "_MOD"
+            text = "\n".join(current(module_file))
+            for name, spellings in info["rename"].items():
+                chosen[name] = next((s for s in spellings if re.search(r"\b" + s + r"\b", text)), None)
+                if chosen[name] is None:
+                    problems.append(f"{module_file}: no renamed {name}")
+            info["new"] = chosen
+            return problems
+    return [f"{path}: no module file for {info['main']}"]
+
+
+def allowed_imports(modules: dict[str, set[str]], line: str) -> bool:
+    m = re.match(r"^\s*use (\w+), only: ([\w, ]+)$", line)
+    return bool(m and m[1].upper() in modules and
+                {n.strip().upper() for n in m[2].split(",")} <= modules[m[1].upper()])
+
+
+def drop_interfaces(lines: list[str], names: set[str]) -> list[str]:
+    """Frozen lines without interface blocks that declare only dispatched names."""
+    out, i = [], 0
+    while i < len(lines):
+        if re.match(r"^\s*interface\s*$", code_part(lines[i])[0], re.I):
+            j = i
+            while not re.match(r"^\s*end\s*interface", code_part(lines[j])[0], re.I):
+                j += 1
+            block = "\n".join(code_part(x)[0] for x in lines[i:j + 1])
+            declared = {m[1].upper() for m in re.finditer(r"(?im)^\s*(?:subroutine|function)\s+(\w+)", block)}
+            if declared and declared <= names:
+                i = j + 1
+                continue
+            if declared & names:
+                # Only the dispatched procedures' interface bodies go.
+                out.append(lines[i])
+                k = i + 1
+                while k < j:
+                    m = re.match(r"(?i)^\s*(?:subroutine|function)\s+(\w+)", code_part(lines[k])[0])
+                    if m and m[1].upper() in names:
+                        while not re.match(r"(?i)^\s*end\s*(subroutine|function)", code_part(lines[k])[0]):
+                            k += 1
+                        k += 1
+                        continue
+                    out.append(lines[k])
+                    k += 1
+                out.append(lines[j])
+                i = j + 1
+                continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+def compare(path: str, old: list[str], new: list[str], modules: dict[str, set[str]], names: set[str],
+            pairs: set[tuple[str, str]] = frozenset(), key: str | None = None) -> list[str]:
+    """Differences other than imports, removed declarations/interfaces and accepted pairs."""
+    old = drop_interfaces(old, names)
+    in_declaration = set()
+    for first, last, code in statements(old):
+        if DECL.match(code):
+            in_declaration.update(old[k] for k in range(first, last + 1))
+    reviewed = list(REVIEWED.get(key or path, []))
+    problems = []
+    matcher = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    for op, i1, i2, j1, j2 in matcher.get_opcodes():
+        if op == "equal":
+            continue
+        rest_new = [line for line in new[j1:j2] if not allowed_imports(modules, line)]
+        rest_old = []
+        for line in old[i1:i2]:
+            if only_names(line, names):
+                continue
+            if (line, None) in reviewed:
+                reviewed.remove((line, None))
+                continue
+            rest_old.append(line)
+        for k, line in enumerate(rest_old):
+            if k >= len(rest_new):
+                problems.append(f"{path}: removed {line.strip()!r}")
+                continue
+            other = rest_new[k]
+            if (line, other) in reviewed:
+                reviewed.remove((line, other))
+                continue
+            if (DECL.match(line) or line in in_declaration) and strip_names(line, names) == code_part(other)[0].rstrip() \
+                    and strip_names(other, names) == code_part(other)[0].rstrip():
+                continue
+            if (line.strip().lower(), other.strip().lower()) in pairs:
+                continue
+            problems.append(f"{path}: {line.strip()!r} became {other.strip()!r}")
+        for line in rest_new[len(rest_old):]:
+            if (None, line) in reviewed:
+                reviewed.remove((None, line))
+                continue
+            problems.append(f"{path}: added {line.strip()!r}")
+    return problems
+
+
+def check_module(path: str, info: dict, modules: dict[str, set[str]], names: set[str]) -> list[str]:
+    old = list(frozen(path))
+    top = units(old)
+    first = top[0]["start"]
+    module_file, module = info["module_file"], info["module"]
+    text = current(module_file)
+    problems = []
+    header = old[:first]
+    while header and not header[-1].strip():
+        header.pop()
+    if text[:len(header)] != header:
+        problems.append(f"{module_file}: the frozen banner is not kept")
+    try:
+        start = text.index(f"module {module}")
+        contains = text.index("contains", start)
+        end = text.index(f"end module {module}")
+    except ValueError:
+        return [f"{module_file}: missing module {module} structure"]
+    if not all(line.startswith("!") for line in text[len(header):start]):
+        problems.append(f"{module_file}: unexpected lines before the module statement")
+    head = [x for x in text[start + 1:contains] if x.strip()]
+    expected_head = (["  implicit none"] if info["implicit"] else []) + ["  private"]
+    if head[:len(expected_head)] != expected_head or not all(x.startswith("  public :: ") for x in head[len(expected_head):]):
+        problems.append(f"{module_file}: header is not {'implicit none/' if info['implicit'] else ''}private/public")
+    public = {n.strip().upper() for x in head[len(expected_head):] for n in x[len("  public :: "):].split(",")}
+    expected = set(info["others"])
+    for unit in top:
+        for name in [unit["name"]] + [e["name"] for e in unit["entries"]]:
+            expected.add(info["new"].get(name, name))
+    if public != expected:
+        problems.append(f"{module_file}: public {sorted(public)} is not {sorted(expected)}")
+    body = text[contains + 1:end]
+    while body and not body[0].strip():
+        body.pop(0)
+    while body and not body[-1].strip():
+        body.pop()
+    dedented = []
+    for line in body:
+        if line.strip() and not line.startswith("#"):
+            if not line.startswith("  "):
+                problems.append(f"{module_file}: unindented line {line!r}")
+            line = line[2:]
+        dedented.append(line)
+    original = old[first:]
+    while original and not original[-1].strip():
+        original.pop()
+    pairs = set()
+    for unit in top:
+        new = info["new"].get(unit["name"])
+        end_name = new or unit["name"]
+        pairs.add((old[unit["end"]].strip().lower(), f"end {unit['kind']} {end_name}".lower()))
+        if new:
+            header_line = old[unit["start"]]
+            renamed = re.sub(r"(?i)\b(subroutine|function)(\s+)" + unit["name"] + r"\b",
+                             lambda m: m[1] + m[2] + new, header_line, count=1)
+            if unit["kind"] == "function":
+                code, _ = code_part(renamed)
+                renamed = code.rstrip() + f" result({unit['name']})" + renamed[len(code):]
+            pairs.add((header_line.strip().lower(), renamed.strip().lower()))
+        for entry in unit["entries"]:
+            if entry["name"] in info["new"]:
+                for line in old[unit["start"]:unit["end"]]:
+                    if re.match(r"(?i)^\s*entry\s+" + entry["name"] + r"\b", line):
+                        pairs.add((line.strip().lower(), re.sub(
+                            r"(?i)^(\s*entry\s+)" + entry["name"] + r"\b",
+                            lambda m: m[1] + info["new"][entry["name"]], line, count=1).strip().lower()))
+    return problems + compare(module_file, original, dedented, modules, names, pairs, key=path)
+
+
+def check_legacy(path: str, info: dict) -> list[str]:
+    """Wrappers for the units that keep their names, or no legacy file at all."""
+    if not info["others"]:
+        return [f"{path}: legacy file still exists"] if (ARGS.root / path).exists() else []
+    old = list(frozen(path))
+    new = current(path)
+    problems, seen = [], set()
+    expected = {u["name"]: u for u in units(old) if u["name"] in info["others"]}
+    for unit in units(new):
+        name = unit["name"]
+        seen.add(name)
+        if name not in expected:
+            problems.append(f"{path}: unexpected wrapper {name}")
+            continue
+        ref = expected[name]
+        if unit["kind"] != ref["kind"] or unit["args"] != ref["args"]:
+            problems.append(f"{path}: {name} has a different header")
+        mine, theirs = dummy_types(new, unit), dummy_types(old, ref)
+        for arg in ref["args"]:
+            if mine.get(arg) != theirs.get(arg, implicit_type(arg)):
+                problems.append(f"{path}: {name} declares {arg} as {mine.get(arg)}")
+        body = [c for _, _, c in statements(new[unit["header_end"] + 1:unit["end"]]) if c]
+        call = f"call {name}_CHECKED({','.join(ref['args'])})"
+        if ref["kind"] == "function":
+            call = f"{name} = {name}_CHECKED({','.join(ref['args'])})"
+            if mine.get(name) != theirs.get(name, implicit_type(name)):
+                problems.append(f"{path}: {name} returns {mine.get(name)}")
+        executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none", "include"))
+                                              or TYPE_DECL.match(c))]
+        if body[0] != f"use {info['module']}, only: {name}_CHECKED => {name}" or executable != [call, "return"]:
+            problems.append(f"{path}: {name} does not only forward to {name}_CHECKED")
+    problems += [f"{path}: no wrapper for {n}" for n in sorted(set(expected) - seen)]
+    return problems
+
+
+def whole_file_plan(batches) -> dict:
+    plan = {}
+    for batch in batches:
+        for path in WHOLE_FILES.get(batch, ()):
+            top = units(list(frozen(path)))
+            # MOD10's file-stem module name, or the first procedure's where
+            # several variants have a file of that name (cubrds.f90).
+            repeated = len({e for files in frozen_views().values() for e in files
+                            if e.endswith("/" + Path(path).name)}) > 1
+            main = top[0]["name"] if repeated else Path(path).stem.upper()
+            names = []
+            for unit in top:
+                names += [unit["name"]] + [e["name"] for e in unit["entries"]]
+            implicit = all(any(re.match(r"^implicit\b", c, re.I) for _, _, c in
+                               statements(list(frozen(path))[u["header_end"] + 1:u["end"]])) for u in top)
+            plan[path] = {"module": f"{main}_MOD", "module_file": str(Path(path).parent / f"{main.lower()}_mod.f90"),
+                          "names": names, "implicit": implicit, "batch": batch,
+                          "functions": {u["name"] for u in top if u["kind"] == "function"}}
+    return plan
+
+
+def check_whole_module(path: str, info: dict, modules: dict[str, set[str]], names: set[str]) -> list[str]:
+    """MOD10/MOD11 shape: frozen units indented, bare END completed, nothing renamed."""
+    fake = {"module_file": info["module_file"], "module": info["module"], "implicit": info["implicit"],
+            "others": info["names"], "new": {}}
+    return check_module(path, fake, modules, names | info["functions"])
+
+
+def check_whole_wrappers(path: str, info: dict) -> list[str]:
+    old = list(frozen(path))
+    new = current(path)
+    problems, seen = [], set()
+    expected = {}
+    for unit in units(old):
+        types = dummy_types(old, unit)
+        expected[unit["name"]] = (unit["kind"], unit["args"], types)
+        for entry in unit["entries"]:
+            expected[entry["name"]] = ("subroutine", entry["args"], types)
+    for unit in units(new):
+        name = unit["name"]
+        seen.add(name)
+        if name not in expected:
+            problems.append(f"{path}: unexpected wrapper {name}")
+            continue
+        kind, args, types = expected[name]
+        if unit["kind"] != kind or unit["args"] != args:
+            problems.append(f"{path}: {name} is {unit['kind']}({','.join(unit['args'])}), was {kind}({','.join(args)})")
+        mine = dummy_types(new, unit)
+        for arg in args + ([name] if kind == "function" else []):
+            if mine.get(arg) != types.get(arg, implicit_type(arg)):
+                problems.append(f"{path}: {name} declares {arg} as {mine.get(arg)}, was {types.get(arg)}")
+        body = [c for _, _, c in statements(new[unit["header_end"] + 1:unit["end"]]) if c]
+        call = f"call {name}_CHECKED({','.join(args)})"
+        if kind == "function":
+            call = f"{name} = {name}_CHECKED({','.join(args)})"
+        executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none", "include"))
+                                              or TYPE_DECL.match(c))]
+        if body[0] != f"use {info['module']}, only: {name}_CHECKED => {name}" or executable != [call, "return"]:
+            problems.append(f"{path}: {name} does not only forward to {name}_CHECKED")
+    problems += [f"{path}: no wrapper for {n}" for n in sorted(set(expected) - seen)]
+    return problems
+
+
+def implicit_type(name: str) -> str:
+    return "integer" if name[0] in "IJKLMN" else "real"
+
+
+def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[list[str], dict]:
+    """Forwarders, binding routines and external wrappers of one dispatcher file."""
+    path = f"dispatch/{host.lower()}_mod.f90"
+    if not (ARGS.root / path).exists():
+        return [f"{path}: missing"], {}
+    text = current(path)
+    module = f"{host}_MOD"
+    problems = []
+    if units(text):
+        problems.append(f"{path}: holds more than module {module}")
+    # The legacy externals are in a separate file, so that no file uses a
+    # module it defines (gfortran's dependency file would make that circular).
+    ext_path = f"dispatch/{host.lower()}_ext.f90"
+    ext = current(ext_path) if (ARGS.root / ext_path).exists() else []
+    found = {u["name"]: u for u in units(ext)}
+    try:
+        start = text.index(f"module {module}")
+        end = text.index(f"end module {module}")
+    except ValueError:
+        return [f"{path}: missing module {module}"], {}
+    inner = text[start:end + 1]
+    generics = {m[1].upper() for line in inner for m in [re.match(r"^\s*interface\s+(\w+)\s*$", line)] if m}
+    binds: dict[str, list[str]] = {}
+    for name in group_names:
+        refs = [(p, i) for p, i in sources.items() if name in i["rename"]]
+        signatures, spellings = {}, {}
+        for p, info in refs:
+            unit = next(u for u in units(list(frozen(p))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
+            args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
+            types = dummy_types(list(frozen(p)), unit)
+            key = tuple(types.get(a, implicit_type(a)) for a in args)
+            signatures.setdefault(key, (args, unit["kind"] if unit["name"] == name else "subroutine"))
+            spellings.setdefault(key, []).append(args)
+        module_procs = [u for u in units(inner[inner.index("contains"):]) if u["name"] == name or u["name"].startswith(name + "_")]
+        bind_names = sorted(m[1].upper() for line in inner for m in [re.match(r"^\s*subroutine\s+(" + name + r"(?:_\w+)?_BIND)\(IMPL\)", line, re.I)] if m)
+        binds[name] = bind_names
+        if name in generics:
+            if len(signatures) < 2:
+                problems.append(f"{path}: {name} is generic but has one argument list")
+            if name in found:
+                problems.append(f"{path}: generic {name} has an external procedure")
+            continue
+        if len(bind_names) != len(signatures) and len(bind_names) != 1:
+            problems.append(f"{path}: {name} has {len(bind_names)} binding routines for {len(signatures)} argument lists")
+        args, kind = next(iter(signatures.values()))
+        proc = next((u for u in units(inner[inner.index("contains"):]) if u["name"] == name), None)
+        if proc is None:
+            problems.append(f"{path}: no module procedure {name}")
+            continue
+        if not any(proc["args"] == a for v in spellings.values() for a in v):
+            problems.append(f"{path}: {name} takes ({','.join(proc['args'])}), frozen ({','.join(args)})")
+        args = proc["args"]
+        body = [c for _, _, c in statements(inner[inner.index("contains"):][proc["header_end"] + 1:proc["end"]]) if c]
+        executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none")) or TYPE_DECL.match(c))]
+        call = (f"{name} = {name}_IMPL({','.join(args)})" if kind == "function" else f"call {name}_IMPL({','.join(args)})")
+        if len(signatures) == 1:
+            if executable != [f"if (.not.associated({name}_IMPL)) call DISPATCH_UNBOUND('{name}')", call]:
+                problems.append(f"{path}: {name} does not only forward to {name}_IMPL")
+        else:
+            labels = [b[len(name) + 1:-5] for b in bind_names]
+            expected = []
+            for k, label in enumerate(labels):
+                expected += [f"{'if' if k == 0 else 'else if'} (associated({name}_{label}_IMPL)) then",
+                             f"call {name}_{label}_IMPL({','.join(args)})"]
+            expected += ["else", f"call DISPATCH_UNBOUND('{name}')", "end if"]
+            if executable != expected:
+                problems.append(f"{path}: {name} does not only forward to its bound implementation")
+        # External wrapper with the legacy contract.
+        wrapper = found.get(name)
+        if wrapper is None:
+            problems.append(f"{path}: no external {name}")
+            continue
+        wtypes = dummy_types(ext, wrapper)
+        for sig in signatures:
+            for arg, t in zip(args, sig):
+                got = wtypes.get(arg)
+                if got != t and not (len(signatures) > 1 and got and got.startswith("character(len=*)")
+                                     and t.startswith("character")):
+                    problems.append(f"{path}: external {name} declares {arg} as {got}, frozen {t}")
+        wbody = [c for _, _, c in statements(ext[wrapper["header_end"] + 1:wrapper["end"]]) if c]
+        wexec = [c for c in wbody if not (c.lower().startswith(("use ", "implicit none", "include")) or TYPE_DECL.match(c))]
+        wcall = (f"{name} = {name}_CHECKED({','.join(args)})" if kind == "function" else f"call {name}_CHECKED({','.join(args)})")
+        if wbody[0] != f"use {module}, only: {name}_CHECKED => {name}" or wexec != [wcall, "return"]:
+            problems.append(f"{path}: external {name} does not only forward to {name}_CHECKED")
+    for line_no, line in enumerate(inner):
+        m = re.match(r"^\s*subroutine\s+(\w+_BIND)\(IMPL\)", line, re.I)
+        if m:
+            body = [x.strip() for x in inner[line_no + 1:line_no + 3]]
+            stem = m[1][:-5]
+            if body != [f"procedure({stem}_IFACE) :: IMPL", f"{stem}_IMPL => IMPL"] or \
+                    inner[line_no + 3].strip() != f"end subroutine {m[1]}":
+                problems.append(f"{path}: {m[1]} does more than bind {stem}_IMPL")
+    externals = set(found) - set(group_names)
+    if externals:
+        problems.append(f"{ext_path}: unexpected external procedures {sorted(externals)}")
+    if ext and not set(group_names) - generics:
+        problems.append(f"{ext_path}: only generic names, so there should be no external file")
+    return problems, binds
+
+
+def check_binders(names: list[str], sources: dict, binds: dict) -> list[str]:
+    problems = []
+    every = set(dispatched(BATCHES))
+    for variant, vdir in VARIANT_DIRS.items():
+        path = f"{vdir}/bindimpl_{variant}_mod.f90"
+        if not (ARGS.root / path).exists():
+            problems.append(f"{path}: missing")
+            continue
+        calls = []
+        for line in current(path):
+            m = re.match(r"^\s*call (\w+)\((\w+)\)\s*$", line)
+            if m:
+                calls.append((m[1].upper(), m[2].upper()))
+        expected = {}
+        for name in names:
+            for p, info in sources.items():
+                if name in info["rename"] and variant in frozen_definitions()[name].get(p, set()):
+                    expected[name] = info["new"][name]
+        bound = {}
+        for bind, impl in calls:
+            name = next((n for n in every if bind.startswith(n + "_") and bind[len(n) + 1:] in
+                         (["BIND"] + [b[len(n) + 1:] for b in binds.get(n, [])])), None)
+            if name is None or bind not in binds.get(name, [f"{name}_BIND"]):
+                if name in names:
+                    problems.append(f"{path}: unknown binding {bind}")
+                continue
+            if name in bound:
+                problems.append(f"{path}: {name} is bound twice")
+            bound[name] = impl
+        for name in names:
+            if expected.get(name) != bound.get(name):
+                problems.append(f"{path}: {name} bound to {bound.get(name)}, expected {expected.get(name)}")
+    return problems
+
+
+def check_manifests(sources: dict, whole: dict) -> list[str]:
+    problems = []
+    for variant, old in frozen_views().items():
+        new = (ARGS.root / f"bin/FVS{variant}_sourceList.txt").read_text().split("\n")
+        expected = []
+        for entry in old:
+            path = entry[3:] if entry.startswith("../") else None
+            if path in whole:
+                expected += ["../" + whole[path]["module_file"], entry]
+                continue
+            if path in sources:
+                expected.append("../" + sources[path]["module_file"])
+                if sources[path]["others"]:
+                    expected.append(entry)
+                continue
+            expected.append(entry)
+        rest = [x for x in new if not x.startswith("../dispatch/")
+                and x != f"../{VARIANT_DIRS[variant]}/bindimpl_{variant}_mod.f90"]
+        # Files moved by batches not being checked keep whatever they are now.
+        if rest != expected and [x for x in rest if x not in expected] + [x for x in expected if x not in rest]:
+            extra = [x for x in rest if x not in expected]
+            missing = [x for x in expected if x not in rest]
+            problems.append(f"bin/FVS{variant}_sourceList.txt: extra {extra[:5]} missing {missing[:5]}")
+        disp = {x for x in new if x.startswith("../dispatch/")}
+        need = {"../dispatch/dispatch_mod.f90"} | {f"../dispatch/{h.lower()}_mod.f90" for h in HOSTS}
+        need |= {f"../dispatch/{h.lower()}_ext.f90" for h in HOSTS
+                 if (ARGS.root / f"dispatch/{h.lower()}_ext.f90").exists()}
+        if disp != need:
+            problems.append(f"bin/FVS{variant}_sourceList.txt: dispatchers {sorted(disp ^ need)} differ")
+    return problems
+
+
+def blkinit_pairs(variant: str) -> list:
+    v = variant.upper()
+    return [(None, "!"), (None, f"!     BINDIMPL_{v} RUNS FIRST: IT BINDS THE VARIANT'S EQUATION"),
+            (None, "!     IMPLEMENTATIONS TO THEIR DISPATCHERS (MOD12 + SP10)."),
+            (None, f"  use BINDIMPL_{v}_MOD, only: BINDIMPL_{v}"), (None, f"  call BINDIMPL_{v}")]
+
+
+def definitions_left(names: set[str], sources: dict) -> list[str]:
+    """Top-level or ENTRY definitions of dispatched names outside their dispatchers."""
+    problems = []
+    for manifest in sorted((ARGS.root / "bin").glob("FVS??_sourceList.txt")):
+        for entry in manifest.read_text().split():
+            path = entry[3:]
+            if not path.endswith(".f90") or path.startswith(("volume/NVEL/", "dispatch/")):
+                continue
+            if not (ARGS.root / path).exists():
+                problems.append(f"{manifest.name}: {path} does not exist")
+                continue
+            for unit in units(current(path)):
+                for name in [unit["name"]] + [e["name"] for e in unit["entries"]]:
+                    if name in names:
+                        problems.append(f"{path}: still defines {name}")
+    return sorted(set(problems))
+
+
+HOSTS: list[str] = []
+WHOLE: dict = {}
+
+
+def main() -> int:
+    global ARGS
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--frozen", default=PRE_MOD12, help="Commit before MOD12 (default PRE_MOD12)")
+    parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
+                        default=sorted(BATCHES) + sorted(WHOLE_FILES))
+    parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")
+    parser.add_argument("--static-only", action="store_true", help="Skip the compiler controls")
+    parser.add_argument("--root", type=Path, default=ROOT, help="Read the working tree from this copy")
+    ARGS = parser.parse_args()
+
+    every = dispatched(sorted(BATCHES))
+    names = set(every)
+    sources = plan(every)
+    problems = []
+    for path, info in sources.items():
+        problems += resolve_names(path, info)
+    # Group names by dispatcher host: the first top-level dispatched name of a file group.
+    hosts, groups = {}, {}
+    for path, info in sources.items():
+        top = [u["name"] for u in units(list(frozen(path))) if u["name"] in info["rename"]]
+        host = hosts.get(top[0], top[0])
+        for name in info["rename"]:
+            hosts.setdefault(name, host)
+    for name, host in hosts.items():
+        groups.setdefault(host, []).append(name)
+    HOSTS[:] = sorted(groups)
+    whole = whole_file_plan(sorted(BATCHES) + sorted(WHOLE_FILES))
+    WHOLE.update(whole)
+    modules = {f"{h}_MOD": set(g) for h, g in groups.items()}
+    for path, info in whole.items():
+        modules[info["module"]] = set(info["names"])
+    moved_names = names | {n for info in whole.values() for n in info["names"]}
+    for path, info in sources.items():
+        if info["others"] and "module" in info:
+            modules[info["module"]] = set(info["others"])
+    selected = set(dispatched([b for b in ARGS.batch if b in BATCHES]))
+    binds = {}
+    for host, group in sorted(groups.items()):
+        found, b = check_dispatcher(host, group, sources)
+        binds.update(b)
+        if set(group) & selected:
+            problems += found
+    for path, info in sorted(sources.items()):
+        if "module" not in info or not set(info["rename"]) & selected:
+            continue
+        problems += check_module(path, info, modules, moved_names | set(info["others"]))
+        problems += check_legacy(path, info)
+    for path, info in sorted(whole.items()):
+        if info["batch"] not in ARGS.batch:
+            continue
+        problems += check_whole_module(path, info, modules, moved_names)
+        problems += check_whole_wrappers(path, info)
+    problems += check_binders(sorted(names), sources, binds)
+    problems += check_manifests(sources, whole)
+    problems += definitions_left(names, sources)
+
+    moved = set(sources) | {i["module_file"] for i in sources.values() if "module_file" in i}
+    moved |= set(whole) | {i["module_file"] for i in whole.values()}
+    changed = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", ARGS.frozen, "--", "*.f90").splitlines()]
+    changed += [["A", p] for p in git("ls-files", "--others", "--exclude-standard", "--", "*.f90").split()]
+    if ARGS.root.resolve() != ROOT.resolve():
+        # A copy with planted changes: also check the files it changed.
+        listed = {entry[1] for entry in changed}
+        for path in sorted(ARGS.root.rglob("*.f90")):
+            relative = path.relative_to(ARGS.root).as_posix()
+            if relative in listed or relative.startswith(("tests/", "volume/NVEL/")):
+                continue
+            mine = ROOT / relative
+            if not mine.exists() or mine.read_bytes() != path.read_bytes():
+                changed.append(["M", relative])
+    others = 0
+    for status, path, *_ in changed:
+        if path in moved or path.startswith(("tests/", "dispatch/")) or re.search(r"/bindimpl_\w\w_mod\.f90$", path):
+            continue
+        if status != "M":
+            problems.append(f"{path}: {status} is not a moved file")
+            continue
+        others += 1
+        old = list(frozen(path))
+        new = current(path)
+        variant = next((v for v, d in VARIANT_DIRS.items() if path == f"{d}/blkdat.f90"), None)
+        if variant:
+            REVIEWED.setdefault(path, []).extend(p for p in blkinit_pairs(variant) if p not in REVIEWED.get(path, []))
+        problems += compare(path, old, new, modules, moved_names)
+    for path, left in REVIEWED.items():
+        if path in sources and "module_file" in sources[path]:
+            new = [x[2:] if x.startswith("  ") else x for x in current(sources[path]["module_file"])]
+        elif not (ARGS.root / path).exists():
+            problems.append(f"{path}: reviewed file is missing")
+            continue
+        else:
+            new = current(path)
+        old = list(frozen(path))
+        missing = [pair for pair in left if (pair[0] is not None and pair[0] not in old)
+                   or (pair[1] is not None and pair[1] not in new)]
+        problems += [f"{path}: reviewed edit {pair} not present" for pair in missing]
+    print(f"dispatch: {len(groups)} dispatchers, {sum(1 for i in sources.values() if 'module' in i)} "
+          f"implementation modules; {others} other changed sources hold only imports, removed "
+          "declarations and reviewed edits")
+
+    if not ARGS.static_only:
+        with tempfile.TemporaryDirectory(prefix="mfvs-dispatch-") as scratch:
+            work = Path(scratch)
+            tree = ARGS.build_tree
+            if tree is None:
+                tree = work / "tree"
+                copy_working_tree(ROOT, tree)
+                copy_working_tree(ROOT / "volume/NVEL", tree / "volume/NVEL")
+                run = subprocess.run(["make", "FVSie.setup", "-j8"], cwd=tree / "bin", capture_output=True, text=True)
+                if run.returncode:
+                    raise SystemExit(f"build of FVSie failed:\n{run.stdout[-2000:]}{run.stderr[-2000:]}")
+            problems += controls(groups, sources, selected, tree.resolve(), work / "probes")
+    for problem in problems:
+        print("FAIL " + problem)
+    print("PASS" if not problems else f"FAIL {len(problems)} problems")
+    return 1 if problems else 0
+
+
+def compile_ok(directory: Path, source: str, include: Path, link: list[str] | None = None) -> tuple[bool, str]:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "probe.f90").write_text(source)
+    command = ["gfortran", "-cpp", f"-I{include}", "probe.f90"]
+    command += (["-o", "probe", *link] if link is not None else ["-c", "-fsyntax-only"])
+    run = subprocess.run(command, cwd=directory, capture_output=True, text=True)
+    return run.returncode == 0, run.stderr
+
+
+def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: Path) -> list[str]:
+    include = tree / "bin" / "FVSie_buildDir"
+    jobs = []
+    for host, names in sorted(groups.items()):
+        module = f"{host}_MOD"
+        text = (tree / f"dispatch/{host.lower()}_mod.f90").read_text(encoding="latin1").split("\n")
+        generics = {m[1].upper() for line in text for m in [re.match(r"^\s*interface\s+(\w+)\s*$", line)] if m}
+        for name in names:
+            if name not in selected:
+                continue
+            ref_path, info = next((p, i) for p, i in sources.items() if name in i["rename"])
+            unit = next(u for u in units(list(frozen(ref_path))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
+            args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
+            kind = unit["kind"] if unit["name"] == name else "subroutine"
+            types = dummy_types(list(frozen(ref_path)), unit)
+            extra = ",".join(["1"] * (len(args) + 1))
+            wrong = ",".join(wrong_literal(types.get(a, implicit_type(a))) for a in args)
+            for label, actual in (("one argument too many", extra), ("wrong argument types", wrong)):
+                if label == "wrong argument types" and not args:
+                    continue
+                result = "integer :: R\n" if kind == "function" else ""
+                stmt = f"R = {name}({actual})" if kind == "function" else f"call {name}({actual})"
+                checked = f"program P\n  use {module}, only: {name}\n  implicit none\n  {result}  {stmt}\nend program P\n"
+                legacy = None
+                if name not in generics:
+                    legacy = (f"program P\n  implicit none\n  {result}  "
+                              + (f"integer, external :: {name}\n" if kind == "function" else f"external :: {name}\n")
+                              + f"  {stmt}\nend program P\n")
+                jobs.append(("call", module, name, label, checked, legacy))
+        # Binding a procedure with another interface is rejected.
+        name = names[0]
+        bind = sorted(m[1] for line in text for m in [re.match(r"^\s*subroutine\s+(\w+_BIND)\(IMPL\)", line)] if m)[0]
+        probe = (f"module WRONG_MOD\n  implicit none\ncontains\n  subroutine WRONG(A,B,C,D,E,F,G,H,I,J,K,L)\n"
+                 "    character(len=3) :: A,B,C,D,E,F,G,H,I,J,K,L\n  end subroutine WRONG\nend module WRONG_MOD\n"
+                 f"program P\n  use {module}, only: {bind}\n  use WRONG_MOD, only: WRONG\n  implicit none\n"
+                 f"  call {bind}(WRONG)\nend program P\n")
+        if set(names) & selected:
+            jobs.append(("bind", module, bind, "a procedure with another interface", probe, None))
+
+    # Whole-file modules (MOD12f), probed in a build that selects them.
+    views = {m.name[3:5]: m.read_text().split() for m in (tree / "bin").glob("FVS??_sourceList.txt")}
+    for path, info in sorted(WHOLE.items()):
+        if info["batch"] not in ARGS.batch:
+            continue
+        selecting = [v for v, f in views.items() if f"../{info['module_file']}" in f]
+        variant = "ie" if "ie" in selecting else selecting[0]
+        old = list(frozen(path))
+        for unit in units(old):
+            types = dummy_types(old, unit)
+            for name, args, kind in [(unit["name"], unit["args"], unit["kind"])] + \
+                    [(e["name"], e["args"], "subroutine") for e in unit["entries"]]:
+                extra = ",".join(["1"] * (len(args) + 1))
+                wrong = ",".join(wrong_literal(types.get(a, implicit_type(a))) for a in args)
+                for label, actual in (("one argument too many", extra), ("wrong argument types", wrong)):
+                    if label == "wrong argument types" and not args:
+                        continue
+                    result = "integer :: R\n" if kind == "function" else ""
+                    stmt = f"R = {name}({actual})" if kind == "function" else f"call {name}({actual})"
+                    checked = (f"program P\n  use {info['module']}, only: {name}\n  implicit none\n"
+                               f"  {result}  {stmt}\nend program P\n")
+                    legacy = (f"program P\n  implicit none\n  {result}  "
+                              + (f"integer, external :: {name}\n" if kind == "function" else f"external :: {name}\n")
+                              + f"  {stmt}\nend program P\n")
+                    jobs.append(("call", info["module"], name, label, checked, legacy,
+                                 tree / "bin" / f"FVS{variant}_buildDir"))
+
+    def run(job):
+        kind, module, name, label, checked, legacy, *where = job
+        include_dir = where[0] if where else include
+        base = work / f"{name}-{label.replace(' ', '_')}"
+        ok, message = compile_ok(base / "checked", checked, include_dir)
+        if kind == "bind":
+            if ok:
+                return f"{module}: {name} accepted {label}"
+            if "Interface mismatch" not in message:
+                return f"{module}: {name} with {label} failed for another reason: {message.strip()[:300]}"
+            return None
+        expected = (("More actual than formal arguments", "There is no specific")
+                    if label == "one argument too many"
+                    else ("Type mismatch in argument", "Rank mismatch in argument", "There is no specific"))
+        if ok:
+            return f"{module}: {name} with {label} was accepted through the dispatcher"
+        if "Fatal Error" in message or not any(e in message for e in expected):
+            return f"{module}: {name} with {label} failed for another reason: {message.strip()[:300]}"
+        if legacy is not None:
+            accepted, error = compile_ok(base / "legacy", legacy, include_dir)
+            if not accepted:
+                return f"{module}: {name} with {label} was rejected as a legacy external: {error.strip()[:200]}"
+        return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(run, jobs))
+    problems = [r for r in results if r]
+    # A dispatcher called before anything is bound stops with a message.
+    host = sorted(groups)[0]
+    name = groups[host][0]
+    ref_path, _ = next((p, i) for p, i in sources.items() if name in i["rename"])
+    unit = next(u for u in units(list(frozen(ref_path))) if u["name"] == name)
+    types = dummy_types(list(frozen(ref_path)), unit)
+    decls = "".join(f"  {types.get(a, implicit_type(a)).split('(')[0] if not types.get(a, '').startswith('character') else types[a]} :: {a}\n"
+                    for a in unit["args"])
+    probe = (f"program P\n  use {host}_MOD, only: {name}\n  implicit none\n{decls}"
+             f"  call {name}({','.join(unit['args'])})\nend program P\n")
+    objects = [str(include / f) for f in ("dispatch_mod.o", f"{host.lower()}_mod.o", "varcfg_mod.o")]
+    ok, message = compile_ok(work / "unbound", probe, include, objects)
+    if not ok:
+        problems.append(f"unbound control did not build: {message.strip()[:300]}")
+    else:
+        run_ = subprocess.run([str(work / "unbound/probe")], capture_output=True, text=True)
+        if run_.returncode == 0 or f"no implementation of {name} is bound" not in run_.stderr:
+            problems.append(f"unbound {name} did not stop with a message: {run_.returncode} {run_.stderr[:200]}")
+    print(f"compiler controls: {len(jobs)} probes, {sum(r is None for r in results)} as expected; "
+          f"unbound control {'passed' if not problems or not problems[-1].startswith('unbound') else 'failed'}")
+    return problems
+
+
+ARGS = None
+
+if __name__ == "__main__":
+    sys.exit(main())

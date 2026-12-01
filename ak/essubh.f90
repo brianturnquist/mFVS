@@ -3,6 +3,7 @@
 !=================================================!
 ! AK $Id$
 subroutine ESSUBH (I,HHT,DELAY,GENTIM,TRAGE,JOSTND,DEBUG)
+  use HTCALC_MOD, only: HTCALC
   implicit none
 
   !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS

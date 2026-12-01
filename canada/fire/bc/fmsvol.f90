@@ -3,6 +3,9 @@
 !=============================!
 ! CANADA-FIRE-BC $Id$
 subroutine FMSVOL (II, XHT, VOL2HT, DEBUG, IOUT)
+  use BRATIO_MOD, only: BRATIO
+  use CFTOPK_MOD, only: CFTOPK
+  use CFVOL_MOD, only: CFVOL
   implicit none
 
   !     CALLED FROM: FMSOUT
@@ -53,20 +56,12 @@ subroutine FMSVOL (II, XHT, VOL2HT, DEBUG, IOUT)
   real    :: D,H,BARK,XHT,VOL2HT
   integer :: IOUT,II,JSP,IHT
   integer :: CRWNRTO
-  real    :: XH,XD,BRATIO,D2H,X
+  real    :: XH,XD,D2H,X
   character(len=1) :: LIVEDEAD
 
   !     BC returns total and merchantable cubic volume, without a separate
   !     sawtimber-cubic result. Keep that unused correction at zero and check
   !     the complete interface so later argument additions cannot shift it.
-  interface
-     subroutine CFTOPK(ISPC,D,H,TCF,MCF,SCF,VMAX,LCONE,BARK,ITHT)
-       implicit none
-       integer :: ISPC,ITHT
-       real :: D,H,TCF,MCF,SCF,VMAX,BARK
-       logical :: LCONE
-     end subroutine CFTOPK
-  end interface
 
   !     CALCULATE THE VOLUME
 

@@ -22,6 +22,7 @@ contains
     use KEYRDR_MOD, only: KEYRDR
     use FNDKEY_MOD, only: FNDKEY
     use VARCFG_MOD, only: CFG_LMETRICVAR
+    use DBSSTANDIN_MOD, only: DBSSTANDIN
     implicit none
 
     !     OPTION PROCESSOR FOR DATA BASE CONNECTIVITY
