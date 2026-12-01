@@ -140,7 +140,9 @@ implementations and consumers before using them.
    the next. If a migration fails, correct or undo only that migration.
 3. **Convert while the 24 separate builds still exist.** SP04–SP14 keep the 24
    programs, so the existing suite verifies every step. The single program is
-   linked only once every variant compiles the same sources.
+   linked only once every variant compiles the same sources. After SP18
+   this rule is historical: there is one build, and each task runs the
+   suite for every default through it.
 4. **Keep model corrections separate.** If a checked interface or a layout
    change exposes an invalid legacy call or undefined state, record it in
    `FOUND_BUGS.md` and defer that migration until a separate correctness change
@@ -150,7 +152,9 @@ implementations and consumers before using them.
    two implementations is optional later clean-up, not part of this plan.
 6. **Preserve external symbols,** calling conventions and executable/
    shared-library behavior. Inspect external callers, callbacks and exported
-   COMMON symbols before moving or renaming their definitions.
+   COMMON symbols before moving or renaming their definitions. From SP18a
+   the preserved boundary is the documented API in MOD09's inventory,
+   not every symbol a library happened to export.
 7. **Preserve the existing commentary and formatting.** Use the repository's
    free-form style, `implicit none`, two-space indentation and banner comments.
    Explain dependencies, initialization, aliases and compatibility adapters
@@ -163,8 +167,8 @@ implementations and consumers before using them.
    and stop/restart.
 9. **Keep the build honest.** The build may use nothing the original F77 build
    did not; Python remains allowed for test tools only. Check source-list
-   membership and clean/incremental builds when module dependencies change,
-   and run `git diff --check`.
+   membership (until SP18 removes the source lists) and clean/incremental
+   builds when module dependencies change, and run `git diff --check`.
 10. **Keep evidence out of the repository.** Builds and raw outputs go in
     disposable temporary directories. For each completed task or bounded
     subtask, add a short dated result beneath its entry: affected
@@ -462,17 +466,25 @@ reaches them.
   Make passed through SP05 and needs a current clean build and first-call
   check after SP07. Obtain current Linux evidence as well.
 
-  Close the GNU CMake build gaps before SP16. The default macOS BC build
-  fails at Windows-only `__declspec` declarations on both the pre-migration
-  source and HEAD. Adding the Unix define reaches unresolved Fortran
-  references in `FVSsql`. The MinGW split-library link gap from MOD06 is
-  still open. Preserve the exposed C and Fortran entry points when resolving
-  library ownership or linkage. Visual Studio/MSVC with Intel Fortran
-  remains a compatibility boundary, with an explicit compiler error in
-  SP07's constructor. Qualify that path separately before claiming support.
-  Acceptance for each supported path: clean and incremental Make/CMake
-  builds as applicable, and a legacy shared-library client reading initialized
-  data on its first call. Include BC (CFIM/C++) and at least one U.S. variant.
+  *Narrowed 1 December 2026.* Before SP16, keep only Windows Make
+  qualified, since it is the path the suite runs on: a current clean
+  build and first-call check after SP07, repeated at SP14. The other paths
+  are qualified once, on the single-program recipe, in SP16, rather than
+  on the per-variant recipes SP18 removes. Known gaps to close there: the
+  default macOS BC build under GNU CMake fails at Windows-only
+  `__declspec` declarations on both the pre-migration source and HEAD, and
+  adding the Unix define reaches unresolved Fortran references in
+  `FVSsql`. The MinGW split-library link gap from MOD06 belongs to the
+  per-variant `FVS_${varName}` library structure and is re-examined
+  against the new recipe. Preserve the exposed C and Fortran entry points
+  when resolving library ownership or linkage. Visual Studio/MSVC with
+  Intel Fortran remains a compatibility boundary; SP15 removes its
+  explicit compiler error in SP07's constructor, but the path still needs
+  its own qualification before support is claimed.
+  Acceptance (Windows Make): clean and incremental builds, and a
+  shared-library client reading initialized data on its first call, for BC
+  (CFIM/C++) and at least one U.S. variant. From SP15 on, "first call"
+  means the first call after selection.
 
 - [x] **MOD07 — Migrate and verify the procedure pilot.**
   Depends on MOD06. Move ISTFNB into `base/istfnb_mod.f90` (ISTFNB_MOD) and
@@ -1905,9 +1917,11 @@ several native implementations against the same configuration.
   Depends on MOD08–MOD14. Reconcile definitions and callers with MOD03,
   including functions, indirect calls and preprocessor-selected paths.
   Investigate remaining implicit internal calls with compiler diagnostics and
-  source inspection. Acceptance: all in-scope internal contracts are checked;
-  any external interfaces or deferred defects are individually identified. A
-  clean build using permissive argument-mismatch flags alone is insufficient.
+  source inspection. List every internal call still made through a legacy
+  external wrapper, with its reason, as the input to SP18a. Acceptance: all
+  in-scope internal contracts are checked; any external interfaces or
+  deferred defects are individually identified. A clean build using
+  permissive argument-mismatch flags alone is insufficient.
 
 - [ ] **SP13 — Performance check.**
   Time a representative set against the O34 baseline before the final link.
@@ -1948,12 +1962,40 @@ several native implementations against the same configuration.
   Implement the command-line and library selection from SP00(c)/(d),
   including the variant-selection API call, and fail clearly when no
   variant is selected. Route remaining behavioral identity reads through the
-  runtime configuration before their first use. Acceptance: every default
-  selects and initializes correctly, including the metric startup header,
-  and incompatible selections fail before altering state.
+  runtime configuration before their first use.
+
+  The table is the one record of which implementation each default uses.
+  Binding the dispatchers' procedure pointers from it replaces the 24
+  `BINDIMPL_XX` modules, which are deleted. Keep the procedure pointers and
+  DISPATCH_UNBOUND: they are the mechanism Stage B's overrides would use.
+  Generate a report from the table listing, for each default, the
+  implementation bound to every dispatched family, and keep it in the
+  parity tests so that it cannot drift from the code.
+
+  Initialize at selection, not at load. The variant is unknown when the
+  single library is loaded, so `base/blkinit.c`'s load-time constructor
+  cannot run the right BLKINIT routines. Under SP00(d) every client selects
+  before any configuration-dependent call, so the selection call (or the
+  command-line parse) runs the default's initialization routines once.
+  Delete the constructor, and with it its `#error` for compilers without
+  one (the MOD06a block on Visual Studio/Intel Fortran).
+
+  Fold `VARACD` into the configuration owner: set it from
+  `CFG_VARIANTCD` at selection, so the program has one identity source.
+  The value already equals `CFG_VARIANTCD` (SP04), so nothing printed or
+  stored changes; the rest of its COMMON block stays for MOD23. SP15 also
+  removes the `VARIANTCD`, `LMETRICVAR` and `MAXSP_NATIVE` constants with
+  the per-variant `PRGPRM` files.
+
+  Acceptance: every default selects and initializes correctly, including
+  the metric startup header, and incompatible selections fail before
+  altering state. No `BINDIMPL_XX` module or load-time constructor remains.
+  Each default binds the same implementations as its SP14 program, as the
+  table report shows, and initialized data read through the API after
+  selection matches the SP14 library's first-call values.
 
 - [ ] **SP16 — Build the single program and convert the API clients.**
-  Depends on MOD06a for each supported build path.
+  Depends on MOD06a's Windows Make qualification.
   Add Make and CMake targets that compile and link the `FVS` executable
   and library once; the per-variant targets stay until SP18 for
   comparison. CMake needs distinct target names for the two, each with
@@ -1967,10 +2009,15 @@ several native implementations against the same configuration.
   test makefiles run through `--program "FVS --variant={variant}"`.
   Convert the in-repository API clients (`tests/APIviaR`,
   `tests/APImemTables`) to load `FVS` and select their variant first.
-  Acceptance: fresh, incremental and parallel builds succeed. The converted
-  clients pass on each supported platform. A configuration-dependent API
-  call before selection, and a conflicting second selection, return errors
-  without altering state.
+  Qualify the other build paths here, on the single-program recipe, rather
+  than on the per-variant recipes SP18 removes (see MOD06a): GNU CMake
+  on macOS, Linux and Windows, including the open `FVSsql` and `__declspec`
+  gaps, Linux Make, and Visual Studio/MSVC with Intel Fortran if it is to
+  be supported.
+  Acceptance: fresh, incremental and parallel builds succeed on each
+  supported path. The converted clients pass on each supported platform. A
+  configuration-dependent API call before selection, and a conflicting
+  second selection, return errors without altering state.
 
 - [ ] **SP17 — Verify the single program.**
   Run the full suite for each default, as `FVS --variant=xx` through the
@@ -1987,9 +2034,43 @@ several native implementations against the same configuration.
   building the SP14 revision's `FVSxx` programs as its parity reference.
   Update the README, Contributing.md and parity guidance, with a note for
   outside clients giving the command-line and API replacements for the
-  retired names. Acceptance: Make and CMake build one executable and one
-  library, no `FVSxx` executable or library is built or installed, and all
-  24 defaults run through the same build and pass the suite.
+  retired names.
+
+  Re-pin the corrected reference to the SP17 revision, which SP17 proves
+  identical to both the corrected reference and the SP14 programs, so that
+  Phase 8 compares one current build with one reference build rather than
+  rebuilding 24 per-variant programs on a cache miss. Keep `513a51c5` and
+  original F77 reachable for the separate comparisons MOD27 reports.
+
+  Retire or collapse the tooling that exists only for per-variant
+  manifests: the source-list membership checks, the SP02 collision report,
+  the inventory assertions about per-variant definitions, the per-library
+  symbol comparisons and the 24-image checks such as
+  `check_block_data_init.py`. Keep a check only if it still tests the one
+  program. Mark rule 3 as historical and drop rule 9's source-list check.
+
+  Acceptance: Make and CMake build one executable and one library, no
+  `FVSxx` executable or library is built or installed, and all 24 defaults
+  run through the same build and pass the suite against the re-pinned
+  reference.
+
+- [ ] **SP18a — Retire the internal legacy external wrappers.**
+  Depends on SP18 and MOD15. `dispatch/` holds 54 `_ext.f90` files
+  (about 1,750 lines) that keep each dispatched name callable as an
+  external. Their callers are internal calls not yet converted, including
+  the 21 calls in branches guarded by the compile-time variant code (now
+  compiled with every callee present, so they can import the
+  dispatchers); calls held on the legacy external by a deferred bug
+  (77–80 and any later ones); and possible outside users, of which MOD09's
+  inventory found none. Convert the first group, keep a wrapper only for
+  a deferred-bug call or a consumer in MOD09's inventory, and delete the
+  rest along with the wrappers MOD10–MOD14 left in old files for the same
+  purpose. Narrow rule 6 to the documented API boundary in MOD09's
+  inventory (the `fvs*` entry points and their C bindings), and replace
+  the per-library check that every previously exported symbol survives
+  with a check of that boundary.
+  Acceptance: every remaining wrapper is listed with its reason; the
+  documented API boundary is unchanged; all 24 defaults pass the suite.
 
 ## Phase 8. State ownership in the single source set
 
@@ -2057,7 +2138,10 @@ cycle.
   Depends on the supporting MOD19–MOD22 batches. Split CONTRL, PLOT, operation
   scheduling and remaining core blocks by actual declaration/storage units.
   Preserve GRINIT defaults, keyword overrides, treatment sequencing and
-  stand/cycle reset boundaries. Acceptance: successive stands, repeated
+  stand/cycle reset boundaries. `VARACD` is already set from the
+  configuration owner (SP15); move its declaration with the rest of its
+  block, or replace its reads with `CFG_VARIANTCD` if that leaves nothing
+  printed or stored changed. Acceptance: successive stands, repeated
   library entry and interrupted/resumed projections preserve control flow and
   results, with no accidental default initialization from the new modules.
 
@@ -2092,7 +2176,7 @@ cycle.
 ## Phase 9. Acceptance
 
 - [ ] **MOD27 — Complete the module and shared-data acceptance review.**
-  Depends on MOD15, MOD26 and SP18. Reconcile both inventories, run the full
+  Depends on MOD15, MOD26, SP18 and SP18a. Reconcile both inventories, run the full
   corrected-reference suite for every default configuration and report the
   separate original-F77 result. Exercise the supported build paths, public
   library calls, relevant extensions, multi-stand execution and stop/restart.
@@ -2146,9 +2230,10 @@ as an ordinary option.
   Acceptance per component: as SP22, plus documented provenance.
 
 - [ ] **SP24 — User documentation.**
-  Generate per-variant tables of default configurations from the
-  configuration table, showing which equations each variant uses and which
-  variant they come from. Add guidance on when an override is scientifically
+  SP15 already generates, from the configuration table, the
+  implementation each default binds for every dispatched family. Extend
+  that report into per-variant user tables showing which equations each
+  variant uses and, with overrides, which variant they come from. Add guidance on when an override is scientifically
   defensible. Acceptance: the tables match the code. Changing any default is a
   separate, documented model change.
 
