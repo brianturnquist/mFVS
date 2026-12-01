@@ -1,5 +1,5 @@
 
-all : akt01 akt02
+all : akt01 akt02 AKExtStubs
 
 akt01 : 
 	@echo Test akt01, basic functionality 
@@ -19,6 +19,12 @@ akt02 :
 	-diff -w akt01.tmp akt01.tmp.save
 	rm akt01.tmp akt01.tmp.save
 	@echo Test akt02 ended
+
+AKExtStubs :
+	@echo "Test AKExtStubs (SP08 + MOD14 stubs: climate, root disease, ORGANON)"
+	rm -f AKExtStubs.db AKExtStubs.out AKExtStubs.sum
+	-../../bin/FVSak --keywordfile=AKExtStubs.key
+	@echo "Test AKExtStubs ended"
 
 clean : 
 	rm -rfv akt.stop akt01.out akt01.sng akt01.sum FVS_Data.db FVSOut.db

@@ -12,6 +12,10 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
   use HTGF_MOD, only: HTGF
   use RCON_MOD, only: RCON
   use FMSDIT_MOD, only: FMSDIT
+  use EXCOV_MOD, only: CVGO, CVBROW, CVCNOP
+  use EXECON_MOD, only: ECSTATUS
+  use EXFERT_MOD, only: FFERT
+  use EXRD_MOD, only: RDMN2, RDTRP
   implicit none
 
   !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.

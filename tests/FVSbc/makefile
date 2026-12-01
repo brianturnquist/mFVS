@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -171,6 +171,12 @@ BCLimit :
 	-../../bin/FVSbc --keywordfile=BCLimitRestart.key --stoppoint=2,2028,BCLimitRestart.stop
 	-../../bin/FVSbc --restart=BCLimitRestart.stop
 	@echo "Test BCLimit ended"
+
+BCExtStubs :
+	@echo "Test BCExtStubs (SP08 + MOD14 stubs: cover, economics, fertilization, ORGANON)"
+	rm -f BCExtStubs.db BCExtStubs.out BCExtStubs.sum
+	-../../bin/FVSbc --keywordfile=BCExtStubs.key
+	@echo "Test BCExtStubs ended"
 
 clean:
 # Do nothing, no rule

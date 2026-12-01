@@ -7,7 +7,7 @@ module FVS_API_LINKS_MOD
   private
 
   public :: FVS, fvsGetICCode, FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD
-  public :: MISPUTZ, SPESRT, OPADD, OPINCR
+  public :: SPESRT, OPADD, OPINCR
 
   !     These routines still belong to the simulator families that define
   !     them. Declare their existing external contracts here for the API
@@ -40,10 +40,6 @@ module FVS_API_LINKS_MOD
 
     subroutine PUTSTD
     end subroutine PUTSTD
-
-    subroutine MISPUTZ(ITREE,IDMR)
-      integer :: ITREE,IDMR
-    end subroutine MISPUTZ
 
     subroutine SPESRT
     end subroutine SPESRT

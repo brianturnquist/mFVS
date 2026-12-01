@@ -15,6 +15,7 @@ contains
   subroutine DBSTRLS(IWHO,KODE,TEM)
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+    use EXMIST_MOD, only: MISGET
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DATA TO THE DATABASE

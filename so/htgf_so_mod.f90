@@ -18,6 +18,7 @@ contains
     use BRATIO_MOD, only: BRATIO
     use HTCALC_MOD, only: HTCALC
     use FINDAG_MOD, only: FINDAG
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -52,7 +53,6 @@ contains
     real    :: Y1,Y2,FBY1,FBY2,ZBIAS,ZTEST,ZADJ,CLOSUR,DIA
     real    :: RHR(MAXSP),RHYXS(MAXSP),RHM(MAXSP),RHB(MAXSP)
     real    :: COF(9,5),COF1(9,3),COF6(9,5),AZBIAS(MAXSP),BZBIAS(MAXSP)
-    real    :: MISHGF
 
     !  COEFFICIENTS--CROWN RATIO (CR) BASED HT. GRTH. MODIFIER
 

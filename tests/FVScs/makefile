@@ -1,5 +1,5 @@
 
-all : cst01 cst02
+all : cst01 cst02 CSExtStubs
 
 cst01 : 
 	@echo Test cst01, basic functionality 
@@ -19,6 +19,12 @@ cst02 :
 	-diff -w cst01.tmp cst01.tmp.save
 	rm cst01.tmp cst01.tmp.save
 	@echo Test cst02 ended
+
+CSExtStubs :
+	@echo "Test CSExtStubs (SP08 + MOD14 stubs: climate, cover, mistletoe, root disease, ORGANON)"
+	rm -f CSExtStubs.db CSExtStubs.out CSExtStubs.sum
+	-../../bin/FVScs --keywordfile=CSExtStubs.key
+	@echo "Test CSExtStubs ended"
 
 clean : 
 	rm -rfv cst.stop cst01.out cst01.sng cst01.sum FVS_Data.db FVSOut.db

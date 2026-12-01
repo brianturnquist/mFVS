@@ -1,5 +1,5 @@
 
-all : cat01 cat02
+all : cat01 cat02 CAExtStubs
 
 cat01 : 
 	@echo Test cat01, basic functionality 
@@ -19,6 +19,12 @@ cat02 :
 	-diff -w cat01.tmp cat01.tmp.save
 	rm cat01.tmp cat01.tmp.save
 	@echo Test cat02 ended
+
+CAExtStubs :
+	@echo "Test CAExtStubs (SP08 + MOD14 stubs: root disease, ORGANON)"
+	rm -f CAExtStubs.db CAExtStubs.out CAExtStubs.sum
+	-../../bin/FVSca --keywordfile=CAExtStubs.key
+	@echo "Test CAExtStubs ended"
 
 clean : 
 	rm -rfv cat.stop cat01.out cat01.sng cat01.sum FVS_Data.db FVSOut.db

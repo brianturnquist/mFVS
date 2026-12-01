@@ -41,6 +41,12 @@ contains
     use SITSET_MOD, only: SITSET
     use FMIN_MOD, only: FMIN
     use FMINIT_MOD, only: FMINIT
+    use EXCLIM_MOD, only: CLINIT, CLIN
+    use EXCOV_MOD, only: CVINIT, CVIN
+    use EXECON_MOD, only: ECINIT, ECIN
+    use EXFERT_MOD, only: FFIN
+    use EXRD_MOD, only: RDINIT, RDATV, RDESIN, RDIN
+    use EXMIST_MOD, only: MISIN0, MISINT, MISIN
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)

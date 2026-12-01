@@ -279,11 +279,14 @@ def dummy_types(lines: list[str], unit: dict) -> dict[str, str]:
         attrs = [a.strip().lower() for a in split_top((m[3] or "").lstrip(","))]
         if "parameter" in attrs:
             continue
+        # A DIMENSION attribute shapes every entity without its own bounds
+        # (econ's `integer,intent(in),dimension(NCYC) :: IY`, SP08).
+        shape = next((re.match(r"dimension\s*(\(.*\))", a)[1] for a in attrs if a.startswith("dimension")), None)
         for ent in split_top(m[4]):
             em = re.match(r"([A-Za-z]\w*)\s*(\((?:[^()]|\([^()]*\))*\))?", ent)
             types[em[1].upper()] = (m[1] + (m[2] or "")).lower().replace(" ", "")
-            if em[2]:
-                dims[em[1].upper()] = em[2]
+            if em[2] or shape:
+                dims[em[1].upper()] = em[2] or shape
     return {name: t + (dims.get(name, "") or "").replace(" ", "").upper() for name, t in types.items()}
 
 

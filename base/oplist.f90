@@ -8,6 +8,11 @@ recursive subroutine OPLIST (LFIRST,NPLT,MGMID,ITITLE)
   use OPBISR_MOD, only: OPBISR
   use OPSORT_MOD, only: OPSORT
   use FMIN_MOD, only: FMKEY
+  use EXCLIM_MOD, only: CLKEY
+  use EXCOV_MOD, only: CVKEY
+  use EXECON_MOD, only: ECKEY
+  use EXRD_MOD, only: RDKEY
+  use EXMIST_MOD, only: MISKEY
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

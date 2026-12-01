@@ -35,6 +35,22 @@
 ../dispatch/dunn_ext.f90
 ../dispatch/ecocls_mod.f90
 ../dispatch/ecocls_ext.f90
+../dispatch/excfim_mod.f90
+../dispatch/excfim_ext.f90
+../dispatch/exclim_mod.f90
+../dispatch/exclim_ext.f90
+../dispatch/excov_mod.f90
+../dispatch/excov_ext.f90
+../dispatch/execon_mod.f90
+../dispatch/execon_ext.f90
+../dispatch/exfert_mod.f90
+../dispatch/exfert_ext.f90
+../dispatch/exmist_mod.f90
+../dispatch/exmist_ext.f90
+../dispatch/exorganon_mod.f90
+../dispatch/exorganon_ext.f90
+../dispatch/exrd_mod.f90
+../dispatch/exrd_ext.f90
 ../dispatch/findag_mod.f90
 ../dispatch/findag_ext.f90
 ../dispatch/fmcba_mod.f90
@@ -73,6 +89,8 @@
 ../dispatch/habtyp_mod.f90
 ../dispatch/habtyp_ext.f90
 ../dispatch/htcalc_mod.f90
+../dispatch/htdbh_mod.f90
+../dispatch/htdbh_ext.f90
 ../dispatch/htgf_mod.f90
 ../dispatch/htgf_ext.f90
 ../dispatch/initre_mod.f90
@@ -173,7 +191,7 @@
 ../canada/on/grinit_on_mod.f90
 ../vbase/grohed.f90
 ../canada/on/htcalc_on_mod.f90
-../vbase/htdbh_ls.f90
+../vbase/htdbh_ls_mod.f90
 ../canada/on/htgf_on_mod.f90
 ../canada/on/htont_mod.f90
 ../canada/on/htont.f90
@@ -343,15 +361,22 @@
 ../base/exbm.f90
 ../base/exbrus.f90
 ../base/exbudl.f90
+../base/exclim_stub_mod.f90
 ../base/exclim.f90
+../base/excov_stub_mod.f90
 ../base/excov.f90
 ../base/exdfb.f90
 ../base/exdftm.f90
+../base/execon_stub_mod.f90
 ../base/execon.f90
+../base/exfert_stub_mod.f90
 ../base/exfert.f90
+../base/exmist_stub_mod.f90
 ../base/exmist.f90
 ../base/exmpb.f90
+../base/exorganon_stub_mod.f90
 ../base/exorganon.f90
+../base/exrd_stub_mod.f90
 ../base/exrd.f90
 ../base/extree.f90
 ../base/fndkey_mod.f90
@@ -645,8 +670,8 @@
 
 ../fire/vbase/fmburn_mod.f90
 ../fire/vbase/fmburn.f90
-../canada/fire/bc/fmcanc.f90
-../canada/fire/bc/fmcfim.f90
+../canada/fire/bc/fmcanc_bc_mod.f90
+../canada/fire/bc/fmcfim_bc_mod.f90
 ../canada/fire/bc/fmcons_bc_mod.f90
 
 ../fire/base/fmbrkt_mod.f90

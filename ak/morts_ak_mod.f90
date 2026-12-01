@@ -17,6 +17,7 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
+    use EXCLIM_MOD, only: CLMORTS
     implicit none
 
     ! VWC $Id$

@@ -8,6 +8,8 @@ subroutine ESTAB (KDT)
   use BACHLO_MOD, only: BACHLO
   use ESRANN_MOD, only: ESRANN, ESRNSD
   use CWCALC_MOD, only: CWCALC
+  use EXRD_MOD, only: RDESCP, RDESTB
+  use EXMIST_MOD, only: MISPUTZ
   implicit none
 
   ! Common blocks

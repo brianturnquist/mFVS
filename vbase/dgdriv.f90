@@ -11,6 +11,8 @@ subroutine DGDRIV
   use RANN_MOD, only: RANN
   use BRATIO_MOD, only: BRATIO
   use DGBND_MOD, only: DGBND
+  use EXCLIM_MOD, only: CLGMULT
+  use EXMIST_MOD, only: MISDGF
   implicit none
 
   !  THIS SUBROUTINE SERVES TWO PURPOSES:
@@ -86,7 +88,6 @@ subroutine DGDRIV
   integer :: NUMCAL(MAXSP)
   integer :: ISI,IREFI,N
   integer :: I,ISPC,I1,I2,I3,ITRIPU,ITRIPL,KOUT,K,ISPEC,KK
-  real    :: MISDGF
   real    :: STDRAT(MAXSP),CORTEM(MAXSP)
   real    :: SCALE,CORNEW,DEV,DEVSQ,XNOB,FN,SPOPN,SPOPX,SNP,SNX,SNXY
   real    :: SNYY,DN,DX,RPN,PX,P,BARK,EDDS,TERM,RESLOG,WC,BPOPX,BNX,BNY

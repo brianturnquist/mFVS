@@ -16,6 +16,7 @@ contains
   subroutine HTGF_IE
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -75,7 +76,6 @@ contains
     real    :: COF6,COF7,COF8,COF9,TEMD,Y1,Y2,FBY1,FBY2,Z,ZADJ,CLOSUR
     real    :: DIA,PSI,H,HTNEW,TEMHTG
     real    :: COFLM(9,3),COFAS(9,3)
-    real    :: MISHGF
 
     data HGLD(1:MAXSP_NATIVE)/-.04935,-.3899,-.4574,-.09775,-.1555,-.1219,&
          &-.2454,-.5720,-.1997,-.5657,-.1219,&

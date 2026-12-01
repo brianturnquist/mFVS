@@ -2,55 +2,15 @@
 !   canada/newmist : dmmdmr   !
 !=============================!
 ! CANADA-NEWMIST $Id$
-subroutine DMMDMR(New, Old)
+! External compatibility wrapper for DMMDMR_MOD's DMMDMR (SP08 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+subroutine DMMDMR(NEW,OLD)
+  use DMMDMR_MOD, only: DMMDMR_CHECKED => DMMDMR
   implicit none
-
-  ! **DMMDMR -- NISI  Date of last revision: April 9 1994
-
-  ! Purpose:
-  !   In order to keep the interim model spread equations distinct from
-  ! the NISI, a different DMR array is used for the NISI. This routine
-  ! copies the NISI value into the Interim model array, so that the
-  ! Interim model routines can process the results in a consistent way.
-
-  ! Called by:
-
-  !     MISTOE
-
-  ! Other routines called:
-
-  !     [none]
-
-  ! Argument list definitions:
-
-  !     INTEGER New     (I) DMR computed by the NISI
-  !     INTEGER Old     (O) DMR array used by the Interim model
-
-  ! Local variable definitions:
-
-  !     INTEGER i           Loop counter for the treelist records
-
-  ! Common block variables and parameters:
-
-  !     MAXTRE  PRGPRM
-
-  ! Common blocks
   include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-
-  ! Variables
-  integer :: New
-  integer :: Old
-
-  dimension New(MAXTRE)
-  dimension Old(MAXTRE)
-
-  integer :: i
-
-  do i = 1, ITRN
-     Old(i) = New(i)
-     100 continue
-  end do
-
+  integer :: NEW(MAXTRE)
+  integer :: OLD(MAXTRE)
+  call DMMDMR_CHECKED(NEW,OLD)
   return
-end
+end subroutine DMMDMR

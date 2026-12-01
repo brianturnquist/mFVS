@@ -7,6 +7,11 @@ subroutine PUTSTD
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use PUTGETSP_MOD, only: BFWRSP,IFWRSP
   use FMINIT_MOD, only: FMATV
+  use EXCLIM_MOD, only: CLACTV, CLPUT
+  use EXCOV_MOD, only: CVGO, CVPUT
+  use EXECON_MOD, only: ECNPUT
+  use EXRD_MOD, only: RDATV, RDPPPT
+  use EXMIST_MOD, only: MISACT, MSPPPT
   implicit none
 
   !     STASH A STAND TO THE MASS STORAGE

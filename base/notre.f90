@@ -4,6 +4,7 @@
 ! BASE $Id$
 subroutine NOTRE
   use VARCFG_MOD, only: CFG_MAXTP1, CFG_MAXTRE
+  use EXRD_MOD, only: RDPRIN
   implicit none
 
   !  THIS SUBROUTINE CALCULATES THE NUMBER OF TREES PER ACRE EACH

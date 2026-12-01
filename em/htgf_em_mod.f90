@@ -17,6 +17,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
     use POTHTG_MOD, only: POTHTG
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -64,7 +65,6 @@ contains
     real    :: COF6,COF7,COF8,COF9,TEMD,Y1,Y2,FBY1,FBY2,Z,ZADJ,CLOSUR
     real    :: HGHC(8),HGLDD(8),HGH2(8),DIA,PSI,HTNEW
     real    :: COFLM(9,3),COFAS(9,3)
-    real    :: MISHGF
 
     !  SPECIES ORDER:
     !   1=WB,  2=WL,  3=DF,  4=LM,  5=LL,  6=RM,  7=LP,  8=ES,

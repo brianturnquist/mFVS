@@ -26,6 +26,7 @@ contains
     use FMFINT_MOD, only: FMFINT
     use FMCFIR_MOD, only: FMCFIR
     use FMEFF_MOD, only: FMEFF
+    use EXCFIM_MOD, only: FMCFIM, FMCANC
     implicit none
 
     !  SINGLE-STAND VERSION

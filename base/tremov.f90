@@ -3,6 +3,7 @@
 !=======================!
 ! BASE $Id$
 subroutine TREMOV (IREC1,IREC2)
+  use EXMIST_MOD, only: MISGET, MISPUT
   implicit none
 
   !      SWITCH THE TREES FROM POSITION IREC1 AND POSITION IREC2.

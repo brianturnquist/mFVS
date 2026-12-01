@@ -17,6 +17,8 @@ contains
     use EVPRED_MOD, only: FISHER
     use ALGEVL_MOD, only: ALGEVL
     use VARCFG_MOD, only: CFG_MAXSP
+    use EXORGANON_MOD, only: GETORGV
+    use EXMIST_MOD, only: MISGET
     implicit none
 
     !     CALLED FROM EVMON, LOADS AND MAINTAINS THE TEST VARIABLE TABLES.

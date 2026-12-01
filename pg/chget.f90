@@ -5,6 +5,7 @@
 subroutine CHGET
   use DBSPPGET_MOD, only: DBSCHGET
   use VARCFG_MOD, only: CFG_MAXSP
+  use EXMIST_MOD, only: MSCHGET
   implicit none
 
   !     READ THE ALL-DATA CHARACTER DATA FROM THE DA FILE.

@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : Hardwood ONFocused ONRestart ONLimit ONCrnmult
+all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs
 
 Hardwood :
 	@echo "Test Hardwood (1 stands)"
@@ -80,3 +80,9 @@ ONCrnmult :
 	rm -f ONCrnmult.db ONCrnmult.out ONCrnmult.sum
 	-../../bin/FVSon --keywordfile=ONCrnmult.key
 	@echo "Test ONCrnmult ended"
+
+ONExtStubs :
+	@echo "Test ONExtStubs (SP08 + MOD14 stubs: climate, cover, mistletoe, root disease, economics, fertilization, ORGANON)"
+	rm -f ONExtStubs.db ONExtStubs.out ONExtStubs.sum
+	-../../bin/FVSon --keywordfile=ONExtStubs.key
+	@echo "Test ONExtStubs ended"

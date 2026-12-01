@@ -607,6 +607,10 @@ def config_use(code: str, name: str) -> tuple[str, str]:
         return "initializer", "declaration initializer"
     if DECL.match(code) or re.match(r"(dimension|common)\b", low):
         return ("storage dimension", "declaration") if size else ("identity test", "declaration")
+    if re.match(r"import\b", low):
+        # An interface body's IMPORT (SP08's dispatchers) brings in the size
+        # its dummy declarations use.
+        return ("storage dimension", "interface import") if size else ("identity test", "interface import")
     if not size:
         if name.upper() == "VARACD" and re.search(r"\bvaracd\s*=(?!=)", low):
             return "identity test", "runtime assignment"
@@ -763,7 +767,11 @@ def implementation_tag(source: str, variants: list[str], name: str) -> str:
     stem = Path(source).stem.lower()
     if len(variants) == 1:
         return variants[0].upper()
-    if stem.startswith(name.lower()) and stem != name.lower():
+    # A stem that adds a variant or region code to the name (misintca.f90,
+    # htgf_ls.f90). Other remainders are part of the file's own name
+    # (clputget.f90 holds CLPUT and CLGET; misputz.f90 MISPUT and MISPUTZ),
+    # so they fall through to the directory rules (SP08 + MOD14).
+    if stem.startswith(name.lower()) and stem[len(name):].strip("_") in REGIONS:
         return stem[len(name):].strip("_").upper()
     if "_" in stem:
         return stem.rsplit("_", 1)[1].upper()
@@ -908,8 +916,12 @@ STUB_ONLY = {"base/exbgc.f90", "base/exbm.f90", "base/exbrus.f90", "base/exbudl.
 FAMILY_OWNERS = {"MOD09:API": "MOD09", "MOD10:helpers": "MOD10", "MOD11:database": "MOD11",
                  "MOD11:input-report-expression": "MOD11", "MOD12:equations": "MOD12 + SP10",
                  "MOD13:core": "MOD13", "MOD13:restart": "MOD13", "MOD14:fire": "SP11 + MOD14 (fire)",
-                 "MOD14:mistoe": "SP08 (mistletoe)", "MOD14:newmist": "SP08 (mistletoe)",
                  "boundary:NVEL": "boundary:NVEL", "boundary:ORGANON": "boundary:ORGANON"}
+# SP08 + MOD14 moved the stubbed extensions: each extension's own files and the
+# former stub library's modules (base/ex*_stub_mod.f90, fire/base/excfim_stub_mod.f90).
+FAMILY_OWNERS.update({f"MOD14:{family}": "SP08 + MOD14 (stubbed extensions)"
+                      for family in ("clim", "covr", "econ", "mistoe", "newmist", "organon", "rd")})
+SP08_STUB_MODULE = re.compile(r"(base|fire/base)/ex\w+_stub_mod\.f90$")
 # Reviewed groups whose lexical flags are explained by a recorded decision.
 # Keys are "source:NAME" of the group's host procedure. A blocked group keeps
 # its ENTRY form and is migrated only after the named bug is repaired.
@@ -934,12 +946,6 @@ ENTRY_REVIEWS = {
         "note": "SNGCOE_SO reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "
                 "FMIN schedules them and FMIN sets LFMON, while SVSTART calls SNGCOE only when LFMON "
                 "is false, so the reads are dormant. SP11 moved the group intact (SNGCOE_SO)."},
-    "base/exmist.f90:EXMIST": {
-        "treatment": "intact",
-        "note": "MSCHPUT and MSCHGET declare CBUFF CHARACTER(LEN=1) but name CBUFF(1) after "
-                "'if (.true.) return', so gfortran takes CBUFF for a dummy function. The dead line never "
-                "runs; the real mistoe routines take CHARACTER(LEN=1) CBUFF(LNCBUF). SP08 must declare "
-                "the stub's buffer the same way before one dispatcher serves both."},
     "fire/base/fmcwd_mod.f90:FMCWD": {
         "treatment": "intact",
         "note": "Guarded by LPAIR: CWD1 sets it false before joining CWD1V's code at label 1010, and "
@@ -1062,6 +1068,8 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
             owner = " + ".join(tasks)
         elif unit["source"] in STUB_ONLY:
             owner = "MOD14 (stub-only extensions)"
+        elif SP08_STUB_MODULE.match(unit["source"]):
+            owner = "SP08 + MOD14 (stubbed extensions)"
         else:
             owner = FAMILY_OWNERS.get(unit["family"], "MOD14")
         segments = entry_segments(unit)

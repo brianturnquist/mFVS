@@ -13,9 +13,10 @@ review and callback migration, MOD09 established the checked API
 boundaries, and MOD10 and MOD11 moved the leaf helpers and the input,
 expression, report and database procedures into modules. MOD12 + SP10
 moved the equation families into per-variant modules behind dispatchers
-that each variant binds at load, and SP11 + MOD14 did the same for the fire
-families and moved the rest of the fire code into modules. The next task is
-SP08 + MOD14 (stubbed extensions).
+that each variant binds at load, SP11 + MOD14 did the same for the fire
+families and moved the rest of the fire code into modules, and SP08 + MOD14
+did the same for the stubbed extensions, with each stub as one more
+implementation. The next task is SP09 + MOD14 (establishment).
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds.
 
@@ -217,6 +218,8 @@ reaches them.
 | IE BFVOL's RXDIBS call (MOD12f) | 79 | IE's BFVOL declares RXDIBS's integer log count REAL. It stays on RXDIBS's legacy external until a separate model correction, with a deck for board-foot methods 3 and 4. |
 | CUTQFA's CLSSTK calls (MOD12a) | 78 | CUTQFA passes the integer `0` for CLSSTK's real lower height limit. It stays on CLSSTK's legacy external, listed as deferred, until a separate fix passes `0.`. |
 | ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
+| BC's VOLS ECVOL call (SP08c) | 80 | BC's VOLS passes ECVOL the older five-argument list its economics stub declared. It stays on ECVOL's legacy external, listed as deferred, until a separate fix passes the real routine's four arguments. |
+| Extension stubs (SP08) | 81 | Repaired by SP08 + MOD14: each stub ENTRY now declares its arguments as the real routine does. Declarations only; the stub variants' results are unchanged. |
 | IEDiag deck (MOD11) | 76 | After the fatal FVS39, ALGEXP reads the closed keyword file; IEDiag's `fort.15` and `fort.16` record that. Fixing it changes those outputs, so make it a separate change. |
 | MOD11 (EVTACT), SP10/SP12 (ON's VARVOL), MOD14 (EXBM) | 74, 75, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
@@ -1684,7 +1687,7 @@ several native implementations against the same configuration.
   where the decks happen to reach them. Windows and Linux were not run
   (MOD06a).
 
-- [ ] **SP08 + MOD14 (stubbed extensions) — Turn extension stubs into
+- [x] **SP08 + MOD14 (stubbed extensions) — Turn extension stubs into
   runtime switches.**
   Link the real implementations everywhere and guard them with configuration
   flags, moving each extension into its modules in the same batch. Reproduce
@@ -1698,6 +1701,162 @@ several native implementations against the same configuration.
   extension keyword decks run in variants that previously linked the stub;
   internal calls in the migrated extension are checked.
 
+  *Dispatch decision, 1 December 2026.* Linking the real code everywhere
+  was probed first: the generic climate, cover, economics, fertilization,
+  ORGANON, mistletoe, newmist and root-disease files compile in every
+  variant that linked their stubs. Per-variant data does not (MISINT_XX,
+  BC's DMINIT in `canada/newmist/dminitbc.f90`, RDBLK1_XX, HTDBH_XX), and
+  BC's FMCFIM needs the C++ CFIM (`fire/cfim`), which would add libstdc++ to
+  the 22 U.S. builds. The user chose dispatch bound per variant, as in MOD12
+  + SP10: each stub becomes an implementation (`NAME_STUB`), each variant's
+  BINDIMPL binds the stub or the real routines it already linked, and the
+  manifests change only by the moves. Linking every extension everywhere and
+  selecting it with a configuration flag moves to SP14/SP15, which compile
+  every implementation into one program and bind each default's set.
+
+  Batches, expanded 1 December 2026, one extension each, with its files
+  without a collision moved whole in the same batch:
+  - **SP08a**, climate: 12 names; **MOD14c**, BC's CLCWD and CLHAB. Done.
+  - **SP08b**, cover: 9 names; **MOD14d**, 9 cover files. Done.
+  - **SP08c**, economics: 11 names. Done.
+  - **SP08d**, fertilization: FFIN and FFERT. Done.
+  - **SP08e**, ORGANON: ORIN, ORGTRIP, ORGTAB and GETORGV; **MOD14e**,
+    `vorganon/org_intree.f90`. Done.
+  - **SP08f**, root disease: 21 names; **MOD14f**, 68 root-disease files,
+    the RDBLK1_XX initializers among them. Done.
+  - **SP08g**, mistletoe: 22 names, with BC's newmist and metric
+    implementations; **MOD14g**, 29 newmist files. Done.
+  - **SP08h**, Canadian crown fire: FMCANC and FMCFIM. Done.
+  - **SP08i**, HTDBH with the `exhtdbh` stub. Done.
+
+  Result, 1 December 2026 (macOS arm64, GNU Fortran 15.2.0). The 84 names
+  had 113 implementation files, 9 of them stubs. Each became a module, with
+  SP02's names; SP08 refined SP02's file-name tag rule so that
+  `clim/base/clputget.f90` and `mistoe/misputz.f90` give `CLPUT_BASE` and
+  `MISPUT_MISTOE`, not `CLPUT_GET` and `MISPUT_Z`. There is one dispatcher
+  per extension, named after its stub's host routine: `dispatch/exclim_mod.f90`,
+  `excov`, `execon`, `exfert`, `exorganon`, `exrd`, `exmist`, `excfim` and
+  `htdbh`. Each has its `_ext.f90` legacy externals, since every name has one
+  argument list. Every variant's binder binds its extensions too (its long
+  `use` lists are wrapped at 100 columns).
+  - A stub's host routine is not dispatched: EXCLIM keeps its name in
+    `EXCLIM_STUB_MOD` (`base/exclim_stub_mod.f90`), its ENTRY points become
+    `CLINIT_STUB` and so on, and `base/exclim.f90` keeps the host's wrapper,
+    as do the other stubs (and the cover stub's CVACTV, which nothing
+    calls). HTDBH's stub, a plain routine, is `HTDBH_STUB`.
+  - gfortran compares type, rank, shape and intent when it binds a
+    procedure, so each stub ENTRY now declares its arguments as the real
+    routine does (new **bug 81**, repaired here): FFIN, ORIN, ORGTAB, MISINF
+    and ECVOL took other argument counts than their callers pass; ECHARV,
+    ECIN, MISCPF, MSCHPUT, MSCHGET, RDESTB, RDPPPT and RDPPGT other ranks;
+    CLPUT, CLGET, CVGET, CVPUT and RDCMPR other shapes; the econ entries no
+    INTENT; FMCFIM's flame length was INTEGER. Only declarations, ENTRY dummy
+    lists and dead "argument not used" lines change, plus two live
+    statements that keep their effect: MISCPF zeroes the same elements as
+    `PRFCUT(I,1)`, and FMCFIM copies FLAME into the REAL scratch variable.
+    The econ stub renames a dummy where two entries need different
+    declarations for one name.
+  - The checked ECVOL interface rejects BC's VOLS, which passes the older
+    five-argument list the stub had declared (new **bug 80**). Under rule 4
+    it stays on ECVOL's legacy external, listed as `DEFERRED`.
+  - The econ dispatcher includes ECNCOM (for MAX_LOGS) only in ECVOL's
+    interface body and forwarder, because the include declares COMMON
+    blocks; its interfaces carry the real routines' INTENTs.
+  - MISPUTZ's MOD09 boundary interface in FVS_API_LINKS_MOD gave way to its
+    dispatcher, as CWCALC's did in MOD12a.
+  - MOD14c–g moved 109 files whole by MOD10's method; BLKINIT imports the
+    moved RDBLK1_XX initializers, and newmist's DMRANN group moved intact.
+
+  Callers import what they use: 81 changed sources outside the moved files
+  hold only imports, removed declarations and the reviewed edits. Every
+  caller's variants link the module it imports, so no call was left
+  external except BC's ECVOL call. Not moved: `canada/newmist/dmblkd.f90`,
+  still BLOCK DATA; the ORGANON library in `organon/` (a boundary; only its
+  FVS-side GETORGV and ORGTRIP are dispatched) and `organon/vols.f90`
+  (SP12's VOLS); and the stub-only extensions (EXBM, EXBGC, EXBRUS, EXBUDL,
+  EXDFB, EXDFTM, EXMPB), which have no real implementation and stay with
+  MOD14.
+
+  Verification:
+  - New decks `AKExtStubs`, `BCExtStubs`, `CAExtStubs`, `CSExtStubs` and
+    `ONExtStubs` give every stubbed extension's keyword in variants that
+    linked its stub (AK: climate, root disease, ORGANON; BC: cover,
+    economics, fertilization, ORGANON; CA: root disease, ORGANON; CS:
+    climate, cover, mistletoe, root disease, ORGANON; ON: all seven). Each
+    keyword is rejected as before (FVS11, or ORGANON's notice), each deck
+    writes its own database, and the stand is projected.
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `dca1cc91`, restart files included: for
+    SP08a on its own; for SP08a with SP08b–e, h and i and the new decks;
+    with SP08f added; and for the final tree with SP08g. All 22 U.S.
+    variants also match original F77, with BC and ON's documented
+    keyword-input differences.
+  - Under poisoned storage, IE, BC, NE, SN, WS and AK match corrected and
+    immediate, the new stub decks included. ON differs only by the 16 bytes
+    of `ONRestart.stop` and `ONLimitRestart.stop` that bug 73 explains, as
+    since SP06.
+  - `check_block_data_init.py` passes for all 24 variants with the RDBLK1_XX
+    initializers moved: every COMMON member after BLKINIT is identical byte
+    for byte to frozen `89f36161`, the libraries give the same species codes
+    at load, and the planted control is reported.
+  - `check_equation_dispatch.py --task SP08` (new task tables, frozen
+    `dca1cc91`) passes: 9 dispatchers, 113 implementation modules (the
+    stubs compared with their frozen text plus the reviewed declaration
+    edits), 109 whole-file modules, and 81 other changed sources. Its 328
+    compiler probes behave as expected through every dispatcher and
+    whole-file module, and the unbound control stops with its message.
+    Twelve planted changes are all reported: an implementation statement, a
+    dispatcher's argument order, two binder targets (another variant's
+    MISINT, and a stub bound where the real routine belongs), a caller
+    statement, a foreign import, a whole-file wrapper's argument order, a
+    MOD14 body, a manifest line, a stub's reviewed edit, a stub's live
+    statement and a kept ENTRY point's wrapper type. `--task MOD12` and
+    `--task SP11` (now checked as committed, `--candidate dca1cc91`) still
+    pass.
+  - The 15 inventory tests pass. The dispatch test covers all three tasks,
+    and the collision report falls from 136 to 52 names, none of them
+    SP08's. `--entries` reports the moved groups as `SP08 + MOD14
+    (stubbed extensions)`, and EXMIST's review is gone: its CBUFF is now an
+    array, so nothing is flagged.
+  - Every build compiles every binding, with no argument-mismatch warning.
+  - All 24 libraries keep every symbol they exported at `dca1cc91`, with
+    its kind, and add 260–346 each: module procedures, plus HTDBH's legacy
+    external in KT, which links no HTDBH (nothing there calls it).
+  - Make (IE): a no-op rebuild compiles nothing; an implementation-only edit
+    to CLIN_BASE_MOD recompiles only it; an interface edit to RDSUM_MOD
+    recompiles the module and exactly its 13 IE importers (12 root-disease
+    modules and its legacy wrapper). Wrapping the binders' `use` lines
+    recompiled only the 24 binders.
+  - CMake 4.4.3 (MOD09's Darwin flags) builds IE, and its program
+    reproduces all 56 generated IE outputs of the Make program.
+  - Adapted tools: `check_canadian_repairs.py` follows the two moved
+    FORMATs, CLIN's and BC's MISPRT (18/18 with its decks);
+    `check_module_moves.py`'s `dummy_types` reads DIMENSION attributes;
+    the configuration report counts an interface body's IMPORT as a
+    storage use. Also passing: `check_module_moves.py`,
+    `check_istfnb_pilot.py` (25/25), `check_rng_callbacks.py`,
+    `check_build_support.py`, `check_nvel_parsing.py`,
+    `check_nvel_repairs.py`, `check_focused_bugs.py`,
+    `check_db_transactions.py`, `check_stkval.py`,
+    `check_poison_storage.py`, `check_api_boundary.py` (IE; BC and ON
+    species), the memory-table client, `check_cwd_reuse.py`,
+    `check_snag_volumes.py`, `test_corrected_reference.py` and
+    `test_suite_status.py`. `git diff --check` reports only the CRLF line
+    endings of the five test makefiles' new lines (as in SP06 and SP19) and
+    ten trailing spaces that `canada/newmist/dbsmisdm.f90`'s `!DEC$` lines
+    carried into its module verbatim.
+
+  Coverage limits: apart from the econ interfaces, no `intent` was added,
+  so argument mutation is not checked. LS, NE, SN, OC and OP bind the same
+  stub modules as the variants with keyword decks and exercise their
+  every-cycle stub calls, but run no keyword deck. The CFIM stubs cannot be
+  reached in the U.S. variants (only BC and ON's metric FMIN sets
+  `CFIM_ON`), and the HTDBH stub only where FMCROW calls FMCROWE for three
+  species; branch coverage was not measured. Each variant still links only
+  the extensions it linked before, so an extension cannot yet be enabled in
+  a variant that linked its stub (SP14/SP15). Windows and Linux were not run
+  (MOD06a).
+
 - [ ] **SP09 + MOD14 (establishment) — Establishment alternates.**
   Bring `estb` and `strp`, plus the AK/CI/EM/IE/KT copies, under the SP08/SP10
   pattern, with module migration in the same batches. Acceptance: identical
@@ -1706,8 +1865,10 @@ several native implementations against the same configuration.
 - [ ] **MOD14 — Migrate the remaining extension procedure families.**
   Depends on their supporting MOD08–MOD12 batches. Covers shared extension
   code not already handled with SP08, SP09 or SP11, such as sprouting and the
-  ORGANON adapters. SP11 + MOD14 already moved all fire and fuels code except
-  the SP08 stub pairs. Split callers and callees to avoid
+  ORGANON adapters. SP11 + MOD14 and SP08 + MOD14 already moved all fire,
+  fuels and stubbed-extension code; the stub-only extensions (EXBM, EXBGC,
+  EXBRUS, EXBUDL, EXDFB, EXDFTM, EXMPB) and newmist's DMBLKD BLOCK DATA
+  remain. Split callers and callees to avoid
   cycles with core orchestration. Acceptance: each in-scope family has checked
   internal calls, relevant enabled/disabled paths are exercised and all
   variant selections remain represented in the manifests.

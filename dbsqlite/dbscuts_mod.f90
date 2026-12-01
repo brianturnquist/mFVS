@@ -24,6 +24,7 @@ contains
     !                     ADDITION TO
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use EXMIST_MOD, only: MISGET
     implicit none
 
     ! Common blocks

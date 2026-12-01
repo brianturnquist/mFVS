@@ -40,8 +40,9 @@ ORIGINAL = "c210536536d81fd9b46dccb9a571f0de1e55e944"
 
 # Repaired FORMATs: (current source, label, a line of the repaired statement,
 # original F77 source, original label). MOD12 + SP10 moved BECSET, BC's SITSET
-# and the shared MORTS into modules, and SP11 + MOD14 the metric FMIN, FMFOUT
-# and FMPOFL, which shifted their lines. The line picks the right statement where
+# and the shared MORTS into modules, SP11 + MOD14 the metric FMIN, FMFOUT and
+# FMPOFL, and SP08 + MOD14 the climate CLIN and BC's metric MISPRT, which
+# shifted their lines. The line picks the right statement where
 # a consolidated file holds more than one FORMAT with the label.
 FORMATS = [
     ("canada/bc/becset_mod.f90", "31", 1241, "canada/bc/becset.f", "31"),
@@ -50,12 +51,12 @@ FORMATS = [
     ("canada/bc/becset_mod.f90", "61", 1532, "canada/bc/becset.f", "61"),
     ("canada/bc/becset_mod.f90", "71", 1591, "canada/bc/becset.f", "71"),
     ("canada/bc/sitset_bc_mod.f90", "57", 262, "canada/bc/sitset.f", "57"),
-    ("clim/base/clin.f90", "9106", 96, "metric/clim/clin.f", "106"),
+    ("clim/base/clin_base_mod.f90", "9106", 113, "metric/clim/clin.f", "106"),
     ("fire/base/fmsrecord_mod.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
     ("metric/fire/base/fmin_metric_mod.f90", "5610", 1371, "metric/fire/base/fmin.f", "5610"),
     ("metric/fire/vbase/fmfout_metric_mod.f90", "318", 345, "metric/fire/vbase/fmfout.f", "318"),
     ("metric/fire/vbase/fmpofl_metric_mod.f90", "132", 433, "metric/fire/vbase/fmpofl.f", "132"),
-    ("metric/newmist/misprt.f90", "905", 930, "metric/newmist/misprt.f", "905"),
+    ("metric/newmist/misprt_bc_mod.f90", "905", 944, "metric/newmist/misprt.f", "905"),
     ("vbase/morts_vbase_mod.f90", "351", 3181, "canada/on/morts.f", "351"),
 ]
 

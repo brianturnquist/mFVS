@@ -828,6 +828,7 @@ contains
   end subroutine INKATRTLIST
 
   subroutine INKORGANON(LKECHO,KEYWRD,DEBUG,LNOTRE)
+    use EXORGANON_MOD, only: ORIN
     implicit none
 
     include 'PRGPRM.f90'

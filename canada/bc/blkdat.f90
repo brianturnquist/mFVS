@@ -177,6 +177,7 @@ subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
   use BINDIMPL_BC_MOD, only: BINDIMPL_BC
   use FMCBLK_BASE_MOD, only: FMCBLK_BASE
   use FMBIOGRP_BC_MOD, only: FMBIOGRP_BC
+  use RDBLK1BC_MOD, only: RDBLK1_BC
   implicit none
 
   logical, save :: LDONE = .false.

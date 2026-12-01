@@ -19,6 +19,7 @@ contains
     use RANN_MOD, only: RANN
     use BRATIO_MOD, only: BRATIO
     use GEMHT_MOD, only: GEMHT
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !   THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -43,7 +44,6 @@ contains
     real    :: HTOSI(6,MAXSP),TEMHTG,ZZRAN,ASPFAC,TEMSI,HGU,HGE
     real    :: THTG,H30,TCCF,DFUT,AGEFUT,HTGI,TSITE,AP,DGI,PCCFI,XWT,SCALE
     real    :: HHU2,HHU1,HHE2,HHE1,HNOW,BAUTBA,BARK,D,ADJUST,SSITE
-    real    :: MISHGF
     integer :: I3,ICLS,I,ISPC,I1,I2,ITFN
 
     !  SPECIES ORDER:

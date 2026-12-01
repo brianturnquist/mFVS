@@ -4,6 +4,9 @@
 ! BASE $Id$
 subroutine TRIPLE
   use FMTRIP_MOD, only: FMTRIP
+  use EXORGANON_MOD, only: ORGTRIP
+  use EXRD_MOD, only: RDTRIP
+  use EXMIST_MOD, only: MISGET, MISPUT
   implicit none
 
   !  **TRIPLE** PARTITIONS EACH TREE RECORD INTO THREE RECORDS.

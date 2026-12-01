@@ -22,6 +22,7 @@ contains
     use FVSSTDREC_MOD, only: FVSSTDREC
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use BRATIO_MOD, only: BRATIO
+    use EXMIST_MOD, only: MISGET
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.

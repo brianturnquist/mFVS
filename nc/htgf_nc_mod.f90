@@ -18,6 +18,7 @@ contains
     use BRATIO_MOD, only: BRATIO
     use HTCALC_MOD, only: HTCALC
     use FINDAG_MOD, only: FINDAG
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -47,7 +48,7 @@ contains
     real    :: XMOD,RELHT,CR,TEMHTG
     real    :: HD1(MAXSP),HD2(MAXSP),HD3(MAXSP),HD4(MAXSP)
     real    :: D1,D2,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2
-    real    :: MISHGF,PBAL,LTHTG,CRATIO,DGLT
+    real    :: PBAL,LTHTG,CRATIO,DGLT
     real    :: BRAT,DG10,HGBND
 
     !  DATA STATEMENTS

@@ -13,6 +13,10 @@ subroutine FVS(IRTNCD)
   use FVSSTD_MOD, only: FVSSTD
   use DISPLY_MOD, only: DISPLY
   use INITRE_MOD, only: INITRE
+  use EXCOV_MOD, only: CVGO, CVBROW, CVCNOP, CVOUT
+  use EXECON_MOD, only: ECSETP
+  use EXRD_MOD, only: RDMN1, RDPR
+  use EXMIST_MOD, only: MISPRT
   implicit none
 
   !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT

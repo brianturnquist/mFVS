@@ -16,6 +16,7 @@ contains
   subroutine HTGF_AK
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !   THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -67,7 +68,7 @@ contains
     integer :: I,I1,I2,I3,ISPC,ITFN
 
     real    :: D
-    real    :: H,MISHGF,POTHTG,SCALE
+    real    :: H,POTHTG,SCALE
     real    :: TEMHTG,XHT,XSITE,TEMEL
     real    :: NOPERMH1(MAXSP),NOPERMH2(MAXSP),NOPERMH3(MAXSP)
     real    :: NOPERMH4(MAXSP),NOPERMH5(MAXSP),NOPERMH6(MAXSP)

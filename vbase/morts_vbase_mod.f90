@@ -95,6 +95,7 @@ contains
     subroutine MORSDI(LCON)
       use BRATIO_MOD, only: BRATIO
       use VARMRT_MOD, only: VARMRT
+      use EXCLIM_MOD, only: CLMORTS
       implicit none
 
       !  SDI-BASED MORTALITY.  SDI BASED MORTALITY IS ALWAYS USED. ADDITIONAL
@@ -970,6 +971,7 @@ contains
 
     subroutine MORPRG(LCON)
       use BRATIO_MOD, only: BRATIO
+      use EXCLIM_MOD, only: CLMORTS
       implicit none
 
       !  PROGNOSIS MORTALITY (CI, IE, KT).  MORTALITY RATE IS PREDICTED FROM
@@ -1161,6 +1163,7 @@ contains
 
     subroutine MORPAC(LCON)
       use BRATIO_MOD, only: BRATIO
+      use EXCLIM_MOD, only: CLMORTS
       implicit none
 
       !  OP, PN AND WC MORTALITY: ORGANON NWO/SWO EQUATIONS, SMALL-TREE
@@ -1643,6 +1646,7 @@ contains
 
     subroutine MORBC(LCON)
       use BRATIO_MOD, only: BRATIO
+      use EXCLIM_MOD, only: CLMORTS
       implicit none
 
       !  BC: MOVED UNCHANGED EXCEPT THAT FIXMORT IS THE SHARED FIXMRT.

@@ -18,6 +18,7 @@ contains
     use BRATIO_MOD, only: BRATIO
     use HTCALC_MOD, only: HTCALC
     use FINDAG_MOD, only: FINDAG
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -50,7 +51,6 @@ contains
     real    :: HGMDCR,RELHT,POTHTG,TEMPH,H,D,XHT,SINDX
     real    :: CRC,CRB,CRA,RHXS,RHK,AGP10,HGUESS,HGUESS1,HGUESS2,SCALE
     real    :: MAXGUESS
-    real    :: MISHGF
     real    :: DG10,DGLT,HGBND,LTHTG
 
     !  DG10 = 10-YR OUTSIDE BARK DIAMETER GROWTH,

@@ -12,6 +12,9 @@ subroutine CRATET
   use FINDAG_MOD, only: FINDAG
   use RCON_MOD, only: RCON
   use FMSSEE_MOD, only: FMSSEE
+  use EXORGANON_MOD, only: ORGTAB
+  use HTDBH_MOD, only: HTDBH
+  use EXMIST_MOD, only: MISCNT, MISGET
   implicit none
 
   !  THIS SUBROUTINE IS CALLED PRIOR TO PROJECTION.  IT HAS THE

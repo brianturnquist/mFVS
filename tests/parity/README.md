@@ -285,12 +285,13 @@ F77 that the restart and tree-file allowance does not cover. Its `fort.15` and
 `fort.16` outputs are bug 76 in [FOUND_BUGS.md](../../FOUND_BUGS.md); the
 references produce them too.
 
-## Per-variant dispatchers (MOD12 + SP10, SP11 + MOD14)
+## Per-variant dispatchers (MOD12 + SP10, SP11 + MOD14, SP08 + MOD14)
 
 ```sh
-python3 -B tests/parity/check_equation_dispatch.py                      # SP11 + MOD14, working tree
+python3 -B tests/parity/check_equation_dispatch.py                      # SP08 + MOD14, working tree
 python3 -B tests/parity/check_equation_dispatch.py --task MOD12         # MOD12 + SP10 as committed
-python3 -B tests/parity/check_equation_dispatch.py --build-tree /path/to/built/tree --batch SP11b
+python3 -B tests/parity/check_equation_dispatch.py --task SP11          # SP11 + MOD14 as committed
+python3 -B tests/parity/check_equation_dispatch.py --build-tree /path/to/built/tree --batch SP08g MOD14g
 ```
 
 MOD12 + SP10 (equations) and SP11 + MOD14 (fire) moved each implementation
@@ -304,13 +305,22 @@ collide (SP11's NIFMHAB, CIPVG, CIS9B, ECMOIST and EMMD) keeps its name in
 the implementation module, and the legacy file keeps its external wrapper.
 The family's files without a collision moved whole, by MOD10's method:
 MOD12f for equations, MOD14a (the FMCBLK initializers) and MOD14b (shared
-fire) for fire.
+fire) for fire, and MOD14c–g for the stubbed extensions.
 
-`--task` selects the tables. `MOD12` checks the commit that completed it
-(`--candidate`, default `e6e1b61f`) against the commit before it
-(`a30adfc4`); `SP11` (the default) checks the working tree against
-`e6e1b61f`. `--candidate REV` checks any commit instead of the working
-tree. An implementation module must hold the frozen units indented by two
+SP08 + MOD14 (stubbed extensions) dispatches each extension's names through
+one dispatcher named after its stub's host routine (`EXCLIM_MOD`,
+`EXRD_MOD`, ..., and `HTDBH_MOD`). The stub is one more implementation: its
+host keeps its name in `HOST_STUB_MOD` (`base/exclim_stub_mod.f90`) and its
+ENTRY points become `NAME_STUB`. A variant that links an extension binds its
+real routines, one that linked the stub binds the stubs. Each stub is
+compared with its frozen text plus the reviewed edits in `SP08_REVIEWED`,
+which give each ENTRY the real routine's argument declarations (bug 81).
+
+`--task` selects the tables. `MOD12` and `SP11` check the commits that
+completed them (`--candidate`, default `e6e1b61f` and `dca1cc91`) against
+the commits before them (`a30adfc4`, `e6e1b61f`); `SP08` (the default)
+checks the working tree against `dca1cc91`. `--candidate REV` checks any
+commit instead of the working tree. An implementation module must hold the frozen units indented by two
 columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and END
 lines (a renamed function keeps its result variable through `result`).
 Other changes allowed there are imports and removed declarations or

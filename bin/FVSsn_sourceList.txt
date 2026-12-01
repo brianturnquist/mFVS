@@ -40,6 +40,22 @@
 ../dispatch/dunn_ext.f90
 ../dispatch/ecocls_mod.f90
 ../dispatch/ecocls_ext.f90
+../dispatch/excfim_mod.f90
+../dispatch/excfim_ext.f90
+../dispatch/exclim_mod.f90
+../dispatch/exclim_ext.f90
+../dispatch/excov_mod.f90
+../dispatch/excov_ext.f90
+../dispatch/execon_mod.f90
+../dispatch/execon_ext.f90
+../dispatch/exfert_mod.f90
+../dispatch/exfert_ext.f90
+../dispatch/exmist_mod.f90
+../dispatch/exmist_ext.f90
+../dispatch/exorganon_mod.f90
+../dispatch/exorganon_ext.f90
+../dispatch/exrd_mod.f90
+../dispatch/exrd_ext.f90
 ../dispatch/findag_mod.f90
 ../dispatch/findag_ext.f90
 ../dispatch/fmcba_mod.f90
@@ -78,6 +94,8 @@
 ../dispatch/habtyp_mod.f90
 ../dispatch/habtyp_ext.f90
 ../dispatch/htcalc_mod.f90
+../dispatch/htdbh_mod.f90
+../dispatch/htdbh_ext.f90
 ../dispatch/htgf_mod.f90
 ../dispatch/htgf_ext.f90
 ../dispatch/initre_mod.f90
@@ -173,7 +191,7 @@
 ../vbase/grohed.f90
 ../sn/habtyp_sn_mod.f90
 ../sn/htcalc_sn_mod.f90
-../sn/htdbh.f90
+../sn/htdbh_sn_mod.f90
 ../sn/htgf_sn_mod.f90
 ../vbase/morts_vbase_mod.f90
 ../sn/nbolt_sn_mod.f90
@@ -313,17 +331,22 @@
 ../base/exbm.f90
 ../base/exbrus.f90
 ../base/exbudl.f90
+../base/exclim_stub_mod.f90
 ../base/exclim.f90
+../base/excov_stub_mod.f90
 ../base/excov.f90
 ../base/exdfb.f90
 ../base/exdftm.f90
+../base/exmist_stub_mod.f90
 ../base/exmist.f90
 ../base/exmpb.f90
+../base/exorganon_stub_mod.f90
 ../base/exorganon.f90
+../base/exrd_stub_mod.f90
 ../base/exrd.f90
 ../base/extree.f90
-../base/ffert.f90
-../base/ffin.f90
+../base/ffert_base_mod.f90
+../base/ffin_base_mod.f90
 ../base/filopn.f90
 ../base/fndkey_mod.f90
 ../base/fndkey.f90
@@ -586,8 +609,8 @@
 
 ../pg/chget.f90
 ../pg/chput.f90
-../pg/ecnget.f90
-../pg/ecnput.f90
+../pg/ecnget_pg_mod.f90
+../pg/ecnput_pg_mod.f90
 ../pg/fmppget.f90
 ../pg/fmppput.f90
 ../pg/getstd.f90
@@ -792,13 +815,14 @@
 ../vvolume/twigcf_mod.f90
 ../vvolume/twigcf.f90
 
-../econ/eccalc.f90
-../econ/echarv.f90
-../econ/ecin.f90
-../econ/ecinit.f90
-../econ/ecsetp.f90
+../econ/eccalc_econ_mod.f90
+../econ/echarv_econ_mod.f90
+../econ/ecin_econ_mod.f90
+../econ/ecinit_econ_mod.f90
+../econ/ecsetp_econ_mod.f90
+../econ/ecstatus_econ_mod.f90
 ../econ/ecstatus.f90
-../econ/ecvol.f90
+../econ/ecvol_econ_mod.f90
 
 ../fire/base/common/FMCOM.f90
 ../fire/base/common/FMFCOM.f90
@@ -848,6 +872,7 @@
 ../fire/vbase/fmsoilheat_mod.f90
 ../fire/vbase/fmsoilheat.f90
 
+../fire/base/excfim_stub_mod.f90
 ../fire/base/excfim.f90
 ../fire/base/fmcadd_mod.f90
 ../fire/base/fmcadd.f90

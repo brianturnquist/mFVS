@@ -15,6 +15,7 @@ contains
 
   subroutine HTGF_KT
     use VARCFG_MOD, only: CFG_MAXSP
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -59,7 +60,6 @@ contains
     real    :: HGLD(MAXSP),HGHC(8),HGLDD(8),HGSC(MAXSP),HGH2(8)
     integer :: MAPHAB(30)
     real    :: HGLH,BIAS,SCALE,XHT,HTI,D,CON,HTNEW
-    real    :: MISHGF
     integer :: ISPC,I1,I2,I3,I,ITFN,IHT
     data HGLD(1:MAXSP_NATIVE)/-.04935,-.3899,-.4574,-.09775,-.1555,-.1219,&
          &-.2454,-.5720,-.1997,-.5657,-.1219/

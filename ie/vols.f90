@@ -10,6 +10,7 @@ subroutine VOLS
   use CFTOPK_MOD, only: CFTOPK
   use BFVOL_MOD, only: BFVOL
   use CFVOL_MOD, only: CFVOL
+  use EXECON_MOD, only: ECVOL
   implicit none
 
   !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY

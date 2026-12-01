@@ -1,4 +1,5 @@
-"""Check per-variant dispatch: MOD12 + SP10 (equations) and SP11 + MOD14 (fire).
+"""Check per-variant dispatch: MOD12 + SP10 (equations), SP11 + MOD14 (fire)
+and SP08 + MOD14 (stubbed extensions).
 
 Each batch moved every implementation of some colliding families into its
 own module and put one dispatcher per family in dispatch/. For an
@@ -13,10 +14,15 @@ implementation. Names whose implementations have different argument lists are
 generic interfaces with one specific per argument list. Files of the family
 without a name collision moved whole into modules by the MOD10/MOD11 method.
 
---task selects the task. MOD12 compares the commit that completed it
-(--candidate, default MOD12_DONE) with the commit before it (PRE_MOD12); SP11
-compares the working tree with the commit before SP11 (PRE_SP11). The check
-requires:
+--task selects the task. MOD12 and SP11 compare the commit that completed
+them (--candidate, default MOD12_DONE or SP11_DONE) with the commit before
+them (PRE_MOD12, PRE_SP11); SP08, the default, compares the working tree with
+the commit before SP08 (PRE_SP08). In SP08 each stubbed extension has one
+dispatcher, named after its stub's host routine (SP08_HOSTS); the stub file's
+host keeps its name in module HOST_STUB_MOD and its ENTRY points are the
+NAME_STUB implementations, compared with the frozen stub plus the reviewed
+edits that give each one the real routine's argument declarations (bug 81).
+The check requires:
 
 * each implementation module to hold the frozen units, indented by two
   columns, changed only by the renamed SUBROUTINE/FUNCTION/ENTRY/END lines
@@ -226,19 +232,222 @@ SP11_REVIEWED = {
     ],
 }
 
+# The commit that completed SP11 + MOD14; its sources are what --task SP11 checks.
+SP11_DONE = "dca1cc911396043057dc537cbce108e0c046100c"
+
+# ---------------------------------------------------------------- SP08 + MOD14 (stubbed extensions)
+# Last commit before SP08 + MOD14; its sources are the oracle for every batch.
+PRE_SP08 = SP11_DONE
+
+# One batch per extension. A variant that links the extension binds its real
+# routines; one that linked the stub library (base/ex*.f90, fire/base/ex*.f90)
+# binds the stubs, now NAME_STUB ENTRY points of HOST_STUB_MOD.
+SP08_BATCHES = {
+    "SP08a": ("CLINIT", "CLACTV", "CLSETACTV", "CLPUT", "CLGET", "CLIN", "CLKEY", "CLGMULT", "CLMORTS",
+              "CLMAXDEN", "CLAUESTB", "CLSPVIAB"),
+    "SP08b": ("CVINIT", "CVIN", "CVGO", "CVCNOP", "CVBROW", "CVOUT", "CVKEY", "CVGET", "CVPUT"),
+    "SP08c": ("ECSETP", "ECSTATUS", "ECHARV", "ECCALC", "ECIN", "ECKEY", "ECINIT", "ECNGET", "ECNPUT", "ECVOL",
+              "GETISPRETENDACTIVE"),
+    "SP08d": ("FFIN", "FFERT"),
+    "SP08e": ("ORIN", "ORGTRIP", "ORGTAB", "GETORGV"),
+    "SP08f": ("RDATV", "RDCMPR", "RDDAM", "RDESCP", "RDESIN", "RDESTB", "RDIN", "RDINIT", "RDKEY", "RDMN1", "RDMN2",
+              "RDPPGT", "RDPPPT", "RDPR", "RDPRIN", "RDSTR", "RDTDEL", "RDTREG", "RDTRES", "RDTRIP", "RDTRP"),
+    "SP08g": ("MISACT", "MISCNT", "MISCPF", "MISDAM", "MISDGF", "MISGET", "MISHGF", "MISIN", "MISIN0", "MISINF",
+              "MISINT", "MISKEY", "MISMRT", "MISPRT", "MISPUT", "MISPUTZ", "MISRAN", "MISTOE", "MSCHGET", "MSCHPUT",
+              "MSPPGT", "MSPPPT"),
+    "SP08h": ("FMCANC", "FMCFIM"),
+    "SP08i": ("HTDBH",),
+}
+# Each extension's dispatcher is named after its stub's host routine.
+SP08_HOSTS = {"SP08a": "EXCLIM", "SP08b": "EXCOV", "SP08c": "EXECON", "SP08d": "EXFERT", "SP08e": "EXORGANON",
+              "SP08f": "EXRD", "SP08g": "EXMIST", "SP08h": "EXCFIM", "SP08i": "HTDBH"}
+SP08_NOT_DISPATCHED: dict[str, str] = {}
+
+# Each extension's files without a name collision, moved whole in the same
+# batch. canada/newmist/dmblkd.f90 is still BLOCK DATA and stays as it is;
+# organon/ (the ORGANON library itself) is a boundary and stays external,
+# except GETORGV and ORGTRIP, which are dispatched; organon/vols.f90 is SP12's.
+SP08_WHOLE_FILES = {
+    "MOD14c": ("clim/bc/clcwd.f90", "clim/bc/clhab.f90"),
+    "MOD14d": ("covr/cvbcal.f90", "covr/cvclas.f90", "covr/cvcw.f90", "covr/cvnohd.f90", "covr/cvscon.f90",
+               "covr/cvsum.f90", "vcovr/cvcbms.f90", "vcovr/cvmapsp.f90", "vcovr/cvshap.f90"),
+    "MOD14e": ("vorganon/org_intree.f90",),
+    "MOD14f": tuple(f"rd/{n}.f90" for n in (
+        "rdarea rdbb1 rdbb2 rdbb3 rdbb4 rdbbdo rdblk1 rdblk1bc rdblk1bm rdblk1ci rdblk1cr rdblk1ec rdblk1em "
+        "rdblk1ie rdblk1nc rdblk1pn rdblk1so rdblk1tt rdblk1ut rdblk1wc rdblk1ws rdbout rdcent rdcloc rdcntl "
+        "rdcsd rddbug rddout rddst rdend rdgrow rdinf rdinoc rdinsd rdinup rdiout rdiprp rdjump rdload rdmort "
+        "rdmrec rdoagm rdowi rdowin rdpush rdrani rdrann rdranp rdrate rdrdel rdroot rdsadd rdsetp rdshrk "
+        "rdshst rdslp rdsout rdspl1 rdspl2 rdspor rdsprd rdspup rdssiz rdstp rdsum rdtim rdtout rdzero").split()),
+    "MOD14g": tuple(f"canada/newmist/{n}.f90" for n in (
+        "bndist dbsmisdm dmadlv dmauto dmbshd dmcw dmcycl dmfbrk dmfdns dmfinf dmfshd dminitbc dmmdmr dmmtrx "
+        "dmnac dmnb dmndmr dmntrd dmopts dmothr dmrann dmsamp dmshap dmslop dmslst dmsrc dmsum dmtlst "
+        "dmtreg").split()),
+}
+SP08_LEFT_EXTERNAL: set[tuple[str, str]] = set()
+SP08_DEFERRED = {
+    ("canada/bc/vols.f90", "ECVOL"): "bug 80: BC's VOLS passes ECVOL an older five-argument list",
+}
+# Stub files are compared with their frozen text; REVIEWED (filled in below)
+# lists the reviewed edits that give each stub ENTRY the real routine's
+# argument types, shapes and intents.
+SP08_REVIEWED: dict[str, list] = {
+    'base/exclim.f90': [
+        ('  real    :: SDIDEF(MAXSP),XMAX,TREEMULT(MAXTRE),WK3(MAXTRE),VIA', '  real    :: SDIDEF(MAXSP),XMAX,TREEMULT(MAXTRE),WK3(*),VIA'),
+    ],
+    'base/excov.f90': [
+        (None, '  ! Common blocks'),
+        (None, "  include 'PRGPRM.f90'"),
+        (None, ''),
+        ('  real    :: XDUM(*)', '  real    :: XDUM(MAXTRE)'),
+    ],
+    'base/execon.f90': [
+        ('  integer :: I1,I2,I3,ICYC,IT,IS,II,IRECNT,KEY', None),
+        (None, '  !  SP08 + MOD14: EACH ENTRY DECLARES ITS DUMMY ARGUMENTS AS THE REAL ECON'),
+        ('  real    :: PREM2,GROSPC,ARRAY22,D', None),
+        (None, '  !  ROUTINE DOES (TYPE, SHAPE AND INTENT), SO THAT IT CAN BE BOUND TO THE'),
+        ('  logical :: LKECHO,LPRTND,LTMP', None),
+        (None, '  !  DISPATCHER IN DISPATCH/EXECON_MOD.F90. WHERE TWO ENTRIES NEED DIFFERENT'),
+        ('  character(len=4) :: CARRAY(*)', None),
+        (None, "  !  DECLARATIONS FOR ONE NAME, THE LATER ENTRY'S DUMMY IS RENAMED. THE STUBS"),
+        ('  character(len=4) :: CH1_4', None),
+        (None, '  !  STILL IGNORE THEM.'),
+        ('  character(len=4) :: CARRAY2(*)', None),
+        (None, '  integer, intent(in) :: IY(*)'),
+        (None, '  integer, intent(in) :: I1,I2,I3,IARRAY(I2)'),
+        (None, '  real,    intent(in) :: BFPERTREE,D,ARRAY22,GROSPC'),
+        (None, '  real    :: PREM2'),
+        (None, '  integer, intent(in) :: IS,IT,ICYC,IY_ECHARV(MAXCY1)'),
+        (None, '  integer, intent(in) :: IY_ECCALC(MAXCY1),II'),
+        (None, '  character(len=4),  intent(in) :: CARRAY(MAXSP),CH1_4'),
+        (None, '  character(len=26), intent(in) :: NPLT'),
+        (None, '  character(len=72), intent(in) :: ITITLE'),
+        (None, '  logical, intent(out) :: LPRTND'),
+        (None, '  integer, intent(inout) :: IRECNT,IREAD,JOSTND,ICYC_ECIN'),
+        (None, '  character(len=4), intent(in) :: CARRAY2(MAXSP,3)'),
+        (None, '  logical :: LKECHO'),
+        (None, '  integer, intent(in) :: ISPGRP(10,52)'),
+        (None, '  integer :: KEY'),
+        ('  character(len=26) :: NPLT', None),
+        (None, '  integer, intent(in) :: TREEID'),
+        ('  character(len=72) :: ITITLE', None),
+        (None, '  real,    intent(in) :: LOGDIA(MAX_LOGS+1,3),LOGVOL(7,MAX_LOGS)'),
+        (None, '  logical :: LTMP'),
+        (None, '  real    :: ARRAY(MAXTRE)'),
+        (None, '  integer :: IPNT,ILIMIT'),
+        ('  real    :: ARRAY(*),ARRAY1(*)', None),
+        ('  integer :: IY(*),IARRAY(*)', None),
+        ('', None),
+        ('  entry ECHARV (ARRAY,D,ARRAY22,GROSPC,PREM2,IS, &', '  entry ECHARV_STUB (BFPERTREE,D,ARRAY22,GROSPC,PREM2,IS, &'),
+        ('       & IT,ICYC,IY)', '       & IT,ICYC,IY_ECHARV)'),
+        ('  RDANUW = ARRAY(1)', '  RDANUW = BFPERTREE'),
+        ('  IDANUW = IY(1)', '  IDANUW = IY_ECHARV(1)'),
+        ('  entry ECCALC(IARRAY,II,CARRAY, CH1_4, NPLT, ITITLE)', '  entry ECCALC_STUB(IY_ECCALC,II,CARRAY, CH1_4, NPLT, ITITLE)'),
+        ('  IDANUW = IARRAY(1)', '  IDANUW = IY_ECCALC(1)'),
+        ('  entry ECIN(IRECNT,I1,I2,CARRAY2,I3,LKECHO,IARRAY)', '  entry ECIN_STUB(IRECNT,IREAD,JOSTND,CARRAY2,ICYC_ECIN,LKECHO,ISPGRP)'),
+        ('  IDANUW = I1', '  IDANUW = IREAD'),
+        ('  IDANUW = I2', '  IDANUW = JOSTND'),
+        ('  CDANUW = CARRAY2(1)(1:1)', '  CDANUW = CARRAY2(1,1)(1:1)'),
+        ('  IDANUW = I3', '  IDANUW = ICYC_ECIN'),
+        ('  IDANUW = IARRAY(1)', '  IDANUW = ISPGRP(1,1)'),
+        ('  entry ECVOL (I1,I2,ARRAY,ARRAY1,LTMP)', '  entry ECVOL_STUB (TREEID,LOGDIA,LOGVOL,LTMP)'),
+        ('  IDANUW = I1', '  IDANUW = TREEID'),
+        ('  IDANUW = I2', '  RDANUW = LOGDIA(1,1)'),
+        ('  RDANUW = ARRAY(1)', '  RDANUW = LOGVOL(1,1)'),
+        ('  RDANUW = ARRAY1(1)', None),
+        ('  entry ECNGET (ARRAY,I1,I2)', '  entry ECNGET_STUB (ARRAY,IPNT,ILIMIT)'),
+        ('  IDANUW = I1', '  IDANUW = IPNT'),
+        ('  IDANUW = I2', '  IDANUW = ILIMIT'),
+        ('  entry ECNPUT (ARRAY,I1,I2)', '  entry ECNPUT_STUB (ARRAY,IPNT,ILIMIT)'),
+        ('  IDANUW = I1', '  IDANUW = IPNT'),
+        ('  IDANUW = I2', '  IDANUW = ILIMIT'),
+    ],
+    'base/exfert.f90': [
+        ('  integer :: IRECNT,JOSTND', '  integer :: IRECNT,JOSTND,IPRMPT,ICYC,IREAD'),
+        ('  entry FFIN (JOSTND,IRECNT,KEYWRD,ARRAY,LNOTBK,KARD,LKECHO)', '  entry FFIN_STUB (JOSTND,IRECNT,KEYWRD,ARRAY,LNOTBK,KARD,IPRMPT,ICYC,IREAD,LKECHO)'),
+        (None, '  IDANUW = IPRMPT'),
+        (None, '  IDANUW = ICYC'),
+        (None, '  IDANUW = IREAD'),
+    ],
+    'base/exorganon.f90': [
+        ('  logical :: DEBUG,LKECHO', '  logical :: DEBUG,LKECHO,LNOTRE'),
+        ('  integer :: I,ITFN,JOSTND,IMODTY', '  integer :: I,ITFN'),
+        ('  entry ORIN(DEBUG,LKECHO)', '  entry ORIN_STUB(DEBUG,LKECHO,LNOTRE)'),
+        (None, '  LDANUW = LNOTRE'),
+        ('  entry ORGTAB(JOSTND,IMODTY)', '  entry ORGTAB_STUB'),
+        ('', None),
+        ('  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION', None),
+        ('', None),
+        ('  if (.true.)return', None),
+        ('  IDANUW = JOSTND', None),
+        ('  IDANUW = IMODTY', None),
+    ],
+    'fire/base/excfim.f90': [
+        ('  integer :: IYR,FMOIS,CANBURN,FCLS,FLAME,FMD', '  integer :: IYR,FMOIS,CANBURN,FCLS,FMD'),
+        ('  real    :: ROS,INTSTY,UWIND,IBYRAM', '  real    :: ROS,INTSTY,UWIND,IBYRAM,FLAME'),
+        ('  IDANUW = FLAME', '  RDANUW = FLAME'),
+    ],
+    'base/exmist.f90': [
+        ('  integer :: I,ITREE,IDMR,KEY,IDMR1,ISIZE,ILIMIT,IPNT', '  integer :: I,ITREE,IDMR,KEY,IDMR1,ISIZE,ILIMIT,IPNT,LNCBUF'),
+        ('  logical :: LNOTBK(12),DMFLAG,MFLAG,NFLAG,LKECHO', '  logical :: LNOTBK(12),MFLAG,NFLAG,LKECHO'),
+        ('  real    :: ARRAY(12),PRFCUT(MAXSP),WK3(MAXTRE)', '  real    :: ARRAY(12),PRFCUT(MAXSP,6),WK3(MAXTRE)'),
+        ('  character(len=1) :: CBUFF', '  character(len=1) :: CBUFF(LNCBUF)'),
+        ('     PRFCUT(I) = 0.0', '     PRFCUT(I,1) = 0.0'),
+        ('  entry MISINF(DMFLAG)', '  entry MISINF_STUB'),
+        ('', None),
+        ('  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION', None),
+        ('', None),
+        ('  if (.true.)return', None),
+        ('  LDANUW = DMFLAG', None),
+        ('  entry MSCHPUT (CBUFF, IPNT, ILIMIT)', '  entry MSCHPUT_STUB (CBUFF, IPNT, LNCBUF)'),
+        ('  IDANUW = ILIMIT', '  IDANUW = LNCBUF'),
+        ('  entry MSCHGET (CBUFF, IPNT, ILIMIT)', '  entry MSCHGET_STUB (CBUFF, IPNT, LNCBUF)'),
+        ('  IDANUW = ILIMIT', '  IDANUW = LNCBUF'),
+    ],
+    'base/exrd.f90': [
+        ('  integer :: ICODES(6),I3(*),I2(*),ITN1,ITN2,II,I,I1,II1', '  integer :: ICODES(6),I3(MAXTRE),I2(MAXTRE),ITN1,ITN2,II,I,I1,II1'),
+        ('  real    :: ARRAY(12),R1(*),RR2,RR1,OLD,WK3', '  real    :: ARRAY(12),R1(MAXTRE),RR2,RR1,OLD,WK3(*),ANS'),
+        ('  entry RDESTB (I1,R1)', '  entry RDESTB_STUB (I1,ANS)'),
+        ('  RDANUW = R1(1)', '  RDANUW = ANS'),
+        ('  RDANUW = WK3', '  RDANUW = WK3(1)'),
+        ('  RDANUW = WK3', '  RDANUW = WK3(1)'),
+    ],
+    # MISPUTZ's MOD09 boundary interface gave way to its dispatcher (SP08g),
+    # as CWCALC's did in MOD12a.
+    'base/fvs_api_links_mod.f90': [
+        ('  public :: MISPUTZ, SPESRT, OPADD, OPINCR', '  public :: SPESRT, OPADD, OPINCR'),
+        ('    subroutine MISPUTZ(ITREE,IDMR)', None),
+        ('      integer :: ITREE,IDMR', None),
+        ('    end subroutine MISPUTZ', None),
+        ('', None),
+    ],
+    'base/apisubs.f90': [
+        ('  use FVS_API_LINKS_MOD, only: MISPUTZ, SPESRT', '  use FVS_API_LINKS_MOD, only: SPESRT'),
+    ],
+}
+
+
+def is_stub(path: str) -> bool:
+    """A file of the former stub library: a NAME_STUB implementation under SP08."""
+    return TASK == "SP08" and path.startswith(("base/ex", "fire/base/ex"))
+
+
 TASKS = {
     "MOD12": {"label": "MOD12 + SP10", "frozen": PRE_MOD12, "candidate": MOD12_DONE, "batches": MOD12_BATCHES,
               "not_dispatched": MOD12_NOT_DISPATCHED, "whole": MOD12_WHOLE_FILES,
               "left_external": MOD12_LEFT_EXTERNAL, "deferred": MOD12_DEFERRED, "reviewed": MOD12_REVIEWED,
               "plan_task": "SP10"},
-    "SP11": {"label": "SP11 + MOD14", "frozen": PRE_SP11, "candidate": None, "batches": SP11_BATCHES,
+    "SP11": {"label": "SP11 + MOD14", "frozen": PRE_SP11, "candidate": SP11_DONE, "batches": SP11_BATCHES,
              "not_dispatched": SP11_NOT_DISPATCHED, "whole": SP11_WHOLE_FILES,
              "left_external": SP11_LEFT_EXTERNAL, "deferred": SP11_DEFERRED, "reviewed": SP11_REVIEWED,
              "plan_task": "SP11"},
+    "SP08": {"label": "SP08 + MOD14", "frozen": PRE_SP08, "candidate": None, "batches": SP08_BATCHES,
+             "not_dispatched": SP08_NOT_DISPATCHED, "whole": SP08_WHOLE_FILES,
+             "left_external": SP08_LEFT_EXTERNAL, "deferred": SP08_DEFERRED, "reviewed": SP08_REVIEWED,
+             "plan_task": "SP08"},
 }
 
 # The tables of the task being checked; configure() selects them.
-TASK = "SP11"
+TASK = "SP08"
 BATCHES: dict = {}
 NOT_DISPATCHED: dict = {}
 WHOLE_FILES: dict = {}
@@ -256,7 +465,7 @@ def configure(task: str) -> None:
     REVIEWED = {path: list(pairs) for path, pairs in spec["reviewed"].items()}
 
 
-configure("SP11")
+configure("SP08")
 
 VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
                                "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
@@ -350,13 +559,17 @@ def plan(names: list[str]) -> dict:
                 if name in every:
                     tag = implementation_tag(path, sorted(defs[name][path]), name)
                     info["rename"][name] = (f"{name}_{tag}", f"{name}_FVS_{tag}")
-        main = next(u["name"] for u in top if u["name"] in info["rename"])
-        info["main"] = main
+        main = next((u["name"] for u in top if u["name"] in info["rename"]), None)
+        # A stub's host routine (EXCLIM...) is not dispatched: it keeps its name
+        # in module HOST_STUB_MOD, and its ENTRY points are the implementations.
+        info["stub_host"] = is_stub(path) and top[0]["name"] not in info["rename"]
+        info["main"] = top[0]["name"] if info["stub_host"] else main
         info["others"] = [u["name"] for u in top if u["name"] not in info["rename"]]
         # ENTRY points of a dispatched unit that are not themselves dispatched
-        # (SP11's NIFMHAB, CIPVG, CIS9B, ECMOIST, EMMD) keep their names.
-        info["kept"] = [e["name"] for u in top if u["name"] in info["rename"] for e in u["entries"]
-                        if e["name"] not in info["rename"]]
+        # (SP11's NIFMHAB, CIPVG, CIS9B, ECMOIST, EMMD; the cover stub's
+        # CVACTV; econ's SETPRETENDSTATUS) keep their names.
+        info["kept"] = [e["name"] for u in top if u["name"] in info["rename"] or info["stub_host"]
+                        for e in u["entries"] if e["name"] not in info["rename"]]
         info["implicit"] = all(any(re.match(r"^implicit\b", c, re.I) for _, _, c in
                                    statements(list(frozen(path))[u["header_end"] + 1:u["end"]])) for u in top)
         info["variants"] = variants
@@ -367,6 +580,18 @@ def resolve_names(path: str, info: dict) -> list[str]:
     """Pick each name's actual new spelling (NAME_TAG, or NAME_FVS_TAG after an NVEL clash)."""
     problems = []
     chosen = {}
+    if info.get("stub_host"):
+        module_file = str(Path(path).parent / (info["main"].lower() + "_stub_mod.f90"))
+        if not (ARGS.root / module_file).exists():
+            return [f"{path}: no module file {module_file}"]
+        info["module_file"], info["module"] = module_file, info["main"] + "_STUB_MOD"
+        text = "\n".join(current(module_file))
+        for name, spellings in info["rename"].items():
+            chosen[name] = spellings[0] if re.search(r"\b" + spellings[0] + r"\b", text) else None
+            if chosen[name] is None:
+                problems.append(f"{module_file}: no renamed {name}")
+        info["new"] = chosen
+        return problems
     for candidate in (0, 1):
         main_new = info["rename"][info["main"]][candidate]
         module_file = str(Path(path).parent / (main_new.lower() + "_mod.f90"))
@@ -422,6 +647,21 @@ def drop_interfaces(lines: list[str], names: set[str]) -> list[str]:
     return out
 
 
+def strip_continued(line: str, names: set[str]) -> str | None:
+    """A continuation line of a declaration (`&RDRANN,RRNINF(IRRTRE),...`)
+    without the moved names it lists (SP08's RD whole-file moves), or None."""
+    code = code_part(line)[0].rstrip()
+    if not code.lstrip().startswith("&"):
+        return None
+    for name in names:
+        if re.search(r"(?i)\b" + name + r"\b(?!\s*\()", code):
+            stripped = re.sub(r"(?i),\s*" + name + r"\b(?!\s*\()", "", code, count=1)
+            if stripped == code:
+                stripped = re.sub(r"(?i)\b" + name + r"\b(?!\s*\()\s*,\s*", "", code, count=1)
+            code = stripped
+    return code
+
+
 def compare(path: str, old: list[str], new: list[str], modules: dict[str, set[str]], names: set[str],
             pairs: set[tuple[str, str]] = frozenset(), key: str | None = None) -> list[str]:
     """Differences other than imports, removed declarations/interfaces and accepted pairs."""
@@ -455,6 +695,8 @@ def compare(path: str, old: list[str], new: list[str], modules: dict[str, set[st
                 continue
             if (DECL.match(line) or line in in_declaration) and strip_names(line, names) == code_part(other)[0].rstrip() \
                     and strip_names(other, names) == code_part(other)[0].rstrip():
+                continue
+            if line in in_declaration and strip_continued(line, names) == code_part(other)[0].rstrip():
                 continue
             if (line.strip().lower(), other.strip().lower()) in pairs:
                 continue
@@ -634,6 +876,20 @@ def typed(lines: list[str], unit: dict) -> dict[str, str]:
     for name in unit["args"] + [a for e in unit["entries"] for a in e["args"]] + [unit["name"]]:
         if name not in types and name[0] in rules:
             types[name] = rules[name[0]]
+    # SP08: bounds that use the unit's own integer constants (ECVOL's
+    # MAX_DIA_TYPE and MAX_VOL_TYPE) are compared by value, as a binding is.
+    if TASK == "SP08":
+        local = {}
+        for _, _, code in statements(lines[unit["header_end"] + 1:stop]):
+            m = re.match(r"(?i)^integer\s*,\s*parameter\s*::\s*(.*)$", code)
+            for part in (m[1].split(",") if m else []):
+                key, _, value = part.partition("=")
+                if value.strip().isdigit():
+                    local[key.strip().upper()] = value.strip()
+        for name, text in list(types.items()):
+            for key, value in local.items():
+                text = re.sub(r"\b" + key + r"\b", value, text)
+            types[name] = text
     # A function typed in its header (MOD14b's `logical function FMCHKFWT`).
     head = re.match(r"(?i)^\s*(.*?)\s*\bfunction\b", unit["header"])
     prefix = re.sub(r"(?i)\b(recursive|pure|elemental)\b", "", head[1]).strip() if head else ""
@@ -666,7 +922,10 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
     generics = {m[1].upper() for line in inner for m in [re.match(r"^\s*interface\s+(\w+)\s*$", line)] if m}
     binds: dict[str, list[str]] = {}
     for name in group_names:
-        refs = [(p, i) for p, i in sources.items() if name in i["rename"]]
+        # A stub now declares the real routine's arguments (reviewed), so the
+        # dispatcher's contract comes from the real implementations.
+        refs = [(p, i) for p, i in sources.items() if name in i["rename"] and not is_stub(p)] or \
+            [(p, i) for p, i in sources.items() if name in i["rename"]]
         signatures, spellings = {}, {}
         for p, info in refs:
             unit = next(u for u in units(list(frozen(p))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
@@ -696,7 +955,8 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
             problems.append(f"{path}: {name} takes ({','.join(proc['args'])}), frozen ({','.join(args)})")
         args = proc["args"]
         body = [c for _, _, c in statements(inner[inner.index("contains"):][proc["header_end"] + 1:proc["end"]]) if c]
-        executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none")) or TYPE_DECL.match(c))]
+        executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none", "include"))
+                                              or TYPE_DECL.match(c))]
         call = (f"{name} = {name}_IMPL({','.join(args)})" if kind == "function" else f"call {name}_IMPL({','.join(args)})")
         if len(signatures) == 1:
             if executable != [f"if (.not.associated({name}_IMPL)) call DISPATCH_UNBOUND('{name}')", call]:
@@ -819,6 +1079,8 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
 
 def blkinit_pairs(variant: str) -> list:
     v = variant.upper()
+    if TASK == "SP08":
+        return []
     if TASK == "SP11":
         if not biogrp():
             return []
@@ -905,15 +1167,17 @@ WHOLE: dict = {}
 def main() -> int:
     global ARGS
     first = argparse.ArgumentParser(add_help=False)
-    first.add_argument("--task", choices=sorted(TASKS), default="SP11")
+    first.add_argument("--task", choices=sorted(TASKS), default="SP08")
     configure(first.parse_known_args()[0].task)
     spec = TASKS[TASK]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", choices=sorted(TASKS), default="SP11",
-                        help="MOD12 (equations, MOD12 + SP10) or SP11 (fire, SP11 + MOD14; default)")
-    parser.add_argument("--frozen", default=spec["frozen"], help="Commit before the task (PRE_MOD12 or PRE_SP11)")
+    parser.add_argument("--task", choices=sorted(TASKS), default="SP08",
+                        help="MOD12 (equations, MOD12 + SP10), SP11 (fire, SP11 + MOD14) or SP08 (stubbed "
+                             "extensions, SP08 + MOD14; default)")
+    parser.add_argument("--frozen", default=spec["frozen"], help="Commit before the task (PRE_MOD12, PRE_SP11 or PRE_SP08)")
     parser.add_argument("--candidate", default=spec["candidate"],
-                        help="Commit to check instead of the working tree (MOD12 default MOD12_DONE)")
+                        help="Commit to check instead of the working tree (default MOD12_DONE for MOD12, "
+                             "SP11_DONE for SP11)")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
     parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")
@@ -945,8 +1209,14 @@ def check() -> int:
         problems += resolve_names(path, info)
     # Group names by dispatcher host: the first top-level dispatched name of a file group.
     hosts, groups = {}, {}
+    if TASK == "SP08":
+        # One dispatcher per extension, named after its stub's host routine.
+        hosts = {name: SP08_HOSTS[batch] for batch in sorted(BATCHES) if batch in ARGS.batch
+                 for name in BATCHES[batch]}
     for path, info in sources.items():
         top = [u["name"] for u in units(list(frozen(path))) if u["name"] in info["rename"]]
+        if not top:
+            continue
         host = hosts.get(top[0], top[0])
         for name in info["rename"]:
             hosts.setdefault(name, host)
@@ -1081,7 +1351,8 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
         for name in names:
             if name not in selected:
                 continue
-            ref_path, info = next((p, i) for p, i in sources.items() if name in i["rename"])
+            ref_path, info = next((p, i) for p, i in sorted(sources.items(), key=lambda s: is_stub(s[0]))
+                                  if name in i["rename"])
             unit = next(u for u in units(list(frozen(ref_path))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
             args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
             kind = unit["kind"] if unit["name"] == name else "subroutine"
@@ -1167,7 +1438,8 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
     # A dispatcher called before anything is bound stops with a message.
     host = sorted(groups)[0]
     name = groups[host][0]
-    ref_path, _ = next((p, i) for p, i in sources.items() if name in i["rename"])
+    ref_path, _ = next((p, i) for p, i in sorted(sources.items(), key=lambda s: is_stub(s[0]))
+                       if name in i["rename"])
     unit = next(u for u in units(list(frozen(ref_path))) if u["name"] == name)
     types = dummy_types(list(frozen(ref_path)), unit)
     decls = "".join(f"  {types.get(a, implicit_type(a)).split('(')[0] if not types.get(a, '').startswith('character') else types[a]} :: {a}\n"

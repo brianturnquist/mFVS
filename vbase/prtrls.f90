@@ -9,6 +9,7 @@ subroutine PRTRLS (IWHO)
   use GRDTIM_MOD, only: GRDTIM
   use REVISE_MOD, only: REVISE
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+  use EXMIST_MOD, only: MISGET
   implicit none
 
   !     PRINT THE TREE LIST.

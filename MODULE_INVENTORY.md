@@ -97,7 +97,8 @@ are RANN, ESRANN and SVRANN, passed at 98 sites, all to BACHLO. MOD08a gave
 BACHLO's RANGEN dummy the checked interface UNIFORM_DRAW and moved the three
 generators into modules, keeping each stream's identity, argument mutation
 and draw sequence (see the MOD08 section below). EXMIST's unreachable CBUFF
-references are a stub declaration that SP08 must correct, not a callback.
+references were a stub declaration, not a callback; SP08 + MOD14 declared the
+buffer as the real routines do (bug 81).
 Compiler/runtime calls and CFIM_DRIVER/FM_FOFEM/SQLite calls are named
 boundaries in the index.
 
@@ -350,7 +351,9 @@ After SP07 there are 207: the five BLOCK DATA families are gone, and
 `BLKINIT`, one per variant until SP15, is new. After MOD12 + SP10 there are
 157: each dispatched equation name has one definition, its dispatcher (see
 below), and SP10's remaining 21 are the names it deferred. After SP11 +
-MOD14 there are 136: none of SP11's 21 fire names collides any more. No name
+MOD14 there are 136: none of SP11's 21 fire names collides any more. After
+SP08 + MOD14 there are 52: none of SP08's 84 extension names collides any
+more. No name
 is defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since
@@ -382,7 +385,11 @@ file name where it has one (`vbase/crown_pn.f90` gives `CRCONS_PN`,
 `mistoe/misintca.f90` gives `MISINT_CA`), otherwise `STUB` for `base/ex*.f90`,
 `METRIC` for `metric/`, its region directory (`ie/cftopk.f90`, linked by 23
 variants, gives `CFTOPK_IE`), or its directory name (`MISTOE`, `RD`, `ECON`,
-`ESTB`, `STRP`). NVEL already defines `FORMCL_BM`, `_CA`, `_EC`, `_PN`, `_SO`
+`ESTB`, `STRP`). A file name tag counts only when it adds a variant or region
+code to the name: SP08 + MOD14 found that `clim/base/clputget.f90` and
+`mistoe/misputz.f90` gave `CLPUT_GET` and `MISPUT_Z`, so they now take their
+directory's tag (`CLPUT_BASE`, `MISPUT_MISTOE`); MOD12 + SP10 and SP11 + MOD14
+names are unchanged. NVEL already defines `FORMCL_BM`, `_CA`, `_EC`, `_PN`, `_SO`
 and `_WC`, so those six FVS implementations fall back to `FORMCL_FVS_XX`.
 No proposed name clashes with another or with an existing name.
 
@@ -408,8 +415,10 @@ A name whose implementations disagree cannot get one dispatcher with the
 original interface. Its batch must either give the dispatcher an interface
 that covers every caller, as SP02's callers list allows, or keep the
 implementations reachable only from callers of the matching variant, as
-ON's NATCRS already is through the bug 55 adapter. The stub mismatches end
-when SP08 replaces the stubs.
+ON's NATCRS already is through the bug 55 adapter. SP08 + MOD14 ended the
+stub mismatches by declaring each stub's arguments as the real routine does
+(bug 81); only BC's ECVOL call keeps the old list, on ECVOL's legacy
+external (bug 80).
 
 ### MOD08: ENTRY groups and passed procedures
 
@@ -457,9 +466,10 @@ EVTACT (bug 74: ALSOTRY's EVALSO reads EVTHEN's `LKECHO`), ON's VARVOL (bug
 (bug 13). The other flagged groups were reviewed and move intact: SSTAGE and
 FMCWD are guarded by a flag that only the receiving entry sets (FMFLAG,
 LPAIR), and SO's SNGCOE reaches FMCBA's dummies only through FFE activities
-that cannot exist when it is called. EXMIST's MSCHPUT and MSCHGET name
-`CBUFF(1)` in dead code, which makes their scalar CBUFF a dummy function to
-gfortran; SP08 must declare it as the real routines do, `CBUFF(LNCBUF)`.
+that cannot exist when it is called. EXMIST's MSCHPUT and MSCHGET named
+`CBUFF(1)` in dead code, which made their scalar CBUFF a dummy function to
+gfortran; SP08 + MOD14 declared it as the real routines do, `CBUFF(LNCBUF)`
+(bug 81), so the group is no longer flagged.
 Each decision and its reason is in `ENTRY_REVIEWS` in the indexer, and the
 inventory tests require that no group is left for review.
 
@@ -650,9 +660,54 @@ above; `check_equation_dispatch.py --task SP11` checks them against
   FMINIT, moved intact with them.
 
 Not moved: the SP08 stub/real pairs in the fire tree (`fire/base/excfim.f90`
-with BC's `fmcanc.f90` and `fmcfim.f90`, and `fire/base/exhtdbh.f90`),
-which SP08 turns into runtime switches, and the FOFEM and CFIM C and C++
+with BC's `fmcanc.f90` and `fmcfim.f90`, and `fire/base/exhtdbh.f90`), which
+SP08 + MOD14 dispatched (below), and the FOFEM and CFIM C and C++
 boundaries.
+
+### SP08 + MOD14: extension dispatchers and modules
+
+Added 1 December 2026. The stubbed extensions follow the MOD12 + SP10 layout,
+bound per variant (the user's choice, recorded in the plan);
+`check_equation_dispatch.py --task SP08` checks them against `dca1cc91`.
+
+- SP08a–i dispatch all 84 names SP02 assigned to SP08 through one dispatcher
+  per extension, named after its stub's host routine: EXCLIM (climate, 12
+  names), EXCOV (cover, 9), EXECON (economics, 11), EXFERT (fertilization,
+  2), EXORGANON (ORGANON, 4), EXRD (root disease, 21), EXMIST (mistletoe,
+  22), EXCFIM (Canadian crown fire, FMCANC and FMCFIM) and HTDBH. The 113
+  implementation files became 113 modules: the real routines (`_BASE`,
+  `_COVR`, `_ECON`, `_RD`, `_MISTOE`, BC's newmist and metric `_BC`,
+  `_ORGANON`, `_VORGANON`, the per-variant `MISINT_XX` and `HTDBH_XX`), and
+  the stubs. Every name has one argument list, so each keeps its legacy
+  external in `_ext.f90`.
+- A stub file's host routine is not dispatched. It keeps its name in
+  `HOST_STUB_MOD` (`base/exclim_stub_mod.f90`, ..., `fire/base/excfim_stub_mod.f90`),
+  its ENTRY points become `NAME_STUB`, and the legacy file keeps the host's
+  wrapper (and the cover stub's CVACTV, which nothing calls). HTDBH's stub,
+  a plain routine, is `HTDBH_STUB` in `fire/base/htdbh_stub_mod.f90`.
+- gfortran compares type, rank, shape and intent when it binds a procedure,
+  so each stub ENTRY now declares its arguments as the real routine does
+  (bug 81). The edits are declarations, ENTRY dummy lists and dead
+  "argument not used" lines; the check lists each as a reviewed edit. The
+  econ entries carry the real routines' INTENTs, and its dispatcher includes
+  ECNCOM (for MAX_LOGS) only in ECVOL's interface and forwarder, since the
+  include declares COMMON blocks.
+- BC's VOLS calls ECVOL with an older five-argument list (bug 80); it stays
+  on ECVOL's legacy external, listed as `DEFERRED`.
+- MISPUTZ's MOD09 boundary interface in FVS_API_LINKS_MOD gave way to its
+  dispatcher, as CWCALC's did in MOD12a.
+- MOD14c–g moved each extension's 109 other files whole, by MOD10's method:
+  BC's climate helpers, the cover routines, ORGANON's `org_intree`, 68 root
+  disease files (the per-variant `RDBLK1_XX` initializers among them, which
+  BLKINIT imports) and 29 BC newmist files (DMRANN's ENTRY group intact).
+- Not moved: `canada/newmist/dmblkd.f90`, still BLOCK DATA; the ORGANON
+  library in `organon/` (a boundary; only its FVS-side GETORGV and ORGTRIP
+  are dispatched); `organon/vols.f90` (SP12's VOLS); and the stub-only
+  extensions (EXBM, EXBGC, EXBRUS, EXBUDL, EXDFB, EXDFTM, EXMPB), which have
+  no real implementation and stay with MOD14.
+
+`module_inventory.py --entries` now reports the 19 moved extension groups as
+`SP08 + MOD14 (stubbed extensions)`.
 
 ## Target module layers and first pilot
 

@@ -2522,3 +2522,82 @@ external, which does not check the call.
 do, and have it import RXDIBS_MOD. Board-foot volumes with methods 3 and 4
 would change in IE, so this is a model correction, made separately with a
 deck that selects those methods.
+
+## 80. BC's VOLS calls ECVOL with an older five-argument list
+
+**Variants:** BC (`canada/bc/vols.f90`).
+
+**Location:** VOLS calls `ECVOL(ISPC,IT,LOGDIA,LOGVOL,.true.)` for every
+tree with merchantable cubic volume. The economics extension's ECVOL takes
+four arguments, `ECVOL(treeId,LOGDIA,LOGVOL,isCubic)`
+(`econ/ecvol_econ_mod.f90` since SP08 + MOD14), and the U.S. VOLS routines
+call it that way (`ie/vols.f90`: `ECVOL(IT,CFLDIA,CFLVOL,.true.)`). BC links
+the economics stub, whose ECVOL entry declared an older five-argument list
+`(I1,I2,ARRAY,ARRAY1,LTMP)`, so the call matched the stub but not the
+routine the stub stands in for.
+
+**Status:** found 1 December 2026 when SP08 + MOD14 gave ECVOL a checked
+interface: gfortran rejects BC's call (more actual than formal arguments, a
+REAL passed for the LOGICAL `isCubic`, and too few elements for `LOGVOL`).
+Present in the pinned original F77 (`canada/bc/vols.f`: `CALL ECVOL(ISPC,
+IT,LOGDIA,LOGVOL,.TRUE.)`; `base/execon.f`: `ENTRY ECVOL (I1,I2,ARRAY,
+ARRAY1,LTMP)`). Unfixed.
+
+BC never links the real economics extension and the stub ignores its
+arguments, so nothing is computed from the call. SP08 + MOD14 gives the
+stub the real routine's four arguments (bug 81) and leaves BC's VOLS on
+ECVOL's legacy external, listed as deferred, which does not check the call.
+With the real extension, the call would pass the species index as the tree
+index, IT as the log diameters and LOGDIA as the log volumes.
+
+**Suggested fix:** pass the four arguments ECVOL takes, the tree index and
+the cubic log arrays, as the U.S. VOLS routines do, and have BC's VOLS
+import EXECON_MOD. The stub ignores the call, so BC's results cannot change;
+make it a separate change.
+
+## 81. Extension stubs declared argument lists that their callers do not pass
+
+**Variants:** every variant that linked a stub: the climate stub (AK, CS,
+LS, NE, ON, SN), cover (BC, CS, LS, NE, ON, SN), economics and
+fertilization (BC, ON), ORGANON (all but OC and OP), root disease (AK, CA,
+CS, LS, NE, OC, ON, OP, SN), mistletoe (CS, LS, NE, ON, SN) and the Canadian
+crown-fire stub (the 22 U.S. variants).
+
+**Location:** the stub library (`base/ex*.f90`, `fire/base/excfim.f90`,
+since SP08 + MOD14 the `*_stub_mod.f90` modules). Several ENTRY points
+declared other arguments than the real routines and their callers use:
+
+* argument count: FFIN 7 (INITRE passes 10), ORIN 2 (INITREKEYS passes 3),
+  ORGTAB 2 (CRATET passes none), MISINF 1 (the real MISINF and its caller
+  MISTOE use none) and ECVOL 5 (the real ECVOL takes 4; bug 80);
+* rank: ECHARV's first argument (CUTS passes `BFV(IT)`), ECIN's species
+  codes and species groups, MISCPF's `PRFCUT` (CUTS passes `PRFMIS(MAXSP,6)`),
+  RDESTB's probability (ESTAB passes `PROB(ITRN)`), RDPPPT's and RDPPGT's
+  restart buffer, and MSCHPUT's and MSCHGET's character buffer, which was a
+  scalar that gfortran read as a function in `CBUFF(1)` (MOD08);
+* shape and intent: the restart buffers of CLPUT, CLGET, CVGET and CVPUT,
+  RDCMPR's arrays, and the econ entries, whose real routines declare
+  INTENT and explicit shapes;
+* type: FMCFIM's flame length, INTEGER in the stub and REAL in BC's FMCFIM
+  and its callers.
+
+**Status:** found by SP02's signature comparison (19 November 2026) and
+MOD08's EXMIST review; repaired 1 December 2026 by SP08 + MOD14, which binds
+each stub to a dispatcher with the real routine's interface. gfortran checks
+type, rank, shape and intent when it binds a procedure, so each stub ENTRY
+now declares its dummy arguments as the real routine does. Present in the
+pinned original F77 (`base/exfert.f`: `ENTRY FFIN (JOSTND,IRECNT,KEYWRD,
+ARRAY,LNOTBK,KARD,LKECHO)`; `base/exorganon.f`: `ENTRY ORGTAB(JOSTND,
+IMODTY)`; `base/exmist.f`: `CHARACTER*1 CBUFF`; `fire/base/excfim.f`:
+`INTEGER ... FLAME`, and the others).
+
+The repair changes declarations only. The stubs read their arguments only in
+statements that never run (`if (.true.) return` precedes them), except
+FMCANC and FMCFIM, which copy them into scratch variables (FLAME now into the
+REAL one), and MISCPF, which zeroes `PRFCUT(1..CFG_MAXSP)`: the first column
+of CUTS's `PRFMIS(MAXSP,6)`, now written as `PRFCUT(I,1)`, the same elements.
+The suite and the new stub decks in AK, BC, CA, CS and ON confirm that the
+stub variants' results are unchanged. Where two econ entries need different
+declarations for one dummy name, the later entry's dummy is renamed
+(`IY_ECHARV`, `IY_ECCALC`, `ICYC_ECIN`, and the real routines' names in
+ECVOL, ECNGET and ECNPUT).

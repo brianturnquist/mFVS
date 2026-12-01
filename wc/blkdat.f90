@@ -248,6 +248,7 @@ subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
   use BINDIMPL_WC_MOD, only: BINDIMPL_WC
   use CUBRDS_WC_MOD, only: CUBRDS_WC
   use FMCBLK_WC_MOD, only: FMCBLK_WC
+  use RDBLK1WC_MOD, only: RDBLK1_WC
   implicit none
 
   logical, save :: LDONE = .false.

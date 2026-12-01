@@ -61,9 +61,12 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertTrue(any(c["name"] == "DIBAHI" and c["boundary"] == "statement-function" for c in logs["calls"]))
         crown = self.unit("canada/bc/crown_bc_mod.f90", "CRNMD")
         self.assertFalse(any(c["name"] == "BB" for c in crown["calls"]))  # COMMON array
-        stub = self.unit("base/exmist.f90", "EXMIST")
-        self.assertEqual(sum(c["name"] == "CBUFF" for c in stub["calls"]), 2)
-        self.assertTrue(all(c["boundary"] == "entry-dummy" for c in stub["calls"] if c["name"] == "CBUFF"))
+        # MOD08 found the mistletoe stub's scalar CBUFF read as an entry-dummy
+        # function; SP08 + MOD14 declared it CBUFF(LNCBUF) as the real routines
+        # do (bug 81), so CBUFF(1) is now an array element, not a call.
+        stub = self.unit("base/exmist_stub_mod.f90", "EXMIST")
+        self.assertIn("CBUFF", stub["declarations"])
+        self.assertFalse(any(c["name"] == "CBUFF" for c in stub["calls"]))
 
     def test_zero_argument_and_foreign_calls_are_indexed(self) -> None:
         calls = [c for u in self.units for c in u["calls"]]
@@ -298,10 +301,11 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(deferred, sorted(DEFERRED), missing)
 
     def test_equation_families_are_dispatched_and_imported(self) -> None:
-        # MOD12 + SP10 (equations) and SP11 + MOD14 (fire): every dispatched
-        # name is defined once, by its dispatcher (an external wrapper, or a
-        # generic with no external), so it is no longer a collision family; the
-        # SP10 and SP11 families left are each task's deferred ones. Every
+        # MOD12 + SP10 (equations), SP11 + MOD14 (fire) and SP08 + MOD14
+        # (stubbed extensions): every dispatched name is defined once, by its
+        # dispatcher (an external wrapper, or a generic with no external), so it
+        # is no longer a collision family; the SP10, SP11 and SP08 families left
+        # are each task's deferred ones. Every
         # caller of a dispatched name, or of a procedure MOD12f or MOD14 moved
         # into a module, imports it, except the reviewed DEFERRED and
         # LEFT_EXTERNAL calls.

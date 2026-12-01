@@ -5,6 +5,7 @@
 subroutine CHPUT
   use DBSPPPUT_MOD, only: DBSCHPUT
   use VARCFG_MOD, only: CFG_MAXSP
+  use EXMIST_MOD, only: MSCHPUT
   implicit none
 
   !     WRITE THE ALL-DATA CHARACTER DATA TO THE DA FILE.

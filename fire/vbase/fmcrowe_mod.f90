@@ -15,6 +15,7 @@ contains
   subroutine FMCROWE (SPILS,SPIYV,D,H,IC,SG,XV)
     use BRATIO_MOD, only: BRATIO
     use FMSVOL_MOD, only: FMSVL2
+    use HTDBH_MOD, only: HTDBH
     implicit none
 
     !     CALLED FROM: FMCROW

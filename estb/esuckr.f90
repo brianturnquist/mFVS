@@ -6,6 +6,8 @@ subroutine ESUCKR
   use VARCFG_MOD, only: CFG_MAXTRE
   use ESSIZE_MOD, only: ESSIZE
   use CWCALC_MOD, only: CWCALC
+  use EXRD_MOD, only: RDESCP
+  use EXMIST_MOD, only: MISPUTZ
   implicit none
 
   !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.

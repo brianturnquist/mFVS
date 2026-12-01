@@ -16,6 +16,7 @@ contains
 
   subroutine HTGF_BC
     use VARCFG_MOD, only: CFG_MAXSP
+    use EXMIST_MOD, only: MISHGF
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -68,7 +69,7 @@ contains
     logical :: DEBUG
     !     v2
     integer :: MAPHAB
-    real    :: HGLD,HGHC,HGLDD,HGSC,HGH2,BIAS,HGLH,MISHGF
+    real    :: HGLD,HGHC,HGLDD,HGSC,HGH2,BIAS,HGLH
     dimension     HGLD(MAXSP),HGHC(8),HGLDD(8),HGSC(MAXSP),HGH2(8),&
          &MAPHAB(30)
 

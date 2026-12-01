@@ -24,6 +24,7 @@ contains
     use FMCFIR_MOD, only: FMCFIR
     use FMSOILHEAT_MOD, only: FMSOILHEAT
     use FMEFF_MOD, only: FMEFF
+    use EXCFIM_MOD, only: FMCFIM, FMCANC
     implicit none
 
     !     CALLED FROM: FMMAIN

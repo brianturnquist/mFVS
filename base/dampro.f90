@@ -4,6 +4,8 @@
 ! BASE $Id$
 subroutine DAMPRO
   use VARCFG_MOD, only: CFG_MAXTRE
+  use EXRD_MOD, only: RDDAM
+  use EXMIST_MOD, only: MISDAM
   implicit none
 
   !  THIS SUBROUTINE CONTROLS THE PROCESSING DAMAGE AND SEVERITY CODES
