@@ -43,6 +43,8 @@ contains
     use HABTYP_MOD, only: HABTYP
     use SITSET_MOD, only: SITSET
     use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
+    use FMIN_MOD, only: FMIN
+    use FMINIT_MOD, only: FMINIT
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)

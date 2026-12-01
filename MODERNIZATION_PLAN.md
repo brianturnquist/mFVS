@@ -13,7 +13,9 @@ review and callback migration, MOD09 established the checked API
 boundaries, and MOD10 and MOD11 moved the leaf helpers and the input,
 expression, report and database procedures into modules. MOD12 + SP10
 moved the equation families into per-variant modules behind dispatchers
-that each variant binds at load. The next task is SP11 + MOD14 (fire).
+that each variant binds at load, and SP11 + MOD14 did the same for the fire
+families and moved the rest of the fire code into modules. The next task is
+SP08 + MOD14 (stubbed extensions).
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds.
 
@@ -209,7 +211,7 @@ reaches them.
 | SP05, SP07, SP10/SP12 for `MISINT` | 4 | Renaming is safe. Do not rewrite the mislabelled CA/OC/WS DATA blocks as assignments until the fix is decided: assignment makes the last value win, which would change `ADGP`. |
 | SP06, SP17, MOD17 | 60, 70 and the root-disease restart limit | Compare restarted runs with restarted runs. IE restarted and continuous runs already differ in six tables, and BC and ON restarted projections diverge from the straight run (bug 70, recorded by the SP19 restart decks). |
 | MOD17, SP17 | 72 | The economics restart moves the first `ITRN*MAX_LOGS` words of each `(MAXTRE,MAX_LOGS)` log array, not every log of the live trees. SP06's PUTGETTR_MOD keeps those words at any storage size; fixing it changes the restart layout. |
-| Poisoned-storage runs (SP06 on), SP11 | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in `fire/ls/fmvinit.f90`; `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, best with SP11's fire batch or as its own change. |
+| Poisoned-storage runs (SP06 on) | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in FMVINIT_LS (`fire/ls/fmvinit_ls_mod.f90` since SP11 + MOD14, which moved it unchanged); `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, to be made as its own change. |
 | SP05–SP07, SP15 | 53, 56, 63 | Undefined values that depend on memory layout. None reaches standard outputs, but debug output and direct NVEL checks can change. Repeat runs before calling a difference a regression. |
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
 | IE BFVOL's RXDIBS call (MOD12f) | 79 | IE's BFVOL declares RXDIBS's integer log count REAL. It stays on RXDIBS's legacy external until a separate model correction, with a deck for board-foot methods 3 and 4. |
@@ -1551,12 +1553,136 @@ several native implementations against the same configuration.
   result is inferred from another variant. The 19 `LEFT_EXTERNAL` calls and
   CUTQFA's call stay unchecked. Windows and Linux were not run (MOD06a).
 
-- [ ] **SP11 + MOD14 (fire) — Fire per-variant families.**
+- [x] **SP11 + MOD14 (fire) — Fire per-variant families.**
   Apply the MOD12/SP10 pattern to 13 names in about 46k lines, including the
   Canadian fire code under `canada/fire` and the metric fire twins. `FMCBLK`
   follows SP07, and the three `FMBIOGRP` versions (BC, IE and KT) become
   per-variant data. Acceptance: identical results, including fire, snag and
   carbon outputs and the SP19 Canadian fire decks.
+
+  Scope, 30 November 2026. SP02's 13-name estimate became 21 names once ENTRY
+  points and the FMPOFL and FMIN helper units were counted: FMCBA with SNGCOE,
+  PNFGS and PNWET; FMCFMD; FMCONS; FMCROW; FMCROWW; FMFOUT; FMIN with FMKEY,
+  FMKEYDMP and FMKEYRDR; FMPOFL with FMPOFL_FMPTRH and FMPOFL_NPROB; FMSFALL;
+  FMSOUT; FMSVOL with FMSVL2; and FMVINIT. All have one argument list. The
+  task also covers the fire family's files without a collision, as MOD12f did
+  for equations, so the fire tree is now modules except the SP08 stub pairs.
+  Batches, leaf-first over SP02's levels:
+  - **SP11a**, level 0: FMCBA (with SNGCOE, PNFGS and PNWET), FMCONS, FMFOUT,
+    FMSFALL and FMVINIT (51 implementation files). Done.
+  - **SP11b**, levels 1–3: FMCROWW, FMSVOL with FMSVL2, FMCFMD, FMCROW, FMIN
+    with FMKEY, FMKEYDMP and FMKEYRDR, FMSOUT, and FMPOFL with FMPOFL_FMPTRH
+    and FMPOFL_NPROB (42 files). Done.
+  - **MOD14a**, the 21 FMCBLK initializers that SP07 made from BLOCK DATA,
+    moved whole, and the three FMBIOGRP includes made per-variant
+    initializers. Done.
+  - **MOD14b**, the other 59 fire files without a collision, moved whole by
+    MOD10's method, including the shared ENTRY groups FMCWD, FMEVMON and
+    FMINIT. Done.
+
+  Not moved: the SP08 stub/real pairs in the fire tree
+  (`fire/base/excfim.f90` with BC's `fmcanc.f90` and `fmcfim.f90`, and
+  `fire/base/exhtdbh.f90`), which SP08 turns into runtime switches, and the
+  FOFEM and CFIM C/C++ boundaries.
+
+  Result, 30 November 2026 (macOS arm64, GNU Fortran 15.2.0). The 93
+  implementation files became `NAME_TAG_MOD` modules with SP02's names
+  (`FMCBA_AK`, `FMCBA_BASE` for BC/IE/KT, `FMSVOL_BC`, `FMIN_METRIC`...),
+  behind 12 dispatchers in `dispatch/`, each with its `_ext.f90` legacy
+  externals; every variant's binder now binds its fire implementations as
+  well. Only the SUBROUTINE, ENTRY and END lines changed. Three details
+  differ from MOD12:
+  - Calls between dispatched names of one file (FMIN to FMKEYRDR and
+    FMKEYDMP, FMPOFL to FMPOFL_FMPTRH, FMPOFL_FMPTRH to FMPOFL_NPROB) import
+    the dispatcher like any other caller, so the bodies stay unchanged.
+  - FMCBA's ENTRY points that do not collide keep their names in the
+    implementation module (NIFMHAB in BC/IE/KT, CIPVG and CIS9B in CI,
+    ECMOIST in EC, EMMD in EM). Each variant's FMCFMD imports them, and the
+    legacy `fmcba.f90` keeps their external wrappers.
+  - FMPOFL_NPROB types its dummies only through `implicit double precision
+    (A-H,O-Z)`; its dispatcher declares them DOUBLE PRECISION, and the check
+    now reads IMPLICIT statements (and function types given in the header,
+    such as `logical function FMCHKFWT`).
+
+  FMBIOGRP: FMCBLK_BASE, shared by BC, IE and KT, took BIOGRP from whichever
+  `FMBIOGRP.f90` include the manifest selected. Each include's assignment is
+  now `FMBIOGRP_BC`, `FMBIOGRP_IE` or `FMBIOGRP_KT` in its own module
+  (`<fire dir>/fmbiogrp_xx_mod.f90`), unchanged, and the variant's BLKINIT
+  calls it right after FMCBLK_BASE. FMCBLK_BASE therefore no longer depends
+  on the manifest; BIOGRP is written by nothing else, so the order of the two
+  initializers does not change the stored values. The includes and their
+  `fortran_includes.txt` entries are gone, and BLKINIT's comment now says
+  that BINDIMPL binds the fire implementations too.
+
+  Callers import what they use: 14, 43, 24 and 98 caller files in SP11a,
+  SP11b, MOD14a and MOD14b, including `vbase/svstart.f90`, the INITRE
+  modules, `base/evldx_mod.f90`, `fire/base/fminkeys_mod.f90`, the database
+  standin modules, `pg/putstd.f90` and `pg/getstd.f90`, and every BLKINIT.
+  Every caller's variants link the module it imports, so no call was left
+  external, and the checked interfaces rejected none: no new bug was found.
+  Bug 73 (FMVINIT_LS) moved unchanged and stays a separate fix.
+
+  Verification:
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `e6e1b61f` for SP11a on its own, for SP11a
+    with SP11b, and for the final tree with MOD14a and MOD14b, restart files
+    included. Every variant has at least one FFE deck; IE's 57 files include
+    its fire, snag, carbon and FIAVBC outputs, and BC's 35 and ON's 27 the
+    SP19 Canadian fire decks. All 22 U.S. variants also match original F77,
+    with BC and ON's documented keyword-input differences.
+  - Under poisoned storage, IE, BC, NE, SN, WS and AK match corrected and
+    immediate. ON differs only by the 16 bytes of `ONRestart.stop` and
+    `ONLimitRestart.stop` that bug 73 explains, as since SP06.
+  - `check_block_data_init.py` passes for all 24 variants with MOD14a in
+    place: every COMMON member after BLKINIT, BIOGRP included, is identical
+    byte for byte to frozen `89f36161`, the libraries give the same species
+    codes at load, and the planted control is reported.
+  - `check_equation_dispatch.py --task SP11` (new task tables, frozen
+    `e6e1b61f`) passes: 12 dispatchers, 93 implementation modules, 80
+    whole-file modules, the FMBIOGRP initializers, and 50 other changed
+    sources holding only imports, removed declarations and the reviewed
+    edits. Its 237 compiler probes behave as expected through every
+    dispatcher and whole-file module, and the unbound control stops with its
+    message. Ten planted changes are all reported: an implementation
+    statement, a dispatcher's argument order, a binder target, a caller
+    statement, a foreign import, a wrapper's argument order, a MOD14 body, a
+    manifest line, an FMBIOGRP value and a kept ENTRY point's wrapper type.
+    `--task MOD12` still passes for MOD12 as committed (`--candidate
+    e6e1b61f`).
+  - The 15 inventory tests pass; the dispatch test now covers both tasks,
+    and the collision report falls from 157 to 136 names, none of them fire.
+  - Every build compiles every binding, with no argument-mismatch warning
+    and no new circular module dependency.
+  - All 24 libraries keep every symbol they exported at `e6e1b61f`, with
+    its kind, and add 141–146 each: module procedures, plus the legacy
+    externals of `_ext.f90` files that every manifest now selects (PNFGS
+    and PNWET outside OP, PN and WC; FMCROWW in CS, LS, NE, ON and SN).
+  - Make (IE): a no-op rebuild compiles nothing; an implementation-only edit
+    to FMCBA_BASE_MOD recompiles only it; an interface edit to FMVINIT_MOD
+    recompiles the module and exactly its three IE importers (its `_ext.f90`
+    file, the binder and FMINIT_MOD).
+  - CMake 4.4.3 (MOD09's Darwin flags) builds IE, and its program
+    reproduces all 56 generated IE outputs of the Make program.
+  - Adapted tools: `check_cwd_reuse.py` compiles FMCWD's module and wrapper
+    and binds the FMSVOL dispatcher to its counting stub (24/24);
+    `check_snag_volumes.py` binds BC's FMSVOL_BC and ON's FMSVOL_BASE
+    (both builds); `check_canadian_repairs.py` follows the three moved
+    metric FORMATs (14/14 FORMATs, 4/4 decks). Also passing:
+    `check_module_moves.py`, `check_istfnb_pilot.py` (25/25),
+    `check_rng_callbacks.py`, `check_build_support.py`,
+    `check_nvel_parsing.py`, `check_nvel_repairs.py`,
+    `check_focused_bugs.py`, `check_db_transactions.py`, `check_stkval.py`,
+    `check_poison_storage.py`, `check_api_boundary.py` (IE, BC, ON), the
+    memory-table client, `test_corrected_reference.py` and
+    `test_suite_status.py`. `git diff --check` is clean.
+
+  Coverage limits: no `intent` was added, so argument mutation is not
+  checked. The suite shows identical results where each variant's decks
+  reach its fire implementations; branch coverage was not measured, so paths
+  such as PNFGS/PNWET (only through FMCFMD_BASE's fuel-model selection),
+  FMKEY (OPLIST's activity listing) and FMKEYDMP's echo are covered only
+  where the decks happen to reach them. Windows and Linux were not run
+  (MOD06a).
 
 - [ ] **SP08 + MOD14 (stubbed extensions) — Turn extension stubs into
   runtime switches.**
@@ -1579,8 +1705,9 @@ several native implementations against the same configuration.
 
 - [ ] **MOD14 — Migrate the remaining extension procedure families.**
   Depends on their supporting MOD08–MOD12 batches. Covers shared extension
-  code not already handled with SP08, SP09 or SP11, such as shared fire/fuels,
-  sprouting and the ORGANON adapters. Split callers and callees to avoid
+  code not already handled with SP08, SP09 or SP11, such as sprouting and the
+  ORGANON adapters. SP11 + MOD14 already moved all fire and fuels code except
+  the SP08 stub pairs. Split callers and callees to avoid
   cycles with core orchestration. Acceptance: each in-scope family has checked
   internal calls, relevant enabled/disabled paths are exercised and all
   variant selections remain represented in the manifests.

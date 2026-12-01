@@ -3,66 +3,14 @@
 !==================================!
 ! FIRE-BASE $Id$
 !  Find column in CWHR fuel model table, given structural stage/density string
-integer function FINDJSS(STR)
-
+! External compatibility wrapper for FINDJSS_MOD's FINDJSS (SP11 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+function FINDJSS(STR)
+  use FINDJSS_MOD, only: FINDJSS_CHECKED => FINDJSS
+  implicit none
   character(len=3) :: STR
-  integer :: II
-
-  II = 0
-  select case (STR(1:1))
-  case("X")
-     II = 1 ! Initiating stand: < 150 tpa & <10% CC
-  case("1")
-     II = 1
-  case("2")
-     select case (STR(3:3))
-     case("S")
-        II = 2
-     case("P")
-        II = 3
-     case("M")
-        II = 4
-     case("D")
-        II = 5
-     end select
-  case("3")
-     select case (STR(3:3))
-     case("S")
-        II = 6
-     case("P")
-        II = 7
-     case("M")
-        II = 8
-     case("D")
-        II = 9
-     end select
-  case("4")
-     select case (STR(3:3))
-     case("S")
-        II = 10
-     case("P")
-        II = 11
-     case("M")
-        II = 12
-     case("D")
-        II = 13
-     end select
-  case("5")
-     select case (STR(3:3))
-     case("S")
-        II = 14
-     case("P")
-        II = 15
-     case("M")
-        II = 16
-     case("D")
-        II = 17
-     end select
-  case("6")
-     II = 18
-  end select
-
-  FINDJSS = II
-
+  integer :: FINDJSS
+  FINDJSS = FINDJSS_CHECKED(STR)
   return
 end function FINDJSS

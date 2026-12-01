@@ -4,6 +4,9 @@
 ! Since MOD12 + SP10, FMSVOL reaches CFVOL, CFTOPK and BRATIO through their
 ! dispatchers. The program binds the two stub providers below and the real
 ! CFTOPK_IE before any case runs, as each variant's BINDIMPL does at load.
+! Since SP11 + MOD14, FMSVOL and FMSVL2 are dispatched too: the program calls
+! their legacy externals, and BIND_FMSVOL, which check_snag_volumes.py writes
+! for each variant, binds that variant's implementation first.
 module SNAG_STUBS
   implicit none
   private
@@ -54,6 +57,8 @@ program SNAG_VOLUME_CASES
   call BRATIO_BIND(STUB_BRATIO)
   call CFVOL_BIND(STUB_CFVOL)
   call CFTOPK_BIND(CFTOPK_IE)
+  ! SP11 + MOD14: bind FMSVOL and FMSVL2 to the variant's implementation.
+  call BIND_FMSVOL
   VARACD = VARIANTCD
   ICYC = 0
   JOSTND = 6

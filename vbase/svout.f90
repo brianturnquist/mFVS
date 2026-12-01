@@ -5,6 +5,8 @@
 subroutine SVOUT(IYEAR,IFMCLFG,AMSG)
   use ISTLNB_MOD, only: ISTLNB
   use SVRANN_MOD, only: SVRANN
+  use FMSVFL_MOD, only: FMSVFL
+  use FMSVTREE_MOD, only: FMSVTREE
   implicit none
 
   !     STAND VISUALIZATION GENERATION

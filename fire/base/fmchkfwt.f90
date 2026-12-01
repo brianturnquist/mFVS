@@ -3,32 +3,14 @@
 !==========================!
 ! FIRE-BASE $Id$
   ! Variables
-logical function FMCHKFWT(I2)
+! External compatibility wrapper for FMCHKFWT_MOD's FMCHKFWT (SP11 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+function FMCHKFWT(I2)
+  use FMCHKFWT_MOD, only: FMCHKFWT_CHECKED => FMCHKFWT
   implicit none
-
-  !     CALLED FROM: FMDYN, FMCFMD (WS,NC,IC)
-
-  !  PURPOSE:
-
-  !     PREVENT PLACING MORE THAN MXFMOD ELEMENTS IN THE
-  !     FMOD/FWT ARRAY
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-  include 'FMPARM.f90'
-
   integer :: I2
-
-  FMCHKFWT = .false.
-  if (I2.le. MXFMOD) then
-     FMCHKFWT = .true.
-  else
-     WRITE (JOSTND,"(/1X,'*** FFE MODEL WARNING: TOO ',              &
-          &    'MANY FIRE MODELS SPECIFIED; MAXIMUM= ',I2,                   &
-          &    ' CYCLE= ',I4)") MXFMOD, ICYC
-     call RCDSET (2,.true.)
-  end if
-
+  logical :: FMCHKFWT
+  FMCHKFWT = FMCHKFWT_CHECKED(I2)
   return
-end
+end function FMCHKFWT

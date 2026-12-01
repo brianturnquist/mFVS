@@ -10,6 +10,7 @@ contains
 
   subroutine FMPOTCOND(IDPL)
     use DBSFMPFC_MOD, only: DBSFMPFC
+    use FMMOIS_MOD, only: FMMOIS
     implicit none
 
     include 'PRGPRM.f90'

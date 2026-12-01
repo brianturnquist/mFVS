@@ -6,6 +6,7 @@ subroutine PUTSTD
   use DBSPPPUT_MOD, only: DBSPPPUT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use PUTGETSP_MOD, only: BFWRSP,IFWRSP
+  use FMINIT_MOD, only: FMATV
   implicit none
 
   !     STASH A STAND TO THE MASS STORAGE

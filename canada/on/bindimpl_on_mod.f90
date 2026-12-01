@@ -3,10 +3,10 @@
 !=================================!
 ! ON $Id$
 ! Binds the ON implementations of the dispatched equation families (MOD12 +
-! SP10) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_ON first,
-! when the program or library is loaded, so every dispatcher is bound before
-! any model routine runs. Each binding is checked: the implementation must
-! have the interface the dispatcher declares.
+! SP10) and fire families (SP11 + MOD14) to their dispatchers in dispatch/.
+! BLKINIT calls BINDIMPL_ON first, when the program or library is loaded, so
+! every dispatcher is bound before any model routine runs. Each binding is
+! checked: the implementation must have the interface the dispatcher declares.
 module BINDIMPL_ON_MOD
   implicit none
   private
@@ -31,6 +31,17 @@ contains
     use DISPLY_MOD, only: DISPLY_BIND
     use DUNN_MOD, only: DUNN_BIND
     use FINDAG_MOD, only: FINDAG_BIND
+    use FMCBA_MOD, only: FMCBA_BIND, SNGCOE_BIND
+    use FMCFMD_MOD, only: FMCFMD_BIND
+    use FMCONS_MOD, only: FMCONS_BIND
+    use FMCROW_MOD, only: FMCROW_BIND
+    use FMFOUT_MOD, only: FMFOUT_BIND
+    use FMIN_MOD, only: FMIN_BIND, FMKEYDMP_BIND, FMKEYRDR_BIND, FMKEY_BIND
+    use FMPOFL_MOD, only: FMPOFL_BIND, FMPOFL_FMPTRH_BIND, FMPOFL_NPROB_BIND
+    use FMSFALL_MOD, only: FMSFALL_BIND
+    use FMSOUT_MOD, only: FMSOUT_BIND
+    use FMSVOL_MOD, only: FMSVL2_BIND, FMSVOL_BIND
+    use FMVINIT_MOD, only: FMVINIT_BIND
     use FORKOD_MOD, only: FORKOD_BIND
     use FORMCL_MOD, only: FORMCL_BIND
     use FVSSTD_MOD, only: FVSSTD_BIND
@@ -63,6 +74,17 @@ contains
     use DISPLY_METRIC_MOD, only: DISPLY_METRIC
     use DUNN_ON_MOD, only: DUNN_ON
     use FINDAG_ON_MOD, only: FINDAG_ON
+    use FMCBA_LS_MOD, only: FMCBA_LS, SNGCOE_LS
+    use FMCFMD_LS_MOD, only: FMCFMD_LS
+    use FMCONS_BC_MOD, only: FMCONS_BC
+    use FMCROW_VBASE_MOD, only: FMCROW_VBASE
+    use FMFOUT_METRIC_MOD, only: FMFOUT_METRIC
+    use FMIN_METRIC_MOD, only: FMIN_METRIC, FMKEYDMP_METRIC, FMKEYRDR_METRIC, FMKEY_METRIC
+    use FMPOFL_METRIC_MOD, only: FMPOFL_FMPTRH_METRIC, FMPOFL_METRIC, FMPOFL_NPROB_METRIC
+    use FMSFALL_LS_MOD, only: FMSFALL_LS
+    use FMSOUT_METRIC_MOD, only: FMSOUT_METRIC
+    use FMSVOL_BASE_MOD, only: FMSVL2_BASE, FMSVOL_BASE
+    use FMVINIT_LS_MOD, only: FMVINIT_LS
     use FORKOD_ON_MOD, only: FORKOD_ON
     use FORMCL_BASE_MOD, only: FORMCL_BASE
     use FVSSTD_METRIC_MOD, only: FVSSTD_METRIC
@@ -101,6 +123,24 @@ contains
     call DISPLY_BIND(DISPLY_METRIC)
     call DUNN_BIND(DUNN_ON)
     call FINDAG_BIND(FINDAG_ON)
+    call FMCBA_BIND(FMCBA_LS)
+    call SNGCOE_BIND(SNGCOE_LS)
+    call FMCFMD_BIND(FMCFMD_LS)
+    call FMCONS_BIND(FMCONS_BC)
+    call FMCROW_BIND(FMCROW_VBASE)
+    call FMFOUT_BIND(FMFOUT_METRIC)
+    call FMIN_BIND(FMIN_METRIC)
+    call FMKEYDMP_BIND(FMKEYDMP_METRIC)
+    call FMKEYRDR_BIND(FMKEYRDR_METRIC)
+    call FMKEY_BIND(FMKEY_METRIC)
+    call FMPOFL_BIND(FMPOFL_METRIC)
+    call FMPOFL_FMPTRH_BIND(FMPOFL_FMPTRH_METRIC)
+    call FMPOFL_NPROB_BIND(FMPOFL_NPROB_METRIC)
+    call FMSFALL_BIND(FMSFALL_LS)
+    call FMSOUT_BIND(FMSOUT_METRIC)
+    call FMSVL2_BIND(FMSVL2_BASE)
+    call FMSVOL_BIND(FMSVOL_BASE)
+    call FMVINIT_BIND(FMVINIT_LS)
     call FORKOD_BIND(FORKOD_ON)
     call FORMCL_BIND(FORMCL_BASE)
     call FVSSTD_BIND(FVSSTD_METRIC)

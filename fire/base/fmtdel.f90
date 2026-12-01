@@ -2,41 +2,14 @@
 !   fire/base : fmtdel   !
 !========================!
 ! FIRE-BASE $Id$
-subroutine FMTDEL (IVAC,IREC)
+! External compatibility wrapper for FMTDEL_MOD's FMTDEL (SP11 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+subroutine FMTDEL(IVAC,IREC)
+  use FMTDEL_MOD, only: FMTDEL_CHECKED => FMTDEL
   implicit none
-
-  !     THIS SUBROUTINE IS USED TO DELETE TREE RECORDS BY MOVING
-  !     RECORD IREC TO POSITION IVAC.
-
-  !     THE FIRE/SNAG MODEL.
-
-  !  CALLED BY :
-  !     TREDEL
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'FMPARM.f90'
-  include 'ARRAYS.f90'
-  include 'FMCOM.f90'
-
-  ! Variables
-  integer :: IREC,IVAC,JJ
-
-  if (.not. LFMON) return
-
-  !     fmprob and fmicr MAY not need to be compressed, tre-del'ed, etc???
-
-  FMPROB(IVAC) = FMPROB(IREC)
-  FMICR(IVAC) = FMICR(IREC)
-
-  OLDHT(IVAC) = OLDHT(IREC)
-  OLDCRL(IVAC) = OLDCRL(IREC)
-  GROW(IVAC) = GROW(IREC)
-
-  do JJ = 0, 5
-     OLDCRW(IVAC, JJ) = OLDCRW(IREC, JJ)
-     CROWNW(IVAC, JJ) = CROWNW(IREC, JJ)
-  end do
-
+  integer :: IVAC
+  integer :: IREC
+  call FMTDEL_CHECKED(IVAC,IREC)
   return
-end
+end subroutine FMTDEL

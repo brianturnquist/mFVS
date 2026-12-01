@@ -11,6 +11,7 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
   use MORTS_MOD, only: MORTS
   use HTGF_MOD, only: HTGF
   use RCON_MOD, only: RCON
+  use FMSDIT_MOD, only: FMSDIT
   implicit none
 
   !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.

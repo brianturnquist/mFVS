@@ -23,6 +23,8 @@ contains
     use DUNN_MOD, only: DUNN
     use FORKOD_MOD, only: FORKOD
     use HABTYP_MOD, only: HABTYP
+    use FMPHOTOCODE_MOD, only: FMPHOTOCODE
+    use FMINIT_MOD, only: FMLNKD
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE

@@ -2,19 +2,16 @@
 !   Find fuel model column   !
 !============================!
 ! FIRE-BASE $Id$
-integer function FINDMOD(JMOD,IPTR,ICLSS)
-
-  integer :: JMOD,K,IPTR
-  dimension IPTR(ICLSS)
-
-  do K = 1,ICLSS
-     if (JMOD .eq. IPTR(K)) then
-        goto 11
-     end if
-  end do
-  K = 8
-  11 continue
-  FINDMOD = K
-
+! External compatibility wrapper for FINDMOD_MOD's FINDMOD (SP11 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+function FINDMOD(JMOD,IPTR,ICLSS)
+  use FINDMOD_MOD, only: FINDMOD_CHECKED => FINDMOD
+  implicit none
+  integer :: JMOD
+  integer :: IPTR(ICLSS)
+  integer :: ICLSS
+  integer :: FINDMOD
+  FINDMOD = FINDMOD_CHECKED(JMOD,IPTR,ICLSS)
   return
 end function FINDMOD

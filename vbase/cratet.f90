@@ -11,6 +11,7 @@ subroutine CRATET
   use CROWN_MOD, only: CROWN
   use FINDAG_MOD, only: FINDAG
   use RCON_MOD, only: RCON
+  use FMSSEE_MOD, only: FMSSEE
   implicit none
 
   !  THIS SUBROUTINE IS CALLED PRIOR TO PROJECTION.  IT HAS THE

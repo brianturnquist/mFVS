@@ -7,6 +7,7 @@ subroutine GETSTD
   use MYOPEN_MOD, only: MYOPEN
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   use PUTGETSP_MOD, only: BFRDSP,IFRDSP
+  use FMINIT_MOD, only: FMSATV
   implicit none
 
   !     READS A STAND FROM MASS STORAGE, AND THE ALL

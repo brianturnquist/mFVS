@@ -15,6 +15,8 @@ contains
   subroutine EVPRED
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXTRE
+    use FMINIT_MOD, only: FMATV
+    use FMEVMON_MOD, only: FMEVMSN
     implicit none
 
     !  THIS SUBROUTINE COMPUTES VALUES OF PRE-DEFINED EVENT MONITOR

@@ -39,6 +39,8 @@ contains
     use GRINIT_MOD, only: GRINIT
     use HABTYP_MOD, only: HABTYP
     use SITSET_MOD, only: SITSET
+    use FMIN_MOD, only: FMIN
+    use FMINIT_MOD, only: FMINIT
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)

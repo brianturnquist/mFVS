@@ -1,8 +1,26 @@
 !=====================================!
 !   Paired CWD reuse and fallback cases !
 !=====================================!
+module CWD_VOLUME_STUB
+  implicit none
+contains
+  ! SP11 + MOD14: the current FMCWD reaches FMSVL2 through FMSVOL_MOD's
+  ! dispatcher. The driver binds it to this forwarder, so the frozen and
+  ! current routines count their volume calls through the same stub.
+  subroutine STUB_FMSVL2(JSP,XD,XH,XHT,VOL2HT,CRWNRTO,LIVEDEAD,LMERCHIN,DEBUG,IOUT)
+    integer :: JSP,CRWNRTO,IOUT
+    real :: XD,XH,XHT,VOL2HT
+    character(len=1) :: LIVEDEAD
+    logical :: LMERCHIN,DEBUG
+    external :: FMSVL2
+    call FMSVL2(JSP,XD,XH,XHT,VOL2HT,CRWNRTO,LIVEDEAD,LMERCHIN,DEBUG,IOUT)
+  end subroutine STUB_FMSVL2
+end module CWD_VOLUME_STUB
+
 program CWD_REUSE_CASES
   use DEBUG_MOD, only: ANY_DEBUG,NVEL_DEBUG => DEBUG
+  use FMSVOL_MOD, only: FMSVL2_BIND
+  use CWD_VOLUME_STUB, only: STUB_FMSVL2
   implicit none
   include 'PRGPRM.f90'
   include 'FMPARM.f90'
@@ -18,6 +36,7 @@ program CWD_REUSE_CASES
   logical :: READY,ELIGIBLE
   common /CWD_TEST/ NCALL,LASTVOL
 
+  call FMSVL2_BIND(STUB_FMSVL2)
   do CASE_NO = 1,17
      do MODE = 1,2
         VARACD = VARIANTCD

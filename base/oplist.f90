@@ -7,6 +7,7 @@ recursive subroutine OPLIST (LFIRST,NPLT,MGMID,ITITLE)
   use DBSIN_MOD, only: DBSKEY
   use OPBISR_MOD, only: OPBISR
   use OPSORT_MOD, only: OPSORT
+  use FMIN_MOD, only: FMKEY
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

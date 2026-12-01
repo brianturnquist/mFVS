@@ -6,6 +6,7 @@ subroutine SVCWD(IYEAR)
   use VARCFG_MOD, only: CFG_MAXSP
   use RANN_MOD, only: RANN, RANNGET, RANNPUT
   use SVRANN_MOD, only: SVRANNGET, SVRANNPUT
+  use FMSVOL_MOD, only: FMSVL2
   implicit none
 
   !     STAND VISUALIZATION GENERATION

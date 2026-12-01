@@ -285,40 +285,54 @@ F77 that the restart and tree-file allowance does not cover. Its `fort.15` and
 `fort.16` outputs are bug 76 in [FOUND_BUGS.md](../../FOUND_BUGS.md); the
 references produce them too.
 
-## Equation dispatchers (MOD12 + SP10)
+## Per-variant dispatchers (MOD12 + SP10, SP11 + MOD14)
 
 ```sh
-python3 -B tests/parity/check_equation_dispatch.py
-python3 -B tests/parity/check_equation_dispatch.py --build-tree /path/to/built/tree --batch MOD12b
+python3 -B tests/parity/check_equation_dispatch.py                      # SP11 + MOD14, working tree
+python3 -B tests/parity/check_equation_dispatch.py --task MOD12         # MOD12 + SP10 as committed
+python3 -B tests/parity/check_equation_dispatch.py --build-tree /path/to/built/tree --batch SP11b
 ```
 
-MOD12 + SP10 moved each implementation of a colliding equation family into
-module `NAME_TAG_MOD` (`dir/name_tag_mod.f90`), with the procedure and its
-ENTRY points renamed to SP02's `NAME_TAG`. Callers reach it through the
-family's dispatcher `HOST_MOD` (`dispatch/host_mod.f90`), which calls the
-implementation that the variant's `BINDIMPL_XX` bound at load;
-`dispatch/host_ext.f90` keeps the legacy externals. MOD12f moved the
-equation files without a collision whole, by MOD10's method. The check
-compares the working tree with the commit before MOD12 (`--frozen`, default
-`a30adfc4`). An implementation module must hold the frozen units indented
-by two columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and
-END lines (a renamed function keeps its result variable through `result`).
+MOD12 + SP10 (equations) and SP11 + MOD14 (fire) moved each implementation
+of a colliding family into module `NAME_TAG_MOD` (`dir/name_tag_mod.f90`),
+with the procedure and its ENTRY points renamed to SP02's `NAME_TAG`.
+Callers reach it through the family's dispatcher `HOST_MOD`
+(`dispatch/host_mod.f90`), which calls the implementation that the
+variant's `BINDIMPL_XX` bound at load; `dispatch/host_ext.f90` keeps the
+legacy externals. An ENTRY point of a dispatched unit that does not
+collide (SP11's NIFMHAB, CIPVG, CIS9B, ECMOIST and EMMD) keeps its name in
+the implementation module, and the legacy file keeps its external wrapper.
+The family's files without a collision moved whole, by MOD10's method:
+MOD12f for equations, MOD14a (the FMCBLK initializers) and MOD14b (shared
+fire) for fire.
+
+`--task` selects the tables. `MOD12` checks the commit that completed it
+(`--candidate`, default `e6e1b61f`) against the commit before it
+(`a30adfc4`); `SP11` (the default) checks the working tree against
+`e6e1b61f`. `--candidate REV` checks any commit instead of the working
+tree. An implementation module must hold the frozen units indented by two
+columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and END
+lines (a renamed function keeps its result variable through `result`).
 Other changes allowed there are imports and removed declarations or
 interface blocks of moved names. A dispatcher may only forward every dummy,
 in order, to its bound pointer, and its external wrappers must keep the
-frozen names, arguments and types. Each variant's binder must bind exactly
-the implementations its frozen manifest selected. The manifests may differ
-only by the moves, no other definition of a dispatched name may remain,
-and every other changed source may hold only imports, removed declarations
-and the edits listed in `REVIEWED`. `NOT_DISPATCHED`, `DEFERRED` (bugs 78
-and 79) and `LEFT_EXTERNAL` record the names and calls left out, with their
-reasons; the inventory test requires every other caller to import what it
-calls.
+frozen names, arguments and types; undeclared dummies are typed by the
+unit's IMPLICIT statements (FMPOFL_NPROB's are DOUBLE PRECISION). Each
+variant's binder must bind exactly the implementations its frozen manifest
+selected. The manifests may differ only by the moves, no other definition
+of a dispatched name may remain, and every other changed source may hold
+only imports, removed declarations and the edits listed in `REVIEWED`. For
+SP11, the three FMBIOGRP includes must have become `FMBIOGRP_BC`, `_IE` and
+`_KT` in their own modules, each holding the include's assignment
+unchanged and called by its variant's BLKINIT right after FMCBLK_BASE.
+`NOT_DISPATCHED`, `DEFERRED` (bugs 78 and 79) and `LEFT_EXTERNAL` record
+the names and calls left out, with their reasons; the inventory test
+requires every other caller to import what it calls.
 
 The compiler controls use the `.mod` files of a built tree (IE is built in a
 temporary copy unless `--build-tree` names one). For every dispatched name,
-generic or not, and every MOD12f procedure, a call with one argument too
-many and a call with every argument of the wrong type must be rejected
+generic or not, and every whole-file procedure, a call with one argument
+too many and a call with every argument of the wrong type must be rejected
 through the module, while names with a legacy external still accept both.
 Binding a procedure with another interface must be rejected, and a
 dispatcher called before anything is bound must stop with its message.
@@ -326,7 +340,8 @@ dispatcher called before anything is bound must stop with its message.
 changed files; planted changes to an implementation statement, a
 dispatcher's argument order, a binder target, a caller statement, an
 import of a name the module does not own, a wrapper's argument order, a
-MOD12f body and a manifest line are all reported.
+moved body and a manifest line are all reported, and for SP11 also an
+FMBIOGRP value and a kept ENTRY point's wrapper type.
 
 ## Poisoned storage (SP03)
 

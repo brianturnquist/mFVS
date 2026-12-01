@@ -1,26 +1,29 @@
-"""Check MOD12 + SP10: equation families behind per-variant dispatchers.
+"""Check per-variant dispatch: MOD12 + SP10 (equations) and SP11 + MOD14 (fire).
 
-Each MOD12 + SP10 batch moved every implementation of some colliding
-equation families into its own module and put one dispatcher per family in
-dispatch/. For an implementation file `dir/name.f90` that defined NAME (and
-perhaps ENTRY points), module NAME_TAG_MOD in `dir/name_tag_mod.f90` now holds
-its units, with NAME renamed NAME_TAG and each ENTRY E renamed E_TAG (TAG is
-SP02's proposed suffix). Module `HOST_MOD` in `dispatch/host_mod.f90` gives
-callers a checked interface for every name of the family group; it calls
-through a procedure pointer that the variant's BINDIMPL routine, called first
-by BLKINIT when the program or library is loaded, binds to that variant's
-implementation. Names whose implementations have different argument lists
-are generic interfaces with one specific per argument list.
+Each batch moved every implementation of some colliding families into its
+own module and put one dispatcher per family in dispatch/. For an
+implementation file `dir/name.f90` that defined NAME (and perhaps ENTRY
+points), module NAME_TAG_MOD in `dir/name_tag_mod.f90` now holds its units,
+with NAME renamed NAME_TAG and each ENTRY E renamed E_TAG (TAG is SP02's
+proposed suffix). Module `HOST_MOD` in `dispatch/host_mod.f90` gives callers a
+checked interface for every name of the family group; it calls through a
+procedure pointer that the variant's BINDIMPL routine, called first by BLKINIT
+when the program or library is loaded, binds to that variant's
+implementation. Names whose implementations have different argument lists are
+generic interfaces with one specific per argument list. Files of the family
+without a name collision moved whole into modules by the MOD10/MOD11 method.
 
-The check compares the working tree with the frozen commit before MOD12
-(--frozen, default PRE_MOD12) and requires:
+--task selects the task. MOD12 compares the commit that completed it
+(--candidate, default MOD12_DONE) with the commit before it (PRE_MOD12); SP11
+compares the working tree with the commit before SP11 (PRE_SP11). The check
+requires:
 
 * each implementation module to hold the frozen units, indented by two
   columns, changed only by the renamed SUBROUTINE/FUNCTION/ENTRY/END lines
   (a renamed function keeps its result variable with RESULT), imports of the
-  dispatchers, and removed declarations or interface blocks of dispatched
-  names; units that are not dispatched keep their names and an external
-  wrapper in the legacy file;
+  dispatchers and moved modules, and removed declarations or interface blocks
+  of moved names; units and ENTRY points that are not dispatched keep their
+  names and an external wrapper in the legacy file;
 * each dispatcher to forward every dummy, in order, to its bound pointer and
   to declare the frozen dummy arguments, and `dispatch/host_ext.f90` to keep
   an external wrapper with the legacy name, arguments and types for every
@@ -33,7 +36,8 @@ The check compares the working tree with the frozen commit before MOD12
 * no other definition of a dispatched name, and every caller importing it
   (DEFERRED lists the callers whose call the checked interface rejects);
 * every other changed source to hold only imports, removed declarations and
-  the edits in REVIEWED.
+  the edits in REVIEWED; for SP11, the three FMBIOGRP includes to be the
+  FMBIOGRP_XX initializers that BLKINIT calls, with the same assignment.
 
 Compiler controls then use the .mod files of a built tree: for every
 dispatched name, a call with one argument too many and, where it has
@@ -51,6 +55,7 @@ import difflib
 from functools import lru_cache
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -63,11 +68,14 @@ from check_module_moves import (DECL, END_UNIT, TYPE_DECL, code_part, dummy_type
 from module_inventory import implementation_tag  # noqa: E402
 from prepare_builds import copy_working_tree  # noqa: E402
 
+# ---------------------------------------------------------------- MOD12 + SP10
 # Last commit before MOD12 + SP10; its sources are the oracle for every batch.
 PRE_MOD12 = "a30adfc43070934f043e0110d075628b4fdcf1eb"
+# The commit that completed MOD12 + SP10; its sources are what --task MOD12 checks.
+MOD12_DONE = "e6e1b61f7d02b071384feb90460e14ac1c06c3c5"
 
 # Dispatched family names by batch (a group's ENTRY names are listed too).
-BATCHES = {
+MOD12_BATCHES = {
     "MOD12a": ("BADIST", "BRATIO", "CFTOPK", "CUTSTK", "AUTSTK", "CLSSTK", "CWCALC", "DBSFMPF",
                "DGBND", "DUNN", "GETDUNN", "ECOCLS", "FORKOD", "FORMCL", "GRINIT", "MAICAL", "NBOLT",
                "R6CRWD", "SMDGF", "SPCTRN"),
@@ -80,7 +88,7 @@ BATCHES = {
 }
 
 # SP10's colliding names that this task does not dispatch, with the reason.
-NOT_DISPATCHED = {
+MOD12_NOT_DISPATCHED = {
     "BLKINIT": "the binding point itself: each variant's load-time initializer binds the dispatchers; "
                "SP15 selects it per default",
     **{name: "NVEL boundary: US variants link NVEL's voleqdef.f90 and BC an older copy "
@@ -97,7 +105,7 @@ NOT_DISPATCHED = {
 # `dir/main_mod.f90`, MAIN being the file's first procedure (so the 22
 # per-variant cubrds.f90 files give unique CUBRDS_XX_MOD modules); the legacy
 # file keeps one external wrapper per procedure and ENTRY.
-WHOLE_FILES = {
+MOD12_WHOLE_FILES = {
     "MOD12f": ("ak/cubrds.f90", "ak/seamrt.f90", "bm/bmtmrt.f90", "bm/cubrds.f90", "ca/cubrds.f90",
                "ca/pvref5.f90", "canada/bc/becset.f90", "canada/bc/log.f90", "canada/bc/min.f90",
                "canada/bc/natcrz.f90", "canada/on/cubrds.f90", "canada/on/htont.f90",
@@ -122,7 +130,7 @@ WHOLE_FILES = {
 # to a moved procedure that only some of the file's variants link. Importing
 # it would need its module in every build, so the call stays on the legacy
 # external until SP14 compiles every module everywhere.
-LEFT_EXTERNAL = {
+MOD12_LEFT_EXTERNAL = {
     ("vbase/cratet.f90", "AVHT40"), ("vbase/cratet.f90", "HTONT"), ("vbase/cratet.f90", "SMHTRG"),
     ("vbase/dgdriv.f90", "SEIMORT"), ("vbase/dgf.f90", "SEILTDG"), ("vbase/dgf.f90", "DGFASP"),
     ("vbase/dgf.f90", "GEMDG"), ("vbase/morts_vbase_mod.f90", "BMTMRT"),
@@ -135,7 +143,7 @@ LEFT_EXTERNAL = {
 
 # Callers left on the legacy external because the checked interface rejects
 # their call (FOUND_BUGS.md); each stays deferred until its bug is fixed.
-DEFERRED = {
+MOD12_DEFERRED = {
     ("base/cutqfa.f90", "CLSSTK"): "bug 78: integer 0 passed for the real lower height limit HL",
     ("ie/bfvol_ie_mod.f90", "RXDIBS"): "bug 79: RXDIBS's integer NUMLOG received as a REAL",
 }
@@ -143,7 +151,7 @@ DEFERRED = {
 # Edits outside the moved files that are not import/declaration edits, reviewed
 # by hand: (path, frozen line, new line); None stands for an inserted or
 # deleted line. BLKINIT's edits in the 24 blkdat.f90 files are generated below.
-REVIEWED = {
+MOD12_REVIEWED = {
     # CWCALC's API boundary interface gave way to its dispatcher (MOD12a).
     "base/fvs_api_links_mod.f90": [
         ("  public :: CWCALC, MISPUTZ, SPESRT, OPADD, OPINCR", "  public :: MISPUTZ, SPESRT, OPADD, OPINCR"),
@@ -162,6 +170,93 @@ REVIEWED = {
                         ("    ! INTERFACE KEEPS ITS CONTRACT DISTINCT FROM MORSDI'S VARMRT CALLS.",
                          "    ! GENERIC INTERFACE KEEPS ITS CONTRACT DISTINCT FROM MORSDI'S CALLS.")],
 }
+
+# ---------------------------------------------------------------- SP11 + MOD14 (fire)
+# Last commit before SP11 + MOD14; its sources are the oracle for every batch.
+PRE_SP11 = MOD12_DONE
+
+SP11_BATCHES = {
+    "SP11a": ("FMCBA", "SNGCOE", "PNFGS", "PNWET", "FMCONS", "FMFOUT", "FMSFALL", "FMVINIT"),
+    "SP11b": ("FMCROWW", "FMSVOL", "FMSVL2", "FMCFMD", "FMCROW", "FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR",
+              "FMSOUT", "FMPOFL", "FMPOFL_FMPTRH", "FMPOFL_NPROB"),
+}
+# Every SP11 fire family is dispatched.
+SP11_NOT_DISPATCHED: dict[str, str] = {}
+
+# Fire files without a name collision, moved whole into modules: the 22
+# former FMCBLK BLOCK DATA initializers (MOD14a) and the shared fire routines
+# (MOD14b).
+SP11_WHOLE_FILES = {
+    "MOD14a": ("canada/fire/on/fmcblk.f90",) + tuple(
+        f"fire/{d}/fmcblk.f90" for d in ("ak", "base", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ls", "nc",
+                                         "ne", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")),
+    "MOD14b": ("fire/base/findjss.f90", "fire/base/findmod.f90", "fire/base/fmbrkt.f90",
+               "fire/base/fmcadd.f90", "fire/base/fmcbio.f90", "fire/base/fmcfir.f90",
+               "fire/base/fmchkfwt.f90", "fire/base/fmchrvout.f90", "fire/base/fmcmpr.f90",
+               "fire/base/fmcrbout.f90", "fire/base/fmcwd.f90", "fire/base/fmdout.f90", "fire/base/fmdyn.f90",
+               "fire/base/fmevmon.f90", "fire/base/fmfint.f90", "fire/base/fmgfmv.f90", "fire/base/fmhide.f90",
+               "fire/base/fminit.f90", "fire/base/fmkill.f90", "fire/base/fmmain.f90",
+               "fire/base/fmmodsel.f90", "fire/base/fmmois.f90", "fire/base/fmoldc.f90",
+               "fire/base/fmphotocode.f90", "fire/base/fmphotoval.f90", "fire/base/fmprun.f90",
+               "fire/base/fmsadd.f90", "fire/base/fmsalv.f90", "fire/base/fmscro.f90", "fire/base/fmscut.f90",
+               "fire/base/fmsdit.f90", "fire/base/fmsnft.f90", "fire/base/fmssee.f90", "fire/base/fmssum.f90",
+               "fire/base/fmsvfl.f90", "fire/base/fmsvout.f90", "fire/base/fmsvsync.f90",
+               "fire/base/fmsvtobj.f90", "fire/base/fmsvtree.f90", "fire/base/fmtdel.f90",
+               "fire/base/fmtret.f90", "fire/base/fmtrip.f90", "fire/base/fmusrfm.f90", "fire/ls/fmlsft.f90",
+               "fire/ne/fmneft.f90", "fire/vbase/fmburn.f90", "fire/vbase/fmcfmd2.f90",
+               "fire/vbase/fmcrowe.f90", "fire/vbase/fmeff.f90", "fire/vbase/fmpocr.f90",
+               "fire/vbase/fmr6fall.f90", "fire/vbase/fmr6htls.f90", "fire/vbase/fmr6sdcy.f90",
+               "fire/vbase/fmsnag.f90", "fire/vbase/fmsngdk.f90", "fire/vbase/fmsnght.f90",
+               "fire/vbase/fmsoilheat.f90", "fire/ws/cwhr.f90", "fire/ws/fmshrub.f90"),
+}
+SP11_LEFT_EXTERNAL: set[tuple[str, str]] = set()
+SP11_DEFERRED: dict[tuple[str, str], str] = {}
+
+# FMCBLK_BASE no longer includes the per-variant FMBIOGRP fragment; each of
+# BC, IE and KT has an FMBIOGRP_XX initializer that its BLKINIT calls.
+FMBIOGRP = {"bc": "canada/fire/bc", "ie": "fire/ie", "kt": "fire/kt"}
+SP11_REVIEWED = {
+    "fire/base/fmcblk.f90": [
+        ("  !  THE MANIFEST SELECTS ONE NATIVE BIOMASS-MAPPING INCLUDE; THIS DOES",
+         "  !  EACH VARIANT'S BLKINIT THEN SETS ITS NATIVE BIOGRP BY CALLING"),
+        ("  !  NOT CHANGE THE FMPROP COMMON-BLOCK LAYOUT OR REQUIRE A RUNTIME INIT.",
+         "  !  FMBIOGRP_BC, FMBIOGRP_IE OR FMBIOGRP_KT (SP11 + MOD14)."),
+        ("  include 'FMBIOGRP.f90'",
+         "  !     (BIOGRP ITSELF IS SET BY THE VARIANT'S FMBIOGRP_XX ROUTINE.)"),
+    ],
+}
+
+TASKS = {
+    "MOD12": {"label": "MOD12 + SP10", "frozen": PRE_MOD12, "candidate": MOD12_DONE, "batches": MOD12_BATCHES,
+              "not_dispatched": MOD12_NOT_DISPATCHED, "whole": MOD12_WHOLE_FILES,
+              "left_external": MOD12_LEFT_EXTERNAL, "deferred": MOD12_DEFERRED, "reviewed": MOD12_REVIEWED,
+              "plan_task": "SP10"},
+    "SP11": {"label": "SP11 + MOD14", "frozen": PRE_SP11, "candidate": None, "batches": SP11_BATCHES,
+             "not_dispatched": SP11_NOT_DISPATCHED, "whole": SP11_WHOLE_FILES,
+             "left_external": SP11_LEFT_EXTERNAL, "deferred": SP11_DEFERRED, "reviewed": SP11_REVIEWED,
+             "plan_task": "SP11"},
+}
+
+# The tables of the task being checked; configure() selects them.
+TASK = "SP11"
+BATCHES: dict = {}
+NOT_DISPATCHED: dict = {}
+WHOLE_FILES: dict = {}
+LEFT_EXTERNAL: set = set()
+DEFERRED: dict = {}
+REVIEWED: dict = {}
+
+
+def configure(task: str) -> None:
+    global TASK, BATCHES, NOT_DISPATCHED, WHOLE_FILES, LEFT_EXTERNAL, DEFERRED, REVIEWED
+    TASK = task
+    spec = TASKS[task]
+    BATCHES, NOT_DISPATCHED, WHOLE_FILES = spec["batches"], spec["not_dispatched"], spec["whole"]
+    LEFT_EXTERNAL, DEFERRED = spec["left_external"], spec["deferred"]
+    REVIEWED = {path: list(pairs) for path, pairs in spec["reviewed"].items()}
+
+
+configure("SP11")
 
 VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
                                "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
@@ -258,6 +353,10 @@ def plan(names: list[str]) -> dict:
         main = next(u["name"] for u in top if u["name"] in info["rename"])
         info["main"] = main
         info["others"] = [u["name"] for u in top if u["name"] not in info["rename"]]
+        # ENTRY points of a dispatched unit that are not themselves dispatched
+        # (SP11's NIFMHAB, CIPVG, CIS9B, ECMOIST, EMMD) keep their names.
+        info["kept"] = [e["name"] for u in top if u["name"] in info["rename"] for e in u["entries"]
+                        if e["name"] not in info["rename"]]
         info["implicit"] = all(any(re.match(r"^implicit\b", c, re.I) for _, _, c in
                                    statements(list(frozen(path))[u["header_end"] + 1:u["end"]])) for u in top)
         info["variants"] = variants
@@ -438,38 +537,11 @@ def check_module(path: str, info: dict, modules: dict[str, set[str]], names: set
 
 
 def check_legacy(path: str, info: dict) -> list[str]:
-    """Wrappers for the units that keep their names, or no legacy file at all."""
-    if not info["others"]:
+    """Wrappers for the units and ENTRY points that keep their names, or no legacy file at all."""
+    keep = set(info["others"]) | set(info.get("kept", []))
+    if not keep:
         return [f"{path}: legacy file still exists"] if (ARGS.root / path).exists() else []
-    old = list(frozen(path))
-    new = current(path)
-    problems, seen = [], set()
-    expected = {u["name"]: u for u in units(old) if u["name"] in info["others"]}
-    for unit in units(new):
-        name = unit["name"]
-        seen.add(name)
-        if name not in expected:
-            problems.append(f"{path}: unexpected wrapper {name}")
-            continue
-        ref = expected[name]
-        if unit["kind"] != ref["kind"] or unit["args"] != ref["args"]:
-            problems.append(f"{path}: {name} has a different header")
-        mine, theirs = dummy_types(new, unit), dummy_types(old, ref)
-        for arg in ref["args"]:
-            if mine.get(arg) != theirs.get(arg, implicit_type(arg)):
-                problems.append(f"{path}: {name} declares {arg} as {mine.get(arg)}")
-        body = [c for _, _, c in statements(new[unit["header_end"] + 1:unit["end"]]) if c]
-        call = f"call {name}_CHECKED({','.join(ref['args'])})"
-        if ref["kind"] == "function":
-            call = f"{name} = {name}_CHECKED({','.join(ref['args'])})"
-            if mine.get(name) != theirs.get(name, implicit_type(name)):
-                problems.append(f"{path}: {name} returns {mine.get(name)}")
-        executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none", "include"))
-                                              or TYPE_DECL.match(c))]
-        if body[0] != f"use {info['module']}, only: {name}_CHECKED => {name}" or executable != [call, "return"]:
-            problems.append(f"{path}: {name} does not only forward to {name}_CHECKED")
-    problems += [f"{path}: no wrapper for {n}" for n in sorted(set(expected) - seen)]
-    return problems
+    return check_whole_wrappers(path, {"module": info["module"]}, keep)
 
 
 def whole_file_plan(batches) -> dict:
@@ -500,16 +572,18 @@ def check_whole_module(path: str, info: dict, modules: dict[str, set[str]], name
     return check_module(path, fake, modules, names | info["functions"])
 
 
-def check_whole_wrappers(path: str, info: dict) -> list[str]:
+def check_whole_wrappers(path: str, info: dict, only: set[str] | None = None) -> list[str]:
     old = list(frozen(path))
     new = current(path)
     problems, seen = [], set()
     expected = {}
     for unit in units(old):
-        types = dummy_types(old, unit)
+        types = typed(old, unit)
         expected[unit["name"]] = (unit["kind"], unit["args"], types)
         for entry in unit["entries"]:
             expected[entry["name"]] = ("subroutine", entry["args"], types)
+    if only is not None:
+        expected = {n: v for n, v in expected.items() if n in only}
     for unit in units(new):
         name = unit["name"]
         seen.add(name)
@@ -537,6 +611,35 @@ def check_whole_wrappers(path: str, info: dict) -> list[str]:
 
 def implicit_type(name: str) -> str:
     return "integer" if name[0] in "IJKLMN" else "real"
+
+
+def typed(lines: list[str], unit: dict) -> dict[str, str]:
+    """dummy_types, plus undeclared dummies typed by the unit's IMPLICIT statements.
+
+    SP11's FMPOFL_NPROB declares nothing: `implicit double precision (A-H,O-Z)`
+    makes its four dummies DOUBLE PRECISION, which the default rule would miss.
+    A function's result type may also be given in its header.
+    """
+    types = dummy_types(lines, unit)
+    rules = {}
+    stop = unit["contains"] if unit["contains"] is not None else unit["end"]
+    for _, _, code in statements(lines[unit["header_end"] + 1:stop]):
+        m = re.match(r"(?i)^implicit\s+(?!none)(.+?)\s*\(([^)]*)\)\s*$", code)
+        if m:
+            kind = m[1].lower().replace(" ", "")
+            for span in m[2].split(","):
+                first, _, last = span.strip().upper().partition("-")
+                for code_point in range(ord(first), ord(last or first) + 1):
+                    rules[chr(code_point)] = kind
+    for name in unit["args"] + [a for e in unit["entries"] for a in e["args"]] + [unit["name"]]:
+        if name not in types and name[0] in rules:
+            types[name] = rules[name[0]]
+    # A function typed in its header (MOD14b's `logical function FMCHKFWT`).
+    head = re.match(r"(?i)^\s*(.*?)\s*\bfunction\b", unit["header"])
+    prefix = re.sub(r"(?i)\b(recursive|pure|elemental)\b", "", head[1]).strip() if head else ""
+    if unit["kind"] == "function" and prefix and unit["name"] not in types:
+        types[unit["name"]] = prefix.lower().replace(" ", "")
+    return types
 
 
 def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[list[str], dict]:
@@ -568,12 +671,13 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
         for p, info in refs:
             unit = next(u for u in units(list(frozen(p))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
             args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
-            types = dummy_types(list(frozen(p)), unit)
+            types = typed(list(frozen(p)), unit)
             key = tuple(types.get(a, implicit_type(a)) for a in args)
             signatures.setdefault(key, (args, unit["kind"] if unit["name"] == name else "subroutine"))
             spellings.setdefault(key, []).append(args)
-        module_procs = [u for u in units(inner[inner.index("contains"):]) if u["name"] == name or u["name"].startswith(name + "_")]
-        bind_names = sorted(m[1].upper() for line in inner for m in [re.match(r"^\s*subroutine\s+(" + name + r"(?:_\w+)?_BIND)\(IMPL\)", line, re.I)] if m)
+        bind_names = sorted(m[1].upper() for line in inner for m in [re.match(r"^\s*subroutine\s+(" + name + r"(?:_\w+)?_BIND)\(IMPL\)", line, re.I)] if m
+                            and not any(o != name and o.startswith(name + "_") and m[1].upper().startswith(o + "_")
+                                        for o in group_names))
         binds[name] = bind_names
         if name in generics:
             if len(signatures) < 2:
@@ -681,24 +785,31 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
         expected = []
         for entry in old:
             path = entry[3:] if entry.startswith("../") else None
+            if biogrp() and variant in FMBIOGRP and path == f"{FMBIOGRP[variant]}/FMBIOGRP.f90":
+                expected.append(f"../{FMBIOGRP[variant]}/fmbiogrp_{variant}_mod.f90")
+                continue
             if path in whole:
                 expected += ["../" + whole[path]["module_file"], entry]
                 continue
             if path in sources:
                 expected.append("../" + sources[path]["module_file"])
-                if sources[path]["others"]:
+                if sources[path]["others"] or sources[path]["kept"]:
                     expected.append(entry)
                 continue
             expected.append(entry)
         rest = [x for x in new if not x.startswith("../dispatch/")
                 and x != f"../{VARIANT_DIRS[variant]}/bindimpl_{variant}_mod.f90"]
+        expected = [x for x in expected if not x.startswith("../dispatch/")
+                    and x != f"../{VARIANT_DIRS[variant]}/bindimpl_{variant}_mod.f90"]
         # Files moved by batches not being checked keep whatever they are now.
         if rest != expected and [x for x in rest if x not in expected] + [x for x in expected if x not in rest]:
             extra = [x for x in rest if x not in expected]
             missing = [x for x in expected if x not in rest]
             problems.append(f"bin/FVS{variant}_sourceList.txt: extra {extra[:5]} missing {missing[:5]}")
         disp = {x for x in new if x.startswith("../dispatch/")}
-        need = {"../dispatch/dispatch_mod.f90"} | {f"../dispatch/{h.lower()}_mod.f90" for h in HOSTS}
+        # The task's dispatchers join those the frozen manifest already had.
+        need = {"../dispatch/dispatch_mod.f90"} | {x for x in old if x.startswith("../dispatch/")}
+        need |= {f"../dispatch/{h.lower()}_mod.f90" for h in HOSTS}
         need |= {f"../dispatch/{h.lower()}_ext.f90" for h in HOSTS
                  if (ARGS.root / f"dispatch/{h.lower()}_ext.f90").exists()}
         if disp != need:
@@ -708,6 +819,20 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
 
 def blkinit_pairs(variant: str) -> list:
     v = variant.upper()
+    if TASK == "SP11":
+        if not biogrp():
+            return []
+        # BLKINIT's note on BINDIMPL now covers the fire families too.
+        pairs = [(f"!     BINDIMPL_{v} RUNS FIRST: IT BINDS THE VARIANT'S EQUATION",
+                  f"!     BINDIMPL_{v} RUNS FIRST: IT BINDS THE VARIANT'S EQUATION AND FIRE"),
+                 ("!     IMPLEMENTATIONS TO THEIR DISPATCHERS (MOD12 + SP10).",
+                  "!     IMPLEMENTATIONS TO THEIR DISPATCHERS (MOD12 + SP10, SP11 + MOD14).")]
+        if variant in FMBIOGRP:
+            pairs += [(None, "!"),
+                      (None, f"!     FMBIOGRP_{v} SETS THE NATIVE JENKINS BIOMASS GROUPS THAT FMCBLK_BASE"),
+                      (None, "!     TOOK FROM A MANIFEST-SELECTED INCLUDE UNTIL SP11 + MOD14."),
+                      (None, f"  call FMBIOGRP_{v}")]
+        return pairs
     return [(None, "!"), (None, f"!     BINDIMPL_{v} RUNS FIRST: IT BINDS THE VARIANT'S EQUATION"),
             (None, "!     IMPLEMENTATIONS TO THEIR DISPATCHERS (MOD12 + SP10)."),
             (None, f"  use BINDIMPL_{v}_MOD, only: BINDIMPL_{v}"), (None, f"  call BINDIMPL_{v}")]
@@ -731,22 +856,88 @@ def definitions_left(names: set[str], sources: dict) -> list[str]:
     return sorted(set(problems))
 
 
+def biogrp() -> bool:
+    """FMBIOGRP's initializers came with the FMCBLK batch (MOD14a)."""
+    return TASK == "SP11" and "MOD14a" in ARGS.batch
+
+
+def check_fmbiogrp() -> list[str]:
+    """SP11: BC, IE and KT's FMBIOGRP includes became FMBIOGRP_XX initializers.
+
+    Each module holds the include's assignment unchanged in subroutine
+    FMBIOGRP_XX (with the PRGPRM and FMPROP includes it needs), the include and
+    its fortran_includes.txt entry are gone, and the variant's BLKINIT calls it
+    right after FMCBLK_BASE.
+    """
+    problems = []
+    includes = (ARGS.root / "bin/fortran_includes.txt").read_text().split()
+    for variant, directory in FMBIOGRP.items():
+        v = variant.upper()
+        old_path = f"{directory}/FMBIOGRP.f90"
+        path = f"{directory}/fmbiogrp_{variant}_mod.f90"
+        if (ARGS.root / old_path).exists() or old_path in includes:
+            problems.append(f"{old_path}: still present or listed as an include")
+        if not (ARGS.root / path).exists():
+            problems.append(f"{path}: missing")
+            continue
+        old = [c for _, _, c in statements(list(frozen(old_path))) if c]
+        text = current(path)
+        found = units(text)
+        if [u["name"] for u in found] or f"module FMBIOGRP_{v}_MOD" not in text:
+            problems.append(f"{path}: is not module FMBIOGRP_{v}_MOD")
+            continue
+        start = text.index(f"  subroutine FMBIOGRP_{v}")
+        end = text.index(f"  end subroutine FMBIOGRP_{v}")
+        body = [c for _, _, c in statements(text[start + 1:end]) if c]
+        expected = ["implicit none", "include 'PRGPRM.f90'", "include 'FMPROP.f90'"] + old
+        if body != expected:
+            problems.append(f"{path}: FMBIOGRP_{v} is not the frozen assignment")
+        blk = [c for _, _, c in statements(current(f"{VARIANT_DIRS[variant]}/blkdat.f90")) if c]
+        if f"call FMBIOGRP_{v}" not in blk or blk.index(f"call FMBIOGRP_{v}") != blk.index("call FMCBLK_BASE") + 1:
+            problems.append(f"{VARIANT_DIRS[variant]}/blkdat.f90: BLKINIT does not call FMBIOGRP_{v} after FMCBLK_BASE")
+    return problems
+
+
 HOSTS: list[str] = []
 WHOLE: dict = {}
 
 
 def main() -> int:
     global ARGS
+    first = argparse.ArgumentParser(add_help=False)
+    first.add_argument("--task", choices=sorted(TASKS), default="SP11")
+    configure(first.parse_known_args()[0].task)
+    spec = TASKS[TASK]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--frozen", default=PRE_MOD12, help="Commit before MOD12 (default PRE_MOD12)")
+    parser.add_argument("--task", choices=sorted(TASKS), default="SP11",
+                        help="MOD12 (equations, MOD12 + SP10) or SP11 (fire, SP11 + MOD14; default)")
+    parser.add_argument("--frozen", default=spec["frozen"], help="Commit before the task (PRE_MOD12 or PRE_SP11)")
+    parser.add_argument("--candidate", default=spec["candidate"],
+                        help="Commit to check instead of the working tree (MOD12 default MOD12_DONE)")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
     parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")
     parser.add_argument("--static-only", action="store_true", help="Skip the compiler controls")
     parser.add_argument("--root", type=Path, default=ROOT, help="Read the working tree from this copy")
     ARGS = parser.parse_args()
+    if TASK == "SP11" and "MOD14a" not in ARGS.batch:
+        REVIEWED.pop("fire/base/fmcblk.f90", None)
+    with tempfile.TemporaryDirectory(prefix="mfvs-dispatch-candidate-") as holder:
+        if ARGS.candidate:
+            # Check a commit: its tree, extracted, stands in for the working tree.
+            ARGS.root = Path(holder) / "tree"
+            ARGS.root.mkdir()
+            archive = subprocess.run(["git", "-C", str(ROOT), "archive", ARGS.candidate], capture_output=True,
+                                     check=True).stdout
+            subprocess.run(["tar", "-x", "-C", str(ARGS.root)], input=archive, check=True)
+        return check()
 
-    every = dispatched(sorted(BATCHES))
+
+def check() -> int:
+
+    # Only the batches being checked are planned, so a batch can be checked
+    # before the later ones of its task exist.
+    every = dispatched(sorted(b for b in BATCHES if b in ARGS.batch))
     names = set(every)
     sources = plan(every)
     problems = []
@@ -762,15 +953,18 @@ def main() -> int:
     for name, host in hosts.items():
         groups.setdefault(host, []).append(name)
     HOSTS[:] = sorted(groups)
-    whole = whole_file_plan(sorted(BATCHES) + sorted(WHOLE_FILES))
+    whole = whole_file_plan(sorted(b for b in WHOLE_FILES if b in ARGS.batch))
     WHOLE.update(whole)
     modules = {f"{h}_MOD": set(g) for h, g in groups.items()}
     for path, info in whole.items():
         modules[info["module"]] = set(info["names"])
     moved_names = names | {n for info in whole.values() for n in info["names"]}
     for path, info in sources.items():
-        if info["others"] and "module" in info:
-            modules[info["module"]] = set(info["others"])
+        if (info["others"] or info["kept"]) and "module" in info:
+            modules[info["module"]] = set(info["others"]) | set(info["kept"])
+    if biogrp():
+        for variant in FMBIOGRP:
+            modules[f"FMBIOGRP_{variant.upper()}_MOD"] = {f"FMBIOGRP_{variant.upper()}"}
     selected = set(dispatched([b for b in ARGS.batch if b in BATCHES]))
     binds = {}
     for host, group in sorted(groups.items()):
@@ -789,14 +983,24 @@ def main() -> int:
         problems += check_whole_module(path, info, modules, moved_names)
         problems += check_whole_wrappers(path, info)
     problems += check_binders(sorted(names), sources, binds)
+    if biogrp():
+        problems += check_fmbiogrp()
     problems += check_manifests(sources, whole)
     problems += definitions_left(names, sources)
 
     moved = set(sources) | {i["module_file"] for i in sources.values() if "module_file" in i}
     moved |= set(whole) | {i["module_file"] for i in whole.values()}
-    changed = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", ARGS.frozen, "--", "*.f90").splitlines()]
-    changed += [["A", p] for p in git("ls-files", "--others", "--exclude-standard", "--", "*.f90").split()]
-    if ARGS.root.resolve() != ROOT.resolve():
+    if biogrp():
+        moved |= {f"{d}/FMBIOGRP.f90" for d in FMBIOGRP.values()}
+        moved |= {f"{d}/fmbiogrp_{v}_mod.f90" for v, d in FMBIOGRP.items()}
+    if ARGS.candidate:
+        changed = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", ARGS.frozen,
+                                                     ARGS.candidate, "--", "*.f90").splitlines()]
+    else:
+        changed = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", ARGS.frozen,
+                                                     "--", "*.f90").splitlines()]
+        changed += [["A", p] for p in git("ls-files", "--others", "--exclude-standard", "--", "*.f90").split()]
+    if ARGS.root.resolve() != ROOT.resolve() and not ARGS.candidate:
         # A copy with planted changes: also check the files it changed.
         listed = {entry[1] for entry in changed}
         for path in sorted(ARGS.root.rglob("*.f90")):
@@ -821,8 +1025,9 @@ def main() -> int:
             REVIEWED.setdefault(path, []).extend(p for p in blkinit_pairs(variant) if p not in REVIEWED.get(path, []))
         problems += compare(path, old, new, modules, moved_names)
     for path, left in REVIEWED.items():
-        if path in sources and "module_file" in sources[path]:
-            new = [x[2:] if x.startswith("  ") else x for x in current(sources[path]["module_file"])]
+        home = sources.get(path) or whole.get(path) or {}
+        if "module_file" in home:
+            new = [x[2:] if x.startswith("  ") else x for x in current(home["module_file"])]
         elif not (ARGS.root / path).exists():
             problems.append(f"{path}: reviewed file is missing")
             continue
@@ -842,7 +1047,10 @@ def main() -> int:
             tree = ARGS.build_tree
             if tree is None:
                 tree = work / "tree"
-                copy_working_tree(ROOT, tree)
+                if ARGS.candidate:
+                    shutil.copytree(ARGS.root, tree)
+                else:
+                    copy_working_tree(ROOT, tree)
                 copy_working_tree(ROOT / "volume/NVEL", tree / "volume/NVEL")
                 run = subprocess.run(["make", "FVSie.setup", "-j8"], cwd=tree / "bin", capture_output=True, text=True)
                 if run.returncode:
@@ -877,7 +1085,7 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
             unit = next(u for u in units(list(frozen(ref_path))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
             args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
             kind = unit["kind"] if unit["name"] == name else "subroutine"
-            types = dummy_types(list(frozen(ref_path)), unit)
+            types = typed(list(frozen(ref_path)), unit)
             extra = ",".join(["1"] * (len(args) + 1))
             wrong = ",".join(wrong_literal(types.get(a, implicit_type(a))) for a in args)
             for label, actual in (("one argument too many", extra), ("wrong argument types", wrong)):
@@ -911,7 +1119,7 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
         variant = "ie" if "ie" in selecting else selecting[0]
         old = list(frozen(path))
         for unit in units(old):
-            types = dummy_types(old, unit)
+            types = typed(old, unit)
             for name, args, kind in [(unit["name"], unit["args"], unit["kind"])] + \
                     [(e["name"], e["args"], "subroutine") for e in unit["entries"]]:
                 extra = ",".join(["1"] * (len(args) + 1))

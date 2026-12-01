@@ -23,6 +23,7 @@ contains
     use FNDKEY_MOD, only: FNDKEY
     use VARCFG_MOD, only: CFG_LMETRICVAR
     use DBSSTANDIN_MOD, only: DBSSTANDIN
+    use FMINIT_MOD, only: FMLNKD
     implicit none
 
     !     OPTION PROCESSOR FOR DATA BASE CONNECTIVITY

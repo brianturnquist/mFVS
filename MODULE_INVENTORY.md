@@ -349,8 +349,9 @@ definitions and 957 implementations; the audit estimated 211 and about 750.
 After SP07 there are 207: the five BLOCK DATA families are gone, and
 `BLKINIT`, one per variant until SP15, is new. After MOD12 + SP10 there are
 157: each dispatched equation name has one definition, its dispatcher (see
-below), and SP10's remaining 21 are the names it deferred. No name is
-defined twice for one variant. The audit's six apparent same-variant
+below), and SP10's remaining 21 are the names it deferred. After SP11 +
+MOD14 there are 136: none of SP11's 21 fire names collides any more. No name
+is defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since
 their module names them at link time.
@@ -609,6 +610,49 @@ It treats a call through a dispatcher's pointer as a `procedure-pointer`
 boundary. It reports BINDIMPL's procedure arguments as `bindings`, apart
 from the callbacks, and counts a bound implementation as called only when
 its dispatched name is called.
+
+### SP11 + MOD14: fire dispatchers and modules
+
+Added 30 November 2026. The fire families follow the MOD12 + SP10 layout
+above; `check_equation_dispatch.py --task SP11` checks them against
+`e6e1b61f`.
+
+- SP11a and SP11b dispatch all 21 fire names SP02 assigned to SP11 through
+  12 dispatchers: FMCBA (with SNGCOE, PNFGS and PNWET), FMCFMD, FMCONS,
+  FMCROW, FMCROWW, FMFOUT, FMIN (with FMKEY, FMKEYDMP and FMKEYRDR), FMPOFL
+  (with FMPOFL_FMPTRH and FMPOFL_NPROB), FMSFALL, FMSOUT, FMSVOL (with
+  FMSVL2) and FMVINIT. Their 93 implementation files, including the
+  Canadian fire under `canada/fire/bc` and the metric twins under
+  `metric/fire`, became 93 implementation modules. Every name has one
+  argument list, so each keeps its legacy external in `_ext.f90`.
+- A call between two dispatched names of one file (FMIN to FMKEYRDR and
+  FMKEYDMP, FMPOFL to FMPOFL_FMPTRH, FMPOFL_FMPTRH to FMPOFL_NPROB) imports
+  the dispatcher, as every other caller does, so the bodies are unchanged.
+- FMCBA's other ENTRY points do not collide and keep their names: NIFMHAB
+  (BC, IE, KT), CIPVG and CIS9B (CI), ECMOIST (EC) and EMMD (EM). Each
+  variant's FMCFMD imports them from its FMCBA implementation module, and
+  the legacy `fmcba.f90` keeps their external wrappers.
+- FMPOFL_NPROB declares no dummy: `implicit double precision (A-H,O-Z)`
+  makes all four DOUBLE PRECISION, and its dispatcher says so. The check
+  types undeclared dummies by the unit's IMPLICIT statements.
+- MOD14a moved the 21 FMCBLK initializers (SP07's former BLOCK DATA; BC,
+  IE and KT share `fire/base/fmcblk.f90`) into `FMCBLK_XX_MOD`, and
+  BLKINIT imports them. The three FMBIOGRP includes that the BC, IE and KT
+  manifests selected for FMCBLK_BASE became per-variant initializers,
+  `FMBIOGRP_BC`, `FMBIOGRP_IE` and `FMBIOGRP_KT` in
+  `<fire dir>/fmbiogrp_xx_mod.f90`, each holding the include's assignment
+  unchanged. Each variant's BLKINIT calls its own right after FMCBLK_BASE,
+  so FMCBLK_BASE no longer depends on the manifest.
+- MOD14b moved the other 59 fire files without a name collision (shared
+  `fire/base` and `fire/vbase` routines, LS's FMLSFT, NE's FMNEFT and the
+  CWHR, FMSHRUB, FMR6FALL, FINDJSS, FINDMOD and FMSNFT helpers) whole, by
+  MOD10's method. The three shared fire ENTRY groups, FMCWD, FMEVMON and
+  FMINIT, moved intact with them.
+
+Not moved: the SP08 stub/real pairs in the fire tree (`fire/base/excfim.f90`
+with BC's `fmcanc.f90` and `fmcfim.f90`, and `fire/base/exhtdbh.f90`),
+which SP08 turns into runtime switches, and the FOFEM and CFIM C and C++
+boundaries.
 
 ## Target module layers and first pilot
 

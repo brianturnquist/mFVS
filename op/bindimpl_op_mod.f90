@@ -3,10 +3,10 @@
 !==========================!
 ! OP $Id$
 ! Binds the OP implementations of the dispatched equation families (MOD12 +
-! SP10) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_OP first,
-! when the program or library is loaded, so every dispatcher is bound before
-! any model routine runs. Each binding is checked: the implementation must
-! have the interface the dispatcher declares.
+! SP10) and fire families (SP11 + MOD14) to their dispatchers in dispatch/.
+! BLKINIT calls BINDIMPL_OP first, when the program or library is loaded, so
+! every dispatcher is bound before any model routine runs. Each binding is
+! checked: the implementation must have the interface the dispatcher declares.
 module BINDIMPL_OP_MOD
   implicit none
   private
@@ -32,6 +32,18 @@ contains
     use DUNN_MOD, only: DUNN_BIND
     use ECOCLS_MOD, only: ECOCLS_BIND
     use FINDAG_MOD, only: FINDAG_BIND
+    use FMCBA_MOD, only: FMCBA_BIND, PNFGS_BIND, PNWET_BIND, SNGCOE_BIND
+    use FMCFMD_MOD, only: FMCFMD_BIND
+    use FMCONS_MOD, only: FMCONS_BIND
+    use FMCROWW_MOD, only: FMCROWW_BIND
+    use FMCROW_MOD, only: FMCROW_BIND
+    use FMFOUT_MOD, only: FMFOUT_BIND
+    use FMIN_MOD, only: FMIN_BIND, FMKEYDMP_BIND, FMKEYRDR_BIND, FMKEY_BIND
+    use FMPOFL_MOD, only: FMPOFL_BIND, FMPOFL_FMPTRH_BIND, FMPOFL_NPROB_BIND
+    use FMSFALL_MOD, only: FMSFALL_BIND
+    use FMSOUT_MOD, only: FMSOUT_BIND
+    use FMSVOL_MOD, only: FMSVL2_BIND, FMSVOL_BIND
+    use FMVINIT_MOD, only: FMVINIT_BIND
     use FORKOD_MOD, only: FORKOD_BIND
     use FORMCL_MOD, only: FORMCL_BIND
     use FVSSTD_MOD, only: FVSSTD_BIND
@@ -66,6 +78,18 @@ contains
     use DUNN_IE_MOD, only: DUNN_IE
     use ECOCLS_PN_MOD, only: ECOCLS_PN
     use FINDAG_WC_MOD, only: FINDAG_WC
+    use FMCBA_PN_MOD, only: FMCBA_PN, PNFGS_PN, PNWET_PN, SNGCOE_PN
+    use FMCFMD_BASE_MOD, only: FMCFMD_BASE
+    use FMCONS_IE_MOD, only: FMCONS_IE
+    use FMCROWW_BASE_MOD, only: FMCROWW_BASE
+    use FMCROW_OP_MOD, only: FMCROW_OP
+    use FMFOUT_VBASE_MOD, only: FMFOUT_VBASE
+    use FMIN_BASE_MOD, only: FMIN_BASE, FMKEYDMP_BASE, FMKEYRDR_BASE, FMKEY_BASE
+    use FMPOFL_VBASE_MOD, only: FMPOFL_FMPTRH_VBASE, FMPOFL_NPROB_VBASE, FMPOFL_VBASE
+    use FMSFALL_PN_MOD, only: FMSFALL_PN
+    use FMSOUT_BASE_MOD, only: FMSOUT_BASE
+    use FMSVOL_BASE_MOD, only: FMSVL2_BASE, FMSVOL_BASE
+    use FMVINIT_BASE_MOD, only: FMVINIT_BASE
     use FORKOD_PN_MOD, only: FORKOD_PN
     use FORMCL_FVS_PN_MOD, only: FORMCL_FVS_PN
     use FVSSTD_VBASE_MOD, only: FVSSTD_VBASE
@@ -106,6 +130,27 @@ contains
     call DUNN_BIND(DUNN_IE)
     call ECOCLS_BIND(ECOCLS_PN)
     call FINDAG_BIND(FINDAG_WC)
+    call FMCBA_BIND(FMCBA_PN)
+    call PNFGS_BIND(PNFGS_PN)
+    call PNWET_BIND(PNWET_PN)
+    call SNGCOE_BIND(SNGCOE_PN)
+    call FMCFMD_BIND(FMCFMD_BASE)
+    call FMCONS_BIND(FMCONS_IE)
+    call FMCROWW_BIND(FMCROWW_BASE)
+    call FMCROW_BIND(FMCROW_OP)
+    call FMFOUT_BIND(FMFOUT_VBASE)
+    call FMIN_BIND(FMIN_BASE)
+    call FMKEYDMP_BIND(FMKEYDMP_BASE)
+    call FMKEYRDR_BIND(FMKEYRDR_BASE)
+    call FMKEY_BIND(FMKEY_BASE)
+    call FMPOFL_BIND(FMPOFL_VBASE)
+    call FMPOFL_FMPTRH_BIND(FMPOFL_FMPTRH_VBASE)
+    call FMPOFL_NPROB_BIND(FMPOFL_NPROB_VBASE)
+    call FMSFALL_BIND(FMSFALL_PN)
+    call FMSOUT_BIND(FMSOUT_BASE)
+    call FMSVL2_BIND(FMSVL2_BASE)
+    call FMSVOL_BIND(FMSVOL_BASE)
+    call FMVINIT_BIND(FMVINIT_BASE)
     call FORKOD_BIND(FORKOD_PN)
     call FORMCL_BIND(FORMCL_FVS_PN)
     call FVSSTD_BIND(FVSSTD_VBASE)

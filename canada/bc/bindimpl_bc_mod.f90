@@ -3,10 +3,10 @@
 !=================================!
 ! BC $Id$
 ! Binds the BC implementations of the dispatched equation families (MOD12 +
-! SP10) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_BC first,
-! when the program or library is loaded, so every dispatcher is bound before
-! any model routine runs. Each binding is checked: the implementation must
-! have the interface the dispatcher declares.
+! SP10) and fire families (SP11 + MOD14) to their dispatchers in dispatch/.
+! BLKINIT calls BINDIMPL_BC first, when the program or library is loaded, so
+! every dispatcher is bound before any model routine runs. Each binding is
+! checked: the implementation must have the interface the dispatcher declares.
 module BINDIMPL_BC_MOD
   implicit none
   private
@@ -30,6 +30,18 @@ contains
     use DUBSCR_MOD, only: DUBSCR_ARGS8_BC_BIND
     use DUNN_MOD, only: DUNN_BIND
     use FINDAG_MOD, only: FINDAG_BIND
+    use FMCBA_MOD, only: FMCBA_BIND, SNGCOE_BIND
+    use FMCFMD_MOD, only: FMCFMD_BIND
+    use FMCONS_MOD, only: FMCONS_BIND
+    use FMCROWW_MOD, only: FMCROWW_BIND
+    use FMCROW_MOD, only: FMCROW_BIND
+    use FMFOUT_MOD, only: FMFOUT_BIND
+    use FMIN_MOD, only: FMIN_BIND, FMKEYDMP_BIND, FMKEYRDR_BIND, FMKEY_BIND
+    use FMPOFL_MOD, only: FMPOFL_BIND, FMPOFL_FMPTRH_BIND, FMPOFL_NPROB_BIND
+    use FMSFALL_MOD, only: FMSFALL_BIND
+    use FMSOUT_MOD, only: FMSOUT_BIND
+    use FMSVOL_MOD, only: FMSVL2_BIND, FMSVOL_BIND
+    use FMVINIT_MOD, only: FMVINIT_BIND
     use FORKOD_MOD, only: FORKOD_BIND
     use FVSSTD_MOD, only: FVSSTD_BIND
     use GRINIT_MOD, only: GRINIT_BIND
@@ -57,6 +69,18 @@ contains
     use DUBSCR_BC_MOD, only: DUBSCR_BC
     use DUNN_IE_MOD, only: DUNN_IE
     use FINDAG_IE_MOD, only: FINDAG_IE
+    use FMCBA_BASE_MOD, only: FMCBA_BASE, SNGCOE_BASE
+    use FMCFMD_IE_MOD, only: FMCFMD_IE
+    use FMCONS_BC_MOD, only: FMCONS_BC
+    use FMCROWW_BC_MOD, only: FMCROWW_BC
+    use FMCROW_BC_MOD, only: FMCROW_BC
+    use FMFOUT_METRIC_MOD, only: FMFOUT_METRIC
+    use FMIN_METRIC_MOD, only: FMIN_METRIC, FMKEYDMP_METRIC, FMKEYRDR_METRIC, FMKEY_METRIC
+    use FMPOFL_METRIC_MOD, only: FMPOFL_FMPTRH_METRIC, FMPOFL_METRIC, FMPOFL_NPROB_METRIC
+    use FMSFALL_BASE_MOD, only: FMSFALL_BASE
+    use FMSOUT_METRIC_MOD, only: FMSOUT_METRIC
+    use FMSVOL_BC_MOD, only: FMSVL2_BC, FMSVOL_BC
+    use FMVINIT_BC_MOD, only: FMVINIT_BC
     use FORKOD_BC_MOD, only: FORKOD_BC
     use FVSSTD_METRIC_MOD, only: FVSSTD_METRIC
     use GRINIT_BC_MOD, only: GRINIT_BC
@@ -90,6 +114,25 @@ contains
     call DUBSCR_ARGS8_BC_BIND(DUBSCR_BC)
     call DUNN_BIND(DUNN_IE)
     call FINDAG_BIND(FINDAG_IE)
+    call FMCBA_BIND(FMCBA_BASE)
+    call SNGCOE_BIND(SNGCOE_BASE)
+    call FMCFMD_BIND(FMCFMD_IE)
+    call FMCONS_BIND(FMCONS_BC)
+    call FMCROWW_BIND(FMCROWW_BC)
+    call FMCROW_BIND(FMCROW_BC)
+    call FMFOUT_BIND(FMFOUT_METRIC)
+    call FMIN_BIND(FMIN_METRIC)
+    call FMKEYDMP_BIND(FMKEYDMP_METRIC)
+    call FMKEYRDR_BIND(FMKEYRDR_METRIC)
+    call FMKEY_BIND(FMKEY_METRIC)
+    call FMPOFL_BIND(FMPOFL_METRIC)
+    call FMPOFL_FMPTRH_BIND(FMPOFL_FMPTRH_METRIC)
+    call FMPOFL_NPROB_BIND(FMPOFL_NPROB_METRIC)
+    call FMSFALL_BIND(FMSFALL_BASE)
+    call FMSOUT_BIND(FMSOUT_METRIC)
+    call FMSVL2_BIND(FMSVL2_BC)
+    call FMSVOL_BIND(FMSVOL_BC)
+    call FMVINIT_BIND(FMVINIT_BC)
     call FORKOD_BIND(FORKOD_BC)
     call FVSSTD_BIND(FVSSTD_METRIC)
     call GRINIT_BIND(GRINIT_BC)

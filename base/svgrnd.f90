@@ -5,6 +5,7 @@
 subroutine SVGRND (NOUT,KYLAST,KYFRST,IFIREFLG)
   use MYOPEN_MOD, only: MYOPEN
   use SVRANN_MOD, only: SVRANN
+  use FMSVFL_MOD, only: FMGETFL
   implicit none
 
   !     SVS BASIC GROUND DEFINITION GENERATION

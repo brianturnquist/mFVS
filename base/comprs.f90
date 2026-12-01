@@ -8,6 +8,7 @@ subroutine COMPRS (NCLAS,PN1)
   use MEANSD_MOD, only: MEANSD
   use RDPSRT_MOD, only: RDPSRT
   use RANN_MOD, only: RANN
+  use FMCMPR_MOD, only: FMCMPR
   implicit none
 
   !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS

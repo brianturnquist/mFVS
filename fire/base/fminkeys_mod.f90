@@ -37,6 +37,7 @@ contains
 
   subroutine FMKSALVSP(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,JSP,NSP,ILEN,LKECHO,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -130,6 +131,7 @@ contains
 
   subroutine FMKMOISTURE(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,II,PRMS,LKECHO,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -579,6 +581,7 @@ contains
 
   subroutine FMKPILEBURN(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,I,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -716,6 +719,7 @@ contains
 
   subroutine FMKDROUGHT(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -826,6 +830,7 @@ contains
 
   subroutine FMKFUELMODL(MYACT,NPARMS,IDT,LNOTBK,ARRAY,IPRMPT,KEYWRD,KARD,NVALS,&
        &KODE,IRTNCD,I,PRMS,LKECHO,X,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -931,6 +936,7 @@ contains
 
   subroutine FMKFUELFOTO(ICALL,KEYWRD,NPARMS,PRMS,IDT,LNOTBK,ARRAY,REF,PHOTOREF,J,K,&
        &CHARCODE,LKECHO,MYACT,KODE)
+    use FMPHOTOCODE_MOD, only: FMPHOTOCODE
     implicit none
 
     include 'PRGPRM.f90'
@@ -1106,6 +1112,7 @@ contains
 
   subroutine FMKFMODLIST(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,PRMS,NPARMS,LKECHO,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -1176,6 +1183,7 @@ contains
 
   subroutine FMKFUELTRET(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -1825,6 +1833,7 @@ contains
 
   subroutine FMKFIRECALC(KEYWRD,KARD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,NVALS,IRTNCD,PRMS,&
        &ARRAY,KODE,IPRMPT,MYACT,IKEXIT)
+    use FMIN_MOD, only: FMKEYDMP
     implicit none
 
     include 'PRGPRM.f90'
@@ -2165,6 +2174,7 @@ contains
   end subroutine FMKFUELDCAY
 
   subroutine FMKPOTFMOIS(KEYWRD,LNOTBK,LKECHO,ARRAY,I,IFIRE,IARRY)
+    use FMMOIS_MOD, only: FMMOIS
     implicit none
 
     include 'PRGPRM.f90'

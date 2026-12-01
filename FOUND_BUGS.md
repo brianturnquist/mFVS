@@ -2327,11 +2327,14 @@ layout, so it needs its own decision.
 covers.
 
 **Location:** `fire/ls/fmvinit.f90`, the species loop `do I = 1,CFG_MAXSP`
-(originally `MAXSP`).
+(originally `MAXSP`). Since SP11 + MOD14 the unchanged routine is FMVINIT_LS
+in `fire/ls/fmvinit_ls_mod.f90`, which ON's binder binds to FMVINIT.
 
 **Status:** found 29 November 2026 during SP06, when ON's `ONRestart.stop`
 differed in 16 bytes under poisoned storage (all three sizes raised).
-Present in the pinned original F77 reference. Unfixed.
+Present in the pinned original F77 reference. Unfixed: SP11 + MOD14 moved
+the routine without changing it (plan rule 4), so the fix remains a
+separate change.
 
 ON has 72 species, and its first 68 follow LS's order, but the routine's
 `select case (I)` stops at case 68. For ON's species 69–72 (`JP`, `WP`,

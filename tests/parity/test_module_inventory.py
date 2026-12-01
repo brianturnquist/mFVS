@@ -145,7 +145,9 @@ class ModuleInventoryChecks(unittest.TestCase):
         block_data = self.configuration["block_data"]
         self.assertEqual(set(block_data), {"DBSBLKD", "DMBLKD", "KEYWDS", "SETGLBLCNTL", "SVBLKD"})
         self.assertTrue(all(len(sources) == 1 for sources in block_data.values()))
-        former = re.compile(r"(BLKDAT|CUBRDS|FMCBLK|RDBLK1|ESBLKD)_\w+$")
+        # SP11 + MOD14: BC, IE and KT also run FMBIOGRP_XX, their biomass
+        # groups, which FMCBLK_BASE used to take from an include.
+        former = re.compile(r"(BLKDAT|CUBRDS|FMCBLK|FMBIOGRP|RDBLK1|ESBLKD)_\w+$")
         units = self.index["units"]
         for variant in sorted(manifest_views()):
             with self.subTest(variant=variant):
@@ -296,17 +298,20 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(deferred, sorted(DEFERRED), missing)
 
     def test_equation_families_are_dispatched_and_imported(self) -> None:
-        # MOD12 + SP10: every dispatched name is defined once, by its dispatcher
-        # (an external wrapper, or a generic with no external), so it is no
-        # longer a collision family; the SP10 families left are the deferred
-        # ones. Every caller of a dispatched name, or of a procedure MOD12f
-        # moved into a module, imports it, except the reviewed DEFERRED and
+        # MOD12 + SP10 (equations) and SP11 + MOD14 (fire): every dispatched
+        # name is defined once, by its dispatcher (an external wrapper, or a
+        # generic with no external), so it is no longer a collision family; the
+        # SP10 and SP11 families left are each task's deferred ones. Every
+        # caller of a dispatched name, or of a procedure MOD12f or MOD14 moved
+        # into a module, imports it, except the reviewed DEFERRED and
         # LEFT_EXTERNAL calls.
-        dispatched = {n for names in dispatch.BATCHES.values() for n in names}
+        tasks = dispatch.TASKS.values()
+        dispatched = {n for spec in tasks for names in spec["batches"].values() for n in names}
         families = {f["name"]: f for f in self.collisions["families"]}
         self.assertEqual(dispatched & set(families), set())
-        left = {n for n, f in families.items() if f["task"] == "SP10"}
-        self.assertEqual(left, set(dispatch.NOT_DISPATCHED))
+        for spec in tasks:
+            left = {n for n, f in families.items() if f["task"] == spec["plan_task"]}
+            self.assertEqual(left, set(spec["not_dispatched"]), spec["label"])
         by_id = {u["id"]: u for u in self.units}
         module_of = {}
         for unit in self.units:
@@ -320,7 +325,7 @@ class ModuleInventoryChecks(unittest.TestCase):
                             module_of[name] = unit["name"]
         self.assertEqual(set(module_of), dispatched)
         homes = {}
-        for path in (p for files in dispatch.WHOLE_FILES.values() for p in files):
+        for path in (p for spec in tasks for files in spec["whole"].values() for p in files):
             # The legacy file's first wrapper names the module it forwards to.
             wrapper = next(u for u in self.units if u["source"] == path and u["parent"] is None)
             module = re.match(r"use (\w+), only:", wrapper["uses"][0])[1].upper()
@@ -344,7 +349,10 @@ class ModuleInventoryChecks(unittest.TestCase):
                     continue    # the legacy wrapper itself
                 if not re.search(module_of[name] + r", ONLY:.*\b" + name + r"\b", uses):
                     missing.append((unit["source"], name))
-        self.assertEqual(sorted(set(missing)), sorted(set(dispatch.DEFERRED) | dispatch.LEFT_EXTERNAL))
+        expected = set()
+        for spec in tasks:
+            expected |= set(spec["deferred"]) | set(spec["left_external"])
+        self.assertEqual(sorted(set(missing)), sorted(expected))
 
 
 if __name__ == "__main__":

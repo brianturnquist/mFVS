@@ -3,6 +3,7 @@
 !=========================================!
 ! BASE $Id$
 subroutine TRIPLE
+  use FMTRIP_MOD, only: FMTRIP
   implicit none
 
   !  **TRIPLE** PARTITIONS EACH TREE RECORD INTO THREE RECORDS.

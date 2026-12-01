@@ -3,6 +3,7 @@
 !=============================!
 ! CANADA-FIRE-BC $Id$
 subroutine FMCFIM (IYR, FMD, UWIND, IBYRAM, FLAMEHT, CANBURN, ROS)
+  use FMGFMV_MOD, only: FMGFMV
   implicit none
 
   !     CALLED FROM: FMBURN

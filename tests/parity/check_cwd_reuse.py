@@ -25,18 +25,25 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="mfvs-cwd-reuse-") as temporary:
         directory = Path(temporary)
         (directory / "original.f90").write_text(original)
+        # SP11 + MOD14: FMCWD lives in FMCWD_MOD, the legacy file keeps its
+        # external wrappers, and FMCWD calls FMSVL2 through FMSVOL_MOD's
+        # dispatcher, which the driver binds to its counting stub.
+        shutil.copy2(ROOT / "fire/base/fmcwd_mod.f90", directory / "current_mod.f90")
         shutil.copy2(ROOT / "fire/base/fmcwd.f90", directory / "current.f90")
         shutil.copy2(ROOT / "volume/NVEL/debug_mod.f90", directory / "debug_mod.f90")
+        shutil.copy2(ROOT / "dispatch/dispatch_mod.f90", directory / "dispatch_mod.f90")
+        shutil.copy2(ROOT / "dispatch/fmsvol_mod.f90", directory / "fmsvol_mod.f90")
         shutil.copy2(Path(__file__).with_name("cwd_reuse_cases.f90"), directory / "driver.f90")
         for manifest in sorted((ROOT / "bin").glob("FVS??_sourceList.txt")):
             selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                         for name in manifest.read_text().split()}
             for name in ("PRGPRM.f90", "FMPARM.f90", "FMCOM.f90", "FMFCOM.f90",
-                         "CONTRL.f90", "DBSTK.f90", "VOLSTD.f90"):
+                         "CONTRL.f90", "DBSTK.f90", "VOLSTD.f90", "varcfg_mod.f90"):
                 shutil.copy2(selected[name], directory / name)
             subprocess.run(["gfortran", "-g", "-fcheck=all", "-finit-real=snan",
                             "-ffpe-trap=invalid,zero,underflow,overflow", "-fbacktrace",
-                            "debug_mod.f90", "original.f90", "current.f90", "driver.f90",
+                            "debug_mod.f90", "varcfg_mod.f90", "dispatch_mod.f90", "fmsvol_mod.f90",
+                            "original.f90", "current_mod.f90", "current.f90", "driver.f90",
                             "-o", "check"], cwd=directory, check=True)
             result = subprocess.run([str(directory / "check")], cwd=directory, check=True,
                                     capture_output=True, text=True)

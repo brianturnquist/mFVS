@@ -929,18 +929,18 @@ ENTRY_REVIEWS = {
         "treatment": "blocked (bug 75)",
         "note": "With METHC or METHB 5, OCFVOL passes BTKFLG and OBFVOL passes CTKFLG to GVRVOL, "
                 "although neither entry receives that dummy."},
-    "fire/so/fmcba.f90:FMCBA": {
+    "fire/so/fmcba_so_mod.f90:FMCBA_SO": {
         "treatment": "intact",
-        "note": "SNGCOE reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "
+        "note": "SNGCOE_SO reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "
                 "FMIN schedules them and FMIN sets LFMON, while SVSTART calls SNGCOE only when LFMON "
-                "is false, so the reads are dormant. SP11 keeps the path as it is."},
+                "is false, so the reads are dormant. SP11 moved the group intact (SNGCOE_SO)."},
     "base/exmist.f90:EXMIST": {
         "treatment": "intact",
         "note": "MSCHPUT and MSCHGET declare CBUFF CHARACTER(LEN=1) but name CBUFF(1) after "
                 "'if (.true.) return', so gfortran takes CBUFF for a dummy function. The dead line never "
                 "runs; the real mistoe routines take CHARACTER(LEN=1) CBUFF(LNCBUF). SP08 must declare "
                 "the stub's buffer the same way before one dispatcher serves both."},
-    "fire/base/fmcwd.f90:FMCWD": {
+    "fire/base/fmcwd_mod.f90:FMCWD": {
         "treatment": "intact",
         "note": "Guarded by LPAIR: CWD1 sets it false before joining CWD1V's code at label 1010, and "
                 "PAIRVOL and PAIRREADY are used only when it is true."},

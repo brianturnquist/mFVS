@@ -4,6 +4,7 @@
 ! VBASE $Id$
 subroutine SVSTART
   use RANN_MOD, only: RANNGET
+  use FMCBA_MOD, only: FMCBA, SNGCOE
   implicit none
 
   !     STAND VISUALIZATION GENERATION
