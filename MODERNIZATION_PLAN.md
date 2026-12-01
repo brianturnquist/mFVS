@@ -18,7 +18,7 @@ families and moved the rest of the fire code into modules, and SP08 + MOD14
 did the same for the stubbed extensions, with each stub as one more
 implementation. The next task is SP09 + MOD14 (establishment).
 Phase 2 records the Stage A decisions, including retirement of the 24
-separate builds.
+separate builds and their `FVSxx` names.
 
 ## Objectives
 
@@ -90,7 +90,7 @@ designed after SP05/SP06 have changed which extents PUTSTD/GETSTD write.
 | MOD12 equation families | Combined with SP10's rename-and-dispatch |
 | MOD14 extension families | Per-variant fire with SP11, establishment with SP09, stubbed extensions with SP08; the rest stays MOD14 |
 | MOD08 ENTRY groups | Done inside each family batch that contains them, as well as standalone |
-| MOD09 API adapters | Existing symbols only; the variant-selection call and `FVSxx` names belong to SP15/SP16. Needs SP00(c)/(d) first |
+| MOD09 API adapters | Existing symbols only; the variant-selection call belongs to SP15/SP16, and the `FVSxx` names are retired in SP18. Needs SP00(c)/(d) first |
 | MOD17 restart design | After SP05/SP06 |
 | MOD21 "do not pad layouts" | Species storage is padded to the maximum by design (SP05); native counts stay the active extents |
 | MOD22 "preserve MAXTRE" | Preserve the active tree limit; storage is sized for the largest configuration. Still no allocatable storage |
@@ -341,54 +341,55 @@ reaches them.
     *Decided 19 November 2026:* BC and ON join, and are converted alongside
     the U.S. variants in every phase so that the result is one cohesive
     program. SP19 is moved ahead of SP04 to prepare them.
-  - (c) *Decided 30 November 2026:* The canonical executable `FVSall`
-    requires `--variant=xx`. A legacy executable name `FVSxx` supplies that
-    default and accepts an explicit selection if it agrees. Resolve the
-    two-letter code case-insensitively, ignoring the executable suffix on
-    Windows. Reject absent, unknown or conflicting selections before
-    configuration-dependent initialization, keyword input or restart.
-    An explicit option makes the variant part of the command recorded for
-    a batch run or restart. Read the input, including any
-    `FVS_StandInit.Variant` field, after the default has been fixed.
-  - (d) *Decided 30 November 2026:* Keep the legacy executable names and the
-    existing `FVSxx.so`/`FVSxx.dll` names.
+  - (c) *Decided 30 November 2026, revised 1 December 2026:* The executable
+    `FVSall` requires `--variant=xx`; there are no per-variant executable
+    names. Resolve the two-letter code case-insensitively. Reject absent,
+    unknown or repeated conflicting selections before
+    configuration-dependent initialization, keyword input or restart. The
+    option makes the variant part of the command recorded for a batch run or
+    restart. Read the input, including any `FVS_StandInit.Variant` field,
+    after the variant has been fixed.
+  - (d) *Decided 30 November 2026, revised 1 December 2026:* Retire the
+    `FVSxx` executable names and the `FVSxx.so`/`FVSxx.dll` library names
+    with the per-variant builds; do not package them from the single
+    program.
 
-    **Executables.** Use links to `FVSall` where the invoked name reaches
-    the program. A native launcher can supply the same default on platforms
-    that need it. Each invocation starts a process with its own configuration
-    and simulation state.
+    **Executables.** Callers run `FVSall --variant=xx`. Each invocation
+    starts a process with its own configuration and simulation state.
 
-    **Shared libraries.** New clients load the canonical `FVSall` library
-    and call the checked variant-selection API before any
-    configuration-dependent API call. Legacy clients already identify their
-    variant by the file they load. For example, the
-    [R test client](tests/APIviaR/Rapi.R) loads `FVSie` and immediately
-    queries dimensions, before setting a command line. Build and link the
-    library implementation once and install a separate copy of that artifact
-    under each legacy library name. A legacy copy finds its basename using a
-    private address in the loaded library and the platform's loader API
-    (`dladdr` on Unix-like systems, module lookup by address on Windows).
-    It selects and initializes that default on load. Selection is fixed
-    for the lifetime of the loaded image. Repeating the same selection
-    succeeds, and a conflicting selection returns an error.
+    **Shared library.** Clients load the one `FVSall` library and call the
+    checked variant-selection API before any configuration-dependent API
+    call; such a call made before selection returns an error rather than
+    choosing a default. Selection is fixed for the lifetime of the loaded
+    library. Repeating the same selection succeeds, and a conflicting
+    selection returns an error. A client that needs two variants at once
+    uses two processes. Today a client can load, for example, `FVSie` and
+    `FVSne` into one process because they are different files; that
+    capability is given up until the conditional MOD28–MOD34 instance work.
+    The [R test client](tests/APIviaR/Rapi.R) and the
+    [memory-table clients](tests/APImemTables/) currently load `FVSie` and
+    query dimensions immediately; they gain one selection call.
 
-    **Why copies.** A dynamic loader can reuse one loaded image for several
-    filenames that refer to the same file. A disposable macOS probe loaded
-    the canonical file first and found that both a hard link and a symbolic
-    link returned its handle, pathname and mutable state. A separate copy
-    retained its own pathname and state. Copies use additional installation
-    space and reuse one compiled and linked artifact. The probe establishes the
-    loader behavior for a small library. SP16 must verify the packaged FVS
-    libraries themselves, including first-call behavior and whether shared
-    dependencies or symbol resolution affect two legacy libraries loaded
-    into the same process.
+    **Why the revision.** The 30 November version kept the legacy names
+    permanently: executables as links to `FVSall`, and each legacy library
+    as a separate copy of the `FVSall` library that found its own filename
+    through the platform loader (`dladdr`, or module lookup by address on
+    Windows) and selected its variant on load. Copies were needed because a
+    loader can return one shared image for linked filenames. That machinery
+    exists only for compatibility and would have to be built, tested on
+    every platform and maintained indefinitely. The test harness already
+    runs decks through a program template (SP03), so verification does not
+    need the names either. In-repository consumers are converted in
+    SP16/SP18. Outside clients (rFVS, the FVS interface, user scripts) are
+    told of the change in the README; the conversion is the variant option
+    or one API call. The 30 November text is in Git at `2f874ab7`.
   - (e) The module-plan amendments and their ordering. *Resolved* by this
     combined plan (see "How the two strands fit together").
   - (f) *Decided 30 November 2026:* Retire the 24 per-variant builds in SP18
     after the single program passes SP17. Keep the SP14 revision as a
     reproducible comparison baseline. The supported build produces one
     program and one library implementation, with the 24 variants expressed
-    as runtime defaults. Legacy names are packaged from those outputs.
+    as runtime defaults. No per-variant names are packaged (see (d)).
 
   Result, 30 November 2026: all Stage A decisions are recorded. The Stage B
   decision remains scheduled after SP17.
@@ -1945,33 +1946,40 @@ several native implementations against the same configuration.
   selects and initializes correctly, including the metric startup header,
   and incompatible selections fail before altering state.
 
-- [ ] **SP16 — Build and compatibility names.**
+- [ ] **SP16 — Build the single program and convert the API clients.**
   Depends on MOD06a for each supported build path.
-  Each build path compiles and links the canonical executable and library
-  once, then packages the legacy names as specified in SP00(d).
-  `make FVSxx` and `make all` keep working through those outputs. BC's CFIM
-  C++ code is now linked into the one program, so the link step needs the
-  C++ runtime for every configuration.
-  Acceptance: fresh, incremental and parallel builds succeed, and the test
-  makefiles run unchanged. Test the packaged libraries through the existing
-  client entry points on each supported platform. Open two legacy libraries
-  with different defaults in both orders and confirm distinct defaults on
-  the first call and separation of their selected configuration and state.
+  Add Make and CMake targets that compile and link the `FVSall` executable
+  and library once; the per-variant targets stay until SP18 for
+  comparison. BC's CFIM C++ code is now linked into the one program, so
+  the link step needs the C++ runtime for every configuration. Let
+  `check_suite.py` build `FVSall` for a `--program` template (its
+  `program_target` accepts only `FVSxx` targets today), so the unchanged
+  test makefiles run through `--program "FVSall --variant={variant}"`.
+  Convert the in-repository API clients (`tests/APIviaR`,
+  `tests/APImemTables`) to load `FVSall` and select their variant first.
+  Acceptance: fresh, incremental and parallel builds succeed. The converted
+  clients pass on each supported platform. A configuration-dependent API
+  call before selection, and a conflicting second selection, return errors
+  without altering state.
 
 - [ ] **SP17 — Verify the single program.**
-  Run the full suite for each default against original F77, the corrected
-  reference and the SP14 per-variant programs, including the SP19 Canadian
-  decks. Also run poisoned storage, multi-stand decks, stop/restart (byte-identical `.stop` files), API clients
+  Run the full suite for each default, as `FVSall --variant=xx` through the
+  harness template, against original F77, the corrected reference and the
+  SP14 per-variant programs, including the SP19 Canadian decks. Also run poisoned storage, multi-stand decks, stop/restart (byte-identical `.stop` files), API clients
   (`fvsDimSizes`, species attributes, tree add/cut), timing and memory.
   Acceptance: bit-identical results; coverage limits recorded honestly.
 
-- [ ] **SP18 — Retire the per-variant builds.**
-  Depends on SP17. Remove the per-variant `PRGPRM` files, source lists and
-  build recipes. Keep the SP14 revision available as a parity reference and
-  update the README, Contributing.md and parity guidance. Acceptance: Make
-  and CMake build one canonical executable and library implementation,
-  legacy targets package those outputs, and all 24 defaults run through the
-  same build and pass the suite.
+- [ ] **SP18 — Retire the per-variant builds and names.**
+  Depends on SP17. Remove the per-variant `PRGPRM` files, source lists,
+  build recipes and `FVSxx` targets. Convert the test makefiles,
+  `tests/check_test_results_US.sh` and the harness default
+  (`DEFAULT_PROGRAM`) to `FVSall --variant=xx`; the harness keeps
+  building the SP14 revision's `FVSxx` programs as its parity reference.
+  Update the README, Contributing.md and parity guidance, with a note for
+  outside clients giving the command-line and API replacements for the
+  retired names. Acceptance: Make and CMake build one executable and one
+  library, no `FVSxx` executable or library is built or installed, and all
+  24 defaults run through the same build and pass the suite.
 
 ## Phase 8. State ownership in the single source set
 
