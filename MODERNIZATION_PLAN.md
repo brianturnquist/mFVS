@@ -149,7 +149,8 @@ implementations and consumers before using them.
    defines the intended behavior. Do not conceal a mismatch with casts,
    permissive interfaces, blanket initialization or compiler flags.
 5. **A rename-and-dispatch batch keeps implementations as they are.** Merging
-   two implementations is optional later clean-up, not part of this plan.
+   implementations is not part of any batch before SP18; it is the
+   conditional follow-on C (MRG01–MRG04).
 6. **Preserve external symbols,** calling conventions and executable/
    shared-library behavior. Inspect external callers, callbacks and exported
    COMMON symbols before moving or renaming their definitions. From SP18a
@@ -213,7 +214,7 @@ reaches them.
 |---|---|---|
 | SP03 | 58, 63 | Poisoned storage must fill inactive tails at run time. `-finit-*` flags skip locals in the 146 files with ENTRY and `-finit-real=snan` crashes the compiler on `vbase/morts.f90`. |
 | SP04 | 3, 10 | `IDF` in `estb/esaddt.f90` and `LTPAINV` in `estb/esfltr.f90` are among the parameter expressions to convert. Convert them unchanged; do not fix them in the same batch. |
-| SP05, SP07, SP10/SP12 for `MISINT` | 4 | Renaming is safe. Do not rewrite the mislabelled CA/OC/WS DATA blocks as assignments until the fix is decided: assignment makes the last value win, which would change `ADGP`. |
+| SP05, SP07, SP10/SP12, MRG03 for `MISINT` | 4 | Renaming is safe. Do not rewrite the mislabelled CA/OC/WS DATA blocks as assignments until the fix is decided: assignment makes the last value win, which would change `ADGP`. |
 | SP06, SP17, MOD17 | 60, 70 and the root-disease restart limit | Compare restarted runs with restarted runs. IE restarted and continuous runs already differ in six tables, and BC and ON restarted projections diverge from the straight run (bug 70, recorded by the SP19 restart decks). |
 | MOD17, SP17 | 72 | The economics restart moves the first `ITRN*MAX_LOGS` words of each `(MAXTRE,MAX_LOGS)` log array, not every log of the live trees. SP06's PUTGETTR_MOD keeps those words at any storage size; fixing it changes the restart layout. |
 | Poisoned-storage runs (SP06 on) | 73 | ON's four species beyond LS's 68 read undefined snag-class locals in FMVINIT_LS (`fire/ls/fmvinit_ls_mod.f90` since SP11 + MOD14, which moved it unchanged); `ONRestart.stop` and `ONLimitRestart.stop` differ in TFALL under poisoned storage. A science fix, to be made as its own change. |
@@ -2188,8 +2189,8 @@ cycle.
   current-facing build/contribution guidance and add concise outcomes here.
 
 The principal effort is complete after MOD27. Its acceptance does not require
-derived-type conversion, an independent-instance API, concurrent execution or
-user-selectable components.
+derived-type conversion, an independent-instance API, concurrent execution,
+user-selectable components or merged variant implementations.
 
 ## Conditional follow-on A: configurable components (Stage B)
 
@@ -2299,12 +2300,96 @@ presence here does not start them. Threading remains separate work.
   independent-instance contract is met, compatibility is verified and any
   later concurrency or API expansion has its own separately defined work.
 
+## Conditional follow-on C: merge near-identical variant implementations
+
+*Added 1 December 2026.* Rename-and-dispatch kept every per-variant
+implementation as it was (rule 5). A measurement on 1 December 2026 found
+how much of that code is the same logic with different coefficients. Of
+the 1,180 Fortran files used by fewer than all 24 variants (NVEL
+excluded; about 144,000 statements), 497 have no sibling. The other 683
+form 81 families with several implementations. With comments, whitespace
+and variant tags ignored and numeric literals masked, on average 81% of a
+file's logic statements also appear in its closest sibling. Only 4% of
+statements are DATA or coefficient lists, but 47% contain a numeric
+literal: most coefficients are written inline.
+
+| Logic absent from closest sibling | Families | Files | Statements now → distinct logic plus data |
+|---|---|---|---|
+| ≤5% | 11 | 136 | 10,400 → ~1,500 |
+| 5–15% | 18 | 117 | 16,500 → ~4,200 |
+| 15–30% | 27 | 253 | 34,400 → ~6,800 |
+| >30% | 24 | 153 | 20,700 → ~5,600 |
+
+The right-hand figures count distinct statements, so they are a lower
+bound that ignores order, added branches and the tables themselves. The
+first two rows (cubrds, fmcblk, fmbiogrp, grinit, fmcrow, fmcroww,
+ecocls, esfixh, esgent; blkdat, bfvol, cftopk, misint, varmrt, esuckr,
+initre, maical, nbolt, pvref1, fmin, fmsout and the establishment
+helpers esin, esinit, esmsgs, esnutr, esout) are essentially one routine
+per family with per-variant data; many are the former BLOCK DATA
+initializers. In the last two rows the variants differ in equation form
+and branching. For example, IE's HTGF has species groups with a
+nine-coefficient equation that KT's lacks. Merging those families
+moves the variant split from files into branches and is not clearly an
+improvement.
+
+These tasks start only after SP18, so that each merge is verified for
+all 24 defaults in one build, and only if MRG01 decides to proceed. A
+family whose tables are COMMON storage is merged in, or after, the MOD21
+batch that gives that storage an owner, so that each block is still
+migrated once. Merged coefficient tables are indexed by each variant's
+native species numbers; no species crosswalk is involved (that is
+SP21). The table form chosen here should be the one SP22 uses for
+component-owned coefficients.
+
+- [ ] **MRG01 — Similarity inventory, method and decision.**
+  Depends on SP18. Add the measurement as a test tool
+  (`tests/parity/variant_similarity.py`), with exact literal masking and
+  comment handling, and report per family its implementations, the logic
+  each lacks relative to its closest sibling, and its tier. Decide whether
+  mFVS still imports upstream USFS changes to variant files; if it does,
+  record how a merged family receives them before merging any. Define the
+  merge method: one implementation per family (`NAME_family`) with a
+  per-variant coefficient table (module `parameter` arrays or SP07-style
+  initializers), bound for every variant that used a merged
+  implementation. Define the bit-identity checks for literal extraction.
+  A literal that becomes a table element is loaded at run time, so
+  compile-time constant folding (`2.0*3.0*x` becoming `6.0*x`), literal
+  kinds and expression order must be preserved explicitly. Every merged
+  routine also gets a direct check against the original implementations
+  over each variant's species and input range, as `check_stkval.py` does.
+  Acceptance: the tool's report, a proceed/defer decision and the agreed
+  method.
+
+- [ ] **MRG02 — Pilot.**
+  Depends on MRG01. Merge one logic family from the ≤5% tier (`ECOCLS` or
+  `FMCROW`) and one initializer family (`CUBRDS` or `FMCBLK`). Acceptance:
+  all 24 defaults bit-identical against the re-pinned reference, the
+  direct checks pass, the merged implementations' former files are
+  deleted, and the binding table names one implementation per family.
+
+- [ ] **MRG03 — Merge the remaining ≤15% families.**
+  Depends on MRG02. One family per batch, as listed above; `PRGPRM`
+  (handled by SP15) and the `BINDIMPL_XX` binders (deleted by SP15) are
+  excluded. MISINT is subject to bug 4: keep the mislabelled CA/OC/WS
+  values exactly as they behave now. Acceptance per batch: as MRG02.
+  Record each family's statement and file counts before and after.
+
+- [ ] **MRG04 — Assess the 15–30% and >30% families individually.**
+  Depends on MRG03. For each family, merge only if the merged routine is
+  shorter than its implementations together and no harder to follow, with
+  its variant differences expressed as named equation forms or
+  species-group tables rather than identity tests. Leave the rest as
+  separate implementations and record why. Acceptance: a decision per
+  family; merged families meet MRG02's acceptance.
+
 ## Work outside this plan
 
 - Changes to scientific equations, coefficients, units, defaults, precision,
   species lists or mappings, RNG algorithms or numerical tolerances.
 - Completing bug fixes inside a restructuring patch.
-- Merging implementations beyond what a rename-and-dispatch batch needs.
+- Merging implementations beyond what a rename-and-dispatch batch needs,
+  except as the conditional follow-on C.
 - Threading model routines, adding cross-stand caches or promising speedups.
 - Replacing the build system, introducing a new language/API platform or
   redesigning reports, database schemas or restart formats.
