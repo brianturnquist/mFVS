@@ -342,22 +342,28 @@ reaches them.
     the U.S. variants in every phase so that the result is one cohesive
     program. SP19 is moved ahead of SP04 to prepare them.
   - (c) *Decided 30 November 2026, revised 1 December 2026:* The executable
-    `FVSall` requires `--variant=xx`; there are no per-variant executable
+    `FVS` requires `--variant=xx`; there are no per-variant executable
     names. Resolve the two-letter code case-insensitively. Reject absent,
     unknown or repeated conflicting selections before
     configuration-dependent initialization, keyword input or restart. The
     option makes the variant part of the command recorded for a batch run or
     restart. Read the input, including any `FVS_StandInit.Variant` field,
-    after the variant has been fixed.
+    after the variant has been fixed. The executable and library were
+    named `FVSall` while the plan kept the `FVSxx` names beside them; with
+    those retired, the executable and library are both named `FVS`, with
+    the platform suffixes and prefixes each build path uses for the
+    per-variant programs today.
+    Where prose could mean either the model or the binary, write
+    `FVS --variant=xx` or `bin/FVS`.
   - (d) *Decided 30 November 2026, revised 1 December 2026:* Retire the
     `FVSxx` executable names and the `FVSxx.so`/`FVSxx.dll` library names
     with the per-variant builds; do not package them from the single
     program.
 
-    **Executables.** Callers run `FVSall --variant=xx`. Each invocation
+    **Executables.** Callers run `FVS --variant=xx`. Each invocation
     starts a process with its own configuration and simulation state.
 
-    **Shared library.** Clients load the one `FVSall` library and call the
+    **Shared library.** Clients load the one `FVS` library and call the
     checked variant-selection API before any configuration-dependent API
     call; such a call made before selection returns an error rather than
     choosing a default. Selection is fixed for the lifetime of the loaded
@@ -1948,22 +1954,26 @@ several native implementations against the same configuration.
 
 - [ ] **SP16 — Build the single program and convert the API clients.**
   Depends on MOD06a for each supported build path.
-  Add Make and CMake targets that compile and link the `FVSall` executable
+  Add Make and CMake targets that compile and link the `FVS` executable
   and library once; the per-variant targets stay until SP18 for
-  comparison. BC's CFIM C++ code is now linked into the one program, so
+  comparison. CMake needs distinct target names for the two, each with
+  `OUTPUT_NAME FVS`, as the per-variant `FVS_${varName}` library target
+  does now. Check every `FVS*` glob and pattern in the build, harness and
+  test scripts so that it does not match the new `FVS` outputs by
+  accident. BC's CFIM C++ code is now linked into the one program, so
   the link step needs the C++ runtime for every configuration. Let
-  `check_suite.py` build `FVSall` for a `--program` template (its
+  `check_suite.py` build `FVS` for a `--program` template (its
   `program_target` accepts only `FVSxx` targets today), so the unchanged
-  test makefiles run through `--program "FVSall --variant={variant}"`.
+  test makefiles run through `--program "FVS --variant={variant}"`.
   Convert the in-repository API clients (`tests/APIviaR`,
-  `tests/APImemTables`) to load `FVSall` and select their variant first.
+  `tests/APImemTables`) to load `FVS` and select their variant first.
   Acceptance: fresh, incremental and parallel builds succeed. The converted
   clients pass on each supported platform. A configuration-dependent API
   call before selection, and a conflicting second selection, return errors
   without altering state.
 
 - [ ] **SP17 — Verify the single program.**
-  Run the full suite for each default, as `FVSall --variant=xx` through the
+  Run the full suite for each default, as `FVS --variant=xx` through the
   harness template, against original F77, the corrected reference and the
   SP14 per-variant programs, including the SP19 Canadian decks. Also run poisoned storage, multi-stand decks, stop/restart (byte-identical `.stop` files), API clients
   (`fvsDimSizes`, species attributes, tree add/cut), timing and memory.
@@ -1973,7 +1983,7 @@ several native implementations against the same configuration.
   Depends on SP17. Remove the per-variant `PRGPRM` files, source lists,
   build recipes and `FVSxx` targets. Convert the test makefiles,
   `tests/check_test_results_US.sh` and the harness default
-  (`DEFAULT_PROGRAM`) to `FVSall --variant=xx`; the harness keeps
+  (`DEFAULT_PROGRAM`) to `FVS --variant=xx`; the harness keeps
   building the SP14 revision's `FVSxx` programs as its parity reference.
   Update the README, Contributing.md and parity guidance, with a note for
   outside clients giving the command-line and API replacements for the
