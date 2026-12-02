@@ -1,5 +1,5 @@
 
-all : ktt01 ktt02
+all : ktt01 ktt02 KTRegen
 
 ktt01 : 
 	@echo Test ktt01, basic functionality 
@@ -19,6 +19,12 @@ ktt02 :
 	-diff -w ktt01.tmp ktt01.tmp.save
 	rm ktt01.tmp ktt01.tmp.save
 	@echo Test ktt02 ended
+
+KTRegen :
+	@echo "Test KTRegen (SP09 + MOD14: full establishment model, tallies and sprouting)"
+	rm -f KTRegen.out KTRegen.sum
+	-../../bin/FVSkt --keywordfile=KTRegen.key
+	@echo "Test KTRegen ended"
 
 clean : 
 	rm -rfv ktt.stop ktt01.out ktt01.sng ktt01.sum FVS_Data.db FVSOut.db

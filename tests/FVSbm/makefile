@@ -1,5 +1,5 @@
 
-all : bmt01 bmt02
+all : bmt01 bmt02 BMRegen
 
 bmt01 : 
 	@echo Test bmt01, basic functionality 
@@ -20,6 +20,12 @@ bmt02 :
 	-diff -w bmt01.tmp bmt01.tmp.save
 	rm bmt01.tmp bmt01.tmp.save
 	@echo Test bmt02 ended
+
+BMRegen :
+	@echo "Test BMRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f BMRegen.out BMRegen.sum
+	-../../bin/FVSbm --keywordfile=BMRegen.key
+	@echo "Test BMRegen ended"
 
 clean : 
 	rm -rfv bmt.stop bmt01.out bmt01.sng bmt01.sum FVS_Data.db FVSOut.db

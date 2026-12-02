@@ -1,5 +1,5 @@
-"""Check per-variant dispatch: MOD12 + SP10 (equations), SP11 + MOD14 (fire)
-and SP08 + MOD14 (stubbed extensions).
+"""Check per-variant dispatch: MOD12 + SP10 (equations), SP11 + MOD14 (fire),
+SP08 + MOD14 (stubbed extensions) and SP09 + MOD14 (establishment).
 
 Each batch moved every implementation of some colliding families into its
 own module and put one dispatcher per family in dispatch/. For an
@@ -14,15 +14,17 @@ implementation. Names whose implementations have different argument lists are
 generic interfaces with one specific per argument list. Files of the family
 without a name collision moved whole into modules by the MOD10/MOD11 method.
 
---task selects the task. MOD12 and SP11 compare the commit that completed
-them (--candidate, default MOD12_DONE or SP11_DONE) with the commit before
-them (PRE_MOD12, PRE_SP11); SP08, the default, compares the working tree with
-the commit before SP08 (PRE_SP08). In SP08 each stubbed extension has one
-dispatcher, named after its stub's host routine (SP08_HOSTS); the stub file's
-host keeps its name in module HOST_STUB_MOD and its ENTRY points are the
-NAME_STUB implementations, compared with the frozen stub plus the reviewed
-edits that give each one the real routine's argument declarations (bug 81).
-The check requires:
+--task selects the task. MOD12, SP11 and SP08 compare the commit that
+completed them (--candidate, default MOD12_DONE, SP11_DONE or SP08_DONE) with
+the commit before them (PRE_MOD12, PRE_SP11, PRE_SP08); SP09, the default,
+compares the working tree with the commit before SP09 (PRE_SP09). In SP08 each
+stubbed extension has one dispatcher, named after its stub's host routine
+(SP08_HOSTS); the stub file's host keeps its name in module HOST_STUB_MOD and
+its ENTRY points are the NAME_STUB implementations, compared with the frozen
+stub plus the reviewed edits that give each one the real routine's argument
+declarations (bug 81). In SP09 twelve names have different argument lists,
+most of them AK's against the other full establishment variants, so they are
+generic interfaces like MOD12's. The check requires:
 
 * each implementation module to hold the frozen units, indented by two
   columns, changed only by the renamed SUBROUTINE/FUNCTION/ENTRY/END lines
@@ -425,6 +427,36 @@ SP08_REVIEWED: dict[str, list] = {
     ],
 }
 
+# The commit that completed SP08 + MOD14; its sources are what --task SP08 checks.
+SP08_DONE = "2f874ab7302b7acaef32ca3b463b0f094c9a4ced"
+
+# ---------------------------------------------------------------- SP09 + MOD14 (establishment)
+# Last commit before SP09 + MOD14; its sources are the oracle for every batch.
+PRE_SP09 = SP08_DONE
+
+# Leaf-first over SP02's levels: level 0 with one argument list; level 0 with
+# different argument lists (generics, mostly AK's against the other full
+# establishment variants), with ESSPRT's ENTRY group; levels 1-3.
+SP09_BATCHES = {
+    "SP09a": ("ESDLAY", "ESINIT", "ESEZCR", "ESFIXH", "ESGENT", "ESMSGS", "ESOUT"),
+    "SP09b": ("ESSPRT", "ESASID", "NSPREC", "ASSPTN", "SPRTHT", "ESNSPE", "ESPADV", "ESPREP", "ESPSUB",
+              "ESPXCS", "ESTIME", "ESTOCK", "ESTPP", "ESXCSH"),
+    "SP09c": ("ESADVH", "ESIN", "ESNOAU", "ESKEY", "ESSUBH", "ESUCKR", "ESTAB", "ESNUTR"),
+}
+# Every SP09 establishment family is dispatched.
+SP09_NOT_DISPATCHED: dict[str, str] = {}
+
+# Establishment files without a name collision, moved whole: the shared
+# routines every variant links, and the two former ESBLKD BLOCK DATA
+# initializers (SP07), which BLKINIT now imports.
+SP09_WHOLE_FILES = {
+    "MOD14h": ("estb/esaddt.f90", "estb/esblkd.f90", "estb/escprs.f90", "estb/esetpr.f90", "estb/esfltr.f90",
+               "estb/esplt1.f90", "estb/esplt2.f90", "estb/esprin.f90", "estb/estump.f90", "strp/esblkd.f90"),
+}
+SP09_LEFT_EXTERNAL: set[tuple[str, str]] = set()
+SP09_DEFERRED: dict[tuple[str, str], str] = {}
+SP09_REVIEWED: dict[str, list] = {}
+
 
 def is_stub(path: str) -> bool:
     """A file of the former stub library: a NAME_STUB implementation under SP08."""
@@ -440,14 +472,18 @@ TASKS = {
              "not_dispatched": SP11_NOT_DISPATCHED, "whole": SP11_WHOLE_FILES,
              "left_external": SP11_LEFT_EXTERNAL, "deferred": SP11_DEFERRED, "reviewed": SP11_REVIEWED,
              "plan_task": "SP11"},
-    "SP08": {"label": "SP08 + MOD14", "frozen": PRE_SP08, "candidate": None, "batches": SP08_BATCHES,
+    "SP08": {"label": "SP08 + MOD14", "frozen": PRE_SP08, "candidate": SP08_DONE, "batches": SP08_BATCHES,
              "not_dispatched": SP08_NOT_DISPATCHED, "whole": SP08_WHOLE_FILES,
              "left_external": SP08_LEFT_EXTERNAL, "deferred": SP08_DEFERRED, "reviewed": SP08_REVIEWED,
              "plan_task": "SP08"},
+    "SP09": {"label": "SP09 + MOD14", "frozen": PRE_SP09, "candidate": None, "batches": SP09_BATCHES,
+             "not_dispatched": SP09_NOT_DISPATCHED, "whole": SP09_WHOLE_FILES,
+             "left_external": SP09_LEFT_EXTERNAL, "deferred": SP09_DEFERRED, "reviewed": SP09_REVIEWED,
+             "plan_task": "SP09"},
 }
 
 # The tables of the task being checked; configure() selects them.
-TASK = "SP08"
+TASK = "SP09"
 BATCHES: dict = {}
 NOT_DISPATCHED: dict = {}
 WHOLE_FILES: dict = {}
@@ -465,7 +501,7 @@ def configure(task: str) -> None:
     REVIEWED = {path: list(pairs) for path, pairs in spec["reviewed"].items()}
 
 
-configure("SP08")
+configure("SP09")
 
 VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
                                "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
@@ -943,6 +979,30 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
                 problems.append(f"{path}: {name} is generic but has one argument list")
             if name in found:
                 problems.append(f"{path}: generic {name} has an external procedure")
+            # Each specific forwards every dummy, in order, to its bound
+            # pointer and declares one of the frozen argument lists (added for
+            # SP09 + MOD14; MOD12b's generics pass it too). The compiler
+            # cannot see two arguments of one type swapped here.
+            tail = inner[inner.index("contains"):]
+            specifics = {u["name"]: u for u in units(tail)}
+            if len(bind_names) != len(signatures):
+                problems.append(f"{path}: {name} has {len(bind_names)} specifics for {len(signatures)} argument lists")
+            for bind in bind_names:
+                stem = bind[:-len("_BIND")]
+                proc = specifics.get(stem)
+                if proc is None:
+                    problems.append(f"{path}: no specific {stem}")
+                    continue
+                body = [c for _, _, c in statements(tail[proc["header_end"] + 1:proc["end"]]) if c]
+                executable = [c for c in body if not (c.lower().startswith(("use ", "implicit none", "include"))
+                                                      or TYPE_DECL.match(c))]
+                if executable != [f"if (.not.associated({stem}_IMPL)) call DISPATCH_UNBOUND('{name}')",
+                                  f"call {stem}_IMPL({','.join(proc['args'])})"]:
+                    problems.append(f"{path}: {stem} does not only forward to {stem}_IMPL")
+                mine = dummy_types(tail, proc)
+                key = tuple(mine.get(a, implicit_type(a)) for a in proc["args"])
+                if key not in signatures or proc["args"] not in spellings[key]:
+                    problems.append(f"{path}: {stem} declares ({','.join(proc['args'])}), no frozen argument list")
             continue
         if len(bind_names) != len(signatures) and len(bind_names) != 1:
             problems.append(f"{path}: {name} has {len(bind_names)} binding routines for {len(signatures)} argument lists")
@@ -1079,7 +1139,7 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
 
 def blkinit_pairs(variant: str) -> list:
     v = variant.upper()
-    if TASK == "SP08":
+    if TASK in ("SP08", "SP09"):
         return []
     if TASK == "SP11":
         if not biogrp():
@@ -1167,17 +1227,18 @@ WHOLE: dict = {}
 def main() -> int:
     global ARGS
     first = argparse.ArgumentParser(add_help=False)
-    first.add_argument("--task", choices=sorted(TASKS), default="SP08")
+    first.add_argument("--task", choices=sorted(TASKS), default="SP09")
     configure(first.parse_known_args()[0].task)
     spec = TASKS[TASK]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", choices=sorted(TASKS), default="SP08",
-                        help="MOD12 (equations, MOD12 + SP10), SP11 (fire, SP11 + MOD14) or SP08 (stubbed "
-                             "extensions, SP08 + MOD14; default)")
-    parser.add_argument("--frozen", default=spec["frozen"], help="Commit before the task (PRE_MOD12, PRE_SP11 or PRE_SP08)")
+    parser.add_argument("--task", choices=sorted(TASKS), default="SP09",
+                        help="MOD12 (equations, MOD12 + SP10), SP11 (fire, SP11 + MOD14), SP08 (stubbed "
+                             "extensions, SP08 + MOD14) or SP09 (establishment, SP09 + MOD14; default)")
+    parser.add_argument("--frozen", default=spec["frozen"],
+                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08 or PRE_SP09)")
     parser.add_argument("--candidate", default=spec["candidate"],
                         help="Commit to check instead of the working tree (default MOD12_DONE for MOD12, "
-                             "SP11_DONE for SP11)")
+                             "SP11_DONE for SP11, SP08_DONE for SP08)")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
     parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")

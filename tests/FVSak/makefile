@@ -1,5 +1,5 @@
 
-all : akt01 akt02 AKExtStubs
+all : akt01 akt02 AKExtStubs AKRegen
 
 akt01 : 
 	@echo Test akt01, basic functionality 
@@ -25,6 +25,12 @@ AKExtStubs :
 	rm -f AKExtStubs.db AKExtStubs.out AKExtStubs.sum
 	-../../bin/FVSak --keywordfile=AKExtStubs.key
 	@echo "Test AKExtStubs ended"
+
+AKRegen :
+	@echo "Test AKRegen (SP09 + MOD14: full establishment model, tallies and sprouting)"
+	rm -f AKRegen.out AKRegen.sum
+	-../../bin/FVSak --keywordfile=AKRegen.key
+	@echo "Test AKRegen ended"
 
 clean : 
 	rm -rfv akt.stop akt01.out akt01.sng akt01.sum FVS_Data.db FVSOut.db

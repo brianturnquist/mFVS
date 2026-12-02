@@ -277,6 +277,7 @@ subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
   use CUBRDS_EM_MOD, only: CUBRDS_EM
   use FMCBLK_EM_MOD, only: FMCBLK_EM
   use RDBLK1EM_MOD, only: RDBLK1_EM
+  use ESBLKD_ESTB_MOD, only: ESBLKD_ESTB
   implicit none
 
   logical, save :: LDONE = .false.

@@ -11,6 +11,7 @@ contains
   subroutine ESSIZE(ISSP,ISHAG,PREM,SMULT,HMULT,DEBUG)
     use BACHLO_MOD, only: BACHLO
     use ESRANN_MOD, only: ESRANN
+    use ESSPRT_MOD, only: SPRTHT
     implicit none
 
     include 'PRGPRM.f90'

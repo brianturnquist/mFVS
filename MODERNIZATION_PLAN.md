@@ -14,9 +14,10 @@ boundaries, and MOD10 and MOD11 moved the leaf helpers and the input,
 expression, report and database procedures into modules. MOD12 + SP10
 moved the equation families into per-variant modules behind dispatchers
 that each variant binds at load, SP11 + MOD14 did the same for the fire
-families and moved the rest of the fire code into modules, and SP08 + MOD14
+families and moved the rest of the fire code into modules, SP08 + MOD14
 did the same for the stubbed extensions, with each stub as one more
-implementation. The next task is SP09 + MOD14 (establishment).
+implementation, and SP09 + MOD14 did the same for the establishment
+families. The next task is MOD14 (the remaining extension families).
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -222,7 +223,7 @@ reaches them.
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
 | IE BFVOL's RXDIBS call (MOD12f) | 79 | IE's BFVOL declares RXDIBS's integer log count REAL. It stays on RXDIBS's legacy external until a separate model correction, with a deck for board-foot methods 3 and 4. |
 | CUTQFA's CLSSTK calls (MOD12a) | 78 | CUTQFA passes the integer `0` for CLSSTK's real lower height limit. It stays on CLSSTK's legacy external, listed as deferred, until a separate fix passes `0.`. |
-| ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
+| ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies (ESUCKR_ESTB and ESUCKR_STRP since SP09 + MOD14, which moved them unchanged) pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
 | BC's VOLS ECVOL call (SP08c) | 80 | BC's VOLS passes ECVOL the older five-argument list its economics stub declared. It stays on ECVOL's legacy external, listed as deferred, until a separate fix passes the real routine's four arguments. |
 | Extension stubs (SP08) | 81 | Repaired by SP08 + MOD14: each stub ENTRY now declares its arguments as the real routine does. Declarations only; the stub variants' results are unchanged. |
 | IEDiag deck (MOD11) | 76 | After the fatal FVS39, ALGEXP reads the closed keyword file; IEDiag's `fort.15` and `fort.16` record that. Fixing it changes those outputs, so make it a separate change. |
@@ -1877,18 +1878,164 @@ several native implementations against the same configuration.
   a variant that linked its stub (SP14/SP15). Windows and Linux were not run
   (MOD06a).
 
-- [ ] **SP09 + MOD14 (establishment) — Establishment alternates.**
+- [x] **SP09 + MOD14 (establishment) — Establishment alternates.**
   Bring `estb` and `strp`, plus the AK/CI/EM/IE/KT copies, under the SP08/SP10
   pattern, with module migration in the same batches. Acceptance: identical
   regeneration output in both groups.
 
+  Batches, expanded 1 December 2026, leaf-first over SP02's levels. Dispatch
+  is bound per variant, as in MOD12 + SP10 and SP08 + MOD14: each variant
+  still links only the establishment model it linked before. SP02 counted
+  30 names; ESBLKD stopped colliding when SP07 named its two initializers
+  ESBLKD_ESTB and ESBLKD_STRP, which leaves 29.
+  - **SP09a**, level 0, one argument list: ESDLAY, ESINIT with ESEZCR,
+    ESFIXH, ESGENT, ESMSGS and ESOUT (15 implementation files). Done.
+  - **SP09b**, level 0, different argument lists: ESSPRT with its ENTRY
+    points ESASID, NSPREC, ASSPTN and SPRTHT, ESNSPE, ESPADV, ESPREP,
+    ESPSUB, ESPXCS, ESTIME, ESTOCK, ESTPP and ESXCSH (29 files). Done.
+  - **SP09c**, levels 1–3: ESADVH, ESIN with ESNOAU and ESKEY, ESSUBH,
+    ESUCKR, ESTAB and ESNUTR (36 files). Done.
+  - **MOD14h**, the 10 establishment files without a collision, moved whole
+    by MOD10's method: ESADDT, ESCPRS, ESETPR, ESFLTR, ESPLT1, ESPLT2,
+    ESPRIN and ESTUMP, and the initializers ESBLKD_ESTB and ESBLKD_STRP.
+    Done.
+
+  Result, 1 December 2026 (macOS arm64, GNU Fortran 15.2.0). The 80
+  implementation files became `NAME_TAG_MOD` modules with SP02's names
+  (`ESTAB_AK`, `ESTAB_ESTB` for CI/EM/IE/KT, `ESTAB_LS` for CS/LS/NE,
+  `ESTAB_STRP`, `ESUCKR_METRIC` for BC/ON, `ESSPRT_VESTB`...) behind 22
+  dispatchers in `dispatch/`, one per file group, and every variant's
+  binder binds its establishment implementations too. Only the SUBROUTINE,
+  ENTRY and END lines changed. The seven ENTRY groups (ESIN, ESINIT and
+  ESSPRT in their copies) moved intact.
+  - Twelve names have different argument lists, so, as in MOD12b, each is a
+    generic interface with one specific per list and no legacy external
+    symbol: ESADVH, ESNSPE, ESPADV, ESPREP, ESPSUB, ESPXCS, ESTIME, ESTOCK,
+    ESTPP and ESXCSH, where AK's routines take other arguments than CI, EM,
+    IE and KT's; ESSPRT (`vestb` 5 arguments, `vstrp` 4); and ESSUBH (AK 7;
+    CS, LS and NE 11; the others 9). ESNSPE's two five-argument lists are
+    `ESNSPE_ARGS5` and `ESNSPE_ARGS5_AK`. Every caller is an implementation
+    of the matching variant, so each call resolves to its own list. MOD09's
+    API inventory lists no outside consumer of these names.
+  - The other 17 names have one argument list and keep their legacy
+    externals in 11 `_ext.f90` files.
+  - MOD14h's initializers are imported by each variant's BLKINIT, as
+    SP08 + MOD14 did for RDBLK1_XX.
+
+  Callers import what they use: 36 changed sources outside the moved files
+  hold only imports, among them `base/fvs.f90` (ESOUT, ESFLTR),
+  `base/gradd.f90` (ESNUTR), `base/oplist.f90` (ESKEY), the three INITRE
+  modules, `clim/base/clin_base_mod.f90` (ESNOAU), `estb/essize_mod.f90`
+  (SPRTHT), `fire/base/fmkill_mod.f90` and `vbase/cuts.f90` (ESTUMP),
+  `base/intree_mod.f90` and `vorganon/org_intree_mod.f90` (ESPLT1), and the
+  24 BLKINITs (ESBLKD_ESTB or ESBLKD_STRP). Every caller's variants
+  link the module it imports, so no call was left external, and the checked
+  interfaces rejected none: no new bug was found. The two U.S. ESUCKR
+  copies keep their DBSSPRT calls on its legacy external (bug 77, deferred
+  since MOD11g), and bugs 29 and 77 moved unchanged with them.
+
+  Verification:
+  - Coverage of the existing decks was measured first (gcov on all 24
+    variants built with `--coverage`). Every variant ran an ESTAB deck, but
+    natural regeneration in the full model ran only in IE, so ESADVH,
+    ESXCSH, ESDLAY, ESNSPE, ESTOCK and ESTPP in AK, CI, EM and KT, and CI's
+    ESFIXH, were never called; sprouting ran in only eight variants, since
+    most decks set NOAUTOES; and no deck reached ESMSGS (HABGROUP) or
+    ESPRIN (BURNPREP, MECHPREP). New decks `AKRegen`, `CIRegen`, `EMRegen`
+    and `KTRegen` (full model) and `BMRegen`, `CARegen`, `CSRegen`,
+    `ECRegen`, `LSRegen`, `NCRegen`, `NERegen`, `OCRegen`, `OPRegen`,
+    `PNRegen`, `WCRegen` and `WSRegen` (partial model) take each variant's
+    standard stand, thin it in the first cycle with automatic sprouting
+    left on, print the habitat groups, schedule burn and mechanical site
+    preparation, and then tally (full model; with STOCKADJ 1, since CI's
+    ESINIT starts with no natural regeneration, and a planting of species
+    11, which CI gives a fixed height) or plant and add natural
+    regeneration (partial model). With them every single-variant
+    establishment implementation is called in its variant.
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `2f874ab7`, restart files included: for
+    SP09a on its own, for the final tree with SP09b, SP09c and MOD14h, and
+    again with the new decks. All 22 U.S. variants also match original F77,
+    with BC and ON's documented keyword-input differences.
+  - Under poisoned storage, IE, BC, NE, SN, WS and AK match corrected and
+    immediate, AK's, NE's and WS's new decks included. ON differs only by
+    the 16 bytes of `ONRestart.stop` and `ONLimitRestart.stop` that bug 73
+    explains, as since SP06.
+  - `check_block_data_init.py` passes for all 24 variants with the ESBLKD
+    initializers moved: every COMMON member after BLKINIT is identical byte
+    for byte to frozen `89f36161`, the libraries give the same species
+    codes at load, and the planted control is reported.
+  - `check_equation_dispatch.py` (task `SP09`, the new default; frozen
+    `2f874ab7`) passes: 22 dispatchers, 80 implementation modules, 10
+    whole-file modules and 36 other changed sources. Its 93 compiler probes
+    behave as expected through every dispatcher and whole-file module, and
+    the unbound control stops with its message. The check now also
+    requires each generic specific to forward every dummy, in order, and to
+    declare a frozen argument list; before, two arguments of one type
+    swapped in a generic forwarder would have passed it and the compiler.
+    MOD12's eleven generics pass the new check. Ten planted changes are all
+    reported, and nothing else: an implementation statement, a
+    dispatcher's argument order, a generic specific's argument order and
+    its declaration, a binder target, a caller statement, a foreign import,
+    a whole-file wrapper's argument order, a MOD14 body and a manifest
+    line. `--task MOD12`, `--task SP11` and `--task SP08` (now checked as
+    committed, `--candidate 2f874ab7`) still pass.
+  - ESIN's ENTRY group shares its keyword `TABLE`, which ESKEY reads, and
+    ESNOAU clears ESHAP's automatic-tally, ingrowth and sprouting flags. A
+    disposable driver retrieved all 29 keywords and ran ESNOAU through the
+    dispatcher, the legacy wrapper and the frozen sources in IE and BM; all
+    three agree, and a planted ESNOAU change is reported. The ESINIT and
+    ESSPRT groups share no state between entries.
+  - The 15 inventory tests pass. The collision report falls from 52 to 23
+    names, none of them SP09's, and `--entries` reports the 7 moved groups
+    as `SP09 + MOD14 (establishment)`. The bug 77 test follows the deferred
+    DBSSPRT calls into the ESUCKR modules.
+  - Every build compiles every binding, with no argument-mismatch warning.
+  - All 24 libraries keep every symbol they exported at `2f874ab7`, with
+    its kind, except the generic names each linked (all twelve in AK, CI,
+    EM, IE and KT; ESPREP, ESSPRT, ESSUBH and ESTIME in the others), and
+    add 114–122 module procedure symbols each.
+  - Make (IE): a no-op rebuild compiles nothing; an implementation-only
+    edit to ESTAB_ESTB_MOD recompiles only it; an interface edit to
+    ESGENT_MOD recompiles the module and exactly its three IE importers
+    (its `_ext.f90` file, the binder and ESTAB_ESTB_MOD). Make reports no
+    circular module dependency except DBSTABLES_MOD's, which predates this
+    task.
+  - CMake 4.4.3 (MOD09's Darwin flags) builds IE, and its program
+    reproduces all 56 generated IE outputs of the Make program.
+  - Also passing: `check_module_moves.py`, `check_istfnb_pilot.py`
+    (25/25), `check_rng_callbacks.py`, `check_build_support.py`,
+    `check_nvel_parsing.py`, `check_nvel_repairs.py`,
+    `check_canadian_repairs.py` (18/18 with its decks),
+    `check_focused_bugs.py`, `check_db_transactions.py`, `check_stkval.py`,
+    `check_poison_storage.py`, `check_cwd_reuse.py`,
+    `check_snag_volumes.py`, `check_api_boundary.py` (IE; BC and ON
+    species), the memory-table client, `test_corrected_reference.py` and
+    `test_suite_status.py`. `git diff --check` reports only the CRLF line
+    endings of the 16 test makefiles' new lines, as in SP08.
+
+  Coverage limits: no `intent` was added, so argument mutation is not
+  checked. With the new decks, measured coverage calls all 49
+  single-variant establishment implementations in their variants, and every
+  shared one in at least one variant except ASSPTN_VESTB (aspen sprouting
+  in the full model), which no deck reaches. Shared implementations are not
+  reached in every variant that binds them. Sprouting (ESUCKR and ESSPRT's
+  group) runs in IE among the full-model variants and in BC, CR, CS, LS,
+  NE, ON, SN, SO, TT and UT among the others: the other standard stands are
+  all conifers. ESCPRS's compression runs only in BC, IE, ON and TT, and
+  ESMSGS and ESPRIN only in the variants with a new deck. ON plants
+  nothing, so it never calls ESGENT_STRP, ESPREP_STRP or ESSUBH_STRP (the
+  last shared only with BC).
+  No result is inferred from another variant. Windows and Linux were not
+  run (MOD06a).
+
 - [ ] **MOD14 — Migrate the remaining extension procedure families.**
   Depends on their supporting MOD08–MOD12 batches. Covers shared extension
   code not already handled with SP08, SP09 or SP11, such as sprouting and the
-  ORGANON adapters. SP11 + MOD14 and SP08 + MOD14 already moved all fire,
-  fuels and stubbed-extension code; the stub-only extensions (EXBM, EXBGC,
-  EXBRUS, EXBUDL, EXDFB, EXDFTM, EXMPB) and newmist's DMBLKD BLOCK DATA
-  remain. Split callers and callees to avoid
+  ORGANON adapters. SP11 + MOD14, SP08 + MOD14 and SP09 + MOD14 already
+  moved all fire, fuels, stubbed-extension and establishment code, sprouting
+  included; the stub-only extensions (EXBM, EXBGC, EXBRUS, EXBUDL, EXDFB,
+  EXDFTM, EXMPB) and newmist's DMBLKD BLOCK DATA remain. Split callers and callees to avoid
   cycles with core orchestration. Acceptance: each in-scope family has checked
   internal calls, relevant enabled/disabled paths are exercised and all
   variant selections remain represented in the manifests.

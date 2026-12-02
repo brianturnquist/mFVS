@@ -1,5 +1,5 @@
 
-all : nct01 nct02 ffe
+all : nct01 nct02 ffe NCRegen
 
 nct01 : 
 	@echo Test nct01, basic functionality 
@@ -28,6 +28,12 @@ ffe :
 	-diff -w ffe.tmp ffe.tmp.save
 	rm ffe.tmp ffe.tmp.save
 	@echo Test ffe ended
+
+NCRegen :
+	@echo "Test NCRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f NCRegen.out NCRegen.sum
+	-../../bin/FVSnc --keywordfile=NCRegen.key
+	@echo "Test NCRegen ended"
 
 clean : 
 	rm -rfv nct.stop nct01.out nct01.sng nct01.sum FVS_Data.db FVSOut.db

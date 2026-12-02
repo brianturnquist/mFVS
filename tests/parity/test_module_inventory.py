@@ -298,14 +298,22 @@ class ModuleInventoryChecks(unittest.TestCase):
                         if not re.search(module_of[name] + r", ONLY:.*\b" + name + r"\b", uses)]
             self.assertEqual(set(unit["external"]) & set(module_of), set(), unit["id"])
         deferred = sorted((source.split(":")[0], name) for source, name in missing)
-        self.assertEqual(deferred, sorted(DEFERRED), missing)
+        # SP09 + MOD14 moved the two U.S. ESUCKR copies, and with them their
+        # deferred DBSSPRT calls (bug 77), into ESUCKR_ESTB_MOD and ESUCKR_STRP_MOD.
+        moved = {"estb/esuckr.f90": "estb/esuckr_estb_mod.f90", "strp/esuckr.f90": "strp/esuckr_strp_mod.f90"}
+        if not (ROOT / "estb/esuckr.f90").exists():
+            expected = sorted((moved.get(path, path), name) for path, name in DEFERRED)
+        else:
+            expected = sorted(DEFERRED)
+        self.assertEqual(deferred, expected, missing)
 
     def test_equation_families_are_dispatched_and_imported(self) -> None:
-        # MOD12 + SP10 (equations), SP11 + MOD14 (fire) and SP08 + MOD14
-        # (stubbed extensions): every dispatched name is defined once, by its
-        # dispatcher (an external wrapper, or a generic with no external), so it
-        # is no longer a collision family; the SP10, SP11 and SP08 families left
-        # are each task's deferred ones. Every
+        # MOD12 + SP10 (equations), SP11 + MOD14 (fire), SP08 + MOD14
+        # (stubbed extensions) and SP09 + MOD14 (establishment): every
+        # dispatched name is defined once, by its dispatcher (an external
+        # wrapper, or a generic with no external), so it is no longer a
+        # collision family; the SP10, SP11, SP08 and SP09 families left are
+        # each task's deferred ones. Every
         # caller of a dispatched name, or of a procedure MOD12f or MOD14 moved
         # into a module, imports it, except the reviewed DEFERRED and
         # LEFT_EXTERNAL calls.

@@ -1,0 +1,216 @@
+!==========================================!
+!   Compute advance regeneration heights   !
+!==========================================!
+! IE $Id$
+! IE implementation of ESADVH (SP09 + MOD14), renamed ESADVH_IE. The IE
+! BINDIMPL routine binds it to the dispatcher in dispatch/esadvh_mod.f90 when
+! the program is loaded; callers use the dispatcher. The bodies are unchanged.
+module ESADVH_IE_MOD
+  implicit none
+  private
+  public :: ESADVH_IE
+
+contains
+
+  subroutine ESADVH_IE (EMSQR,I,HHT,DELAY,ELEV,DILATE,IHTSER,&
+       &GENTIM,TRAGE)
+    use ESFIXH_MOD, only: ESFIXH
+    implicit none
+
+    ! Common blocks
+    include 'PRGPRM.f90'
+    include 'ESCOMN.f90'
+    include 'ESCOM2.f90'
+
+    !     CALCULATES HEIGHTS OF ADVANCE TREES FOR REGENERATION MODEL
+
+    ! Variables
+    real    :: THAB(5,MAXSP),TPRE(4,MAXSP),TPHY(5,MAXSP)
+    real    :: TRAGE,GENTIM,DILATE,ELEV,DELAY,HHT,EMSQR
+    real    :: AGE,AGELN,BNORM,PN
+    integer :: IHTSER,I,ITIME,N
+
+    !     CONSTANTS FOR ADVANCE HEIGHTS BY HABITAT TYPE GROUP
+    !     HAB.TYPE--> WET DFIR  DRY DFIR  GRANDFIR  WRC/WH   SAF
+
+    data THAB(:,1:MAXSP_NATIVE)/ 5*0.0,&
+         &5*0.0,&
+         &-0.00683,  0.12521, 0.16327,  0.26886,   0.0,&
+         &0.0,      0.0,    0.20183,  0.31082,   0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &60*0.0/
+
+    !     CONSTANTS FOR ADVANCE HEIGHTS BY SITE PREP
+    !     SITE PREP--> NONE      MECH      BURN      ROAD
+
+    data TPRE(:,1:MAXSP_NATIVE)/ 4*0.0,&
+         &4*0.0,&
+         &4*0.0,&
+         &4*0.0,&
+         &0.0,   -0.10356, -1.23036, -0.40522,&
+         &4*0.0,&
+         &4*0.0,&
+         &4*0.0,&
+         &0.0,  -0.20770, -0.12903,  0.18322,&
+         &4*0.0,&
+         &0.0,  -0.10356, -1.23036, -0.40522,&
+         &4*0.0,&
+         &4*0.0,&
+         &0.0,  -0.20770, -0.12903,  0.18322,&
+         &32*0.0,&
+         &0.0,  -0.10356, -1.23036, -0.40522/
+
+    !     CONSTANTS FOR ADVANCE HEIGHTS BY PHYSIOGRAPHIC POSITION
+    !     PHY.POS--> BOTTOM   LOWER     MID      UPPER   RIDGE
+
+    data TPHY(:,1:MAXSP_NATIVE)/ 5*0.0,&
+         &5*0.0,&
+         &0.04770, 0.41224, 0.25028, 0.23537,  0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &0.32413, 0.39404, 0.25123, 0.23419,  0.0,&
+         &-0.28223,-0.99702,-0.47684,-0.20872,  0.0,&
+         &5*0.0,&
+         &5*0.0,&
+         &-0.18689, 0.27119, 0.70375, 0.65555,  0.0 ,&
+         &5*0.0,&
+         &60*0.0/
+    N = INT(DELAY+0.5)
+    if (N.gt.2) N = 1
+    DELAY = FLOAT(N)
+    TRAGE = 3.0-DELAY
+    AGE = 3.0-DELAY-GENTIM
+    if (AGE.lt.1.0) AGE = 1.0
+    AGELN = ALOG(AGE)
+    ITIME = INT(TIME+0.5)
+    BNORM = BNORML(ITIME)
+    go to (10,20,30,40,50,60,70,80,90,100,110,&
+         &120,130,140,130,130,130,130,130,130,130,130,230),I
+
+    !     HEIGHT OF TALLEST ADV. WWP. 6JAN88 CARLSON
+
+    10 continue
+    PN = 0.05585 +0.84765*AGELN -0.003824*BAA -0.02835*ELEV&
+         &-0.79565*XCOS +0.39278*XSIN -0.68673*SLO
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.51878)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. WESTERN LARCH.
+
+    20 continue
+    PN = -1.80559 +1.24136*AGELN
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.54325)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. D-FIR. 8JAN88 CARLSON
+
+    30 continue
+    PN = -1.15433 +1.09480*AGELN +TPHY(IPHY,3) +THAB(IHTSER,3)&
+         &-0.04804*ELEV +0.0004225*ELEV*ELEV
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.63678)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. GRAND FIR. 6JAN88 CARLSON
+
+    40 continue
+    PN = -1.96040 +1.02403*AGELN -0.00233*BAA +THAB(IHTSER,3)&
+         &+0.04315*XCOS +0.13456*XSIN -0.21468*SLO&
+         &-0.05224*BWB4 -0.01898*BWAF
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.61195)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. W HEMLOCK. 7JAN88 CARLSON
+
+    50 continue
+    PN = -0.43269 +0.77433*AGELN -0.00378*BAA +TPRE(IPREP,5)
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.54794)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. WRC. 7JAN88 CARLSON
+
+    60 continue
+    PN = 2.11552 +0.71766*AGELN +TPHY(IPHY,6) -0.17259*ELEV&
+         &+0.12506*XCOS +0.63747*XSIN -0.35258*SLO +0.0022033*ELEV*ELEV
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.62044)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. LPP. 7JAN88 CARLSON
+
+    70 continue
+    PN = -0.59267 +0.88997*AGELN +TPHY(IPHY,7) +0.79158*XCOS&
+         &+0.49060*XSIN +0.49071*SLO
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.68842)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. E. SPRUCE. 7JAN88 CARLSON
+
+    80 continue
+    PN = -2.19638 +1.12147*AGELN -0.002270*BAA
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.59475)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. SAF.  6JAN88 CARLSON
+
+    90 continue
+    PN = -1.69509 +0.87242*AGELN -0.001107*BAA +TPRE(IPREP,9)&
+         &-0.06402*BWB4 +0.02299*BWAF -0.01189*XCOS +0.15379*XSIN&
+         &+0.44637*SLO
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.59957)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. PONDEROSA PINE.  7JAN88 CARLSON
+
+    100 continue
+    PN = -6.33095 +0.79936*AGELN +TPHY(IPHY,10) +0.06347*BWAF&
+         &+0.19305*ELEV -0.0020058*ELEV*ELEV
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.53813)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADV. M HEMLOCK (USES WH EQUATION).
+
+    110 continue
+    PN = -0.43269 +0.77433*AGELN -0.00378*BAA +TPRE(IPREP,11)
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.54794)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADVANCED WHITEBARK PINE (USE WL)
+
+    120 continue
+    PN = -1.80559 +1.24136*AGELN
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.54325)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADVANCED LIMBER PINE, PINYON, JUNIPER, PACIFIC
+    !     YEW, ASPEN, COTTONWOOD, MOUNTAIN MAPLE, PAPER BIRCH AND OTHER
+    !     HARDWOODS: FIXED VALUES SHARED WITH ESSUBH (SEE ESFIXH).
+
+    130 continue
+    call ESFIXH (I,PN,HHT)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADVANCED SUBALPINE LARCH (USE SAF)
+
+    140 continue
+    PN = -1.69509 +0.87242*AGELN -0.001107*BAA +TPRE(IPREP,9)&
+         &-0.06402*BWB4 +0.02299*BWAF -0.01189*XCOS +0.15379*XSIN&
+         &+0.44637*SLO
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.59957)
+    go to 300
+
+    !     HEIGHT OF TALLEST ADVANCED OTHER SOFTWOODS (USE MH)
+
+    230 continue
+    PN = -0.43269 +0.77433*AGELN -0.00378*BAA +TPRE(IPREP,11)
+    HHT = EXP(PN +EMSQR*DILATE*BNORM*0.54794)
+
+    300 continue
+    return
+  end subroutine ESADVH_IE
+
+end module ESADVH_IE_MOD

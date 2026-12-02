@@ -1,5 +1,5 @@
 
-all : cat01 cat02 CAExtStubs
+all : cat01 cat02 CAExtStubs CARegen
 
 cat01 : 
 	@echo Test cat01, basic functionality 
@@ -25,6 +25,12 @@ CAExtStubs :
 	rm -f CAExtStubs.db CAExtStubs.out CAExtStubs.sum
 	-../../bin/FVSca --keywordfile=CAExtStubs.key
 	@echo "Test CAExtStubs ended"
+
+CARegen :
+	@echo "Test CARegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f CARegen.out CARegen.sum
+	-../../bin/FVSca --keywordfile=CARegen.key
+	@echo "Test CARegen ended"
 
 clean : 
 	rm -rfv cat.stop cat01.out cat01.sng cat01.sum FVS_Data.db FVSOut.db

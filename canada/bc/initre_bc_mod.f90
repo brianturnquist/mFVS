@@ -47,6 +47,9 @@ contains
     use EXFERT_MOD, only: FFIN
     use EXRD_MOD, only: RDINIT, RDATV, RDESIN, RDIN
     use EXMIST_MOD, only: MISIN0, MISINT, MISIN
+    use ESINIT_MOD, only: ESINIT, ESEZCR
+    use ESPLT2_MOD, only: ESPLT2
+    use ESIN_MOD, only: ESIN, ESNOAU
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)

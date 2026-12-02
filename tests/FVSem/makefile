@@ -1,5 +1,5 @@
 
-all : emt01 emt02
+all : emt01 emt02 EMRegen
 
 emt01 : 
 	@echo Test emt01, basic functionality 
@@ -19,6 +19,12 @@ emt02 :
 	-diff -w emt01.tmp emt01.tmp.save
 	rm emt01.tmp emt01.tmp.save
 	@echo Test emt02 ended
+
+EMRegen :
+	@echo "Test EMRegen (SP09 + MOD14: full establishment model, tallies and sprouting)"
+	rm -f EMRegen.out EMRegen.sum
+	-../../bin/FVSem --keywordfile=EMRegen.key
+	@echo "Test EMRegen ended"
 
 clean : 
 	rm -rfv emt.stop emt01.out emt01.sng emt01.sum FVS_Data.db FVSOut.db

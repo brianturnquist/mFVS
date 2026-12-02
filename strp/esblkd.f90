@@ -2,17 +2,12 @@
 !   strp : esblkd   !
 !===================!
 ! STRP $Id$
-subroutine ESBLKD_STRP
-  !  FORMERLY BLOCK DATA ESBLKD (SP07): ITS DATA STATEMENTS ARE NOW
-  !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+! External compatibility wrapper for ESBLKD_STRP_MOD's ESBLKD_STRP (SP09 +
+! MOD14). It keeps the legacy external symbol and argument types for any caller
+! not using the module.
+subroutine ESBLKD_STRP()
+  use ESBLKD_STRP_MOD, only: ESBLKD_STRP_CHECKED => ESBLKD_STRP
   implicit none
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'ESRNCM.f90'
-  include 'ESHAP.f90'
-
-  JOREGT = 17
-  ESS0 = 55329D0
-  ESSS = 55329.0
+  call ESBLKD_STRP_CHECKED()
+  return
 end subroutine ESBLKD_STRP

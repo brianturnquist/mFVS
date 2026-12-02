@@ -2,91 +2,16 @@
 !   estb : esplt1   !
 !===================!
 ! ESTB $Id$
-subroutine ESPLT1 (ITREI,IMC1,NPNVRS,IPVARS)
-  use VARCFG_MOD, only: CFG_MAXPLT
+! External compatibility wrapper for ESPLT1_MOD's ESPLT1 (SP09 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+subroutine ESPLT1(ITREI,IMC1,NPNVRS,IPVARS)
+  use ESPLT1_MOD, only: ESPLT1_CHECKED => ESPLT1
   implicit none
-
-  !     CALLED BY INTREE TO PASS PLOT SPECIFIC VARIABLES TO THE
-  !     ESTABLISHMENT MODEL.
-
-  !     ITREI = PLOT IDENTIFICATION.
-  !     IMC1  = MANAGEMENT CODE, 8=NONSTOCKABLE.
-  !     NPNVRS= THE NUMBER OF PLOT SITE VARIABLES PASSED.
-  !     IPVARS= A VECTOR OF PLOT SPECIFIC SITE ATTRIBUTES.
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'ESHAP.f90'
-  include 'ESHAP2.f90'
-
-  ! Variables
-  integer :: IMC1,ITREI,NPNVRS,IPVARS(NPNVRS),NSID(MAXPLT),NSTK,I
-  integer :: IRTNCD
-
-  !     WARNING: ESB1 AND SUMPRB ARE BOTH MEMBERS OF /ESHAP2/ ... THEY
-  !              ARE BEING USED TO PASS DATA FROM ESPLT1 TO ESPLT2.
-
-  equivalence (NSID,ESB1),(NSTK,SUMPRB)
-
-  !     IF PLOT DATA ALREADY READ USING PLOTINFO OPTION, THEN:
-  !     BRANCH TO CHECK THE STOCKABILITY STATUS OF THIS PLOT.
-
-  if (IPINFO.eq.1) goto 20
-
-  !     ELSE: SAVE THE PLOT STOCKABILITY.
-
-  NPTIDS = NPTIDS+1
-
-  !     IF TOO MANY POINTS, ERROR.
-
-  if (NPTIDS.gt.CFG_MAXPLT) call ERRGRO(.false.,13)
-  call fvsGetRtnCode(IRTNCD)
-  if (IRTNCD.ne.0) return
-
-  !     SAVE THE PLOT IDENTIFICATION.
-
-  IPTIDS(NPTIDS) = ITREI
-
-  !     IF THIS IS A NON-STOCKABLE PLOT, THEN INDICATE BY SETTING THE SITE
-  !     PREP CODE EQUAL -1.
-
-  IPPREP(NPTIDS) = 0
-  if (IMC1.ne.8) goto 10
-  IPPREP(NPTIDS) = -1
+  integer :: ITREI
+  integer :: IMC1
+  integer :: NPNVRS
+  integer :: IPVARS(NPNVRS)
+  call ESPLT1_CHECKED(ITREI,IMC1,NPNVRS,IPVARS)
   return
-  10 continue
-
-  !     IF PLOT VARIABLES ARE NOT BEING PASSED, THEN: RETURN.
-
-  if (NPNVRS.le.1) return
-  IPINFO = 2
-  PSLO(NPTIDS) = FLOAT(IPVARS(1))
-  PASP(NPTIDS) = FLOAT(IPVARS(2))
-  IPHAB(NPTIDS) = IPVARS(3)
-  IPHYS(NPTIDS) = IPVARS(4)
-  IPPREP(NPTIDS) = IPVARS(5)
-  return
-  20 continue
-
-  !     THE SITE DATA HAS BEEN READ USING PLOTINFO.  CHECK THE
-  !     STOCKABILITY OF THIS PLOT.
-
-  if (IMC1.ne.8) return
-
-  !     PLOT IS NONSTOCKABLE, FIND THE PLOT ID CODE AND CHANGE THE
-  !     SITE PREP CODE TO -1 INDICATING THAT THE POINT IS NONSTOCKABLE.
-
-  do I = 1,NPTIDS
-     if (IPTIDS(I).ne.ITREI) goto 30
-     IPPREP(I) = -1
-     return
-     30 continue
-  end do
-
-  !     IF YOU CAN'T FIND THE PLOT ID, THEN: SAVE IT IN A LIST OF
-  !     NONSTOCKABLE IDS.
-
-  NSTK = NSTK+1
-  NSID(NSTK) = ITREI
-  return
-end
+end subroutine ESPLT1

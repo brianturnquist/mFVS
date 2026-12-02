@@ -20,6 +20,7 @@ contains
     use FNDKEY_MOD, only: FNDKEY
     use UPCASE_MOD, only: UPCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use ESIN_MOD, only: ESNOAU
     implicit none
 
     !     CLIMATE EXTENSION

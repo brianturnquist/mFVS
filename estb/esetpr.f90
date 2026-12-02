@@ -2,94 +2,22 @@
 !   estb : esetpr   !
 !===================!
 ! ESTB $Id$
-subroutine ESETPR (METH,ZMECH,ZBURN,PNONE,PMECH,PBURN,IALN,&
-     &IDSDAT,KDT,IP)
+! External compatibility wrapper for ESETPR_MOD's ESETPR (SP09 + MOD14). It
+! keeps the legacy external symbol and argument types for any caller not using
+! the module.
+subroutine ESETPR(METH,ZMECH,ZBURN,PNONE,PMECH,PBURN,IALN,IDSDAT,KDT,IP)
+  use ESETPR_MOD, only: ESETPR_CHECKED => ESETPR
   implicit none
-
-  !     SET SITE PREPARATION FOR THE REGENERATION MODEL.
-
-  ! Variables
-  real    :: PRMS(3)
+  integer :: METH
+  real :: ZMECH
+  real :: ZBURN
+  real :: PNONE
+  real :: PMECH
+  real :: PBURN
   integer :: IALN(3)
-  integer :: IP,KDT,IDSDAT,METH,I,KODE,NPRMS,IDT
-  real    :: PBURN,PMECH,PNONE,ZBURN,ZMECH
-  METH = 0
-  ZMECH = 0.0
-  ZBURN = 0.0
-  PNONE = 0.0
-  PMECH = 0.0
-  PBURN = 0.0
-  do I = 1,3
-     IALN(I) = 0
-     10 continue
-  end do
-
-  !     PROCESS BURNPREP
-
-  I = 0
-  80 continue
-  I = I+1
-  call OPGET2(491,IDT,IDSDAT,KDT,I,3,NPRMS,PRMS,KODE)
-  if (KODE.gt.0) goto 90
-  IP = 0
-  ZBURN = FLOAT(IDT)
-  if (NPRMS.gt.0) goto 85
-  METH = 3
-  call OPDON2(491,IDT,IDSDAT,KDT,I,KODE)
+  integer :: IDSDAT
+  integer :: KDT
+  integer :: IP
+  call ESETPR_CHECKED(METH,ZMECH,ZBURN,PNONE,PMECH,PBURN,IALN,IDSDAT,KDT,IP)
   return
-  85 continue
-  PBURN = PRMS(1)/100.
-  IALN(3) = 1
-  goto 80
-  90 continue
-  I = I-1
-  if (I.eq.0) goto 110
-
-  !     FLAG THE LAST BURNPREP ACCOMPLISHED.
-
-  call OPDON2(491,IDT,IDSDAT,KDT,I,KODE)
-  100 continue
-
-  !     FLAG THE REST OF THE BURNPREPS AS CANCELLED.
-
-  I = I-1
-  if (I.le.0) goto 110
-  call OPDON2(491,-1,IDSDAT,KDT,I,KODE)
-  goto 100
-  110 continue
-
-  !     PROCESS MECHPREP
-
-  I = 0
-  120 continue
-  I = I+1
-  call OPGET2(493,IDT,IDSDAT,KDT,I,3,NPRMS,PRMS,KODE)
-  if (KODE.gt.0) goto 130
-  IP = 0
-  ZMECH = FLOAT(IDT)
-  if (NPRMS.gt.0) goto 125
-  METH = 2
-  call OPDON2(493,IDT,IDSDAT,KDT,I,KODE)
-  goto 130
-  125 continue
-  PMECH = PRMS(1)/100.
-  IALN(2) = 1
-  goto 120
-  130 continue
-  I = I-1
-  if (I.eq.0) goto 150
-
-  !     FLAG THE LAST MECHPREP ACCOMPLISHED.
-
-  call OPDON2(493,IDT,IDSDAT,KDT,I,KODE)
-  140 continue
-
-  !     FLAG THE REST OF THE MECHPREPS AS CANCELLED.
-
-  I = I-1
-  if (I.le.0) goto 150
-  call OPDON2(493,-1,IDSDAT,KDT,I,KODE)
-  goto 140
-  150 continue
-  return
-end
+end subroutine ESETPR

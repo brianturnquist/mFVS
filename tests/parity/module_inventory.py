@@ -922,6 +922,11 @@ FAMILY_OWNERS = {"MOD09:API": "MOD09", "MOD10:helpers": "MOD10", "MOD11:database
 FAMILY_OWNERS.update({f"MOD14:{family}": "SP08 + MOD14 (stubbed extensions)"
                       for family in ("clim", "covr", "econ", "mistoe", "newmist", "organon", "rd")})
 SP08_STUB_MODULE = re.compile(r"(base|fire/base)/ex\w+_stub_mod\.f90$")
+# SP09 + MOD14 moved the establishment code: estb/strp (and vestb/vstrp) and
+# the per-variant copies, whose modules sit in variant directories
+# (ci/esinit_ci_mod.f90).
+FAMILY_OWNERS.update({f"MOD14:{family}": "SP09 + MOD14 (establishment)" for family in ("estb", "strp")})
+SP09_VARIANT_MODULE = re.compile(r"^[a-z]{2}/es\w+_mod\.f90$")
 # Reviewed groups whose lexical flags are explained by a recorded decision.
 # Keys are "source:NAME" of the group's host procedure. A blocked group keeps
 # its ENTRY form and is migrated only after the named bug is repaired.
@@ -1070,6 +1075,8 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
             owner = "MOD14 (stub-only extensions)"
         elif SP08_STUB_MODULE.match(unit["source"]):
             owner = "SP08 + MOD14 (stubbed extensions)"
+        elif SP09_VARIANT_MODULE.match(unit["source"]):
+            owner = "SP09 + MOD14 (establishment)"
         else:
             owner = FAMILY_OWNERS.get(unit["family"], "MOD14")
         segments = entry_segments(unit)

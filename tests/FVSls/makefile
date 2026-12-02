@@ -1,5 +1,5 @@
 
-all : lst01 lst02
+all : lst01 lst02 LSRegen
 
 lst01 : 
 	@echo Test lst01, basic functionality 
@@ -20,6 +20,12 @@ lst02 :
 	-diff -w lst01.tmp lst01.tmp.save
 	rm lst01.tmp lst01.tmp.save
 	@echo Test lst02 ended
+
+LSRegen :
+	@echo "Test LSRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f LSRegen.out LSRegen.sum
+	-../../bin/FVSls --keywordfile=LSRegen.key
+	@echo "Test LSRegen ended"
 
 clean : 
 	rm -rfv lst.stop lst01.out lst01.sng lst01.sum FVS_Data.db FVSOut.db

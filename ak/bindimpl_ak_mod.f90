@@ -3,11 +3,12 @@
 !==========================!
 ! AK $Id$
 ! Binds the AK implementations of the dispatched equation families (MOD12 +
-! SP10), fire families (SP11 + MOD14) and extensions (SP08 + MOD14, the real
-! routines or their stubs) to their dispatchers in dispatch/. BLKINIT calls
-! BINDIMPL_AK first, when the program or library is loaded, so every dispatcher
-! is bound before any model routine runs. Each binding is checked: the
-! implementation must have the interface the dispatcher declares.
+! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
+! routines or their stubs) and establishment families (SP09 + MOD14) to their
+! dispatchers in dispatch/. BLKINIT calls BINDIMPL_AK first, when the program
+! or library is loaded, so every dispatcher is bound before any model routine
+! runs. Each binding is checked: the implementation must have the interface the
+! dispatcher declares.
 module BINDIMPL_AK_MOD
   implicit none
   private
@@ -31,6 +32,27 @@ contains
     use DISPLY_MOD, only: DISPLY_BIND
     use DUBSCR_MOD, only: DUBSCR_ARGS6_BIND
     use DUNN_MOD, only: DUNN_BIND
+    use ESADVH_MOD, only: ESADVH_ARGS7_BIND
+    use ESDLAY_MOD, only: ESDLAY_BIND
+    use ESGENT_MOD, only: ESGENT_BIND
+    use ESINIT_MOD, only: ESEZCR_BIND, ESINIT_BIND
+    use ESIN_MOD, only: ESIN_BIND, ESKEY_BIND, ESNOAU_BIND
+    use ESMSGS_MOD, only: ESMSGS_BIND
+    use ESNSPE_MOD, only: ESNSPE_ARGS5_AK_BIND
+    use ESNUTR_MOD, only: ESNUTR_BIND
+    use ESOUT_MOD, only: ESOUT_BIND
+    use ESPADV_MOD, only: ESPADV_ARGS1_BIND
+    use ESPREP_MOD, only: ESPREP_ARGS3_BIND
+    use ESPSUB_MOD, only: ESPSUB_ARGS1_BIND
+    use ESPXCS_MOD, only: ESPXCS_ARGS1_BIND
+    use ESSPRT_MOD, only: ASSPTN_BIND, ESASID_BIND, ESSPRT_ARGS5_BIND, NSPREC_BIND, SPRTHT_BIND
+    use ESSUBH_MOD, only: ESSUBH_ARGS7_BIND
+    use ESTAB_MOD, only: ESTAB_BIND
+    use ESTIME_MOD, only: ESTIME_ARGS0_BIND
+    use ESTOCK_MOD, only: ESTOCK_ARGS6_BIND
+    use ESTPP_MOD, only: ESTPP_ARGS5_BIND
+    use ESUCKR_MOD, only: ESUCKR_BIND
+    use ESXCSH_MOD, only: ESXCSH_ARGS5_BIND
     use EXCFIM_MOD, only: FMCANC_BIND, FMCFIM_BIND
     use EXCLIM_MOD, only: CLACTV_BIND, CLAUESTB_BIND, CLGET_BIND, CLGMULT_BIND, CLINIT_BIND
     use EXCLIM_MOD, only: CLIN_BIND, CLKEY_BIND, CLMAXDEN_BIND, CLMORTS_BIND, CLPUT_BIND
@@ -113,6 +135,27 @@ contains
     use ECSETP_ECON_MOD, only: ECSETP_ECON
     use ECSTATUS_ECON_MOD, only: ECSTATUS_ECON, GETISPRETENDACTIVE_ECON
     use ECVOL_ECON_MOD, only: ECVOL_ECON
+    use ESADVH_AK_MOD, only: ESADVH_AK
+    use ESDLAY_AK_MOD, only: ESDLAY_AK
+    use ESGENT_AK_MOD, only: ESGENT_AK
+    use ESINIT_ESTB_MOD, only: ESEZCR_ESTB, ESINIT_ESTB
+    use ESIN_ESTB_MOD, only: ESIN_ESTB, ESKEY_ESTB, ESNOAU_ESTB
+    use ESMSGS_ESTB_MOD, only: ESMSGS_ESTB
+    use ESNSPE_AK_MOD, only: ESNSPE_AK
+    use ESNUTR_ESTB_MOD, only: ESNUTR_ESTB
+    use ESOUT_ESTB_MOD, only: ESOUT_ESTB
+    use ESPADV_AK_MOD, only: ESPADV_AK
+    use ESPREP_AK_MOD, only: ESPREP_AK
+    use ESPSUB_AK_MOD, only: ESPSUB_AK
+    use ESPXCS_AK_MOD, only: ESPXCS_AK
+    use ESSPRT_VESTB_MOD, only: ASSPTN_VESTB, ESASID_VESTB, ESSPRT_VESTB, NSPREC_VESTB, SPRTHT_VESTB
+    use ESSUBH_AK_MOD, only: ESSUBH_AK
+    use ESTAB_AK_MOD, only: ESTAB_AK
+    use ESTIME_AK_MOD, only: ESTIME_AK
+    use ESTOCK_AK_MOD, only: ESTOCK_AK
+    use ESTPP_AK_MOD, only: ESTPP_AK
+    use ESUCKR_ESTB_MOD, only: ESUCKR_ESTB
+    use ESXCSH_AK_MOD, only: ESXCSH_AK
     use EXCFIM_STUB_MOD, only: FMCANC_STUB, FMCFIM_STUB
     use EXCLIM_STUB_MOD, only: CLACTV_STUB, CLAUESTB_STUB, CLGET_STUB, CLGMULT_STUB, CLINIT_STUB
     use EXCLIM_STUB_MOD, only: CLIN_STUB, CLKEY_STUB, CLMAXDEN_STUB, CLMORTS_STUB, CLPUT_STUB
@@ -193,6 +236,34 @@ contains
     call DISPLY_BIND(DISPLY_VBASE)
     call DUBSCR_ARGS6_BIND(DUBSCR_AK)
     call DUNN_BIND(DUNN_IE)
+    call ESADVH_ARGS7_BIND(ESADVH_AK)
+    call ESDLAY_BIND(ESDLAY_AK)
+    call ESGENT_BIND(ESGENT_AK)
+    call ESEZCR_BIND(ESEZCR_ESTB)
+    call ESINIT_BIND(ESINIT_ESTB)
+    call ESIN_BIND(ESIN_ESTB)
+    call ESKEY_BIND(ESKEY_ESTB)
+    call ESNOAU_BIND(ESNOAU_ESTB)
+    call ESMSGS_BIND(ESMSGS_ESTB)
+    call ESNSPE_ARGS5_AK_BIND(ESNSPE_AK)
+    call ESNUTR_BIND(ESNUTR_ESTB)
+    call ESOUT_BIND(ESOUT_ESTB)
+    call ESPADV_ARGS1_BIND(ESPADV_AK)
+    call ESPREP_ARGS3_BIND(ESPREP_AK)
+    call ESPSUB_ARGS1_BIND(ESPSUB_AK)
+    call ESPXCS_ARGS1_BIND(ESPXCS_AK)
+    call ASSPTN_BIND(ASSPTN_VESTB)
+    call ESASID_BIND(ESASID_VESTB)
+    call ESSPRT_ARGS5_BIND(ESSPRT_VESTB)
+    call NSPREC_BIND(NSPREC_VESTB)
+    call SPRTHT_BIND(SPRTHT_VESTB)
+    call ESSUBH_ARGS7_BIND(ESSUBH_AK)
+    call ESTAB_BIND(ESTAB_AK)
+    call ESTIME_ARGS0_BIND(ESTIME_AK)
+    call ESTOCK_ARGS6_BIND(ESTOCK_AK)
+    call ESTPP_ARGS5_BIND(ESTPP_AK)
+    call ESUCKR_BIND(ESUCKR_ESTB)
+    call ESXCSH_ARGS5_BIND(ESXCSH_AK)
     call FMCANC_BIND(FMCANC_STUB)
     call FMCFIM_BIND(FMCFIM_STUB)
     call CLACTV_BIND(CLACTV_STUB)

@@ -1,5 +1,5 @@
 
-all : ect01 ect02
+all : ect01 ect02 ECRegen
 
 ect01 : 
 	@echo Test ect01, basic functionality 
@@ -19,6 +19,12 @@ ect02 :
 	-diff -w ect01.tmp ect01.tmp.save
 	rm ect01.tmp ect01.tmp.save
 	@echo Test ect02 ended
+
+ECRegen :
+	@echo "Test ECRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f ECRegen.out ECRegen.sum
+	-../../bin/FVSec --keywordfile=ECRegen.key
+	@echo "Test ECRegen ended"
 
 clean : 
 	rm -rfv ect.stop ect01.out ect01.sng ect01.sum FVS_Data.db FVSOut.db

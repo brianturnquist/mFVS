@@ -1,5 +1,5 @@
 
-all : pnt01 pnt02
+all : pnt01 pnt02 PNRegen
 
 pnt01 : 
 	@echo Test pnt01, basic functionality 
@@ -19,6 +19,12 @@ pnt02 :
 	-diff -w pnt01.tmp pnt01.tmp.save
 	rm pnt01.tmp pnt01.tmp.save
 	@echo Test pnt02 ended
+
+PNRegen :
+	@echo "Test PNRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f PNRegen.out PNRegen.sum
+	-../../bin/FVSpn --keywordfile=PNRegen.key
+	@echo "Test PNRegen ended"
 
 clean : 
 	rm -rfv pnt.stop pnt01.out pnt01.sng pnt01.sum FVS_Data.db FVSOut.db

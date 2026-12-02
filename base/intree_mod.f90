@@ -18,6 +18,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
     use SPCTRN_MOD, only: SPCTRN
     use EXRD_MOD, only: RDATV, RDTRES
+    use ESPLT1_MOD, only: ESPLT1
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,

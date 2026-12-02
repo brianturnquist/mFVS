@@ -15,6 +15,7 @@ contains
   subroutine FMKILL(ICALL)
     use FMSSEE_MOD, only: FMSSEE
     use FMSADD_MOD, only: FMSADD
+    use ESTUMP_MOD, only: ESTUMP
     implicit none
 
     !     SINGLE-STAND VERSION

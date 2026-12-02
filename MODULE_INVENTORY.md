@@ -353,7 +353,9 @@ After SP07 there are 207: the five BLOCK DATA families are gone, and
 below), and SP10's remaining 21 are the names it deferred. After SP11 +
 MOD14 there are 136: none of SP11's 21 fire names collides any more. After
 SP08 + MOD14 there are 52: none of SP08's 84 extension names collides any
-more. No name
+more. After SP09 + MOD14 there are 23: none of SP09's 29 establishment names
+collides any more (SP02 counted 30; ESBLKD stopped colliding when SP07 gave
+its two initializers the names ESBLKD_ESTB and ESBLKD_STRP). No name
 is defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since
@@ -418,7 +420,11 @@ implementations reachable only from callers of the matching variant, as
 ON's NATCRS already is through the bug 55 adapter. SP08 + MOD14 ended the
 stub mismatches by declaring each stub's arguments as the real routine does
 (bug 81); only BC's ECVOL call keeps the old list, on ECVOL's legacy
-external (bug 80).
+external (bug 80). SP09 + MOD14 made the twelve establishment mismatches
+generic interfaces, as MOD12b did for the equation families: each caller is
+an implementation of the matching variant, so each call resolves to its own
+argument list (ESNSPE's two five-argument lists are `ESNSPE_ARGS5` and
+`ESNSPE_ARGS5_AK`).
 
 ### MOD08: ENTRY groups and passed procedures
 
@@ -708,6 +714,50 @@ bound per variant (the user's choice, recorded in the plan);
 
 `module_inventory.py --entries` now reports the 19 moved extension groups as
 `SP08 + MOD14 (stubbed extensions)`.
+
+### SP09 + MOD14: establishment dispatchers and modules
+
+Added 1 December 2026. The establishment code follows the MOD12 + SP10
+layout, bound per variant; `check_equation_dispatch.py` (task `SP09`, the
+default) checks it against `2f874ab7`.
+
+- SP09a–c dispatch all 29 establishment names through 22 dispatchers, one
+  per file group: ESSPRT with its ENTRY points ESASID, NSPREC, ASSPTN and
+  SPRTHT; ESIN with ESNOAU and ESKEY; ESINIT with ESEZCR; and one each for
+  ESADVH, ESDLAY, ESFIXH, ESGENT, ESMSGS, ESNSPE, ESNUTR, ESOUT, ESPADV,
+  ESPREP, ESPSUB, ESPXCS, ESSUBH, ESTAB, ESTIME, ESTOCK, ESTPP, ESUCKR and
+  ESXCSH. The 80 implementation files became 80 modules with SP02's names:
+  `_ESTB` and `_STRP` for the two establishment models, `_VESTB` and
+  `_VSTRP` for ESSPRT's group, `_METRIC` for BC and ON's ESUCKR, `_VBASE`
+  for the CI/IE/KT ESDLAY, `_LS` for the CS/LS/NE ESTAB, and a variant tag
+  for a file one variant links (`estb/esadvh.f90`, linked only by KT, gives
+  `ESADVH_KT`).
+- Twelve names have different argument lists and are generic interfaces
+  with no legacy external symbol, as in MOD12b: ESADVH, ESNSPE, ESPADV,
+  ESPREP, ESPSUB, ESPXCS, ESTIME, ESTOCK, ESTPP and ESXCSH (AK against the
+  other full establishment variants), ESSPRT (`vestb` 5 arguments, `vstrp`
+  4) and ESSUBH (AK 7; CS, LS and NE 11; the others 9). ESNSPE's two
+  five-argument lists are `ESNSPE_ARGS5` (CI, EM, IE, KT) and
+  `ESNSPE_ARGS5_AK`. Each pair of specifics differs in its count of
+  logical, integer or real dummies, so every call resolves to one. MOD09's
+  API inventory lists no outside consumer of the twelve names.
+- MOD14h moved the 10 establishment files without a collision whole, by
+  MOD10's method: ESADDT, ESCPRS, ESETPR, ESFLTR, ESPLT1, ESPLT2, ESPRIN and
+  ESTUMP, and the former BLOCK DATA initializers ESBLKD_ESTB and
+  ESBLKD_STRP (SP07), which each variant's BLKINIT now imports.
+- The seven ENTRY groups (ESIN, ESINIT and ESSPRT in their copies) moved
+  intact. ESIN's group shares its keyword `TABLE`, which ESKEY reads, and
+  ESNOAU clears ESHAP's automatic-tally, ingrowth and sprouting flags; a
+  driver comparing every keyword and the flags through the dispatcher, the
+  legacy wrapper and the frozen sources matched in IE and BM.
+- The two U.S. ESUCKR copies keep their DBSSPRT calls on DBSSPRT's legacy
+  external (bug 77, deferred since MOD11g); the inventory test follows them
+  into `estb/esuckr_estb_mod.f90` and `strp/esuckr_strp_mod.f90`.
+- Not moved: `estb/esrann_mod.f90` and `estb/essize_mod.f90` were already
+  modules (MOD08a and earlier).
+
+`module_inventory.py --entries` now reports the 7 moved establishment groups
+as `SP09 + MOD14 (establishment)`.
 
 ## Target module layers and first pilot
 

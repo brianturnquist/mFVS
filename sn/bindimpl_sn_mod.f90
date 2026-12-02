@@ -3,11 +3,12 @@
 !==========================!
 ! SN $Id$
 ! Binds the SN implementations of the dispatched equation families (MOD12 +
-! SP10), fire families (SP11 + MOD14) and extensions (SP08 + MOD14, the real
-! routines or their stubs) to their dispatchers in dispatch/. BLKINIT calls
-! BINDIMPL_SN first, when the program or library is loaded, so every dispatcher
-! is bound before any model routine runs. Each binding is checked: the
-! implementation must have the interface the dispatcher declares.
+! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
+! routines or their stubs) and establishment families (SP09 + MOD14) to their
+! dispatchers in dispatch/. BLKINIT calls BINDIMPL_SN first, when the program
+! or library is loaded, so every dispatcher is bound before any model routine
+! runs. Each binding is checked: the implementation must have the interface the
+! dispatcher declares.
 module BINDIMPL_SN_MOD
   implicit none
   private
@@ -31,6 +32,18 @@ contains
     use DISPLY_MOD, only: DISPLY_BIND
     use DUBSCR_MOD, only: DUBSCR_ARGS2_BIND
     use DUNN_MOD, only: DUNN_BIND
+    use ESGENT_MOD, only: ESGENT_BIND
+    use ESINIT_MOD, only: ESEZCR_BIND, ESINIT_BIND
+    use ESIN_MOD, only: ESIN_BIND, ESKEY_BIND, ESNOAU_BIND
+    use ESMSGS_MOD, only: ESMSGS_BIND
+    use ESNUTR_MOD, only: ESNUTR_BIND
+    use ESOUT_MOD, only: ESOUT_BIND
+    use ESPREP_MOD, only: ESPREP_ARGS4_BIND
+    use ESSPRT_MOD, only: ASSPTN_BIND, ESASID_BIND, ESSPRT_ARGS4_BIND, NSPREC_BIND, SPRTHT_BIND
+    use ESSUBH_MOD, only: ESSUBH_ARGS9_BIND
+    use ESTAB_MOD, only: ESTAB_BIND
+    use ESTIME_MOD, only: ESTIME_ARGS2_BIND
+    use ESUCKR_MOD, only: ESUCKR_BIND
     use EXCFIM_MOD, only: FMCANC_BIND, FMCFIM_BIND
     use EXCLIM_MOD, only: CLACTV_BIND, CLAUESTB_BIND, CLGET_BIND, CLGMULT_BIND, CLINIT_BIND
     use EXCLIM_MOD, only: CLIN_BIND, CLKEY_BIND, CLMAXDEN_BIND, CLMORTS_BIND, CLPUT_BIND
@@ -105,6 +118,18 @@ contains
     use ECSETP_ECON_MOD, only: ECSETP_ECON
     use ECSTATUS_ECON_MOD, only: ECSTATUS_ECON, GETISPRETENDACTIVE_ECON
     use ECVOL_ECON_MOD, only: ECVOL_ECON
+    use ESGENT_STRP_MOD, only: ESGENT_STRP
+    use ESINIT_STRP_MOD, only: ESEZCR_STRP, ESINIT_STRP
+    use ESIN_STRP_MOD, only: ESIN_STRP, ESKEY_STRP, ESNOAU_STRP
+    use ESMSGS_STRP_MOD, only: ESMSGS_STRP
+    use ESNUTR_STRP_MOD, only: ESNUTR_STRP
+    use ESOUT_STRP_MOD, only: ESOUT_STRP
+    use ESPREP_STRP_MOD, only: ESPREP_STRP
+    use ESSPRT_VSTRP_MOD, only: ASSPTN_VSTRP, ESASID_VSTRP, ESSPRT_VSTRP, NSPREC_VSTRP, SPRTHT_VSTRP
+    use ESSUBH_SN_MOD, only: ESSUBH_SN
+    use ESTAB_STRP_MOD, only: ESTAB_STRP
+    use ESTIME_ESTB_MOD, only: ESTIME_ESTB
+    use ESUCKR_STRP_MOD, only: ESUCKR_STRP
     use EXCFIM_STUB_MOD, only: FMCANC_STUB, FMCFIM_STUB
     use EXCLIM_STUB_MOD, only: CLACTV_STUB, CLAUESTB_STUB, CLGET_STUB, CLGMULT_STUB, CLINIT_STUB
     use EXCLIM_STUB_MOD, only: CLIN_STUB, CLKEY_STUB, CLMAXDEN_STUB, CLMORTS_STUB, CLPUT_STUB
@@ -174,6 +199,25 @@ contains
     call DISPLY_BIND(DISPLY_VBASE)
     call DUBSCR_ARGS2_BIND(DUBSCR_SN)
     call DUNN_BIND(DUNN_IE)
+    call ESGENT_BIND(ESGENT_STRP)
+    call ESEZCR_BIND(ESEZCR_STRP)
+    call ESINIT_BIND(ESINIT_STRP)
+    call ESIN_BIND(ESIN_STRP)
+    call ESKEY_BIND(ESKEY_STRP)
+    call ESNOAU_BIND(ESNOAU_STRP)
+    call ESMSGS_BIND(ESMSGS_STRP)
+    call ESNUTR_BIND(ESNUTR_STRP)
+    call ESOUT_BIND(ESOUT_STRP)
+    call ESPREP_ARGS4_BIND(ESPREP_STRP)
+    call ASSPTN_BIND(ASSPTN_VSTRP)
+    call ESASID_BIND(ESASID_VSTRP)
+    call ESSPRT_ARGS4_BIND(ESSPRT_VSTRP)
+    call NSPREC_BIND(NSPREC_VSTRP)
+    call SPRTHT_BIND(SPRTHT_VSTRP)
+    call ESSUBH_ARGS9_BIND(ESSUBH_SN)
+    call ESTAB_BIND(ESTAB_STRP)
+    call ESTIME_ARGS2_BIND(ESTIME_ESTB)
+    call ESUCKR_BIND(ESUCKR_STRP)
     call FMCANC_BIND(FMCANC_STUB)
     call FMCFIM_BIND(FMCFIM_STUB)
     call CLACTV_BIND(CLACTV_STUB)

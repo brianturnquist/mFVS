@@ -1,5 +1,5 @@
 
-all : wst01 wst02
+all : wst01 wst02 WSRegen
 
 wst01 : 
 	@echo Test wst01, basic functionality 
@@ -19,6 +19,12 @@ wst02 :
 	-diff -w wst01.tmp wst01.tmp.save
 	rm wst01.tmp wst01.tmp.save
 	@echo Test wst02 ended
+
+WSRegen :
+	@echo "Test WSRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f WSRegen.out WSRegen.sum
+	-../../bin/FVSws --keywordfile=WSRegen.key
+	@echo "Test WSRegen ended"
 
 clean:
 	rm -rfv wst.stop wst01.out wst01.sng wst01.sum FVS_Data.db FVSOut.db

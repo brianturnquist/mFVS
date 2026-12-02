@@ -1,5 +1,5 @@
 
-all : cst01 cst02 CSExtStubs
+all : cst01 cst02 CSExtStubs CSRegen
 
 cst01 : 
 	@echo Test cst01, basic functionality 
@@ -25,6 +25,12 @@ CSExtStubs :
 	rm -f CSExtStubs.db CSExtStubs.out CSExtStubs.sum
 	-../../bin/FVScs --keywordfile=CSExtStubs.key
 	@echo "Test CSExtStubs ended"
+
+CSRegen :
+	@echo "Test CSRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f CSRegen.out CSRegen.sum
+	-../../bin/FVScs --keywordfile=CSRegen.key
+	@echo "Test CSRegen ended"
 
 clean : 
 	rm -rfv cst.stop cst01.out cst01.sng cst01.sum FVS_Data.db FVSOut.db

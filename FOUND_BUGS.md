@@ -101,7 +101,7 @@ Passing `CULL(I)`, `DECAYCD(I)` and `WDLDSTEM(I)` and merging the twin are compl
 
 **Variants:** AK, CI, EM, IE, KT (the former ESTB source profile)
 
-When ADDTREES uses an external establishment model, `ESADDT` writes the stand to a `.es1` file for that program. Fields 13–20 hold trees per acre of seedlings (DBH ≤ 1 in.) for eight species. The species are chosen by fixed variant species indices in `estb/esaddt.f90:151–168`. Those indices follow the IE/CI/KT species order, which other variants don't share, and the Douglas-fir index is wrong even in IE order.
+When ADDTREES uses an external establishment model, `ESADDT` writes the stand to a `.es1` file for that program. Fields 13–20 hold trees per acre of seedlings (DBH ≤ 1 in.) for eight species. The species are chosen by fixed variant species indices in `estb/esaddt.f90:151–168`. Those indices follow the IE/CI/KT species order, which other variants don't share, and the Douglas-fir index is wrong even in IE order. (Since SP09 + MOD14, ESADDT is ESADDT_MOD's, in `estb/esaddt_mod.f90`, moved unchanged; `estb/esaddt.f90` keeps only its external wrapper.)
 
 | `.es1` field | Intended species | Index used | IE, CI, KT | EM | AK |
 |---|---|---|---|---|---|
@@ -863,7 +863,9 @@ twelve-field input, real scheduling consumers and each supported agent.
 
 **Variants:** BC/ON (`metric/strp/esuckr.f90`) and AK/CI/EM/IE/KT
 (`estb/esuckr.f90`). The 17 variants selecting `strp/esuckr.f90` have a
-zero-total guard.
+zero-total guard. Since SP09 + MOD14 the three copies are ESUCKR_METRIC,
+ESUCKR_ESTB and ESUCKR_STRP in `metric/strp/esuckr_metric_mod.f90`,
+`estb/esuckr_estb_mod.f90` and `strp/esuckr_strp_mod.f90`, moved unchanged.
 **Status:** found during M14; reproduced in the report-tail statements of
 all three original/current copies. Unfixed; a valid full-engine case has
 not been run.
@@ -2442,9 +2444,11 @@ outputs, so it is a separate change.
 
 ## 77. ESUCKR passes DBSSPRT a two-character species label it reads as three
 
-**Variants:** the 22 U.S. variants (`estb/esuckr.f90` and `strp/esuckr.f90`).
-BC and ON use `metric/strp/esuckr.f90`, whose label is already three
-characters.
+**Variants:** the 22 U.S. variants (`estb/esuckr.f90` and `strp/esuckr.f90`;
+since SP09 + MOD14, ESUCKR_ESTB and ESUCKR_STRP in
+`estb/esuckr_estb_mod.f90` and `strp/esuckr_strp_mod.f90`, moved unchanged
+with their DBSSPRT calls). BC and ON use `metric/strp/esuckr.f90`, whose
+label is already three characters.
 
 **Location:** ESUCKR declares `character(len=2) :: CLABEL` and calls
 `DBSSPRT(CLABEL,...)` for each sprouting species. DBSSPRT

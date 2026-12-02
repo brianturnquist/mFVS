@@ -1,5 +1,5 @@
 
-all : net01 net02
+all : net01 net02 NERegen
 
 net01 : 
 	@echo Test net01, basic functionality 
@@ -19,6 +19,12 @@ net02 :
 	-diff -w net01.tmp net01.tmp.save
 	rm net01.tmp net01.tmp.save
 	@echo Test net02 ended
+
+NERegen :
+	@echo "Test NERegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f NERegen.out NERegen.sum
+	-../../bin/FVSne --keywordfile=NERegen.key
+	@echo "Test NERegen ended"
 
 clean : 
 	rm -rfv net.stop net01.out net01.sng net01.sum FVS_Data.db FVSOut.db

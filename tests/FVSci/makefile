@@ -1,5 +1,5 @@
 
-all : cit01 cit02
+all : cit01 cit02 CIRegen
 
 cit01 : 
 	@echo Test cit01, basic functionality 
@@ -19,6 +19,12 @@ cit02 :
 	-diff -w cit01.tmp cit01.tmp.save
 	rm cit01.tmp cit01.tmp.save
 	@echo Test cit02 ended
+
+CIRegen :
+	@echo "Test CIRegen (SP09 + MOD14: full establishment model, tallies and sprouting)"
+	rm -f CIRegen.out CIRegen.sum
+	-../../bin/FVSci --keywordfile=CIRegen.key
+	@echo "Test CIRegen ended"
 
 clean : 
 	rm -rfv cit.stop cit01.out cit01.sng cit01.sum FVS_Data.db FVSOut.db

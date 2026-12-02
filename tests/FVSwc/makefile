@@ -1,5 +1,5 @@
 
-all : wct01 wct02
+all : wct01 wct02 WCRegen
 
 wct01 : 
 	@echo Test wct01, basic functionality 
@@ -19,6 +19,12 @@ wct02 :
 	-diff -w wct01.tmp wct01.tmp.save
 	rm wct01.tmp wct01.tmp.save
 	@echo Test wct02 ended
+
+WCRegen :
+	@echo "Test WCRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f WCRegen.out WCRegen.sum
+	-../../bin/FVSwc --keywordfile=WCRegen.key
+	@echo "Test WCRegen ended"
 
 clean:
 	rm -rfv wct.stop wct01.out wct01.sng wct01.sum FVS_Data.db FVSOut.db

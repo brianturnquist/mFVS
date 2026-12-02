@@ -1,5 +1,5 @@
 
-all : oct01 oct02
+all : oct01 oct02 OCRegen
 
 
 oct01 : 
@@ -20,6 +20,12 @@ oct02 :
 	-diff -w oct01.tmp oct01.tmp.save
 	rm oct01.tmp oct01.tmp.save
 	@echo Test oct02 ended
+
+OCRegen :
+	@echo "Test OCRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f OCRegen.out OCRegen.sum
+	-../../bin/FVSoc --keywordfile=OCRegen.key
+	@echo "Test OCRegen ended"
 
 clean : 
 	rm -rfv oct.stop oct01.out oct01.sng oct01.sum FVS_Data.db FVSOut.db

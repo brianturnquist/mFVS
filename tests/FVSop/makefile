@@ -1,5 +1,5 @@
 #all : opt01
-all : opt01 opt02
+all : opt01 opt02 OPRegen
 
 opt01 : 
 	@echo Test opt01, basic functionality 
@@ -19,6 +19,12 @@ opt02 :
 	-diff -w opt01.tmp opt01.tmp.save
 	rm opt01.tmp opt01.tmp.save
 	@echo Test opt02 ended
+
+OPRegen :
+	@echo "Test OPRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
+	rm -f OPRegen.out OPRegen.sum
+	-../../bin/FVSop --keywordfile=OPRegen.key
+	@echo "Test OPRegen ended"
 
 clean : 
 	rm -rfv opt.stop opt01.out opt01.sng opt01.sum FVS_Data.db FVSOut.db
