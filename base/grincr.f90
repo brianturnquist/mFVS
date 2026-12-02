@@ -16,6 +16,10 @@ subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
   use EXECON_MOD, only: ECSTATUS
   use EXFERT_MOD, only: FFERT
   use EXRD_MOD, only: RDMN2, RDTRP
+  use EXDFTM_MOD, only: DFTMGO, TMBMAS
+  use EXMPB_MOD, only: MPBGO
+  use EXDFB_MOD, only: DFBGO
+  use EXBUDL_MOD, only: BWEGO
   implicit none
 
   !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.

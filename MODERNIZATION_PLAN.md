@@ -17,7 +17,9 @@ that each variant binds at load, SP11 + MOD14 did the same for the fire
 families and moved the rest of the fire code into modules, SP08 + MOD14
 did the same for the stubbed extensions, with each stub as one more
 implementation, and SP09 + MOD14 did the same for the establishment
-families. The next task is MOD14 (the remaining extension families).
+families. MOD14 then moved the stub-only extensions into modules, leaving
+EXBM to bug 13 and newmist's BLOCK DATA to MOD20. The next task is SP12
+(remaining collisions).
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -2029,7 +2031,7 @@ several native implementations against the same configuration.
   No result is inferred from another variant. Windows and Linux were not
   run (MOD06a).
 
-- [ ] **MOD14 — Migrate the remaining extension procedure families.**
+- [x] **MOD14 — Migrate the remaining extension procedure families.**
   Depends on their supporting MOD08–MOD12 batches. Covers shared extension
   code not already handled with SP08, SP09 or SP11, such as sprouting and the
   ORGANON adapters. SP11 + MOD14, SP08 + MOD14 and SP09 + MOD14 already
@@ -2039,6 +2041,109 @@ several native implementations against the same configuration.
   cycles with core orchestration. Acceptance: each in-scope family has checked
   internal calls, relevant enabled/disabled paths are exercised and all
   variant selections remain represented in the manifests.
+
+  Scope, 1 December 2026. After SP11, SP08 and SP09 + MOD14, the extension
+  code outside modules was the seven stub-only extensions in `base/` (each a
+  host routine whose ENTRY points stand in for an extension that has no
+  implementation here, so there is nothing to dispatch) and newmist's DMBLKD
+  BLOCK DATA. The FVS-side ORGANON adapters in `vorganon/` were already
+  modules (SP08e, MOD14e); the ORGANON library in `organon/` is the
+  boundary SP08 left external; and `base/extree.f90` (example trees for
+  output) is core, not an extension. The stubs are leaves, so no cycle with
+  core orchestration arises.
+  - **MOD14i**, six stub-only extensions moved whole by MOD10's method:
+    EXBGC (linked only by ON), EXBRUS, EXBUDL, EXDFB, EXDFTM and EXMPB, with
+    their ENTRY groups intact. Done.
+
+  Not moved:
+  - EXBM (`base/exbm.f90`), whose ENTRY group stays blocked by bug 13 (MOD08):
+    BMIN writes with BMPPIN's dummies. Its callers (DAMPRO's BMDAM, OPLIST's
+    BMKEY, TRIPLE's BMTRIP, CUTS's BMSLSH, the INITREs' BMIN and DBSIN's
+    BMLNKD) stay on its externals until a separate fix.
+  - DMBLKD (`canada/newmist/dmblkd.f90`), BC's newmist BLOCK DATA. BLOCK
+    DATA cannot be a module procedure; MOD11 left KEYWDS and DBSBLKD as they
+    were, and SP07 kept the single-copy units as BLOCK DATA. Its values
+    initialize newmist's DMCOM, so they move with that state in MOD20.
+
+  Result, 1 December 2026 (macOS arm64, GNU Fortran 15.2.0). The six files
+  became EXBGC_MOD, EXBRUS_MOD, EXBUDL_MOD, EXDFB_MOD, EXDFTM_MOD and
+  EXMPB_MOD (`base/exbgc_mod.f90`, ...). Each holds its host and ENTRY
+  points (52 names) unchanged, and each legacy file keeps one forwarding
+  wrapper per name. 16 caller files import what they call: `base/fvs.f90`,
+  `gradd.f90`, `grincr.f90`, `dampro.f90`, `oplist.f90`, `comprs.f90`,
+  `tredel.f90`, `tresor.f90` and `triple.f90`, the three INITRE modules, and
+  the four ESTAB modules (BRESTB). Every caller's variants link the module
+  it imports; EXBGC_MOD is imported only by ON's INITRE. The checked
+  interfaces rejected no call: no new bug was found. MOD14 dispatches
+  nothing, so `check_equation_dispatch.py` gained a task `MOD14` that has
+  whole-file moves only.
+
+  Verification:
+  - Coverage first: no deck gave any of the six extensions' keywords, so
+    their keyword entries (MPBIN, DFTMIN, BWEIN, BRIN, DFBIN) had never run.
+    New decks `IEStubOnly`, `BCStubOnly` and `ONStubOnly` give MPB, DFTM,
+    WSBW, BRUST and DFB through each INITRE implementation (U.S., BC and
+    ON): MPB, DFTM, BRUST and DFB are rejected with FVS11 and WSBW is
+    ignored, as before, and the stand is projected. BGC's keyword is no
+    longer in the keyword table (slot 114 is blank), so ON's BGCIN option
+    cannot be reached; ON's INITRE still calls BGCINT for every stand.
+  - The full suite passes **24/24** against corrected `513a51c5` and
+    **24/24** against immediate `8fbe63f0`, restart files included, with
+    the new decks. All 22 U.S. variants also match original F77, with BC
+    and ON's documented keyword-input differences.
+  - Under poisoned storage, IE, BC, NE, SN, WS and AK match corrected and
+    immediate, IE's and BC's new decks included. ON differs only by the 16
+    bytes of `ONRestart.stop` and `ONLimitRestart.stop` that bug 73
+    explains, as since SP06.
+  - `check_equation_dispatch.py --task MOD14` (the new default; frozen
+    `8fbe63f0`) passes: 6 whole-file modules and 16 other changed sources
+    holding only imports. Its 85 compiler probes reject a call with one
+    argument too many and a call with every argument of the wrong type
+    through every module, while the legacy externals accept both. Eight
+    planted changes are all reported, and nothing else: a moved body, a
+    renamed ENTRY point, a module's public list, a wrapper's argument list
+    and its declaration, a caller statement, a foreign import and a
+    manifest line. `--task SP09` (now checked as committed, `--candidate
+    8fbe63f0`), `--task MOD12`, `--task SP11` and `--task SP08` still pass.
+  - Measured coverage in IE, BC and ON (gcov): 38 of the 58 names are
+    called, among them every keyword entry above and the per-cycle entries
+    (DFBGO, TMDAM and the others in every cycle). The other 20 cannot be
+    reached while the extensions are stubs: the six host routines; BGC's
+    BGCGO, BGCGRO and BGCFVS, which nothing calls, and BGCIN (above); the
+    five OPLIST key-listing entries, which need a scheduled activity of the
+    extension; and BWECUP, DFBDRV, MPBCUP, TMCOUP and TMBMAS, which GRADD
+    and GRINCR call only when the stub's GO entry reports the extension
+    active, which it never does.
+  - The 15 inventory tests pass, and `--entries` reports the six moved
+    groups as `MOD14 (stub-only extensions)`, with EXBM still blocked
+    (bug 13).
+  - Every build compiles, with no argument-mismatch warning.
+  - All 24 libraries keep every symbol they exported at `8fbe63f0`, with
+    its kind, and add 52 module procedure symbols each (58 in ON, which
+    also links EXBGC).
+  - Make (IE): a no-op rebuild compiles nothing; an implementation-only
+    edit to EXDFB_MOD recompiles only it; an interface edit to EXDFB_MOD
+    recompiles the module and exactly its seven IE importers (its legacy
+    wrapper, `base/dampro.f90`, `fvs.f90`, `gradd.f90`, `grincr.f90`,
+    `oplist.f90` and INITRE_VBASE). Make reports no circular module
+    dependency except DBSTABLES_MOD's, which predates this task.
+  - CMake 4.4.3 (MOD09's Darwin flags) builds IE, and its program
+    reproduces all 58 generated IE outputs of the Make program.
+  - Also passing: `check_module_moves.py`, `check_istfnb_pilot.py`
+    (25/25), `check_rng_callbacks.py`, `check_build_support.py`,
+    `check_nvel_parsing.py`, `check_nvel_repairs.py`,
+    `check_canadian_repairs.py` (18/18 with its decks),
+    `check_focused_bugs.py`, `check_db_transactions.py`, `check_stkval.py`,
+    `check_poison_storage.py`, `check_cwd_reuse.py`,
+    `check_snag_volumes.py`, `check_api_boundary.py` (IE; BC and ON
+    species), the memory-table client, `test_corrected_reference.py` and
+    `test_suite_status.py`. `git diff --check` reports only the CRLF line
+    endings of the three test makefiles' new lines.
+
+  Coverage limits: no `intent` was added, so argument mutation is not
+  checked. The keyword entries are exercised in IE, BC and ON only; the
+  other 21 variants run the stubs' per-cycle entries in every deck but give
+  no extension keyword. Windows and Linux were not run (MOD06a).
 
 - [ ] **SP12 — Remaining collisions.**
   Cover `RDBLK1`, `VOLS`, `DGCONS_ENTRY` (EM), the inline COMMON blocks, and

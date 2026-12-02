@@ -39,6 +39,7 @@ contains
     use ESXCSH_MOD, only: ESXCSH
     use ESGENT_MOD, only: ESGENT
     use ESCPRS_MOD, only: ESCPRS
+    use EXBRUS_MOD, only: BRESTB
     implicit none
 
     ! Common blocks

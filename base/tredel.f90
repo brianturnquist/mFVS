@@ -6,6 +6,7 @@ subroutine TREDEL (IVACT,INDEX)
   use IQRSRT_MOD, only: IQRSRT
   use FMTDEL_MOD, only: FMTDEL
   use EXRD_MOD, only: RDTDEL
+  use EXBRUS_MOD, only: BRTDEL
   implicit none
 
   !     DELETES TREE RECORDS BY MOVING TREES FROM THE BOTTOM OF THE LIST

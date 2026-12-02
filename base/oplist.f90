@@ -14,6 +14,11 @@ recursive subroutine OPLIST (LFIRST,NPLT,MGMID,ITITLE)
   use EXRD_MOD, only: RDKEY
   use EXMIST_MOD, only: MISKEY
   use ESIN_MOD, only: ESKEY
+  use EXDFTM_MOD, only: TMKEY
+  use EXMPB_MOD, only: MPKEY
+  use EXBRUS_MOD, only: BRKEY
+  use EXBUDL_MOD, only: BWEKEY
+  use EXDFB_MOD, only: DFBKEY
   implicit none
 
   !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW

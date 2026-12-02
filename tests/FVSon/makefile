@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs
+all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly
 
 Hardwood :
 	@echo "Test Hardwood (1 stands)"
@@ -86,3 +86,9 @@ ONExtStubs :
 	rm -f ONExtStubs.db ONExtStubs.out ONExtStubs.sum
 	-../../bin/FVSon --keywordfile=ONExtStubs.key
 	@echo "Test ONExtStubs ended"
+
+ONStubOnly :
+	@echo "Test ONStubOnly (MOD14 stub-only extensions: MPB, DFTM, WSBW, BRUST, DFB)"
+	rm -f ONStubOnly.db ONStubOnly.out ONStubOnly.sum
+	-../../bin/FVSon --keywordfile=ONStubOnly.key
+	@echo "Test ONStubOnly ended"

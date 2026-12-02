@@ -2,85 +2,82 @@
 !   Provide tussock moth extension stubs   !
 !==========================================!
 ! BASE $Id$
-subroutine EXDFTM
+! External compatibility wrappers for EXDFTM_MOD's EXDFTM, TMINIT, DFTMIN,
+! TMDAM, TMOPS, TMCOUP, DFTMGO, TMBMAS, TMOUT and TMKEY (MOD14). They keep the
+! legacy external symbol and argument types for any caller not using the
+! module.
+subroutine EXDFTM()
+  use EXDFTM_MOD, only: EXDFTM_CHECKED => EXDFTM
   implicit none
-
-  !     EXTRA EXTERNAL REFERENCES FOR DFTM CALLS
-
-  ! Variables
-  integer :: II,KEY
-  integer :: ICODES(6)
-  logical :: L,LKECHO
-  character(len=8) :: KEYWRD
-  character(len=8) :: NODFTM
-  integer :: IDANUW
-  logical :: LDANUW
-
-  data NODFTM/'*NO DFTM'/
-
-  !  ENTRY TMINIT
-
-  entry TMINIT
+  call EXDFTM_CHECKED()
   return
-
-  !  ENTRY DFTMIN
-
-  entry DFTMIN(LKECHO)
-  call ERRGRO (.true.,11)
-
-  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-  if (.true.)return
-  LDANUW = LKECHO
-  return
-
-  !  ENTRY TMDAM
-
-  entry TMDAM (II,ICODES)
-
-  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-  if (.true.)return
-  IDANUW = II
-  IDANUW = ICODES(1)
-  return
-
-  !  ENTRY TMOPS
-
-  entry TMOPS
-  return
-
-  !  ENTRY TMCOUP
-
-  entry TMCOUP
-  return
-
-  !  ENTRY DFTMGO
-
-  entry DFTMGO (L)
-  L = .false.
-  return
-
-  !  ENTRY TMBMAS
-
-  entry TMBMAS
-  return
-
-
-  !  ENTRY TMOUT
-
-  entry TMOUT
-  return
-
-  !  ENTRY TMKEY
-
-  entry TMKEY(KEY,KEYWRD)
-  KEYWRD = NODFTM
-
-  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-  if (.true.)return
-  IDANUW = KEY
-  return
-
 end subroutine EXDFTM
+
+subroutine TMINIT()
+  use EXDFTM_MOD, only: TMINIT_CHECKED => TMINIT
+  implicit none
+  call TMINIT_CHECKED()
+  return
+end subroutine TMINIT
+
+subroutine DFTMIN(LKECHO)
+  use EXDFTM_MOD, only: DFTMIN_CHECKED => DFTMIN
+  implicit none
+  logical :: LKECHO
+  call DFTMIN_CHECKED(LKECHO)
+  return
+end subroutine DFTMIN
+
+subroutine TMDAM(II,ICODES)
+  use EXDFTM_MOD, only: TMDAM_CHECKED => TMDAM
+  implicit none
+  integer :: II
+  integer :: ICODES(6)
+  call TMDAM_CHECKED(II,ICODES)
+  return
+end subroutine TMDAM
+
+subroutine TMOPS()
+  use EXDFTM_MOD, only: TMOPS_CHECKED => TMOPS
+  implicit none
+  call TMOPS_CHECKED()
+  return
+end subroutine TMOPS
+
+subroutine TMCOUP()
+  use EXDFTM_MOD, only: TMCOUP_CHECKED => TMCOUP
+  implicit none
+  call TMCOUP_CHECKED()
+  return
+end subroutine TMCOUP
+
+subroutine DFTMGO(L)
+  use EXDFTM_MOD, only: DFTMGO_CHECKED => DFTMGO
+  implicit none
+  logical :: L
+  call DFTMGO_CHECKED(L)
+  return
+end subroutine DFTMGO
+
+subroutine TMBMAS()
+  use EXDFTM_MOD, only: TMBMAS_CHECKED => TMBMAS
+  implicit none
+  call TMBMAS_CHECKED()
+  return
+end subroutine TMBMAS
+
+subroutine TMOUT()
+  use EXDFTM_MOD, only: TMOUT_CHECKED => TMOUT
+  implicit none
+  call TMOUT_CHECKED()
+  return
+end subroutine TMOUT
+
+subroutine TMKEY(KEY,KEYWRD)
+  use EXDFTM_MOD, only: TMKEY_CHECKED => TMKEY
+  implicit none
+  integer :: KEY
+  character(len=8) :: KEYWRD
+  call TMKEY_CHECKED(KEY,KEYWRD)
+  return
+end subroutine TMKEY

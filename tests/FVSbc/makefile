@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -177,6 +177,12 @@ BCExtStubs :
 	rm -f BCExtStubs.db BCExtStubs.out BCExtStubs.sum
 	-../../bin/FVSbc --keywordfile=BCExtStubs.key
 	@echo "Test BCExtStubs ended"
+
+BCStubOnly :
+	@echo "Test BCStubOnly (MOD14 stub-only extensions: MPB, DFTM, WSBW, BRUST, DFB)"
+	rm -f BCStubOnly.out BCStubOnly.sum BCStubOnly.db
+	-../../bin/FVSbc --keywordfile=BCStubOnly.key
+	@echo "Test BCStubOnly ended"
 
 clean:
 # Do nothing, no rule

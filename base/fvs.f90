@@ -19,6 +19,11 @@ subroutine FVS(IRTNCD)
   use EXMIST_MOD, only: MISPRT
   use ESFLTR_MOD, only: ESFLTR
   use ESOUT_MOD, only: ESOUT
+  use EXMPB_MOD, only: MPBOPS, MPSDLP, MPBOUT
+  use EXDFTM_MOD, only: TMOPS, TMOUT
+  use EXDFB_MOD, only: DFBSCH, DFBINV, DFBOUT
+  use EXBRUS_MOD, only: BRSETP, BRPR, BRROUT
+  use EXBUDL_MOD, only: BWEOUT
   implicit none
 
   !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT

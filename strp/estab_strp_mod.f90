@@ -28,6 +28,7 @@ contains
     use ESSUBH_MOD, only: ESSUBH
     use ESGENT_MOD, only: ESGENT
     use ESCPRS_MOD, only: ESCPRS
+    use EXBRUS_MOD, only: BRESTB
     implicit none
 
     ! Common blocks

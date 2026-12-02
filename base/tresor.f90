@@ -3,6 +3,7 @@
 !=====================================!
 ! BASE $Id$
 subroutine TRESOR
+  use EXBRUS_MOD, only: BRSOR
   implicit none
 
   !   THIS SUBROUTINE IS CALLED TO SORT AND MATCH TREE IDS (IDTREE)

@@ -1,5 +1,6 @@
 """Check per-variant dispatch: MOD12 + SP10 (equations), SP11 + MOD14 (fire),
-SP08 + MOD14 (stubbed extensions) and SP09 + MOD14 (establishment).
+SP08 + MOD14 (stubbed extensions) and SP09 + MOD14 (establishment), and
+MOD14's whole-file moves of the stub-only extensions.
 
 Each batch moved every implementation of some colliding families into its
 own module and put one dispatcher per family in dispatch/. For an
@@ -14,10 +15,12 @@ implementation. Names whose implementations have different argument lists are
 generic interfaces with one specific per argument list. Files of the family
 without a name collision moved whole into modules by the MOD10/MOD11 method.
 
---task selects the task. MOD12, SP11 and SP08 compare the commit that
-completed them (--candidate, default MOD12_DONE, SP11_DONE or SP08_DONE) with
-the commit before them (PRE_MOD12, PRE_SP11, PRE_SP08); SP09, the default,
-compares the working tree with the commit before SP09 (PRE_SP09). In SP08 each
+--task selects the task. MOD12, SP11, SP08 and SP09 compare the commit that
+completed them (--candidate, default MOD12_DONE, SP11_DONE, SP08_DONE or
+SP09_DONE) with the commit before them (PRE_MOD12, PRE_SP11, PRE_SP08,
+PRE_SP09); MOD14, the default, compares the working tree with the commit
+before it (PRE_MOD14). MOD14 dispatches nothing: it only moves files whole,
+so its compiler controls have no dispatcher or unbound control. In SP08 each
 stubbed extension has one dispatcher, named after its stub's host routine
 (SP08_HOSTS); the stub file's host keeps its name in module HOST_STUB_MOD and
 its ENTRY points are the NAME_STUB implementations, compared with the frozen
@@ -457,6 +460,27 @@ SP09_LEFT_EXTERNAL: set[tuple[str, str]] = set()
 SP09_DEFERRED: dict[tuple[str, str], str] = {}
 SP09_REVIEWED: dict[str, list] = {}
 
+# The commit that completed SP09 + MOD14; its sources are what --task SP09 checks.
+SP09_DONE = "8fbe63f0d4a71826673bf508cc528c20d890285f"
+
+# ---------------------------------------------------------------- MOD14 (stub-only extensions)
+# Last commit before MOD14; its sources are the oracle.
+PRE_MOD14 = SP09_DONE
+
+# MOD14 dispatches nothing: the stub-only extensions have one implementation
+# each, the stub. Their files move whole, ENTRY groups intact. EXBM
+# (base/exbm.f90) stays blocked by bug 13, and newmist's DMBLKD
+# (canada/newmist/dmblkd.f90) stays BLOCK DATA for MOD20's mistletoe state.
+MOD14_BATCHES: dict[str, tuple[str, ...]] = {}
+MOD14_NOT_DISPATCHED: dict[str, str] = {}
+MOD14_WHOLE_FILES = {
+    "MOD14i": ("base/exbgc.f90", "base/exbrus.f90", "base/exbudl.f90", "base/exdfb.f90", "base/exdftm.f90",
+               "base/exmpb.f90"),
+}
+MOD14_LEFT_EXTERNAL: set[tuple[str, str]] = set()
+MOD14_DEFERRED: dict[tuple[str, str], str] = {}
+MOD14_REVIEWED: dict[str, list] = {}
+
 
 def is_stub(path: str) -> bool:
     """A file of the former stub library: a NAME_STUB implementation under SP08."""
@@ -476,14 +500,18 @@ TASKS = {
              "not_dispatched": SP08_NOT_DISPATCHED, "whole": SP08_WHOLE_FILES,
              "left_external": SP08_LEFT_EXTERNAL, "deferred": SP08_DEFERRED, "reviewed": SP08_REVIEWED,
              "plan_task": "SP08"},
-    "SP09": {"label": "SP09 + MOD14", "frozen": PRE_SP09, "candidate": None, "batches": SP09_BATCHES,
+    "SP09": {"label": "SP09 + MOD14", "frozen": PRE_SP09, "candidate": SP09_DONE, "batches": SP09_BATCHES,
              "not_dispatched": SP09_NOT_DISPATCHED, "whole": SP09_WHOLE_FILES,
              "left_external": SP09_LEFT_EXTERNAL, "deferred": SP09_DEFERRED, "reviewed": SP09_REVIEWED,
              "plan_task": "SP09"},
+    "MOD14": {"label": "MOD14", "frozen": PRE_MOD14, "candidate": None, "batches": MOD14_BATCHES,
+              "not_dispatched": MOD14_NOT_DISPATCHED, "whole": MOD14_WHOLE_FILES,
+              "left_external": MOD14_LEFT_EXTERNAL, "deferred": MOD14_DEFERRED, "reviewed": MOD14_REVIEWED,
+              "plan_task": "MOD14"},
 }
 
 # The tables of the task being checked; configure() selects them.
-TASK = "SP09"
+TASK = "MOD14"
 BATCHES: dict = {}
 NOT_DISPATCHED: dict = {}
 WHOLE_FILES: dict = {}
@@ -501,7 +529,7 @@ def configure(task: str) -> None:
     REVIEWED = {path: list(pairs) for path, pairs in spec["reviewed"].items()}
 
 
-configure("SP09")
+configure("MOD14")
 
 VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
                                "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
@@ -1139,7 +1167,7 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
 
 def blkinit_pairs(variant: str) -> list:
     v = variant.upper()
-    if TASK in ("SP08", "SP09"):
+    if TASK in ("SP08", "SP09", "MOD14"):
         return []
     if TASK == "SP11":
         if not biogrp():
@@ -1227,18 +1255,19 @@ WHOLE: dict = {}
 def main() -> int:
     global ARGS
     first = argparse.ArgumentParser(add_help=False)
-    first.add_argument("--task", choices=sorted(TASKS), default="SP09")
+    first.add_argument("--task", choices=sorted(TASKS), default="MOD14")
     configure(first.parse_known_args()[0].task)
     spec = TASKS[TASK]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", choices=sorted(TASKS), default="SP09",
+    parser.add_argument("--task", choices=sorted(TASKS), default="MOD14",
                         help="MOD12 (equations, MOD12 + SP10), SP11 (fire, SP11 + MOD14), SP08 (stubbed "
-                             "extensions, SP08 + MOD14) or SP09 (establishment, SP09 + MOD14; default)")
+                             "extensions, SP08 + MOD14), SP09 (establishment, SP09 + MOD14) or MOD14 "
+                             "(stub-only extensions; default)")
     parser.add_argument("--frozen", default=spec["frozen"],
-                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08 or PRE_SP09)")
+                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09 or PRE_MOD14)")
     parser.add_argument("--candidate", default=spec["candidate"],
                         help="Commit to check instead of the working tree (default MOD12_DONE for MOD12, "
-                             "SP11_DONE for SP11, SP08_DONE for SP08)")
+                             "SP11_DONE for SP11, SP08_DONE for SP08, SP09_DONE for SP09)")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
     parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")
@@ -1496,7 +1525,12 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(run, jobs))
     problems = [r for r in results if r]
-    # A dispatcher called before anything is bound stops with a message.
+    # A dispatcher called before anything is bound stops with a message
+    # (MOD14 moves whole files only, so it has no dispatcher to probe).
+    if not groups:
+        print(f"compiler controls: {len(jobs)} probes, {sum(r is None for r in results)} as expected; "
+              "no dispatcher, so no unbound control")
+        return problems
     host = sorted(groups)[0]
     name = groups[host][0]
     ref_path, _ = next((p, i) for p, i in sorted(sources.items(), key=lambda s: is_stub(s[0]))

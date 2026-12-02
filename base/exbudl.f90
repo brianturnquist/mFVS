@@ -2,63 +2,58 @@
 !   Provide budworm extension stubs   !
 !=====================================!
 ! BASE $Id$
-subroutine EXBUDL
+! External compatibility wrappers for EXBUDL_MOD's EXBUDL, BWECUP, BWEGO,
+! BWEINT, BWEIN, BWEOUT and BWEKEY (MOD14). They keep the legacy external
+! symbol and argument types for any caller not using the module.
+subroutine EXBUDL()
+  use EXBUDL_MOD, only: EXBUDL_CHECKED => EXBUDL
   implicit none
+  call EXBUDL_CHECKED()
+  return
+end subroutine EXBUDL
 
-  !     THE PURPOSE OF THIS SUBROUTINE IS TO SATISFY EXTRA EXTERNAL
-  !     REFERENCES TO THE GENDEFOL/BUDWORM ("BUDLITE") MODEL
+subroutine BWECUP()
+  use EXBUDL_MOD, only: BWECUP_CHECKED => BWECUP
+  implicit none
+  call BWECUP_CHECKED()
+  return
+end subroutine BWECUP
 
-  ! Variables
-  logical :: L,LKECHO
+subroutine BWEGO(L)
+  use EXBUDL_MOD, only: BWEGO_CHECKED => BWEGO
+  implicit none
+  logical :: L
+  call BWEGO_CHECKED(L)
+  return
+end subroutine BWEGO
+
+subroutine BWEINT()
+  use EXBUDL_MOD, only: BWEINT_CHECKED => BWEINT
+  implicit none
+  call BWEINT_CHECKED()
+  return
+end subroutine BWEINT
+
+subroutine BWEIN(LKECHO)
+  use EXBUDL_MOD, only: BWEIN_CHECKED => BWEIN
+  implicit none
+  logical :: LKECHO
+  call BWEIN_CHECKED(LKECHO)
+  return
+end subroutine BWEIN
+
+subroutine BWEOUT()
+  use EXBUDL_MOD, only: BWEOUT_CHECKED => BWEOUT
+  implicit none
+  call BWEOUT_CHECKED()
+  return
+end subroutine BWEOUT
+
+subroutine BWEKEY(KEY,KEYWRD)
+  use EXBUDL_MOD, only: BWEKEY_CHECKED => BWEKEY
+  implicit none
   integer :: KEY
   character(len=8) :: KEYWRD
-  character(len=8) :: NOKEY
-  integer :: IDANUW
-  logical :: LDANUW
-
-  data NOKEY/'*NO WSBE'/
-
-  !  ENTRY BWECUP
-
-  entry BWECUP
+  call BWEKEY_CHECKED(KEY,KEYWRD)
   return
-
-  !  ENTRY BWEGO
-
-  entry BWEGO (L)
-  L = .false.
-  return
-
-  !  ENTRY BWEINT
-
-  entry BWEINT
-  return
-
-  !  ENTRY BWEIN
-
-  entry BWEIN(LKECHO)
-
-  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-  if (.true.)return
-  LDANUW = LKECHO
-  return
-
-  !  ENTRY BWEOUT
-
-  entry BWEOUT
-  return
-
-  !  ENTRY BWEKEY
-
-  entry BWEKEY (KEY, KEYWRD)
-  KEYWRD = NOKEY
-
-  !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-  if (.true.)return
-  IDANUW = KEY
-  return
-
-
-end subroutine EXBUDL
+end subroutine BWEKEY

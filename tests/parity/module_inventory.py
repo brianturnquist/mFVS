@@ -913,6 +913,9 @@ CALLBACK_GROUPS = {"base/rann.f90", "base/rann_mod.f90", "estb/esrann.f90", "est
                    "base/svrann.f90", "base/svrann_mod.f90"}
 STUB_ONLY = {"base/exbgc.f90", "base/exbm.f90", "base/exbrus.f90", "base/exbudl.f90",
              "base/exdfb.f90", "base/exdftm.f90", "base/exmpb.f90"}
+# MOD14 moved six of them whole into modules; EXBM stays blocked by bug 13.
+STUB_ONLY |= {"base/exbgc_mod.f90", "base/exbrus_mod.f90", "base/exbudl_mod.f90", "base/exdfb_mod.f90",
+              "base/exdftm_mod.f90", "base/exmpb_mod.f90"}
 FAMILY_OWNERS = {"MOD09:API": "MOD09", "MOD10:helpers": "MOD10", "MOD11:database": "MOD11",
                  "MOD11:input-report-expression": "MOD11", "MOD12:equations": "MOD12 + SP10",
                  "MOD13:core": "MOD13", "MOD13:restart": "MOD13", "MOD14:fire": "SP11 + MOD14 (fire)",

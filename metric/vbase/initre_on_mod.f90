@@ -50,6 +50,12 @@ contains
     use ESINIT_MOD, only: ESINIT, ESEZCR
     use ESPLT2_MOD, only: ESPLT2
     use ESIN_MOD, only: ESIN, ESNOAU
+    use EXMPB_MOD, only: MPBINT, MPBIN
+    use EXDFB_MOD, only: DFBINT, DFBIN
+    use EXDFTM_MOD, only: TMINIT, DFTMIN
+    use EXBUDL_MOD, only: BWEINT, BWEIN
+    use EXBRUS_MOD, only: BRINIT, BRIN
+    use EXBGC_MOD, only: BGCINT, BGCIN
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)

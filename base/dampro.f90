@@ -6,6 +6,10 @@ subroutine DAMPRO
   use VARCFG_MOD, only: CFG_MAXTRE
   use EXRD_MOD, only: RDDAM
   use EXMIST_MOD, only: MISDAM
+  use EXDFTM_MOD, only: TMDAM
+  use EXMPB_MOD, only: MPBDAM
+  use EXDFB_MOD, only: DFBDAM
+  use EXBRUS_MOD, only: BRDAM
   implicit none
 
   !  THIS SUBROUTINE CONTROLS THE PROCESSING DAMAGE AND SEVERITY CODES

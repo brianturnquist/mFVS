@@ -1,6 +1,6 @@
 
 all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
-	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag
+	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag IEStubOnly
 
 iet01 :
 	@echo Test iet01, basic functionality
@@ -158,6 +158,12 @@ IEDiag :
 	rm -f IEDiag.db IEDiag.out IEDiag.trl IEDiag_RegenRpt.txt fort.15 fort.16
 	-../../bin/FVSie --keywordfile=IEDiag.key
 	@echo Test IEDiag ended
+
+IEStubOnly :
+	@echo "Test IEStubOnly (MOD14 stub-only extensions: MPB, DFTM, WSBW, BRUST, DFB)"
+	rm -f IEStubOnly.out IEStubOnly.sum
+	-../../bin/FVSie --keywordfile=IEStubOnly.key
+	@echo "Test IEStubOnly ended"
 
 clean : 
 #	remove calibStats files

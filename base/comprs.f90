@@ -11,6 +11,7 @@ subroutine COMPRS (NCLAS,PN1)
   use FMCMPR_MOD, only: FMCMPR
   use EXRD_MOD, only: RDCMPR
   use EXMIST_MOD, only: MISGET, MISPUT
+  use EXBRUS_MOD, only: BRCMPR
   implicit none
 
   !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS

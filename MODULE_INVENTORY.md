@@ -759,6 +759,29 @@ default) checks it against `2f874ab7`.
 `module_inventory.py --entries` now reports the 7 moved establishment groups
 as `SP09 + MOD14 (establishment)`.
 
+### MOD14: stub-only extensions
+
+Added 1 December 2026; `check_equation_dispatch.py` (task `MOD14`, the
+default) checks it against `8fbe63f0`. Seven extensions have no
+implementation here, only a stub in `base/` whose host routine's ENTRY
+points answer for them. Each has one implementation, so nothing is
+dispatched.
+
+- MOD14i moved six of them whole, by MOD10's method: EXBGC_MOD (linked only
+  by ON), EXBRUS_MOD, EXBUDL_MOD, EXDFB_MOD, EXDFTM_MOD and EXMPB_MOD in
+  `base/ex*_mod.f90`, with their ENTRY groups intact (52 names). The legacy
+  files keep the external wrappers, and 16 callers import what they call.
+- EXBM stays as it is: its ENTRY group is blocked by bug 13, so its callers
+  keep the legacy externals.
+- Newmist's DMBLKD stays BLOCK DATA, as KEYWDS, DBSBLKD, SETGLBLCNTL and
+  SVBLKD do; its values initialize DMCOM and move with it in MOD20.
+- BGC's keyword slot (114) in the keyword table is blank, so ON's BGCIN
+  option is unreachable; the stub's BGCGO, BGCGRO and BGCFVS have no
+  callers.
+
+`module_inventory.py --entries` reports the six moved groups, and EXBM's,
+as `MOD14 (stub-only extensions)`.
+
 ## Target module layers and first pilot
 
 Arrows mean imports. Callback contracts belong below implementations, and

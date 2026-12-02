@@ -7,6 +7,7 @@ subroutine TRIPLE
   use EXORGANON_MOD, only: ORGTRIP
   use EXRD_MOD, only: RDTRIP
   use EXMIST_MOD, only: MISGET, MISPUT
+  use EXBRUS_MOD, only: BRTRIP
   implicit none
 
   !  **TRIPLE** PARTITIONS EACH TREE RECORD INTO THREE RECORDS.

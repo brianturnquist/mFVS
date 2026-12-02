@@ -383,10 +383,15 @@
 ../base/evusrv_mod.f90
 ../base/evusrv.f90
 ../base/exbm.f90
+../base/exbrus_mod.f90
 ../base/exbrus.f90
+../base/exbudl_mod.f90
 ../base/exbudl.f90
+../base/exdfb_mod.f90
 ../base/exdfb.f90
+../base/exdftm_mod.f90
 ../base/exdftm.f90
+../base/exmpb_mod.f90
 ../base/exmpb.f90
 ../base/exorganon_stub_mod.f90
 ../base/exorganon.f90
