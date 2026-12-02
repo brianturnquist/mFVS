@@ -7,10 +7,13 @@
 ! Since SP11 + MOD14, FMSVOL and FMSVL2 are dispatched too: the program calls
 ! their legacy externals, and BIND_FMSVOL, which check_snag_volumes.py writes
 ! for each variant, binds that variant's implementation first.
+! Since SP12, FMSVOL_BASE reaches OCFVOL, NATCRS and ON's NATCRS_ARGS13
+! through NATCRS_MOD: the program binds the OCFVOL stub, and the two NATCRS
+! dispatchers stay unbound, so a call to either stops the run.
 module SNAG_STUBS
   implicit none
   private
-  public :: STUB_CFVOL, STUB_BRATIO
+  public :: STUB_CFVOL, STUB_BRATIO, STUB_OCFVOL
 
 contains
 
@@ -35,11 +38,23 @@ contains
     STUB_BRATIO = 0.9
   end function STUB_BRATIO
 
+  subroutine STUB_OCFVOL(VN,VM,ISPC,D,H,TKILL,BARK,ITRNC,VMAX,LCONE,CTKFLG,IT)
+    implicit none
+    integer :: ISPC,ITRNC,IT
+    real :: D,H,VN,VM,VMAX,BARK
+    logical :: TKILL,LCONE,CTKFLG
+    VN = 0.0001
+    VM = 0.0001
+    VMAX = VN
+    CTKFLG = .true.
+  end subroutine STUB_OCFVOL
+
 end module SNAG_STUBS
 
 program SNAG_VOLUME_CASES
-  use SNAG_STUBS, only: STUB_CFVOL, STUB_BRATIO
+  use SNAG_STUBS, only: STUB_CFVOL, STUB_BRATIO, STUB_OCFVOL
   use BRATIO_MOD, only: BRATIO_BIND
+  use NATCRS_MOD, only: OCFVOL_BIND
   use CFVOL_MOD, only: CFVOL_BIND
   use CFTOPK_MOD, only: CFTOPK_BIND
   use CFTOPK_IE_MOD, only: CFTOPK_IE
@@ -57,6 +72,7 @@ program SNAG_VOLUME_CASES
   call BRATIO_BIND(STUB_BRATIO)
   call CFVOL_BIND(STUB_CFVOL)
   call CFTOPK_BIND(CFTOPK_IE)
+  call OCFVOL_BIND(STUB_OCFVOL)
   ! SP11 + MOD14: bind FMSVOL and FMSVL2 to the variant's implementation.
   call BIND_FMSVOL
   VARACD = VARIANTCD
@@ -125,17 +141,6 @@ program SNAG_VOLUME_CASES
   write(*,*) 'PASS snag volumes ',VARACD,': ',NCASE,' exact entry/height/merchant cases'
 end program SNAG_VOLUME_CASES
 
-subroutine OCFVOL(VN,VM,ISPC,D,H,TKILL,BARK,ITHT,VMAX,LCONE,CTKFLG,IT)
-  implicit none
-  integer :: ISPC,ITHT,IT
-  real :: D,H,VN,VM,VMAX,BARK
-  logical :: TKILL,LCONE,CTKFLG
-  VN = 0.0001
-  VM = 0.0001
-  VMAX = VN
-  CTKFLG = .true.
-end subroutine OCFVOL
-
 subroutine DBCHK(DEBUG,NAME,NCHAR,CYCLE)
   implicit none
   logical :: DEBUG
@@ -143,8 +148,3 @@ subroutine DBCHK(DEBUG,NAME,NCHAR,CYCLE)
   integer :: NCHAR,CYCLE
   DEBUG = .false.
 end subroutine DBCHK
-
-subroutine NATCRS
-  implicit none
-  error stop 'unexpected NATCRS path in Canadian volume-contract fixture'
-end subroutine NATCRS

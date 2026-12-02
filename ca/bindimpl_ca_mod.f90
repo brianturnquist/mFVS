@@ -4,11 +4,11 @@
 ! CA $Id$
 ! Binds the CA implementations of the dispatched equation families (MOD12 +
 ! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
-! routines or their stubs) and establishment families (SP09 + MOD14) to their
-! dispatchers in dispatch/. BLKINIT calls BINDIMPL_CA first, when the program
-! or library is loaded, so every dispatcher is bound before any model routine
-! runs. Each binding is checked: the implementation must have the interface the
-! dispatcher declares.
+! routines or their stubs), establishment families (SP09 + MOD14) and volume
+! families (SP12) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_CA
+! first, when the program or library is loaded, so every dispatcher is bound
+! before any model routine runs. Each binding is checked: the implementation
+! must have the interface the dispatcher declares.
 module BINDIMPL_CA_MOD
   implicit none
   private
@@ -90,6 +90,7 @@ contains
     use LOGS_MOD, only: LOGS_ARGS7_BIND
     use MAICAL_MOD, only: MAICAL_BIND
     use MORTS_MOD, only: MORCON_BIND, MORTS_BIND
+    use NATCRS_MOD, only: GETEQN_LEN11_BIND, NATCRS_BIND, OBFVOL_BIND, OCFVOL_BIND
     use R6CRWD_MOD, only: R6CRWD_BIND
     use RCON_MOD, only: RCON_BIND
     use SICHG_MOD, only: SICHG_ARGS3_BIND
@@ -98,6 +99,8 @@ contains
     use SPCTRN_MOD, only: SPCTRN_BIND
     use SUMOUT_MOD, only: SUMOUT_BIND
     use VARMRT_MOD, only: VARMRT_ARGS3_BIND
+    use VOLEQDEF_MOD, only: VOLEQDEF_BIND
+    use VOLS_MOD, only: VOLS_BIND
     use BFVOL_WC_MOD, only: BFVOL_WC
     use BRATIO_CA_MOD, only: BRATIO_CA
     use CCFCAL_CA_MOD, only: CCFCAL_CA
@@ -174,6 +177,7 @@ contains
     use FORKOD_CA_MOD, only: FORKOD_CA
     use FORMCL_FVS_CA_MOD, only: FORMCL_FVS_CA
     use FVSSTD_VBASE_MOD, only: FVSSTD_VBASE
+    use FVSVOL_VVOLUME_MOD, only: GETEQN_VVOLUME, NATCRS_VVOLUME, OBFVOL_VVOLUME, OCFVOL_VVOLUME
     use GRINIT_CA_MOD, only: GRINIT_CA
     use HABTYP_CA_MOD, only: HABTYP_CA
     use HTCALC_CA_MOD, only: HTCALC_CA
@@ -209,6 +213,8 @@ contains
     use SPCTRN_VIE_MOD, only: SPCTRN_VIE
     use SUMOUT_VBASE_MOD, only: SUMOUT_VBASE
     use VARMRT_CA_MOD, only: VARMRT_CA
+    use VOLEQDEF_NVEL_MOD, only: VOLEQDEF_NVEL
+    use VOLS_IE_MOD, only: VOLS_IE
     implicit none
 
     call BFVOL_BIND(BFVOL_WC)
@@ -368,6 +374,10 @@ contains
     call MAICAL_BIND(MAICAL_KT)
     call MORCON_BIND(MORCON_VBASE)
     call MORTS_BIND(MORTS_VBASE)
+    call GETEQN_LEN11_BIND(GETEQN_VVOLUME)
+    call NATCRS_BIND(NATCRS_VVOLUME)
+    call OBFVOL_BIND(OBFVOL_VVOLUME)
+    call OCFVOL_BIND(OCFVOL_VVOLUME)
     call R6CRWD_BIND(R6CRWD_VSO)
     call RCON_BIND(RCON_IE)
     call SICHG_ARGS3_BIND(SICHG_CA)
@@ -376,6 +386,8 @@ contains
     call SPCTRN_BIND(SPCTRN_VIE)
     call SUMOUT_BIND(SUMOUT_VBASE)
     call VARMRT_ARGS3_BIND(VARMRT_CA)
+    call VOLEQDEF_BIND(VOLEQDEF_NVEL)
+    call VOLS_BIND(VOLS_IE)
   end subroutine BINDIMPL_CA
 
 end module BINDIMPL_CA_MOD

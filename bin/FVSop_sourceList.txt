@@ -138,6 +138,8 @@
 ../dispatch/maical_ext.f90
 ../dispatch/morts_mod.f90
 ../dispatch/morts_ext.f90
+../dispatch/natcrs_mod.f90
+../dispatch/natcrs_ext.f90
 ../dispatch/nbolt_mod.f90
 ../dispatch/nbolt_ext.f90
 ../dispatch/pvref1_mod.f90
@@ -157,6 +159,9 @@
 ../dispatch/sumout_mod.f90
 ../dispatch/sumout_ext.f90
 ../dispatch/varmrt_mod.f90
+../dispatch/voleqdef_mod.f90
+../dispatch/vols_mod.f90
+../dispatch/vols_ext.f90
 
 ../common/ARRAYS.f90
 ../common/CALCOM.f90
@@ -217,7 +222,6 @@
 ../vbase/dgf.f90
 ../vbase/dgfeqs_mod.f90
 ../vbase/dgfeqs.f90
-../common/DGCONS_ENTRY.f90
 ../op/grinit_op_mod.f90
 ../vbase/grohed.f90
 ../op/htgf_op_mod.f90
@@ -671,7 +675,7 @@
 ../vbase/varget.f90
 ../vbase/varput.f90
 ../organon/voleqns.f90
-../organon/vols.f90
+../organon/vols_organon_mod.f90
 ../organon/whphg.f90
 ../organon/woodq2.f90
 ../organon/woodqual.f90
@@ -880,6 +884,7 @@
 ../volume/NVEL/vernum.f90
 ../volume/NVEL/volapss.f90
 ../volume/NVEL/voleqdef.f90
+../volume/voleqdef_nvel_mod.f90
 ../volume/NVEL/volinit.f90
 ../volume/NVEL/volinit2.f90
 ../volume/NVEL/volinput_mod.f90
@@ -889,6 +894,7 @@
 ../volume/NVEL/volumelib.f90
 ../volume/NVEL/volumelibrary.f90
 
+../vvolume/fvsvol_vvolume_mod.f90
 ../vvolume/fvsvol.f90
 ../vvolume/twigbf_mod.f90
 ../vvolume/twigbf.f90

@@ -4,11 +4,11 @@
 ! CR $Id$
 ! Binds the CR implementations of the dispatched equation families (MOD12 +
 ! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
-! routines or their stubs) and establishment families (SP09 + MOD14) to their
-! dispatchers in dispatch/. BLKINIT calls BINDIMPL_CR first, when the program
-! or library is loaded, so every dispatcher is bound before any model routine
-! runs. Each binding is checked: the implementation must have the interface the
-! dispatcher declares.
+! routines or their stubs), establishment families (SP09 + MOD14) and volume
+! families (SP12) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_CR
+! first, when the program or library is loaded, so every dispatcher is bound
+! before any model routine runs. Each binding is checked: the implementation
+! must have the interface the dispatcher declares.
 module BINDIMPL_CR_MOD
   implicit none
   private
@@ -90,11 +90,14 @@ contains
     use LOGS_MOD, only: LOGS_ARGS7_BIND
     use MAICAL_MOD, only: MAICAL_BIND
     use MORTS_MOD, only: MORCON_BIND, MORTS_BIND
+    use NATCRS_MOD, only: GETEQN_LEN11_BIND, NATCRS_BIND, OBFVOL_BIND, OCFVOL_BIND
     use RCON_MOD, only: RCON_BIND
     use SITSET_MOD, only: SITSET_BIND
     use SPCTRN_MOD, only: SPCTRN_BIND
     use SUMOUT_MOD, only: SUMOUT_BIND
     use VARMRT_MOD, only: VARMRT_ARGS3_BIND
+    use VOLEQDEF_MOD, only: VOLEQDEF_BIND
+    use VOLS_MOD, only: VOLS_BIND
     use BADIST_CR_MOD, only: BADIST_CR
     use BFVOL_WC_MOD, only: BFVOL_WC
     use BRATIO_CR_MOD, only: BRATIO_CR
@@ -168,6 +171,7 @@ contains
     use FORKOD_CR_MOD, only: FORKOD_CR
     use FORMCL_BASE_MOD, only: FORMCL_BASE
     use FVSSTD_VBASE_MOD, only: FVSSTD_VBASE
+    use FVSVOL_VVOLUME_MOD, only: GETEQN_VVOLUME, NATCRS_VVOLUME, OBFVOL_VVOLUME, OCFVOL_VVOLUME
     use GRINIT_CR_MOD, only: GRINIT_CR
     use HABTYP_CR_MOD, only: HABTYP_CR
     use HTDBH_STUB_MOD, only: HTDBH_STUB
@@ -219,6 +223,8 @@ contains
     use SPCTRN_VIE_MOD, only: SPCTRN_VIE
     use SUMOUT_VBASE_MOD, only: SUMOUT_VBASE
     use VARMRT_CR_MOD, only: VARMRT_CR
+    use VOLEQDEF_NVEL_MOD, only: VOLEQDEF_NVEL
+    use VOLS_IE_MOD, only: VOLS_IE
     implicit none
 
     call BADIST_BIND(BADIST_CR)
@@ -377,11 +383,17 @@ contains
     call MAICAL_BIND(MAICAL_CR)
     call MORCON_BIND(MORCON_VBASE)
     call MORTS_BIND(MORTS_VBASE)
+    call GETEQN_LEN11_BIND(GETEQN_VVOLUME)
+    call NATCRS_BIND(NATCRS_VVOLUME)
+    call OBFVOL_BIND(OBFVOL_VVOLUME)
+    call OCFVOL_BIND(OCFVOL_VVOLUME)
     call RCON_BIND(RCON_IE)
     call SITSET_BIND(SITSET_CR)
     call SPCTRN_BIND(SPCTRN_VIE)
     call SUMOUT_BIND(SUMOUT_VBASE)
     call VARMRT_ARGS3_BIND(VARMRT_CR)
+    call VOLEQDEF_BIND(VOLEQDEF_NVEL)
+    call VOLS_BIND(VOLS_IE)
   end subroutine BINDIMPL_CR
 
 end module BINDIMPL_CR_MOD

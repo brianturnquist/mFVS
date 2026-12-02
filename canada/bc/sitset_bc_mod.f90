@@ -15,6 +15,7 @@ contains
   subroutine SITSET_BC
     use VARCFG_MOD, only: CFG_MAXSP
     use BECSET_MOD, only: BECSET
+    use VOLEQDEF_MOD, only: VOLEQDEF
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES

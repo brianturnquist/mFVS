@@ -745,8 +745,13 @@ def collision_kind(name: str, sources: list[str]) -> tuple[str, str]:
     Precedence follows the plan's task split: extension stubs (SP08); fire,
     including metric fire twins (SP11); establishment, including metric
     sprouting (SP09); the named remaining collisions (SP12); other metric twins
-    and the variant equation families (SP10).
+    and the variant equation families (SP10). BLKINIT, each variant's
+    load-time root that binds the dispatchers, is SP15's: MOD12 + SP10 left it
+    per variant until SP15 selects the initialization per default, and SP12
+    kept that decision.
     """
+    if name == "BLKINIT":
+        return "load-time root", "SP15"
     if any(re.match(r"(base|fire/base)/ex\w+\.f90$", s) for s in sources):
         return "extension stub/real", "SP08"
     if any("/fire/" in "/" + s for s in sources):
@@ -886,7 +891,7 @@ def collision_inventory(index: dict) -> dict:
             by_name[member]["level"] = value
             by_name[member]["cycle"] = sorted(members) if len(members) > 1 else []
     batches = []
-    for task in ("SP10", "SP11", "SP08", "SP09", "SP12"):
+    for task in ("SP10", "SP11", "SP08", "SP09", "SP12", "SP15"):
         for value in sorted({f["level"] for f in families if f["task"] == task}):
             batches.append({"task": task, "level": value,
                             "names": [f["name"] for f in families if f["task"] == task and f["level"] == value]})
@@ -930,6 +935,9 @@ SP08_STUB_MODULE = re.compile(r"(base|fire/base)/ex\w+_stub_mod\.f90$")
 # (ci/esinit_ci_mod.f90).
 FAMILY_OWNERS.update({f"MOD14:{family}": "SP09 + MOD14 (establishment)" for family in ("estb", "strp")})
 SP09_VARIANT_MODULE = re.compile(r"^[a-z]{2}/es\w+_mod\.f90$")
+# SP12 moved the two volume ENTRY groups whose hosts keep their names: ON's
+# VARVOL (after bug 75's repair) and the U.S. FVSVOL.
+SP12_MODULES = {"canada/on/varvol_on_mod.f90", "vvolume/fvsvol_vvolume_mod.f90"}
 # Reviewed groups whose lexical flags are explained by a recorded decision.
 # Keys are "source:NAME" of the group's host procedure. A blocked group keeps
 # its ENTRY form and is migrated only after the named bug is repaired.
@@ -945,10 +953,6 @@ ENTRY_REVIEWS = {
     "base/exbm.f90:EXBM": {
         "treatment": "blocked (bug 13)",
         "note": "BMIN writes with BMPPIN's dummies IRECNT and JOPPRT."},
-    "canada/on/varvol.f90:VARVOL": {
-        "treatment": "blocked (bug 75)",
-        "note": "With METHC or METHB 5, OCFVOL passes BTKFLG and OBFVOL passes CTKFLG to GVRVOL, "
-                "although neither entry receives that dummy."},
     "fire/so/fmcba_so_mod.f90:FMCBA_SO": {
         "treatment": "intact",
         "note": "SNGCOE_SO reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "
@@ -970,8 +974,8 @@ def entry_segments(unit: dict) -> list[dict] | None:
     Segment 0 starts at the procedure statement; each later segment starts at
     an ENTRY statement and runs to the next one. Each executable statement keeps
     its label, the names it uses and the labels it can branch to. Returns None
-    when an ENTRY statement comes from an include fragment (DGCONS), which a
-    lexical split of the host source cannot follow.
+    when an ENTRY statement comes from an include fragment (DGCONS's, until
+    SP12), which a lexical split of the host source cannot follow.
     """
     if any(entry.get("source") for entry in unit["entries"]):
         return None
@@ -1080,6 +1084,8 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
             owner = "SP08 + MOD14 (stubbed extensions)"
         elif SP09_VARIANT_MODULE.match(unit["source"]):
             owner = "SP09 + MOD14 (establishment)"
+        elif unit["source"] in SP12_MODULES:
+            owner = "SP12"
         else:
             owner = FAMILY_OWNERS.get(unit["family"], "MOD14")
         segments = entry_segments(unit)

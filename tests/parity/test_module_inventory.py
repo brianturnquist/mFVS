@@ -40,13 +40,51 @@ class ModuleInventoryChecks(unittest.TestCase):
                 self.assertTrue(block["proposed_owner"])
                 self.assertTrue(all(block["declarations"].values()))
 
-    def test_native_entry_include_contracts_remain_separate(self) -> None:
-        entries = [e for e in self.unit("vbase/dgf.f90", "DGF")["entries"] if e["name"] == "DGCONS"]
-        self.assertEqual(len(entries), 2)
-        native = next(e for e in entries if e["arguments"])
-        self.assertEqual(native["arguments"], ["IDTYPE"])
-        self.assertEqual(native["variants"], ["em"])
-        self.assertNotIn("em", next(e for e in entries if not e["arguments"])["variants"])
+    def test_common_blocks_have_one_layout_in_the_union(self) -> None:
+        # SP12: one program links every variant's sources, so each named
+        # COMMON must have one storage layout across the union. The 11 blocks
+        # written inline in source files (not in an include) each belong to
+        # one file set; TAPER (BC's LOG and VLM) and SITEFPRM (ORGANON) are
+        # declared more than once, with other member names (and SITEFPRM's H1
+        # INTEGER*4 where WHPHG has REAL*4) but the same storage.
+        size = {"real": 4, "integer": 4, "logical": 4, "real*8": 8, "doubleprecision": 8}
+
+        def shape(block: dict, member: str) -> tuple:
+            text = block["declarations"][member]
+            if text.startswith("implicit default "):
+                base, dims = text[len("implicit default "):].split("::")[0].strip(), ""
+            else:
+                # BC's newmist COMMON declares sequence types without "::".
+                head, body = text.split("::", 1) if "::" in text else re.match(r"(\w+\s*\([^)]*\))(.*)", text).groups()
+                base = head.lower().replace(" ", "")
+                item = re.search(r"\b" + member + r"\b\s*(\(([^()]*)\))?", body, re.I)
+                dims = (item[2] or "").upper().replace(" ", "")
+            base = {"real*4": "real", "integer*4": "integer"}.get(base, base)
+            length = re.match(r"character\(len=(\d+)\)", base)
+            return (int(length[1]) if length else size.get(base, base), dims)
+
+        layouts: dict = {}
+        for block in self.index["common_layouts"]:
+            layouts.setdefault(block["name"], []).append(tuple(shape(block, m) for m in block["members"]))
+        for name, found in layouts.items():
+            with self.subTest(common=name):
+                self.assertEqual(len(set(found)), 1, found)
+        inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
+        self.assertEqual(inline, {"QFACOM", "FFCOM", "GENRCM", "INTREECOM", "CKEYFN", "BECREF", "TAPER",
+                                  "VOLMET", "INFO", "SITEFPRM", "FVSVOLCOM"})
+        self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"TAPER", "SITEFPRM"})
+
+    def test_native_entry_contracts_remain_separate(self) -> None:
+        # SP12: one DGF for every variant. EM's entry, which receives IDTYPE,
+        # has its own name; the DGCONS_ENTRY include fragments are gone.
+        dgf = self.unit("vbase/dgf.f90", "DGF")
+        self.assertEqual(len(dgf["variants"]), 24)
+        self.assertEqual({e["name"]: e["arguments"] for e in dgf["entries"]},
+                         {"DGCONS": [], "DGCONS_EM": ["IDTYPE"]})
+        self.assertFalse(any(e.get("source") for e in dgf["entries"]))
+        callers = {c["name"] for u in self.units if u["name"] == "RCON_EM" for c in u["calls"]}
+        self.assertIn("DGCONS_EM", callers)
+        self.assertNotIn("DGCONS", callers)
 
     def test_types_are_not_mutable_module_objects(self) -> None:
         for name, source in (("CHARMOD", "charmod"), ("CLKCOEF_MOD", "clkcoef_mod"), ("MRULES_MOD", "mrules_mod")):
@@ -107,7 +145,8 @@ class ModuleInventoryChecks(unittest.TestCase):
         kinds = {"storage dimension", "active extent", "identity test", "initializer"}
         self.assertTrue(self.configuration["sites"])
         self.assertTrue(all(site["kind"] in kinds and site["use"] for site in self.configuration["sites"]))
-        self.assertLessEqual({"PRGPRM.F90", "DGCONS_ENTRY.F90"}, set(self.configuration["per_variant_includes"]))
+        # SP11 + MOD14 removed FMBIOGRP and SP12 DGCONS_ENTRY: only PRGPRM still differs by variant.
+        self.assertEqual(set(self.configuration["per_variant_includes"]), {"PRGPRM.F90"})
         self.assertLessEqual({"MAXSP", "MAXTRE", "VARIANTCD", "LMETRICVAR"}, set(self.configuration["parameters"]))
         # SP04 converted every constant-expression identity test to runtime
         # values in VARCFG_MOD (base/varcfg_mod.f90): none may remain.
@@ -174,12 +213,14 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(self.collisions["name_clashes"], [])
         families = {f["name"]: f for f in self.collisions["families"]}
         for family in families.values():
-            self.assertIn(family["task"], {"SP08", "SP09", "SP10", "SP11", "SP12"})
+            self.assertIn(family["task"], {"SP08", "SP09", "SP10", "SP11", "SP12", "SP15"})
             self.assertGreater(len({r["source"] for r in family["implementations"]}), 1)
             for dependency in family["depends_on"]:
                 self.assertTrue(families[dependency]["level"] < family["level"]
                                 or dependency in family["cycle"], (family["name"], dependency))
-        self.assertEqual(families["NATCRS"]["signature"], "argument count")
+        # SP12 closed the SP02 table: only BLKINIT, each variant's load-time
+        # root, still collides, and it is SP15's.
+        self.assertEqual({n: f["task"] for n, f in families.items()}, {"BLKINIT": "SP15"})
         # NVEL already defines FORMCL_BM, so the FVS implementation took the
         # fallback name when MOD12 + SP10 moved it.
         self.assertEqual(self.unit("bm/formcl_fvs_bm_mod.f90", "FORMCL_FVS_BM")["parent"].split(":")[-1],
@@ -206,8 +247,10 @@ class ModuleInventoryChecks(unittest.TestCase):
                     self.assertTrue(group["foreign_dummies"] or group["unit"] in flagged, key)
         self.assertLessEqual(set(ENTRY_REVIEWS), keys)
         blocked = {g["name"]: g["treatment"] for g in groups if g["treatment"].startswith("blocked")}
-        self.assertEqual(blocked, {"EVTACT": "blocked (bug 74)", "EXBM": "blocked (bug 13)",
-                                   "VARVOL": "blocked (bug 75)"})
+        # SP12 repaired bug 75 and moved ON's VARVOL group intact.
+        self.assertEqual(blocked, {"EVTACT": "blocked (bug 74)", "EXBM": "blocked (bug 13)"})
+        owners = {g["name"]: (g["owner"], g["treatment"]) for g in groups if g["name"] in ("VARVOL", "FVSVOL")}
+        self.assertEqual(owners, {"VARVOL": ("SP12", "intact"), "FVSVOL": ("SP12", "intact")})
 
     def test_api_restart_entries_retain_external_adapters(self) -> None:
         # MOD09 moves each ENTRY with its host and keeps the four old symbols.
@@ -318,12 +361,22 @@ class ModuleInventoryChecks(unittest.TestCase):
         # into a module, imports it, except the reviewed DEFERRED and
         # LEFT_EXTERNAL calls.
         tasks = dispatch.TASKS.values()
-        dispatched = {n for spec in tasks for names in spec["batches"].values() for n in names}
+        resolved = {n for spec in tasks for names in spec["batches"].values() for n in names}
         families = {f["name"]: f for f in self.collisions["families"]}
-        self.assertEqual(dispatched & set(families), set())
+        self.assertEqual(resolved & set(families), set())
+        # A task's deferred names are left until a later task resolves them
+        # (SP12 resolved MOD12 + SP10's NVEL and VARVOL names); SP12 records
+        # the one name left, BLKINIT, for SP15.
+        later = {n for spec in tasks for n in spec.get("resolves", ())}
         for spec in tasks:
             left = {n for n, f in families.items() if f["task"] == spec["plan_task"]}
-            self.assertEqual(left, set(spec["not_dispatched"]), spec["label"])
+            self.assertLessEqual(left, set(spec["not_dispatched"]), spec["label"])
+        self.assertEqual(set(families), set(dispatch.TASKS["SP12"]["not_dispatched"]))
+        self.assertEqual(set().union(*(spec["not_dispatched"] for spec in tasks)) - later, set(families))
+        # NVEL's helpers are only renamed (BC's copies); ON's 13-argument
+        # NATCRS is dispatched under its own name.
+        dispatched = resolved - {n for spec in tasks for n in spec.get("renamed_only", ())}
+        dispatched |= {n for spec in tasks for n in spec.get("own_names", ())}
         by_id = {u["id"]: u for u in self.units}
         module_of = {}
         for unit in self.units:
@@ -363,7 +416,11 @@ class ModuleInventoryChecks(unittest.TestCase):
                     missing.append((unit["source"], name))
         expected = set()
         for spec in tasks:
-            expected |= set(spec["deferred"]) | set(spec["left_external"])
+            expected |= set(spec["deferred"]) | set(spec["left_external"]) | set(spec.get("boundary_calls", ()))
+        # A deferred call moves with its file (SP12 moved BC's VOLS, and its
+        # bug 80 ECVOL call, into VOLS_BC_MOD); entries for files that no
+        # longer exist are superseded by the later task's entry.
+        expected = {(path, name) for path, name in expected if (ROOT / path).exists()}
         self.assertEqual(sorted(set(missing)), sorted(expected))
 
 

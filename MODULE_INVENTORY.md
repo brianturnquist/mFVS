@@ -355,7 +355,10 @@ MOD14 there are 136: none of SP11's 21 fire names collides any more. After
 SP08 + MOD14 there are 52: none of SP08's 84 extension names collides any
 more. After SP09 + MOD14 there are 23: none of SP09's 29 establishment names
 collides any more (SP02 counted 30; ESBLKD stopped colliding when SP07 gave
-its two initializers the names ESBLKD_ESTB and ESBLKD_STRP). No name
+its two initializers the names ESBLKD_ESTB and ESBLKD_STRP). After SP12
+there is 1: `BLKINIT`, each variant's load-time root, which the report now
+assigns to SP15 (kind `load-time root`); every other SP02 row is closed (see
+"SP12: remaining collisions" below). No name
 is defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since
@@ -456,7 +459,7 @@ until MOD09 accounts for their consumers.
 | SP08 | 18 | 93 | extension stubs and their real counterparts |
 | SP08 (mistletoe) | 1 | 1 | BC's DMRANN, dispatched with the mistletoe batch |
 | SP09 | 7 | 15 | establishment and sprouting alternates |
-| SP12 | 1 | 2 | DGF, whose DGCONS entries come from the `DGCONS_ENTRY` includes |
+| SP12 | 1 | 2 | DGF, whose DGCONS entries come from the `DGCONS_ENTRY` includes (since SP12: VARVOL and FVSVOL, 2 groups and 8 entries; DGF is MOD13's) |
 | MOD12 + SP10 | 4 | 10 | equations without a collision: BECSET, HTONT, VOLONT, FVSHANNBARE |
 | MOD13 | 15 | 40 | core: ERRGRO, OPFIND, OPADD, GENRPT, SDICAL, GHEADS, ECVOLS... |
 | MOD11 | 7 | 13 | input, expressions and database: EVTACT, EVTSTV, KEYRDR, DBSCASE, DBSIN... |
@@ -469,7 +472,11 @@ Every group's treatment is `intact` (63 coupled), `intact (separable)` (78),
 preserved (NVEL, 3), the include-fragment case (DGF), or blocked by a bug:
 EVTACT (bug 74: ALSOTRY's EVALSO reads EVTHEN's `LKECHO`), ON's VARVOL (bug
 75: OCFVOL and OBFVOL pass GVRVOL the flag they do not receive) and EXBM
-(bug 13). The other flagged groups were reviewed and move intact: SSTAGE and
+(bug 13). Since SP12 there is no include-fragment group (DGF's entries are
+in its source, and DGF is an ordinary coupled group) and VARVOL is no longer
+blocked: SP12a repaired bug 75 and SP12c moved the group intact. The
+treatments are now `intact` 65, `intact (separable)` 78, preserved 3 and
+blocked 2 (EVTACT and EXBM). The other flagged groups were reviewed and move intact: SSTAGE and
 FMCWD are guarded by a flag that only the receiving entry sets (FMFLAG,
 LPAIR), and SO's SNGCOE reaches FMCBA's dummies only through FFE activities
 that cannot exist when it is called. EXMIST's MSCHPUT and MSCHGET named
@@ -621,6 +628,8 @@ Not dispatched (`NOT_DISPATCHED`):
 - NATCRS, OCFVOL, OBFVOL and GETEQN, ENTRY points of ON's VARVOL, which is
   blocked by bug 75 (SP12 also renames ON's 13-argument NATCRS).
 
+SP12 resolved all of these except BLKINIT (see "SP12: remaining collisions").
+
 The indexer resolves a call through a generic interface to its specifics.
 It treats a call through a dispatcher's pointer as a `procedure-pointer`
 boundary. It reports BINDIMPL's procedure arguments as `bindings`, apart
@@ -761,8 +770,8 @@ as `SP09 + MOD14 (establishment)`.
 
 ### MOD14: stub-only extensions
 
-Added 1 December 2026; `check_equation_dispatch.py` (task `MOD14`, the
-default) checks it against `8fbe63f0`. Seven extensions have no
+Added 1 December 2026; `check_equation_dispatch.py --task MOD14` checks it
+as committed (`--candidate d3de4dd3`) against `8fbe63f0`. Seven extensions have no
 implementation here, only a stub in `base/` whose host routine's ENTRY
 points answer for them. Each has one implementation, so nothing is
 dispatched.
@@ -781,6 +790,65 @@ dispatched.
 
 `module_inventory.py --entries` reports the six moved groups, and EXBM's,
 as `MOD14 (stub-only extensions)`.
+
+### SP12: remaining collisions
+
+Added 1 December 2026; `check_equation_dispatch.py` (task `SP12`, the
+default) checks the working tree against `d3de4dd3`. SP12 closed the SP02
+table except BLKINIT, in five batches:
+
+- SP12a repaired bug 75 (ON's VARVOL passes GVRVOL a local logical for the
+  flag its entry lacks), a separate change before the move.
+- SP12b gave every variant the same `vbase/dgf.f90`. Its entries are
+  `DGCONS` (no argument, 23 variants) and `DGCONS_EM(IDTYPE)` (EM's RCON);
+  only EM's code reads IDTYPE. The two `DGCONS_ENTRY` includes are deleted,
+  so `PRGPRM` is the only include that still differs by variant.
+- SP12c moved the volume ENTRY groups of ON's VARVOL and the U.S. FVSVOL
+  intact into VARVOL_ON_MOD (`canada/on/varvol_on_mod.f90`) and
+  FVSVOL_VVOLUME_MOD (`vvolume/fvsvol_vvolume_mod.f90`). The hosts keep their
+  names and a legacy wrapper, as SP08's stub hosts did; the entries became
+  NATCRS_ON, OCFVOL_ON, OBFVOL_ON and GETEQN_ON, and NATCRS_VVOLUME and so on.
+  NATCRS_MOD (`dispatch/natcrs_mod.f90`) dispatches NATCRS (the U.S.
+  twenty-one-argument contract), OCFVOL, OBFVOL and GETEQN (whose
+  implementations differ in two character lengths, 10 and 11, dispatched as
+  HABTYP is), and ON's thirteen-argument NATCRS under its own name,
+  NATCRS_ARGS13, which has no legacy external. ON's VOLS and the bug 55
+  adapter in FMSVOL_BASE call NATCRS_ARGS13; a thirteen-argument call to
+  NATCRS is rejected. In ON the legacy external NATCRS now has the U.S.
+  contract and nothing bound to it; MOD09's inventory lists no outside
+  consumer.
+- SP12d dispatched VOLS: VOLS_BC, VOLS_ON, VOLS_IE (20 variants) and
+  VOLS_ORGANON (OC, OP). FVS and UPDATE import it. BC's deferred ECVOL call
+  (bug 80) moved with its VOLS.
+- SP12e renamed BC's copy of an older NVEL `voleqdef.f90` into
+  VOLEQDEF_BC_MOD (`volume/voleqdef_bc_mod.f90`): VOLEQDEF_BC and its 15
+  helpers, GETVARIANT_BC to R10_EQN_BC, including the calls among them,
+  which under the old names would reach NVEL's newer routines. Its default
+  equations differ from NVEL's in about 400 lines. VOLEQDEF_MOD
+  (`dispatch/voleqdef_mod.f90`) dispatches VOLEQDEF and keeps no legacy
+  external, since NVEL owns that symbol; FVS's 25 callers (the 24 SITSET
+  routines and INVVOLEQNUM) import it. BC binds VOLEQDEF_BC, and the other
+  23 variants bind VOLEQDEF_NVEL (`volume/voleqdef_nvel_mod.f90`), an
+  adapter that calls NVEL's VOLEQDEF unchanged. NVEL is now linked into BC
+  with the same 146 entries as every other variant (it had 2); BC's own
+  model calls never reach it. The 15 helpers are only renamed: nothing outside
+  the module calls them.
+
+The checked interfaces rejected one call, present in original F77:
+FMCROWW passes NATCRS a LOGICAL for its one-character live/dead code (new
+**bug 82**). It stays on NATCRS's legacy external, listed as deferred.
+
+COMMON blocks: the 11 blocks written inline in source files (QFACOM, FFCOM,
+GENRCM, INTREECOM, CKEYFN, BECREF, TAPER, VOLMET, INFO, SITEFPRM and
+FVSVOLCOM) each belong to one file set, and NVEL declares none. A new
+inventory test requires every named COMMON in the union to have one storage
+layout (member sizes and shapes); TAPER's two declarations and SITEFPRM's
+four differ only in member names, and SITEFPRM's H1 is INTEGER*4 in
+`start2.f90` and REAL*4 in `whphg.f90`, the same storage.
+
+BLKINIT stays per variant: it is each variant's load-time root, bound to the
+C name `fvsBlockDataInit`, and MOD12 + SP10 left it for SP15's per-default
+initialization. The collision report lists it as SP15's.
 
 ## Target module layers and first pilot
 

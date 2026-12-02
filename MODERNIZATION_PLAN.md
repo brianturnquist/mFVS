@@ -18,8 +18,11 @@ families and moved the rest of the fire code into modules, SP08 + MOD14
 did the same for the stubbed extensions, with each stub as one more
 implementation, and SP09 + MOD14 did the same for the establishment
 families. MOD14 then moved the stub-only extensions into modules, leaving
-EXBM to bug 13 and newmist's BLOCK DATA to MOD20. The next task is SP12
-(remaining collisions).
+EXBM to bug 13 and newmist's BLOCK DATA to MOD20. SP12 closed the remaining
+name collisions (ON's and the U.S. volume entries, VOLS, BC's copy of NVEL's
+default-equation routine with NVEL now linked into BC, and EM's DGCONS
+entry), leaving only BLKINIT, each variant's load-time root, to SP15. The
+next task is MOD13 (core simulation orchestration).
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -226,10 +229,11 @@ reaches them.
 | IE BFVOL's RXDIBS call (MOD12f) | 79 | IE's BFVOL declares RXDIBS's integer log count REAL. It stays on RXDIBS's legacy external until a separate model correction, with a deck for board-foot methods 3 and 4. |
 | CUTQFA's CLSSTK calls (MOD12a) | 78 | CUTQFA passes the integer `0` for CLSSTK's real lower height limit. It stays on CLSSTK's legacy external, listed as deferred, until a separate fix passes `0.`. |
 | ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies (ESUCKR_ESTB and ESUCKR_STRP since SP09 + MOD14, which moved them unchanged) pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
-| BC's VOLS ECVOL call (SP08c) | 80 | BC's VOLS passes ECVOL the older five-argument list its economics stub declared. It stays on ECVOL's legacy external, listed as deferred, until a separate fix passes the real routine's four arguments. |
+| BC's VOLS ECVOL call (SP08c) | 80 | BC's VOLS passes ECVOL the older five-argument list its economics stub declared. It stays on ECVOL's legacy external, listed as deferred, until a separate fix passes the real routine's four arguments. SP12d moved the call, unchanged, into VOLS_BC_MOD. |
+| FMCROWW's NATCRS call (SP12c) | 82 | FMCROWW passes NATCRS a LOGICAL for its one-character live/dead code (and its crown species group as the species index). It stays on NATCRS's legacy external, listed as deferred, until a separate fix passes `'L'`; the species index needs its own model decision. |
 | Extension stubs (SP08) | 81 | Repaired by SP08 + MOD14: each stub ENTRY now declares its arguments as the real routine does. Declarations only; the stub variants' results are unchanged. |
 | IEDiag deck (MOD11) | 76 | After the fatal FVS39, ALGEXP reads the closed keyword file; IEDiag's `fort.15` and `fort.16` record that. Fixing it changes those outputs, so make it a separate change. |
-| MOD11 (EVTACT), SP10/SP12 (ON's VARVOL), MOD14 (EXBM) | 74, 75, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. |
+| MOD11 (EVTACT), MOD14 (EXBM) | 74, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. ON's VARVOL (bug 75) was the third; SP12a repaired it and SP12c moved the group. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
 | MOD19 | 66 | Settle transaction failure behavior before migrating database resource state. |
 | SP19 (repaired 19 November 2026) | 22, 28, 44, 47 | Repaired before Phase 5: 44 and 47 were undefined, layout-dependent reads (44 also wrote out of bounds); 28's biocontrol handlers read an unassigned flag and stopped on a type mismatch; 22 was introduced by the free-form conversion. Their decks are now part of the BC/ON suites. |
@@ -2145,7 +2149,7 @@ several native implementations against the same configuration.
   other 21 variants run the stubs' per-cycle entries in every deck but give
   no extension keyword. Windows and Linux were not run (MOD06a).
 
-- [ ] **SP12 — Remaining collisions.**
+- [x] **SP12 — Remaining collisions.**
   Cover `RDBLK1`, `VOLS`, `DGCONS_ENTRY` (EM), the inline COMMON blocks, and
   anything else SP02 lists. This includes the Canadian volume code (BC and ON
   use 3 volume files instead of NVEL's 152) and the apparent same-variant
@@ -2158,6 +2162,193 @@ several native implementations against the same configuration.
   routines, which BC takes from an older copy of NVEL's `voleqdef.f90`, and
   ON's VARVOL entry points once bug 75 is fixed. Acceptance: the SP02 table
   has no open rows.
+
+  Scope, 1 December 2026, at `d3de4dd3`. `module_inventory.py --collisions`
+  listed 23 names. RDBLK1 stopped colliding at SP07 and SP08 + MOD14 moved
+  its initializers, and CFTOPK and R9CLARK were never real duplicates (SP02:
+  explicit interface bodies; MOD12a dispatched CFTOPK). Left were VOLS; EM's
+  DGCONS; ON's VARVOL group (NATCRS, OCFVOL, OBFVOL, GETEQN) against the
+  U.S. FVSVOL group; BC's copy of NVEL's `voleqdef.f90` (VOLEQDEF and 15
+  helpers); and BLKINIT. The 11 COMMON blocks written inline in sources were
+  checked rather than changed. Batches, leaf first:
+  - **SP12a**, bug 75's repair, a separate correctness change: ON's VARVOL
+    passes GVRVOL a local logical for the flag OCFVOL and OBFVOL do not
+    receive. Done.
+  - **SP12b**, DGCONS: one `vbase/dgf.f90` for all 24 variants, with
+    `entry DGCONS` (23 variants) and `entry DGCONS_EM(IDTYPE)` (EM's RCON);
+    the two per-variant `DGCONS_ENTRY` includes are deleted. Done.
+  - **SP12c**, the volume ENTRY groups of ON's VARVOL and the U.S. FVSVOL,
+    with ON's NATCRS under its own name. Done.
+  - **SP12d**, VOLS (4 implementations). Done.
+  - **SP12e**, BC's `voleqdef.f90` renamed `_BC`, VOLEQDEF dispatched, and
+    NVEL linked into BC. Done.
+
+  Not changed: BLKINIT, each variant's load-time root (bound to the C name
+  `fvsBlockDataInit`, which `base/blkinit.c` calls when the program or
+  library loads). MOD12 + SP10 left it per variant until SP15's per-default
+  initialization takes over, and SP12 keeps that decision; the collision
+  report now assigns it to SP15 (kind `load-time root`). It is the only
+  remaining row.
+
+  Result, 1 December 2026 (macOS arm64, GNU Fortran 15.2.0).
+
+  *SP12a, bug 75.* VARVOL declares `LNOFLG`, sets it `.false.` before each
+  GVRVOL call, and passes it in place of BTKFLG (OCFVOL) and CTKFLG (OBFVOL).
+  New ON deck `ONGevorkiantz` selects method 5 for cubic and board-foot
+  volume, with a thinning, a cut list and the snag reports, so both entries
+  reach GVRVOL (ON's default methods are 8, and no deck selected 5). With
+  `-O0`, the pre-repair ON program stops on it with a segmentation fault at
+  `gvrvol_mod.f90:48` (`LDANUW = BTKFLG`, address 0); the repaired program
+  completes, with the summary tables of the `-O2` build. At `-O2` ON's 37
+  suite files, the new deck's included, match corrected `513a51c5` and
+  immediate `d3de4dd3`, verified on their own before the next batch:
+  GVRVOL ignores both flags. FOUND_BUGS records the repair.
+
+  *SP12b, DGCONS.* EM's RCON calls `DGCONS_EM(IDTYPE)`; the others call
+  DGCONS as before. Only EM's coefficient bank reads IDTYPE (`DGFIE`,
+  `IB = 2`, after `if (LCONS)`), so no other entry path reaches the dummy.
+  `PRGPRM` is now the only include that differs by variant. DGF's ENTRY
+  group is an ordinary coupled group, owned by MOD13 with the rest of DGF.
+
+  *SP12c, volume entries.* VARVOL_ON_MOD (`canada/on/varvol_on_mod.f90`) and
+  FVSVOL_VVOLUME_MOD (`vvolume/fvsvol_vvolume_mod.f90`) hold the two groups
+  intact. The hosts keep their names and a legacy wrapper, as SP08's stub
+  hosts do; their entries became NATCRS_ON, OCFVOL_ON, OBFVOL_ON, GETEQN_ON
+  and NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME, GETEQN_VVOLUME.
+  NATCRS_MOD (`dispatch/natcrs_mod.f90`) dispatches:
+  - NATCRS, with the U.S. twenty-one-argument contract, bound in the 22 U.S.
+    variants;
+  - NATCRS_ARGS13, ON's thirteen-argument NATCRS under its own name, bound
+    only in ON. ON's VOLS and the bug 55 adapter in FMSVOL_BASE (whose local
+    interface gave way to the import) call it, and nothing else does; a
+    thirteen-argument call to NATCRS is rejected. It has no legacy external;
+  - OCFVOL and OBFVOL, one contract each;
+  - GETEQN, whose implementations declare its two strings with 10 (ON) and
+    11 (U.S.) characters, dispatched as HABTYP is, with assumed-length
+    dummies. Nothing in the model calls it.
+  BC links neither group. `dispatch/natcrs_ext.f90` keeps the legacy
+  externals NATCRS, OCFVOL, OBFVOL and GETEQN. In ON the legacy NATCRS now
+  has the U.S. contract and nothing bound to it; MOD09's API inventory lists
+  no outside consumer of it, and the one test driver that called it
+  (`check_focused_bugs.py`'s ON NATCRS case) now imports NATCRS_ARGS13. No ON
+  deck reached ON's NATCRS (its default methods are 8), so new deck
+  `ONNatcrs` selects method 6 for cubic and board-foot volume, with a
+  thinning, a cut list and the snag reports.
+
+  The checked interface rejected one call, present in original F77:
+  FMCROWW passes NATCRS the LOGICAL `LDDUM` for its one-character live/dead
+  code, and its crown species group as the species index (new **bug 82**;
+  NVEL treats the zero byte as live and writes `'L'` into it). Under rule 4
+  it stays on NATCRS's legacy external, listed as `DEFERRED`.
+
+  *SP12d, VOLS.* VOLS_BC, VOLS_ON, VOLS_IE (20 variants) and VOLS_ORGANON
+  (OC, OP) in their own modules; VOLS_MOD dispatches VOLS, and FVS and
+  UPDATE import it. BC's ECVOL call (bug 80) moved with BC's VOLS and stays
+  deferred.
+
+  *SP12e, BC's voleqdef.* BC's `volume/voleqdef.f90` is a copy of an older
+  NVEL `voleqdef.f90` whose default equations differ from NVEL's in about
+  400 lines, and BC's results depend on it (SITSET and the VOLEQNUM keyword
+  call it), so it stays BC's. VOLEQDEF_BC_MOD (`volume/voleqdef_bc_mod.f90`)
+  holds its 16 routines renamed `_BC`, and the 14 calls among them use the
+  new names: under the old names they would reach NVEL's newer routines once
+  NVEL is linked. VOLEQDEF_MOD dispatches VOLEQDEF with no legacy external,
+  because NVEL owns that symbol and its own routines call it directly; FVS's
+  25 callers (the 24 SITSET routines and INVVOLEQNUM) import it. BC binds
+  VOLEQDEF_BC; the other 23 variants bind VOLEQDEF_NVEL
+  (`volume/voleqdef_nvel_mod.f90`), an adapter that passes its arguments to
+  NVEL's VOLEQDEF unchanged. The other 15 names are only renamed: nothing
+  outside the module calls them. BC's manifest now has the same 146 NVEL
+  entries as every other variant, so BC links NVEL; its model calls never
+  reach it. BC's library therefore exports NVEL's VOLEQDEF family where it
+  exported its copy's (an outside caller of `voleqdef_` in BC now gets
+  NVEL's equations, as in every other variant).
+
+  *Inline COMMON blocks.* QFACOM, FFCOM, GENRCM, INTREECOM, CKEYFN, BECREF,
+  TAPER, VOLMET, INFO, SITEFPRM and FVSVOLCOM each belong to one file set,
+  and NVEL declares no COMMON. A new inventory test requires every named
+  COMMON in the union to have one storage layout. TAPER's two declarations
+  (BC's LOG and VLM) and SITEFPRM's four (ORGANON) differ only in member
+  names, and SITEFPRM's H1 (INTEGER*4 in `start2.f90`, REAL*4 in
+  `whphg.f90`) has the same storage.
+
+  Verification:
+  - SP12a on its own: ON 37/37 files against corrected and immediate (above).
+  - SP12b–e together: the full suite passes **24/24** against corrected
+    `513a51c5` and **24/24** against immediate `d3de4dd3`, restart files
+    included. All 22 U.S. variants also match original F77, with BC and ON's
+    documented keyword-input differences. After `ONNatcrs` was added, ON's 41
+    files match both references again.
+  - Under poisoned storage, IE, BC, EM, OC, NE, SN, WS and AK match corrected
+    and immediate. ON differs only by the 16 bytes of `ONRestart.stop` and
+    `ONLimitRestart.stop` that bug 73 explains, as since SP06; the two new
+    ON decks match.
+  - `check_equation_dispatch.py --task SP12` (the default) passes: 3
+    dispatchers, 7 implementation modules, and 30 other changed sources
+    holding only imports and the reviewed edits. New SP12 checks: no call in
+    VOLEQDEF_BC_MOD may use an NVEL name, and VOLEQDEF_NVEL may only forward
+    its frozen arguments to NVEL's VOLEQDEF. Its 16 compiler probes (13 calls
+    through NATCRS, NATCRS_ARGS13, OCFVOL, OBFVOL, GETEQN, VOLS and VOLEQDEF,
+    and 3 bindings) behave as expected, and the unbound control stops with
+    its message. Ten planted changes are each reported once: a moved body
+    line, a renamed ENTRY point, a module's public list, a dispatcher's
+    argument order, a binder target, a foreign import, a manifest line, a
+    call in VOLEQDEF_BC_MOD reverted to NVEL's name, the bug 75 repair and
+    the adapter's body. `--task MOD14` now checks MOD14 as committed
+    (`--candidate d3de4dd3`); it and `--task MOD12`, `SP11`, `SP08` and
+    `SP09` still pass.
+  - The 16 inventory tests pass, the new COMMON-layout test among them. The
+    collision report lists one name, BLKINIT (SP15); `--entries` reports
+    VARVOL's and FVSVOL's groups as `SP12`, intact, and only EVTACT and EXBM
+    as blocked.
+  - All 24 libraries keep every symbol they exported at `d3de4dd3`, with
+    its kind. The 23 other than BC each add 22 module procedure symbols and
+    `dgcons_em_`. BC adds 61 module procedure symbols and 406 others, every
+    one an export the other variants already have: NVEL's entry points and
+    the legacy externals NATCRS, OCFVOL, OBFVOL, GETEQN and DGCONS_EM. BC's
+    `voleqdef_`, `getvariant_` and R*_EQN exports now come from NVEL, not
+    from its old copy (see SP12e).
+  - Make (IE): a no-op rebuild compiles nothing; an implementation-only
+    edit to VOLS_IE_MOD recompiles only it; an interface edit to NATCRS_MOD
+    recompiles the module and exactly its four IE importers (its
+    `_ext.f90` file, the binder, FMSVOL_BASE_MOD and VOLS_IE_MOD). Make
+    reports no circular module dependency except DBSTABLES_MOD's, which
+    predates this task.
+  - CMake 4.4.3 (MOD09's Darwin flags) builds IE, and its program
+    reproduces all 58 generated IE outputs of the Make program. BC's CMake
+    build stops in CFIM's C++ (`fire/cfim/cfim.cpp`, narrowing errors) before
+    any Fortran; SP12 does not touch it (MOD06a).
+  - Also passing: `check_module_moves.py` (224 probes),
+    `check_istfnb_pilot.py` (25/25), `check_rng_callbacks.py`,
+    `check_build_support.py`, `check_nvel_parsing.py`,
+    `check_nvel_repairs.py`, `check_canadian_repairs.py` (18/18 with its
+    decks, bug 47's through VOLEQDEF_BC), `check_focused_bugs.py` (ON's
+    NATCRS case through NATCRS_ARGS13), `check_db_transactions.py`,
+    `check_stkval.py`, `check_poison_storage.py` (5/5),
+    `check_cwd_reuse.py`, `check_snag_volumes.py` (its fixture now compiles
+    NATCRS_MOD and binds its OCFVOL stub), `check_block_data_init.py`
+    (24 variants; BC's COMMON image is unchanged with NVEL linked),
+    `check_api_boundary.py` (IE; BC and ON species), the memory-table
+    client, `test_corrected_reference.py` and `test_suite_status.py`.
+  - Measured coverage (gcov) in IE, EM, OC, ON and BC: every VOLS
+    implementation runs in every deck; NATCRS_VVOLUME runs in IE, EM and OC;
+    VOLEQDEF_NVEL in IE, EM, OC and ON; VOLEQDEF_BC (with R1_EQN_BC) in BC;
+    DGCONS in IE, ON and BC and DGCONS_EM in EM; OCFVOL_ON and OBFVOL_ON in
+    ON (method 8, its default, and 5 in `ONGevorkiantz`); and NATCRS_ON,
+    through NATCRS_ARGS13 from VOLS_ON and from the FMSVOL adapter, in
+    `ONNatcrs`.
+  - Every build compiles with no argument-mismatch warning. `git diff
+    --check` reports only the CRLF line endings of the ON test makefile's
+    new lines.
+
+  Coverage limits: no `intent` was added, so argument mutation is not
+  checked. Not reached: GETEQN, which nothing in the model calls; the U.S.
+  OCFVOL_VVOLUME and OBFVOL_VVOLUME (method 8, which no U.S. deck selects;
+  they only write debug output); the VARVOL and FVSVOL host entries, which
+  nothing calls; and 14 of BC's 16 voleqdef routines (other regions and the
+  FIA routine). They are coverage gaps, not inferred safe from another
+  variant. FMCROWW's NATCRS call (bug 82) stays unchecked. Windows and Linux
+  were not run (MOD06a).
 
 - [ ] **MOD13 — Migrate core simulation orchestration.**
   Depends on its callee batches above. Work through initialization, cycle

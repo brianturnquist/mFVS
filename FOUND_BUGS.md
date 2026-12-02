@@ -2397,7 +2397,8 @@ reads both only in its unused-argument suppression (`LDANUW = BTKFLG`,
 
 **Status:** found 29 November 2026 by MOD08's ENTRY-group review. Present in
 the pinned original F77 (`canada/on/varvol.f`, both `CALL GVRVOL`
-statements). Unfixed and, in the current build, without effect.
+statements). Repaired 1 December 2026 by SP12a, as a separate change before
+SP12c moved the group (see the repair paragraph below).
 
 The missing dummy is passed as a null address, so GVRVOL's two reads are
 reads through it. They are dead stores, which `-O2` removes: ON's Hardwood
@@ -2411,6 +2412,18 @@ selects 5.
 not receive; GVRVOL ignores both, so results cannot change. Make it with
 the batch that renames ON's volume entries (SP10/SP12), as a separate
 correctness change.
+
+**Repair (SP12a, 1 December 2026):** VARVOL has a local logical, `LNOFLG`,
+set to `.false.` before each GVRVOL call; OCFVOL passes it for BTKFLG and
+OBFVOL for CTKFLG. A new ON deck, `ONGevorkiantz`, selects method 5 for
+cubic and board-foot volume with a thinning, a cut list and the snag
+reports, so both entries reach GVRVOL. Built with `-O0`, the pre-repair ON
+program stops on it with a segmentation fault at `gvrvol_mod.f90:48`
+(`LDANUW = BTKFLG`, address 0); the repaired one completes, and its summary
+tables equal those of the default `-O2` build. At `-O2` ON's 37 suite
+outputs, the new deck's included, match corrected `513a51c5` and immediate
+`d3de4dd3`, as expected, since GVRVOL ignores both flags. With the repair the
+MOD08 review no longer flags the group, and SP12c moved it intact.
 
 ## 76. After an invalid COMPUTE name, ALGEXP keeps reading the closed keyword file
 
@@ -2551,7 +2564,8 @@ BC never links the real economics extension and the stub ignores its
 arguments, so nothing is computed from the call. SP08 + MOD14 gives the
 stub the real routine's four arguments (bug 81) and leaves BC's VOLS on
 ECVOL's legacy external, listed as deferred, which does not check the call.
-With the real extension, the call would pass the species index as the tree
+SP12 moved BC's VOLS into VOLS_BC_MOD (`canada/bc/vols_bc_mod.f90`) with the
+call unchanged and still deferred. With the real extension, the call would pass the species index as the tree
 index, IT as the log diameters and LOGDIA as the log volumes.
 
 **Suggested fix:** pass the four arguments ECVOL takes, the tree index and
@@ -2605,3 +2619,38 @@ stub variants' results are unchanged. Where two econ entries need different
 declarations for one dummy name, the later entry's dummy is renamed
 (`IY_ECHARV`, `IY_ECCALC`, `ICYC_ECIN`, and the real routines' names in
 ECVOL, ECNGET and ECNPUT).
+
+## 82. FMCROWW passes NATCRS a LOGICAL as its one-character live/dead code
+
+**Variants:** AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT,
+WC and WS, which link the western crown-weight routine FMCROWW
+(`fire/base/fmcroww_base_mod.f90` since SP11 + MOD14).
+
+**Location:** for crown species group 2 (aspen), FMCROWW computes the stem
+volume with `call NATCRS(V,VM,SCFDUM,BFDUM,SPI,D,H,.false.,...,LDDUM,
+CTKFDUM,BTKDUM,-1)`. `LDDUM` is a LOGICAL set to `.false.`; NATCRS
+(`vvolume/fvsvol.f90`, now NATCRS_VVOLUME) declares that argument
+`character(len=1) :: LIVEDEAD`. NATCRS passes it on to NVEL's VOLINITNVB as
+`LIVE`, which reads it and, when it is not `'D'`, assigns `'L'` to it
+(`volume/NVEL/volinit.f90`, line 778). The call also passes `SPI`,
+FMCROWW's crown species group (1 to 19), where NATCRS expects the variant's
+species index, which it uses to select METHC and VEQNNC.
+
+**Status:** found 1 December 2026 when SP12 gave NATCRS a checked
+interface: gfortran rejects the call (a LOGICAL(4) passed to CHARACTER(1)).
+Present in the pinned original F77 (`fire/base/fmcroww.f`: `CALL NATCRS (V,
+VM,SCFDUM,BFDUM,SPI,D,H,.FALSE., ... LDDUM,CTKFDUM,BTKDUM,-1)` with `LOGICAL
+LDDUM`). Unfixed; FMCROWW's call stays on NATCRS's legacy external, listed
+as deferred, which does not check it.
+
+NVEL reads the first byte of `LDDUM` (zero), which is neither `'L'` nor
+`'D'`, so it treats the tree as live, and its assignment writes `'L'` into
+that byte of the LOGICAL. FMCROWW sets `LDDUM` again before each call and
+reads it nowhere else, so the write has no further effect. The species
+index is a separate question for the model: an aspen tree's volume comes
+from the equation of whichever native species has index 2.
+
+**Suggested fix:** declare the live/dead argument `character(len=1)` and pass
+`'L'`, which is what NVEL now substitutes, so results cannot change; then
+FMCROWW can import NATCRS from NATCRS_MOD. Decide the species index
+separately, as a model correction with its own comparison.

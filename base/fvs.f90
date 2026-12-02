@@ -24,6 +24,7 @@ subroutine FVS(IRTNCD)
   use EXDFB_MOD, only: DFBSCH, DFBINV, DFBOUT
   use EXBRUS_MOD, only: BRSETP, BRPR, BRROUT
   use EXBUDL_MOD, only: BWEOUT
+  use VOLS_MOD, only: VOLS
   implicit none
 
   !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT

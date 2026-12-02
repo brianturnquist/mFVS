@@ -285,10 +285,11 @@ F77 that the restart and tree-file allowance does not cover. Its `fort.15` and
 `fort.16` outputs are bug 76 in [FOUND_BUGS.md](../../FOUND_BUGS.md); the
 references produce them too.
 
-## Per-variant dispatchers (MOD12 + SP10, SP11 + MOD14, SP08 + MOD14, SP09 + MOD14, MOD14)
+## Per-variant dispatchers (MOD12 + SP10, SP11 + MOD14, SP08 + MOD14, SP09 + MOD14, MOD14, SP12)
 
 ```sh
-python3 -B tests/parity/check_equation_dispatch.py                      # MOD14, working tree
+python3 -B tests/parity/check_equation_dispatch.py                      # SP12, working tree
+python3 -B tests/parity/check_equation_dispatch.py --task MOD14         # MOD14 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task MOD12         # MOD12 + SP10 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task SP11          # SP11 + MOD14 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task SP08          # SP08 + MOD14 as committed
@@ -330,11 +331,28 @@ the other full establishment variants, ESSPRT's between `vestb` and `vstrp`,
 and ESSUBH's three lists), so they are generic interfaces with no legacy
 external symbol, as MOD12b's are.
 
-`--task` selects the tables. `MOD12`, `SP11`, `SP08` and `SP09` check the
-commits that completed them (`--candidate`, default `e6e1b61f`, `dca1cc91`,
-`2f874ab7` and `8fbe63f0`) against the commits before them (`a30adfc4`,
-`e6e1b61f`, `dca1cc91`, `2f874ab7`); `MOD14` (the default) checks the
-working tree against `8fbe63f0`. `--candidate REV` checks any commit instead of the working
+SP12 (remaining collisions) has three dispatchers. `NATCRS_MOD` dispatches
+the volume ENTRY points of ON's VARVOL and the U.S. FVSVOL, whose hosts keep
+their names in `VARVOL_ON_MOD` and `FVSVOL_VVOLUME_MOD` as SP08's stub hosts
+do; ON's thirteen-argument NATCRS is bound to its own name, `NATCRS_ARGS13`
+(`SP12_OWN_NAMES`), which has no legacy external. `VOLS_MOD` dispatches
+VOLS. `VOLEQDEF_MOD` dispatches VOLEQDEF with no legacy external, since NVEL
+owns that symbol: BC binds `VOLEQDEF_BC` from its renamed copy of NVEL's
+`voleqdef.f90`, whose other 15 routines are only renamed
+(`SP12_RENAMED_ONLY`), and the other variants bind the adapter
+`VOLEQDEF_NVEL`, which must only forward its frozen arguments to NVEL's
+VOLEQDEF. Inside `VOLEQDEF_BC_MOD` the calls among the renamed routines must
+use the new names and no call may use an old one, which would reach NVEL's
+routine. The manifests may also drop the two `DGCONS_ENTRY` includes, add
+the adapter where NVEL's `voleqdef.f90` was linked, and give BC the NVEL
+block every other variant links. The repairs and reviewed edits of SP12a
+(bug 75) and SP12b (DGCONS) are in `SP12_REVIEWED`.
+
+`--task` selects the tables. `MOD12`, `SP11`, `SP08`, `SP09` and `MOD14`
+check the commits that completed them (`--candidate`, default `e6e1b61f`,
+`dca1cc91`, `2f874ab7`, `8fbe63f0` and `d3de4dd3`) against the commits
+before them (`a30adfc4`, `e6e1b61f`, `dca1cc91`, `2f874ab7`, `8fbe63f0`);
+`SP12` (the default) checks the working tree against `d3de4dd3`. `--candidate REV` checks any commit instead of the working
 tree. An implementation module must hold the frozen units indented by two
 columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and END
 lines (a renamed function keeps its result variable through `result`).
@@ -350,7 +368,7 @@ only imports, removed declarations and the edits listed in `REVIEWED`. For
 SP11, the three FMBIOGRP includes must have become `FMBIOGRP_BC`, `_IE` and
 `_KT` in their own modules, each holding the include's assignment
 unchanged and called by its variant's BLKINIT right after FMCBLK_BASE.
-`NOT_DISPATCHED`, `DEFERRED` (bugs 78 and 79) and `LEFT_EXTERNAL` record
+`NOT_DISPATCHED`, `DEFERRED` (bugs 78–80 and 82) and `LEFT_EXTERNAL` record
 the names and calls left out, with their reasons; the inventory test
 requires every other caller to import what it calls.
 
@@ -366,7 +384,11 @@ changed files; planted changes to an implementation statement, a
 dispatcher's argument order, a binder target, a caller statement, an
 import of a name the module does not own, a wrapper's argument order, a
 moved body and a manifest line are all reported, and for SP11 also an
-FMBIOGRP value and a kept ENTRY point's wrapper type.
+FMBIOGRP value and a kept ENTRY point's wrapper type. For SP12, ten planted
+changes are each reported once: a moved body line, a renamed ENTRY point, a
+module's public list, a dispatcher's argument order, a binder target, a
+foreign import, a manifest line, a call in `VOLEQDEF_BC_MOD` reverted to
+NVEL's name, the bug 75 repair and the NVEL adapter's body.
 
 ## Poisoned storage (SP03)
 

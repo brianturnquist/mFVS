@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly
+all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly ONGevorkiantz ONNatcrs
 
 Hardwood :
 	@echo "Test Hardwood (1 stands)"
@@ -92,3 +92,15 @@ ONStubOnly :
 	rm -f ONStubOnly.db ONStubOnly.out ONStubOnly.sum
 	-../../bin/FVSon --keywordfile=ONStubOnly.key
 	@echo "Test ONStubOnly ended"
+
+ONGevorkiantz :
+	@echo "Test ONGevorkiantz (SP12 / bug 75: volume method 5 through OCFVOL and OBFVOL)"
+	rm -f ONGevorkiantz.db ONGevorkiantz.out ONGevorkiantz.sum ONGevorkiantz.sng
+	-../../bin/FVSon --keywordfile=ONGevorkiantz.key
+	@echo "Test ONGevorkiantz ended"
+
+ONNatcrs :
+	@echo "Test ONNatcrs (SP12: volume method 6 through NATCRS_ARGS13 and the FMSVOL adapter)"
+	rm -f ONNatcrs.db ONNatcrs.out ONNatcrs.sum ONNatcrs.sng
+	-../../bin/FVSon --keywordfile=ONNatcrs.key
+	@echo "Test ONNatcrs ended"

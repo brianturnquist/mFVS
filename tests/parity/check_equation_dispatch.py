@@ -1,6 +1,7 @@
 """Check per-variant dispatch: MOD12 + SP10 (equations), SP11 + MOD14 (fire),
-SP08 + MOD14 (stubbed extensions) and SP09 + MOD14 (establishment), and
-MOD14's whole-file moves of the stub-only extensions.
+SP08 + MOD14 (stubbed extensions), SP09 + MOD14 (establishment) and SP12
+(remaining collisions), and MOD14's whole-file moves of the stub-only
+extensions.
 
 Each batch moved every implementation of some colliding families into its
 own module and put one dispatcher per family in dispatch/. For an
@@ -15,12 +16,17 @@ implementation. Names whose implementations have different argument lists are
 generic interfaces with one specific per argument list. Files of the family
 without a name collision moved whole into modules by the MOD10/MOD11 method.
 
---task selects the task. MOD12, SP11, SP08 and SP09 compare the commit that
-completed them (--candidate, default MOD12_DONE, SP11_DONE, SP08_DONE or
-SP09_DONE) with the commit before them (PRE_MOD12, PRE_SP11, PRE_SP08,
-PRE_SP09); MOD14, the default, compares the working tree with the commit
-before it (PRE_MOD14). MOD14 dispatches nothing: it only moves files whole,
-so its compiler controls have no dispatcher or unbound control. In SP08 each
+--task selects the task. MOD12, SP11, SP08, SP09 and MOD14 compare the commit
+that completed them (--candidate, default MOD12_DONE, SP11_DONE, SP08_DONE,
+SP09_DONE or MOD14_DONE) with the commit before them (PRE_MOD12, PRE_SP11,
+PRE_SP08, PRE_SP09, PRE_MOD14); SP12, the default, compares the working tree
+with the commit before it (PRE_SP12). MOD14 dispatches nothing: it only moves
+files whole, so its compiler controls have no dispatcher or unbound control.
+SP12's hosts VARVOL (ON) and FVSVOL (U.S.) keep their names, like SP08's stub
+hosts; ON's thirteen-argument NATCRS is dispatched under its own name,
+NATCRS_ARGS13; BC's copy of NVEL's voleqdef.f90 is renamed NAME_BC (calls
+among its units too) and only VOLEQDEF is dispatched, with no legacy external,
+the other variants binding the NVEL adapter VOLEQDEF_NVEL. In SP08 each
 stubbed extension has one dispatcher, named after its stub's host routine
 (SP08_HOSTS); the stub file's host keeps its name in module HOST_STUB_MOD and
 its ENTRY points are the NAME_STUB implementations, compared with the frozen
@@ -481,10 +487,133 @@ MOD14_LEFT_EXTERNAL: set[tuple[str, str]] = set()
 MOD14_DEFERRED: dict[tuple[str, str], str] = {}
 MOD14_REVIEWED: dict[str, list] = {}
 
+# The commit that completed MOD14; its sources are what --task MOD14 checks.
+MOD14_DONE = "d3de4dd3b2021d0d072bc4f97f6e27d83cbe28d9"
+
+# ---------------------------------------------------------------- SP12 (remaining collisions)
+# Last commit before SP12; its sources are the oracle.
+PRE_SP12 = MOD14_DONE
+
+# SP12a (bug 75's repair) and SP12b (DGCONS) are reviewed edits below. SP12c
+# dispatches the volume ENTRY points of ON's VARVOL and the U.S. FVSVOL, whose
+# hosts keep their names (module HOST_TAG_MOD, like SP08's stub hosts); SP12d
+# dispatches VOLS; SP12e renames BC's copy of NVEL's voleqdef.f90 and
+# dispatches VOLEQDEF.
+SP12_BATCHES = {
+    "SP12c": ("NATCRS", "OCFVOL", "OBFVOL", "GETEQN"),
+    "SP12d": ("VOLS",),
+    "SP12e": ("VOLEQDEF", "GETVARIANT", "FIAVOLEQDEF", "R1_EQN", "R2_EQN", "R3_EQN", "R4_EQN", "R5_EQN",
+              "R6_EQN", "R7_EQN", "R8_BEQN", "R8_CEQN", "R9_EQN", "R10_EQN", "R5_PNWEQN", "R6_PNWEQN"),
+}
+SP12_HOSTS = {"SP12c": "NATCRS", "SP12d": "VOLS", "SP12e": "VOLEQDEF"}
+# ON's thirteen-argument NATCRS has a different contract from the U.S.
+# twenty-one-argument NATCRS, so it is dispatched under its own name.
+SP12_OWN_NAMES = {("canada/on/varvol.f90", "NATCRS"): "NATCRS_ARGS13"}
+# NVEL owns these external names. BC's copies are renamed NAME_BC and called
+# only inside VOLEQDEF_BC_MOD, so only VOLEQDEF is dispatched; the others are
+# renamed, not dispatched.
+SP12_RENAMED_ONLY = set(SP12_BATCHES["SP12e"]) - {"VOLEQDEF"}
+# VOLEQDEF's dispatcher keeps no legacy external (NVEL's VOLEQDEF is that
+# symbol). A variant whose frozen manifest linked NVEL's voleqdef.f90 binds
+# the adapter that calls it.
+SP12_NVEL_NAMES = {"VOLEQDEF": ("VOLEQDEF_NVEL", "volume/voleqdef_nvel_mod.f90", "../volume/NVEL/voleqdef.f90")}
+# The adapter's own call is the NVEL boundary: it calls NVEL's external
+# VOLEQDEF, not the dispatcher.
+SP12_BOUNDARY_CALLS = {("volume/voleqdef_nvel_mod.f90", "VOLEQDEF"): "VOLEQDEF_NVEL calls NVEL's VOLEQDEF"}
+# Inside VOLEQDEF_BC_MOD the calls among the renamed units are renamed with
+# them; under the old names they would reach NVEL's routines once BC links it.
+SP12_RENAMED_CALLS = {"volume/voleqdef.f90": SP12_BATCHES["SP12e"]}
+SP12_NOT_DISPATCHED = {
+    "BLKINIT": "each variant's load-time root, which binds the dispatchers: MOD12 + SP10 left it per "
+               "variant until SP15 selects the initialization per default, and SP12 keeps that decision",
+}
+# SP10 names that MOD12 + SP10 left to SP12 and SP12 resolved.
+SP12_RESOLVES = set(SP12_BATCHES["SP12c"]) | set(SP12_BATCHES["SP12e"])
+SP12_WHOLE_FILES: dict[str, tuple[str, ...]] = {}
+SP12_LEFT_EXTERNAL: set[tuple[str, str]] = set()
+SP12_DEFERRED = {
+    ("fire/base/fmcroww_base_mod.f90", "NATCRS"): "bug 82: FMCROWW passes a LOGICAL for NATCRS's "
+                                                  "one-character LIVEDEAD",
+    # SP08's bug 80 call, moved with BC's VOLS into VOLS_BC_MOD.
+    ("canada/bc/vols_bc_mod.f90", "ECVOL"): "bug 80: BC's VOLS passes ECVOL an older five-argument list",
+}
+# SP12b deletes the per-variant DGCONS_ENTRY includes; SP12e adds the NVEL
+# adapter. Manifests drop the includes, BC's gains NVEL (the block the other
+# 23 variants link) and the other variants' gain the adapter.
+SP12_REMOVED = ("common/DGCONS_ENTRY.f90", "em/common/DGCONS_ENTRY.f90")
+SP12_ADDED = ("volume/voleqdef_nvel_mod.f90",)
+SP12_REVIEWED: dict[str, list] = {
+    # SP12a, bug 75: OCFVOL and OBFVOL pass GVRVOL a local logical in place of
+    # the flag their entry does not receive.
+    "canada/on/varvol.f90": [
+        (None, "  !  BUG 75 (SP12): OCFVOL DOES NOT RECEIVE BTKFLG AND OBFVOL DOES NOT"),
+        (None, "  !  RECEIVE CTKFLG. EACH PASSES GVRVOL THIS LOCAL IN PLACE OF THE FLAG IT"),
+        (None, "  !  LACKS; GVRVOL IGNORES BOTH FLAGS."),
+        (None, "  logical :: LNOFLG"),
+        (None, "     LNOFLG = .false."),
+        ("          &CTKFLG,BTKFLG,IT)", "          &CTKFLG,LNOFLG,IT)"),
+        (None, "     LNOFLG = .false."),
+        ("          &CTKFLG,BTKFLG,IT)", "          &LNOFLG,BTKFLG,IT)"),
+    ],
+    # SP12b: one DGF for every variant; EM's entry has its own name.
+    "vbase/dgf.f90": [
+        ("  !  THE DGCONS ENTRY IS SELECTED BY THE BUILD: EM'S **RCON** PASSES THE",
+         "  !  EM'S **RCON** CALLS ENTRY **DGCONS_EM**, WHICH RECEIVES THE HABITAT"),
+        ("  !  HABITAT TYPE INDEX IDTYPE (em/common/DGCONS_ENTRY.f90); ALL OTHER",
+         "  !  TYPE INDEX IDTYPE; ALL OTHER VARIANTS CALL **DGCONS** WITHOUT AN"),
+        ("  !  VARIANTS USE common/DGCONS_ENTRY.f90 WITHOUT AN ARGUMENT.",
+         "  !  ARGUMENT. ONLY EM'S CODE READS IDTYPE. (UNTIL SP12 THE BUILD SELECTED"),
+        (None, "  !  ONE DGCONS ENTRY FROM A PER-VARIANT INCLUDE, DGCONS_ENTRY.)"),
+        ("  !   IDTYPE -- EM HABITAT TYPE INDEX PASSED TO **DGCONS** (EM ONLY).",
+         "  !   IDTYPE -- EM HABITAT TYPE INDEX PASSED TO **DGCONS_EM** (EM ONLY)."),
+        ("  include 'DGCONS_ENTRY.f90'", "  entry DGCONS"),
+        (None, "  LCONS = .true."),
+        (None, "  go to 1"),
+        (None, "  entry DGCONS_EM(IDTYPE)"),
+    ],
+    "em/rcon_em_mod.f90": [("    call DGCONS(IDTYPE)", "    call DGCONS_EM(IDTYPE)")],
+    # SP12c: ON's VOLS calls its NATCRS by its own name.
+    "canada/on/vols.f90": [
+        ("        call NATCRS (VN,VM,BBFV,ISPC,D,H,TKILL,BARK,ITRUNC(I),VMAX,&",
+         "        call NATCRS_ARGS13 (VN,VM,BBFV,ISPC,D,H,TKILL,BARK,ITRUNC(I),VMAX,&"),
+        ("           call NATCRS (VN,VM,BBFV,ISPC,D,H,TKILL,BARK,ITRUNC(I),VMAX,&",
+         "           call NATCRS_ARGS13 (VN,VM,BBFV,ISPC,D,H,TKILL,BARK,ITRUNC(I),VMAX,&"),
+    ],
+    # SP12c: the bug 55 adapter imports NATCRS_ARGS13 in place of its local interface.
+    "fire/base/fmsvol_base_mod.f90": [
+        (None, "      use NATCRS_MOD, only: NATCRS_ARGS13"),
+        ("      ! AS ITS LIVE-TREE VOLS CALL. KEEP THAT CHECKED CONTRACT LOCAL, SO",
+         "      ! AS ITS LIVE-TREE VOLS CALL. SINCE SP12 IT IS DISPATCHED UNDER ITS OWN"),
+        ("      ! THE NEWER U.S. BIOMASS/LIVE-DEAD ARGUMENTS CANNOT SHIFT ITS INPUTS.",
+         "      ! NAME, NATCRS_ARGS13, WHOSE CHECKED INTERFACE KEEPS THE NEWER U.S."),
+        (None, "      ! BIOMASS/LIVE-DEAD ARGUMENTS FROM SHIFTING ITS INPUTS."),
+        ("      interface", None),
+        ("         subroutine NATCRS(VN,VM,BBFV,ISPC,D,H,TKILL,BARK,ITRNC,VMAX,CTKFLG,BTKFLG,IT)", None),
+        ("           implicit none", None),
+        ("           integer :: ISPC,ITRNC,IT", None),
+        ("           real :: VN,VM,BBFV,D,H,BARK,VMAX", None),
+        ("           logical :: TKILL,CTKFLG,BTKFLG", None),
+        ("         end subroutine NATCRS", None),
+        ("      end interface", None),
+        ("", None),
+        ("      call NATCRS(TCF,MCF,BBFV,ISPC,D,H,LTKIL,BARK,IHT,VMAX,CTKFLG,BTKFLG,IT)",
+         "      call NATCRS_ARGS13(TCF,MCF,BBFV,ISPC,D,H,LTKIL,BARK,IHT,VMAX,CTKFLG,BTKFLG,IT)"),
+    ],
+    # SP12e: BC's copy, the description of its renamed units.
+    "volume/voleqdef.f90": [],
+}
+
 
 def is_stub(path: str) -> bool:
     """A file of the former stub library: a NAME_STUB implementation under SP08."""
     return TASK == "SP08" and path.startswith(("base/ex", "fire/base/ex"))
+
+
+def keeps_host(path: str, top: list[dict], rename: dict) -> bool:
+    """A host that is not dispatched keeps its name in module HOST_TAG_MOD and
+    its ENTRY points are the implementations: SP08's stub hosts (TAG STUB) and
+    SP12's VARVOL and FVSVOL."""
+    return (is_stub(path) or TASK == "SP12") and top[0]["name"] not in rename
 
 
 TASKS = {
@@ -504,14 +633,19 @@ TASKS = {
              "not_dispatched": SP09_NOT_DISPATCHED, "whole": SP09_WHOLE_FILES,
              "left_external": SP09_LEFT_EXTERNAL, "deferred": SP09_DEFERRED, "reviewed": SP09_REVIEWED,
              "plan_task": "SP09"},
-    "MOD14": {"label": "MOD14", "frozen": PRE_MOD14, "candidate": None, "batches": MOD14_BATCHES,
+    "MOD14": {"label": "MOD14", "frozen": PRE_MOD14, "candidate": MOD14_DONE, "batches": MOD14_BATCHES,
               "not_dispatched": MOD14_NOT_DISPATCHED, "whole": MOD14_WHOLE_FILES,
               "left_external": MOD14_LEFT_EXTERNAL, "deferred": MOD14_DEFERRED, "reviewed": MOD14_REVIEWED,
               "plan_task": "MOD14"},
+    "SP12": {"label": "SP12", "frozen": PRE_SP12, "candidate": None, "batches": SP12_BATCHES,
+             "not_dispatched": SP12_NOT_DISPATCHED, "whole": SP12_WHOLE_FILES,
+             "left_external": SP12_LEFT_EXTERNAL, "deferred": SP12_DEFERRED, "reviewed": SP12_REVIEWED,
+             "plan_task": "SP12", "resolves": SP12_RESOLVES, "renamed_only": SP12_RENAMED_ONLY,
+             "own_names": tuple(SP12_OWN_NAMES.values()), "boundary_calls": SP12_BOUNDARY_CALLS},
 }
 
 # The tables of the task being checked; configure() selects them.
-TASK = "MOD14"
+TASK = "SP12"
 BATCHES: dict = {}
 NOT_DISPATCHED: dict = {}
 WHOLE_FILES: dict = {}
@@ -529,7 +663,7 @@ def configure(task: str) -> None:
     REVIEWED = {path: list(pairs) for path, pairs in spec["reviewed"].items()}
 
 
-configure("MOD14")
+configure("SP12")
 
 VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
                                "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
@@ -626,7 +760,7 @@ def plan(names: list[str]) -> dict:
         main = next((u["name"] for u in top if u["name"] in info["rename"]), None)
         # A stub's host routine (EXCLIM...) is not dispatched: it keeps its name
         # in module HOST_STUB_MOD, and its ENTRY points are the implementations.
-        info["stub_host"] = is_stub(path) and top[0]["name"] not in info["rename"]
+        info["stub_host"] = keeps_host(path, top, info["rename"])
         info["main"] = top[0]["name"] if info["stub_host"] else main
         info["others"] = [u["name"] for u in top if u["name"] not in info["rename"]]
         # ENTRY points of a dispatched unit that are not themselves dispatched
@@ -645,10 +779,11 @@ def resolve_names(path: str, info: dict) -> list[str]:
     problems = []
     chosen = {}
     if info.get("stub_host"):
-        module_file = str(Path(path).parent / (info["main"].lower() + "_stub_mod.f90"))
+        tag = "STUB" if is_stub(path) else implementation_tag(path, info["variants"], info["main"])
+        module_file = str(Path(path).parent / f"{info['main'].lower()}_{tag.lower()}_mod.f90")
         if not (ARGS.root / module_file).exists():
             return [f"{path}: no module file {module_file}"]
-        info["module_file"], info["module"] = module_file, info["main"] + "_STUB_MOD"
+        info["module_file"], info["module"] = module_file, f"{info['main']}_{tag}_MOD"
         text = "\n".join(current(module_file))
         for name, spellings in info["rename"].items():
             chosen[name] = spellings[0] if re.search(r"\b" + spellings[0] + r"\b", text) else None
@@ -839,6 +974,17 @@ def check_module(path: str, info: dict, modules: dict[str, set[str]], names: set
                         pairs.add((line.strip().lower(), re.sub(
                             r"(?i)^(\s*entry\s+)" + entry["name"] + r"\b",
                             lambda m: m[1] + info["new"][entry["name"]], line, count=1).strip().lower()))
+    # SP12e: calls among the renamed units use the new names, and none may
+    # use an old one: an old name would reach NVEL's routine of that name.
+    if TASK == "SP12" and path in SP12_RENAMED_CALLS:
+        for line in old:
+            m = re.match(r"(?i)^(\s*call\s+)(\w+)(\s*\(.*)$", line)
+            if m and m[2].upper() in SP12_RENAMED_CALLS[path] and m[2].upper() in info["new"]:
+                pairs.add((line.strip().lower(), (m[1] + info["new"][m[2].upper()] + m[3]).strip().lower()))
+        for _, _, code in statements(text):
+            m = re.match(r"(?i)^call\s+(\w+)", code)
+            if m and m[1].upper() in SP12_RENAMED_CALLS[path]:
+                problems.append(f"{module_file}: calls {m[1].upper()}, NVEL's name, not {info['new'][m[1].upper()]}")
     return problems + compare(module_file, original, dedented, modules, names, pairs, key=path)
 
 
@@ -962,6 +1108,24 @@ def typed(lines: list[str], unit: dict) -> dict[str, str]:
     return types
 
 
+def own_name(path: str, name: str) -> str:
+    """The dispatched name of an implementation: its frozen name, or (SP12) its own name."""
+    return SP12_OWN_NAMES.get((path, name), name) if TASK == "SP12" else name
+
+
+def frozen_name(name: str) -> str:
+    """The frozen name an own dispatched name stands for (NATCRS_ARGS13 -> NATCRS)."""
+    if TASK == "SP12":
+        return next((n for (_, n), own in SP12_OWN_NAMES.items() if own == name), name)
+    return name
+
+
+def implementations(name: str, sources: dict) -> list:
+    """(path, info) of the implementations a dispatched name binds."""
+    old = frozen_name(name)
+    return [(p, i) for p, i in sources.items() if old in i["rename"] and own_name(p, old) == name]
+
+
 def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[list[str], dict]:
     """Forwarders, binding routines and external wrappers of one dispatcher file."""
     path = f"dispatch/{host.lower()}_mod.f90"
@@ -988,15 +1152,16 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
     for name in group_names:
         # A stub now declares the real routine's arguments (reviewed), so the
         # dispatcher's contract comes from the real implementations.
-        refs = [(p, i) for p, i in sources.items() if name in i["rename"] and not is_stub(p)] or \
-            [(p, i) for p, i in sources.items() if name in i["rename"]]
+        old = frozen_name(name)
+        refs = [(p, i) for p, i in implementations(name, sources) if not is_stub(p)] or \
+            implementations(name, sources)
         signatures, spellings = {}, {}
         for p, info in refs:
-            unit = next(u for u in units(list(frozen(p))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
-            args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
+            unit = next(u for u in units(list(frozen(p))) if old in [u["name"]] + [e["name"] for e in u["entries"]])
+            args = unit["args"] if unit["name"] == old else next(e["args"] for e in unit["entries"] if e["name"] == old)
             types = typed(list(frozen(p)), unit)
             key = tuple(types.get(a, implicit_type(a)) for a in args)
-            signatures.setdefault(key, (args, unit["kind"] if unit["name"] == name else "subroutine"))
+            signatures.setdefault(key, (args, unit["kind"] if unit["name"] == old else "subroutine"))
             spellings.setdefault(key, []).append(args)
         bind_names = sorted(m[1].upper() for line in inner for m in [re.match(r"^\s*subroutine\s+(" + name + r"(?:_\w+)?_BIND)\(IMPL\)", line, re.I)] if m
                             and not any(o != name and o.startswith(name + "_") and m[1].upper().startswith(o + "_")
@@ -1058,8 +1223,13 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
             expected += ["else", f"call DISPATCH_UNBOUND('{name}')", "end if"]
             if executable != expected:
                 problems.append(f"{path}: {name} does not only forward to its bound implementation")
-        # External wrapper with the legacy contract.
+        # External wrapper with the legacy contract. An own name (SP12's
+        # NATCRS_ARGS13) is new and has none; NVEL owns VOLEQDEF's external.
         wrapper = found.get(name)
+        if TASK == "SP12" and (name in SP12_NVEL_NAMES or name != frozen_name(name)):
+            if wrapper is not None:
+                problems.append(f"{path}: {name} has an external procedure")
+            continue
         if wrapper is None:
             problems.append(f"{path}: no external {name}")
             continue
@@ -1093,7 +1263,7 @@ def check_dispatcher(host: str, group_names: list[str], sources: dict) -> tuple[
 
 def check_binders(names: list[str], sources: dict, binds: dict) -> list[str]:
     problems = []
-    every = set(dispatched(BATCHES))
+    every = set(dispatched(BATCHES)) | set(TASKS[TASK].get("own_names", ()))
     for variant, vdir in VARIANT_DIRS.items():
         path = f"{vdir}/bindimpl_{variant}_mod.f90"
         if not (ARGS.root / path).exists():
@@ -1106,9 +1276,13 @@ def check_binders(names: list[str], sources: dict, binds: dict) -> list[str]:
                 calls.append((m[1].upper(), m[2].upper()))
         expected = {}
         for name in names:
-            for p, info in sources.items():
-                if name in info["rename"] and variant in frozen_definitions()[name].get(p, set()):
-                    expected[name] = info["new"][name]
+            old = frozen_name(name)
+            for p, info in implementations(name, sources):
+                if variant in frozen_definitions()[old].get(p, set()):
+                    expected[name] = info["new"][old]
+            # SP12: a variant that linked NVEL's routine binds the adapter.
+            if TASK == "SP12" and name in SP12_NVEL_NAMES and SP12_NVEL_NAMES[name][2] in frozen_views()[variant]:
+                expected[name] = SP12_NVEL_NAMES[name][0]
         bound = {}
         for bind, impl in calls:
             name = next((n for n in every if bind.startswith(n + "_") and bind[len(n) + 1:] in
@@ -1145,6 +1319,16 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
                     expected.append(entry)
                 continue
             expected.append(entry)
+        if TASK == "SP12":
+            # SP12b drops the per-variant DGCONS_ENTRY includes. SP12e adds the
+            # NVEL adapter where NVEL's voleqdef.f90 was linked, and links into
+            # BC the NVEL block that every other variant links.
+            expected = [x for x in expected if x[3:] not in SP12_REMOVED]
+            adapter, _, nvel_source = SP12_NVEL_NAMES["VOLEQDEF"]
+            if nvel_source in old:
+                expected.append("../" + SP12_ADDED[0])
+            elif variant == "bc":
+                expected += [x for x in frozen_views()["ie"] if x.startswith("../volume/NVEL/") and x not in expected]
         rest = [x for x in new if not x.startswith("../dispatch/")
                 and x != f"../{VARIANT_DIRS[variant]}/bindimpl_{variant}_mod.f90"]
         expected = [x for x in expected if not x.startswith("../dispatch/")
@@ -1165,9 +1349,34 @@ def check_manifests(sources: dict, whole: dict) -> list[str]:
     return problems
 
 
+def check_nvel_adapter() -> list[str]:
+    """SP12e: VOLEQDEF_NVEL only forwards its frozen arguments, in order, to NVEL's VOLEQDEF.
+
+    Its dummies and the interface it declares for NVEL's external both have
+    the frozen VOLEQDEF's types (BC's copy, which NVEL's matches).
+    """
+    adapter, path, _ = SP12_NVEL_NAMES["VOLEQDEF"]
+    module = adapter + "_MOD"
+    if not (ARGS.root / path).exists():
+        return [f"{path}: missing"]
+    text = current(path)
+    unit = next(u for u in units(list(frozen("volume/voleqdef.f90"))) if u["name"] == "VOLEQDEF")
+    types = typed(list(frozen("volume/voleqdef.f90")), unit)
+    args = ",".join(unit["args"])
+    decls = [f"{types[a].split('(')[0] if not types[a].startswith('character') else types[a]} :: {a}"
+             for a in unit["args"]]
+    expected = (["module " + module, "implicit none", "private", f"public :: {adapter}", "contains",
+                 f"subroutine {adapter}({args})", "implicit none"] + decls +
+                ["interface", f"subroutine VOLEQDEF({args})", "implicit none"] + decls +
+                ["end subroutine VOLEQDEF", "end interface", f"call VOLEQDEF({args})",
+                 f"end subroutine {adapter}", f"end module {module}"])
+    code = [c for _, _, c in statements(text) if c]
+    return [] if code == expected else [f"{path}: is not only {adapter} forwarding to NVEL's VOLEQDEF"]
+
+
 def blkinit_pairs(variant: str) -> list:
     v = variant.upper()
-    if TASK in ("SP08", "SP09", "MOD14"):
+    if TASK in ("SP08", "SP09", "MOD14", "SP12"):
         return []
     if TASK == "SP11":
         if not biogrp():
@@ -1255,19 +1464,21 @@ WHOLE: dict = {}
 def main() -> int:
     global ARGS
     first = argparse.ArgumentParser(add_help=False)
-    first.add_argument("--task", choices=sorted(TASKS), default="MOD14")
+    first.add_argument("--task", choices=sorted(TASKS), default="SP12")
     configure(first.parse_known_args()[0].task)
     spec = TASKS[TASK]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", choices=sorted(TASKS), default="MOD14",
+    parser.add_argument("--task", choices=sorted(TASKS), default="SP12",
                         help="MOD12 (equations, MOD12 + SP10), SP11 (fire, SP11 + MOD14), SP08 (stubbed "
-                             "extensions, SP08 + MOD14), SP09 (establishment, SP09 + MOD14) or MOD14 "
-                             "(stub-only extensions; default)")
+                             "extensions, SP08 + MOD14), SP09 (establishment, SP09 + MOD14), MOD14 "
+                             "(stub-only extensions) or SP12 (remaining collisions; default)")
     parser.add_argument("--frozen", default=spec["frozen"],
-                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09 or PRE_MOD14)")
+                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09, PRE_MOD14 or "
+                             "PRE_SP12)")
     parser.add_argument("--candidate", default=spec["candidate"],
                         help="Commit to check instead of the working tree (default MOD12_DONE for MOD12, "
-                             "SP11_DONE for SP11, SP08_DONE for SP08, SP09_DONE for SP09)")
+                             "SP11_DONE for SP11, SP08_DONE for SP08, SP09_DONE for SP09, MOD14_DONE for "
+                             "MOD14)")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
     parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")
@@ -1303,13 +1514,23 @@ def check() -> int:
         # One dispatcher per extension, named after its stub's host routine.
         hosts = {name: SP08_HOSTS[batch] for batch in sorted(BATCHES) if batch in ARGS.batch
                  for name in BATCHES[batch]}
+    renamed_only = set(TASKS[TASK].get("renamed_only", ()))
+    if TASK == "SP12":
+        # One dispatcher per batch; an own name joins its frozen name's group,
+        # and names that are only renamed (NVEL's) have none.
+        hosts = {name: SP12_HOSTS[batch] for batch in sorted(BATCHES) if batch in ARGS.batch
+                 for name in BATCHES[batch] if name not in renamed_only}
+        for (_, old), own in SP12_OWN_NAMES.items():
+            if old in hosts:
+                hosts[own] = hosts[old]
     for path, info in sources.items():
         top = [u["name"] for u in units(list(frozen(path))) if u["name"] in info["rename"]]
         if not top:
             continue
         host = hosts.get(top[0], top[0])
         for name in info["rename"]:
-            hosts.setdefault(name, host)
+            if name not in renamed_only:
+                hosts.setdefault(name, host)
     for name, host in hosts.items():
         groups.setdefault(host, []).append(name)
     HOSTS[:] = sorted(groups)
@@ -1326,6 +1547,7 @@ def check() -> int:
         for variant in FMBIOGRP:
             modules[f"FMBIOGRP_{variant.upper()}_MOD"] = {f"FMBIOGRP_{variant.upper()}"}
     selected = set(dispatched([b for b in ARGS.batch if b in BATCHES]))
+    selected |= {own for own in TASKS[TASK].get("own_names", ()) if frozen_name(own) in selected}
     binds = {}
     for host, group in sorted(groups.items()):
         found, b = check_dispatcher(host, group, sources)
@@ -1342,17 +1564,23 @@ def check() -> int:
             continue
         problems += check_whole_module(path, info, modules, moved_names)
         problems += check_whole_wrappers(path, info)
-    problems += check_binders(sorted(names), sources, binds)
+    bound_names = (names - set(TASKS[TASK].get("renamed_only", ()))) | set(TASKS[TASK].get("own_names", ()))
+    problems += check_binders(sorted(bound_names), sources, binds)
     if biogrp():
         problems += check_fmbiogrp()
     problems += check_manifests(sources, whole)
     problems += definitions_left(names, sources)
+    if TASK == "SP12" and "SP12e" in ARGS.batch:
+        problems += check_nvel_adapter()
 
     moved = set(sources) | {i["module_file"] for i in sources.values() if "module_file" in i}
     moved |= set(whole) | {i["module_file"] for i in whole.values()}
     if biogrp():
         moved |= {f"{d}/FMBIOGRP.f90" for d in FMBIOGRP.values()}
         moved |= {f"{d}/fmbiogrp_{v}_mod.f90" for v, d in FMBIOGRP.items()}
+    if TASK == "SP12":
+        # The deleted DGCONS_ENTRY includes and the new NVEL adapter (checked below).
+        moved |= set(SP12_REMOVED) | set(SP12_ADDED)
     if ARGS.candidate:
         changed = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", ARGS.frozen,
                                                      ARGS.candidate, "--", "*.f90").splitlines()]
@@ -1441,11 +1669,11 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
         for name in names:
             if name not in selected:
                 continue
-            ref_path, info = next((p, i) for p, i in sorted(sources.items(), key=lambda s: is_stub(s[0]))
-                                  if name in i["rename"])
-            unit = next(u for u in units(list(frozen(ref_path))) if name in [u["name"]] + [e["name"] for e in u["entries"]])
-            args = unit["args"] if unit["name"] == name else next(e["args"] for e in unit["entries"] if e["name"] == name)
-            kind = unit["kind"] if unit["name"] == name else "subroutine"
+            ref_path, info = sorted(implementations(name, sources), key=lambda s: is_stub(s[0]))[0]
+            old = frozen_name(name)
+            unit = next(u for u in units(list(frozen(ref_path))) if old in [u["name"]] + [e["name"] for e in u["entries"]])
+            args = unit["args"] if unit["name"] == old else next(e["args"] for e in unit["entries"] if e["name"] == old)
+            kind = unit["kind"] if unit["name"] == old else "subroutine"
             types = typed(list(frozen(ref_path)), unit)
             extra = ",".join(["1"] * (len(args) + 1))
             wrong = ",".join(wrong_literal(types.get(a, implicit_type(a))) for a in args)
@@ -1456,7 +1684,8 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
                 stmt = f"R = {name}({actual})" if kind == "function" else f"call {name}({actual})"
                 checked = f"program P\n  use {module}, only: {name}\n  implicit none\n  {result}  {stmt}\nend program P\n"
                 legacy = None
-                if name not in generics:
+                # An own name (SP12's NATCRS_ARGS13) has no legacy external.
+                if name not in generics and name == old:
                     legacy = (f"program P\n  implicit none\n  {result}  "
                               + (f"integer, external :: {name}\n" if kind == "function" else f"external :: {name}\n")
                               + f"  {stmt}\nend program P\n")
@@ -1531,11 +1760,14 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
         print(f"compiler controls: {len(jobs)} probes, {sum(r is None for r in results)} as expected; "
               "no dispatcher, so no unbound control")
         return problems
-    host = sorted(groups)[0]
-    name = groups[host][0]
-    ref_path, _ = next((p, i) for p, i in sorted(sources.items(), key=lambda s: is_stub(s[0]))
-                       if name in i["rename"])
-    unit = next(u for u in units(list(frozen(ref_path))) if u["name"] == name)
+    # The first group whose first name is a top-level unit of its reference
+    # (SP12's NATCRS group holds only ENTRY points).
+    for host in sorted(groups):
+        name = groups[host][0]
+        ref_path, _ = sorted(implementations(name, sources), key=lambda s: is_stub(s[0]))[0]
+        unit = next((u for u in units(list(frozen(ref_path))) if u["name"] == name), None)
+        if unit is not None:
+            break
     types = dummy_types(list(frozen(ref_path)), unit)
     decls = "".join(f"  {types.get(a, implicit_type(a)).split('(')[0] if not types.get(a, '').startswith('character') else types[a]} :: {a}\n"
                     for a in unit["args"])

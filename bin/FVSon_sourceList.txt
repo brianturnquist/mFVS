@@ -133,6 +133,8 @@
 ../dispatch/maical_ext.f90
 ../dispatch/morts_mod.f90
 ../dispatch/morts_ext.f90
+../dispatch/natcrs_mod.f90
+../dispatch/natcrs_ext.f90
 ../dispatch/nbolt_mod.f90
 ../dispatch/nbolt_ext.f90
 ../dispatch/pvref1_mod.f90
@@ -152,6 +154,9 @@
 ../dispatch/sumout_mod.f90
 ../dispatch/sumout_ext.f90
 ../dispatch/varmrt_mod.f90
+../dispatch/voleqdef_mod.f90
+../dispatch/vols_mod.f90
+../dispatch/vols_ext.f90
 ../canada/bc/BCPLOT.f90
 
 ../common/ARRAYS.f90
@@ -217,7 +222,6 @@
 ../canada/on/dgbnd_on_mod.f90
 ../vbase/dgdriv.f90
 ../vbase/dgf.f90
-../common/DGCONS_ENTRY.f90
 ../canada/on/dunn_on_mod.f90
 ../canada/on/findag_on_mod.f90
 ../canada/on/forkod_on_mod.f90
@@ -242,10 +246,11 @@
 ../canada/on/sitset_on_mod.f90
 ../canada/on/spctrn_on_mod.f90
 ../canada/on/varmrt_on_mod.f90
+../canada/on/varvol_on_mod.f90
 ../canada/on/varvol.f90
 ../canada/on/volont_mod.f90
 ../canada/on/volont.f90
-../canada/on/vols.f90
+../canada/on/vols_on_mod.f90
 
 ../ak/habtyp_ak_mod.f90
 ../base/keyopn_mod.f90
@@ -1069,6 +1074,7 @@
 ../volume/NVEL/vernum.f90
 ../volume/NVEL/volapss.f90
 ../volume/NVEL/voleqdef.f90
+../volume/voleqdef_nvel_mod.f90
 ../volume/NVEL/volinit.f90
 ../volume/NVEL/volinit2.f90
 ../volume/NVEL/volinput_mod.f90

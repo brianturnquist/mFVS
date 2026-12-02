@@ -7,6 +7,9 @@ program FOCUSED_BUG_CASES
   ! DBSSUMRY has no legacy external since MOD12 + SP10 (its metric and U.S.
   ! argument lists differ); the dispatcher's generic interface reaches it.
   use DBSSUMRY_MOD, only: DBSSUMRY
+  ! ON's thirteen-argument NATCRS is dispatched under its own name since SP12;
+  ! the legacy external NATCRS has the U.S. twenty-one-argument contract.
+  use NATCRS_MOD, only: NATCRS_ARGS13
   implicit none
   include 'PRGPRM.f90'
   include 'CONTRL.f90'
@@ -157,7 +160,7 @@ program FOCUSED_BUG_CASES
               TESTD = 12.0
               TESTH = 80.0
               TESTBARK = BRATIO(1,TESTD,TESTH)
-              call NATCRS(EXPECTN,EXPECTM,DUMMYBF,1,TESTD,TESTH,ITOP.eq.1,TESTBARK,&
+              call NATCRS_ARGS13(EXPECTN,EXPECTM,DUMMYBF,1,TESTD,TESTH,ITOP.eq.1,TESTBARK,&
                    &4000,MAXVOL,CFKILL,BFKILL,0)
               if (EXPECTN.le.0.0.or.EXPECTM.le.0.0) error stop 'empty native oracle'
               CONEFLAG = .false.

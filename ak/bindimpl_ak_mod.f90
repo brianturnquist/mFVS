@@ -4,11 +4,11 @@
 ! AK $Id$
 ! Binds the AK implementations of the dispatched equation families (MOD12 +
 ! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
-! routines or their stubs) and establishment families (SP09 + MOD14) to their
-! dispatchers in dispatch/. BLKINIT calls BINDIMPL_AK first, when the program
-! or library is loaded, so every dispatcher is bound before any model routine
-! runs. Each binding is checked: the implementation must have the interface the
-! dispatcher declares.
+! routines or their stubs), establishment families (SP09 + MOD14) and volume
+! families (SP12) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_AK
+! first, when the program or library is loaded, so every dispatcher is bound
+! before any model routine runs. Each binding is checked: the implementation
+! must have the interface the dispatcher declares.
 module BINDIMPL_AK_MOD
   implicit none
   private
@@ -98,11 +98,14 @@ contains
     use LOGS_MOD, only: LOGS_ARGS7_BIND
     use MAICAL_MOD, only: MAICAL_BIND
     use MORTS_MOD, only: MORCON_BIND, MORTS_BIND
+    use NATCRS_MOD, only: GETEQN_LEN11_BIND, NATCRS_BIND, OBFVOL_BIND, OCFVOL_BIND
     use R6CRWD_MOD, only: R6CRWD_BIND
     use RCON_MOD, only: RCON_BIND
     use SITSET_MOD, only: SITSET_BIND
     use SPCTRN_MOD, only: SPCTRN_BIND
     use SUMOUT_MOD, only: SUMOUT_BIND
+    use VOLEQDEF_MOD, only: VOLEQDEF_BIND
+    use VOLS_MOD, only: VOLS_BIND
     use BFVOL_WC_MOD, only: BFVOL_WC
     use BRATIO_AK_MOD, only: BRATIO_AK
     use CCFCAL_AK_MOD, only: CCFCAL_AK
@@ -183,6 +186,7 @@ contains
     use FORKOD_AK_MOD, only: FORKOD_AK
     use FORMCL_BASE_MOD, only: FORMCL_BASE
     use FVSSTD_VBASE_MOD, only: FVSSTD_VBASE
+    use FVSVOL_VVOLUME_MOD, only: GETEQN_VVOLUME, NATCRS_VVOLUME, OBFVOL_VVOLUME, OCFVOL_VVOLUME
     use GRINIT_AK_MOD, only: GRINIT_AK
     use HABTYP_AK_MOD, only: HABTYP_AK
     use HTCALC_AK_MOD, only: HTCALC_AK
@@ -215,6 +219,8 @@ contains
     use SITSET_AK_MOD, only: SITSET_AK
     use SPCTRN_VIE_MOD, only: SPCTRN_VIE
     use SUMOUT_VBASE_MOD, only: SUMOUT_VBASE
+    use VOLEQDEF_NVEL_MOD, only: VOLEQDEF_NVEL
+    use VOLS_IE_MOD, only: VOLS_IE
     implicit none
 
     call BFVOL_BIND(BFVOL_WC)
@@ -381,11 +387,17 @@ contains
     call MAICAL_BIND(MAICAL_AK)
     call MORCON_BIND(MORCON_AK)
     call MORTS_BIND(MORTS_AK)
+    call GETEQN_LEN11_BIND(GETEQN_VVOLUME)
+    call NATCRS_BIND(NATCRS_VVOLUME)
+    call OBFVOL_BIND(OBFVOL_VVOLUME)
+    call OCFVOL_BIND(OCFVOL_VVOLUME)
     call R6CRWD_BIND(R6CRWD_VSO)
     call RCON_BIND(RCON_IE)
     call SITSET_BIND(SITSET_AK)
     call SPCTRN_BIND(SPCTRN_VIE)
     call SUMOUT_BIND(SUMOUT_VBASE)
+    call VOLEQDEF_BIND(VOLEQDEF_NVEL)
+    call VOLS_BIND(VOLS_IE)
   end subroutine BINDIMPL_AK
 
 end module BINDIMPL_AK_MOD

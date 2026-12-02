@@ -4,11 +4,11 @@
 ! BC $Id$
 ! Binds the BC implementations of the dispatched equation families (MOD12 +
 ! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
-! routines or their stubs) and establishment families (SP09 + MOD14) to their
-! dispatchers in dispatch/. BLKINIT calls BINDIMPL_BC first, when the program
-! or library is loaded, so every dispatcher is bound before any model routine
-! runs. Each binding is checked: the implementation must have the interface the
-! dispatcher declares.
+! routines or their stubs), establishment families (SP09 + MOD14) and volume
+! families (SP12) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_BC
+! first, when the program or library is loaded, so every dispatcher is bound
+! before any model routine runs. Each binding is checked: the implementation
+! must have the interface the dispatcher declares.
 module BINDIMPL_BC_MOD
   implicit none
   private
@@ -89,6 +89,8 @@ contains
     use SITSET_MOD, only: SITSET_BIND
     use SPCTRN_MOD, only: SPCTRN_BIND
     use SUMOUT_MOD, only: SUMOUT_BIND
+    use VOLEQDEF_MOD, only: VOLEQDEF_BIND
+    use VOLS_MOD, only: VOLS_BIND
     use BRATIO_VBASE_MOD, only: BRATIO_VBASE
     use CCFCAL_BC_MOD, only: CCFCAL_BC
     use CFTOPK_IE_MOD, only: CFTOPK_IE
@@ -195,6 +197,8 @@ contains
     use SITSET_BC_MOD, only: SITSET_BC
     use SPCTRN_BC_MOD, only: SPCTRN_BC
     use SUMOUT_METRIC_MOD, only: SUMOUT_METRIC
+    use VOLEQDEF_BC_MOD, only: VOLEQDEF_BC
+    use VOLS_BC_MOD, only: VOLS_BC
     implicit none
 
     call BRATIO_BIND(BRATIO_VBASE)
@@ -352,6 +356,8 @@ contains
     call SITSET_BIND(SITSET_BC)
     call SPCTRN_BIND(SPCTRN_BC)
     call SUMOUT_BIND(SUMOUT_METRIC)
+    call VOLEQDEF_BIND(VOLEQDEF_BC)
+    call VOLS_BIND(VOLS_BC)
   end subroutine BINDIMPL_BC
 
 end module BINDIMPL_BC_MOD

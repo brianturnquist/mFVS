@@ -4,11 +4,11 @@
 ! ON $Id$
 ! Binds the ON implementations of the dispatched equation families (MOD12 +
 ! SP10), fire families (SP11 + MOD14), extensions (SP08 + MOD14, the real
-! routines or their stubs) and establishment families (SP09 + MOD14) to their
-! dispatchers in dispatch/. BLKINIT calls BINDIMPL_ON first, when the program
-! or library is loaded, so every dispatcher is bound before any model routine
-! runs. Each binding is checked: the implementation must have the interface the
-! dispatcher declares.
+! routines or their stubs), establishment families (SP09 + MOD14) and volume
+! families (SP12) to their dispatchers in dispatch/. BLKINIT calls BINDIMPL_ON
+! first, when the program or library is loaded, so every dispatcher is bound
+! before any model routine runs. Each binding is checked: the implementation
+! must have the interface the dispatcher declares.
 module BINDIMPL_ON_MOD
   implicit none
   private
@@ -87,12 +87,15 @@ contains
     use INITRE_MOD, only: INITRE_BIND
     use MAICAL_MOD, only: MAICAL_BIND
     use MORTS_MOD, only: MORCON_BIND, MORTS_BIND
+    use NATCRS_MOD, only: GETEQN_LEN10_BIND, NATCRS_ARGS13_BIND, OBFVOL_BIND, OCFVOL_BIND
     use NBOLT_MOD, only: NBOLT_BIND
     use RCON_MOD, only: RCON_BIND
     use SITSET_MOD, only: SITSET_BIND
     use SPCTRN_MOD, only: SPCTRN_BIND
     use SUMOUT_MOD, only: SUMOUT_BIND
     use VARMRT_MOD, only: VARMRT_ARGS4_BIND
+    use VOLEQDEF_MOD, only: VOLEQDEF_BIND
+    use VOLS_MOD, only: VOLS_BIND
     use BALMOD_ON_MOD, only: BALMOD_ON
     use BFVOL_LS_MOD, only: BFVOL_LS
     use BRATIO_ON_MOD, only: BRATIO_ON
@@ -170,6 +173,9 @@ contains
     use SPCTRN_ON_MOD, only: SPCTRN_ON
     use SUMOUT_METRIC_MOD, only: SUMOUT_METRIC
     use VARMRT_ON_MOD, only: VARMRT_ON
+    use VARVOL_ON_MOD, only: GETEQN_ON, NATCRS_ON, OBFVOL_ON, OCFVOL_ON
+    use VOLEQDEF_NVEL_MOD, only: VOLEQDEF_NVEL
+    use VOLS_ON_MOD, only: VOLS_ON
     implicit none
 
     call BALMOD_ARGS6_BIND(BALMOD_ON)
@@ -325,12 +331,18 @@ contains
     call MAICAL_BIND(MAICAL_KT)
     call MORCON_BIND(MORCON_VBASE)
     call MORTS_BIND(MORTS_VBASE)
+    call GETEQN_LEN10_BIND(GETEQN_ON)
+    call NATCRS_ARGS13_BIND(NATCRS_ON)
+    call OBFVOL_BIND(OBFVOL_ON)
+    call OCFVOL_BIND(OCFVOL_ON)
     call NBOLT_BIND(NBOLT_ON)
     call RCON_BIND(RCON_IE)
     call SITSET_BIND(SITSET_ON)
     call SPCTRN_BIND(SPCTRN_ON)
     call SUMOUT_BIND(SUMOUT_METRIC)
     call VARMRT_ARGS4_BIND(VARMRT_ON)
+    call VOLEQDEF_BIND(VOLEQDEF_NVEL)
+    call VOLS_BIND(VOLS_ON)
   end subroutine BINDIMPL_ON
 
 end module BINDIMPL_ON_MOD

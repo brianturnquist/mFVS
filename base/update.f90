@@ -6,6 +6,7 @@ subroutine UPDATE
   use PCTILE_MOD, only: PCTILE
   use VARCFG_MOD, only: CFG_MAXSP
   use BRATIO_MOD, only: BRATIO
+  use VOLS_MOD, only: VOLS
   implicit none
 
   !  UPDATE:
