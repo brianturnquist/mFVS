@@ -24,7 +24,8 @@ default-equation routine with NVEL now linked into BC, and EM's DGCONS
 entry), leaving only BLKINIT, each variant's load-time root, to SP15.
 MOD13 moved core orchestration and restart into checked modules. MOD15
 closed the procedure-interface inventory and recorded the remaining calls
-for SP18a. SP13 is next.
+for SP18a. SP13 measured the per-variant programs before the common link
+and identified the volume dispatch paths for the SP17 recheck. SP14a is next.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -2508,12 +2509,60 @@ several native implementations against the same configuration.
   committed MOD13 structural check, and the shared-library API checks for
   IE, BC and ON pass.
 
-- [ ] **SP13 — Performance check.**
+- [x] **SP13 — Performance check.**
   Time a representative set against the O34 baseline before the final link.
   Dispatch and loop bounds are now runtime values; with `-ffp-contract=off`
   and no fast-math, results should not change, but accept only bit-identical
   results. Acceptance: an agreed bound, or the hot dispatch points named for a
   decision.
+
+  Result, 2 December 2026. Rebuilt O34's final tree `399dfef7` and the
+  pre-common-link candidate `0cbf738a` with native Make on the same Apple M5
+  Pro (macOS 27.2.1, GNU Fortran 15.2.0, GNU C 16.2.0, GNU Make 3.81 and SQLite
+  3.54.0). Both used NVEL `2503c0de` and `-O2 -ffp-contract=off`. The two
+  Canadian workloads use corrected SP19 `513a51c5` as their reference because
+  their tested paths depend on repairs made after O34.
+
+  Each workload used identical input bytes, one warmup per build and eight
+  unprofiled pairs with balanced, shuffled reference/candidate order (seed
+  1602). Each run used a fresh case directory. A stop and its resume shared
+  that directory. Timing excludes input copying, compilation
+  and output comparison. Every pair matched generated files and exit
+  status under the existing exact comparator, including restart bytes
+  after run-identifier normalization. `iet02` returned 20 then 0, and `sn`
+  returned 10, as in O34.
+
+  | Local workload | Reference | Median wall s, reference → candidate | Median CPU s, reference → candidate | Median paired wall change |
+  |---|---|---:|---:|---:|
+  | IE `ie` | O34 | 0.374 → 0.353 | 0.340 → 0.341 | +0.24% |
+  | IE `DBReportTest` (nine stands) | O34 | 3.794 → 3.824 | 3.755 → 3.782 | +0.63% |
+  | IE `iet02` stop/restart | O34 | 0.266 → 0.266 | 0.240 → 0.241 | −0.67% |
+  | PN `pnt01` | O34 | 0.131 → 0.133 | 0.115 → 0.117 | +1.56% |
+  | CA `cat01` | O34 | 0.185 → 0.186 | 0.130 → 0.132 | +0.36% |
+  | SN `sn` | O34 | 0.186 → 0.187 | 0.138 → 0.140 | +0.50% |
+  | OC `oct01` | O34 | 0.133 → 0.131 | 0.082 → 0.083 | −1.40% |
+  | BC `BCVolume` | SP19 | 0.042 → 0.042 | 0.029 → 0.029 | −0.10% |
+  | ON `ONRestart` stop/restart | SP19 | 0.064 → 0.064 | 0.030 → 0.030 | +0.33% |
+
+  The wall-change column uses the median of the eight within-pair ratios.
+  Individual short runs varied more (one CA pair was +40.9%). The nine-stand
+  IE workload ranged from −0.04% to +1.79% across pairs. These are local
+  measurements of the separate native executables. Timing the combined
+  program belongs to SP17.
+
+  GNU Fortran's `-finstrument-functions` on disposable dispatcher objects
+  identified **NATCRS, FMSVL2 and VOLS** as the first paths to recheck in
+  SP17. In `DBReportTest`, NATCRS
+  executed 309,099 times (3.38 s inclusive), FMSVL2 226,026 times (2.51 s)
+  and VOLS 108 times (0.59 s). They also led the inclusive dispatch times
+  in PN, SN and OC. These times include the called implementations and
+  overlap on nested paths. BRATIO was called 862,129 times in IE but
+  accounted for about 11 ms inclusive. The four instrumented workloads
+  matched their unprofiled outputs. ON's instrumented restart reproduced
+  a 34-byte difference. A disposable control initializing the two locals
+  identified in [bug 73](FOUND_BUGS.md#73-ons-fire-initialization-leaves-four-species-snag-classes-undefined)
+  restored exact parity. The ON profile is excluded from the hotspot
+  results. All eight uninstrumented ON pairs matched SP19.
 
 - [ ] **SP14a — Separate the remaining native extents from common storage.**
   Start with the establishment families in SP09, before compiling all
