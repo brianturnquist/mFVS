@@ -1,4 +1,4 @@
-"""Exercise the existing GNU shared-library ABI against a built Make library."""
+"""Exercise the shared-library ABI of a built FVS library after selecting a default."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from pathlib import Path
 import shutil
 import tempfile
 
+from check_variant_defaults import active_limits
 from module_inventory import ROOT, manifest_views
-from poison_storage import native_values
 
 INT = C.POINTER(C.c_int)
 DOUBLE = C.POINTER(C.c_double)
@@ -27,6 +27,7 @@ def bind(library: C.CDLL, name: str, *arguments):
 
 def check_library(path: Path, variant: str, species_only: bool) -> None:
     library = C.CDLL(str(path))
+    select = bind(library, "fvsSelectVariantC", C.c_char_p, INT, INT)
     dim_sizes = bind(library, "fvsdimsizes_", *([INT] * 7))
     species_attr = bind(library, "fvsSpeciesAttrC", C.c_char_p, INT, C.c_char_p, DOUBLE, INT)
     legacy_species_attr = bind(library, "CfvsSpeciesAttr", STRING, INT, STRING, DOUBLE, INT)
@@ -37,8 +38,11 @@ def check_library(path: Path, variant: str, species_only: bool) -> None:
         dim_sizes(*(REF(value) for value in sizes))
         return tuple(value.value for value in sizes)
 
-    # Legacy clients may ask for dimensions and species immediately after load.
-    active = native_values(ROOT / manifest_views()[variant]["PRGPRM.F90"])
+    # Clients select a default first, then may ask for dimensions and species.
+    rc = C.c_int(-1)
+    select(variant.encode(), REF(C.c_int(len(variant))), REF(rc))
+    assert rc.value == 0, f"fvsSelectVariantC rc={rc.value}"
+    active = active_limits(variant)
     limits = dimensions()[3:6]
     assert limits == tuple(active[key] for key in ("MAXTRE", "MAXSP", "MAXPLT")), limits
     maxtrees, maxspecies, _ = limits

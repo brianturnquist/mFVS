@@ -2,8 +2,9 @@
 
 library(rFVS)
 
-# load the FVS library
-fvsLoad("FVSie","../../bin")
+# load the FVS library and select the IE variant before any other call
+fvsLoad("FVS","../../bin")
+stopifnot(.C("CfvsSelectVariant","ie",2L,0L)[[3]] == 0)
 
 # define tree attribute list names
 treeAttrs = c("id","species","mort","tpa","dbh","dg","ht",

@@ -122,12 +122,27 @@ Cross-compiling projects, and projects whose C compiler is not GNU, build
 without reuse.
 
 GNU Make is the primary build path on macOS, Linux and Windows with MinGW-w64.
-The CMake recipe requires CMake 4.3 or later and is undergoing platform
-verification. The default macOS and MinGW builds have compile or link gaps.
-[MOD06a in the modernization plan](MODERNIZATION_PLAN.md#phase-3-module-builds-and-the-pilot)
-tracks CMake, Windows and Linux verification, including the first call to a
-loaded shared library. Where CMake builds work, they use the same GNU Fortran
-defaults in empty/Debug configurations and honor `FVS_OPTIMIZE_FORTRAN=OFF`.
+CMake 4.3 or later builds the same program and library from the same source
+lists, in a build directory outside `bin/`. From the repository root:
+
+```sh
+cmake -S bin -B build
+cmake --build build --parallel
+```
+
+This writes `build/FVS` and `build/FVS.so` (`FVS.exe` and `FVS.dll` on
+Windows), linked from one compilation of the sources. CMake refuses `bin/`
+itself as the build directory, because its generated `Makefile` would
+replace `bin/makefile` on macOS and Windows file systems. CMake chooses the
+platform's default C and C++ compilers (Apple Clang on macOS). Add
+`-DCMAKE_C_COMPILER=gcc-15 -DCMAKE_CXX_COMPILER=g++-15`, or your GNU
+version, to use the GNU compilers, which compilation reuse requires.
+Empty and Debug configurations use the GNU Make Fortran optimization unless
+`FVS_OPTIMIZE_FORTRAN=OFF`. The CMake build is qualified on macOS and
+builds and passes the API checks on Linux;
+[SP16 in the modernization plan](MODERNIZATION_PLAN.md#phase-7-one-program)
+records what remains to be checked on Windows, including Visual Studio with
+Intel Fortran.
 
 On Windows the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVS.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.
 

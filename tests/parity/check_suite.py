@@ -172,6 +172,8 @@ def run_key(tree: Path, variant: str, toolchain: str,
                 "build": selected_inputs(tree, target[3:5]), "tests": tests}
     if mode:
         identity["mode"] = mode
+        if mode.get("build_system") == "cmake":
+            identity["cmake_lists"] = sha256(tree / "bin" / "CMakeLists.txt")
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:24], tests
 
 
@@ -180,7 +182,9 @@ def run_decks(directory: Path, variant: str, command: str, program: Path,
     """Run the disposable test makefile and record every model exit."""
     makefile = directory / "makefile"
     wrapper = Path(__file__).with_name("run_fvs.py")
-    arguments = (Path(sys.executable).as_posix(), "-B", wrapper.as_posix(), f"../../bin/{program.name}")
+    # ../../bin/FVSxx for Make; a CMake program is in the tree's build folder.
+    relative = Path(os.path.relpath(program, directory)).as_posix()
+    arguments = (Path(sys.executable).as_posix(), "-B", wrapper.as_posix(), relative)
     launcher = " ".join(shlex.quote(arg).replace("$", "$$") for arg in arguments)
     # Preserve each recipe's Make prefixes and deck arguments. A chosen
     # program can insert configuration arguments before the deck arguments.
@@ -207,11 +211,22 @@ def run_decks(directory: Path, variant: str, command: str, program: Path,
     return [line for line in lines if PROCESS_STATUS.fullmatch(line) or STATUS_LINE.match(line)]
 
 
-def build_program(tree: Path, target: str, jobs: int, env: dict[str, str], log_path: Path) -> Path:
+def build_program(tree: Path, target: str, jobs: int, env: dict[str, str], log_path: Path,
+                  cmake_args: list[str] | None = None) -> Path:
+    """Build with GNU Make, or with CMake (single program only) given its configure arguments."""
     with log_path.open("wb") as log:
-        built = subprocess.run(make_command(f"{target}.setup", f"-j{jobs}"), cwd=tree / "bin",
-                               env=env, stdout=log, stderr=subprocess.STDOUT)
-    program = tree / "bin" / (f"{target}.exe" if WINDOWS else target)
+        if cmake_args is None:
+            built = subprocess.run(make_command(f"{target}.setup", f"-j{jobs}"), cwd=tree / "bin",
+                                   env=env, stdout=log, stderr=subprocess.STDOUT)
+            folder = tree / "bin"
+        else:
+            folder = tree / "cmake-build"
+            built = subprocess.run(["cmake", "-S", str(tree / "bin"), "-B", str(folder), *cmake_args],
+                                   cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT)
+            if not built.returncode:
+                built = subprocess.run(["cmake", "--build", str(folder), "--parallel", str(jobs)],
+                                       cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT)
+    program = folder / (f"{target}.exe" if WINDOWS else target)
     if built.returncode or not program.is_file():
         raise RuntimeError(f"build failed; see {log_path}")
     return program
@@ -352,6 +367,12 @@ def main() -> int:
     parser.add_argument("--program", default=DEFAULT_PROGRAM, metavar="TEMPLATE",
                         help="Working-tree command each variant's decks run, {variant} substituted "
                              "(default FVS{variant}: each variant's own program)")
+    parser.add_argument("--build-system", choices=("make", "cmake"), default="make",
+                        help="Build the working-tree single program with GNU Make (default) or with "
+                             "bin/CMakeLists.txt's FVS targets; references always use Make")
+    parser.add_argument("--cmake-arg", action="append", default=[], metavar="ARG",
+                        help="CMake configure argument, repeatable; write it with =, for example "
+                             "--cmake-arg=-DCMAKE_C_COMPILER=gcc-15")
     parser.add_argument("--with-new-decks", action="store_true",
                         help="Run the working tree's tests/FVSxx decks on the references too "
                              "(for decks that the reference commits do not have yet)")
@@ -362,6 +383,11 @@ def main() -> int:
     args = parser.parse_args()
     if args.immediate and args.reference != "corrected":
         parser.error("--immediate requires --reference corrected")
+    cmake = args.build_system == "cmake"
+    if args.cmake_arg and not cmake:
+        parser.error("--cmake-arg requires --build-system cmake")
+    if cmake and program_target(args.program, "ie")[1] != "FVS":
+        parser.error("--build-system cmake builds the single program; use --program 'FVS --variant={variant}'")
     cache = args.cache_dir.resolve()
     if cache.is_relative_to(ROOT):
         parser.error("Use a cache directory outside the repository")
@@ -380,7 +406,7 @@ def main() -> int:
     if args.static_only:
         return 0
 
-    for tool in ("gfortran", "gcc", "make", "sqlite3"):
+    for tool in ("gfortran", "gcc", "make", "sqlite3") + (("cmake",) if cmake else ()):
         if not shutil.which(tool):
             parser.error(f"{tool} is required")
     toolchain = " | ".join(subprocess.check_output([tool, "--version"], text=True).splitlines()[0]
@@ -403,11 +429,15 @@ def main() -> int:
         # every reference runs its own per-variant programs.
         mode = None
         poison = None if args.poison_storage is None else (args.poison_storage or sorted(poison_storage.STORAGE))
-        if state == "candidate" and (args.program != DEFAULT_PROGRAM or poison):
+        if state == "candidate" and (args.program != DEFAULT_PROGRAM or poison or cmake):
             # The default (all sizes) keeps the SP03 run key; a size subset is part of the key.
             mode = {"program": args.program,
                     "poison": (bool(poison) if not poison or poison == sorted(poison_storage.STORAGE)
                                else poison)}
+            if cmake:
+                # CMake picks its own C/C++ compilers unless the arguments name them.
+                mode.update(build_system="cmake", cmake_args=args.cmake_arg,
+                            cmake=subprocess.check_output(["cmake", "--version"], text=True).splitlines()[0])
             if poison:
                 targets = sorted({program_target(args.program, v)[1][3:5] for v in args.variants})
                 skipped = poison_storage.apply(tree, targets, {s: poison_storage.POISONABLE_STORAGE[s] for s in poison})
@@ -427,7 +457,9 @@ def main() -> int:
         if pending and state == "candidate" and program_target(args.program, pending[0][0])[1] == "FVS":
             # One executable, separate processes and case directories. Never
             # ask parallel workers to make changes in the same build directory.
-            program = build_program(tree, "FVS", args.jobs, env, cache / "build-FVS.log")
+            program = build_program(tree, "FVS", args.jobs, env,
+                                    cache / f"build-FVS{'-cmake' if cmake else ''}.log",
+                                    args.cmake_arg if cmake else None)
 
         def work(item: tuple[str, dict[str, str]]) -> str | None:
             try:
@@ -470,8 +502,9 @@ def main() -> int:
             else:
                 print(f"PASS {variant}: {len(outputs)} files match {label}{note}")
         dirty = "+changes" if git(ROOT, "status", "--porcelain") else ""
+        built = " (CMake)" if cmake else ""
         summary = (f"{len(args.variants) - len(failed)}/{len(args.variants)} variants; working tree "
-                   f"{git(ROOT, 'rev-parse', '--short', 'HEAD')}{dirty} vs {label}")
+                   f"{git(ROOT, 'rev-parse', '--short', 'HEAD')}{dirty}{built} vs {label}")
         print(("FAIL " + summary + "; failed: " + " ".join(failed)) if failed else "PASS " + summary)
         any_failed |= bool(failed)
     return 1 if any_failed else 0

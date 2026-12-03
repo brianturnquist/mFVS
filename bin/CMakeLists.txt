@@ -2,92 +2,26 @@
 ## Revised for VS2026 and Intel oneAPI (ifx)
 ## April 2026 - Don Robinson (ESSA), Google Gemini
 ## June 2026 - David Diaz (Vibrant Planet), updated to inject version and build metadata
+## December 2026 - mFVS SP16: one FVS program and library
 
 cmake_minimum_required(VERSION 4.3)
+
+# Build the single program and library out of source, for example:
+#   cmake -S bin -B build
+#   cmake --build build --parallel
+# bin/ holds the GNU makefile. On case-insensitive file systems (the macOS
+# and Windows defaults), the Makefile CMake generates in an in-source build
+# directory would replace it, so stop before anything is generated.
+get_filename_component(fvsSourceDir "${CMAKE_SOURCE_DIR}" REALPATH)
+get_filename_component(fvsBinaryDir "${CMAKE_BINARY_DIR}" REALPATH)
+string(TOLOWER "${fvsSourceDir}" fvsSourceDir)
+string(TOLOWER "${fvsBinaryDir}" fvsBinaryDir)
+if(fvsSourceDir STREQUAL fvsBinaryDir)
+    message(FATAL_ERROR "Configure FVS outside bin/, for example: cmake -S bin -B build\n"
+        "An in-source build would overwrite bin/makefile. Remove bin/CMakeCache.txt and bin/CMakeFiles.")
+endif()
 
 message(STATUS "CMake version: ${CMAKE_VERSION}")
-
-# --- 1. TOOLCHAIN SETUP ---
-if (MSVC OR CMAKE_GENERATOR MATCHES "Visual Studio")
-    message(STATUS "Building FVS for Windows (Visual Studio/Intel)")
-    set(IS_WINDOWS_BUILD TRUE)
-elseif (CMAKE_GENERATOR MATCHES "MinGW Makefiles" OR CMAKE_GENERATOR MATCHES "Unix Makefiles")
-    message(STATUS "Building FVS for GCC environment")
-    set(IS_GCC_BUILD TRUE)
-endif()
-
-# --- 2. VARIANT PROCESSING LOGIC ---
-# Choose variants with -DFVS_VARIANTS="FVSie;FVSpn", or "all".
-# Keep the existing BC default when no selection is supplied.
-set(FVS_VARIANTS "FVSbc" CACHE STRING "Variants to build, e.g. FVSie;FVSpn, or all")
-option(FVS_OPTIMIZE_FORTRAN "Use conservative GNU Fortran optimization by default" ON)
-set(FVS_SHARED_GROUPS "sqlite,fofem,nvel" CACHE STRING "Reusable GNU compilation groups; empty disables reuse")
-if (FVS_VARIANTS STREQUAL "all")
-    file(GLOB tobuild FVS*_sourceList.txt)
-else()
-    set(tobuild)
-    foreach (variant ${FVS_VARIANTS})
-        if (NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${variant}_sourceList.txt")
-            message(FATAL_ERROR "No source list for variant ${variant}")
-        endif()
-        list(APPEND tobuild "${CMAKE_CURRENT_SOURCE_DIR}/${variant}_sourceList.txt")
-    endforeach()
-endif()
-list(SORT tobuild)
-
-set(dirsToProcess)
-
-foreach (sourceList ${tobuild})
-    get_filename_component(slfn ${sourceList} NAME)
-    string(REPLACE "_sourceList.txt" "" prgName ${slfn})
-
-    # Read and adjust source paths
-    # Read the common sources after the variant's PRGPRM.
-    set(commonSources "${CMAKE_CURRENT_SOURCE_DIR}/FVS_common_sources.txt")
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${sourceList}")
-    file(READ "${sourceList}" sourceListStrings)
-    if(EXISTS "${commonSources}")
-        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${commonSources}")
-        file(READ "${commonSources}" commonSourceStrings)
-        string(APPEND sourceListStrings "\n${commonSourceStrings}")
-    endif()
-    string(REPLACE "../" "../../" newsourceList "${sourceListStrings}")
-
-    # Extract the sub-project CMakeLists logic (text after the tag)
-    file(READ "${CMAKE_CURRENT_LIST_FILE}" full_content)
-    string(REGEX REPLACE ".*##DO NOT REMOVE THIS TAG##" "" sub_cmake_logic "${full_content}")
-
-    # Prep the subdirectory
-
-## default
-    set(targetDir "${prgName}_CmakeDir")
-
-    file(MAKE_DIRECTORY ${targetDir})
-    file(REMOVE "${targetDir}/CMakeCache.txt") 
-    
-    # Write the actual files into the sub-directory
-    file(WRITE "${targetDir}/CMakeLists.txt" "${sub_cmake_logic}")
-    file(WRITE "${targetDir}/${prgName}_sourceList.txt" "${newsourceList}")
-    list(APPEND dirsToProcess ${targetDir})
-endforeach()
-
-# Execute sub-builds
-foreach(toProcess ${dirsToProcess})
-    # Pass the default-optimization choice to each generated variant project.
-    set(fvsChildOptions "-DFVS_OPTIMIZE_FORTRAN=${FVS_OPTIMIZE_FORTRAN}")
-    foreach(setting CMAKE_BUILD_TYPE CMAKE_Fortran_FLAGS CMAKE_Fortran_FLAGS_DEBUG FVS_SHARED_GROUPS FVS_SHARED_CACHE)
-        if(DEFINED ${setting})
-            list(APPEND fvsChildOptions "-D${setting}=${${setting}}")
-        endif()
-    endforeach()
-    execute_process(COMMAND cmake -G "${CMAKE_GENERATOR}" ${fvsChildOptions} . WORKING_DIRECTORY ${toProcess})
-endforeach()
-
-# This 'return' prevents the parent script from executing the code below
-return()
-
-##DO NOT REMOVE THIS TAG##
-cmake_minimum_required(VERSION 4.3)
 
 # Set Intel LLVM (ifx) as the preferred Fortran compiler for VS2026
 if(CMAKE_GENERATOR MATCHES "Visual Studio 18 2026")
@@ -95,15 +29,28 @@ if(CMAKE_GENERATOR MATCHES "Visual Studio 18 2026")
 endif()
 
 project(FVS LANGUAGES C CXX Fortran)
-option(FVS_OPTIMIZE_FORTRAN "Use conservative GNU Fortran optimization by default" ON)
 
-# --- 3. VERSION AND BUILD METADATA ---
+# --- 1. TOOLCHAIN SETUP ---
+# Visual Studio projects cannot mix C/C++ and Fortran sources in one target.
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+    message(STATUS "Building FVS for Windows (Visual Studio/Intel)")
+    set(FVS_SPLIT_LANGUAGES TRUE)
+else()
+    message(STATUS "Building FVS with ${CMAKE_GENERATOR}")
+    set(FVS_SPLIT_LANGUAGES FALSE)
+endif()
+
+option(FVS_OPTIMIZE_FORTRAN "Use conservative GNU Fortran optimization by default" ON)
+set(FVS_SHARED_GROUPS "sqlite,fofem,nvel" CACHE STRING "Reusable GNU compilation groups; empty disables reuse")
+get_filename_component(FVS_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+set(FVS_SHARED_CACHE "${FVS_ROOT}/bin/.shared_build" CACHE PATH "Disposable shared object cache")
+
+# --- 2. VERSION AND BUILD METADATA ---
 # Derived from git at cmake configure time. All fields fall back to
 # 'unknown' if git is unavailable or the directory is not a git repo.
 #
 # A -dirty suffix indicates uncommitted changes in the working tree.
 # A -dirty binary should not be used in production or deliverable contexts.
-get_filename_component(FVS_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 find_package(Git)
 
 if(Git_FOUND)
@@ -197,23 +144,40 @@ message(STATUS "FVS_GIT_HASH:    ${FVS_GIT_HASH}")
 message(STATUS "FVS_GIT_DATE:    ${FVS_GIT_DATE}")
 message(STATUS "FVS_GIT_BRANCH:  ${FVS_GIT_BRANCH}")
 
-# --- 4. COMPILER CONFIGURATION ---
+# --- 3. COMPILER CONFIGURATION ---
 # All selected Fortran sources use free form, recognized by their .f90 suffix.
 set(CMAKE_VERBOSE_MAKEFILE ON)
 
 if(MSVC)
     add_compile_definitions(ANSI WINDOWS _WINDLL _CRT_SECURE_NO_WARNINGS)
 else()
-    add_compile_definitions(ANSI CMPgcc)
+    # The definitions GNU Make passes: CFLAGS to C and C++, CMPgcc to Fortran.
+    # unix (WINDOWS on Windows) selects the FOFEM, CFIM and SQLite wrapper
+    # declarations; the SQLite settings need no thread or loader library.
+    if(WIN32)
+        set(fvsPlatformDefinition WINDOWS)
+    else()
+        set(fvsPlatformDefinition unix)
+    endif()
+    add_compile_definitions(CMPgcc
+        "$<$<COMPILE_LANGUAGE:C,CXX>:ANSI>"
+        "$<$<COMPILE_LANGUAGE:C,CXX>:SQLITE_THREADSAFE=0>"
+        "$<$<COMPILE_LANGUAGE:C,CXX>:SQLITE_OMIT_LOAD_EXTENSION>"
+        "$<$<COMPILE_LANGUAGE:C,CXX>:${fvsPlatformDefinition}>")
 endif()
 
-# --- 5. SOURCE CATEGORIZATION ---
-file(GLOB sl_file FVS*_sourceList.txt)
-get_filename_component(slfn ${sl_file} NAME)
-string(REPLACE "_sourceList.txt" "" prgName ${slfn})
-string(REPLACE "FVS" "" varName ${prgName})
-
-file(STRINGS ${prgName}_sourceList.txt fileList)
+# --- 4. SOURCE CATEGORIZATION ---
+# The program's PRGPRM selection, then the common sources, in link order.
+# Entries are relative to bin/.
+set(fvsSourceLists "${CMAKE_CURRENT_SOURCE_DIR}/FVS_sourceList.txt"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/FVS_common_sources.txt")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    ${fvsSourceLists} "${CMAKE_CURRENT_SOURCE_DIR}/fortran_includes.txt")
+set(fileList "")
+foreach(sourceList ${fvsSourceLists})
+    file(STRINGS "${sourceList}" entries)
+    list(APPEND fileList ${entries})
+endforeach()
 
 set(FortranHeaders "")
 set(FsourceFVS "")
@@ -223,7 +187,7 @@ set(CsourceFFE "")
 set(includeDirs "")
 
 # Converted include files use .f90 names and remain header-only.
-file(STRINGS "${FVS_ROOT}/bin/fortran_includes.txt" FortranIncludePaths)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/fortran_includes.txt" FortranIncludePaths)
 set(FortranIncludeFiles "")
 foreach(header ${FortranIncludePaths})
     get_filename_component(header_abs "${FVS_ROOT}/${header}" ABSOLUTE)
@@ -232,28 +196,18 @@ endforeach()
 
 foreach(fn ${fileList})
     string(STRIP "${fn}" fn)
-    get_filename_component(pname ${fn} PATH)
-    get_filename_component(fname ${fn} NAME)
+    if(fn STREQUAL "")
+        continue()
+    endif()
+    get_filename_component(fn "${fn}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    get_filename_component(pname "${fn}" PATH)
+    get_filename_component(fname "${fn}" NAME)
     string(TOLOWER "${fn}" fn_low)
-    get_filename_component(source_abs "${fn}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 
     # Split Headers: Fortran vs C
-    if(fn_low MATCHES "\\.(f77|inc)$" OR source_abs IN_LIST FortranIncludeFiles)
+    if(fn_low MATCHES "\\.(f77|inc)$" OR fn IN_LIST FortranIncludeFiles)
         list(APPEND FortranHeaders "${fn}")
-        set(is_header TRUE)
-#    elseif(fn_low MATCHES "\\.h$")
-#        list(APPEND CHeaders "${fn}")
-#        set(is_header TRUE)
-    else()
-        set(is_header FALSE)
-    endif()
-
-    if(is_header)
-        if(pname MATCHES "/${varName}$")
-            list(INSERT includeDirs 0 "${pname}")
-        else()
-            list(APPEND includeDirs "${pname}")
-        endif()
+        list(APPEND includeDirs "${pname}")
     # Fortran Source
     elseif(fn_low MATCHES "\\.(f|for|f90)$")
         if(fname STREQUAL "main.f90")
@@ -263,7 +217,7 @@ foreach(fn ${fileList})
         endif()
     # C/C++ Source
     elseif(fn_low MATCHES "\\.(c|cpp)$")
-        if(fname MATCHES "(sqlite3|fvsqlite3|apisubsc)\\.c")
+        if(fname MATCHES "^(sqlite3|fvsqlite3|apisubsc)\\.c$")
             list(APPEND CsourceSQL "${fn}")
         else()
             list(APPEND CsourceFFE "${fn}")
@@ -276,40 +230,83 @@ if(includeDirs)
     list(REVERSE includeDirs)
 endif()
 
-# --- 6. PROPERTY ASSIGNMENT  ---
+# --- 5. PROPERTY ASSIGNMENT  ---
 
 # Apply Fortran-specific indexing to .f77 and .inc
 if(FortranHeaders)
-    set_source_files_properties(${FortranHeaders} PROPERTIES 
+    set_source_files_properties(${FortranHeaders} PROPERTIES
         HEADER_FILE_ONLY TRUE
         LANGUAGE Fortran
     )
     source_group("Include Files" FILES ${FortranHeaders})
 endif()
 
-# Standard C indexing for .h files
-#if(CHeaders)
-#    set_source_files_properties(${CHeaders} PROPERTIES
-#			 HEADER_FILE_ONLY TRUE
-#		)
-#    source_group("C Headers" FILES ${CHeaders})
-#endif()
+# Match the scoped GNU Make SQLite optimization in unoptimized configurations.
+# Release/size configurations keep their existing caller-selected flags.
+foreach(sqliteSource ${CsourceSQL})
+    get_filename_component(sqliteName ${sqliteSource} NAME)
+    if(sqliteName STREQUAL "sqlite3.c" OR sqliteName STREQUAL "fvsqlite3.c")
+        set_property(SOURCE "${sqliteSource}" APPEND PROPERTY COMPILE_OPTIONS
+            "$<$<AND:$<COMPILE_LANG_AND_ID:C,GNU>,$<OR:$<CONFIG:Debug>,$<CONFIG:>>>:-O2>")
+    endif()
+endforeach()
 
-## Combine lists for target definition
-#set(AllHeaders ${FortranHeaders} ${CHeaders})
-
-# --- 7. TARGET DEFINITIONS ---
+# --- 6. TARGET DEFINITIONS ---
+# One executable and one shared library, both named FVS. CMake needs distinct
+# target names for them: FVS_program and FVS_library.
 include_directories(BEFORE ${includeDirs} "${CMAKE_CURRENT_BINARY_DIR}")
 
-add_library(FVSsql SHARED ${CsourceSQL})
-# Compiler-launcher reuse preserves these per-variant libraries and their state.
-# Respect an explicitly supplied launcher (for example a caller's own cache).
-set(FVS_SHARED_GROUPS "sqlite,fofem,nvel" CACHE STRING "Reusable GNU compilation groups; empty disables reuse")
-set(FVS_SHARED_CACHE "${FVS_ROOT}/bin/.shared_build" CACHE PATH "Disposable shared object cache")
-# The launcher is bin/fvsbuild.c, compiled here with the project's GNU C
-# compiler: reuse needs nothing the original build did not. It stays in place
-# with reuse disabled, to remove read-only cached copies before compiling.
-# Cross-compiled projects cannot run it, so they compile without reuse.
+if(FVS_SPLIT_LANGUAGES)
+    # The library links its C code from two DLLs, and the program links the
+    # library. This path has not been qualified (see MODERNIZATION_PLAN.md).
+    add_library(FVSsql SHARED ${CsourceSQL})
+    add_library(FVSfofem SHARED ${CsourceFFE})
+    add_library(FVS_library SHARED ${FsourceFVS} ${FortranHeaders})
+    target_link_libraries(FVS_library PRIVATE FVSsql FVSfofem)
+    add_executable(FVS_program ${FsourceMAIN} ${FortranHeaders})
+    target_link_libraries(FVS_program PRIVATE FVS_library)
+    set(fvsFortranTargets FVS_library FVS_program)
+    set(fvsCTargets FVSsql FVSfofem)
+    set_target_properties(FVS_library PROPERTIES PDB_NAME FVS_library)
+else()
+    # Compile once. Like GNU Make, link a self-contained program and a
+    # self-contained library from the same objects, each with its own state.
+    add_library(FVS_objects OBJECT ${FsourceFVS} ${CsourceSQL} ${CsourceFFE} ${FortranHeaders})
+    set_target_properties(FVS_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    add_library(FVS_library SHARED)
+    target_link_libraries(FVS_library PRIVATE FVS_objects)
+    add_executable(FVS_program ${FsourceMAIN} ${FortranHeaders})
+    target_link_libraries(FVS_program PRIVATE FVS_objects)
+    set(fvsFortranTargets FVS_objects FVS_program)
+    set(fvsCTargets FVS_objects)
+    if(MINGW)
+        # The GNU Make link: static runtimes, and every symbol exported
+        # although some C wrappers declare __declspec(dllexport).
+        target_link_options(FVS_program PRIVATE -static)
+        target_link_options(FVS_library PRIVATE -static -Wl,--export-all-symbols)
+    endif()
+endif()
+
+# The library has the GNU Make name on every platform (FVS.so, FVS.dll), so
+# clients such as rFVS load either build the same way.
+set_target_properties(FVS_program FVS_library PROPERTIES
+    OUTPUT_NAME FVS
+    LINKER_LANGUAGE Fortran
+)
+set_target_properties(FVS_library PROPERTIES
+    PREFIX ""
+    WINDOWS_EXPORT_ALL_SYMBOLS TRUE
+)
+if(APPLE)
+    set_target_properties(FVS_library PROPERTIES SUFFIX ".so")
+endif()
+set_target_properties(${fvsFortranTargets} PROPERTIES Fortran_PREPROCESS ON)
+
+# The compilation reuse launcher is bin/fvsbuild.c, compiled here with the
+# project's GNU C compiler: reuse needs nothing the original build did not.
+# It stays in place with reuse disabled, to remove read-only cached copies
+# before compiling. Cross-compiled projects cannot run it, so they compile
+# without reuse. Respect an explicitly supplied launcher.
 set(fvsLauncher "")
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND NOT CMAKE_CROSSCOMPILING)
     set(fvsBuildTool "${CMAKE_CURRENT_BINARY_DIR}/fvsbuild${CMAKE_EXECUTABLE_SUFFIX}")
@@ -322,28 +319,14 @@ if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND NOT CMAKE_CROSSCOMPILING)
         message(WARNING "Cannot compile bin/fvsbuild.c; building without compilation reuse.\n${fvsToolOutput}")
     endif()
 endif()
-if(fvsLauncher AND NOT CMAKE_C_COMPILER_LAUNCHER)
-    set_property(TARGET FVSsql PROPERTY C_COMPILER_LAUNCHER "${fvsLauncher}")
-endif()
-# Match the scoped GNU Make SQLite optimization in unoptimized configurations.
-# Release/size configurations keep their existing caller-selected flags.
-foreach(sqliteSource ${CsourceSQL})
-    get_filename_component(sqliteName ${sqliteSource} NAME)
-    if(sqliteName STREQUAL "sqlite3.c" OR sqliteName STREQUAL "fvsqlite3.c")
-        set_property(SOURCE "${sqliteSource}" APPEND PROPERTY COMPILE_OPTIONS
-            "$<$<AND:$<COMPILE_LANG_AND_ID:C,GNU>,$<OR:$<CONFIG:Debug>,$<CONFIG:>>>:-O2>")
+if(fvsLauncher)
+    if(NOT CMAKE_C_COMPILER_LAUNCHER)
+        set_property(TARGET ${fvsCTargets} PROPERTY C_COMPILER_LAUNCHER "${fvsLauncher}")
     endif()
-endforeach()
-
-add_library(FVSfofem SHARED ${CsourceFFE})
-if(fvsLauncher AND NOT CMAKE_C_COMPILER_LAUNCHER)
-    set_property(TARGET FVSfofem PROPERTY C_COMPILER_LAUNCHER "${fvsLauncher}")
+    if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU" AND NOT CMAKE_Fortran_COMPILER_LAUNCHER)
+        set_property(TARGET ${fvsFortranTargets} PROPERTY Fortran_COMPILER_LAUNCHER "${fvsLauncher}")
+    endif()
 endif()
-add_library(FVS_${varName} SHARED ${FsourceFVS} ${FortranHeaders})
-if(fvsLauncher AND CMAKE_Fortran_COMPILER_ID STREQUAL "GNU" AND NOT CMAKE_Fortran_COMPILER_LAUNCHER)
-    set_property(TARGET FVS_${varName} PROPERTY Fortran_COMPILER_LAUNCHER "${fvsLauncher}")
-endif()
-add_executable(${prgName} ${FsourceMAIN} ${FortranHeaders})
 
 # Match Make in configurations without an optimization choice of their own.
 # An explicit -O switch or a Release/size configuration keeps its own flags.
@@ -353,38 +336,28 @@ if(FVS_OPTIMIZE_FORTRAN AND NOT CMAKE_Fortran_FLAGS MATCHES "(^|[ \t])-O[^ \t]*"
     if(NOT CMAKE_Fortran_FLAGS_DEBUG MATCHES "(^|[ \t])-O[^ \t]*")
         set(fvsDefaultConfigs "$<OR:$<CONFIG:>,$<CONFIG:Debug>>")
     endif()
-    foreach(fortranTarget FVS_${varName} ${prgName})
+    foreach(fortranTarget ${fvsFortranTargets})
         target_compile_options(${fortranTarget} PRIVATE
             "$<$<AND:$<COMPILE_LANG_AND_ID:Fortran,GNU>,${fvsDefaultConfigs}>:-O2>"
             "$<$<AND:$<COMPILE_LANG_AND_ID:Fortran,GNU>,${fvsDefaultConfigs}>:-ffp-contract=off>")
     endforeach()
 endif()
 
-# --- 8. TARGET PROPERTIES & LINKING ---
-set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT ${prgName})
+# --- 7. TARGET PROPERTIES & LINKING ---
+set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT FVS_program)
 
-set_target_properties(FVS_${varName} PROPERTIES 
-    Fortran_PREPROCESS ON
-    WINDOWS_EXPORT_ALL_SYMBOLS TRUE
-    LINKER_LANGUAGE Fortran
-)
-target_compile_definitions(FVS_${varName} PRIVATE
-    "FVS_GIT_ORG=\"${FVS_GIT_ORG}\""
-    "FVS_GIT_VERSION=\"${FVS_GIT_VERSION}\""
-    "FVS_GIT_HASH=\"${FVS_GIT_HASH}\""
-    "FVS_GIT_DATE=\"${FVS_GIT_DATE}\""
-    "FVS_GIT_BRANCH=\"${FVS_GIT_BRANCH}\""
-    "FVS_GIT_REMOTE=\"${FVS_GIT_REMOTE}\""
-)
-set_target_properties(${prgName} PROPERTIES 
-    Fortran_PREPROCESS ON
-    LINKER_LANGUAGE Fortran
+list(GET fvsFortranTargets 0 fvsModelTarget)
+target_compile_definitions(${fvsModelTarget} PRIVATE
+    "$<$<COMPILE_LANGUAGE:Fortran>:FVS_GIT_ORG=\"${FVS_GIT_ORG}\">"
+    "$<$<COMPILE_LANGUAGE:Fortran>:FVS_GIT_VERSION=\"${FVS_GIT_VERSION}\">"
+    "$<$<COMPILE_LANGUAGE:Fortran>:FVS_GIT_HASH=\"${FVS_GIT_HASH}\">"
+    "$<$<COMPILE_LANGUAGE:Fortran>:FVS_GIT_DATE=\"${FVS_GIT_DATE}\">"
+    "$<$<COMPILE_LANGUAGE:Fortran>:FVS_GIT_BRANCH=\"${FVS_GIT_BRANCH}\">"
+    "$<$<COMPILE_LANGUAGE:Fortran>:FVS_GIT_REMOTE=\"${FVS_GIT_REMOTE}\">"
 )
 
 if(MSVC OR CMAKE_Fortran_COMPILER_ID MATCHES "Intel")
-    target_compile_options(FVS_${varName} PRIVATE "/MP")
-    target_compile_options(${prgName} PRIVATE "/MP")
+    foreach(fortranTarget ${fvsFortranTargets})
+        target_compile_options(${fortranTarget} PRIVATE "/MP")
+    endforeach()
 endif()
-
-target_link_libraries(FVS_${varName} PRIVATE FVSsql FVSfofem -pthread -ldl)
-target_link_libraries(${prgName} PRIVATE FVS_${varName} -pthread -ldl)

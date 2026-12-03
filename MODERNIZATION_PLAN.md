@@ -522,6 +522,11 @@ reaches them.
   (CFIM/C++) and at least one U.S. variant. From SP15 on, "first call"
   means the first call after selection.
 
+  *SP16, 3 December 2026:* macOS and Linux Make and CMake are qualified on
+  the single-program recipe, and the CMake recipe no longer has the
+  `__declspec` and `FVSsql` gaps above. The MinGW link was checked only by
+  cross-compilation; the Windows Make acceptance above is still open.
+
 - [x] **MOD07 — Migrate and verify the procedure pilot.**
   Depends on MOD06. Move ISTFNB into `base/istfnb_mod.f90` (ISTFNB_MOD) and
   update SUMHED to import it, as planned in the inventory. Retain existing
@@ -2742,6 +2747,92 @@ several native implementations against the same configuration.
   supported path. The converted clients pass on each supported platform. A
   configuration-dependent API call before selection, and a conflicting
   second selection, return errors without altering state.
+
+  Progress, 3 December 2026: done on macOS and Linux. Windows has not been
+  run and MOD06a's Windows Make qualification is still open, so the task
+  stays open.
+
+  `bin/CMakeLists.txt` is now one project, configured outside `bin/`
+  (`cmake -S bin -B build`). It reads Make's two source lists and defines
+  `FVS_program` and `FVS_library`, both with `OUTPUT_NAME FVS`. The library
+  has Make's file name (`FVS.so`, `FVS.dll`), so rFVS and the test clients
+  load either build. Except under Visual Studio, both link one object
+  library compiled once, as Make does. The SQLite, FOFEM, CFIM and API C
+  sources are in that library, so `apisubsc.c`'s Fortran references
+  resolve. C and C++ compiles receive Make's definitions (`unix` or
+  `WINDOWS`, `ANSI`, `SQLITE_THREADSAFE=0`, `SQLITE_OMIT_LOAD_EXTENSION`).
+  This closes the macOS `__declspec` gap and removes the need for the
+  `-pthread -ldl` link flags. MinGW links use Make's `-static` and
+  `--export-all-symbols`. CMake adds the C++ runtime to both links. CFIM
+  references no C++ runtime symbol, so Make's `gfortran` link needs no
+  change. Visual Studio cannot mix C and Fortran sources in one target, so
+  that generator keeps the earlier `FVSsql`/`FVSfofem` split, unqualified.
+  Configuring with `bin/` as the build directory now stops before any
+  makefile is generated ([bug 84](FOUND_BUGS.md#84-configuring-cmake-in-bin-replaces-the-gnu-makefile)).
+  The per-variant CMake generator is removed. Since SP15 every per-variant
+  list selects the single program, so this does SP18's CMake part early.
+
+  Glob audit. `prepare_builds.py` read `FVS*_sourceList.txt`, which also
+  matches `FVS_sourceList.txt` and offered a variant `_s`; it now reads
+  `FVS??`. `.gitignore` did not cover `bin/FVS`, `FVS.so`, `FVS.exe`,
+  `FVS.dll` or `FVS_buildDir`, so `copy_working_tree` would have copied an
+  in-place build into suite snapshots. They are now ignored, as is
+  `/build/`. The makefile's `FVS*_sourceList.txt` is intended (it defines
+  the `FVS` targets, and `make clean` removes their outputs).
+  `tests/makefile`'s `FVS*` matches only test folders, and the other
+  scripts use `FVS??` or explicit names.
+
+  `check_suite.py --build-system cmake` builds the candidate program with
+  the CMake targets; references still use Make. The in-repository clients
+  now load `FVS` and select IE first: `tests/APIviaR/Rapi.R` (through
+  rFVS, with `.C("CfvsSelectVariant", ...)`), both `tests/APImemTables`
+  clients, and `check_api_boundary.py`, whose expected limits now come
+  from the runtime table (`check_variant_defaults.active_limits`).
+
+  macOS arm64 (gfortran 15.2, GCC 16.2 as Make's C compiler, GNU Make 3.81,
+  CMake 4.4.3). Make: a fresh `make all -j8` took 36 s and, after
+  `make clean`, a fresh `-j1` 196 s. A no-op compiled and linked nothing.
+  An implementation-only edit to ISTFNB_MOD recompiled that object; an
+  interface edit also recompiled SUMHED_MOD and the ISTFNB wrapper. Both
+  outputs relinked each time, and `make package` wrote both release
+  copies. CMake with `gcc-15` and `g++-15` built in 37 s at
+  `--parallel 8`, and serially without compilation reuse in 251 s, with
+  the same incremental results as Make. With the default Apple Clang 21 C
+  and C++ compilers it built in 36 s. The suite
+  passed 24/24 against `513a51c5` + bug 73 and 24/24 against `5d5becbf`
+  with each of the three builds. Each library passed
+  `check_variant_defaults.py` (24/24 first-call images against the SP14
+  libraries, rejected and conflicting selections, metric banners), the
+  converted boundary check (IE; BC and ON species) and both memory-table
+  clients. The Make and GNU CMake libraries export the same 4,653 symbols;
+  the Clang library lacks only g++'s `std::pow<int,double>`. The `Rapi.R`
+  transcripts match the SP14 library's except for the converted lines, run
+  UUIDs and the build-date string, and match each other.
+
+  Linux aarch64 (Debian 13 container, GCC 15.3, GNU Make 4.4.1, CMake
+  4.5.1). Make: fresh `-j6` 26 s, fresh `-j1` after `make clean` 113 s,
+  the same no-op and incremental results, and `make package`. CMake: fresh
+  `--parallel 6` 37 s, serial without reuse 99 s, the same incremental
+  results; configuring in `bin/` stopped with `bin/makefile` unchanged.
+  Both libraries passed `check_variant_defaults.py` against SP14 libraries
+  built there, the boundary check and both memory-table clients, and the
+  `Rapi.R` transcripts matched as on macOS. With the Make build, the suite
+  passed 24/24 against `513a51c5` + bug 73 and 24/24 against `5d5becbf`,
+  both built there. The suite with `--build-system cmake` was stopped
+  before it finished and still has to be run on Linux.
+
+  Windows was not run. Cross-compiled with MinGW-w64 GCC 14.2 on Linux and
+  linked only, HEAD's recipe stops at `libFVSsql.dll` on the eight Fortran
+  C-binding API functions that `apisubsc.c` calls (the MOD06 gap). The
+  SP16 CMake and Make recipes both link an `FVS.exe` and `FVS.dll` that
+  import only `KERNEL32.dll` and `msvcrt.dll` and export the same 5,301
+  symbols, including `fvsSelectVariantC` and `CfvsSelectVariant`.
+
+  Remaining: MOD06a's Windows Make qualification; on Windows, CMake with
+  `MinGW Makefiles` (fresh, incremental and parallel builds, and the suite
+  with `--build-system cmake`) and the converted clients on both builds;
+  and the decision whether Visual Studio with Intel Fortran is to be
+  supported.
 
 - [ ] **SP17 — Verify the single program.**
   Run the full suite for each default, as `FVS --variant=xx` through the

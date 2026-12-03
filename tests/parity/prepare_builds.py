@@ -187,7 +187,8 @@ def main() -> int:
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--current-revision", default="HEAD")
-    variants = sorted(path.stem[3:5] for path in (ROOT / "bin").glob("FVS*_sourceList.txt"))
+    # FVS??: FVS_sourceList.txt is the single program, not a variant.
+    variants = sorted(path.stem[3:5] for path in (ROOT / "bin").glob("FVS??_sourceList.txt"))
     parser.add_argument("--variants", nargs="+", choices=variants, default=["ie", "bc", "on"])
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--build-workers", type=int, default=1,

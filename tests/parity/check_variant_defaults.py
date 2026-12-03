@@ -53,6 +53,22 @@ def binding_report() -> tuple[dict[str, dict[str, str]], set[str]]:
     return rows, registered
 
 
+def active_limits(code: str) -> dict[str, int]:
+    """A default's active tree, species and plot limits, read from the table."""
+    code = code.upper()
+    row = binding_report()[0][code]
+    native_extents = (ROOT / "base/native_extents_mod.f90").read_text()
+
+    def value(key: str, parameter: str) -> int:
+        named = row[key]
+        if named == f"{parameter}_{code}":
+            named = re.search(rf"\b{named}\s*=\s*(\d+)", native_extents)[1]
+        return int(named)
+
+    return {"MAXTRE": value("trees", "MAXTRE"), "MAXSP": value("species", "MAXSP"),
+            "MAXPLT": value("plots", "MAXPLT")}
+
+
 def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     manifests = git(ROOT, "ls-tree", "--name-only", f"{SP14}:bin")
     variants = sorted(code.upper() for code in re.findall(r"(?m)^FVS([a-z]{2})_sourceList\.txt$", manifests))

@@ -4,6 +4,14 @@ bin/FVS??.dll
 bin/FVS??.so
 bin/FVS??.dylib
 bin/FVS??_buildDir
+bin/FVS
+bin/FVS.exe
+bin/FVS.dll
+bin/FVS.so
+bin/FVS.dylib
+bin/FVS_buildDir
+# CMake build folder suggested in the README
+/build/
 bin/.shared_build/
 bin/.build_tool/
 bin/release/

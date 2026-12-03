@@ -61,6 +61,7 @@ Options:
 | `--workers N`, `--jobs N` | Variants built at once, and compiler processes per build (default 4 and 4). |
 | `--with-new-decks` | Run the working tree's `tests/FVSxx` folders on the references too. Use it when a change adds or edits decks the reference commits do not have; otherwise their outputs appear only in the working tree. |
 | `--program TEMPLATE` | Run each variant's decks with the chosen working-tree command. Use `FVS --variant={variant}` for the single program. The runner builds `FVS` once and runs the decks in separate processes. The default `FVS{variant}` is for historical per-variant builds. |
+| `--build-system cmake` | Build the working tree's single program with `bin/CMakeLists.txt` (in the snapshot's `cmake-build` folder) instead of GNU Make; requires `--program 'FVS --variant={variant}'`. References are still built with Make. Pass configure settings with `--cmake-arg=`, once per argument, for example `--cmake-arg=-DCMAKE_C_COMPILER=gcc-15`. The run key includes these arguments, the CMake version and `bin/CMakeLists.txt`, but not the compilers CMake chooses by default. |
 | `--poison-storage [SIZE ...]` | Raise the working tree's storage sizes and poison inactive COMMON slots (see below). Naming sizes raises only those: `--poison-storage MAXSP` is SP05's species check. With no size, all three are raised (SP06's check). |
 
 Results are cached in `--cache-dir` by each variant's source list, selected
@@ -240,23 +241,29 @@ same checker compares first-call data from an already built `FVS` library
 and the per-variant SP14 libraries. It checks missing and conflicting
 selections, case-insensitive codes and the interactive startup banners.
 
-The older interface checks below use the per-variant builds through SP14.
+The interface checks below load the single library (`bin/FVS.so`,
+`bin/FVS.dll` on Windows, or a CMake build's `FVS.so`) and select a default
+first.
 
 ```sh
-python3 -B tests/parity/check_api_boundary.py /path/to/bin/FVSie.so
-python3 -B tests/parity/check_api_boundary.py /path/to/bin/FVSbc.so --variant bc --species-only
-python3 -B tests/APImemTables/memtables_ctypes.py /path/to/bin/FVSie.so
+python3 -B tests/parity/check_api_boundary.py /path/to/FVS.so
+python3 -B tests/parity/check_api_boundary.py /path/to/FVS.so --variant bc --species-only
+python3 -B tests/APImemTables/memtables_ctypes.py /path/to/FVS.so
 ```
 
-The boundary check opens a built GNU Make library through its existing C and
-Fortran symbols. It queries dimensions and species before setting a command
-line, then sets and reads species attributes through the two C entry paths
-with guards around a native-sized buffer. Use the same check against a build
-with padded storage. For IE, it uses the R client's existing input deck to
-check tree get/add, native tree limits, the cut stub, and the calling order
-of the legacy stop/restart entries. Each invocation runs in a temporary
-directory. The memory-table client separately compares the in-memory API's
-typed rows with the SQLite file output.
+The boundary check opens a built library through its existing C and Fortran
+symbols. After `fvsSelectVariantC`, it queries dimensions and species before
+setting a command line and compares the limits with the default's row in
+`base/variant_defaults_mod.f90`. It then sets and reads species attributes
+through the two C entry paths with guards around a native-sized buffer. Use
+the same check against a build with padded storage. For IE, it uses the R
+client's existing input deck to check tree get/add, native tree limits, the
+cut stub, and the calling order of the legacy stop/restart entries. Each
+invocation runs in a temporary directory. The memory-table clients (Python
+and R) separately compare the in-memory API's typed rows with the SQLite file
+output. `tests/APIviaR` runs the same API through the outside rFVS package;
+compare its `Rapi.out` with a reference build's rather than with
+`Rapi.out.save`, which is from an upstream release.
 
 ## Module moves (MOD10, MOD11)
 

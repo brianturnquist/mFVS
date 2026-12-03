@@ -1,8 +1,9 @@
 """Check FVS memory mode against the normal SQLite file output.
 
-Covers fvsSetMemoryTables and the fvsTable* API in dbsqlite/dbstables.f.
-Runs tests/FVSie/DBReportTest.key twice through the shared library, each in
-its own process (FVS keeps global state, so a process runs only one mode):
+Covers fvsSetMemoryTables and the fvsTable* API in dbsqlite/dbstables.f90.
+Runs tests/FVSie/DBReportTest.key twice through the FVS shared library, with
+the IE default selected first, each run in its own process (FVS keeps global
+state, so a process runs only one mode):
 
 - file: memory mode off; FVS writes DBReportTest.db as usual.
 - mem: memory mode on, stopping at every cycle (stop point 6) and at the end
@@ -19,9 +20,10 @@ The checks, one function each:
 - check_out_unchanged: the .out file is the same in both modes.
 
 Usage:
-    python3 tests/APImemTables/memtables_ctypes.py [path/to/FVSie.so]
+    python3 tests/APImemTables/memtables_ctypes.py [path/to/FVS.so]
 
-The library defaults to bin/FVSie.so. Exits non-zero on any failure.
+The library defaults to bin/FVS.so (bin/FVS.dll on Windows). Exits non-zero on
+any failure.
 """
 
 from __future__ import annotations
@@ -42,6 +44,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 KEYDIR = ROOT / "tests" / "FVSie"
 KEY = "DBReportTest.key"
+VARIANT = b"ie"
+LIBRARY = "FVS.dll" if sys.platform == "win32" else "FVS.so"
 IGNORE_COLS = {"CaseID", "RunDateTime"}
 
 log = logging.getLogger("fvs_memtables")
@@ -174,6 +178,9 @@ def _run(lib_path: Path, workdir: Path, mode: str) -> None:
     """
     lib = ctypes.CDLL(str(lib_path))
     rc = c_int()
+    # The library serves every variant; select one before any other call.
+    lib.fvsSelectVariantC(VARIANT, byref(c_int(len(VARIANT))), byref(rc))
+    assert rc.value == 0, f"fvsSelectVariantC rc={rc.value}"
     if mode == "mem":
         lib.fvssetmemorytables_(byref(c_int(1)), byref(rc))
         assert rc.value == 0
@@ -371,7 +378,7 @@ def main() -> int:
         _run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]), sys.argv[3])
         return 0
     lib_path = Path(
-        sys.argv[1] if len(sys.argv) > 1 else ROOT / "bin" / "FVSie.so"
+        sys.argv[1] if len(sys.argv) > 1 else ROOT / "bin" / LIBRARY
     ).resolve()
     tmp = Path(tempfile.mkdtemp(prefix="fvsmem_"))
     for mode in ("file", "mem"):

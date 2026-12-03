@@ -2700,3 +2700,35 @@ unaffected.
 **Suggested fix:** declare the dummy `IY(*)` (or `IY(MAXCY1)` with
 PRGPRM), which changes no value read, then let OPADD_MOD import OPCYCL.
 The suite should still match; make it a separate change.
+
+## 84. Configuring CMake in `bin/` replaces the GNU makefile
+
+**Variants:** all; build tooling only. Reproduced on macOS (APFS, case
+insensitive) with CMake 4.4.3.
+
+**Location:** `bin/CMakeLists.txt`, the per-variant project generator that
+preceded SP16's single-program targets.
+
+**Status:** found 3 December 2026 during SP16. Present in pinned original
+F77 (`c2105365:bin/CMakeLists.txt`); not introduced by modernization.
+**Repaired in SP16 on 3 December 2026.** No model output can change.
+
+The recipe wrote each variant's project into `bin/FVSxx_CmakeDir` and
+configured it from the top-level file, which therefore had to be configured
+with `bin/` as its own build directory. CMake then generated `bin/Makefile`
+for that top level. On a case-insensitive file system, the default on macOS
+and Windows, that file is the tracked `bin/makefile`: configuring HEAD
+`bf7bdaba` with `cmake -G "Unix Makefiles" .` in `bin/` left `git status`
+reporting `M bin/makefile`, now 463 lines of generated rules. GNU Make then
+builds nothing FVS needs until the file is restored. Configured outside
+`bin/`, the top level still wrote `bin/FVSxx_CmakeDir`, but its
+`execute_process` call ran in a relative directory that did not exist
+there, failed without a message, and left the per-variant project
+unconfigured.
+
+**Repair:** `bin/CMakeLists.txt` is now one project, configured outside
+`bin/` (`cmake -S bin -B build`). Its build files stay in that directory,
+apart from the compilation cache `bin/.shared_build/` that Make also uses.
+Configuring it with `bin/` as the build directory stops with an error before
+any makefile is generated; `bin/makefile` is unchanged, and the message asks
+for the cache files CMake has already written to be removed.

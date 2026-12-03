@@ -2,13 +2,14 @@
 #
 # Check FVS memory mode against the normal SQLite file output, from R.
 #
-# Covers fvsSetMemoryTables and the fvsTable* API in dbsqlite/dbstables.f,
+# Covers fvsSetMemoryTables and the fvsTable* API in dbsqlite/dbstables.f90,
 # called directly with .Fortran(), passing table names and buffers as raw
 # vectors. No rFVS functions or .C() shims are used for the table routines.
 # memtables_ctypes.py makes the same checks from Python.
 #
-# Runs tests/FVSie/DBReportTest.key twice, each in its own R process (FVS
-# keeps global state, so a process runs only one mode):
+# Runs tests/FVSie/DBReportTest.key twice through the FVS shared library, with
+# the IE default selected first, each run in its own R process (FVS keeps
+# global state, so a process runs only one mode):
 #
 # - file: memory mode off; FVS writes DBReportTest.db as usual.
 # - mem: memory mode on, stopping at every cycle (stop point 6) and at the
@@ -24,8 +25,9 @@
 # - checkOutUnchanged: the .out file is the same in both modes.
 #
 # Usage, from any directory (needs R with RSQLite):
-#   Rscript tests/APImemTables/memtables_r.R [path/to/FVSie.so]
-# The library defaults to bin/FVSie.so. Exits non-zero on any failure.
+#   Rscript tests/APImemTables/memtables_r.R [path/to/FVS.so]
+# The library defaults to bin/FVS.so (bin/FVS.dll on Windows). Exits non-zero
+# on any failure.
 
 suppressPackageStartupMessages(library(RSQLite))
 
@@ -34,6 +36,7 @@ script <- normalizePath(sub("^--file=", "",
 root <- normalizePath(file.path(dirname(script), "..", ".."))
 keydir <- file.path(root, "tests", "FVSie")
 key <- "DBReportTest.key"
+variant <- "ie"
 ignoreCols <- c("CaseID", "RunDateTime")
 
 # ------------------------------------------------------------------- checks
@@ -139,6 +142,8 @@ checkOutUnchanged <- function(fileOut, memOut) {
 #' rows to mem_tables.db with the declared types from fvsTableColumns.
 .run <- function(lib, mode) {
   dyn.load(lib)
+  # The library serves every variant; select one before any other call.
+  stopifnot(.C("CfvsSelectVariant", variant, nchar(variant), 0L)[[3]] == 0)
   if (mode == "mem") {
     stopifnot(.Fortran("fvsSetMemoryTables", 1L, rtnCode = 0L)$rtnCode == 0)
   }
@@ -266,7 +271,7 @@ if (length(args) == 3) {  # child process: run one mode in the work directory
   .run(args[1], args[3])
   quit(status = 0)
 }
-lib <- normalizePath(if (length(args)) args[1] else file.path(root, "bin", "FVSie.so"))
+lib <- normalizePath(if (length(args)) args[1] else file.path(root, "bin", paste0("FVS", .Platform$dynlib.ext)))
 tmp <- tempfile("fvsmem_r_")
 for (mode in c("file", "mem")) {
   d <- file.path(tmp, mode)

@@ -66,7 +66,11 @@ Run comparisons in temporary directories and discard generated outputs and build
 Make uses the common source list and `common/PRGPRM.f90` to build `FVS`
 once. It compiles original source paths and stages selected includes and
 headers in `bin/FVS_buildDir`. The runtime configuration is selected before
-opening a keyword or restart file.
+opening a keyword or restart file. CMake (`bin/CMakeLists.txt`) reads the
+same lists and `bin/fortran_includes.txt`, so a source added to them is
+built by both. Its `FVS_program` and `FVS_library` targets both produce
+files named `FVS`; with any generator except Visual Studio they link one
+set of objects, as Make does.
 
 - Every file selected for a build needs a unique basename in that build. The build helper rejects duplicates.
 - Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.
