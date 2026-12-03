@@ -200,6 +200,7 @@ contains
 
   subroutine INKTHINAUTO(IDT,LNOTBK,ARRAY,IPRMPT,KEYWRD,KARD,KODE,IRTNCD,PRMS,&
        &LKECHO,I,IKEXIT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
@@ -599,6 +600,7 @@ contains
 
   subroutine INKRESETAGE(IDT,IPRMPT,KEYWRD,ARRAY,KARD,KODE,IRTNCD,LNOTBK,LKECHO,&
        &IKEXIT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC

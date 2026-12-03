@@ -13,6 +13,7 @@ module PRTEXM_MOD
 contains
 
   subroutine PRTEXM (INPUT,IPRINT,ITITLE)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ERRGRO_MOD, only: ERRGRO
     use GHEADS_MOD, only: GHEADS
     implicit none

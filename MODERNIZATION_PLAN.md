@@ -23,7 +23,8 @@ name collisions (ON's and the U.S. volume entries, VOLS, BC's copy of NVEL's
 default-equation routine with NVEL now linked into BC, and EM's DGCONS
 entry), leaving only BLKINIT, each variant's load-time root, to SP15.
 MOD13 moved core orchestration and restart into checked modules. MOD15
-is next and closes the procedure-interface inventory.
+closed the procedure-interface inventory and recorded the remaining calls
+for SP18a. SP13 is next.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -2478,7 +2479,7 @@ several native implementations against the same configuration.
     the split C shim under these flags. Windows and Linux qualification is
     tracked in MOD06a.
 
-- [ ] **MOD15 — Close the procedure-interface inventory.**
+- [x] **MOD15 — Close the procedure-interface inventory.**
   Depends on MOD08–MOD14. Reconcile definitions and callers with MOD03,
   including functions, indirect calls and preprocessor-selected paths.
   Investigate remaining implicit internal calls with compiler diagnostics and
@@ -2487,6 +2488,25 @@ several native implementations against the same configuration.
   in-scope internal contracts are checked; any external interfaces or
   deferred defects are individually identified. A clean build using
   permissive argument-mismatch flags alone is insufficient.
+
+  Result, 2 December 2026 (macOS arm64, GNU Fortran 15.2.0). All 24 Make
+  manifests built with `-Wimplicit-interface`. The review closed 277 distinct
+  implicit call sites by importing the existing CMDLINE accessors in 61
+  scopes, giving the 24 load roots a checked call to `BLKDAT_XX`, and giving
+  MCNVRT a local explicit interface to OPKEY. The
+  [MOD15 inventory](MODULE_INVENTORY.md#mod15-procedure-interface-closure-and-sp18a-handoff)
+  records all 72 remaining internal wrapper call sites for SP18a, the two
+  deferred ENTRY groups, foreign interfaces, and the BACHLO and dispatch
+  procedure contracts. Both preprocessor selections of the 27 model CPP
+  sources passed GNU syntax checks. Native Intel and Windows qualification
+  remains with MOD06a.
+
+  Focused IE, BC and ON comparisons passed, followed by the task checkpoint.
+  All 24 variants match corrected `513a51c5` and pre-task `51ac1297`,
+  including restart files and exit status. The 24 diagnostic libraries
+  retain their exported symbol names and kinds. The 17 inventory tests, the
+  committed MOD13 structural check, and the shared-library API checks for
+  IE, BC and ON pass.
 
 - [ ] **SP13 — Performance check.**
   Time a representative set against the O34 baseline before the final link.
@@ -2620,17 +2640,15 @@ several native implementations against the same configuration.
   reference.
 
 - [ ] **SP18a — Retire the internal legacy external wrappers.**
-  Depends on SP18 and MOD15. `dispatch/` holds 54 `_ext.f90` files
-  (about 1,750 lines) that keep each dispatched name callable as an
-  external. Their callers are internal calls not yet converted, including
-  the 21 calls in branches guarded by the compile-time variant code (now
-  compiled with every callee present, so they can import the
-  dispatchers); calls held on the legacy external by a deferred bug
-  (77–80 and any later ones); and possible outside users, of which MOD09's
-  inventory found none. Convert the first group, keep a wrapper only for
-  a deferred-bug call or a consumer in MOD09's inventory, and delete the
-  rest along with the wrappers MOD10–MOD14 left in old files for the same
-  purpose. Narrow rule 6 to the documented API boundary in MOD09's
+  Depends on SP18 and MOD15. Use the
+  [MOD15 call-site inventory](MODULE_INVENTORY.md#mod15-procedure-interface-closure-and-sp18a-handoff)
+  for the wrappers in `dispatch/` and the old files MOD10–MOD14 kept for
+  legacy callers. Import the callees in variant-guarded branches once the
+  shared source set links their modules. Resolve the CMDLINE and OPLIST
+  module cycles before removing those checked wrappers. Keep wrappers for
+  deferred defects and documented MOD09 consumers until their contracts
+  permit removal. Remove the remaining unused wrappers. Narrow rule 6 to
+  the documented API boundary in MOD09's
   inventory (the `fvs*` entry points and their C bindings), and replace
   the per-library check that every previously exported symbol survives
   with a check of that boundary.

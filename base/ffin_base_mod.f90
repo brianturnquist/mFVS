@@ -16,6 +16,7 @@ contains
 
   subroutine FFIN_BASE (JOSTND,IRECNT,KEYWRD,ARRAY,LNOTBK,KARD,IPRMPT, &
        & ICYC,IREAD,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC

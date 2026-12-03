@@ -13,6 +13,7 @@ module INTREE_MOD
 contains
 
   subroutine INTREE (RECORD,IRDPLV,ISDSP,SDLO,SDHI,LKECHO)
+    use CMDLINE_MOD, only: fvsGetKeywordFileName, fvsGetRtnCode
     use DBSTREESIN_MOD, only: DBSTREESIN
     use UPCASE_MOD, only: UPCASE
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE

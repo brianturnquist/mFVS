@@ -13,6 +13,7 @@ module FMCFIR_MOD
 contains
 
   subroutine FMCFIR (IYR,FMOIS,WMULT,SWIND,CFTMP,OINIT1,OACT1,HPA)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use FMFINT_MOD, only: FMFINT
     use DBCHK_MOD, only: DBCHK
     implicit none

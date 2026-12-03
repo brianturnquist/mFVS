@@ -14,6 +14,7 @@ contains
 
   subroutine KEYOPN (IREAD,RECORD,JOSTND,IRECNT,KEYWRD, &
        & ARRAY,KARD)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use MYOPEN_MOD, only: MYOPEN
     use UNBLNK_MOD, only: UNBLNK

@@ -14,6 +14,7 @@ contains
 
   subroutine EVUSRV (RECORD,KEYWRD,ARRAY,LNOTBK,IREAD,JOSTND, &
        & LDEBUG,IRECNT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use EVMKV_MOD, only: EVMKV
     use ALGCMP_MOD, only: ALGCMP
     use ALGEXP_MOD, only: ALGEXP

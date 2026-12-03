@@ -15,6 +15,7 @@ module INITRE_VBASE_MOD
 contains
 
   subroutine INITRE_VBASE
+    use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetRtnCode
     use DBSCASE_MOD, only: DBSCASE
     use DBSINIT_MOD, only: DBSINIT
     use DBSIN_MOD, only: DBSIN

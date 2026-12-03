@@ -13,6 +13,7 @@ module FMFINT_MOD
 contains
 
   subroutine FMFINT (IYR, BYRAM, FLAME, FTYP, HPA, ICALL)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use FMGFMV_MOD, only: FMGFMV
     use DBCHK_MOD, only: DBCHK
     implicit none

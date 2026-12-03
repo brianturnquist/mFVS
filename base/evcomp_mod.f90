@@ -13,6 +13,7 @@ module EVCOMP_MOD
 contains
 
   subroutine EVCOMP (IRC,IREAD,JOSTND,RECORD,LDEBUG,IRECNT,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ALGCMP_MOD, only: ALGCMP
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE

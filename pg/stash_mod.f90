@@ -49,6 +49,7 @@ contains
   end subroutine CHSTSH
 
   subroutine DSTASH (BUFFER,IPNT)
+    use CMDLINE_MOD, only: fvsSetRtnCode
     implicit none
 
     !     GET DATA STASHED WITH STASH.
@@ -74,6 +75,7 @@ contains
   end subroutine DSTASH
 
   subroutine CHDSTH (CBUFF,IPNT)
+    use CMDLINE_MOD, only: fvsSetRtnCode
     implicit none
 
     !     GET A BUFFER FULL OF DATA

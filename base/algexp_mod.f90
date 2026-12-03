@@ -14,6 +14,7 @@ contains
 
   subroutine ALGEXP (CEXPRS,LENCEX,MXEXPR,CLEFT,LCLFT,RECORD, &
        & IRECNT,IREAD,JOSTND,IRC)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
     use ERRGRO_MOD, only: ERRGRO

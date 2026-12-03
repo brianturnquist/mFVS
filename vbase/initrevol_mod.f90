@@ -677,6 +677,7 @@ contains
 
   subroutine INVMCDEFECT(ARRAY,IGSP,IG,IULIM,IGRP,ILEN,IS,IPRMPT,I,IRTNCD,LNOTBK,LOPEVN,&
        &LKECHO,KARD,KEYWRD,IKEXIT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ERRGRO_MOD, only: ERRGRO
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
@@ -949,6 +950,7 @@ contains
 
   subroutine INVBFDEFECT(ARRAY,IGSP,IG,IULIM,IGRP,ILEN,IS,IPRMPT,I,IRTNCD,LNOTBK,LOPEVN,&
        &LKECHO,KARD,KEYWRD,IKEXIT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
     implicit none

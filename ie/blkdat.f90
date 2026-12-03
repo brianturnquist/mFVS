@@ -253,6 +253,12 @@ subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
   use ESBLKD_ESTB_MOD, only: ESBLKD_ESTB
   implicit none
 
+  ! Check the native initializer without changing its external linkage.
+  interface
+    subroutine BLKDAT_IE()
+    end subroutine BLKDAT_IE
+  end interface
+
   logical, save :: LDONE = .false.
 
   if (LDONE) return

@@ -15,6 +15,7 @@ module DISPLY_VBASE_MOD
 contains
 
   subroutine DISPLY_VBASE
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use DBSCARBBIOSUMRY_MOD, only: DBSCARBBIOSUMRY
     use SUMHED_MOD, only: SUMHED
     use DISPTREES_MOD, only: DISPTREES

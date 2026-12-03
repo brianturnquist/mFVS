@@ -13,6 +13,7 @@ module DBSIN_MOD
 contains
 
   subroutine DBSIN (KEYWRD,ARRAY,ISDSP,SDLO,SDHI,LNOTBK,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use DBSCASE_MOD, only: DBSCASE
     use DBSEXECSQL_MOD, only: DBSEXECSQL
     use DBSOPEN_MOD, only: DBSOPEN
@@ -941,6 +942,7 @@ contains
   end subroutine DBSIN
 
   subroutine DBSIN_GETCMD(INFILE,JOSTND,IRECNT,CMDBUF,KODE,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use UPCASE_MOD, only: UPCASE
     use RCDSET_MOD, only: RCDSET
     use ERRGRO_MOD, only: ERRGRO

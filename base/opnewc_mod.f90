@@ -14,6 +14,7 @@ contains
 
   subroutine OPNEWC (KODE,JOSTND,IREAD,IDT,IACTK,KEYWRD,KARD, &
        & IPRMPT,IRECNT,ICYC)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ALGCMP_MOD, only: ALGCMP
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE

@@ -15,6 +15,7 @@ module FMIN_BASE_MOD
 contains
 
   subroutine FMIN_BASE (ICALL,NSP,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use FNDKEY_MOD, only: FNDKEY
     use FMDWDREQ_MOD, only: FMDWDREQ

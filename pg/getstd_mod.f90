@@ -13,6 +13,7 @@ module GETSTD_MOD
 contains
 
   subroutine GETSTD
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use DBSPPGET_MOD, only: DBSPPGET
     use MYOPEN_MOD, only: MYOPEN
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE

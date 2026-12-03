@@ -14,6 +14,7 @@ module DISPLY_METRIC_MOD
 contains
 
   subroutine DISPLY_METRIC
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use SUMHED_MOD, only: SUMHED
     use DISPTREES_MOD, only: DISPTREES
     use DBSSUMRY_MOD, only: DBSSUMRY2

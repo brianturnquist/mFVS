@@ -15,6 +15,7 @@ module ECIN_ECON_MOD
 contains
 
   subroutine ECIN_ECON(IRECNT, IREAD, JOSTND, NSP, ICYC, LKECHO, ISPGRP)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYRDR_MOD, only: KEYRDR
 
     !  Author Fred Martin, WA DNR,
@@ -725,6 +726,7 @@ contains
     !    Reads appreciation/depreciation rates and durations from a supplemental record.
   subroutine ratesAndDurations(supplemental, numRates, rateCnt,&
        &rates, durations)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     implicit none
     ! Variables
     character (len=80)                        :: record
@@ -780,6 +782,7 @@ contains
 
     !    Loads keyword parameters submitted via PARMS on the Event Monitor
   subroutine loadParms(activityCode, field)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use OPNEWC_MOD, only: OPNEWC
     ! Variables

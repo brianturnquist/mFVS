@@ -16,11 +16,9 @@ implementation. Names whose implementations have different argument lists are
 generic interfaces with one specific per argument list. Files of the family
 without a name collision moved whole into modules by the MOD10/MOD11 method.
 
---task selects the task. MOD12, SP11, SP08, SP09, MOD14 and SP12 compare the
-commit that completed them (--candidate, default MOD12_DONE, SP11_DONE,
-SP08_DONE, SP09_DONE, MOD14_DONE or SP12_DONE) with the commit before them
-(PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09, PRE_MOD14, PRE_SP12); MOD13, the
-default, compares the working tree with the commit before it (PRE_MOD13).
+--task selects the task. Each task compares the commit that completed it
+with the commit before it. MOD13 is the default. Use --candidate to check
+another commit, or --root to check a working tree against the task baseline.
 MOD14 and MOD13 dispatch nothing: they only move files whole, so their
 compiler controls have no dispatcher or unbound control. MOD13 also requires
 the !DEC$ export attributes to be on the external wrappers only
@@ -613,6 +611,7 @@ SP12_DONE = "b2d02d8239d5592ab3b6549ba682751e257cf930"
 # ---------------------------------------------------------------- MOD13 (core orchestration)
 # Last commit before MOD13; its sources are the oracle.
 PRE_MOD13 = SP12_DONE
+MOD13_DONE = "37d09c9507d2c7fdf50fa571fd75a84d337bf3c0"
 
 # MOD13 dispatches nothing: the core simulation and restart files have one
 # implementation each and move whole, ENTRY groups intact, in dependency order
@@ -796,7 +795,7 @@ TASKS = {
              "left_external": SP12_LEFT_EXTERNAL, "deferred": SP12_DEFERRED, "reviewed": SP12_REVIEWED,
              "plan_task": "SP12", "resolves": SP12_RESOLVES, "renamed_only": SP12_RENAMED_ONLY,
              "own_names": tuple(SP12_OWN_NAMES.values()), "boundary_calls": SP12_BOUNDARY_CALLS},
-    "MOD13": {"label": "MOD13", "frozen": PRE_MOD13, "candidate": None, "batches": MOD13_BATCHES,
+    "MOD13": {"label": "MOD13", "frozen": PRE_MOD13, "candidate": MOD13_DONE, "batches": MOD13_BATCHES,
               "not_dispatched": MOD13_NOT_DISPATCHED, "whole": MOD13_WHOLE_FILES,
               "left_external": MOD13_LEFT_EXTERNAL, "deferred": MOD13_DEFERRED, "reviewed": MOD13_REVIEWED,
               "plan_task": "MOD13"},
@@ -1665,17 +1664,18 @@ def main() -> int:
     parser.add_argument("--frozen", default=spec["frozen"],
                         help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09, PRE_MOD14, "
                              "PRE_SP12 or PRE_MOD13)")
-    parser.add_argument("--candidate", default=spec["candidate"],
-                        help="Commit to check instead of the working tree (default MOD12_DONE for MOD12, "
-                             "SP11_DONE for SP11, SP08_DONE for SP08, SP09_DONE for SP09, MOD14_DONE for "
-                             "MOD14, SP12_DONE for SP12)")
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument("--candidate", help="Commit to check (default: the commit that completed the task)")
+    candidate.add_argument("--root", type=Path, help="Check the working tree at this path")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
     parser.add_argument("--build-tree", type=Path,
                         help="Tree already built for IE and the variants selected for whole-file probes")
     parser.add_argument("--static-only", action="store_true", help="Skip the compiler controls")
-    parser.add_argument("--root", type=Path, default=ROOT, help="Read the working tree from this copy")
     ARGS = parser.parse_args()
+    if ARGS.root is None:
+        ARGS.root = ROOT
+        ARGS.candidate = ARGS.candidate or spec["candidate"]
     if TASK == "SP11" and "MOD14a" not in ARGS.batch:
         REVIEWED.pop("fire/base/fmcblk.f90", None)
     with tempfile.TemporaryDirectory(prefix="mfvs-dispatch-candidate-") as holder:
@@ -1835,7 +1835,7 @@ def check() -> int:
             tree = ARGS.build_tree
             if tree is None:
                 tree = work / "tree"
-                if ARGS.candidate:
+                if ARGS.candidate or ARGS.root.resolve() != ROOT:
                     shutil.copytree(ARGS.root, tree)
                 else:
                     copy_working_tree(ROOT, tree)

@@ -13,6 +13,7 @@ module RCDSET_MOD
 contains
 
   subroutine RCDSET (IC,LRETRN)
+    use CMDLINE_MOD, only: fvsSetRtnCode
     implicit none
 
     !     SETS THE RETURN CODE FOR THE PROGNOSIS MODEL.

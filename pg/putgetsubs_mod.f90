@@ -14,6 +14,7 @@ module PUTGETSUBS_MOD
 contains
 
   subroutine BFREAD (BUFFER,IPNT,ILIMIT,VARBLE,ILEN,IBEGIN)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use STASH_MOD, only: DSTASH
     implicit none
 
@@ -123,6 +124,7 @@ contains
   end subroutine BFWRIT
 
   subroutine CHREAD (CBUFF,IPNT,LNCBUF,CVARBL,IBEGIN)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use STASH_MOD, only: CHDSTH
     implicit none
 
@@ -173,6 +175,7 @@ contains
   end subroutine CHWRIT
 
   subroutine LFREAD(BUFFER,IPNT,ILIMIT,LVAR,ILEN,IBEGIN)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use STASH_MOD, only: DSTASH
     implicit none
 
@@ -230,6 +233,7 @@ contains
   end subroutine LFWRIT
 
   subroutine IFREAD(BUFFER,IPNT,ILIMIT,IVAR,ILEN,IBEGIN)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use STASH_MOD, only: DSTASH
     implicit none
 

@@ -14,6 +14,7 @@ contains
 
   subroutine SDEFET (LNOTBK,ARRAY,KEYWRD, &
        & LOPEVN,IACTK,KARD,IPRMPT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP

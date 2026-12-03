@@ -298,7 +298,7 @@ references produce them too.
 ## Per-variant dispatchers and whole-file moves (MOD12 + SP10, SP11 + MOD14, SP08 + MOD14, SP09 + MOD14, MOD14, SP12, MOD13)
 
 ```sh
-python3 -B tests/parity/check_equation_dispatch.py                      # MOD13, working tree
+python3 -B tests/parity/check_equation_dispatch.py                      # MOD13 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task SP12          # SP12 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task MOD14         # MOD14 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task MOD12         # MOD12 + SP10 as committed
@@ -359,14 +359,11 @@ the adapter where NVEL's `voleqdef.f90` was linked, and give BC the NVEL
 block every other variant links. The repairs and reviewed edits of SP12a
 (bug 75) and SP12b (DGCONS) are in `SP12_REVIEWED`.
 
-`--task` selects the tables. `MOD12`, `SP11`, `SP08`, `SP09`, `MOD14` and
-`SP12` check the commits that completed them (`--candidate`, default
-`e6e1b61f`, `dca1cc91`, `2f874ab7`, `8fbe63f0`, `d3de4dd3` and `b2d02d82`)
-against the commits before them (`a30adfc4`, `e6e1b61f`, `dca1cc91`,
-`2f874ab7`, `8fbe63f0`, `d3de4dd3`); `MOD13` (the default) checks the
-working tree against `b2d02d82`. `--candidate REV` checks any commit instead of the working
-tree. An implementation module must hold the frozen units indented by two
-columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and END
+`--task` selects the tables. Each task checks the commit that completed it
+against the pre-task commit. `MOD13` (the default) compares `37d09c95` with
+`b2d02d82`. Use `--candidate REV` for another commit or `--root PATH` for
+a working tree. An implementation module must hold the frozen units indented
+by two columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and END
 lines (a renamed function keeps its result variable through `result`).
 Other changes allowed there are imports and removed declarations or
 interface blocks of moved names. A dispatcher may only forward every dummy,
@@ -424,6 +421,9 @@ declaration, a caller statement, a foreign import, a manifest line, a
 reviewed edit. An import that closes a module cycle is an allowed import
 shape here; the inventory test reports it, since the call is then missing
 from `LEFT_EXTERNAL`'s callers.
+
+For the current external call sites and GNU interface diagnostics, see the
+[MOD15 inventory](../../MODULE_INVENTORY.md#mod15-procedure-interface-closure-and-sp18a-handoff).
 
 ## Poisoned storage (SP03)
 

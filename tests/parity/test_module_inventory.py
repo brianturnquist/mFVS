@@ -311,7 +311,9 @@ class ModuleInventoryChecks(unittest.TestCase):
         # stay on the legacy external until their bug is fixed (DEFERRED).
         by_id = {u["id"]: u for u in self.units}
         views = manifest_views()
-        module_of, homes = {}, set()
+        # MOD15 closed the remaining internal calls to these CMDLINE accessors.
+        module_of = {name: "CMDLINE_MOD" for name in ("FVSGETRTNCODE", "FVSSETRTNCODE", "FVSGETKEYWORDFILENAME")}
+        homes = {"base/cmdline.f90", "base/cmdline_mod.f90"}
         for batch, paths in MOVED_FILES.items():
             for path in paths:
                 module = Path(path).stem.upper() + "_MOD"
@@ -352,6 +354,21 @@ class ModuleInventoryChecks(unittest.TestCase):
         else:
             expected = sorted(DEFERRED)
         self.assertEqual(deferred, expected, missing)
+
+    def test_native_load_time_initializer_interfaces(self) -> None:
+        # BLKINIT still links the selected native initializer as an external.
+        # Its declaration must match the unchanged zero-argument definition.
+        roots = [unit for unit in self.units if unit["name"] == "BLKINIT"]
+        self.assertEqual(len(roots), len(manifest_views()))
+        for unit in roots:
+            variant, = unit["variants"]
+            initializer = f"BLKDAT_{variant.upper()}"
+            actual = [call for call in unit["calls"] if call["name"] == initializer]
+            self.assertEqual([call["arguments"] for call in actual], [[]], unit["id"])
+            definition = self.unit(unit["source"], initializer)
+            self.assertEqual(definition["arguments"], [], definition["id"])
+            self.assertIn(f"SUBROUTINE {initializer}()",
+                          {item["code"].upper() for item in unit["interfaces"]}, unit["id"])
 
     def test_equation_families_are_dispatched_and_imported(self) -> None:
         # MOD12 + SP10 (equations), SP11 + MOD14 (fire), SP08 + MOD14

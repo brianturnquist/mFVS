@@ -59,8 +59,8 @@ from guessed types. New source roots and unowned COMMON names fail the index.
 
 ## Procedure families and compatibility boundaries
 
-The current union contains 1,541 selected paths and 1,355 Fortran compilation
-sources. It has 2,123 scoped units: 1,903 subroutines, 104 functions, 87 BLOCK
+The Phase 1 union contained 1,541 selected paths and 1,355 Fortran compilation
+sources. It had 2,123 scoped units: 1,903 subroutines, 104 functions, 87 BLOCK
 DATA units, 28 modules and one program. There are 366 ENTRY declarations and
 31 statement functions. These counts include selected library boundaries and
 different native definitions of the same external name.
@@ -853,10 +853,10 @@ initialization. The collision report lists it as SP15's.
 
 ### MOD13: core orchestration and restart
 
-Added 2 December 2026; `check_equation_dispatch.py` (task `MOD13`, the
-default) checks the working tree against `b2d02d82`. The MOD13 core and
-restart families had 163 files outside modules. 154 moved whole by MOD10's
-method, in seven batches ordered callees first (see the plan): 212
+Added 2 December 2026. `check_equation_dispatch.py` (task `MOD13`, the
+default) compares the completed migration `37d09c95` with `b2d02d82`.
+The MOD13 core and restart families had 163 files outside modules. 154 moved
+whole by MOD10's method, in seven batches ordered callees first (see the plan): 212
 procedures and ENTRY points, with the 16 ENTRY groups (MOD13's 15 and DGF)
 intact. Not moved: the seven SP08 stub hosts' legacy files (already
 wrappers), EXBM (bug 13) and SVBLKD (BLOCK DATA, MOD25).
@@ -881,6 +881,104 @@ The checked interfaces rejected one call, present in original F77: OPADD's
 entry OPINCR passes OPCYCL the first element of its `IY(1)` dummy for a
 41-element array (new **bug 83**, a declaration defect). It stays on
 OPCYCL's legacy external, listed as deferred.
+
+### MOD15: procedure-interface closure and SP18a handoff
+
+The MOD03 index regenerated from the 24 current manifests contains 2,274
+selected paths and 2,091 Fortran compilation sources with 4,845 scoped units
+(3,389 subroutines, 137 functions, 1,313 modules, five BLOCK DATA units and
+one program). The 366 ENTRY declarations include the deferred groups and
+the NVEL boundary. BLKINIT is the only remaining collision, with one load
+root per variant. Its checked zero-argument call to the native `BLKDAT_XX`
+retains that initializer's external symbol and its position in the load
+sequence. The C constructor uses the `fvsBlockDataInit(void)` prototype
+and the 24 roots keep their `BIND(C)` name.
+
+The remaining callers of `fvsGetRtnCode`, `fvsSetRtnCode` and
+`fvsGetKeywordFileName` now import from `CMDLINE_MOD`. The inventory test
+checks these imports and all 24 load-root interfaces. The external API
+adapters retain their MOD09 symbols and ABI directives.
+
+#### Internal calls through legacy wrappers
+
+This is the SP18a retirement list. Line numbers identify call statements in
+the MOD15 source. A guarded call remains on its legacy wrapper when a
+shared caller is in variants that lack the callee's module. Import the
+checked procedure when SP14 converges the source lists and the module is
+available in each build. For a cycle, resolve module ordering before
+removing the wrapper. The deferred bug sites need their own repairs.
+
+| Reason | Caller file | Callee and line(s) |
+|---|---|---|
+| Module cycle. The routines import `CMDLINE_MOD`, and `FVS_API_LINKS_MOD` checks the outgoing calls. | `base/cmdline_mod.f90` | FILCLOSE 36, 353. GENRPT 40. FILOPN 191. GETSTD 271, 305. PUTSTD 423. |
+| Module cycle. OPLIST calls MCNVRT, whose local interface checks OPKEY. | `base/mcnvrt_mod.f90` | OPKEY 62. |
+| Variant selection | `vbase/cratet_mod.f90` | SMHTRG 1076. HTONT 1934, 2950. AVHT40 3327, 3457. |
+| Variant selection | `vbase/dgdriv_mod.f90` | SEIMORT 813. |
+| Variant selection | `vbase/dgf_mod.f90` | DGFRA 740, 5117, 5790. DGFRWGS 762, 7292. DGFASP 1637, 2680, 3265, 5777, 12652. DGFJUN 1645, 1677, 2666, 3275, 5759, 7277, 12638. DGFCOB 1679. DGFCOA 2693, 3301. RWGSDG 6519. GEMDG 9941. SEILTDG 11812, 11987. |
+| Variant selection | `vbase/morts_vbase_mod.f90` | BMTMRT 721. NWCMRT 722. SCOMRT 723. TTMRT 724. UTMRT 725. MSBMRT 852, 3217. |
+| Variant selection | `vbase/regent_mod.f90` | SMHGDG 1495, 1509, 1807, 1817. SEISTHG 4672. HTGR5 12938, 13136. SITERANGE 2697, 3159, 6518, 7434, 13946, 14465, 14985, 15794, 16156, 16586. |
+| [Bug 77](FOUND_BUGS.md#77-esuckr-passes-dbssprt-a-two-character-species-label-it-reads-as-three) | `estb/esuckr_estb_mod.f90`, `strp/esuckr_strp_mod.f90` | DBSSPRT 343, 349 (ESTB) and 344, 354 (STRP). |
+| [Bug 78](FOUND_BUGS.md#78-cutqfa-passes-clsstk-an-integer-as-its-real-lower-height-limit) | `base/cutqfa_mod.f90` | CLSSTK 120, 128. |
+| [Bug 79](FOUND_BUGS.md#79-ies-bfvol-reads-rxdibss-integer-log-count-as-a-real) | `ie/bfvol_ie_mod.f90` | RXDIBS 190. |
+| [Bug 80](FOUND_BUGS.md#80-bcs-vols-calls-ecvol-with-an-older-five-argument-list) | `canada/bc/vols_bc_mod.f90` | ECVOL 234. |
+| [Bug 82](FOUND_BUGS.md#82-fmcroww-passes-natcrs-a-logical-as-its-one-character-livedead-code) | `fire/base/fmcroww_base_mod.f90` | NATCRS 440. |
+| [Bug 83](FOUND_BUGS.md#83-opincr-declares-the-cycle-year-array-with-one-element-and-passes-it-as-41) | `base/opadd_mod.f90` | OPCYCL 275. |
+
+The 72 sites comprise eight cycle calls with explicit interfaces, 54
+variant-guarded calls (23 caller-file/callee pairs), and ten wrapper calls
+deferred for defects. Legacy external symbols remain available for the
+documented API and its existing ABI. SP18a decides which other symbols to
+retire after accounting for these calls.
+
+#### External ENTRY groups held for defects
+
+These 25 sites reach the original external implementations. They remain
+deferred with their groups under the plan's separate-correction rule.
+
+| Defect | Caller file | Callee and line(s) |
+|---|---|---|
+| [Bug 13](FOUND_BUGS.md#13-bmin-uses-dummy-arguments-belonging-to-a-different-entry), EXBM group | `base/dampro_mod.f90` | BMDAM 73. |
+| EXBM | `base/oplist_mod.f90` | BMKEY 331. |
+| EXBM | `base/triple_mod.f90` | BMTRIP 119, 147. |
+| EXBM | `dbsqlite/dbsin_mod.f90` | BMLNKD 664, 682, 701, 720. |
+| EXBM | `vbase/cuts_mod.f90` | BMSLSH 1752. |
+| EXBM | `vbase/initre_vbase_mod.f90`, `canada/bc/initre_bc_mod.f90`, `metric/vbase/initre_on_mod.f90` | BMIN 4270 (U.S.), 4262 (BC), 4359 (ON). |
+| [Bug 74](FOUND_BUGS.md#74-the-alsotry-keyword-reads-an-echo-flag-that-evalso-does-not-receive), EVTACT group | `base/evif_mod.f90` | EVEND 54. |
+| EVTACT | `vbase/initre_vbase_mod.f90` | EVEND 327, 2464. EVTHEN 2446. EVALSO 2456. |
+| EVTACT | `canada/bc/initre_bc_mod.f90` | EVEND 327, 2503. EVTHEN 2485. EVALSO 2495. |
+| EVTACT | `metric/vbase/initre_on_mod.f90` | EVEND 325, 2533. EVTHEN 2515. EVALSO 2525. |
+
+#### Foreign and indirect calls
+
+| Boundary | Interfaces identified in the selected model sources |
+|---|---|
+| C shims and load root | `base/apisubsc.h` declares `fvsSetCmdLineC`, `fvsTreeAttrC`, `fvsSpeciesAttrC`, `fvsEvmonAttrC`, `fvsSpeciesCodeC`, `fvsStandIDC`, `fvsUnitConversionC`, `fvsCloseFileC`, `fvsSVSObjDataC` and `fvsFFEAttrsC` for the C wrappers. `base/blkinit.c` declares `fvsBlockDataInit`. MOD09 owns the public boundary. |
+| SQLite (`dbsqlite/fvsqlite3.c`) | The implicit calls use `FSQL3_ADDCOLIFABSENT`, `FSQL3_BIND_DOUBLE`, `FSQL3_BIND_INT`, `FSQL3_BIND_TEXT`, `FSQL3_CLOSE`, `FSQL3_COLCNT`, `FSQL3_COLINT`, `FSQL3_COLISNULL`, `FSQL3_COLNAME`, `FSQL3_COLREAL`, `FSQL3_COLTEXT`, `FSQL3_ERRMSG`, `FSQL3_EXEC`, `FSQL3_FINALIZE`, `FSQL3_OPEN`, `FSQL3_PREPARE`, `FSQL3_RESET`, `FSQL3_STEP` and `FSQL3_TABLEEXISTS`. MOD19 owns the legacy resource and binding contracts. `dbsqlite/dbstables.f90` already supplies `BIND(C)` interfaces for its memory-table path, including `FSQL3_COLDOUBLE`. |
+| FOFEM and CFIM | `FM_FOFEM` in `fire/vbase/fmsoilheat_mod.f90:238` and `CFIM_DRIVER` in `canada/fire/bc/fmcfim_bc_mod.f90:174` use the existing C and C++ library adapters, including the selected DEC aliases. |
+| ORGANON | `ORGSPC` in `vbase/cratet_mod.f90:654` and `vbase/dgdriv_mod.f90:392`, `PREPARE` in `vbase/cratet_mod.f90:682`, and `EXECUTE` in `vbase/dgdriv_mod.f90:525` retain the native library calling contracts. |
+| NVEL | `R9VOL` in `ls/gvrvol_mod.f90:132,152,161,187,195` and `VOLINITNVB` in `vvolume/fvsvol_vvolume_mod.f90:330,486` retain the native external contracts. `R9CLARK` in `canada/on/varvol_on_mod.f90:168,193,216,263,280` and `VOLEQDEF` in `volume/voleqdef_nvel_mod.f90:43` already have explicit local interfaces. |
+| Indirect calls | The ENTRY index finds all 98 random-draw procedure arguments to BACHLO (80 RANN, 7 ESRANN, 11 SVRANN), checked by `UNIFORM_DRAW`. Its three `RANGEN` calls use that interface. The dispatchers have 228 typed procedure pointers, with 4,066 static binding sites across the native binders. The existing migration checker and inventory check the generic specifics, binders and forwarding contracts. |
+
+For a diagnostic build, use a disposable tree containing the main sources
+and the selected NVEL revision. For example, from its `bin` directory run
+`make FVSie.setup FVS_FOPT='-O0 -ffp-contract=off -Wimplicit-interface'`.
+The compiler identifies active call statements, including external function
+references. The MOD03 index provides source scopes and variant membership.
+Undefined object symbols also identify calls using an explicit interface to
+an external wrapper, such as the CMDLINE cycle calls. The selected GNU
+builds reported 102 remaining implicit call sites in the model outside
+SQLite. The tables account for all of them (54 variant-guarded, ten deferred
+wrapper, 25 blocked ENTRY and 13 foreign calls). SQLite accounted for 1,332
+sites in 51 files. The 1,406 sites inside NVEL and ORGANON belong to the
+supplier implementations defined as boundaries in the MOD03 scope.
+
+The two GNU preprocessing selections exercised all 27 model Fortran
+sources with directives. `CMPgcc` selects the GNU C wrappers and SQLite
+symbol spellings. The alternate pass omitted `CMPgcc` and defined `_WIN64`
+to inspect the other source selection. Native Intel and Windows ABI
+qualification remains with MOD06a. The selected Make executable and
+library share the audited source lists. The CMake and external-client
+boundaries remain those of MOD03 and MOD09.
 
 ## Target module layers and first pilot
 

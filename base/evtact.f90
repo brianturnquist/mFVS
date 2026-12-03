@@ -3,6 +3,7 @@
 !===============================!
 ! BASE $Id$
 subroutine EVTACT
+  use CMDLINE_MOD, only: fvsGetRtnCode
   use KEYDMP_MOD, only: KEYDMP
   use ALGCMP_MOD, only: ALGCMP
   use UPCASE_MOD, only: UPCASE

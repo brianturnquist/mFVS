@@ -15,6 +15,7 @@ module ESIN_STRP_MOD
 contains
 
   subroutine ESIN_STRP (PASKEY,ARRAY,LNOTBK,KARD,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use KEYRDR_MOD, only: KEYRDR
     use FNDKEY_MOD, only: FNDKEY

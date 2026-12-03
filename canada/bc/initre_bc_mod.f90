@@ -13,6 +13,7 @@ module INITRE_BC_MOD
 contains
 
   subroutine INITRE_BC
+    use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetRtnCode
     use DBSINIT_MOD, only: DBSINIT
     use DBSIN_MOD, only: DBSIN
     use INTREE_MOD, only: INTREE

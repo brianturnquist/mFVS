@@ -15,6 +15,7 @@ contains
 
   subroutine SUMOUT_METRIC(IOSUM,I20,ICALLF,JOPRT,JSTND2,JSUM2,&
        &LENG,MGMID,NPLT,SAMWT,ITITLE,IPTINV)
+    use CMDLINE_MOD, only: fvsGetKeywordFileName
     use GRDTIM_MOD, only: GRDTIM
     use ISTLNB_MOD, only: ISTLNB
     use REVISE_MOD, only: REVISE

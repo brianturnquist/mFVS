@@ -13,6 +13,7 @@ module FMBURN_MOD
 contains
 
   subroutine FMBURN (IYR, FMD, LNMOUT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ALGSLP_MOD, only: ALGSLP
     use FMFOUT_MOD, only: FMFOUT
     use FMCONS_MOD, only: FMCONS

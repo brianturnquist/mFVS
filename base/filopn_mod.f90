@@ -301,6 +301,7 @@ contains
   end subroutine FILOPN
 
   subroutine openIfClosed (ifileref,sufx,lok)
+    use CMDLINE_MOD, only: fvsGetKeywordFileName
     implicit none
     ! Variables
     integer :: ifileref,I

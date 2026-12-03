@@ -14,6 +14,7 @@ contains
 
   subroutine EVIF (KEYWRD,ARRAY,LNOTBK,IRECNT,IREAD,RECORD, &
        & KARD,JOSTND,LDEBUG,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use EVCOMP_MOD, only: EVCOMP
     use ERRGRO_MOD, only: ERRGRO
     implicit none

@@ -13,6 +13,7 @@ module ESPLT1_MOD
 contains
 
   subroutine ESPLT1 (ITREI,IMC1,NPNVRS,IPVARS)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use VARCFG_MOD, only: CFG_MAXPLT
     use ERRGRO_MOD, only: ERRGRO
     implicit none

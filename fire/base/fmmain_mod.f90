@@ -13,6 +13,7 @@ module FMMAIN_MOD
 contains
 
   subroutine FMMAIN
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use EVTSTV_MOD, only: EVSET4, EVTSTV
     use FMCBA_MOD, only: FMCBA
     use FMSOUT_MOD, only: FMSOUT

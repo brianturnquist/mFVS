@@ -39,6 +39,14 @@ contains
     real    :: P(*)
     real    :: X(N_METRIC_PRMS)
 
+    ! OPLIST calls MCNVRT. Check its OPKEY entry through the external
+    ! wrapper so that the two modules do not depend on each other.
+    interface
+      subroutine OPKEY(IKEY)
+        integer :: IKEY
+      end subroutine OPKEY
+    end interface
+
     KEY = IKEY
 
     !     SET DEFAULT VECTOR TO 1
@@ -51,7 +59,7 @@ contains
     !     in the calling subroutine OPLIST produces a zero-remainder
     !     when divided by 100 for the options needing metric conversion
 
-    call OPKEY(KEY) ! where is this and what does it do?
+    call OPKEY(KEY) ! Get the activity code for metric conversion.
     if (KEY.le.0) return
     LOC = (KEY/100)+1
 

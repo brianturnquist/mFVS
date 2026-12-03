@@ -15,6 +15,7 @@ module FMPOFL_METRIC_MOD
 contains
 
   subroutine FMPOFL_METRIC (IYR, FMD, LNMOUT)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use EVTSTV_MOD, only: EVSET4
     use ALGSLP_MOD, only: ALGSLP
     use FMPOTCOND_MOD, only: FMPOTCOND

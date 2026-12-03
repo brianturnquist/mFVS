@@ -13,6 +13,7 @@ module FMGFMV_MOD
 contains
 
   subroutine FMGFMV(IYR, IFMD)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use ALGSLP_MOD, only: ALGSLP
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO

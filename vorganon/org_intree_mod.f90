@@ -13,6 +13,7 @@ module ORG_INTREE_MOD
 contains
 
   subroutine ORG_INTREE (ORGINP,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use UPCASE_MOD, only: UPCASE
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1, CFG_MAXTRE
     use SPCTRN_MOD, only: SPCTRN

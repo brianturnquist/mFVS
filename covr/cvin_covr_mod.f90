@@ -15,6 +15,7 @@ module CVIN_COVR_MOD
 contains
 
   subroutine CVIN_COVR (PASKEY,ARRAY,LNOTBK,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYRDR_MOD, only: KEYRDR
     use CH4BSR_MOD, only: CH4BSR
     use CH4SRT_MOD, only: CH4SRT

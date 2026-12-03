@@ -14,6 +14,7 @@ module ESIN_ESTB_MOD
 contains
 
   subroutine ESIN_ESTB (PASKEY,ARRAY,LNOTBK,KARD,LKECHO)
+    use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use KEYRDR_MOD, only: KEYRDR
     use FNDKEY_MOD, only: FNDKEY
