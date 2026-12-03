@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CCFCAL_CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: CCFCAL_CR
@@ -87,27 +88,27 @@ contains
     integer :: IDANUW
     logical :: LDANUW
 
-    data MAP1(1:MAXSP_NATIVE)/&
+    data MAP1(1:MAXSP_TABLE)/&
          &7,  7,  2,  7,  3,  1,  1,  1,  1,  1,&
          &1,  1,  8,  1,  1,  1,  1,  6,  6,  5,&
          &4,  4,  4,  4,  4,  4,  4,  5,  1,  1,&
          &1,  1,  1,  1,  1,  8,  1,  4/
-    data MAP2(1:MAXSP_NATIVE)/&
+    data MAP2(1:MAXSP_TABLE)/&
          &3,  3,  2,  3,  3,  1,  1,  1,  1,  1,&
          &1,  7,  8,  1,  1,  1,  1,  1,  1,  5,&
          &4,  4,  6,  6,  6,  6,  6,  5,  1,  1,&
          &1,  1,  7,  7,  7,  8,  1,  4/
-    data MAP3(1:MAXSP_NATIVE)/&
+    data MAP3(1:MAXSP_TABLE)/&
          &1,  1,  2,  1,  1,  1,  1,  1,  1,  1,&
          &1,  1,  8,  1,  1,  1,  6,  6,  6,  5,&
          &1,  1,  4,  4,  4,  4,  4,  5,  1,  1,&
          &1,  1,  1,  1,  1,  8,  1,  4/
-    data MAP4(1:MAXSP_NATIVE)/&
+    data MAP4(1:MAXSP_TABLE)/&
          &7,  7,  2,  7,  7,  1,  1,  1,  1,  1,&
          &1,  1,  1,  1,  1,  1,  6,  6,  6,  5,&
          &4,  4,  4,  4,  4,  4,  4,  5,  1,  1,&
          &1,  1,  1,  1,  1,  1,  1,  4/
-    data MAP5(1:MAXSP_NATIVE)/&
+    data MAP5(1:MAXSP_TABLE)/&
          &7,  7,  2,  7,  7,  1,  1,  1,  1,  1,&
          &1,  1,  8,  1,  1,  1,  6,  6,  6,  5,&
          &4,  4,  4,  4,  4,  4,  4,  5,  1,  1,&

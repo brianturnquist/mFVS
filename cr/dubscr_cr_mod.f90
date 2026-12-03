@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUBSCR_CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: DUBSCR_CR
@@ -52,27 +53,27 @@ contains
     !  PM,PD,AZ USE CR PI
     !  CI USES CR PP
 
-    data MAP1(1:MAXSP_NATIVE)/&
+    data MAP1(1:MAXSP_TABLE)/&
          &9,  9,  3,  9,  4,  2,  2,  2,  1,  1,&
          &2, 11, 10,  1,  1, 11,  7,  8,  8,  6,&
          &5,  5,  5,  5,  5,  5,  5,  6, 11, 11,&
          &11, 11, 11, 11, 11, 10,  2,  5/
-    data MAP2(1:MAXSP_NATIVE)/&
+    data MAP2(1:MAXSP_TABLE)/&
          &4,  4,  3,  4,  4,  2,  2,  2,  1,  1,&
          &2,  9, 10,  1,  1, 11,  7,  7,  7,  6,&
          &5,  5,  8,  8,  8,  8,  8,  6, 11, 11,&
          &11, 11,  9,  9,  9, 10,  2,  5/
-    data MAP3(1:MAXSP_NATIVE)/&
+    data MAP3(1:MAXSP_TABLE)/&
          &2,  2,  3,  2,  2,  2,  2,  2,  2,  2,&
          &7,  2, 10,  2,  2, 11,  8,  8,  8,  6,&
          &1,  1,  5,  5,  5,  5,  5,  6, 11, 11,&
          &11, 11,  2,  2,  2, 10,  2,  5/
-    data MAP4(1:MAXSP_NATIVE)/&
+    data MAP4(1:MAXSP_TABLE)/&
          &9,  9,  3,  9,  9,  2,  2,  2,  2,  2,&
          &7,  2,  2,  2,  2,  2,  8,  8,  8,  6,&
          &5,  5,  5,  5,  5,  5,  5,  6,  2,  2,&
          &2,  2,  2,  2,  2,  2,  2,  5/
-    data MAP5(1:MAXSP_NATIVE)/&
+    data MAP5(1:MAXSP_TABLE)/&
          &9,  9,  3,  9,  9,  2,  2,  2,  2,  2,&
          &7,  2, 10,  2,  2,  2,  8,  8,  8,  6,&
          &5,  5,  5,  5,  5,  5,  5,  6,  2,  2,&

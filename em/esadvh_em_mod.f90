@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/esadvh_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESADVH_EM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM
   implicit none
   private
   public :: ESADVH_EM
@@ -44,7 +45,7 @@ contains
     !     CONSTANTS FOR ADVANCED HEIGHTS BY HABITAT TYPE GROUP
     !     HAB.TYPE--> WET DFIR  DRY DFIR  GRANDFIR  WRC/WH   SAF
 
-    data THAB(:,1:MAXSP_NATIVE)/ 5*0.0,&
+    data THAB(:,1:MAXSP_TABLE)/ 5*0.0,&
          &5*0.0,&
          &-0.00683,  0.12521, 0.16327,  0.26886,   0.0,&
          &5*0.0,&
@@ -60,7 +61,7 @@ contains
     !     CONSTANTS FOR ADVANCED HEIGHTS BY SITE PREP
     !     SITE PREP--> NONE      MECH      BURN      ROAD
 
-    data TPRE(:,1:MAXSP_NATIVE)/ 4*0.0,&
+    data TPRE(:,1:MAXSP_TABLE)/ 4*0.0,&
          &4*0.0,&
          &4*0.0,&
          &4*0.0,&
@@ -80,7 +81,7 @@ contains
     !     CONSTANTS FOR ADVANCED HEIGHTS BY PHYSIOGRAPHIC POSITION
     !     PHY.POS--> BOTTOM   LOWER     MID      UPPER   RIDGE
 
-    data TPHY(:,1:MAXSP_NATIVE)/ 5*0.0,&
+    data TPHY(:,1:MAXSP_TABLE)/ 5*0.0,&
          &5*0.0,&
          &0.04770, 0.41224, 0.25028, 0.23537,  0.0,&
          &5*0.0,&

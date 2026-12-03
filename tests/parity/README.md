@@ -476,6 +476,15 @@ this mode: TFALL for two of ON's four species that LS's fire initialization
 never assigns (bug 73 in [FOUND_BUGS.md](../../FOUND_BUGS.md)), a
 layout-dependent undefined read. Every other output matches.
 
+For SP14a, name the two establishment sizes to poison the padding in
+`ISPSPE`, `IFORCD`, `IFORST` and `OCURNF`. IE and NE exercise different
+active sprouting lengths and both have inactive forest-code rows.
+
+```sh
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --variants ie ne --poison-storage NSPSPE MXFRCDS --cache-dir /private/tmp/mfvs-suite
+```
+
 The tree-limit decks `IELimit` (IE, 3,000 records), `BCLimit` (BC, 4,000)
 and the extended `ONLimit` (ON, 6,000) each run a stand close to the limit
 and stop and restart it, so a near-limit `.stop` file is compared. In IE and

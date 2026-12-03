@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_CS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CS
   implicit none
   private
   public :: SITSET_CS
@@ -43,7 +44,7 @@ contains
 
     !  LOAD SDI MAXIMUM VALUES
 
-    data SDICON(1:MAXSP_NATIVE) /&
+    data SDICON(1:MAXSP_TABLE) /&
          &354., 354., 490., 499., 480., 354., 529., 283., 283., 430.,&
          &704., 726., 430., 302., 302., 302., 230., 276., 302., 301.,&
          &301., 338., 289., 364., 423., 408., 408., 648., 421., 344.,&
@@ -57,7 +58,7 @@ contains
 
     ! LOAD SITE INDEX COEFF
 
-    data ASITE(1:MAXSP_NATIVE) /&
+    data ASITE(1:MAXSP_TABLE) /&
          &0,      0,-5.1489,      0,      0,&
          &0,      0,      0,      0,      0,&
          &0,      0,      0,      0,      0,&
@@ -78,7 +79,7 @@ contains
          &0,      0,      0,      0,      0,&
          &0,      0,      0,      0,      0,&
          &0/
-    data BSITE(1:MAXSP_NATIVE) /&
+    data BSITE(1:MAXSP_TABLE) /&
          &0.8,    0.8,  1.062,   1.25,   1.25,&
          &1.25,   1.35,   1.19,   1.19,   1.15,&
          &1.15,   1.15,   1.15,   1.08,   1.08,&

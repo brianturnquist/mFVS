@@ -8,6 +8,7 @@
 ! dispatcher. The bodies are unchanged. V3HTG keeps its name;
 ! canada/bc/htgf.f90 keeps the legacy external wrapper.
 module HTGF_BC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
   public :: HTGF_BC, HTCONS_BC, V3HTG
@@ -75,7 +76,7 @@ contains
     dimension     HGLD(MAXSP),HGHC(8),HGLDD(8),HGSC(MAXSP),HGH2(8),&
          &MAPHAB(30)
 
-    data HGLD(1:MAXSP_NATIVE)/&
+    data HGLD(1:MAXSP_TABLE)/&
          &-.04935,-.3899,-.4574,-.09775,-.1555,-.1219,&
          &-.2454, -.5720,-.1997,-.5657, -.1219,-.1219,&
          &-.1219,-.4574,-.1219/
@@ -86,7 +87,7 @@ contains
     TYPE LTHG_STR
        !  NATIVE COEFFICIENT TABLE (SP05): COMPONENTS HAVE THE VARIANT'S OWN
        !  SPECIES EXTENT, NOT THE SPECIES STORAGE SIZE.
-       integer            :: SPP(MAXSP_NATIVE) ! SPECIES CODE
+       integer            :: SPP(MAXSP_TABLE) ! SPECIES CODE
        character (LEN = 15) :: PRETTYNAME(P_SS) ! BEC/SITE SERIES
        real               :: SI ! SI - Old model
        real               :: B3 ! B3
@@ -106,7 +107,7 @@ contains
     !     SPECIES-SPECIFIC LARGE TREE COEFFICIENTS:
     !     A1, B1, B2
 
-    data ((LTSP(I,J), J = 1,3), I = 1,MAXSP_NATIVE) /&
+    data ((LTSP(I,J), J = 1,3), I = 1,MAXSP_TABLE) /&
          &4.1060,   0.0,      0.0,& ! PW - 1
          &2.2341,  -0.0532,  -0.00222,& ! LW - 2
          &2.6937,  -0.2034,  -0.00387,& ! FD - 3
@@ -1696,7 +1697,7 @@ contains
     data  HGH2 /&
          &-13.358E-05, -3.809E-05, -3.715E-05, -2.607E-05, -5.200E-05,&
          &-1.605E-05, -3.631E-05, -4.460E-05/
-    data  HGSC(1:MAXSP_NATIVE) /&
+    data  HGSC(1:MAXSP_TABLE) /&
          &-.5342,.1433,.1641,-.6458,-.6959,-.9941,-.6004,.2089,&
          &-.5478,.7316,-.9941,-.9941,-.9941,.1641,-.9941 /
 

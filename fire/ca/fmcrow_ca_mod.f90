@@ -7,6 +7,7 @@
 ! dispatch/fmcrow_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCROW_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: FMCROW_CA
@@ -124,7 +125,7 @@ contains
     !    48 = CALIFORNIA LAUREL        tanoak           17
     !    49 = OTHER HARDWOODS          Cal black oak    21
     !    50 = COAST REDWOOD            -                19
-    data ISPMAP(1:MAXSP_NATIVE) / 7,20, 7, 4, 4, 4, 3, 6,24,14,&
+    data ISPMAP(1:MAXSP_TABLE) / 7,20, 7, 4, 4, 4, 3, 6,24,14,&
          &11,11,11,11,15,15,15,13,13,11,&
          &16,18,19, 7,11,17,17,21,17,21,&
          &21,21,17, 5,44,23,10,17,56,29,&

@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CCFCAL_EC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC
   implicit none
   private
   public :: CCFCAL_EC
@@ -160,7 +161,7 @@ contains
     integer :: IDANUW
     logical :: LDANUW
 
-    data RD1(1:MAXSP_NATIVE)/&
+    data RD1(1:MAXSP_TABLE)/&
          &.03,     0.02,    .0388,     0.04,     0.03,&
          &0.04,   .01925,      .03,      .03,    .0219,&
          &0.03758,     0.03,   0.0204,  0.01925,  0.02453,&
@@ -169,7 +170,7 @@ contains
          &0.0204,   0.0204,   0.0204,   0.0204,   0.0204,&
          &0.03,   0.0204/
 
-    data RD2(1:MAXSP_NATIVE)/&
+    data RD2(1:MAXSP_TABLE)/&
          &0.0167,   0.0148,   0.0269,   0.0270,   0.0238,&
          &0.027,   .01676,    .0173,    .0216,    .0169,&
          &0.0233,   0.0215,   0.0246,   0.0168,   0.0115,&
@@ -178,7 +179,7 @@ contains
          &0.0246,   0.0246,   0.0246,   0.0246,   0.0246,&
          &0.0215,   0.0246/
 
-    data RD3(1:MAXSP_NATIVE)/&
+    data RD3(1:MAXSP_TABLE)/&
          &0.00230,  0.00338,  0.00466,  0.00405,  0.00490,&
          &0.00405,   .00365,   .00259,   .00405,   .00325,&
          &0.00361,  0.00363,   0.0074,  0.00365,  0.00134,&
@@ -187,7 +188,7 @@ contains
          &0.0074,   0.0074,   0.0074,   0.0074,   0.0074,&
          &0.00363,   0.0074/
 
-    data RDA(1:MAXSP_NATIVE)/&
+    data RDA(1:MAXSP_TABLE)/&
          &0.009884, 0.007244, 0.017299, 0.015248, 0.008915,&
          &0.015248, 0.009187, 0.007875, 0.011402, 0.007813,&
          &0.0, 0.011109,      0.0,      0.0,      0.0,&
@@ -196,7 +197,7 @@ contains
          &0.0,      0.0,      0.0,      0.0,      0.0,&
          &0.011109,      0.0/
 
-    data RDB(1:MAXSP_NATIVE)/&
+    data RDB(1:MAXSP_TABLE)/&
          &1.6667,   1.8182,   1.5571,   1.7333,   1.7800,&
          &1.7333,   1.7600,   1.7360,   1.7560,   1.7780,&
          &0.0,   1.7250,      0.0,      0.0,      0.0,&

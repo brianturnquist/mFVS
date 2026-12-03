@@ -11,6 +11,7 @@
 ! VARVOL keeps its name; canada/on/varvol.f90 keeps the legacy external
 ! wrapper.
 module VARVOL_ON_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
   public :: VARVOL, NATCRS_ON, OCFVOL_ON, OBFVOL_ON, GETEQN_ON
@@ -92,7 +93,7 @@ contains
 
     !     DEFINE SPECIES DATA ARRAYS
     !     DEFINE WHICH VOLUME EQUATION EACH SPECIES WILL USE.
-    data ONEQ(1:MAXSP_NATIVE)/&
+    data ONEQ(1:MAXSP_TABLE)/&
          &'ZAK','HON','ZAK','ZAK','ZAK','ZAK','ZAK','ZAK','ZAK','ZAK',&
          &'ZAK','HON','ZAK','ZAK','ZAK','ZAK','ZAK','ZAK','ZAK','HON',&
          &'HON','HON','HON','ZAK','HON','ZAK','ZAK','HON','HON','HON',&

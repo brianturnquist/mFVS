@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; bm/bmtmrt.f90 keeps the
 ! legacy external procedure.
 module BMTMRT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: BMTMRT
@@ -56,7 +57,7 @@ contains
     !  OS USES BM PP BARK COEFFICIENT
     !  OH USES SO OH (ORIGINALLY FROM WC VARIANT)
 
-    data VARADJ(1:MAXSP_NATIVE) /&
+    data VARADJ(1:MAXSP_TABLE) /&
          &1.0,   1.0,  1.0,   1.0,  1.0,   1.1,  1.0,  1.0,  1.0,   1.0,&
          &0.8,   0.8,  0.5,   0.5,  1.3,  0.85,  1.0,  1.0/
 

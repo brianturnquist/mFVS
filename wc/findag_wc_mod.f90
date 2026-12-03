@@ -7,6 +7,7 @@
 ! dispatch/findag_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FINDAG_WC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC
   implicit none
   private
   public :: FINDAG_WC
@@ -47,7 +48,7 @@ contains
     !  DATA STATEMENTS
 
     data AGMAX  / MAXSP*200. /
-    data MAPHD(1:MAXSP_NATIVE)  /3*1,2*2,6,2,2*3,2,4,4*5,2*6,3,2*7,8*8,5*3,4*8,2*6/
+    data MAPHD(1:MAXSP_TABLE)  /3*1,2*2,6,2,2*3,2,4,4*5,2*6,3,2*7,8*8,5*3,4*8,2*6/
     data HDRAT1 /4.3396271,4.3149844,3.2412923,2.3475244,&
          &5.5324838,6.3657425,4.0156013,3.9033821/
     data HDRAT2 /43.9957174,39.6317079,62.7139427,65.7622908,&

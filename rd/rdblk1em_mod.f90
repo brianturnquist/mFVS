@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1em.f90 keeps
 ! the legacy external procedure.
 module RDBLK1EM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM
   implicit none
   private
   public :: RDBLK1_EM
@@ -75,7 +76,7 @@ contains
     !....              WB, WL, DF, LM, LL, RM, LP, ES, AF, PP,
     !....              GA, AS, CW, BA, PW, NC, PB, OS, OH
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 22,  2,  3, 23, 36, 26,  7,  8,  9, 10,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 22,  2,  3, 23, 36, 26,  7,  8,  9, 10,&
          &18, 19, 24, 24, 24, 24, 18, 17, 18]
 
     DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]

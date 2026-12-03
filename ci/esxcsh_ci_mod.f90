@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/esxcsh_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESXCSH_CI_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI
   implicit none
   private
   public :: ESXCSH_CI
@@ -49,7 +50,7 @@ contains
 
     !  DATA STATEMENTS
 
-    data SHIFT(1:MAXSP_NATIVE)/&
+    data SHIFT(1:MAXSP_TABLE)/&
          &4.0, 4.0, 2.0, 2.0, 2.0, 2.0, 4.0, 2.0, 2.0, 4.0,&
          &0.,  0.,  0.,  0.,  0.,  0.,  0., 2.0,  0./
 
@@ -61,7 +62,7 @@ contains
     !        3        1.0            1.4    ETC.
     !     PLOT AGE(YRS): 3 THRU 7  8 THRU 12  13 THRU 20
 
-    data BB(:,1:MAXSP_NATIVE)/&
+    data BB(:,1:MAXSP_TABLE)/&
          &2.121455,  5.060402,   5.979549,&
          &6.643726, 11.422982,  19.618871,&
          &3.816083,  8.161474,  10.987699,&
@@ -82,7 +83,7 @@ contains
          &3.347712,  6.806825,  13.553455,&
          &0.,        0.,         0./
 
-    data CC(:,1:MAXSP_NATIVE)/&
+    data CC(:,1:MAXSP_TABLE)/&
          &.745850,   .782170,    .842171,&
          &.902909,  1.166155,   1.306380,&
          &.996732,   .845413,    .948037,&

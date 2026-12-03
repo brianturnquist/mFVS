@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/logs_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module LOGS_WS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS
   implicit none
   private
   public :: LOGS_WS
@@ -111,7 +112,7 @@ contains
     data XPS/&
          &0.95204, 0.92368, 0.89659, 0.95411, 0.94976, 0.95222/
 
-    data IMAP(1:MAXSP_NATIVE)/&
+    data IMAP(1:MAXSP_TABLE)/&
          &2,  4,  5,  1,  3,  1,  6,  1,  1,  1,&
          &2,  1,  5,  1,  1,  1,  1,  1,  1,  1,&
          &1,  4,  1,  2,  1,  1,  1,  1,  1,  1,&

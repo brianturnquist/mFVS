@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/cutstk_mod.f90 when the program is loaded; callers
 ! use the dispatcher. The bodies are unchanged.
 module CUTSTK_CS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CS
   implicit none
   private
   public :: CUTSTK_CS, AUTSTK_CS, CLSSTK_CS
@@ -44,7 +45,7 @@ contains
     !  SPECIES GROUP 4 - NORTHERN HARDWOOD
     !  SPECIES GROUP 5 - NORTHERN HARDWOODS  50-100% BASSWOOD
 
-    data JJSP(1:MAXSP_NATIVE)/5*1,2*2,2*3,18*4,3,3*4,3,8*4,3,5,4*4,21*3,10*4,19*3/
+    data JJSP(1:MAXSP_TABLE)/5*1,2*2,2*3,18*4,3,3*4,3,8*4,3,5,4*4,21*3,10*4,19*3/
 
     ! Check whether debugging is enabled
     call DBCHK (DEBUG,'CUTSTK',6,ICYC)

@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1nc.f90 keeps
 ! the legacy external procedure.
 module RDBLK1NC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NC
   implicit none
   private
   public :: RDBLK1_NC
@@ -62,7 +63,7 @@ contains
     !.... The following IRTSPC is the base root disease model IRTSPC
     !.... It is used for variants : NI, CI, and KT
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 27, 12,  3, 13, 30, 14, 29, 32, 15, 10, 18, 35]
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 27, 12,  3, 13, 30, 14, 29, 32, 15, 10, 18, 35]
 
     DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]
     DSFAC = [real :: 1.0, 0.75]

@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_IE_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE
   implicit none
   private
   public :: HTGF_IE, HTCONS_IE
@@ -79,7 +80,7 @@ contains
     real    :: DIA,PSI,H,HTNEW,TEMHTG
     real    :: COFLM(9,3),COFAS(9,3)
 
-    data HGLD(1:MAXSP_NATIVE)/-.04935,-.3899,-.4574,-.09775,-.1555,-.1219,&
+    data HGLD(1:MAXSP_TABLE)/-.04935,-.3899,-.4574,-.09775,-.1555,-.1219,&
          &-.2454,-.5720,-.1997,-.5657,-.1219,&
          &-.3899,0.0,-.1997,8*0.0,-.1219/
 
@@ -380,7 +381,7 @@ contains
     data  HGH2 /&
          &-13.358E-05, -3.809E-05, -3.715E-05, -2.607E-05, -5.200E-05,&
          &-1.605E-05, -3.631E-05, -4.460E-05/
-    data  HGSC(1:MAXSP_NATIVE) /&
+    data  HGSC(1:MAXSP_TABLE) /&
          &-.5342, .1433, .1641,-.6458,-.6959,-.9941,-.6004, .2089,&
          &-.5478, .7316,-.9941, .1433, .0,   -.5478, 8*0.0,-.9941/
 

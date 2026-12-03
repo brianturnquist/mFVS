@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1ws.f90 keeps
 ! the legacy external procedure.
 module RDBLK1WS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS
   implicit none
   private
   public :: RDBLK1_WS
@@ -124,7 +125,7 @@ contains
 
     !.... The following IRTSPC is for the WS variant 43 species.
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 12,  3, 13, 28, 14, 31, 15, 10,  7, 22,  1,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 12,  3, 13, 28, 14, 31, 15, 10,  7, 22,  1,&
          &33, 16, 37, 37, 37, 23, 10, 37, 37, 33,  3,&
          &35, 11, 26, 26, 26, 29, 29, 29, 29, 29, 29,&
          &32, 32, 19, 40, 40, 40, 40, 40, 17, 18]

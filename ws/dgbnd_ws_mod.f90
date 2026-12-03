@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/dgbnd_mod.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DGBND_WS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS
   implicit none
   private
   public :: DGBND_WS
@@ -98,7 +99,7 @@ contains
     !    FROM UT VARIANT --
     !      USE UT17(GB) FOR 21(GB)
 
-    data DGAMAX(1:MAXSP_NATIVE)/&
+    data DGAMAX(1:MAXSP_TABLE)/&
          &4.9094,   1.8388,   3.8681,   4.9094,   1.9557,&
          &3.7202,   3.8681,   3.7202,       0.,       0.,&
          &4.9094,       0.,   3.8681,       0.,       0.,&
@@ -109,7 +110,7 @@ contains
          &1.9557,   1.9557,   1.9557,   1.9557,   1.9557,&
          &0.,   3.7202,   1.9557/
 
-    data DGBMAX(1:MAXSP_NATIVE)/&
+    data DGBMAX(1:MAXSP_TABLE)/&
          &0.4678,   0.7319,   0.5043,   0.4678,   0.4655,&
          &0.3860,   0.5043,   0.3860,       0.,       0.,&
          &0.4678,       0.,   0.5043,       0.,       0.,&
@@ -120,7 +121,7 @@ contains
          &0.4655,   0.4655,   0.4655,   0.4655,   0.4655,&
          &0.,   0.3860,   0.4655/
 
-    data DGCMAX(1:MAXSP_NATIVE)/&
+    data DGCMAX(1:MAXSP_TABLE)/&
          &-0.04365, -0.05194, -0.04492, -0.04365, -0.05613,&
          &-0.03852, -0.04492, -0.03852,       0.,       0.,&
          &-0.04365,       0., -0.04492,       0.,       0.,&

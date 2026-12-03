@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CCFCAL_TT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: CCFCAL_TT
@@ -99,27 +100,27 @@ contains
     logical :: LDANUW
     integer :: IDANUW
 
-    data RD1(1:MAXSP_NATIVE) /&
+    data RD1(1:MAXSP_TABLE) /&
          &.01925, .01925,    .11, .01925,    .03,&
          &.03, .01925,    .03,    .03,    .03,&
          &.01925, .01925,  .0204,    .03,    .03,&
          &.0204, .01925,    .03/
-    data RD2(1:MAXSP_NATIVE) /&
+    data RD2(1:MAXSP_TABLE) /&
          &.0168,  .0168,  .0333, .01676,  .0173,&
          &.0238,  .0168,  .0173,  .0216,  .0180,&
          &.01676, .01676,  .0246,  .0238,  .0215,&
          &.0246,  .0168,  .0215/
-    data RD3(1:MAXSP_NATIVE) /&
+    data RD3(1:MAXSP_TABLE) /&
          &.00365, .00365, .00259, .00365, .00259,&
          &.00490, .00365, .00259, .00405, .00281,&
          &.00365, .00365,  .0074, .00490, .00363,&
          &.0074, .00365, .00363/
-    data RDA(1:MAXSP_NATIVE)/&
+    data RDA(1:MAXSP_TABLE)/&
          &0.009187, 0.009187, 0.017299, 0.009187, 0.007875,&
          &0.008915, 0.009187, 0.007875, 0.011402, 0.007813,&
          &0.009187, 0.009187,      0.0, 0.008915, 0.011109,&
          &0.0, 0.009187, 0.011109/
-    data RDB(1:MAXSP_NATIVE)/&
+    data RDB(1:MAXSP_TABLE)/&
          &1.7600,   1.7600,   1.5571,   1.7600,   1.7360,&
          &1.7800,   1.7600,   1.7360,   1.7560,   1.7680,&
          &1.7600,   1.7600,      0.0,   1.7800,   1.7250,&

@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/htdbh_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module HTDBH_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: HTDBH_SO
@@ -51,7 +52,7 @@ contains
 
     !  FREMONT COEFFS FOR OT USED FOR DESCHUTES.
 
-    data ((DESCHT(I,J),I = 1,MAXSP_NATIVE),J = 1,2) /&
+    data ((DESCHT(I,J),I = 1,MAXSP_TABLE),J = 1,2) /&
          &582.9947,  128.8697,  253.2541,  235.3340,  197.4948,&
          &4902.9732,  777.9043,  290.2790,  606.3002, 2700.1370,&
          &0.0,  235.3340,  291.4070,  171.2219,  247.7348,&
@@ -68,7 +69,7 @@ contains
          &2.6548,    3.7653,    2.4231,    8.4670,    5.8887,&
          &5.8887,    4.7331,    5.8887/
 
-    data ((DESCHT(I,J),I = 1,MAXSP_NATIVE),J = 3,3) /&
+    data ((DESCHT(I,J),I = 1,MAXSP_TABLE),J = 3,3) /&
          &-0.3435,   -0.8701,   -0.4843,   -0.5972,   -0.6528,&
          &-0.1783,   -0.2843,   -0.5753,   -0.3860,   -0.2312,&
          &0.0,   -0.5972,   -0.5013,   -0.9727,   -0.6335,&
@@ -79,7 +80,7 @@ contains
 
     !  DESCHUTES COEFFS FOR DF AND ES USED FOR FREMONT
 
-    data ((FREMNT(I,J),I = 1,MAXSP_NATIVE),J = 1,2) /&
+    data ((FREMNT(I,J),I = 1,MAXSP_TABLE),J = 1,2) /&
          &391.7346,  948.8488,  253.2541,  705.1903,  103.7798,&
          &76621.9189,  113.7962,  290.2790, 606.3002, 1154.2447,&
          &0.0,   705.1903, 1056.5434,   171.2219,   247.7348,&
@@ -96,7 +97,7 @@ contains
          &2.6548,    3.7653,    2.4231,    8.4670,   5.8887,&
          &5.8887,    4.7331,    5.8887/
 
-    data ((FREMNT(I,J),I = 1,MAXSP_NATIVE),J = 3,3) /&
+    data ((FREMNT(I,J),I = 1,MAXSP_TABLE),J = 3,3) /&
          &-0.3602,   -0.2877,   -0.4843,   -0.3273,   -1.0711,&
          &-0.1178,   -0.7601,   -0.5753,   -0.3860,   -0.2876,&
          &0.0,   -0.3273,   -0.2950,   -0.9727,   -0.6335,&
@@ -105,7 +106,7 @@ contains
          &-1.2460,   -1.1224,   -0.1800,   -0.1863,   -0.2286,&
          &-0.2286,   -0.4843,   -0.2286/
 
-    data ((WINEMA(I,J),I = 1,MAXSP_NATIVE),J = 1,2) /&
+    data ((WINEMA(I,J),I = 1,MAXSP_TABLE),J = 1,2) /&
          &133.7789,  222.7080,  231.7163,  471.6016,  130.7104,&
          &4518.2601,  128.7972,  168.9700,  606.3002,  812.2630,&
          &0.0,  471.6016,  299.3002,  171.2219,  247.7348,&
@@ -122,7 +123,7 @@ contains
          &2.6548,    3.7653,    2.4231,    8.4670,    5.8887,&
          &5.8887,    6.7143,    5.8887/
 
-    data ((WINEMA(I,J),I = 1,MAXSP_NATIVE),J = 3,3) /&
+    data ((WINEMA(I,J),I = 1,MAXSP_TABLE),J = 3,3) /&
          &-0.9072,   -0.6122,   -0.6647,   -0.4035,   -0.8830,&
          &-0.2090,   -0.7463,   -1.0635,   -0.3860,   -0.3348,&
          &0.0,   -0.4035,   -0.5275,   -0.9727,   -0.6335,&

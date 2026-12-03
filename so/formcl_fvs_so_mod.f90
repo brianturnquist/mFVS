@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/formcl_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FORMCL_FVS_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: FORMCL_FVS_SO
@@ -40,7 +41,7 @@ contains
 
     !  DESCHUTES FORM CLASS VALUES
 
-    data DESHFC(1:MAXSP_NATIVE,:)/&
+    data DESHFC(1:MAXSP_TABLE,:)/&
          &80., 78., 80., 80., 78., 65., 82., 82., 80., 76.,&
          &60., 80., 80., 82., 80., 80., 80., 69., 78., 56.,&
          &70., 76., 76., 77., 76., 76., 70., 77., 75., 77.,&
@@ -68,7 +69,7 @@ contains
 
     !  FREMONT FORM CLASS VALUES
 
-    data FREMFC(1:MAXSP_NATIVE,:) /&
+    data FREMFC(1:MAXSP_TABLE,:) /&
          &83., 70., 66., 68., 64., 64., 83., 77., 66., 70.,&
          &34., 76., 78., 82., 80., 83., 78., 69., 76., 56.,&
          &70., 76., 76., 77., 76., 76., 70., 77., 75., 77.,&
@@ -96,7 +97,7 @@ contains
 
     !  WINEMA FORM CLASS VALUES
 
-    data WINEFC(1:MAXSP_NATIVE,:)/&
+    data WINEFC(1:MAXSP_TABLE,:)/&
          &78., 72., 78., 76., 75., 62., 83., 80., 76., 73.,&
          &60., 76., 81., 82., 80., 81., 78., 69., 76., 56.,&
          &70., 76., 76., 77., 76., 76., 70., 77., 75., 77.,&

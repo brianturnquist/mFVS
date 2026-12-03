@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; ak/seamrt.f90 keeps the
 ! legacy external procedure.
 module SEAMRT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: SEAMRT
@@ -68,7 +69,7 @@ contains
 
     !  DATA STATEMENTS:
 
-    data VARADJ(1:MAXSP_NATIVE) / 0.300, 0.100, 0.300, 0.500, 0.500, &
+    data VARADJ(1:MAXSP_TABLE) / 0.300, 0.100, 0.300, 0.500, 0.500, &
          & 0.500, 0.500, 0.300, 0.700, 0.100, &
          & 0.100, 0.300, 0.700, 0.500, 0.500, &
          & 0.500, 0.500, 0.900, 0.900, 0.900, &

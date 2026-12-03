@@ -9,6 +9,7 @@
 ! callers import them from this module, and fire/ci/fmcba.f90 keeps the legacy
 ! external procedures.
 module FMCBA_CI_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI
   implicit none
   private
   public :: FMCBA_CI, CIPVG, CIS9B, SNGCOE_CI
@@ -116,7 +117,7 @@ contains
 
     !                  herbs, shrubs
 
-    data FULIVE(:,1:MAXSP_NATIVE) /&
+    data FULIVE(:,1:MAXSP_TABLE) /&
          &0.15,   0.1,& !WP
          &0.2,   0.2,& !WL
          &0.2,   0.2,& !DF
@@ -141,7 +142,7 @@ contains
 
     !                  herbs, shrubs
 
-    data FULIVI(:,1:MAXSP_NATIVE) /&
+    data FULIVI(:,1:MAXSP_TABLE) /&
          &0.30,   2.0,& !WP
          &0.4,   2.0,& !WL
          &0.4,   2.0,& !DF
@@ -167,7 +168,7 @@ contains
 
     !      <.25   to1   1-3   3-6  6-12 12-20 20-35 35-50   >50   Lit  Duf
 
-    data FUINIE(:,1:MAXSP_NATIVE) /&
+    data FUINIE(:,1:MAXSP_TABLE) /&
          &1.0,  1.0,  1.6, 10.0, 10.0, 10.0,  0.0,  0.0,  0.0,  0.8, 30.0,& !WP
          &0.9,  0.9,  1.6,  3.5,  3.5,  0.0,  0.0,  0.0,  0.0,  0.6, 10.0,& !WL
          &0.9,  0.9,  1.6,  3.5,  3.5,  0.0,  0.0,  0.0,  0.0,  0.6, 10.0,& !DF
@@ -193,7 +194,7 @@ contains
 
     !      <.25   to1   1-3   3-6  6-12  12-20 20-35 35-50  >50   Lit  Duf
 
-    data FUINII(:,1:MAXSP_NATIVE) /&
+    data FUINII(:,1:MAXSP_TABLE) /&
          &0.6,  0.6,  0.8,  6.0,  6.0,  6.0,  0.0,  0.0,  0.0,  0.4, 12.0,& !WP
          &0.5,  0.5,  1.0,  1.4,  1.4,  0.0,  0.0,  0.0,  0.0,  0.3,  5.0,& !WL
          &0.5,  0.5,  1.0,  1.4,  1.4,  0.0,  0.0,  0.0,  0.0,  0.3,  5.0,& !DF

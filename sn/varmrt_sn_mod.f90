@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/varmrt_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module VARMRT_SN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SN
   implicit none
   private
   public :: VARMRT_SN
@@ -54,7 +55,7 @@ contains
     !         79=LO,  80=BK,  81=WI,  82=SS,  83=BW,  84=EL
     !         85=WE,  86=AE,  87=RL,  88=OS,  89=OH,  90=OT
 
-    data VARADJ(1:MAXSP_NATIVE)/&
+    data VARADJ(1:MAXSP_TABLE)/&
          &0.1,  0.7,  0.3,  0.7,  0.7,  0.7,  0.1,  0.7,  0.7,  0.7,&
          &0.7,  0.5,  0.7,  0.7,  0.5,  0.5,  0.1,  0.3,  0.3,  0.3,&
          &0.3,  0.1,  0.3,  0.7,  0.7,  0.1,  0.5,  0.7,  0.5,  0.3,&

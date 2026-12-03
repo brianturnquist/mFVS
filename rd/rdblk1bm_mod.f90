@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1bm.f90 keeps
 ! the legacy external procedure.
 module RDBLK1BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: RDBLK1_BM
@@ -84,7 +85,7 @@ contains
     !....
     !.... The following IRTSPC is used with variant BM 18 species :
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3,  4, 11, 26,  7,  8,  9,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 1,  2,  3,  4, 11, 26,  7,  8,  9,&
          &10, 22, 23, 38, 34, 19, 24, 17, 18]
 
     DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]

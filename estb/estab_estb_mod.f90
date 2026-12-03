@@ -18,7 +18,7 @@ contains
     use DBSPLOTHAB_MOD, only: DBSPLOTHAB
     use DBSSITEPREP_MOD, only: DBSSITEPREP
     use DBSTALLY_MOD, only: DBSTALLY
-    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE
+    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS
     use BACHLO_MOD, only: BACHLO
     use ESRANN_MOD, only: ESRANN, ESRNSD
     use CWCALC_MOD, only: CWCALC
@@ -227,7 +227,7 @@ contains
 
     !     CHANGE FOREST CODES
 
-    do I = 1,20
+    do I = 1,CFG_MXFRCDS
        if (KODFOR.ne.IFORCD(I)) go to 4
        IFO = IFORST(I)
        go to 5

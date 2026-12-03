@@ -7,6 +7,7 @@
 ! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCBA_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: FMCBA_AK, SNGCOE_AK
@@ -87,7 +88,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'ESTABLISHED' STANDS WITH 60% COVER
     !     (TAKEN FROM PN-FFE)
     !                  herbs, shrubs
-    data FULIVE(:,1:MAXSP_NATIVE) /&
+    data FULIVE(:,1:MAXSP_TABLE) /&
          &0.15, 0.10,& !  1 = pacific silver fir  3 = Pacific silver fir
          &0.15, 0.10,& !  2 = subalpine fir       9 = subalpine fir
          &0.20, 0.20,& !  3 = alaska-cedar        6 = Alaska cedar
@@ -115,7 +116,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'INTIALIZING STANDS WITH 10% COVER
     !     (TAKEN FROM PN-FFE)
     !                  herbs, shrubs
-    data FULIVI(:,1:MAXSP_NATIVE) /&
+    data FULIVI(:,1:MAXSP_TABLE) /&
          &0.30, 2.00,& !  1 = pacific silver fir  3 = Pacific silver fir
          &0.30, 2.00,& !  2 = subalpine fir       9 = subalpine fir
          &0.40, 2.00,& !  3 = alaska-cedar        6 = Alaska cedar

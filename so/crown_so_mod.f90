@@ -7,6 +7,7 @@
 ! dispatch/crown_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: CROWN_SO, CRCONS_SO
@@ -367,14 +368,14 @@ contains
 
     ! LOAD WEIBULL 'A' PARAMETER BY SPECIES
 
-    data WEIBA(1:MAXSP_NATIVE)/ 2.0, 2.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0,&
+    data WEIBA(1:MAXSP_TABLE)/ 2.0, 2.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0,&
          &0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,&
          &0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,&
          &0.0, 1.0, 0.0/
 
     ! LOAD WEIBULL 'B' PARAMETER EQUATION CONSTANT COEFFICIENT
 
-    data WEIBB0(1:MAXSP_NATIVE)/&
+    data WEIBB0(1:MAXSP_TABLE)/&
          &-2.12713, -2.27296, -1.19297,  0.06593, -0.94138,&
          &-1.38636,  0.07609, -0.91567,  0.16601,  0.24916,&
          &0.07609,  0.06593, -0.91567, -0.09734, -0.13581,&
@@ -385,7 +386,7 @@ contains
 
     ! LOAD WEIBULL 'B' PARAMETER EQUATION SLOPE COEFFICIENT
 
-    data WEIBB1(1:MAXSP_NATIVE)/&
+    data WEIBB1(1:MAXSP_TABLE)/&
          &1.10526,  1.12434,  1.12928,  1.09624,  1.08256,&
          &1.16801,  1.10184,  1.06469,  1.08150,  1.04831,&
          &1.10184,  1.09624,  1.06469,  1.14675,  1.14771,&
@@ -396,7 +397,7 @@ contains
 
     ! LOAD WEIBULL 'C' PARAMETER EQUATION CONSTANT COEFFICIENT
 
-    data WEIBC0(1:MAXSP_NATIVE)/&
+    data WEIBC0(1:MAXSP_TABLE)/&
          &2.77,    3.34,  3.42,   3.71, 3.47,&
          &3.02,    3.01,  3.50, 0.9142, 4.36,&
          &3.01,    3.71,  3.50,  2.716, 3.02,&
@@ -407,7 +408,7 @@ contains
 
     ! LOAD WEIBULL 'C' PARAMETER EQUATION SLOPE COEFFICIENT
 
-    data WEIBC1(1:MAXSP_NATIVE) /&
+    data WEIBC1(1:MAXSP_TABLE) /&
          &0.00000, 0.00000, 0.00000, 0.00000, 0.00000,&
          &0.00000, 0.00000, 0.00000, 0.45768, 0.00000,&
          &0.00000, 0.00000, 0.00000, 0.00000, 0.00000,&
@@ -418,7 +419,7 @@ contains
 
     ! LOAD CR=F(SDI) EQUATION CONSTANT COEFFICIENT
 
-    data C0(1:MAXSP_NATIVE)/&
+    data C0(1:MAXSP_TABLE)/&
          &7.16846, 6.59700, 5.52653, 6.61291, 7.45097,&
          &6.17373, 5.50719, 6.77400, 6.14578, 6.41166,&
          &7.23800, 6.61291, 6.12779, 4.79981, 5.56886,&
@@ -429,7 +430,7 @@ contains
 
     ! LOAD CR=F(SDI) EQUATION SLOPE COEFFICIENT
 
-    data C1(1:MAXSP_NATIVE)/&
+    data C1(1:MAXSP_TABLE)/&
          &-0.02375, -0.01954,  0.00000, -0.02182, -0.02406,&
          &-0.01795, -0.01833,  0.00000, -0.02781, -0.02041,&
          &0.00000, -0.02182, -0.01269, -0.00653, -0.02129,&

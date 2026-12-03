@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; canada/on/onsthg.f90 keeps
 ! the legacy external procedure.
 module ONSTHG_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
   public :: ONSTHG
@@ -53,7 +54,7 @@ contains
 
     !     MAPPING OF FVS SPECIES INTO ONTARIO GROWTH SPECIES.
 
-    data OSPMAP(1:MAXSP_NATIVE)/&
+    data OSPMAP(1:MAXSP_TABLE)/&
          &5,  5,  3,  4,  1,  7,  8, 12,  9, 14,& !10
          &13, 11, 28, 28, 26, 26, 25, 27, 16, 23,& !20
          &26, 26, 26, 17, 26, 15, 27, 21, 26, 26,& !30

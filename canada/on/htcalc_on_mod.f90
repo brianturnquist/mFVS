@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/htcalc_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module HTCALC_ON_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
   public :: HTCALC_ON
@@ -61,7 +62,7 @@ contains
     real    :: HTG1,HTMAX,AGET,H,YRS,SI,B1,B2,B3,B4,B5,BH
     real    :: D,PCT1,BA,BAL
 
-    data MAPLS(1:MAXSP_NATIVE)/&
+    data MAPLS(1:MAXSP_TABLE)/&
          &74,  108,   95,   95,  104,   68,   64,   55,   70,   59,&
          &126,  127,   58,   58,   14,   15,   28,    4,    1,   35,&
          &53,   53,   53,    5,   51,    2,    2,   11,   12,   41,&

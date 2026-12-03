@@ -6,6 +6,7 @@
 ! so the compiler checks their arguments; ut/utmrt.f90 keeps the legacy
 ! external procedure.
 module UTMRT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_UT
   implicit none
   private
   public :: UTMRT
@@ -54,7 +55,7 @@ contains
     ! BI USES BM (BIGLEAF MAPLE) EQUATIONS FROM SO
     ! OS USES OT (OTHER SP.) EQUATIONS FROM UT
 
-    data VARADJ(1:MAXSP_NATIVE)/&
+    data VARADJ(1:MAXSP_TABLE)/&
          &0.80, 0.70, 0.55, 0.50, 0.50, 1.00, 0.90, 0.50, 0.60, 0.85,&
          &0.70, 0.70, 0.70, 0.70, 0.70, 0.70, 0.90, 0.90, 0.90,  1.1,&
          &0.70, 0.90, 0.75, 0.70/

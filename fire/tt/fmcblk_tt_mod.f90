@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; fire/tt/fmcblk.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_TT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: FMCBLK_TT
@@ -51,7 +52,7 @@ contains
     ! MC USES MC (CURL-LEAF MTN-MAHOGANY) EQUATIONS FROM SO
     ! OS USES OT (OTHER SP.) EQUATIONS FROM TT
 
-    BIOGRP(1:MAXSP_NATIVE) = [integer :: &
+    BIOGRP(1:MAXSP_TABLE) = [integer :: &
          &4, 4, 2, 4, 5,&
          &6, 4, 5, 3, 4,& ! 10
          &10,10, 7, 7, 6,&

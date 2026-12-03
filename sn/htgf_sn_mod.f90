@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_SN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SN
   implicit none
   private
   public :: HTGF_SN, HTCONS_SN
@@ -77,7 +78,7 @@ contains
     !  COEFF VALUES FOR REL.HT. MOD. VALUE(Y) AT REL.HT. START(X=0)
     !  9 LINES OF 10 VALUES EACH LINE
 
-    data RHYXS(1:MAXSP_NATIVE)&
+    data RHYXS(1:MAXSP_TABLE)&
          &/0.20,0.05,0.15,0.05,0.05,0.05,0.20,0.05,0.05,0.05,&
          &0.05,0.10,0.05,0.05,0.10,0.10,0.20,0.15,0.15,0.15,&
          &0.15,0.20,0.15,0.05,0.05,0.20,0.10,0.05,0.10,0.15,&
@@ -91,7 +92,7 @@ contains
     !  COEFF VALUES FOR REL.HT. GCRF R COEFF
     !  10 LINES OF 9 VALUES EACH LINE.
 
-    data RHR(1:MAXSP_NATIVE)&
+    data RHR(1:MAXSP_TABLE)&
          &/20.0,13.0,16.0,13.0,13.0,13.0,20.0,13.0,13.0,&
          &13.0,13.0,15.0,13.0,13.0,15.0,15.0,20.0,16.0,&
          &16.0,16.0,16.0,20.0,16.0,13.0,13.0,20.0,15.0,&
@@ -106,7 +107,7 @@ contains
     !  COEFF VALUES FOR REL.HT. GCRF B COEFF
     !  10 LINES OF 9 VALUES EACH LINE.
 
-    data RHB(1:MAXSP_NATIVE)&
+    data RHB(1:MAXSP_TABLE)&
          &/-1.10,-1.60,-1.20,-1.60,-1.60,-1.60,-1.10,-1.60,-1.60,&
          &-1.60,-1.60,-1.45,-1.60,-1.60,-1.45,-1.45,-1.10,-1.20,&
          &-1.20,-1.20,-1.20,-1.10,-1.20,-1.60,-1.60,-1.10,-1.45,&
@@ -121,17 +122,17 @@ contains
     !  COEFF VALUES FOR REL.HT. MOD. GCRF M COEFF.
     !  THESE 90 VALUES CAN BE DIVIDED BY SPECIES ATTRIB. IF NEEDED.
 
-    data RHM(1:MAXSP_NATIVE)  /90*1.10/
+    data RHM(1:MAXSP_TABLE)  /90*1.10/
 
     !  COEFF VALUES FOR REL.HT. MOD. GCRF X(REL.HT.) START (X=0).
     !  THESE 90 VALUES CAN BE DIVIDED BY SPECIES ATTRIB. IF NEEDED.
 
-    data RHXS(1:MAXSP_NATIVE) /90*0.0/
+    data RHXS(1:MAXSP_TABLE) /90*0.0/
 
     !  COEFF VALUES FOR REL.HT. MOD. GCRF ASYMPTOTE COEFF.
     !  THESE 90 VALUES CAN BE DIVIDED BY SPECIES ATTRIB. IF NEEDED.
 
-    data RHK(1:MAXSP_NATIVE)  /90*1.0/
+    data RHK(1:MAXSP_TABLE)  /90*1.0/
 
     !  CHECK FOR DEBUG.
 

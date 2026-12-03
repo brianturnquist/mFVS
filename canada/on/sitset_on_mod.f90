@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_ON_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
   public :: SITSET_ON
@@ -51,7 +52,7 @@ contains
     real    :: AGEBH,HTM,SIM,SLP,DIFF,SIMIN,AGEDIF
     logical :: LONT
 
-    data BAMAX1(1:MAXSP_NATIVE)/&
+    data BAMAX1(1:MAXSP_TABLE)/&
          &150.,   150.,   240.,   240.,   240.,   190.,   240.,&
          &240.,   180.,   200.,   200.,   240.,   150.,   150.,&
          &150.,   150.,   130.,   150.,   150.,   200.,   150.,&
@@ -64,7 +65,7 @@ contains
          &150.,   150.,   150.,   150.,   150.,&
          &150.,   240.,   190.,   180. /
 
-    data ((SICOEF1(I,J),I = 1,MAXSP_NATIVE),J = 1,MAXSP_NATIVE)/&
+    data ((SICOEF1(I,J),I = 1,MAXSP_TABLE),J = 1,MAXSP_TABLE)/&
          &2*.000,2*-.083,35*.000,3*-4.661,-11.774,29*.000,&
          &2*.000,2*-.083,35*.000,3*-4.661,-11.774,29*.000,&
          &2*.081,2*.0,3.926,2*14.453,11*.0,2*13.601,19*.0,3*-20.194,26*.0,&
@@ -173,7 +174,7 @@ contains
          &2*.0,2*-18.249,-13.974,5*.0,-19.486,28*.0,3*-7.893,27*.0,&
          &-13.974,2*.0,&
          &7*.000,6.175,.000,2.846,62*.000/
-    data ((SICOEF2(I,J),I = 1,MAXSP_NATIVE),J = 1,MAXSP_NATIVE)/&
+    data ((SICOEF2(I,J),I = 1,MAXSP_TABLE),J = 1,MAXSP_TABLE)/&
          &2*.0,2*1.028,35*.0,3*1.063,1.308,29*.0,&
          &2*.0,2*1.028,35*.0,3*1.063,1.308,29*.0,&
          &2*.973,2*.0,.959,2*.792,11*.0,2*.761,19*.0,3*1.247,26*.00,&
@@ -310,7 +311,7 @@ contains
 
     !  SPECIES MAPPINGS FOR ONTARIO
     !     CODES AS ABOVE.
-    data OSP(1:MAXSP_NATIVE)/&
+    data OSP(1:MAXSP_TABLE)/&
          &14,15,15,15,16,13,13, 1, 2, 3,&
          &2, 9, 2, 2, 4, 4,17, 9, 9, 5,&
          &6, 6, 6, 7, 8, 9, 9, 9,10,11,&

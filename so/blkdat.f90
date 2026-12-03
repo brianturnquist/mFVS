@@ -3,6 +3,8 @@
 !================================================!
 ! SO $Id$
 subroutine BLKDAT_SO
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO, &
+       &NSPSPE_TABLE => NSPSPE_SO, MXFRCDS_TABLE => MXFRCDS_SO
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -48,23 +50,23 @@ subroutine BLKDAT_SO
 
   !     DATA STATEMENT FOR ESCOMN
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 1.0, 1.0, 1.5, 1.5, 0.5, 0.5, 1.5, 0.5, 0.8, 1.3,&
+  XMIN(1:MAXSP_TABLE) = [real :: 1.0, 1.0, 1.5, 1.5, 0.5, 0.5, 1.5, 0.5, 0.8, 1.3,&
        &0.5, 1.5, 0.8, 0.5, 1.0, 1.0, 1.0, 0.5, 1.0, 1.0,&
        &1.0, 1.0, 1.0, 6.0, 1.0, 1.0, 1.5, 1.0, 1.0, 1.0,&
        &1.0,1.5,1.0]
   DBHMID = [real :: 1.0, 3.0, 5.0, 7.0, 9.0, 12.0, 16.0, 20.0, 24.0,&
        &28.0]
-  ISPSPE = [integer :: 20,21,22,23,24,25,26,27,28,29,31]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 20,21,22,23,24,25,26,27,28,29,31]
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 23.0,27.0,21.0,21.0,22.0,20.0,20.0,18.0,20.0,17.0,&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 23.0,27.0,21.0,21.0,22.0,20.0,20.0,18.0,20.0,17.0,&
        &6.0,21.0,20.0,21.0,20.0,23.0,27.0,22.0,20.0,20.0,&
        &20.0,50.0,20.0,16.0,20.0,20.0,20.0,20.0,20.0,20.0,&
        &20.0,21.0,20.0]
-  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 103,104,105,106,621,110,113,114,116,117,&
        &118,109,111,112,412,402,108,102,115,  0]
-  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+  IFORST(1:MXFRCDS_TABLE) = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
        &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
@@ -100,10 +102,10 @@ subroutine BLKDAT_SO
        &spread(0.0,1,16),&
        &spread(0.0,1,16),&
        &spread(0.0,1,16)], shape(OCURHT(1:16,12:30)))
-  OCURHT(1:16,31:MAXSP_NATIVE) = reshape([real :: &
+  OCURHT(1:16,31:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,16),&
        &spread(0.0,1,16),&
-       &spread(0.0,1,16)], shape(OCURHT(1:16,31:MAXSP_NATIVE)))
+       &spread(0.0,1,16)], shape(OCURHT(1:16,31:MAXSP_TABLE)))
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
 
@@ -142,10 +144,10 @@ subroutine BLKDAT_SO
        &spread(0.0,1,20),&
        &spread(0.0,1,20),&
        &spread(0.0,1,20)], shape(OCURNF(1:20,12:30)))
-  OCURNF(1:20,31:MAXSP_NATIVE) = reshape([real :: &
+  OCURNF(1:20,31:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,20),&
        &spread(0.0,1,20),&
-       &spread(0.0,1,20)], shape(OCURNF(1:20,31:MAXSP_NATIVE)))
+       &spread(0.0,1,20)], shape(OCURNF(1:20,31:MAXSP_TABLE)))
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
@@ -191,19 +193,19 @@ subroutine BLKDAT_SO
   !    32 = OTHER SOFTWOOD            (OS)   DOUGLAS-FIR (DF) (FROM SO) updated to 299 02/2022
   !    33 = OTHER HARDWOOD            (OH)   MISC. HARDWOOD (FROM WC)
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'WP ','SP ','DF ','WF ','MH ','IC ','LP ','ES ','SH ','PP ',&
        &'WJ ','GF ','AF ','SF ','NF ','WB ','WL ','RC ','WH ','PY ',&
        &'WA ','RA ','BM ','AS ','CW ','CH ','WO ','WI ','GC ','MC ',&
        &'MB ','OS ','OH ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'119','117','202','015','264','081','108','093','021','122',&
        &'064','017','019','011','022','101','073','242','263','231',&
        &'352','351','312','746','747','768','815','920','431','475',&
        &'478','299','998']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'PIMO3 ','PILA  ','PSME  ','ABCO  ','TSME  ',&
        &'CADE27','PICO  ','PIEN  ','ABSH  ','PIPO  ',&
        &'JUOC  ','ABGR  ','ABLA  ','ABAM  ','ABPR  ',&
@@ -216,7 +218,7 @@ subroutine BLKDAT_SO
        &470,510,520,530,540,550,570,610,620,640,&
        &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: &
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: &
        &'WP1','SP1','DF1','WF1','MH1','IC1','LP1','ES1','SH1','PP1',&
        &'WJ1','GF1','AF1','SF1','NF1','WB1','WL1','RC1','WH1','PY1',&
        &'WA1','RA1','BM1','AS1','CW1','CH1','WO1','WI1','GC1','MC1',&
@@ -228,9 +230,9 @@ subroutine BLKDAT_SO
        &'WP3','SP3','DF3','WF3','MH3','IC3','LP3','ES3','SH3','PP3',&
        &'WJ3','GF3','AF3','SF3','NF3','WB3','WL3','RC3','WH3','PY3',&
        &'WA3','RA3','BM3','AS3','CW3','CH3','WO3','WI3','GC3','MC3',&
-       &'MB3','OS3','OH3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'MB3','OS3','OH3'], shape(NSP(1:MAXSP_TABLE,:)))
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.26248, 0.26795, 0.27398, 0.26064, 0.28256,&
        &0.26601, 0.34451, 0.51620,  0.4112, 0.29512,&
        &0.34663, 0.26064, 0.25900, 0.34663,  0.4275,&
@@ -243,7 +245,7 @@ subroutine BLKDAT_SO
   !  FOR TREES 5.0" DBH AND LARGER (SPECIES FROM WC, HT), AND ALL TREES
   !  (ALL OTHER SPECIES)
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &0.0000,   0.0000,   0.0000,   0.0000,   0.0000,&
        &0.0000,   0.0000,   0.0000,   5.2973,   0.0000,&
        &3.2000,   0.0000,   0.0000,    5.032,   5.3270,&
@@ -252,7 +254,7 @@ subroutine BLKDAT_SO
        &5.1520,   3.8314,   5.1520,   5.1520,   5.1520,&
        &5.1520,   0.0000,   5.1520]
 
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &0.0000,   0.0000,   0.0000,   0.0000,   0.0000,&
        &0.0000,   0.0000,   0.0000, -17.2042,   0.0000,&
        &-5.0000,   0.0000,   0.0000,  -10.482, -15.4500,&
@@ -264,7 +266,7 @@ subroutine BLKDAT_SO
   !     DATA STATEMENTS FOR VARIABLES IN VARCOM COMMON BLOCK IN THE
   !     FOLLOWING DATA STATEMENTS, DF IS USED FOR OT, AND WF FOR RC
 
-  HTT1(1:MAXSP_NATIVE,1:2) = reshape([real :: &
+  HTT1(1:MAXSP_TABLE,1:2) = reshape([real :: &
        &4.8898, 5.0176, 5.0796, 4.7835, 4.8901,&
        &4.5214, 4.6409, 5.2149, 0.0000, 4.6267,&
        &0.0000, 4.7835, 5.1088, 0.0000, 1.7100,&
@@ -279,9 +281,9 @@ subroutine BLKDAT_SO
        &0.0000, 0.0000, 0.0000, 0.6151, 0.3040,&
        &4.9767, 4.9767, 4.9767, 0.0000, 4.9767,&
        &4.9767, 0.0000, 4.9767, 4.9767, 4.9767,&
-       &4.9767, 5.0796, 4.9767], shape(HTT1(1:MAXSP_NATIVE,1:2)))
+       &4.9767, 5.0796, 4.9767], shape(HTT1(1:MAXSP_TABLE,1:2)))
 
-  HTT1(1:MAXSP_NATIVE,3:4) = reshape([real :: &
+  HTT1(1:MAXSP_TABLE,3:4) = reshape([real :: &
        &4.8898, 5.0176, 5.0796, 4.7835, 4.8901,&
        &4.5214, 4.6900, 5.2149, 0.0000, 4.7790,&
        &0.0000, 4.7835, 5.1088, 0.0000, 0.0000,&
@@ -296,9 +298,9 @@ subroutine BLKDAT_SO
        &0.0000, 0.0000, 0.0000,-0.0442, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
-       &0.0000, 5.1560, 0.0000], shape(HTT1(1:MAXSP_NATIVE,3:4)))
+       &0.0000, 5.1560, 0.0000], shape(HTT1(1:MAXSP_TABLE,3:4)))
 
-  HTT1(1:MAXSP_NATIVE,5:6) = reshape([real :: &
+  HTT1(1:MAXSP_TABLE,5:6) = reshape([real :: &
        &4.8898, 5.0176, 5.1560, 4.9516, 4.8901,&
        &4.7459, 4.6900, 5.2149, 0.0000, 4.7790,&
        &0.0000, 4.9516, 5.0964, 0.0000, 0.1054,&
@@ -313,9 +315,9 @@ subroutine BLKDAT_SO
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
-       &0.0000, 5.1560, 0.0000], shape(HTT1(1:MAXSP_NATIVE,5:6)))
+       &0.0000, 5.1560, 0.0000], shape(HTT1(1:MAXSP_TABLE,5:6)))
 
-  HTT1(1:MAXSP_NATIVE,7:8) = reshape([real :: &
+  HTT1(1:MAXSP_TABLE,7:8) = reshape([real :: &
        &4.7886, 5.0176, 5.0594, 4.9516, 4.8901,&
        &4.7459, 4.6312, 5.2149, 0.0000, 4.5112,&
        &0.0000, 4.9516, 5.0146, 0.0000, 0.0000,&
@@ -330,20 +332,20 @@ subroutine BLKDAT_SO
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
-       &0.0000, 5.0594, 0.0000], shape(HTT1(1:MAXSP_NATIVE,7:8)))
+       &0.0000, 5.0594, 0.0000], shape(HTT1(1:MAXSP_TABLE,7:8)))
 
-  HTT1(1:MAXSP_NATIVE,9:9) = reshape([real :: &
+  HTT1(1:MAXSP_TABLE,9:9) = reshape([real :: &
        &4.7886, 5.0176, 5.0594, 4.7776, 4.8901,&
        &4.7459, 4.6312, 5.2149, 0.0000, 4.5112,&
        &0.0000, 4.7776, 5.0146, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
        &0.0000, 0.0000, 0.0000, 0.0000, 0.0000,&
-       &0.0000, 5.0594, 0.0000], shape(HTT1(1:MAXSP_NATIVE,9:9)))
+       &0.0000, 5.0594, 0.0000], shape(HTT1(1:MAXSP_TABLE,9:9)))
 
   !  THE HTT2 ARRAY IS USED FOR SO11 SPECIES ONLY
 
-  HTT2(1:MAXSP_NATIVE,1:2) = reshape([real :: &
+  HTT2(1:MAXSP_TABLE,1:2) = reshape([real :: &
        &-9.1437,-13.3096, -9.9304, -9.6402,-11.7015,&
        &-10.4749, -6.9563,-14.2828,  0.0000, -8.4404,&
        &0.0000, -9.6402,-12.1890,  0.0000,  0.0000,&
@@ -358,9 +360,9 @@ subroutine BLKDAT_SO
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
-       &0.0000, -9.9304,  0.0000], shape(HTT2(1:MAXSP_NATIVE,1:2)))
+       &0.0000, -9.9304,  0.0000], shape(HTT2(1:MAXSP_TABLE,1:2)))
 
-  HTT2(1:MAXSP_NATIVE,3:4) = reshape([real :: &
+  HTT2(1:MAXSP_TABLE,3:4) = reshape([real :: &
        &-9.1437,-13.3096, -9.9304, -9.6402,-11.7015,&
        &-10.4749, -7.6241,-14.2828,  0.0000, -9.9191,&
        &0.0000, -9.6402,-12.1890,  0.0000,  0.0000,&
@@ -375,9 +377,9 @@ subroutine BLKDAT_SO
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
-       &0.0000,-12.7011,  0.0000], shape(HTT2(1:MAXSP_NATIVE,3:4)))
+       &0.0000,-12.7011,  0.0000], shape(HTT2(1:MAXSP_TABLE,3:4)))
 
-  HTT2(1:MAXSP_NATIVE,5:6) = reshape([real :: &
+  HTT2(1:MAXSP_TABLE,5:6) = reshape([real :: &
        &-9.1437,-13.3096,-12.7011,-11.4936,-11.7015,&
        &-13.1891, -7.6241,-14.2828,  0.0000, -9.9191,&
        &0.0000,-11.4936,-13.2189,  0.0000,  0.0000,&
@@ -392,9 +394,9 @@ subroutine BLKDAT_SO
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
-       &0.0000,-12.7011,  0.0000], shape(HTT2(1:MAXSP_NATIVE,5:6)))
+       &0.0000,-12.7011,  0.0000], shape(HTT2(1:MAXSP_TABLE,5:6)))
 
-  HTT2(1:MAXSP_NATIVE,7:8) = reshape([real :: &
+  HTT2(1:MAXSP_TABLE,7:8) = reshape([real :: &
        &-10.2263,-13.3096,-12.0763,-11.4936,-11.7015,&
        &-13.1891, -8.7243,-14.2828,  0.0000, -9.9229,&
        &0.0000,-11.4936,-13.6008,  0.0000,  0.0000,&
@@ -409,16 +411,16 @@ subroutine BLKDAT_SO
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
-       &0.0000,-12.0763,  0.0000], shape(HTT2(1:MAXSP_NATIVE,7:8)))
+       &0.0000,-12.0763,  0.0000], shape(HTT2(1:MAXSP_TABLE,7:8)))
 
-  HTT2(1:MAXSP_NATIVE,9:9) = reshape([real :: &
+  HTT2(1:MAXSP_TABLE,9:9) = reshape([real :: &
        &-10.2263,-13.3096,-12.0763,-10.8669,-11.7015,&
        &-13.1891, -8.7243,-14.2828,  0.0000, -9.9229,&
        &0.0000,-10.8669,-13.6008,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
        &0.0000,  0.0000,  0.0000,  0.0000,  0.0000,&
-       &0.0000,-12.0763,  0.0000], shape(HTT2(1:MAXSP_NATIVE,9:9)))
+       &0.0000,-12.0763,  0.0000], shape(HTT2(1:MAXSP_TABLE,9:9)))
 
   REGNBK = 2.999
 

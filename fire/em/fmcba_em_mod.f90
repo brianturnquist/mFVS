@@ -8,6 +8,7 @@
 ! dispatcher. The bodies are unchanged. EMMD keeps its name: callers import it
 ! from this module, and fire/em/fmcba.f90 keeps the legacy external procedure.
 module FMCBA_EM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM
   implicit none
   private
   public :: FMCBA_EM, EMMD, SNGCOE_EM
@@ -79,7 +80,7 @@ contains
 
     !                  herbs, shrubs
 
-    data FULIVE(:,1:MAXSP_NATIVE) /  0.2,   0.05,& !WB USE LP
+    data FULIVE(:,1:MAXSP_TABLE) /  0.2,   0.05,& !WB USE LP
          &0.2,    0.1,& !WL
          &0.2,    0.1,& !DF
          &0.2,   0.25,& !LM USE IE LM
@@ -103,7 +104,7 @@ contains
 
     !                  herbs, shrubs
 
-    data FULIVI(:,1:MAXSP_NATIVE) /  0.4,   0.5,& !WB USE LP
+    data FULIVI(:,1:MAXSP_TABLE) /  0.4,   0.5,& !WB USE LP
          &0.4,   1.0,& !WL
          &0.4,   1.0,& !DF
          &0.25,   0.1,& !LM USE IE LM
@@ -128,7 +129,7 @@ contains
 
     !                  <.25 to1  1-3  3-6  6-12  12-20 20-35 35-50 >50  Lit  Duf
 
-    data FUINIE(:,1:MAXSP_NATIVE) /0.9, 0.9, 1.2,  7.0, 8.0, 0.0, 0.0,0.0,0.0,0.6,15.0,& !WB USE LP
+    data FUINIE(:,1:MAXSP_TABLE) /0.9, 0.9, 1.2,  7.0, 8.0, 0.0, 0.0,0.0,0.0,0.6,15.0,& !WB USE LP
          &0.9, 0.9, 1.6,  3.5, 3.5, 0.0, 0.0,0.0,0.0,0.6,10.0,& !WL
          &0.9, 0.9, 1.6,  3.5, 3.5, 0.0, 0.0,0.0,0.0,0.6,10.0,& !DF
          &0.7, 0.7, 1.6,  2.5, 2.5, 0.0, 0.0,0.0,0.0,1.4, 5.0,& !LM USE IE LM
@@ -153,7 +154,7 @@ contains
 
     !                  <.25 to1  1-3  3-6  6-12  12-20 20-35 35-50 >50  Lit  Duf
 
-    data FUINII(:,1:MAXSP_NATIVE) /0.6, 0.7, 0.8,  2.8, 3.2, 0.0, 0.0,0.0,0.0,0.3, 7.0,& !WB USE LP
+    data FUINII(:,1:MAXSP_TABLE) /0.6, 0.7, 0.8,  2.8, 3.2, 0.0, 0.0,0.0,0.0,0.3, 7.0,& !WB USE LP
          &0.5, 0.5, 1.0,  1.4, 1.4, 0.0, 0.0,0.0,0.0,0.3, 5.0,& !WL
          &0.5, 0.5, 1.0,  1.4, 1.4, 0.0, 0.0,0.0,0.0,0.3, 5.0,& !DF
          &0.1, 0.1, 0.2,  0.5, 0.5, 0.0, 0.0,0.0,0.0,0.5, 0.8,& !LM USE IE LM

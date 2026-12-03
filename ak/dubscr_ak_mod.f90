@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUBSCR_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: DUBSCR_AK
@@ -71,7 +72,7 @@ contains
     !  23     OH   other hardwoods     998  2TB
 
     !    STANDARD ERROR OF REGRESSIONS FOR EACH SPECIES
-    data CRSD(1:MAXSP_NATIVE)/ &
+    data CRSD(1:MAXSP_TABLE)/ &
          & 0.1719, 0.1719, 0.159,  0.1645, 0.1542, &
          & 0.1542, 0.1894, 0.1719, 0.1568, 0.1811, &
          & 0.1582, 0.155,  0.1542, 0.1447, 0.1447, &

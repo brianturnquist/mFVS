@@ -7,6 +7,7 @@
 ! dispatch/crown_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_KT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_KT
   implicit none
   private
   public :: CROWN_KT, CRCONS_KT
@@ -73,7 +74,7 @@ contains
 
     ! Data statements
     data MYACTS/81/
-    data PARM(1:MAXSP_NATIVE,:)/&
+    data PARM(1:MAXSP_TABLE,:)/&
          &0.0,-0.00204,0.0,-0.00183,3*0.0,-0.00203,-0.00190,-0.002165,&
          &-0.00264,&
          &4*0.0,-0.000001902,6*0.0,&
@@ -105,7 +106,7 @@ contains
          &13*2,3,4*4,5,6,6,7,6,1,8,1,9,2*10,6,&
          &2,2,4,3*1,5,6,3*1,8,7,3*9,3*3,11*1,&
          &12*1,4*2,3,3,4,3*1,5,1,6,5*1/
-    data CRHAB(:,1:MAXSP_NATIVE)/&
+    data CRHAB(:,1:MAXSP_TABLE)/&
          &0.8884, 0.7309, 0.9347, 0.9888, 0.9945, 1.1126, 1.0263, 7*0.0,&
          &0.06533, 0.03441, 0.2307, 0.1661, -0.1253, -0.05018, 0.11005,&
          &0.08113, 0.1782, 0.03919, 0.2107, 3*0.0,&

@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/crown_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module CROWN_PN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_PN
   implicit none
   private
   public :: CROWN_PN, CRCONS_PN
@@ -77,11 +78,11 @@ contains
     data MYACTS/81/
 
     !  PN AND OP
-    data IMAP(1:MAXSP_NATIVE)/1,2*2,2*3,17,4,15,2*11,16,6,2*5,6,7,11,&
+    data IMAP(1:MAXSP_TABLE)/1,2*2,2*3,17,4,15,2*11,16,6,2*5,6,7,11,&
          &8,9,10,12,13,7*14,4*11,6*14/
 
     !  WC
-    data IMAPWC(1:MAXSP_NATIVE)/1,2*2,3*3,4,15,2*11,16,6,2*5,6,7,11,&
+    data IMAPWC(1:MAXSP_TABLE)/1,2*2,3*3,4,15,2*11,16,6,2*5,6,7,11,&
          &8,9,10,12,13,7*14,4*11,6*14/
 
     !  SPECIES ORDER 1=SF,  2=WF,  3=GF,  4=AF,  5=RF,  6=SS,  7=NF,  8=YC,

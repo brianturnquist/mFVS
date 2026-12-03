@@ -7,6 +7,7 @@
 ! to the dispatcher in dispatch/fmcba_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module FMCBA_WC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC
   implicit none
   private
   public :: FMCBA_WC, PNFGS_WC, PNWET_WC, SNGCOE_WC
@@ -143,7 +144,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'ESTABLISHED' STANDS WITH 60% COVER
 
     !                  herbs, shrubs
-    data FULIVE(:,1:MAXSP_NATIVE) /&
+    data FULIVE(:,1:MAXSP_TABLE) /&
          &0.15, 0.10,& ! 1 = Pacific silver fir - use GF
          &0.15, 0.10,& ! 2 = white fir (wf) - use GF
          &0.15, 0.10,& ! 3 = grand fir
@@ -187,7 +188,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'INTIALIZING STANDS WITH 10% COVER
 
     !                  herbs, shrubs
-    data FULIVI(:,1:MAXSP_NATIVE) /&
+    data FULIVI(:,1:MAXSP_TABLE) /&
          &0.30, 2.00,& ! 1 = Pacific silver fir - use GF
          &0.30, 2.00,& ! 2 = white fir (wf) - use GF
          &0.30, 2.00,& ! 3 = grand fir
@@ -232,7 +233,7 @@ contains
     !     THIS CAN BE MODIFIED BY THE *FUELINIT** KEYWORD
 
     !     <.25 to1  1-3   3-6 6-12  12-20 20-35 35-50 >50  Lit  Duf
-    data FUINIE(:,1:MAXSP_NATIVE) /&
+    data FUINIE(:,1:MAXSP_TABLE) /&
          &1.1, 1.1, 2.2,10.0,10.0, 0.0, 0.0, 0.0, 0.0, 0.6,30.0,& ! 1 = Pacific silver fir
          &0.7, 0.7, 3.0, 7.0, 7.0, 0.0, 0.0, 0.0, 0.0, 0.6,25.0,& ! 2 = white fir (wf) - use GF
          &0.7, 0.7, 3.0, 7.0, 7.0, 0.0, 0.0, 0.0, 0.0, 0.6,25.0,& ! 3 = grand fir
@@ -277,7 +278,7 @@ contains
     !     THIS CAN BE MODIFIED BY THE *FUELINIT** KEYWORD
 
     !     <.25 to1  1-3  3-6 6-12  12-20 20-35 35-50 >50  Lit  Duf
-    data FUINII(:,1:MAXSP_NATIVE) /&
+    data FUINII(:,1:MAXSP_TABLE) /&
          &0.7, 0.7, 1.6, 4.0, 4.0, 6.0, 0.0, 0.0, 0.0, 0.3,12.0,& ! 1 = Pacific silver fir
          &0.5, 0.5, 2.0, 2.8, 2.8, 0.0, 0.0, 0.0, 0.0, 0.3,12.0,& ! 2 = white fir (wf) - use GF
          &0.5, 0.5, 2.0, 2.8, 2.8, 0.0, 0.0, 0.0, 0.0, 0.3,12.0,& ! 3 = grand fir

@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/logs_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module LOGS_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: LOGS_AK
@@ -50,7 +51,7 @@ contains
 
     !                 13  14  15  16  17  18  19  20  21  22  23
     !                 OS  AD  RA  PB  AB  BA  AS  CW  WI  SU  OH
-    data IMAP(1:MAXSP_NATIVE) / 4,  6,  3,  1,  1,  1,  1,  1,  1,   2,  1,  5, &
+    data IMAP(1:MAXSP_TABLE) / 4,  6,  3,  1,  1,  1,  1,  1,  1,   2,  1,  5, &
          & 3,  1,  1,  1,  1,  1,  1,  1,  1,   1,  1 /
 
     !  DEFINE NOMINAL SCALING STANDARDS: SLN=STANDARD LOG LENGTH;

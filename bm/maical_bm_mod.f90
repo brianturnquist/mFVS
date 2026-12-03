@@ -7,6 +7,7 @@
 ! dispatch/maical_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module MAICAL_BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: MAICAL_BM
@@ -57,7 +58,7 @@ contains
     !  OS USES BM PP BARK COEFFICIENT
     !  OH USES SO OH (ORIGINALLY FROM WC VARIANT)
 
-    data ISPNUM(1:MAXSP_NATIVE)/119, 117, 202, 015, 264, 101, 108, 093, 021, 122,&
+    data ISPNUM(1:MAXSP_TABLE)/119, 117, 202, 015, 264, 101, 108, 093, 021, 122,&
          &101, 101, 101, 042, 746, 746, 122, 746/
 
     !  TT SHARES THIS ROUTINE. SPECIES ORDER FOR TETONS VARIANT:
@@ -75,7 +76,7 @@ contains
     !  MC USES MC (CURL-LEAF MTN-MAHOGANY) EQUATIONS FROM SO
     !  OS USES OT (OTHER SP.) EQUATIONS FROM TT
 
-    data ISPNUMTT(1:MAXSP_NATIVE)/&
+    data ISPNUMTT(1:MAXSP_TABLE)/&
          &101, 101, 202, 101, 093, 746, 108, 093, 019, 122,&
          &101, 101, 746, 746, 101, 746, 101, 101/
 

@@ -15,7 +15,7 @@ contains
 
   subroutine ESUCKR_METRIC
     use DBSSPRT_MOD, only: DBSSPRT
-    use VARCFG_MOD, only: CFG_MAXTRE
+    use VARCFG_MOD, only: CFG_MAXTRE, CFG_NSPSPE
     use ESSIZE_MOD, only: ESSIZE
     use CWCALC_MOD, only: CWCALC
     use EXRD_MOD, only: RDESCP
@@ -74,7 +74,7 @@ contains
 
     !  INITIALIZE SCALARS AND ARRAYS
 
-    do I = 1,NSPSPE
+    do I = 1,CFG_NSPSPE
        COUNTR(I) = 0.0
        TPASUM(I) = 0.0
        HTAVE(I) = 0.0
@@ -82,7 +82,7 @@ contains
     end do
     TPATOT = 0.0
 
-    do I = 1,NSPSPE
+    do I = 1,CFG_NSPSPE
        do J = 1,100
           SPRMLT(I,J) = 1.
           HTMSPR(I,J) = 1.
@@ -113,7 +113,7 @@ contains
           IULIM = ISPGRP(IGRP,1)+1
           do IG = 2,IULIM
              IGSP = ISPGRP(IGRP,IG)
-             do JJ = 1,NSPSPE
+             do JJ = 1,CFG_NSPSPE
                 if (IGSP.eq.ISPSPE(JJ)) then
                    SPRMLT(JJ,IT) = PRMS(2)
                    HTMSPR(JJ,IT) = PRMS(3)
@@ -126,7 +126,7 @@ contains
           !  ALL SPROUTABLE SPECIES
 
        else if (J .eq.0) then
-          do JJ = 1,NSPSPE
+          do JJ = 1,CFG_NSPSPE
              SPRMLT(JJ,IT) = PRMS(2)
              HTMSPR(JJ,IT) = PRMS(3)
              DMIN(JJ,IT) = PRMS(4)
@@ -136,7 +136,7 @@ contains
           !  SINGLE SPECIES
 
        else
-          do JJ = 1,NSPSPE
+          do JJ = 1,CFG_NSPSPE
              if (J.eq.ISPSPE(JJ)) then
                 SPRMLT(JJ,IT) = PRMS(2)
                 HTMSPR(JJ,IT) = PRMS(3)
@@ -170,7 +170,7 @@ contains
        if (PREM.lt.0.001)go to 500
 
        ISPSTO = ISSP
-       do II = 1,NSPSPE
+       do II = 1,CFG_NSPSPE
           if (ISSP.ne.II) go to 200
           ISSP = ISPSPE(II)
           go to 201
@@ -316,7 +316,7 @@ contains
             &T14,'TREES  AVERAGE',/,T5,'SPECIES  /HA    HEIGHT',/,T5,&
             &'-------  -----  -------')
        WTAVEHT = 0.
-       do I = 1,NSPSPE
+       do I = 1,CFG_NSPSPE
           CLABEL = NSP(ISPSPE(I),1)(1:2)
           HTAVE(I) = HTAVE(I)/(COUNTR(I)+.00001)
           IYEAR = IY(ICYC+1)-1

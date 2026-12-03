@@ -3,6 +3,8 @@
 !================================================!
 ! EC $Id$
 subroutine BLKDAT_EC
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC, &
+       &NSPSPE_TABLE => NSPSPE_EC, MXFRCDS_TABLE => MXFRCDS_EC
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -87,7 +89,7 @@ subroutine BLKDAT_EC
 
   !     TYPE DECLARATIONS AND COMMON STATEMENT FOR CONTROL VARIABLES.
 
-  BKRAT(1:MAXSP_NATIVE) = [real :: &
+  BKRAT(1:MAXSP_TABLE) = [real :: &
        &0.,    0.,    0.,    0.,    0.,&
        &0.,    0.,    0.,    0.,    0.,&
        &0.,    0.,    0.,    0.,    0.,&
@@ -116,7 +118,7 @@ subroutine BLKDAT_EC
 
   !   COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  XMIN(1:MAXSP_NATIVE) = [real :: &
+  XMIN(1:MAXSP_TABLE) = [real :: &
        &1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0,&
        &1.0, 0.5, 1.0, 1.0, 1.0, 0.5, 1.5, 1.0, 1.0, 1.0,&
        &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
@@ -124,51 +126,51 @@ subroutine BLKDAT_EC
 
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
 
-  ISPSPE = [integer :: 20,21,22,23,24,25,26,27,28,29,30]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 20,21,22,23,24,25,26,27,28,29,30]
 
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,1.278,1.325,&
        &1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,1.742,1.789]
 
-  HHTMAX(1:MAXSP_NATIVE) = [real :: &
+  HHTMAX(1:MAXSP_TABLE) = [real :: &
        &23.0, 27.0, 21.0, 21.0, 22.0, 20.0, 24.0, 18.0, 18.0, 17.0,&
        &20.0, 22.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0,&
        &20.0, 50.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0,&
        &22.0, 20.0]
 
-  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 103,104,105,106,621,110,113,114,116,117,&
        &118,109,111,112,412,402,108,102,115,  0]
-  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+  IFORST(1:MXFRCDS_TABLE) = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
        &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
   !     DIMENSIONED AT (16,MAXSP) WHERE THE FIRST INDEX IS A HABITAT TYPE.
   !     NONE OF THE SPECIES IN THIS VARIANT HAVE NATURAL REGEN.
 
-  OCURHT(1:16,1:MAXSP_NATIVE) = reshape([real :: &
+  OCURHT(1:16,1:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
-       &spread(0.0,1,16), spread(0.0,1,16)], shape(OCURHT(1:16,1:MAXSP_NATIVE)))
+       &spread(0.0,1,16), spread(0.0,1,16)], shape(OCURHT(1:16,1:MAXSP_TABLE)))
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
   !     DIMENSIONED AT (20,MAXSP) WHERE THE FIRST INDEX IS A NATIONAL FOREST.
   !     NONE OF THE SPECIES IN THIS VARIANT HAVE NATURAL REGEN.
 
-  OCURNF(1:20,1:MAXSP_NATIVE) = reshape([real :: &
+  OCURNF(1:20,1:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20),&
        &spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20),&
        &spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20),&
        &spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20),&
        &spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20),&
        &spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20), spread(0.0,1,20),&
-       &spread(0.0,1,20), spread(0.0,1,20)], shape(OCURNF(1:20,1:MAXSP_NATIVE)))
+       &spread(0.0,1,20), spread(0.0,1,20)], shape(OCURNF(1:20,1:MAXSP_TABLE)))
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'WP ',   'WL ',   'DF ',   'SF ',   'RC ',&
        &'GF ',   'LP ',   'ES ',   'AF ',   'PP ',&
        &'WH ',   'MH ',   'PY ',   'WB ',   'NF ',&
@@ -182,7 +184,7 @@ subroutine BLKDAT_EC
   !  DATA FOR VINE MAPLE. HOWEVER, IN THIS VARIANT, FIA CODE 321 IS BEING
   !  ASSOCIATED WITH VINE MAPLE IN THE SPECIES TRANSLATOR.
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'119',   '073',   '202',   '011',   '242',&
        &'017',   '108',   '093',   '019',   '122',&
        &'263',   '264',   '231',   '101',   '022',&
@@ -191,7 +193,7 @@ subroutine BLKDAT_EC
        &'746',   '747',   '815',   '760',   '920',&
        &'299',   '998']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'PIMO3 ','LAOC  ','PSME  ','ABAM  ','THPL  ',&
        &'ABGR  ','PICO  ','PIEN  ','ABLA  ','PIPO  ',&
        &'TSHE  ','TSME  ','TABR2 ','PIAL  ','ABPR  ',&
@@ -204,7 +206,7 @@ subroutine BLKDAT_EC
        &470,510,520,530,540,550,570,610,620,640,&
        &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: &
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: &
        &'WP1','WL1','DF1','SF1','RC1','GF1','LP1','ES1','AF1','PP1',&
        &'WH1','MH1','PY1','WB1','NF1','WF1','LL1','YC1','WJ1','BM1',&
        &'VN1','RA1','PB1','GC1','DG1','AS1','CW1','WO1','PL1','WI1',&
@@ -216,14 +218,14 @@ subroutine BLKDAT_EC
        &'WP3','WL3','DF3','SF3','RC3','GF3','LP3','ES3','AF3','PP3',&
        &'WH3','MH3','PY3','WB3','NF3','WF3','LL3','YC3','WJ3','BM3',&
        &'VN3','RA3','PB3','GC3','DG3','AS3','CW3','WO3','PL3','WI3',&
-       &'OS3','OH3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'OS3','OH3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !   COMMON STATEMENT FOR COEFFS VARIABLES
 
   !   HT1 AND HT2 ARE HEIGHT DUBBING COEFFICIENTS FOR TREES 5.0" DBH
   !   AND LARGER FOR SPECIES USING EQUATIONS FROM WC.
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &5.035,    4.961,   4.920,   5.032,   4.896,&
        &5.032,    4.854,   4.948,   4.834,   4.884,&
        &5.298,   3.9715,   5.188,   5.188,   5.327,&
@@ -232,7 +234,7 @@ subroutine BLKDAT_EC
        &5.152,    5.152,   5.152,   5.152,   5.152,&
        &3.9715,    5.152]
 
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-10.674,   -8.247,  -9.003, -10.482,  -8.391,&
        &-10.482,   -8.296,  -9.041,  -9.042,  -9.741,&
        &-13.240,  -6.7145, -13.801, -13.801, -15.450,&
@@ -241,7 +243,7 @@ subroutine BLKDAT_EC
        &-13.576,  -13.576, -13.576, -13.576, -13.576,&
        &-6.7145,  -13.576]
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.5086,   0.3340,  0.3420,  0.4320,  0.5500,&
        &0.3890,   0.3060,  0.3970,  0.4690,  0.3660,&
        &0.4104,   0.3220,  0.4842,  0.4842,  0.4275,&
@@ -256,7 +258,7 @@ subroutine BLKDAT_EC
   !   LESS THAN 5.0" DBH FOR SPECIES USING EQUATIONS FROM WC.
   !   DIMENSIONED AT (MAXSP,9)
 
-  HTT1(1:MAXSP_NATIVE,:) = reshape([real :: &
+  HTT1(1:MAXSP_TABLE,:) = reshape([real :: &
 
        !   HTT1(ISPC,1) IS USED TO STORE THE CONSTANT COEFFICIENT.
 
@@ -295,7 +297,7 @@ subroutine BLKDAT_EC
 
        !   HTT1(ISPC,6) THRU HTT1(ISPC,9) ARE NOT USED. SET TO 0.0
 
-       &spread(0.0,1,128)], shape(HTT1(1:MAXSP_NATIVE,:)))
+       &spread(0.0,1,128)], shape(HTT1(1:MAXSP_TABLE,:)))
 
   REGNBK = 2.999
 

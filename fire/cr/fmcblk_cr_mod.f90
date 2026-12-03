@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; fire/cr/fmcblk.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: FMCBLK_CR
@@ -35,7 +36,7 @@ contains
     !       9=HARD MAPLE/OAK/HICKORY/BEECH
     !      10=WOODLAND JUNIPER/OAK/MESQUITE
 
-    BIOGRP(1:MAXSP_NATIVE) = [integer :: &
+    BIOGRP(1:MAXSP_TABLE) = [integer :: &
          &3,  3,  2,  3,  3,  3,  1,  1,  4,  4,&
          &4,  4,  4,  4,  4, 10,  5,  5,  5,  6,&
          &6,  6, 10, 10, 10, 10, 10,  6, 10, 10,&

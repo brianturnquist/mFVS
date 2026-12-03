@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/findag_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FINDAG_UT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_UT
   implicit none
   private
   public :: FINDAG_UT
@@ -63,12 +64,12 @@ contains
 
     !  DATA STATEMENTS
 
-    data AGMAX(1:MAXSP_NATIVE)/&
+    data AGMAX(1:MAXSP_TABLE)/&
          &0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,&
          &0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,  50.,&
          &100.,   0.,   0.,   0./
 
-    data HTMAX(1:MAXSP_NATIVE)/&
+    data HTMAX(1:MAXSP_TABLE)/&
          &0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,&
          &0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,  20.,&
          &100.,   0.,   0.,   0./

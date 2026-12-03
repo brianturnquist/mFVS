@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_LS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_LS
   implicit none
   private
   public :: SITSET_LS
@@ -45,7 +46,7 @@ contains
 
     !  LOAD SDI MAXIMUM VALUES
 
-    data SDICON(1:MAXSP_NATIVE) /&
+    data SDICON(1:MAXSP_TABLE) /&
          &356., 408., 505., 505., 529., 412., 412., 655., 500., 387.,&
          &771., 510., 354., 354., 423., 414., 648., 590., 421., 384.,&
          &282., 227., 282., 369., 526., 371., 371., 364., 408., 361.,&
@@ -53,7 +54,7 @@ contains
          &562., 384., 466., 283., 283., 283., 304., 343., 257., 344.,&
          &243., 243., 375., 243., 420., 257., 463., 422., 430., 499.,&
          &463., 463., 463., 447., 447., 447., 492., 338./
-    data ((SICOEF1(I,J),I = 1,MAXSP_NATIVE),J = 1,MAXSP_NATIVE)/&
+    data ((SICOEF1(I,J),I = 1,MAXSP_TABLE),J = 1,MAXSP_TABLE)/&
          &2*.000,2*-.083,35*.000,3*-4.661,-11.774,25*.000,&
          &2*.000,2*-.083,35*.000,3*-4.661,-11.774,25*.000,&
          &2*.081,2*.0,3.926,2*14.453,11*.0,2*13.601,19*.0,3*-20.194,26*.0,&
@@ -151,7 +152,7 @@ contains
          &68*.0,&
          &68*.0,&
          &68*.0/
-    data ((SICOEF2(I,J),I = 1,MAXSP_NATIVE),J = 1,MAXSP_NATIVE)/&
+    data ((SICOEF2(I,J),I = 1,MAXSP_TABLE),J = 1,MAXSP_TABLE)/&
          &2*.0,2*1.028,35*.0,3*1.063,1.308,25*.0,&
          &2*.0,2*1.028,35*.0,3*1.063,1.308,25*.0,&
          &2*.973,2*.0,.959,2*.792,11*.0,2*.761,19*.0,3*1.247,26*.00,&

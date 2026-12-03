@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: SITSET_CA
@@ -54,7 +55,7 @@ contains
     ! 31=BO 32=VO 33=IO 34=BM 35=BU 36=RA 37=MA 38=GC 39=DG 40=FL
     ! 41=WN 42=TO 43=SY 44=AS 45=CW 46=WI 47=CN 48=CL 49=OH,50=RW
 
-    data R5SDI(1:MAXSP_NATIVE) /&
+    data R5SDI(1:MAXSP_TABLE) /&
          &592., 576., 762., 800.,1000.,1000., 570., 682., 687., 621.,&
          &679., 679., 365., 409., 365., 561., 272., 365., 365., 214.,&
          &272., 412., 1052., 576., 365., 667., 667., 214., 214., 440.,&
@@ -63,7 +64,7 @@ contains
 
     !  IF THESE ADJUSTMENT FACTORS CHANGE, ALSO CHANGE THEM IN DUNN.
 
-    data R5ADJ(1:MAXSP_NATIVE)/&
+    data R5ADJ(1:MAXSP_TABLE)/&
          &0.90, 0.76, 0.90, 1.00, 1.00, 1.00, 1.00, 0.90, 0.90, 0.90,&
          &0.90, 0.90, 0.90, 0.90, 1.00, 1.00, 0.90, 1.00, 0.90, 0.90,&
          &0.76, 0.76, 1.00, 0.76, 0.90, 0.57, 0.57, 0.57, 0.57, 0.57,&
@@ -73,7 +74,7 @@ contains
     ! THE ADJUSTMENT FACTORS IN R6ADJ ARE RELATIVE TO HANN-SCRIVANI
     ! DF SITE INDEX.
 
-    data R6ADJ(1:MAXSP_NATIVE)/&
+    data R6ADJ(1:MAXSP_TABLE)/&
          &0.90, 0.70, 0.80, 1.00, 1.00, 1.00, 1.00, 0.95, 0.90, 0.90,&
          &0.90, 0.90, 0.90, 0.90, 0.94, 1.00, 0.94, 0.94, 0.90, 0.90,&
          &0.76, 0.76, 1.00, 0.40, 0.76, 0.28, 0.42, 0.34, 0.28, 0.40,&

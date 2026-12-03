@@ -8,6 +8,7 @@
 ! dispatcher. The bodies are unchanged. CRNMD keeps its name;
 ! canada/bc/crown.f90 keeps the legacy external wrapper.
 module CROWN_BC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
   public :: CROWN_BC, CRCONS_BC, CRNMD
@@ -70,21 +71,21 @@ contains
        character (LEN = 4)  :: ZONE ! BEC zone
        !  NATIVE COEFFICIENT TABLE: COMPONENTS HAVE THE VARIANT'S OWN SPECIES
        !  EXTENT (SP05), NOT THE SPECIES STORAGE SIZE.
-       integer            :: SEQ(MAXSP_NATIVE) ! species list
-       integer            :: OBSERV(MAXSP_NATIVE) ! observations
-       real               :: CON(MAXSP_NATIVE) ! INTERCEPT
-       real               :: HTDBH(MAXSP_NATIVE) ! HT/DBH
-       real               :: HT(MAXSP_NATIVE) ! HT (M)
-       real               :: DBH2(MAXSP_NATIVE) ! DBH**2 (CM**2)
-       real               :: BAL(MAXSP_NATIVE) ! BAL (M**2/HA)
-       real               :: LNCCF(MAXSP_NATIVE) ! LN(CCF)
-       real               :: EL(MAXSP_NATIVE) ! ELEVATION (HECTAMETRES)
-       real               :: EL2(MAXSP_NATIVE) ! ELEVATION**2 (HM**2)
-       real               :: SLP(MAXSP_NATIVE) ! SLOPE (0-1)
-       real               :: SLP2(MAXSP_NATIVE) ! SLOPE**2
-       real               :: SASP(MAXSP_NATIVE) ! SIN-ASPECT: SLP*SIN(ASP)
-       real               :: CASP(MAXSP_NATIVE) ! COS-ASPECT: SLP*COS(ASP)
-       real               :: SEE(MAXSP_NATIVE) ! STD ERR EST
+       integer            :: SEQ(MAXSP_TABLE) ! species list
+       integer            :: OBSERV(MAXSP_TABLE) ! observations
+       real               :: CON(MAXSP_TABLE) ! INTERCEPT
+       real               :: HTDBH(MAXSP_TABLE) ! HT/DBH
+       real               :: HT(MAXSP_TABLE) ! HT (M)
+       real               :: DBH2(MAXSP_TABLE) ! DBH**2 (CM**2)
+       real               :: BAL(MAXSP_TABLE) ! BAL (M**2/HA)
+       real               :: LNCCF(MAXSP_TABLE) ! LN(CCF)
+       real               :: EL(MAXSP_TABLE) ! ELEVATION (HECTAMETRES)
+       real               :: EL2(MAXSP_TABLE) ! ELEVATION**2 (HM**2)
+       real               :: SLP(MAXSP_TABLE) ! SLOPE (0-1)
+       real               :: SLP2(MAXSP_TABLE) ! SLOPE**2
+       real               :: SASP(MAXSP_TABLE) ! SIN-ASPECT: SLP*SIN(ASP)
+       real               :: CASP(MAXSP_TABLE) ! COS-ASPECT: SLP*COS(ASP)
+       real               :: SEE(MAXSP_TABLE) ! STD ERR EST
     end TYPE
 
     logical :: DEBUG
@@ -108,7 +109,7 @@ contains
     real    :: PCR,DCR,XCR !,CRLN,CRMAX
 
     !     THESE USE NI-OTHER (11) FOR 12,13,15, AND NI-FD (3) FOR 14
-    data PARM(1:MAXSP_NATIVE,:)/&
+    data PARM(1:MAXSP_TABLE,:)/&
          &0.0,-0.00204,0.0,-0.00183,3*0.0,-0.00203,-0.00190,-0.002165,&
          &-0.00264,&
          &2*-0.00264,0.0,-0.00264,&
@@ -161,7 +162,7 @@ contains
          &7*2,3,2,4,4,5,6,3*7,8,8,4,1,10,9,10,1,11,4*1,2,& !OC=FD
          &12*1,4*2,3,3,4,3*1,5,1,6,5*1/ !OH
 
-    data CRHAB(:,1:MAXSP_NATIVE)/&
+    data CRHAB(:,1:MAXSP_TABLE)/&
          &0.8884, 0.7309, 0.9347, 0.9888, 0.9945, 1.1126, 1.0263, 7*0.0,&
          &0.06533, 0.03441, 0.2307, 0.1661, -0.1253, -0.05018, 0.11005,&
          &0.08113, 0.1782, 0.03919, 0.2107, 3*0.0,&

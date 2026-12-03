@@ -3,6 +3,8 @@
 !================================================!
 ! NC $Id$
 subroutine BLKDAT_NC
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NC, &
+       &NSPSPE_TABLE => NSPSPE_NC, MXFRCDS_TABLE => MXFRCDS_NC
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -47,18 +49,18 @@ subroutine BLKDAT_NC
 
   !     DATA STATEMENT FOR ESCOMN
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 1., 1., 1., .5, 1., .5, .5, 1., .5, 1., 1., 1.]
+  XMIN(1:MAXSP_TABLE) = [real :: 1., 1., 1., .5, 1., .5, .5, 1., .5, 1., 1., 1.]
 
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
-  ISPSPE = [integer :: 5,7,8,12]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 5,7,8,12]
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 27., 31., 25., 25., 26., 24., 28., 20.,&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 27., 31., 25., 25., 26., 24., 28., 20.,&
        &20., 18., 26., 25.]
-  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 103,104,105,106,621,110,113,114,116,117,&
        &118,109,111,112,412,402,108,102,115,  0]
-  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+  IFORST(1:MXFRCDS_TABLE) = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
        &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
@@ -116,15 +118,15 @@ subroutine BLKDAT_NC
   !    11 = OTHER HARDWOOD (OH)
   !    12 = REDWOOD (RW)                   SEQUIOA SEMPERVIRENS
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'OS ',   'SP ',   'DF ',   'WF ',   'MA ',   'IC ',   'BO ',&
        &'TO ',   'RF ',   'PP ',   'OH ',   'RW ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'299',   '117',   '202',   '015',   '361',   '081',   '818',&
        &'631',   '020',   '122',   '998',   '211']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'2TN   ','PILA  ','PSME  ','ABCO  ','ARME  ','CADE27','QUKE  ',&
        &'LIDE3 ','ABMA  ','PIPO  ','2TB   ','SESE3 ']
 
@@ -132,21 +134,21 @@ subroutine BLKDAT_NC
        &470,510,520,530,540,550,570,610,620,640,&
        &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'OS1','SP1','DF1','WF1','MA1','IC1','BO1','TO1','RF1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'OS1','SP1','DF1','WF1','MA1','IC1','BO1','TO1','RF1',&
        &'PP1','OH1','RW1',&
        &'OS2','SP2','DF2','WF2','MA2','IC2','BO2','TO2','RF2',&
        &'PP2','OH2','RW2',&
        &'OS3','SP3','DF3','WF3','MA3','IC3','BO3','TO3','RF3',&
-       &'PP3','OH3','RW3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'PP3','OH3','RW3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !   COMMON STATEMENT FOR COEFFS VARIABLES
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &4.78737,4.74961,4.78737,&
        &4.80268,4.73881,4.89619,&
        &4.80420,4.66181,4.83642,&
        &4.23251,4.66181,5.3401]
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-7.31698,-7.19103,-7.31698,-8.40657,-9.44913,&
        &-12.55873,-9.92422,-8.33117,-7.04795,-8.31711,&
        &-8.33117,-15.9354]
@@ -154,7 +156,7 @@ subroutine BLKDAT_NC
   !  RESIDUAL ERROR ESTIMATES MULTIPLIED BY 0.75 TO APPROXIMATE
   !  CORRECTION FOR MEASUREMENT ERROR:  6/11/91 WRW.
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        !    & 0.4400 , 0.3617 , 0.4400 , 0.4400 , 0.4408 , 0.4684,
        !    & 0.4721 , 0.4744 , 0.4182 , 0.2606 , 0.4744 /
        &0.3300,  0.2713,  0.3300,  0.3300,  0.3306,  0.3513,&

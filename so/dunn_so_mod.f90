@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/dunn_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUNN_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: DUNN_SO
@@ -39,12 +40,12 @@ contains
     ! Variables
     real    :: ADJFAC(MAXSP),DUNN50(8),DUNN99(8),SS,DU50,DU99
     integer :: I99(MAXSP),IST,ISPC
-    data ADJFAC(1:MAXSP_NATIVE)/&
+    data ADJFAC(1:MAXSP_TABLE)/&
          &0.90, 0.90, 1.00, 1.00, 0.90, 0.76, 0.82, 1.00, 1.00, 1.00,&
          &0.57, 1.00, 1.00, 1.00, 1.00, 0.90, 1.00, 1.00, 0.90, 0.76,&
          &1.00, 0.57, 0.57, 0.57, 0.57, 1.00, 0.76, 0.57, 1.00, 1.00,&
          &1.00, 1.00, 0.57/
-    data I99(1:MAXSP_NATIVE)/&
+    data I99(1:MAXSP_TABLE)/&
          &0,    1,    0,    0,    1,    0,    0,    1,    0,    1,&
          &1,    0,    1,    0,    1,    1,    0,    1,    0,    1,&
          &1,    1,    1,    2,    1,    1,    0,    1,    1,    1,&

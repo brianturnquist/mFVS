@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/bfvol_mod.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BFVOL_BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: BFVOL_BM
@@ -80,12 +81,12 @@ contains
     !   9=AF, 10=PP, 11=WB, 12=LM, 13=PY, 14=YC, 15=AS, 16=CW,
     !  17=OS, 18=OH
 
-    data D2HBRK(1:MAXSP_NATIVE)/&
+    data D2HBRK(1:MAXSP_TABLE)/&
          &16917.1,  19231.8,  15763.5,  10016.7,  14883.9,  14883.9,&
          &4567.8,   6024.9,  19425.9,  14034.0,  14883.9,  14883.9,&
          &14883.9,  14883.9,  14883.9,  14883.9,  14034.0,  14883.9/
 
-    data COFBVS(1:MAXSP_NATIVE)/&
+    data COFBVS(1:MAXSP_TABLE)/&
          &0.01031, 0.008423, 0.008423, 0.009523, 0.009523, 0.009523,&
          &0.01031, 0.009523, 0.009523, 0.008423, 0.009523, 0.009523,&
          &0.009523, 0.009523, 0.009523, 0.009523, 0.008423, 0.009523/

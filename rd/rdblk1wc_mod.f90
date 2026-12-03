@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1wc.f90 keeps
 ! the legacy external procedure.
 module RDBLK1WC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC
   implicit none
   private
   public :: RDBLK1_WC
@@ -110,7 +111,7 @@ contains
     !  40  NH    38 = ---
     !  40  NH    39 = OTHER (OT)
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 16,     13,      4,      9,     15,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 16,     13,      4,      9,     15,&
          &40,     39,     34,     14,      8,&
          &7,     31,     12,      1,     10,&
          &3,     35,      6,      5,     11,&

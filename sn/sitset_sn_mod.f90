@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_SN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SN
   implicit none
   private
   public :: SITSET_SN
@@ -59,7 +60,7 @@ contains
 
     !  LOAD SDI MAXIMUM VALUES
 
-    data SDICON(1:MAXSP_NATIVE) /&
+    data SDICON(1:MAXSP_TABLE) /&
          &655., 354., 412., 499., 490., 385., 490., 332., 398., 398.,&
          &310., 529., 480., 499., 692., 623., 518., 371., 344., 421.,&
          &590., 371., 371., 400., 350., 375., 276., 492., 420., 422.,&
@@ -92,7 +93,7 @@ contains
 
     !  THIS ARRAY CONTAINS A MAP TO ESTIMATE INDIVIDUAL SITE INDICIES.
 
-    data MAPSI(1:MAXSP_NATIVE)/&
+    data MAPSI(1:MAXSP_TABLE)/&
          &5,   5,   5,   5,   1,   1,   5,   4,   9,   8,&
          &1,   4,   4,   5,   3,   3,   1,   9,   9,   9,&
          &9,   9,   9,   9,   9,   9,   9,   9,   9,   9,&
@@ -116,7 +117,7 @@ contains
     !  MODIFIED FOR USE IN HEIGHT GROWTH SITE INDEX SCALING.
     !  THIS PROCESS IS ESPECIALLY IMPORTANT FOR THE SHORTER TREE SPECIES.
 
-    data SIMIN(1:MAXSP_NATIVE)/&
+    data SIMIN(1:MAXSP_TABLE)/&
          &15,   15,   15,   35,   35,   35,   45,   45,   35,   25,&
          &35,   40,   40,   35,   30,   30,   35,   35,   35,   35,&
          &30,   35,   25,   35,   35,   15,   25,   30,   15,   15,&
@@ -127,7 +128,7 @@ contains
          &35,   35,   30,   25,   25,   15,   25,   25,   30,   25,&
          &15,   15,   35,   35,   35,   35,   35,   15,   15,   15/
 
-    data SIMAX(1:MAXSP_NATIVE)/&
+    data SIMAX(1:MAXSP_TABLE)/&
          &100,   70,   80,  100,  105,  105,   90,  125,   70,   95,&
          &105,  135,  125,   95,  120,  120,   90,   70,   70,   85,&
          &105,  100,   90,   85,   70,   40,   85,   90,   90,   40,&

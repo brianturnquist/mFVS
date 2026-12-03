@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/bratio_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BRATIO_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: BRATIO_SO
@@ -33,13 +34,13 @@ contains
     integer :: IS
     real    :: RDANUW
 
-    data BRDAT(1:MAXSP_NATIVE) /&
+    data BRDAT(1:MAXSP_TABLE) /&
          &.964, .851, .867, .915, .934, .950, .969, .956, .000, .890,&
          &.000, .915, .937, .903, .000, .969, .851, .950, .000, .000,&
          &.000, .000, .000, .950, .000, .000, .000, .000, .000, .000,&
          &.000, .867, .000/
 
-    data BARKB(:,1:MAXSP_NATIVE)/&
+    data BARKB(:,1:MAXSP_TABLE)/&
          &0.000000,  0.000000,  0.000000,&
          &0.000000,  0.000000,  0.000000,&
          &0.000000,  0.000000,  0.000000,&

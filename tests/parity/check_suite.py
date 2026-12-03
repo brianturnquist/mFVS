@@ -338,7 +338,7 @@ def main() -> int:
     parser.add_argument("--with-new-decks", action="store_true",
                         help="Run the working tree's tests/FVSxx decks on the references too "
                              "(for decks that the reference commits do not have yet)")
-    parser.add_argument("--poison-storage", nargs="*", metavar="SIZE", choices=sorted(poison_storage.STORAGE),
+    parser.add_argument("--poison-storage", nargs="*", metavar="SIZE", choices=sorted(poison_storage.POISONABLE_STORAGE),
                         help="Raise working-tree storage sizes and poison inactive COMMON slots (SP03); "
                              "name sizes to raise only those (e.g. MAXSP for SP05), none for all; "
                              "see poison_storage.py")
@@ -392,7 +392,7 @@ def main() -> int:
                                else poison)}
             if poison:
                 targets = sorted({program_target(args.program, v)[1][3:5] for v in args.variants})
-                skipped = poison_storage.apply(tree, targets, {s: poison_storage.STORAGE[s] for s in poison})
+                skipped = poison_storage.apply(tree, targets, {s: poison_storage.POISONABLE_STORAGE[s] for s in poison})
                 print(f"  poisoned storage in {len(targets)} variants; not poisoned: "
                       f"{sum(len(s) for s in skipped.values())} logical or derived-extent arrays", flush=True)
         pending = []

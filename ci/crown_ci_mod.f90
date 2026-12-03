@@ -7,6 +7,7 @@
 ! dispatch/crown_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_CI_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI
   implicit none
   private
   public :: CROWN_CI, CRCONS_CI
@@ -505,7 +506,7 @@ contains
 
     ! LOAD WEIBULL 'A' PARAMETER BY SPECIES
 
-    data WEIBA(1:MAXSP_NATIVE)/&
+    data WEIBA(1:MAXSP_TABLE)/&
          &2.,        0.,       1.,       1.,       0.,&
          &1.,        0.,       1.,       1.,       0.,&
          &1.,        1.,       0.,       0.,       0.,&
@@ -513,7 +514,7 @@ contains
 
     ! LOAD WEIBULL 'B' PARAMETER EQUATION CONSTANT COEFFICIENT
 
-    data WEIBB0(1:MAXSP_NATIVE)/&
+    data WEIBB0(1:MAXSP_TABLE)/&
          &-2.12713,   0.07609, -1.19297, -1.19297,  0.06593,&
          &-1.38636,   0.07609, -0.91567, -0.91567,  0.24916,&
          &-0.82631,  -0.82631, -0.08414,      0.0, -0.23830,&
@@ -521,7 +522,7 @@ contains
 
     ! LOAD WEIBULL 'B' PARAMETER EQUATION SLOPE COEFFICIENT
 
-    data WEIBB1(1:MAXSP_NATIVE)/&
+    data WEIBB1(1:MAXSP_TABLE)/&
          &1.10526,   1.10184,  1.12928,  1.12928,  1.09624,&
          &1.16801,   1.10184,  1.06469,  1.06469,  1.04831,&
          &1.06217,   1.06217,  1.14765,      0.0,  1.18016,&
@@ -529,7 +530,7 @@ contains
 
     ! LOAD WEIBULL 'C' PARAMETER EQUATION CONSTANT COEFFICIENT
 
-    data WEIBC0(1:MAXSP_NATIVE)/&
+    data WEIBC0(1:MAXSP_TABLE)/&
          &2.77,      3.01,     3.42,     3.42,     3.71,&
          &3.02,      3.01,     3.50,     3.50,     4.36,&
          &3.31429,   3.31429,  2.77500,      0.0,     3.04,&
@@ -541,7 +542,7 @@ contains
 
     ! LOAD CR=F(SDI) EQUATION CONSTANT COEFFICIENT
 
-    data C0(1:MAXSP_NATIVE)/&
+    data C0(1:MAXSP_TABLE)/&
          &7.16846,   5.50719,  5.52653,  5.52653,  6.61291,&
          &6.17373,   5.50719,  6.77400,  6.12779,  6.41166,&
          &6.19911,   6.19911,  4.01678,      0.0,  4.62512,&
@@ -549,7 +550,7 @@ contains
 
     ! LOAD CR=F(SDI) EQUATION SLOPE COEFFICIENT
 
-    data C1(1:MAXSP_NATIVE)/&
+    data C1(1:MAXSP_TABLE)/&
          &-0.02375,  -0.01833,      0.0,      0.0, -0.02182,&
          &-0.01795,  -0.01833,      0.0, -0.01269, -0.02041,&
          &-0.02216,  -0.02216, -0.01516,      0.0, -0.01604,&

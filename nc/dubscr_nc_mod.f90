@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUBSCR_NC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NC
   implicit none
   private
   public :: DUBSCR_NC
@@ -38,52 +39,52 @@ contains
          &BCR8(MAXSP),BCR9(MAXSP),BCR10(MAXSP)
     real    :: RDANUW,PRD,QMDPLT,HDR
 
-    data BCR0(1:MAXSP_NATIVE)/&
+    data BCR0(1:MAXSP_TABLE)/&
          &-1.669490, -1.669490,  -.426688,  -.426688,  -.426688,&
          &-0.426688, -1.669490,  -.426688,  -.426688, -1.669490,&
          &-2.19723,   0.00000/
 
-    data BCR1(1:MAXSP_NATIVE)/&
+    data BCR1(1:MAXSP_TABLE)/&
          &-.209765,  -.209765,  -.093105,  -.093105,  -.093105,&
          &-.093105,  -.209765,  -.093105,  -.093105,  -.209765,&
          &.000000,    0.00000/
 
-    data BCR2(1:MAXSP_NATIVE)/&
+    data BCR2(1:MAXSP_TABLE)/&
          &.000000,   .000000,   .022409,   .022409,   .022409,&
          &.022409,   .000000,   .022409,   .022409,   .000000,&
          &.000000,   0.00000/
 
-    data BCR3(1:MAXSP_NATIVE)/&
+    data BCR3(1:MAXSP_TABLE)/&
          &.003359,   .003359,   .002633,   .002633,   .002633,&
          &.002633,   .003359,   .002633,   .002633,   .003359,&
          &.000000,   0.00000/
 
-    data BCR5(1:MAXSP_NATIVE)/&
+    data BCR5(1:MAXSP_TABLE)/&
          &.011032,   .011032,   .000000,   .000000,   .000000,&
          &.000000,   .011032,   .000000,   .000000,   .011032,&
          &.000000,   0.00000/
 
-    data BCR6(1:MAXSP_NATIVE)/&
+    data BCR6(1:MAXSP_TABLE)/&
          &.000000,   .000000,  -.045532,  -.045532,  -.045532,&
          &-.045532,   .000000,  -.045532,  -.045532,   .000000,&
          &.000000,   0.00000/
 
-    data BCR8(1:MAXSP_NATIVE)/&
+    data BCR8(1:MAXSP_TABLE)/&
          &.017727,   .017727,   .000000,   .000000,   .000000,&
          &.000000,   .017727,   .000000,   .000000,   .017727,&
          &.000000,   0.00000/
 
-    data BCR9(1:MAXSP_NATIVE)/&
+    data BCR9(1:MAXSP_TABLE)/&
          &-.000053,  -.000053,   .000022,   .000022,   .000022,&
          &.000022,  -.000053,   .000022,   .000022,  -.000053,&
          &.000000,   0.00000/
 
-    data BCR10(1:MAXSP_NATIVE)/&
+    data BCR10(1:MAXSP_TABLE)/&
          &.014098,   .014098,  -.013115,  -.013115,  -.013115,&
          &-.013115,   .014098,  -.013115,  -.013115,   .014098,&
          &.000000,   0.00000/
 
-    data CRSD(1:MAXSP_NATIVE)/&
+    data CRSD(1:MAXSP_TABLE)/&
          &.5000,.5000,.6957,.6957, .6957, .9310,&
          &.6124,.6957,.6957,.4942, 0.200, .1500/
 

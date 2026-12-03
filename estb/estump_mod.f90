@@ -13,7 +13,7 @@ module ESTUMP_MOD
 contains
 
   subroutine ESTUMP (JSSP,DBH,PREM,JPLOT,ISHAG)
-    use VARCFG_MOD, only: CFG_MAXTRE
+    use VARCFG_MOD, only: CFG_MAXTRE, CFG_NSPSPE
     use ESSPRT_MOD, only: ESASID
     implicit none
 
@@ -40,7 +40,7 @@ contains
 
     !  DETERMINE IF THIS IS A SPROUTING SPECIES
 
-    do I = 1,NSPSPE
+    do I = 1,CFG_NSPSPE
        if (JSSP.eq.ISPSPE(I)) go to 11
        10 continue
     end do

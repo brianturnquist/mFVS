@@ -10,6 +10,7 @@
 ! lists the group codes. SP07 turned the original DATA statement into this
 ! assignment of the same values; keep the native species order.
 module FMBIOGRP_KT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_KT
   implicit none
   private
   public :: FMBIOGRP_KT
@@ -23,7 +24,7 @@ contains
     include 'PRGPRM.f90'
     include 'FMPROP.f90'
 
-    BIOGRP(1:MAXSP_NATIVE) = [integer :: &
+    BIOGRP(1:MAXSP_TABLE) = [integer :: &
          &4, 1, 2, 3, 3,&
          &1, 4, 5, 3, 4,& ! 10
          &3]

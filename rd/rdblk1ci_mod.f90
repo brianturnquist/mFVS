@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1ci.f90 keeps
 ! the legacy external procedure.
 module RDBLK1CI_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI
   implicit none
   private
   public :: RDBLK1_CI
@@ -101,7 +102,7 @@ contains
     !.... The following IRTSPC is for the CI 19 species variant.
     !....              1   2   3   4   5   6   7   8   9   10  11  12  -- FVS index
     !....              WP  WL  DF  GF  WH  RC  LP  ES  AF  PP  WB  PY  -- FVS species
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 22, 38,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 22, 38,&
          !....              13  14  15  16  17  18  19                      -- FVS index
          !....              AS  WJ  MC  LM  CW  OS  OH                      -- FVS species
          &19, 26, 40, 23, 24, 17, 18]

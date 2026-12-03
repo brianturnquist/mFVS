@@ -7,6 +7,7 @@
 ! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCBA_CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: FMCBA_CR, SNGCOE_CR
@@ -91,7 +92,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'ESTABLISHED' STANDS WITH 60% COVER
 
     !                  herbs, shrubs
-    data FULIVE(:,1:MAXSP_NATIVE) /&
+    data FULIVE(:,1:MAXSP_TABLE) /&
          &0.15,  0.20,& !  1 subalpine fir
          &0.15,  0.20,& !  2 corkbark fir - use subalpine fir
          &0.20,  0.20,& !  3 Douglas-fir
@@ -135,7 +136,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'INTIALIZING STANDS WITH 10% COVER
 
     !                  herbs, shrubs
-    data FULIVI(:,1:MAXSP_NATIVE) /&
+    data FULIVI(:,1:MAXSP_TABLE) /&
          &0.30,  2.00,& !  1 subalpine fir
          &0.30,  2.00,& !  2 corkbark fir - use subalpine fir
          &0.40,  2.00,& !  3 Douglas-fir
@@ -180,7 +181,7 @@ contains
     !     THIS CAN BE MODIFIED BY THE *FUELINIT** KEYWORD
 
     !                  <.25 to1  1-3  3-6  6-12  12-20 20-35 35-50 >50  Lit  Duf
-    data FUINIE(:,1:MAXSP_NATIVE) /&
+    data FUINIE(:,1:MAXSP_TABLE) /&
          &1.1, 1.1, 2.2, 10.0,10.0, 0.0, 0.0,0.0,0.0,0.6,30.0,& !  1 subalpine fir
          &1.1, 1.1, 2.2, 10.0,10.0, 0.0, 0.0,0.0,0.0,0.6,30.0,& !  2 corkbark fir - use subalpine fir
          &0.9, 0.9, 1.6,  3.5, 3.5, 0.0, 0.0,0.0,0.0,0.6,10.0,& !  3 Douglas-fir
@@ -225,7 +226,7 @@ contains
     !     THIS CAN BE MODIFIED BY THE *FUELINIT** KEYWORD
 
     !                  <.25 to1  1-3  3-6  6-12  12-20 20-35 35-50 >50  Lit  Duf
-    data FUINII(:,1:MAXSP_NATIVE) /&
+    data FUINII(:,1:MAXSP_TABLE) /&
          &0.7, 0.7, 1.6,  4.0, 4.0, 0.0, 0.0,0.0,0.0,0.3,12.0,& !  1 subalpine fir
          &0.7, 0.7, 1.6,  4.0, 4.0, 0.0, 0.0,0.0,0.0,0.3,12.0,& !  1 corkbark fir - use subalpine fir
          &0.5, 0.5, 1.0,  1.4, 1.4, 0.0, 0.0,0.0,0.0,0.3, 5.0,& !  3 Douglas-fir

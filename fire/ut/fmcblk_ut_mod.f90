@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; fire/ut/fmcblk.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_UT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_UT
   implicit none
   private
   public :: FMCBLK_UT
@@ -51,7 +52,7 @@ contains
     ! BI USES BM (BIGLEAF MAPLE) EQUATIONS FROM SO
     ! OS USES OT (OTHER SP.) EQUATIONS FROM UT
 
-    BIOGRP(1:MAXSP_NATIVE) = [integer :: &
+    BIOGRP(1:MAXSP_TABLE) = [integer :: &
          &4, 4, 2, 3, 5, 6, 4, 5, 3, 4,&
          &4,10,10, 4,10,10, 4, 6, 6,10,&
          &7, 6, 4,10]

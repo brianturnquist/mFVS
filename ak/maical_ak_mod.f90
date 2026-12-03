@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/maical_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MAICAL_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: MAICAL_AK
@@ -68,7 +69,7 @@ contains
     !  (ISPNUM CONTAINS THE FIA CODE FOR THE PROXY EQUATION FOR THE CALL TO
     !   SUBROUTINE **ADJMAI**)
 
-    data ISPNUM(1:MAXSP_NATIVE)/ 011, 019, 042, 071, 094, 094, 095, 098, 108, 242, &
+    data ISPNUM(1:MAXSP_TABLE)/ 011, 019, 042, 071, 094, 094, 095, 098, 108, 242, &
          & 263, 264, 298, 350, 351, 375, 376, 741, 746, 747, &
          & 920, 928, 998/
 

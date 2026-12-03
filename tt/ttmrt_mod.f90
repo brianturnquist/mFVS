@@ -6,6 +6,7 @@
 ! so the compiler checks their arguments; tt/ttmrt.f90 keeps the legacy
 ! external procedure.
 module TTMRT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: TTMRT
@@ -56,7 +57,7 @@ contains
     ! MC USES MC (CURL-LEAF MTN-MAHOGANY) EQUATIONS FROM SO
     ! OS USES OT (OTHER SP.) EQUATIONS FROM TT
 
-    data VARADJ(1:MAXSP_NATIVE)/&
+    data VARADJ(1:MAXSP_TABLE)/&
          &0.80, 0.70, 0.55, 0.70, 0.50, 1.00, 0.90, 0.50, 0.60, 0.85,&
          &0.70, 0.70, 0.70, 1.00, 0.90, 1.10, 0.75, 0.90/
 

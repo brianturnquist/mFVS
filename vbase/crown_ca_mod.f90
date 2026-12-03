@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/crown_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module CROWN_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: CROWN_CA, CRCONS_CA
@@ -65,7 +66,7 @@ contains
 
     data MYACTS/81/
 
-    data IMAP(1:MAXSP_NATIVE)/  6,  6,  6,  4,  9,  9,  3, 12, 12, 13,&
+    data IMAP(1:MAXSP_TABLE)/  6,  6,  6,  4,  9,  9,  3, 12, 12, 13,&
          &13, 17, 13, 13, 10,  2,  2, 10, 10, 10,&
          &1,  1,  1,  1,  3,  7,  7,  7,  7, 7,&
          &7,  7,  7, 14, 16, 15,  5, 16, 16, 16,&

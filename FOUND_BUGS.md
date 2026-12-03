@@ -2353,6 +2353,13 @@ both locals zeroed in a disposable copy, ON's poisoned run matched both
 references in all 27 files. No other output changed: ON's decks use only
 BE, MH and IW (Hardwood data) and plant nothing.
 
+SP14 reproduced this with the ordinary `-O2 -ffp-contract=off` build of
+the common-source prototype on 2 December 2026. Both restart files
+again differed by 16 bytes each after run-identifier normalization. The
+changed `TFALL` values were the same as in the poisoned-storage run.
+The ON build with only the new establishment-table capacities matched
+the pre-SP14a reference.
+
 **Suggested fix:** give species 69–72 explicit cases, presumably those of
 their counterparts among the first 68, which is a science choice; then rerun
 ON's fire, snag and restart decks.

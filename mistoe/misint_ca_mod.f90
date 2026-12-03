@@ -7,6 +7,7 @@
 ! dispatch/exmist_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module MISINT_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: MISINT_CA
@@ -78,7 +79,7 @@ contains
 
     !.... Species character representations
 
-    data (ACSP(I),I = 1,MAXSP_NATIVE)&
+    data (ACSP(I),I = 1,MAXSP_TABLE)&
          &/'PC','IC','RC','WF','RF','SH','DF','WH','MH','WB',&
          &'KP','LP','CP','LM','JP','SP','WP','PP','MP','GP',&
          &'WJ','BR','GS','PY','OS','LO','CY','BL','EO','WO',&
@@ -87,7 +88,7 @@ contains
 
     !.... Species affected by mistletoe
 
-    data (AFIT(I),I = 1,MAXSP_NATIVE)&
+    data (AFIT(I),I = 1,MAXSP_TABLE)&
          &/0,   0,   0,   1,   1,   1,   1,   1,   1,   1,&
          &1,   1,   0,   1,   1,   1,   1,   1,   0,   0,&
          &0,   0,   0,   0,   0,   0,   0,   0,   0,   0,&
@@ -144,7 +145,7 @@ contains
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0/
 
-    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_NATIVE)&
+    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_TABLE)&
          &/1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
@@ -222,7 +223,7 @@ contains
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/
 
-    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_NATIVE)&
+    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_TABLE)&
          &/1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
@@ -284,7 +285,7 @@ contains
          &0.0,      0.0,      0.0,&
          &0.0,      0.0,      0.0/
 
-    data ((APMC(I,J),J = 1,3),I = 41,MAXSP_NATIVE)&
+    data ((APMC(I,J),J = 1,3),I = 41,MAXSP_TABLE)&
          &/0.0,      0.0,      0.0,&
          &0.0,      0.0,      0.0,&
          &0.0,      0.0,      0.0,&

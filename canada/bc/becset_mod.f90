@@ -6,6 +6,7 @@
 ! Internal callers import them from this module, so the compiler checks their
 ! arguments; canada/bc/becset.f90 keeps the legacy external procedures.
 module BECSET_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
   public :: BECSET, SEILTDG, SEISTHG, SEILTHG, SEIMORT
@@ -84,8 +85,8 @@ contains
        logical           :: OK
        !  NATIVE COEFFICIENT TABLE: COMPONENTS HAVE THE VARIANT'S OWN SPECIES
        !  EXTENT (SP05), NOT THE SPECIES STORAGE SIZE.
-       integer           :: Lo(MAXSP_NATIVE)
-       integer           :: Hi(MAXSP_NATIVE)
+       integer           :: Lo(MAXSP_TABLE)
+       integer           :: Hi(MAXSP_TABLE)
     end TYPE
 
     !     LBEC8 IS A COPY OF LTDGOK
@@ -193,7 +194,7 @@ contains
     !     PARAMETERS FOR INTERCEPT, BY SPECIES (BOTH REGIONS) FOR
     !     LARGE TREE DIAMETER GROWTH
 
-    data INTRCP(1:MAXSP_NATIVE) / -1.200116,  0.031636, -0.379727, -0.354087,&
+    data INTRCP(1:MAXSP_TABLE) / -1.200116,  0.031636, -0.379727, -0.354087,&
          &-0.531580,  0.303820, -0.592774, -1.467097,&
          &-0.655108, -2.015720,  0.0,       0.0,&
          &0.0,      -0.379727,  0.0 /
@@ -202,32 +203,32 @@ contains
     !     ELEVATION**2 AND CCF (BOTH REGIONS) FOR LARGE TREE DIAMETER
     !     GROWTH
 
-    data SEISLP(1:MAXSP_NATIVE) /  0.0     ,  0.0     ,  0.0     ,  0.0     ,&
+    data SEISLP(1:MAXSP_TABLE) /  0.0     ,  0.0     ,  0.0     ,  0.0     ,&
          &0.0     ,  0.0     ,  0.0     , -0.819996,&
          &0.0     ,  0.0     ,  0.0     ,  0.0,&
          &0.0     ,  0.0     ,  0.0      /
 
-    data SEISAS(1:MAXSP_NATIVE) /  0.0     ,  0.0     ,  0.000728,  0.0     ,&
+    data SEISAS(1:MAXSP_TABLE) /  0.0     ,  0.0     ,  0.000728,  0.0     ,&
          &0.0     ,  0.0     ,  0.0     ,  0.0     ,&
          &0.0     , -1.114708,  0.0      ,  0.0,&
          &0.0     ,  0.000728,  0.0      /
 
-    data SEICAS(1:MAXSP_NATIVE) /  0.0     ,  0.0     ,  0.0     , -0.406713,&
+    data SEICAS(1:MAXSP_TABLE) /  0.0     ,  0.0     ,  0.0     , -0.406713,&
          &0.0     ,  0.0     , -0.091611,  0.0     ,&
          &-0.746618,  0.0     ,  0.0      ,  0.0,&
          &0.0     ,  0.0     ,  0.0      /
 
-    data SEIELV(1:MAXSP_NATIVE) /  0.017243,  0.0     ,  0.000369,  0.057385,&
+    data SEIELV(1:MAXSP_TABLE) /  0.017243,  0.0     ,  0.000369,  0.057385,&
          &0.046852,  0.0     ,  0.010962,  0.072226,&
          &0.071289,  0.061512,  0.0     ,  0.0,&
          &0.0     ,  0.000369,  0.0      /
 
-    data SEIEL2(1:MAXSP_NATIVE) /  0.0     ,  0.0     ,  0.0     , -0.000847,&
+    data SEIEL2(1:MAXSP_TABLE) /  0.0     ,  0.0     ,  0.0     , -0.000847,&
          &-0.000680,  0.0     ,  0.0     , -0.000898,&
          &-0.000987,  0.0     ,  0.0     ,  0.0,&
          &0.0     ,  0.0     ,  0.0      /
 
-    data SEICCF(1:MAXSP_NATIVE) /  0.0     ,  0.0     , -0.064699,  0.0     ,&
+    data SEICCF(1:MAXSP_TABLE) /  0.0     ,  0.0     , -0.064699,  0.0     ,&
          &0.0     ,  0.0     , -0.160717,  0.0     ,&
          &0.0     ,  0.0     ,  0.0     ,  0.0,&
          &0.0     , -0.064699,  0.0      /

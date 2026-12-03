@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_TT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: HTGF_TT, HTCONS_TT
@@ -215,12 +216,12 @@ contains
          &45.0,90.0,1.64770,0.30546,1.35015,0.94823,0.70453,&
          &2.46480,1.00316/
 
-    data AZBIAS(1:MAXSP_NATIVE)/&
+    data AZBIAS(1:MAXSP_TABLE)/&
          &0.0,     0.0, -.86001,     0.0, -.84735,&
          &0.0,  .40153, -.84735,  .89035,     0.0,&
          &0.0,     0.0,     0.0,     0.0,     0.0,&
          &0.0,     0.0,     0.0/
-    data BZBIAS(1:MAXSP_NATIVE)/&
+    data BZBIAS(1:MAXSP_TABLE)/&
          &0.0,     0.0,  .01051,     0.0,  .01102,&
          &0.0,  -.0078,  .01102, -.01331,     0.0,&
          &0.0,     0.0,     0.0,      0.,     0.0,&

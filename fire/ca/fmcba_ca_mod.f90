@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/fmcba_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module FMCBA_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: FMCBA_CA, SNGCOE_CA
@@ -144,7 +145,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'ESTABLISHED' STANDS WITH 60% COVER
 
     !                  herbs, shrubs
-    data FULIVE(:,1:MAXSP_NATIVE) /&
+    data FULIVE(:,1:MAXSP_TABLE) /&
          &0.20, 0.20,& !   1 = Port Orford cedar (pc) - use DF
          &0.20, 0.20,& !   2 = incense cedar (ic) - use DF
          &0.20, 0.20,& !   3 = western redcedar (rc)
@@ -199,7 +200,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'INTIALIZING STANDS WITH 10% COVER
 
     !                  herbs, shrubs
-    data FULIVI(:,1:MAXSP_NATIVE) /0.40, 2.00,& !   1 = Port Orford cedar (pc) - use DF
+    data FULIVI(:,1:MAXSP_TABLE) /0.40, 2.00,& !   1 = Port Orford cedar (pc) - use DF
          &0.40, 2.00,& !   2 = incense cedar (ic) - use DF
          &0.40, 2.00,& !   3 = western redcedar (rc)
          &0.30, 2.00,& !   4 = white fir (wf) - use GF
@@ -254,7 +255,7 @@ contains
     !     THIS CAN BE MODIFIED BY THE *FUELINIT** KEYWORD
 
     !     <.25 to1  1-3   3-6 6-12 12-20 20-35 35-50 >50  Lit  Duf
-    data FUINIE(:,1:MAXSP_NATIVE) /&
+    data FUINIE(:,1:MAXSP_TABLE) /&
          &0.9, 0.9, 1.6, 3.5, 3.5, 0.0, 0.0, 0.0, 0.0, 0.6,10.0,& !  1 = Port Orford cedar (pc) - use DF
          &0.9, 0.9, 1.6, 3.5, 3.5, 0.0, 0.0, 0.0, 0.0, 0.6,10.0,& !  2 = incense cedar (ic) - use DF
          &2.2, 2.2, 5.2,15.0,20.0,15.0, 0.0, 0.0, 0.0, 1.0,35.0,& !  3 = western redcedar (rc)
@@ -312,7 +313,7 @@ contains
     ! LP/PP reversed compared to WS
 
     !     <.25 to1  1-3   3-6 6-12 12-20 20-35 35-50 >50  Lit  Duf
-    data FUINII(:,1:MAXSP_NATIVE) /&
+    data FUINII(:,1:MAXSP_TABLE) /&
          &0.5, 0.5, 1.0, 1.4, 1.4, 0.0, 0.0, 0.0, 0.0, 0.3, 5.0,& !  1 = Port Orford cedar (pc) - use DF
          &0.5, 0.5, 1.0, 1.4, 1.4, 0.0, 0.0, 0.0, 0.0, 0.3, 5.0,& !  2 = incense cedar (ic) - use DF
          &1.6, 1.6, 3.6, 6.0, 8.0, 6.0, 0.0, 0.0, 0.0, 0.5,12.0,& !  3 = western redcedar (rc)

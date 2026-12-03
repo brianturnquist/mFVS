@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/fmcrow_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FMCROW_TT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: FMCROW_TT
@@ -104,7 +105,7 @@ contains
     !    17 = OTHER SOFTWOODS          whitebark pine   14
     !    18 = OTHER HARDWOODS          eastern cottonwood       17
 
-    data ISPMAP(1:MAXSP_NATIVE) /&
+    data ISPMAP(1:MAXSP_TABLE) /&
          &14, 11,  3, 12, 18, 41, 11, 18,  1, 13,&
          &16, 16,  5,  5, 17, 41, 14, 17/
 

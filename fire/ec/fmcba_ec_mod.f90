@@ -9,6 +9,7 @@
 ! it from this module, and fire/ec/fmcba.f90 keeps the legacy external
 ! procedure.
 module FMCBA_EC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC
   implicit none
   private
   public :: FMCBA_EC, ECMOIST, SNGCOE_EC
@@ -136,7 +137,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'ESTABLISHED' STANDS WITH 60% COVER
 
     !                  herbs, shrubs
-    data FULIVE(:,1:MAXSP_NATIVE) /0.15, 0.10,& ! 1 white pine NI
+    data FULIVE(:,1:MAXSP_TABLE) /0.15, 0.10,& ! 1 white pine NI
          &0.20, 0.20,& ! 2 western larch NI
          &0.20, 0.20,& ! 3 Douglas-fir NI
          &0.15, 0.10,& ! 4 pacific silver - use grand fir
@@ -172,7 +173,7 @@ contains
     !     INITIAL LIVE FUEL LOADING FOR 'INTIALIZING STANDS WITH 10% COVER
 
     !                  herbs, shrubs
-    data FULIVI(:,1:MAXSP_NATIVE) /0.30, 2.00,& ! 1 white pine NI
+    data FULIVI(:,1:MAXSP_TABLE) /0.30, 2.00,& ! 1 white pine NI
          &0.40, 2.00,& ! 2 western larch NI
          &0.40, 2.00,& ! 3 Douglas-fir NI
          &0.30, 2.00,& ! 4 pacific silver fir - use grand fir
@@ -210,7 +211,7 @@ contains
 
     !      <.25   to1   1-3   3-6  6-12 12-20 20-35 35-50   >50   Lit  Duf
 
-    data FUINIE(:,1:MAXSP_NATIVE) /&
+    data FUINIE(:,1:MAXSP_TABLE) /&
          &1.0,  1.0,  1.6, 10.0, 10.0, 10.0,  0.0,  0.0,  0.0,  0.8, 30.0,& ! 1 wp NI wp
          &0.9,  0.9,  1.6,  3.5,  3.5,  0.0,  0.0,  0.0,  0.0,  0.6, 10.0,& ! 2 wl NI wl
          &0.9,  0.9,  1.6,  3.5,  3.5,  0.0,  0.0,  0.0,  0.0,  0.6, 10.0,& ! 3 df NI df
@@ -249,7 +250,7 @@ contains
 
     !      <.25   to1   1-3   3-6  6-12  12-20 20-35 35-50  >50   Lit  Duf
 
-    data FUINII(:,1:MAXSP_NATIVE) /&
+    data FUINII(:,1:MAXSP_TABLE) /&
          &0.6,  0.6,  0.8,  6.0,  6.0,  6.0,  0.0,  0.0,  0.0,  0.4, 12.0,& ! 1 wp NI wp
          &0.5,  0.5,  1.0,  1.4,  1.4,  0.0,  0.0,  0.0,  0.0,  0.3,  5.0,& ! 2 wl NI wl
          &0.5,  0.5,  1.0,  1.4,  1.4,  0.0,  0.0,  0.0,  0.0,  0.3,  5.0,& ! 3 df NI df

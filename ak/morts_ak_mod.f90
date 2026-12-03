@@ -7,6 +7,7 @@
 ! dispatch/morts_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module MORTS_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: MORTS_AK, MORCON_AK
@@ -106,7 +107,7 @@ contains
     data MYACTS/94,97/
 
     !     SURVIVAL INTERCEPT COEFFICIENTS
-    data BM1(1:MAXSP_NATIVE)/ &
+    data BM1(1:MAXSP_TABLE)/ &
          & 5.106086, 5.106086, 5.334283, 5.129246, 4.585373, &
          & 4.585373, 5.129246, 5.106086, 4.935148, 6.090056, &
          & 5.120483, 5.440943, 4.585373, 2.651991, 2.987803, &
@@ -114,7 +115,7 @@ contains
          & 2.651991, 2.651991, 2.651991/
 
     !     SURVIVAL DBH COEFFICIENTS
-    data BM2(1:MAXSP_NATIVE)/ &
+    data BM2(1:MAXSP_TABLE)/ &
          & 0.036136, 0.036136, 0.036136, 0.402707, 0.402707, &
          & 0.402707, 0.402707, 0.036136, 0.036136, 0.036136, &
          & 0.036136, 0.036136, 0.402707, 0.402707, 0.402707, &
@@ -122,7 +123,7 @@ contains
          & 0.402207, 0.402207, 0.402207/
 
     !     SURVIVAL DBH^2 COEFFICIENTS
-    data BM3(1:MAXSP_NATIVE)/ &
+    data BM3(1:MAXSP_TABLE)/ &
          & -0.000634, -0.000634, -0.001034, -0.051774, -0.020537, &
          & -0.020537, -0.051774, -0.000634, -0.000850, -0.000745, &
          & -0.00105,  -0.000942, -0.020537, -0.011288, -0.014038, &
@@ -131,7 +132,7 @@ contains
 
     !     SURVIVAL BAL COEFFICIENTS
     !     NOT USED (ZERO VALUE) FOR SF, AF, YC, SS, LP, RC, WH, MH
-    data BM4(1:MAXSP_NATIVE)/ &
+    data BM4(1:MAXSP_TABLE)/ &
          & 0.0,       0.0,       0.0,      -0.004365, -0.004414, &
          & -0.004414, -0.004365,  0.0,       0.0,       0.0, &
          & 0.0,       0.0,      -0.004414, -0.002557, -0.005462, &
@@ -141,7 +142,7 @@ contains
     !     SURVIVAL BAL/DBH COEFFICIENTS
     !     NOT USED (ZERO VALUE) FOR TA, WS, LS, BE, OS, AD, RA, PB, AB,
     !     BA, AS, BC, WI, SU, OH
-    data BM5(1:MAXSP_NATIVE)/ &
+    data BM5(1:MAXSP_TABLE)/ &
          & -0.010747, -0.010747, -0.004540,  0.0,       0.0, &
          & 0.0,       0.0,      -0.010747, -0.008488, -0.005608, &
          & -0.005131, -0.005375,  0.0,       0.0,       0.0, &
@@ -149,7 +150,7 @@ contains
          & 0.0,       0.0,       0.0/
 
     !     MINIMUM DIAMETER USED FOR SURVIVAL CALCULATIONS
-    data DSURV(1:MAXSP_NATIVE)/ &
+    data DSURV(1:MAXSP_TABLE)/ &
          & 0.50, 0.50, 0.50, 0.10, 0.10, 0.10, 0.10, 0.50, 0.50, 0.50, &
          & 0.50, 0.50, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, &
          & 0.10, 0.10, 0.10/

@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; ak/cubrds.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: CUBRDS_AK
@@ -36,7 +37,7 @@ contains
     !  COEFFICIENTS FOR CUBIC FOOT VOLUME FOR TREES THAT ARE SMALLER THAN
     !  THE TRANSITION SIZE. 1 ROW PER SPECIES, EACH ROW HAS 7 COEFFS.
 
-    CFVEQS(:,1:MAXSP_NATIVE) = reshape([real :: &
+    CFVEQS(:,1:MAXSP_TABLE) = reshape([real :: &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
@@ -59,12 +60,12 @@ contains
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
-         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(CFVEQS(:,1:MAXSP_NATIVE)))
+         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(CFVEQS(:,1:MAXSP_TABLE)))
 
     !  COEFFICIENTS FOR CUBIC FOOT VOLUME FOR TREES THAT ARE LARGER THAN
     !  THE TRANSITION SIZE. 1 ROW PER SPECIES, EACH ROW HAS 7 COEFFS.
 
-    CFVEQL(:,1:MAXSP_NATIVE) = reshape([real :: &
+    CFVEQL(:,1:MAXSP_TABLE) = reshape([real :: &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
@@ -87,25 +88,25 @@ contains
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
-         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(CFVEQL(:,1:MAXSP_NATIVE)))
+         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(CFVEQL(:,1:MAXSP_TABLE)))
 
     !  FLAG IDENTIFYING THE SIZE TRANSITION VARIABLE; 0=D, 1=D2H
     !  1 PER SPECIES.
 
-    ICTRAN(1:MAXSP_NATIVE) = [integer :: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &
+    ICTRAN(1:MAXSP_TABLE) = [integer :: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &
          & 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
     !  TRANSITION SIZE.  TREES OF LARGER SIZE (D OR D2H) WILL COEFFICIENTS
     !  FOR LARGER SIZE TREES.  1 PER SPECIES.
 
-    CTRAN(1:MAXSP_NATIVE) = [real :: &
+    CTRAN(1:MAXSP_TABLE) = [real :: &
          & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
          & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
     !  COEFFICIENTS FOR BOARD FOOT VOLUME FOR TREES THAT ARE SMALLER THAN
     !  THE TRANSITION SIZE. 1 ROW PER SPECIES, 7 COEFFS PER ROW.
 
-    BFVEQS(:,1:MAXSP_NATIVE) = reshape([real :: &
+    BFVEQS(:,1:MAXSP_TABLE) = reshape([real :: &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
@@ -128,12 +129,12 @@ contains
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
-         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(BFVEQS(:,1:MAXSP_NATIVE)))
+         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(BFVEQS(:,1:MAXSP_TABLE)))
 
     !  COEFFICIENTS FOR BOARD FOOT VOLUME FOR TREES THAT ARE LARGER THAN
     !  THE TRANSITION SIZE. 1 ROW PER SPECIES, 7 COEFFS PER ROW.
 
-    BFVEQL(:,1:MAXSP_NATIVE) = reshape([real :: &
+    BFVEQL(:,1:MAXSP_TABLE) = reshape([real :: &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
@@ -156,19 +157,19 @@ contains
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
          & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0, &
-         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(BFVEQL(:,1:MAXSP_NATIVE)))
+         & 0.0,      0.0,     0.0,     0.0,     0.0,     0.0,    0.0], shape(BFVEQL(:,1:MAXSP_TABLE)))
 
     !  FLAG IDENTIFYING THE SIZE TRANSITION VARIABLE; 0=D, 1=D2H
     !  1 PER SPECIES.
 
-    IBTRAN(1:MAXSP_NATIVE) = [integer :: &
+    IBTRAN(1:MAXSP_TABLE) = [integer :: &
          & 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &
          & 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
     !  TRANSITION SIZE.  TREES OF LARGER SIZE (D OR D2H) WILL USE
     !  COEFFICIENTS FOR LARGER SIZE TREES.  1 PER SPECIES.
 
-    BTRAN(1:MAXSP_NATIVE) = [real :: &
+    BTRAN(1:MAXSP_TABLE) = [real :: &
          & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
          & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 

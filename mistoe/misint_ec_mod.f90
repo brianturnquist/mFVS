@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISINT_EC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC
   implicit none
   private
   public :: MISINT_EC
@@ -69,7 +70,7 @@ contains
 
     !  Species character representations
 
-    data (ACSP(I),I = 1,MAXSP_NATIVE)/&
+    data (ACSP(I),I = 1,MAXSP_TABLE)/&
          &'WP', 'WL', 'DF', 'SF', 'RC', 'GF', 'LP', 'ES', 'AF', 'PP',&
          &'WH', 'MH', 'PY', 'WB', 'NF', 'WF', 'LL', 'YC', 'WJ', 'BM',&
          &'VN', 'RA', 'PB', 'GC', 'DG', 'AS', 'CW', 'WO', 'PL', 'WI',&
@@ -77,7 +78,7 @@ contains
 
     !  Species affected by mistletoe
 
-    data (AFIT(I),I = 1,MAXSP_NATIVE)/&
+    data (AFIT(I),I = 1,MAXSP_TABLE)/&
          &1,    1,    1,    1,    0,    1,    1,    0,    1,    1,&
          &1,    1,    0,    0,    1,    1,    0,    0,    0,    0,&
          &0,    0,    0,    0,    0,    0,    0,    0,    0,    0,&
@@ -95,7 +96,7 @@ contains
     !      &   1.0,1.0,1.0,.84,.84,.84,.84,
     !      &   1.0,1.0,1.0,.78,.78,.78,.78,
 
-    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)/&
+    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)/&
          &1.0,  1.0,  1.0,  1.0,  .94,  .80,  .59,& ! 1=WP
          &1.0,  .94,  .92,  .88,  .84,  .58,  .54,& ! 2=WL
          &1.0,  .98,  .97,  .85,  .80,  .52,  .44,& ! 3=DF
@@ -147,7 +148,7 @@ contains
     !  when appropriat default values are developed, they will be
     !  set here.
 
-    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)/&
+    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)/&
          &1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,& ! 1=WP
          &1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,& ! 2=WL
          &1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,& ! 3=DF
@@ -183,7 +184,7 @@ contains
 
     !  Mortality coefficients
 
-    data ((APMC(I,J),J = 1,3),I = 1,MAXSP_NATIVE)/&
+    data ((APMC(I,J),J = 1,3),I = 1,MAXSP_TABLE)/&
          &0.00112,  0.02170, -0.00171,& ! 1=WP
          &0.01319, -0.01627,  0.00822,& ! 2=WL
          &0.01319, -0.01627,  0.00822,& ! 3=DF

@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/balmod_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BALMOD_NE_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NE
   implicit none
   private
   public :: BALMOD_NE
@@ -31,7 +32,7 @@ contains
     real    :: GMOD,D,BAL
     integer :: ISPC,ICLS
 
-    data B3(1:MAXSP_NATIVE)/&
+    data B3(1:MAXSP_TABLE)/&
          &0.012785, 0.018831, 0.013427,4*.011942, 0.017300, 0.015496,&
          &0.017300, 0.016835,4*.012329,2*.009149,8*.016835, 0.016191,&
          &3*.016240,3*.019046,2*.023978,5*.015963, 0.013029,5*.015004,&

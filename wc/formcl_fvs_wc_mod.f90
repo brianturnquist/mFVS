@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/formcl_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FORMCL_FVS_WC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC
   implicit none
   private
   public :: FORMCL_FVS_WC
@@ -48,7 +49,7 @@ contains
 
     !  GIFFORD PINCHOT FORM CLASS VALUES
 
-    data GIFPFC(1:MAXSP_NATIVE,:)/&
+    data GIFPFC(1:MAXSP_TABLE,:)/&
          &97., 95., 93., 98., 87., 74., 95., 93., 81., 90., 96.,&
          &92., 79., 93., 89., 97., 82., 79., 95., 96., 84., 84.,&
          &82., 79., 87., 85., 82., 95., 81., 92., 96., 96., 81.,&
@@ -76,7 +77,7 @@ contains
 
     !  MOUNT BAKER / SNOQUALMIE FORM CLASS VALUES
 
-    data MBSNFC(1:MAXSP_NATIVE,:)/&
+    data MBSNFC(1:MAXSP_TABLE,:)/&
          &97., 95., 86., 97., 87., 74., 88., 92., 81., 90., 96.,&
          &92., 79., 95., 89., 82., 82., 85., 96., 98., 84., 84.,&
          &82., 79., 87., 85., 82., 95., 81., 92., 96., 96., 76.,&
@@ -104,7 +105,7 @@ contains
 
     !  MOUNT HOOD FORM CLASS VALUES
 
-    data MTHDFC(1:MAXSP_NATIVE,:)/&
+    data MTHDFC(1:MAXSP_TABLE,:)/&
          &98., 97., 84., 98., 87., 74., 88., 92., 92., 87., 89.,&
          &92., 79., 93., 92., 83., 82., 85., 86., 84., 84., 84.,&
          &82., 79., 87., 85., 82., 95., 81., 92., 96., 96., 81.,&
@@ -132,7 +133,7 @@ contains
 
     !  ROGUE RIVER FORM CLASS VALUES
 
-    data ROGRFC(1:MAXSP_NATIVE,:)/&
+    data ROGRFC(1:MAXSP_TABLE,:)/&
          &86., 86., 86., 94., 90., 74., 87., 85., 85., 86., 82.,&
          &93., 84., 85., 89., 84., 76., 79., 82., 83., 81., 81.,&
          &84., 79., 84., 81., 80., 89., 95., 95., 92., 82., 98.,&
@@ -160,7 +161,7 @@ contains
 
     !  UMPQUA FORM CLASS VALUES
 
-    data UMPQFC(1:MAXSP_NATIVE,:)/&
+    data UMPQFC(1:MAXSP_TABLE,:)/&
          &94., 92., 92., 97., 97., 74., 94., 76., 76., 97., 96.,&
          &94., 82., 86., 90., 84., 82., 79., 96., 90., 85., 85.,&
          &82., 79., 87., 85., 83., 95., 92., 92., 96., 96., 95.,&
@@ -188,7 +189,7 @@ contains
 
     !  WILLAMETTE FORM CLASS VALUES
 
-    data WILLFC(1:MAXSP_NATIVE,:)/&
+    data WILLFC(1:MAXSP_TABLE,:)/&
          &78., 95., 76., 81., 87., 74., 78., 69., 69., 79., 82.,&
          &92., 76., 78., 82., 71., 82., 63., 75., 77., 75., 77.,&
          &82., 79., 87., 85., 75., 95., 81., 92., 96., 96., 76.,&
@@ -214,25 +215,25 @@ contains
          &76., 74., 79., 79., 72., 95., 74., 92., 96., 86., 65.,&
          &78., 95., 84., 92., 74., 78./
 
-    data BLM708(1:MAXSP_NATIVE)/&
+    data BLM708(1:MAXSP_TABLE)/&
          &84., 86., 84., 82., 75., 80., 84., 73., 73., 77., 68.,&
          &75., 75., 76., 82., 80., 75., 76., 88., 72., 84., 88.,&
          &70., 70., 75., 75., 74., 70., 60., 75., 82., 82., 60.,&
          &70., 70., 75., 75., 74., 74./
 
-    data BLM709(1:MAXSP_NATIVE)/&
+    data BLM709(1:MAXSP_TABLE)/&
          &82., 78., 82., 78., 78., 78., 78., 78., 70., 78., 78.,&
          &78., 72., 78., 70., 78., 78., 72., 80., 78., 78., 80.,&
          &78., 78., 80., 78., 82., 78., 78., 78., 78., 78., 78.,&
          &78., 78., 78., 78., 78., 78./
 
-    data BLM710(1:MAXSP_NATIVE)/&
+    data BLM710(1:MAXSP_TABLE)/&
          &82., 76., 80., 82., 76., 76., 76., 70., 66., 76., 80.,&
          &80., 80., 80., 80., 72., 76., 72., 82., 76., 82., 82.,&
          &76., 76., 76., 76., 76., 76., 76., 76., 80., 80., 76.,&
          &76., 76., 76., 76., 76., 76./
 
-    data BLM711(1:MAXSP_NATIVE)/&
+    data BLM711(1:MAXSP_TABLE)/&
          &74., 78., 77., 75., 78., 70., 75., 67., 66., 74., 68.,&
          &70., 76., 76., 80., 76., 70., 70., 78., 70., 72., 72.,&
          &72., 70., 72., 72., 72., 66., 70., 70., 73., 68., 72.,&

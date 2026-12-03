@@ -46,4 +46,8 @@ module VARCFG_MOD
   integer,          public, protected :: CFG_MAXTP1 = MAXTRE_NATIVE+1
   integer,          public, protected :: CFG_MAXPLT = MAXPLT_NATIVE
 
+  !  ESTABLISHMENT USES ONLY THE ACTIVE PREFIX OF EACH SHARED TABLE.
+  integer,          public, protected :: CFG_NSPSPE = NSPSPE_NATIVE
+  integer,          public, protected :: CFG_MXFRCDS = MXFRCDS_NATIVE
+
 end module VARCFG_MOD

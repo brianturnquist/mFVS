@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISINT_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: MISINT_AK
@@ -112,21 +113,21 @@ contains
 
     !.... Species character representations
 
-    data (ACSP(I),I = 1,MAXSP_NATIVE)&
+    data (ACSP(I),I = 1,MAXSP_TABLE)&
          &/'SF','AF','YC','TA','WS','LS','BE','SS','LP','RC',&
          &'WH','MH','OS','AD','RA','PB','AB','BA','AS','CW',&
          &'WI','SU','OH'/
 
     !.... Species affected by mistletoe
 
-    data (AFIT(I),I = 1,MAXSP_NATIVE)&
+    data (AFIT(I),I = 1,MAXSP_TABLE)&
          &/ 1,   1,   0,   0,   0,   0,   0,   0,   1,   0,&
          &1,   1,   0,   0,   0,   0,   0,   0,   0,   0,&
          &0,   0,   0 /
 
     !.... Diameter growth rates
 
-    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0,1.0,1.0,.98,.95,.70,.50,&
          &1.0,1.0,1.0,.98,.95,.70,.50,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
@@ -169,7 +170,7 @@ contains
     !.... when appropriat default values are developed, they will be
     !.... set here.
 
-    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
@@ -196,7 +197,7 @@ contains
 
     !.... Mortality coefficients
 
-    data ((APMC(I,J),J = 1,3),I = 1,MAXSP_NATIVE)&
+    data ((APMC(I,J),J = 1,3),I = 1,MAXSP_TABLE)&
          &/0.0,0.00159,0.00508,&
          &0.0,0.00159,0.00508,&
          &0.0,0.0,0.0,&

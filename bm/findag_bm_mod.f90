@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/findag_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FINDAG_BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: FINDAG_BM
@@ -65,16 +66,16 @@ contains
     !  OS USES BM PP BARK COEFFICIENT
     !  OH USES SO OH (ORIGINALLY FROM WC VARIANT)
 
-    data AGMAX(1:MAXSP_NATIVE)/&
+    data AGMAX(1:MAXSP_TABLE)/&
          &200., 110., 180., 130., 250., 900., 140., 150., 150., 200.,&
          &400., 400., 200., 200., 100., 100., 200., 100./
 
-    data AHMAX(1:MAXSP_NATIVE)/&
+    data AHMAX(1:MAXSP_TABLE)/&
          &2.3,     12.86,   -2.86,     21.29,     52.27,       80.,&
          &2.3,       20.,   45.27,     -5.00,       85.,       85.,&
          &50.,      100.,     75.,      125.,     -5.00,      100./
 
-    data BHMAX(1:MAXSP_NATIVE)/&
+    data BHMAX(1:MAXSP_TABLE)/&
          &2.39,      1.32,    1.54,      1.24,      1.14,        0.,&
          &1.75,       1.1,    1.24,      1.30,        0.,        0.,&
          &0.,        0.,      0.,        0.,      1.30,        0./

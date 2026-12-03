@@ -3,6 +3,8 @@
 !================================================!
 ! IE $Id$
 subroutine BLKDAT_IE
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE, &
+       &NSPSPE_TABLE => NSPSPE_IE, MXFRCDS_TABLE => MXFRCDS_IE
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -40,18 +42,18 @@ subroutine BLKDAT_IE
 
   !   COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 0.5,&
+  XMIN(1:MAXSP_TABLE) = [real :: 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 0.5,&
        &1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 6.0, 3.0, 6.0, 6.0, 3.0, 0.5]
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
-  ISPSPE = [integer :: 17,18,19,20,21]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 17,18,19,20,21]
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 23.0, 27.0, spread(21.0,1,2), 22.0, 20.0, 24.0, spread(18.0,1,2), 17.0, 22.0,&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 23.0, 27.0, spread(21.0,1,2), 22.0, 20.0, 24.0, spread(18.0,1,2), 17.0, 22.0,&
        &spread(27.0,1,2), 18.0, spread(6.0,1,2), 27.0, spread(16.0,1,5), 22.0]
-  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 103,104,105,106,621,110,113,114,116,117,&
        &118,109,111,112,412,402,108,102,115,  0]
-  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+  IFORST(1:MXFRCDS_TABLE) = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
        &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
@@ -86,10 +88,10 @@ subroutine BLKDAT_IE
        &spread(0.0,1,16),&
        &spread(0.0,1,16),&
        &spread(0.0,1,16)], shape(OCURHT(1:16,18:20)))
-  OCURHT(1:16,21:MAXSP_NATIVE) = reshape([real :: &
+  OCURHT(1:16,21:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,16),&
        &spread(0.0,1,16),&
-       &spread(0.0,1,16)], shape(OCURHT(1:16,21:MAXSP_NATIVE)))
+       &spread(0.0,1,16)], shape(OCURHT(1:16,21:MAXSP_TABLE)))
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
 
@@ -109,7 +111,7 @@ subroutine BLKDAT_IE
        &0.,0.,spread(1.0,1,3),0.,1.,0.,spread(1.0,1,4),0.,1.,0.,1.,1.,0.,1.,1.,&
        &0.,0.,spread(1.0,1,3),0.,1.,0.,1.,spread(0.0,1,4),1.,0.,1.,1.,0.,1.,1.,&
        &spread(0.0,1,20)], shape(OCURNF(1:20,9:11)))
-  OCURNF(1:20,12:MAXSP_NATIVE) = reshape([real :: &
+  OCURNF(1:20,12:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,20),&
        &spread(0.0,1,20),&
        &spread(0.0,1,20),&
@@ -121,7 +123,7 @@ subroutine BLKDAT_IE
        &spread(0.0,1,20),&
        &spread(0.0,1,20),&
        &spread(0.0,1,20),&
-       &spread(0.0,1,20)], shape(OCURNF(1:20,12:MAXSP_NATIVE)))
+       &spread(0.0,1,20)], shape(OCURNF(1:20,12:MAXSP_TABLE)))
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
@@ -151,19 +153,19 @@ subroutine BLKDAT_IE
   !    22 = OTHER HARDWOODS (OH)           (OH FR0M CR)
   !    23 = OTHER SOFTWOODS (OS)           (FR0M NI)
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'WP ',   'WL ',   'DF ',   'GF ',   'WH ',   'RC ',   'LP ',&
        &'ES ',   'AF ',   'PP ',   'MH ',   'WB ',   'LM ',   'LL ',&
        &'PM ',   'RM ',   'PY ',   'AS ',   'CO ',   'MM ',   'PB ',&
        &'OH ',   'OS ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'119',   '073',   '202',   '017',   '263',   '242',   '108',&
        &'093',   '019',   '122',   '264',   '101',   '113',   '072',&
        &'133',   '066',   '231',   '746',   '740',   '321',   '375',&
        &'998',   '299']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSHE  ','THPL  ','PICO  ',&
        &'PIEN  ','ABLA  ','PIPO  ','TSME  ','PIAL  ','PIFL2 ','LALY  ',&
        &'PIMO  ','JUSC2 ','TABR2 ','POTR5 ','POPUL ','ACGL  ','BEPA  ',&
@@ -180,7 +182,7 @@ subroutine BLKDAT_IE
        &820,830,840,850,860,870,890,900,910,920,&
        &925,930,940,950,999,spread(0,1,27)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'WP1','WL1','DF1','GF1','WH1','RC1','LP1','ES1','AF1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'WP1','WL1','DF1','GF1','WH1','RC1','LP1','ES1','AF1',&
        &'PP1','MH1','WB1','LM1','LL1','PM1','RM1','PY1','AS1',&
        &'CO1','MM1','PB1','OH1','OS1',&
        &'WP2','WL2','DF2','GF2','WH2','RC2','LP2','ES2','AF2',&
@@ -188,16 +190,16 @@ subroutine BLKDAT_IE
        &'CO2','MM2','PB2','OH2','OS2',&
        &'WP3','WL3','DF3','GF3','WH3','RC3','LP3','ES3','AF3',&
        &'PP3','MH3','WB3','LM3','LL3','PM3','RM3','PY3','AS3',&
-       &'CO3','MM3','PB3','OH3','OS3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'CO3','MM3','PB3','OH3','OS3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !   COMMON STATEMENT FOR COEFFS VARIABLES
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &5.19988, 4.97407, 4.81519, 5.00233, 4.97331, 4.89564,&
        &4.62171, 4.92190, 4.76537, 4.92880, 4.77951, 4.97407,&
        &4.19200, 4.76537,     3.2,     3.2, 4.19200, 4.44210,&
        &4.44210, 4.44210, 4.44210, 4.44210, 4.77951]
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-9.26718,-6.78347,-7.29306,-8.19365,-8.19730,-8.39057,&
        &-5.32481,-8.30289,-7.61062,-9.32795,-9.31743,-6.78347,&
        &-5.16510,-7.61062,    -5.0,    -5.0,-5.16510,-6.54050,&
@@ -206,7 +208,7 @@ subroutine BLKDAT_IE
   !  RESIDUAL ERROR ESTIMATES WERE MULTIPLIED BY 0.75 TO APPROXIMATE
   !  CORRECTION FOR MEASUREMENT ERROR; 5/10/91--WRW.
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.3814,  0.4243,  0.4243,  0.4166,  0.4011,  0.4125,&
        &0.3606,  0.4121,  0.4345,  0.4243,  0.3433,  0.4243,&
        &0.4671,  0.4345,  0.2000,  0.2000,  0.4671,  0.3750,&

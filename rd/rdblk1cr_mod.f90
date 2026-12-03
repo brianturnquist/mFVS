@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1cr.f90 keeps
 ! the legacy external procedure.
 module RDBLK1CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: RDBLK1_CR
@@ -94,7 +95,7 @@ contains
     !.... FVS Central Rockies Species list for all model types:
     !....               1   2   3   4   5   6   7   8   9  10  11  12  -- FVS index
     !....              AF  CB  DF  GF  WF  MH  RC  WL  BC  LM  LP  PI  -- FVS species
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 9, 21,  3,  4, 13, 11,  6,  2, 33, 23,  7, 33,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 9, 21,  3,  4, 13, 11,  6,  2, 33, 23,  7, 33,&
          !....              13  14  15  16  17  18  19  20  21  22  23  24  -- FVS index
          !....              PP  WB  SW  UJ  BS  ES  WS  AS  NC  PW  GO  AW  -- FVS species
          &10, 22,  1, 26, 20,  8, 25, 19, 24, 24, 18, 29,&

@@ -27,7 +27,8 @@ variants run with MAXSP alone raised (`check_suite.py --poison-storage
 MAXSP`); only MAXSP's PRGPRM parameter is rewritten, never MAXSP_NATIVE.
 SP06 did the same for tree records and plots (CFG_MAXTRE, CFG_MAXTP1 and
 CFG_MAXPLT, defaulting to MAXTRE_NATIVE and MAXPLT_NATIVE), so the default,
-all three sizes raised, now runs on real variants too. MAXTP1 follows the
+all three sizes raised, now runs on real variants too. SP14a supports
+explicit NSPSPE and MXFRCDS checks on the padded establishment tables. MAXTP1 follows the
 raised MAXTRE; the *_NATIVE parameters are never rewritten.
 `check_poison_storage.py` proves the mechanism on a planted fixture.
 """
@@ -40,6 +41,8 @@ import re
 from module_inventory import ROOT, build_index, common_blocks, declarations, manifest_views, split_fields, statements
 
 STORAGE = {"MAXSP": 108, "MAXTRE": 6000, "MAXPLT": 500}
+ESTABLISHMENT_STORAGE = {"NSPSPE": 87, "MXFRCDS": 23}
+POISONABLE_STORAGE = STORAGE | ESTABLISHMENT_STORAGE
 HOOK = re.compile(r"^(\s*)call\s+GRINIT\s*$", re.I | re.M)
 INITRE_SOURCES = ("vbase/initre_vbase_mod.f90", "metric/vbase/initre_on_mod.f90", "canada/bc/initre_bc_mod.f90")
 
@@ -51,15 +54,19 @@ def native_values(prgprm: Path) -> dict[str, int]:
         if re.match(r"parameter\b", code, re.I):
             for item in split_fields(re.sub(r"^parameter\s*\((.*)\)\s*$", r"\1", code, flags=re.I)):
                 name, _, value = item.partition("=")
-                if name.strip().upper() in STORAGE and value.strip().isdigit():
+                if value.strip().isdigit():
                     values[name.strip().upper()] = int(value)
-    return values
+    # Earlier fixtures only declare the storage parameters. Current builds
+    # keep the selected default's active sizes separately.
+    return {size: values.get(size + "_NATIVE", values[size])
+            for size in POISONABLE_STORAGE if size in values}
 
 
 def raise_storage(prgprm: Path, storage: dict[str, int]) -> None:
     text = prgprm.read_text(encoding="latin1")
     for name, value in storage.items():
-        text, count = re.subn(r"(parameter\s*\(\s*" + name + r"\s*=\s*)\d+", rf"\g<1>{value}", text, flags=re.I)
+        text, count = re.subn(r"(^\s*parameter\s*\([^!\n)]*\b" + name + r"\s*=\s*)\d+",
+                              rf"\g<1>{value}", text, flags=re.I | re.M)
         if count != 1:
             raise ValueError(f"{prgprm}: expected one {name} parameter, found {count}")
     prgprm.write_text(text, encoding="latin1")

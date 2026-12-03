@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: HTGF_BM, HTCONS_BM
@@ -77,12 +78,12 @@ contains
     !  OS USES BM PP BARK COEFFICIENT
     !  OH USES SO OH (ORIGINALLY FROM WC VARIANT)
 
-    data AASM(1:MAXSP_NATIVE)/    1.5,    2.0,     0.4,   2.1,    0.0,&
+    data AASM(1:MAXSP_TABLE)/    1.5,    2.0,     0.4,   2.1,    0.0,&
          &0.,    1.5,     1.5,   1.5,    1.3,&
          &0.,     0.,      0.,    0.,     0.,&
          &0.,    1.3,      0./
 
-    data BASM(1:MAXSP_NATIVE)/  0.003, 0.0026, 0.0080,    0.0,    0.0,&
+    data BASM(1:MAXSP_TABLE)/  0.003, 0.0026, 0.0080,    0.0,    0.0,&
          &0.,    0.0,    0.0,    0.0,  0.002,&
          &0.,     0.,     0.,     0.,     0.,&
          &0.,  0.002,     0./
@@ -118,22 +119,22 @@ contains
     !      10     PP            INTL                 9
     !      17     OS (USE PP)   INTL                 9
 
-    data RHR(1:MAXSP_NATIVE)    / 15.0,  12.0,  15.0,  20.0,  20.0,&
+    data RHR(1:MAXSP_TABLE)    / 15.0,  12.0,  15.0,  20.0,  20.0,&
          &0.0,  12.0,  16.0,  16.0,  13.0,&
          &0.0,   0.0,  20.0,  16.0,   0.0,&
          &12.0,  13.0,  15.0/
 
-    data RHYXS(1:MAXSP_NATIVE)  / 0.10,  0.01,  0.10,  0.20,  0.20,&
+    data RHYXS(1:MAXSP_TABLE)  / 0.10,  0.01,  0.10,  0.20,  0.20,&
          &0.0,  0.01,  0.15,  0.15,  0.05,&
          &0.0,   0.0,  0.20,  0.15,   0.0,&
          &0.01,  0.05,  0.10/
 
-    data RHM(1:MAXSP_NATIVE)    / 1.10,  1.10,  1.10,  1.10,  1.10,&
+    data RHM(1:MAXSP_TABLE)    / 1.10,  1.10,  1.10,  1.10,  1.10,&
          &0.0,  1.10,  1.10,  1.10,  1.10,&
          &0.0,   0.0,  1.10,  1.10,   0.0,&
          &1.10,  1.10,  1.10/
 
-    data RHB(1:MAXSP_NATIVE)    /-1.45, -1.60, -1.45, -1.10, -1.10,&
+    data RHB(1:MAXSP_TABLE)    /-1.45, -1.60, -1.45, -1.10, -1.10,&
          &0.0, -1.60, -1.20, -1.20, -1.60,&
          &0.0,   0.0, -1.10, -1.20,   0.0,&
          &-1.60, -1.60, -1.45/

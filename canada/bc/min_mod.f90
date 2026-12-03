@@ -7,6 +7,7 @@
 ! external procedure. These units use implicit typing, so the module has no
 ! IMPLICIT NONE of its own; each keeps its original typing rules.
 module MIN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   private
   public :: MIN
 
@@ -96,7 +97,7 @@ contains
     common /VOLMET/ GROS,VLOG,TDL,HLL,DBT,TVOL,BAR,HMERC
 
     data GOL  / 3.0 /
-    data SPTR(1:MAXSP_NATIVE) /  7,10, 1, 4, 3,&
+    data SPTR(1:MAXSP_TABLE) /  7,10, 1, 4, 3,&
          &2, 8, 5, 4, 9,&
          &14,15,11, 1,14 /
 

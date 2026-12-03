@@ -3,6 +3,8 @@
 !================================================!
 ! CR $Id$
 subroutine BLKDAT_CR
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR, &
+       &NSPSPE_TABLE => NSPSPE_CR, MXFRCDS_TABLE => MXFRCDS_CR
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -102,34 +104,34 @@ subroutine BLKDAT_CR
 
   !     DATA STATEMENT FOR ESCOMN
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5,&
+  XMIN(1:MAXSP_TABLE) = [real :: 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5,&
        &1.0, 0.5, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 3.0,&
        &3.0, 3.0, 0.5, 0.5, 0.5, 0.5, 0.5, 3.0, 0.5, 0.5,&
        &0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 1.0, 0.5]
 
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
 
-  ISPSPE = [integer :: 20,21,22,23,24,25,26,27,28,29,36]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 20,21,22,23,24,25,26,27,28,29,36]
 
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,1.278,1.325,&
        &1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,1.742,1.789]
 
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 7.0, 7.0,10.0, 7.0, 7.0,10.0, 9.0,10.0, 9.0, 9.0,&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 7.0, 7.0,10.0, 7.0, 7.0,10.0, 9.0,10.0, 9.0, 9.0,&
        &10.0, 6.0,10.0, 9.0, 9.0, 6.0, 7.0, 7.0, 7.0,16.0,&
        &16.0,16.0,10.0,10.0,10.0,10.0,10.0,16.0, 6.0, 6.0,&
        &6.0, 6.0, 6.0, 6.0, 6.0,10.0, 9.0,12.0]
 
-  IFORCD = [integer :: 202, 203, 204, 206, 207, 209, 210, 211, 212, 213,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 202, 203, 204, 206, 207, 209, 210, 211, 212, 213,&
        &214, 215, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 312]
 
-  IFORST = 1
+  IFORST(1:MXFRCDS_TABLE) = 1
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
   !     (DIMENSIONED (16,MAXSP) WITH THE 16 BEING THE HABITAT TYPE GROUP
   !      AS SHOWN IN TABLE 3, PG 6, GTR INT-279) WHICH DOES NOT PERTAIN
   !      TO THE CR VARIANT)
 
-  OCURHT(1:16,1:MAXSP_NATIVE) = reshape([real :: &
+  OCURHT(1:16,1:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
@@ -139,13 +141,13 @@ subroutine BLKDAT_CR
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16),&
        &spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16), spread(0.0,1,16)],&
-       &shape(OCURHT(1:16,1:MAXSP_NATIVE)))
+       &shape(OCURHT(1:16,1:MAXSP_TABLE)))
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
   !     (DIMENSIONED 23,MAXSP WITH THE 23 BEING 23 FOREST CODES SHOWN
   !      IN ARRAY IFORCD ABOVE AND MAPPED AS SHOWN IN ARRAY IFORST)
 
-  OCURNF(1:23,1:MAXSP_NATIVE) = reshape([real :: &
+  OCURNF(1:23,1:MAXSP_TABLE) = reshape([real :: &
        &spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23),&
        &spread(0.0,1,23), spread(0.0,1,23),&
        &spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23),&
@@ -155,11 +157,11 @@ subroutine BLKDAT_CR
        &spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23),&
        &spread(0.0,1,23), spread(0.0,1,23),&
        &spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23), spread(0.0,1,23)],&
-       &shape(OCURNF(1:23,1:MAXSP_NATIVE)))
+       &shape(OCURNF(1:23,1:MAXSP_TABLE)))
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'AF ',   'CB ',   'DF ',   'GF ',   'WF ',   'MH ',   'RC ',&
        &'WL ',   'BC ',   'LM ',   'LP ',   'PI ',   'PP ',   'WB ',&
        &'SW ',   'UJ ',   'BS ',   'ES ',   'WS ',   'AS ',   'NC ',&
@@ -167,7 +169,7 @@ subroutine BLKDAT_CR
        &'AJ ',   'RM ',   'OJ ',   'ER ',   'PM ',   'PD ',   'AZ ',&
        &'CI ',   'OS ',   'OH ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'019',   '018',   '202',   '017',   '015',   '264',   '242',&
        &'073',   '102',   '113',   '108',   '106',   '122',   '101',&
        &'114',   '065',   '096',   '093',   '094',   '746',   '749',&
@@ -175,7 +177,7 @@ subroutine BLKDAT_CR
        &'063',   '066',   '069',   '068',   '133',   '134',   '143',&
        &'118',   '299',   '998']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'ABLA  ','ABLAA ','PSME  ','ABGR  ','ABCO  ','TSME  ','THPL  ',&
        &'LAOC  ','PIAR  ','PIFL2 ','PICO  ','PIED  ','PIPO  ','PIAL  ',&
        &'PIST3 ','JUOS  ','PIPU  ','PIEN  ','PIGL  ','POTR5 ','POAN3 ',&
@@ -185,7 +187,7 @@ subroutine BLKDAT_CR
 
   JTYPE = 0
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'AF1','CB1','DF1','GF1','WF1','MH1','RC1','WL1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'AF1','CB1','DF1','GF1','WF1','MH1','RC1','WL1',&
        &'BC1','LM1','LP1','PI1','PP1','WB1','SW1','UJ1',&
        &'BS1','ES1','WS1','AS1','NC1','PW1','GO1','AW1',&
        &'EM1','BK1','SO1','PB1','AJ1','RM1','OJ1','ER1',&
@@ -201,11 +203,11 @@ subroutine BLKDAT_CR
        &'BC3','LM3','LP3','PI3','PP3','WB3','SW3','UJ3',&
        &'BS3','ES3','WS3','AS3','NC3','PW3','GO3','AW3',&
        &'EM3','BK3','SO3','PB3','AJ3','RM3','OJ3','ER3',&
-       &'PM3','PD3','AZ3','CI3','OS3','OH3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'PM3','PD3','AZ3','CI3','OS3','OH3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !   COMMON STATEMENT FOR COEFFS VARIABLES
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &4.4717,   4.4717,   4.5879,   5.0271,   4.3008,   4.8740,&
        &5.1631,   5.1631,   4.1920,   4.1920,   4.3767,   4.1920,&
        &4.6024,   4.1920,   5.1999,   4.1920,   4.5293,   4.5293,&
@@ -213,7 +215,7 @@ subroutine BLKDAT_CR
        &4.1920,   4.1920,   4.1920,   4.4421,   4.1920,   4.1920,&
        &4.1920,   4.1920,   4.1920,   4.1920,   4.1920,   4.6024,&
        &4.2597,   4.4421]
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-6.7387,  -6.7387,  -8.9277, -11.2168,  -6.8139, -10.4050,&
        &-9.2566,  -9.2566,  -5.1651,  -5.1651,  -6.1281,  -5.1651,&
        &-11.4693,  -5.1651,  -9.2672,  -5.1651,  -7.7725,  -7.7725,&
@@ -249,17 +251,17 @@ subroutine BLKDAT_CR
   ! COMMON STATEMENT FOR GGCOM VARIABLES
 
   IGFOR = 13
-  BREAK(1:MAXSP_NATIVE) = [real :: &
+  BREAK(1:MAXSP_TABLE) = [real :: &
        &1.,   1.,   1.,   3.,   1.,   3.,   3.,   3.,  99.,   2.,&
        &1.,  99.,   1.,   3.,   1.,  99.,   1.,   1.,   1.,   1.,&
        &1.,   1.,  99.,  99.,  99.,  99.,  99.,   1.,  99.,  99.,&
        &99.,  99.,  99.,  99.,  99.,   1.,   1.,   1.]
-  SITELO(1:MAXSP_NATIVE) = [real :: &
+  SITELO(1:MAXSP_TABLE) = [real :: &
        &40.,  30.,  40.,  30.,  40.,  40.,  20.,  40.,  20.,  10.,&
        &30.,   6.,  30.,  20.,  30.,   6.,  30.,  40.,  30.,  20.,&
        &30.,  30.,   6.,   6.,   6.,   6.,   6.,  20.,   6.,   6.,&
        &6.,   6.,   6.,   6.,   6.,  30.,  30.,  20.]
-  SITEHI(1:MAXSP_NATIVE) = [real :: &
+  SITEHI(1:MAXSP_TABLE) = [real :: &
        &105., 100., 120., 130., 105.,  70., 125., 120.,  60.,  60.,&
        &95.,  40., 100.,  60., 130.,  30., 110., 120.,  85., 100.,&
        &120., 120.,  40.,  40.,  40.,  40.,  40., 100.,  30.,  30.,&

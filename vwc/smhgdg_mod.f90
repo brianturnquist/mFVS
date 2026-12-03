@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; vwc/smhgdg.f90 keeps the
 ! legacy external procedure.
 module SMHGDG_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_OP
   implicit none
   private
   public :: SMHGDG
@@ -53,7 +54,7 @@ contains
 
     !  DATA STATEMENTS
 
-    data DMAX(1:MAXSP_NATIVE) /&
+    data DMAX(1:MAXSP_TABLE) /&
          &1.704, 1.496, 1.639, 1.196, 1.515,&
          &3.396, 2.939, 1.540, 1.683, 1.885,&
          &1.653, 1.798, 2.474, 2.474, 1.798,&
@@ -63,7 +64,7 @@ contains
          &0.807, 0.586, 0.860, 1.003, 1.890,&
          &2.166, 2.166, 0.000, 5.373/
 
-    data BETA(1:MAXSP_NATIVE) /&
+    data BETA(1:MAXSP_TABLE) /&
          &0.247400, 0.217500, 0.179700, 0.205600, 0.216800,&
          &0.216800, 0.282200, 0.216800, 0.281500, 0.170400,&
          &0.168200, 0.216800, 0.216800, 0.216800, 0.236900,&

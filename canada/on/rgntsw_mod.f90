@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; canada/on/rgntsw.f90 keeps
 ! the legacy external procedure.
 module RGNTSW_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
   public :: RGNTSW
@@ -103,7 +104,7 @@ contains
 
 
     ! Data statements
-    data DIAM(1:MAXSP_NATIVE)/2*0.3,0.2,11*0.3,54*0.2,4*0.3/
+    data DIAM(1:MAXSP_TABLE)/2*0.3,0.2,11*0.3,54*0.2,4*0.3/
     data XMIN / MAXSP*3.15 /, XMAX/ MAXSP*4.72 /
 
     data REGYR  /1.0/ ! Standard regen period is 5 yrs

@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/htdbh_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module HTDBH_BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: HTDBH_BM
@@ -63,7 +64,7 @@ contains
 
     !  MALHEUR -- use Wallowa-Whitman for mountain hemlock
 
-    data MALHUR(1:MAXSP_NATIVE,:) /&
+    data MALHUR(1:MAXSP_TABLE,:) /&
          &140.8498,  188.1500,  476.1213,  846.4856,  150.5836,&
          &0.0, 1901.4963,  211.5595,  437.3897, 1818.1733,&
          &0.0,       0.0,   77.2207,   97.7769,       0.0,&
@@ -82,7 +83,7 @@ contains
     !  OCHOCO -- use Wallowa-Whitman for mountain hemlock
     !            use Siskiyou for western white pine
 
-    data OCHOCO(1:MAXSP_NATIVE,:) /&
+    data OCHOCO(1:MAXSP_TABLE,:) /&
          &140.8498,  255.4638,  318.7441,  686.4831,  150.5836,&
          &0.0,  228.0877,  738.6208,  128.7188, 1526.6312,&
          &0.0,       0.0,   77.2207,   97.7769,       0.0,&
@@ -100,7 +101,7 @@ contains
 
     !  UMATILLA -- use Wallowa-Whitman for mountain hemlock
 
-    data UMATIL(1:MAXSP_NATIVE,:) /&
+    data UMATIL(1:MAXSP_TABLE,:) /&
          &140.8498,  186.6635,  219.4816,  297.7143,  150.5836,&
          &0.0,   89.0137,  221.5298,  164.6321,  313.4270,&
          &0.0,       0.0,   77.2207,   97.7769,       0.0,&
@@ -118,7 +119,7 @@ contains
 
     !  WALLOWA-WHITMAN
 
-    data WALWIT(1:MAXSP_NATIVE,:) /&
+    data WALWIT(1:MAXSP_TABLE,:) /&
          &140.8498,  326.9389,  260.1577,  360.9231,  150.5836,&
          &0.0,  117.1495,  219.4529,  128.7188,  649.6683,&
          &0.0,       0.0,   77.2207,   97.7769,       0.0,&

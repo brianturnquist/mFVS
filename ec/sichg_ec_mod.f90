@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/sichg_mod.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SICHG_EC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC
   implicit none
   private
   public :: SICHG_EC
@@ -105,7 +106,7 @@ contains
 
     !  DATA STATEMENTS
 
-    data A(1:MAXSP_NATIVE)/&
+    data A(1:MAXSP_TABLE)/&
          &18.43316,  8.11680,  8.50000,  9.01840, 24.62857,&
          &9.01840,  7.78447, 33.72545, 13.88200,  8.00000,&
          &6.15767, 45.24969, 11.56252, 11.56252, 7.938059,&
@@ -114,7 +115,7 @@ contains
          &11.56252, 11.56252,  4.94166, 11.56252, 11.56252,&
          &45.24960, 11.56252/
 
-    data B(1:MAXSP_NATIVE)/&
+    data B(1:MAXSP_TABLE)/&
          &-0.13399, -0.05661, -0.05000, -0.05700, -0.20465,&
          &-0.05700, -0.05013,-0.274509, -0.06590, -0.04286,&
          &-0.03596, -1.28885, -0.05586, -0.05586, -0.02873,&
@@ -123,13 +124,13 @@ contains
          &-0.05586, -0.05586, -0.02419, -0.05586, -0.05586,&
          &-1.28885, -0.05586/
 
-    data REFLOC(1:MAXSP_NATIVE)/&
+    data REFLOC(1:MAXSP_TABLE)/&
          &'T', 'B', 'B', 'B', 'T', 'B', 'T', 'B', 'B', 'B',&
          &'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B',&
          &'B', 'T', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B',&
          &'B', 'B'/
 
-    data REFAGE(1:MAXSP_NATIVE)/&
+    data REFAGE(1:MAXSP_TABLE)/&
          &50,  50,  50,  50, 100,  50, 100, 100, 100, 100,&
          &50, 100, 100, 100, 100,  50,  50, 100, 100, 100,&
          &100,  20, 100, 100, 100, 100, 100,  50, 100, 100,&

@@ -6,6 +6,7 @@
 ! routine binds it to the dispatcher in dispatch/estab_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESTAB_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: ESTAB_AK
@@ -143,7 +144,7 @@ contains
          & CTOPO/'BOTM','LOWR',' MID','UPPR','RIDG'/, &
          & IDCMP1/10000000/, &
          & MYACTS/430,431,491,493/, &
-         & NOFSPE/MAXSP_NATIVE/
+         & NOFSPE/MAXSP_TABLE/
 
     ! MAXTPP: CONTAINS MAX TPP VALUES USED IN TALLY SEQUENCES. VALUES ARE
     ! BASED ON THE 75TH PERCENTILE TPP VALUES FOUND IN THE DATA FOR

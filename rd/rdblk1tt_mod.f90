@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1tt.f90 keeps
 ! the legacy external procedure.
 module RDBLK1TT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: RDBLK1_TT
@@ -101,7 +102,7 @@ contains
     !.... The following IRTSPC is for the TT 18 species variant.
     !....              1   2   3   4   5   6   7   8   9   10  -- FVS index
     !....              WB  LM  DF  PM  BS  AS  LP  ES  AF  PP  -- FVS species
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 22, 23, 3,  33, 20, 19, 7,  8,  9,  10,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 22, 23, 3,  33, 20, 19, 7,  8,  9,  10,&
          !....              11  12  13  14  15  16  17  18          -- FVS index
          !....              UJ  RM  BI  MM  NC  MC  OS  OH          -- FVS species
          &26, 26, 40, 40, 24, 40, 17, 18]

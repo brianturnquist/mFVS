@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUBSCR_EM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM
   implicit none
   private
   public :: DUBSCR_EM
@@ -63,52 +64,52 @@ contains
     !  PP ALL USE THE SAME EQUATION BUT THE STANDARD DEVIATIONS HAVE BEEN
     !  MODIFIED TO BETTER REPRESENT THE SPECIES.)
 
-    data BCR0(1:MAXSP_NATIVE)/&
+    data BCR0(1:MAXSP_TABLE)/&
          &-1.669490, -1.669490,  -.426688,  -1.66949,   -.89014,        0.,&
          &-1.669490,  -.426688,  -.426688, -1.669490,        0.,  -.426688,&
          &0.,        0.,        0.,        0.,  -.426688,  -2.19723,&
          &0./
-    data BCR1(1:MAXSP_NATIVE)/&
+    data BCR1(1:MAXSP_TABLE)/&
          &-.209765,  -.209765,  -.093105,  -.209765,  -0.18026,        0.,&
          &-.209765,  -.093105,  -.093105,  -.209765,        0.,  -.093105,&
          &0.,        0.,        0.,        0.,  -.093105,        0.,&
          &0./
-    data BCR2(1:MAXSP_NATIVE)/&
+    data BCR2(1:MAXSP_TABLE)/&
          &0.,        0.,   .022409,        0.,    .02233,        0.,&
          &0.,   .022409,   .022409,        0.,        0.,   .022409,&
          &0.,        0.,        0.,        0.,   .022409,        0.,&
          &0./
-    data BCR3(1:MAXSP_NATIVE)/&
+    data BCR3(1:MAXSP_TABLE)/&
          &.003359,   .003359,   .002633,   .003359,    .00614,        0.,&
          &.003359,   .002633,   .002633,   .003359,        0.,   .002633,&
          &0.,        0.,        0.,        0.,   .002633,        0.,&
          &0./
-    data BCR5(1:MAXSP_NATIVE)/&
+    data BCR5(1:MAXSP_TABLE)/&
          &.011032,   .011032,        0.,   .011032,        0.,        0.,&
          &.011032,        0.,        0.,   .011032,        0.,        0.,&
          &0.,        0.,        0.,        0.,        0.,        0.,&
          &0./
-    data BCR6(1:MAXSP_NATIVE)/&
+    data BCR6(1:MAXSP_TABLE)/&
          &0.,        0.,  -.045532,        0.,        0.,        0.,&
          &0.,  -.045532,  -.045532,        0.,        0.,  -.045532,&
          &0.,        0.,        0.,        0.,  -.045532,        0.,&
          &0./
-    data BCR8(1:MAXSP_NATIVE)/&
+    data BCR8(1:MAXSP_TABLE)/&
          &.017727,   .017727,        0.,   .017727,        0.,        0.,&
          &.017727,        0.,        0.,   .017727,        0.,        0.,&
          &0.,        0.,        0.,        0.,        0.,        0.,&
          &0./
-    data BCR9(1:MAXSP_NATIVE)/&
+    data BCR9(1:MAXSP_TABLE)/&
          &-.000053,  -.000053,   .000022,  -.000053,        0.,        0.,&
          &-.000053,   .000022,   .000022,  -.000053,        0.,   .000022,&
          &0.,        0.,        0.,        0.,   .000022,        0.,&
          &0./
-    data BCR10(1:MAXSP_NATIVE)/&
+    data BCR10(1:MAXSP_TABLE)/&
          &.014098,   .014098,  -.013115,   .014098,        0.,        0.,&
          &.014098,  -.013115,  -.013115,   .014098,        0.,  -.013115,&
          &0.,        0.,        0.,        0.,  -.013115,        0.,&
          &0./
-    data CRSD(1:MAXSP_NATIVE)/&
+    data CRSD(1:MAXSP_TABLE)/&
          &.5000, .5000, .6957, .5000, .8871,    0., .6124, .6957, .6957,&
          &.4942,    0., .9310,    0.,    0.,    0.,    0., .9310,  .200,&
          &0./

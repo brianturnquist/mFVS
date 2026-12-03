@@ -7,6 +7,7 @@
 ! dispatch/fmcrow_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCROW_PN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_PN
   implicit none
   private
   public :: FMCROW_PN
@@ -116,7 +117,7 @@ contains
     !    38 = ---                      -                         0
     !    39 = OTHER                    quaking aspen            41
 
-    data ISPMAP(1:MAXSP_NATIVE) / 4, 4, 4, 1, 4,18, 4, 8,20,18,&
+    data ISPMAP(1:MAXSP_TABLE) / 4, 4, 4, 1, 4,18, 4, 8,20,18,&
          &11,15,15,15,13, 3,19, 7, 6,24,&
          &5,23,10,43,17,41,17,17,16, 1,&
          &14,11, 7,56,57,61,64, 0,41/

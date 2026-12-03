@@ -7,6 +7,7 @@
 ! dispatch/dunn_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DUNN_WS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS
   implicit none
   private
   public :: DUNN_WS, GETDUNN_WS
@@ -108,7 +109,7 @@ contains
 
     !  DATA STATEMENTS
 
-    data ADJFAC(1:MAXSP_NATIVE)/&
+    data ADJFAC(1:MAXSP_TABLE)/&
          &0.90, 1.00, 1.00, 1.00, 0.76, 1.00, 1.00, 1.00, 0.90, 0.90,&
          &0.90, 1.00, 1.00, 0.90, 0.90, 0.90, 0.90, 1.00, 0.90, 0.90,&
          &0.00, 1.00, 1.00, 0.90, 0.90, 0.90, 0.90, 0.60, 0.45, 0.45,&

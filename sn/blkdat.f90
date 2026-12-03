@@ -3,6 +3,8 @@
 !================================================!
 ! SN $Id$
 subroutine BLKDAT_SN
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SN, &
+       &NSPSPE_TABLE => NSPSPE_SN, MXFRCDS_TABLE => MXFRCDS_SN
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -45,7 +47,7 @@ subroutine BLKDAT_SN
 
   ! COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  XMIN(1:MAXSP_NATIVE) = [real :: &
+  XMIN(1:MAXSP_TABLE) = [real :: &
        &0.50, 2.08, 0.50, 1.00, 1.32, 2.51, 0.50, 2.53, 2.75, 0.50,&
        &5.05, 0.50, 4.70, 0.50, 1.33, 1.33, 0.66, 2.40, 1.35, 1.35,&
        &2.03, 0.50, 0.50, 0.50, 0.50, 2.08, 0.51, 0.63, 2.08, 2.08,&
@@ -57,14 +59,14 @@ subroutine BLKDAT_SN
        &4.70, 2.08, 0.55, 0.50, 0.50, 0.50, 0.50, 2.08, 2.08, 2.08]
 
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
-  ISPSPE = [integer :: 5,15,16,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,&
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 5,15,16,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,&
        &34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,&
        &52,53,54,55,56,57,59,60,61,62,63,64,65,66,67,68,69,70,&
        &71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87]
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 23.0,27.0,spread(21.0,1,2),22.0,20.0,24.0,&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 23.0,27.0,spread(21.0,1,2),22.0,20.0,24.0,&
        &spread(18.0,1,2),17.0,22.0,&
        &spread(20.0,1,9),&
        &spread(20.0,1,10),&
@@ -74,9 +76,9 @@ subroutine BLKDAT_SN
        &spread(20.0,1,10),&
        &spread(20.0,1,10),&
        &spread(20.0,1,10)]
-  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 103,104,105,106,621,110,113,114,116,117,&
        &118,109,111,112,412,402,108,102,115,  0]
-  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+  IFORST(1:MXFRCDS_TABLE) = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
        &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
@@ -89,7 +91,7 @@ subroutine BLKDAT_SN
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'FR ',   'JU ',   'PI ',   'PU ',   'SP ',   'SA ',   'SR ',&
        &'LL ',   'TM ',   'PP ',   'PD ',   'WP ',   'LP ',   'VP ',&
        &'BY ',   'PC ',   'HM ',   'FM ',   'BE ',   'RM ',   'SV ',&
@@ -104,7 +106,7 @@ subroutine BLKDAT_SN
        &'BO ',   'LO ',   'BK ',   'WI ',   'SS ',   'BD ',   'EL ',&
        &'WE ',   'AE ',   'RL ',   'OS ',   'OH ',   'OT ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'010',   '057',   '090',   '107',   '110',   '111',   '115',&
        &'121',   '123',   '126',   '128',   '129',   '131',   '132',&
        &'221',   '222',   '260',   '311',   '313',   '316',   '317',&
@@ -119,7 +121,7 @@ subroutine BLKDAT_SN
        &'837',   '838',   '901',   '920',   '931',   '950',   '970',&
        &'971',   '972',   '975',   '299',   '998',   '999']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'ABIES ','JUNIP ','PICEA ','PICL  ','PIEC2 ','PIEL  ','PIGL2 ',&
        &'PIPA2 ','PIPU5 ','PIRI  ','PISE  ','PIST  ','PITA  ','PIVI2 ',&
        &'TADI2 ','TAAS  ','TSUGA ','ACBA3 ','ACNE2 ','ACRU  ','ACSA2 ',&
@@ -277,7 +279,7 @@ subroutine BLKDAT_SN
   !  RESIDUAL ERROR ESTIMATES WERE MULTIPLIED BY 0.75 TO APPROXIMATE
   !  CORRECTION FOR MEASUREMENT ERROR; 5/10/91--WRW.
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.451100,   0.529700,   0.451100,   0.542800,   0.498700,&
        &0.525100,   0.436700,   0.441000,   0.469300,   0.552500,&
        &0.592100,   0.493700,   0.468700,   0.469300,   0.551100,&

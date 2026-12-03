@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1ie.f90 keeps
 ! the legacy external procedure.
 module RDBLK1IE_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE
   implicit none
   private
   public :: RDBLK1_IE
@@ -73,7 +74,7 @@ contains
     !....     LM  LL  PI  JU  PY  AS  CO  MM  PB  OH  OS
     !....
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: &
+    IRTSPC(1:MAXSP_TABLE) = [integer :: &
          &1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 22,&
          &23, 36, 33, 26, 38, 19, 24, 30, 30, 18, 17]
 

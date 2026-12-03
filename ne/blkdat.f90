@@ -3,6 +3,8 @@
 !================================================!
 ! NE $Id$
 subroutine BLKDAT_NE
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NE, &
+       &NSPSPE_TABLE => NSPSPE_NE, MXFRCDS_TABLE => MXFRCDS_NE
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -28,7 +30,7 @@ subroutine BLKDAT_NE
 
   !  SPECIES SPECIFIC BARK RATIOS
 
-  BKRAT(1:MAXSP_NATIVE) = [real :: .9349,.9349,.956,spread(.9324,1,4),.920,.920,.890,.964,&
+  BKRAT(1:MAXSP_TABLE) = [real :: .9349,.9349,.956,spread(.9324,1,4),.920,.920,.890,.964,&
        &spread(.950,1,4),spread(.934,1,2),spread(.964,1,8),.950,spread(.920,1,3),spread(.948,1,3),spread(.948,1,2),&
        &spread(.900,1,5),.950,spread(.900,1,5),spread(.900,1,3),spread(.900,1,5),.940,spread(.910,1,5),spread(.900,1,4),&
        &spread(.880,1,3),spread(.900,1,2),spread(.900,1,2),spread(.900,1,27),spread(.900,1,11)]
@@ -56,7 +58,7 @@ subroutine BLKDAT_NE
   !   HHTMAX, IFORST, OCURHT, AND OCURNF HAVE ALL BEEN SET TO ONE
   !   VALUE FOR THE NE VARIANT.
 
-  XMIN(1:MAXSP_NATIVE) = [real :: &
+  XMIN(1:MAXSP_TABLE) = [real :: &
        &.33, .50, .25, .25, .25, .25, .25, .25, .33, .25,&
        &.42, .33, .33, .33, .33, .25, .25, .25, .33, .25,&
        &.25, .42, .25, .33, .25, 1.0, .25, .25, .42, .42,&
@@ -68,7 +70,7 @@ subroutine BLKDAT_NE
        &.42, .42, .42, .33, .33, .33, .33, .58, .25, .58,&
        &1.0, .50, .33, .33, .33, .33, .33, .33, .33, .25,&
        &1.0, .42, .42, .25, .25, .42, .33, .33]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: &
+  HHTMAX(1:MAXSP_TABLE) = [real :: &
        &20., 24., 18., 16., 18., 16., 16., 18., 20., 14.,&
        &14., 16., 16., 16., 16., 16., 16., 16., 14., 14.,&
        &16., 18., 12., 20., 16., 20., 16., 16., 18., 22.,&
@@ -84,9 +86,9 @@ subroutine BLKDAT_NE
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  IFORST = 1
-  IFORCD = [integer :: 911,919,920,921,922,spread(0,1,15)]
-  ISPSPE = [integer :: 20,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,&
+  IFORST(1:MXFRCDS_TABLE) = 1
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 911,919,920,921,922,spread(0,1,15)]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 20,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,&
        &43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,&
        &61,62,63,64,65,66,67,68,69,70,72,73,74,75,76,77,78,79,&
        &80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,&
@@ -94,15 +96,15 @@ subroutine BLKDAT_NE
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
 
-  OCURHT(1:16,1:MAXSP_NATIVE) = 1.0
+  OCURHT(1:16,1:MAXSP_TABLE) = 1.0
 
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
 
-  OCURNF(1:20,1:MAXSP_NATIVE) = 1.0
+  OCURNF(1:20,1:MAXSP_TABLE) = 1.0
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'BF ',   'TA ',   'WS ',   'RS ',   'NS ',   'BS ',   'PI ',&
        &'RN ',   'WP ',   'LP ',   'VP ',   'WC ',   'AW ',   'RC ',&
        &'JU ',   'EH ',   'HM ',   'OP ',   'JP ',   'SP ',   'TM ',&
@@ -120,7 +122,7 @@ subroutine BLKDAT_NE
        &'BE ',   'ST ',   'AI ',   'SE ',   'AH ',   'DW ',   'HT ',&
        &'HH ',   'PL ',   'PR ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'012',   '071',   '094',   '097',   '091',   '095',   '090',&
        &'125',   '129',   '131',   '132',   '241',   '043',   '068',&
        &'057',   '261',   '260',   '100',   '105',   '110',   '123',&
@@ -138,7 +140,7 @@ subroutine BLKDAT_NE
        &'313',   '315',   '341',   '356',   '391',   '491',   '500',&
        &'701',   '760',   '761']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'ABBA  ','LALA  ','PIGL  ','PIRU  ','PIAB  ','PIMA  ','PICEA ',&
        &'PIRE  ','PIST  ','PITA  ','PIVI2 ','THOC2 ','CHTH2 ','JUVI  ',&
        &'JUNIP ','TSCA  ','TSUGA ','PINUS ','PIBA2 ','PIEC2 ','PIPU5 ',&
@@ -160,7 +162,7 @@ subroutine BLKDAT_NE
        &470,510,520,530,540,550,570,610,620,640,&
        &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'BF1','TA1','WS1','RS1','NS1','BS1','PI1','RN1','WP1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'BF1','TA1','WS1','RS1','NS1','BS1','PI1','RN1','WP1',&
        &'LP1','VP1','WC1','AW1','RC1','JU1','EH1','HM1','OP1','JP1',&
        &'SP1','TM1','PP1','PD1','SC1','OS1','RM1','SM1','BM1','SV1',&
        &'YB1','SB1','RB1','PB1','GB1','HI1','PH1','SL1','SH1','MH1',&
@@ -192,7 +194,7 @@ subroutine BLKDAT_NE
        &'BN3','WN3','OO3','MG3','MV3','AP3','WT3','BG3','SD3','PW3',&
        &'SY3','WL3','BK3','BL3','SS3','BW3','WB3','EL3','AE3','RL3',&
        &'OH3','BE3','ST3','AI3','SE3','AH3','DW3','HT3','HH3','PL3',&
-       &'PR3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'PR3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !     SPECIES LIST FOR NORTHEASTERN UNITED STATES
 
@@ -311,7 +313,7 @@ subroutine BLKDAT_NE
   !  ERROR BY SPECIES IN THE CS-TWIGS PUBLICATIONS, AND EXPANDING
   !  THE NE-TWIGS ANNUAL VALUES BY THAT FACTOR.
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: .016,.025,.025,spread(.022,1,4),.058,.071,.053,.036,spread(.019,1,4),&
+  SIGMAR(1:MAXSP_TABLE) = [real :: .016,.025,.025,spread(.022,1,4),.058,.071,.053,.036,spread(.019,1,4),&
        &spread(.025,1,2),spread(.036,1,8),.112,spread(.093,1,3),spread(.102,1,3),spread(.074,1,2),spread(.029,1,5),.054,&
        &spread(.063,1,5),&
        &spread(.189,1,3),spread(.070,1,5),.075,spread(.066,1,5),spread(.091,1,4),spread(.069,1,3),spread(.153,1,2),&

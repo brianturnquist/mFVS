@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_IE_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE
   implicit none
   private
   public :: SITSET_IE
@@ -54,7 +55,7 @@ contains
          &290.,330.,380.,440.,500.,500.,390.,390.,440.,180.,&
          &290.,400.,350.,390.,260.,300.,220.,220.,160.,300./
 
-    data MAPSIT(:,1:MAXSP_NATIVE)/&
+    data MAPSIT(:,1:MAXSP_TABLE)/&
          &330*0,&
          &30*0,& !WB
          &25,29,35,35,32,34,35,32,27,39,37,32,36,41,41,41,& !LM

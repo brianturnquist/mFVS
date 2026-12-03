@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/essubh_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESSUBH_EM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM
   implicit none
   private
   public :: ESSUBH_EM
@@ -45,7 +46,7 @@ contains
     !     BY SPECIES AND H.T. GROUP
     !     H.T.GROUP--> WET DF  DRY D-FIR  GRAND F   WRC/WH     SAF
 
-    data UHAB(:,1:MAXSP_NATIVE)/      0.0,      0.0,      0.0,      0.0,     0.0,&
+    data UHAB(:,1:MAXSP_TABLE)/      0.0,      0.0,      0.0,      0.0,     0.0,&
          &-0.01541, -0.03814,  0.11409,  0.35334,     0.0,&
          &-0.21858, -0.03354,  0.22756,  0.51988,     0.0,&
          &0.0,      0.0,      0.0,      0.0,     0.0,&
@@ -62,7 +63,7 @@ contains
     !     UPRE HOLDS COEFFICIENTS FOR SUBSEQUENT HEIGHTS BY PREP/SPECIES
     !     SITE PREP--> NONE      MECH       BURN      ROAD
 
-    data UPRE(:,1:MAXSP_NATIVE)/   0.0,       0.0,       0.0,      0.0,&
+    data UPRE(:,1:MAXSP_TABLE)/   0.0,       0.0,       0.0,      0.0,&
          &0.0,  -0.11310,  -0.06246, 0.009632,&
          &0.0,   0.06961,   0.19508,  0.17952,&
          &0.,        0.,        0.,       0.,&
@@ -79,7 +80,7 @@ contains
     !     UPHY HOLDS COEF'S FOR SUBS HEIGHTS BY PHYS & H.T. GROUP
     !     PHYS.POS-->  BOTTOM    LOWER      MID      UPPER   RIDGE
 
-    data UPHY(:,1:MAXSP_NATIVE)/ -0.18731, -0.48682, -0.32160, -0.16113,       0.0,&
+    data UPHY(:,1:MAXSP_TABLE)/ -0.18731, -0.48682, -0.32160, -0.16113,       0.0,&
          &0.0,      0.0,      0.0,      0.0,       0.0,&
          &-0.27801, -0.20433, -0.12317, -0.26736,       0.0,&
          &0.,       0.,       0.,       0.,       0.0,&

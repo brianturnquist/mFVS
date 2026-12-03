@@ -7,6 +7,7 @@
 ! dispatch/formcl_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FORMCL_FVS_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: FORMCL_FVS_CA
@@ -41,7 +42,7 @@ contains
 
     !  ROGUE RIVER FORM CLASS VALUES
 
-    data ROGRFC(1:MAXSP_NATIVE,:)/&
+    data ROGRFC(1:MAXSP_TABLE,:)/&
          &95., 94., 95., 96., 95., 94., 94., 91., 96., 92.,&
          &95., 95., 95., 95., 93., 94., 94., 93., 95., 95.,&
          &95., 93., 95., 98., 95., 95., 94., 95., 95., 89.,&
@@ -74,7 +75,7 @@ contains
 
     !  SISKIYOU FORM CLASS VALUES
 
-    data SISKFC(1:MAXSP_NATIVE,:)/&
+    data SISKFC(1:MAXSP_TABLE,:)/&
          &94., 89., 96., 93., 92., 96., 93., 93., 93., 91.,&
          &96., 96., 91., 91., 93., 96., 96., 93., 91., 91.,&
          &91., 93., 91., 88., 91., 95., 95., 95., 95., 95.,&
@@ -107,7 +108,7 @@ contains
 
     !  BLM ROSENBURG FORM CLASS VALUES
 
-    data BLM710(1:MAXSP_NATIVE)/&
+    data BLM710(1:MAXSP_TABLE)/&
          &73., 86., 80., 87., 76., 76., 89., 91., 76., 80.,&
          &80., 80., 80., 80., 80., 91., 80., 88., 80., 80.,&
          &76., 76., 76., 76., 76., 80., 80., 80., 80., 80.,&
@@ -116,7 +117,7 @@ contains
 
     !  BLM MEDFORD FORM CLASS VALUES
 
-    data BLM711(1:MAXSP_NATIVE)/&
+    data BLM711(1:MAXSP_TABLE)/&
          &70., 78., 78., 91., 78., 78., 87., 91., 70., 73.,&
          &68., 68., 68., 68., 70., 84., 76., 85., 68., 68.,&
          &70., 74., 70., 76., 70., 80., 80., 80., 80., 80.,&
@@ -125,7 +126,7 @@ contains
 
     !  BLM COOS BAY FORM CLASS VALUES
 
-    data BLM712(1:MAXSP_NATIVE)/&
+    data BLM712(1:MAXSP_TABLE)/&
          &70., 78., 78., 91., 75., 75., 87., 92., 72., 80.,&
          &80., 80., 80., 80., 75., 91., 80., 88., 80., 80.,&
          &60., 76., 75., 70., 74., 80., 80., 80., 80., 80.,&

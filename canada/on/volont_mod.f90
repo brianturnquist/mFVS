@@ -6,6 +6,7 @@
 ! callers import them from this module, so the compiler checks their
 ! arguments; canada/on/volont.f90 keeps the legacy external procedures.
 module VOLONT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
   public :: VOLONT, HONER, ZAKVOL, ZAKHT, MOWRASKI
@@ -71,7 +72,7 @@ contains
     !       ISPMPH = SPECIES MAPPING FOR HONER EQUATIONS
     !       ISPMPM = SPECIES MAPPING FOR MOWRASKI CULL EQUATIONS
 
-    data ISPMPZ(1:MAXSP_NATIVE)/& ! Zak
+    data ISPMPZ(1:MAXSP_TABLE)/& ! Zak
          &3, 3, 2, 2, 1, 5, 4, 6, 4,12,&
          &7,12,12,12,11,11,11, 8, 8,11,&
          &11,11,11,10,11, 8, 8,11,11,11,&
@@ -81,7 +82,7 @@ contains
          &11,11,11,11,11,11,11,11, 3, 1,&
          &5, 4/
 
-    data ISPMPH(1:MAXSP_NATIVE)/& ! Honer
+    data ISPMPH(1:MAXSP_TABLE)/& ! Honer
          &3, 4, 2, 2, 1, 5, 7, 9, 6,11,&
          &10, 8, 1,10,18,18,26,13,13,23,&
          &20,22,22,14,21,12,12,17,19,16,&
@@ -91,7 +92,7 @@ contains
          &23,23,23,12,12,12,12,22, 3, 1,&
          &5, 6/
 
-    data ISPMPM(1:MAXSP_NATIVE)/& ! Mowraski
+    data ISPMPM(1:MAXSP_TABLE)/& ! Mowraski
          &3, 3, 2, 2, 1, 5, 5, 6, 4, 8,&
          &7, 9, 4, 7,14,14,10,13,14,13,&
          &4,14,14,13,13,12,13,13,13,13,&

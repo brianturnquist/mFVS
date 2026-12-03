@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1bc.f90 keeps
 ! the legacy external procedure.
 module RDBLK1BC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
   public :: RDBLK1_BC
@@ -64,7 +65,7 @@ contains
 
     !     Assume birch = non-host (NH)(40) for i=11,15
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3,  4,  5,  6,  7,  8,  9, 10,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 1,  2,  3,  4,  5,  6,  7,  8,  9, 10,&
          &40, 19, 24,  3, 40]
 
     DICLAS = [real :: 0.0, 5.0, 12.0, 24.0]

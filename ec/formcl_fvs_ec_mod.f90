@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/formcl_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FORMCL_FVS_EC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC
   implicit none
   private
   public :: FORMCL_FVS_EC
@@ -93,7 +94,7 @@ contains
 
     !  GIFFORD PINCHOT FORM CLASS VALUES
 
-    data GIFPFC(1:MAXSP_NATIVE,:)/&
+    data GIFPFC(1:MAXSP_TABLE,:)/&
          &84., 76., 82., 87., 70., 84., 82., 80., 80., 76.,&
          &86., 82., 60., 82., 84., 84., 75., 76., 60., 74.,&
          &74., 74., 70., 75., 74., 75., 74., 70., 74., 75.,&
@@ -121,7 +122,7 @@ contains
 
     !  MOUNT HOOD FORM CLASS VALUES
 
-    data MTHDFC(1:MAXSP_NATIVE,:)/&
+    data MTHDFC(1:MAXSP_TABLE,:)/&
          &84., 86., 76., 87., 75., 76., 76., 77., 84., 79.,&
          &78., 72., 60., 82., 78., 76., 75., 75., 60., 74.,&
          &74., 74., 70., 75., 70., 75., 74., 70., 74., 75.,&
@@ -149,7 +150,7 @@ contains
 
     !  OKANOGAN FORM CLASS VALUES
 
-    data OKANFC(1:MAXSP_NATIVE,:)/&
+    data OKANFC(1:MAXSP_TABLE,:)/&
          &78., 78., 72., 82., 75., 76., 85., 82., 84., 78.,&
          &87., 75., 56., 82., 78., 76., 75., 75., 60., 74.,&
          &74., 74., 70., 75., 70., 75., 74., 70., 74., 75.,&
@@ -177,7 +178,7 @@ contains
 
     !  WENATCHEE FORM CLASS VALUES
 
-    data WENAFC(1:MAXSP_NATIVE,:)/&
+    data WENAFC(1:MAXSP_TABLE,:)/&
          &83., 77., 75., 85., 69., 78., 82., 79., 76., 77.,&
          &87., 82., 56., 82., 78., 78., 75., 75., 60., 74.,&
          &74., 74., 70., 75., 70., 75., 74., 70., 74., 75.,&

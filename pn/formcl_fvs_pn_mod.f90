@@ -7,6 +7,7 @@
 ! dispatch/formcl_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FORMCL_FVS_PN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_PN
   implicit none
   private
   public :: FORMCL_FVS_PN
@@ -40,7 +41,7 @@ contains
 
     !  OLYMPIC FORM CLASS VALUES  (ALSO USE FOR QUINAULT)
 
-    data OLYMFC(1:MAXSP_NATIVE,:)/&
+    data OLYMFC(1:MAXSP_TABLE,:)/&
          &97., 97., 86., 97., 83., 89., 88., 99., 81., 90., 96.,&
          &92., 79., 95., 89., 82., 82., 93., 96., 98., 86., 84.,&
          &79., 79., 87., 85., 82., 95., 81., 92., 96., 96., 76.,&
@@ -68,7 +69,7 @@ contains
 
     !  SIUSLAW FORM CLASS VALUES
 
-    data SIUSFC(1:MAXSP_NATIVE,:)/&
+    data SIUSFC(1:MAXSP_TABLE,:)/&
          &95., 97., 86., 96., 83., 89., 88., 88., 81., 90., 98.,&
          &92., 79., 93., 89., 73., 82., 68., 75., 89., 86., 84.,&
          &79., 79., 87., 85., 82., 95., 81., 92., 96., 96., 76.,&
@@ -94,19 +95,19 @@ contains
          &75., 74., 79., 79., 79., 82., 74., 92., 96., 86., 65.,&
          &82., 95., 84., 92., 78., 78./
 
-    data BLM708(1:MAXSP_NATIVE)/&
+    data BLM708(1:MAXSP_TABLE)/&
          &84., 86., 84., 82., 75., 80., 84., 73., 73., 77., 68.,&
          &75., 75., 76., 82., 80., 75., 76., 88., 72., 84., 88.,&
          &70., 70., 75., 75., 74., 70., 60., 75., 82., 82., 60.,&
          &70., 70., 75., 75., 74., 74./
 
-    data BLM709(1:MAXSP_NATIVE)/&
+    data BLM709(1:MAXSP_TABLE)/&
          &82., 78., 82., 78., 78., 78., 78., 78., 70., 78., 78.,&
          &78., 72., 78., 70., 78., 78., 72., 80., 78., 78., 80.,&
          &78., 78., 80., 78., 82., 78., 78., 78., 78., 78., 78.,&
          &78., 78., 78., 78., 78., 78./
 
-    data BLM712(1:MAXSP_NATIVE)/&
+    data BLM712(1:MAXSP_TABLE)/&
          &80., 84., 86., 80., 75., 80., 78., 70., 70., 72., 80.,&
          &75., 76., 80., 80., 74., 75., 70., 84., 72., 82., 82.,&
          &82., 70., 82., 75., 74., 70., 60., 75., 82., 82., 82.,&

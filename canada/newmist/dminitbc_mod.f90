@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; canada/newmist/dminitbc.f90
 ! keeps the legacy external procedure.
 module DMINITBC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
   public :: DMINIT
@@ -127,7 +128,7 @@ contains
     !.... 'PW','LW','FD','BG','HW','CW','PL','SE','BL','PY',
     !.... 'EP','AT','AC','OC','OH'
 
-    data TPOPAQ(1:MAXSP_NATIVE) /&
+    data TPOPAQ(1:MAXSP_TABLE) /&
          &1.2,& !PW
          &0.9,& !LW
          &1.5,& !FD

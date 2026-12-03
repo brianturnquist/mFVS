@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISINT_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: MISINT_SO
@@ -76,7 +77,7 @@ contains
 
     !.... Species character representations
     !....
-    data (ACSP(I),I = 1,MAXSP_NATIVE)&
+    data (ACSP(I),I = 1,MAXSP_TABLE)&
          !....    1    2    3    4    5    6    7    8    9    10   11
          &/'WP','SP','DF','WF','MH','IC','LP','ES','SH','PP','WJ',&
          !....    12   13   14   15   16   17   18   19   20   21   22
@@ -86,7 +87,7 @@ contains
 
     !.... Species affected by mistletoe
 
-    data (AFIT(I),I = 1,MAXSP_NATIVE)&
+    data (AFIT(I),I = 1,MAXSP_TABLE)&
          &/  1,   1,   1,   1,   1,   0,   1,   0,   1,   1,   0,&
          &1,   1,   1,   1,   1,   1,   0,   1,   0,   0,   0,&
          &0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0/
@@ -96,7 +97,7 @@ contains
     !....    Interim Dwarf Mistletoe Impact Modeling System
     !....    Users Guide and Reference Manual, February, 1993
 
-    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0,1.0,1.0,1.0,.94,.80,.59,& ! WP 1
          &1.0,1.0,1.0,1.0,.94,.80,.59,& ! SP 2
          &1.0,.98,.97,.85,.80,.52,.44,& ! DF 3
@@ -149,7 +150,7 @@ contains
     !.... when appropriat default values are developed, they will be
     !.... set here.
 
-    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! WP 1
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! SP 2
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! DF 3
@@ -186,7 +187,7 @@ contains
 
     !.... Mortality coefficients
 
-    data ((APMC(I,J),J = 1,3),I = 1,MAXSP_NATIVE)&
+    data ((APMC(I,J),J = 1,3),I = 1,MAXSP_TABLE)&
          &/0.00112,  0.02170, -0.00171,& ! WP 1
          &0.00112,  0.02170, -0.00171,& ! SP 2
          &0.01319, -0.01627,  0.00822,& ! DF 3

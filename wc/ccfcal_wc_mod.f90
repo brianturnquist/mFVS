@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CCFCAL_WC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC
   implicit none
   private
   public :: CCFCAL_WC
@@ -91,7 +92,7 @@ contains
 
     !  DATA STATEMENTS
 
-    data INDCCF(1:MAXSP_NATIVE)/&
+    data INDCCF(1:MAXSP_TABLE)/&
          &3*4,13,2*9,13,2*6,14,15,10,2*1,10,2*3,6,2*12,&
          &8,2*2,8,16,3*8,6, 6,2*15,7*8/
     data RD1/&

@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: HTGF_CR, HTCONS_CR
@@ -64,7 +65,7 @@ contains
 
     ! LOAD HEIGHT-TO-SITE FOR SOUTHWEST MC MODEL TYPE
 
-    data (HTOSI(1,I),I = 1,MAXSP_NATIVE)/&
+    data (HTOSI(1,I),I = 1,MAXSP_TABLE)/&
          &1.25, 1.25, 1.18, 1.00, 1.20, 1.00, 1.00, 1.00, 1.00, 1.00,&
          &1.20, 1.00, 1.20, 1.20, 1.20, 1.00, 1.20, 1.20, 1.20, 1.00,&
          &1.15, 1.15, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
@@ -72,7 +73,7 @@ contains
 
     ! LOAD HEIGHT-TO-SITE FOR SOUTHWEST PP MODEL TYPE
 
-    data (HTOSI(2,I),I = 1,MAXSP_NATIVE)/&
+    data (HTOSI(2,I),I = 1,MAXSP_TABLE)/&
          &1.25, 1.25, 1.18, 1.00, 1.20, 1.00, 1.00, 1.00, 1.00, 1.00,&
          &1.15, 1.00, 1.20, 1.15, 1.20, 1.00, 1.20, 1.20, 1.20, 1.00,&
          &1.15, 1.15, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
@@ -80,7 +81,7 @@ contains
 
     ! LOAD HEIGHT-TO-SITE FOR BLACK HILL PP MODEL TYPE
 
-    data (HTOSI(3,I),I = 1,MAXSP_NATIVE)/&
+    data (HTOSI(3,I),I = 1,MAXSP_TABLE)/&
          &1.13, 1.13, 1.10, 1.10, 1.13, 1.10, 1.10, 1.10, 1.00, 1.07,&
          &1.13, 1.00, 1.10, 1.10, 1.10, 1.00, 1.15, 1.15, 1.15, 1.00,&
          &1.05, 1.05, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
@@ -88,7 +89,7 @@ contains
 
     ! LOAD HEIGHT-TO-SITE FOR SPRUCE-FIR MODEL TYPE
 
-    data (HTOSI(4,I),I = 1,MAXSP_NATIVE)/&
+    data (HTOSI(4,I),I = 1,MAXSP_TABLE)/&
          &1.15, 1.15, 1.18, 1.00, 1.15, 1.00, 1.00, 1.00, 1.00, 1.00,&
          &1.10, 1.00, 1.15, 1.05, 1.15, 1.00, 1.10, 1.10, 1.10, 1.00,&
          &1.05, 1.05, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
@@ -96,7 +97,7 @@ contains
 
     ! LOAD HEIGHT-TO-SITE FOR LODGEPOLE PINE MODEL TYPE
 
-    data (HTOSI(5,I),I = 1,MAXSP_NATIVE)/&
+    data (HTOSI(5,I),I = 1,MAXSP_TABLE)/&
          &1.25, 1.25, 1.25, 1.10, 1.25, 1.10, 1.10, 1.10, 1.00, 1.07,&
          &1.30, 1.00, 1.25, 1.20, 1.20, 1.00, 1.20, 1.20, 1.20, 1.00,&
          &1.18, 1.18, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
@@ -104,7 +105,7 @@ contains
 
     ! LOAD HEIGHT-TO-SITE FOR ASPEN MODEL TYPE
 
-    data (HTOSI(6,I),I = 1,MAXSP_NATIVE)/&
+    data (HTOSI(6,I),I = 1,MAXSP_TABLE)/&
          &1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
          &1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&
          &1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00,&

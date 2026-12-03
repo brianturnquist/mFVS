@@ -3,6 +3,8 @@
 !================================================!
 ! LS $Id$
 subroutine BLKDAT_LS
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_LS, &
+       &NSPSPE_TABLE => NSPSPE_LS, MXFRCDS_TABLE => MXFRCDS_LS
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -29,7 +31,7 @@ subroutine BLKDAT_LS
   !  SPECIES SPECIFIC BARK RATIOS.  FROM RAILE, G.K. 1982. ESTIMATING
   !  STUMP VOLUME. RES. PAP. NC-224, 4 P.
 
-  BKRAT(1:MAXSP_NATIVE) = [real :: spread(.91,1,5),spread(.95,1,2),spread(.94,1,3),.95,spread(.91,1,3),spread(.94,1,2),.93,&
+  BKRAT(1:MAXSP_TABLE) = [real :: spread(.91,1,5),spread(.95,1,2),spread(.94,1,3),.95,spread(.91,1,3),spread(.94,1,2),.93,&
        &spread(.94,1,3),spread(.93,1,3),&
        &.94,.92,spread(.94,1,3),.92,spread(.91,1,4),spread(.92,1,3),spread(.94,1,3),spread(.92,1,3),spread(.94,1,6),&
        &spread(.92,1,20)]
@@ -57,7 +59,7 @@ subroutine BLKDAT_LS
   !   HHTMAX, IFORST, OCURHT, AND OCURNF HAVE ALL BEEN SET TO ONE
   !   VALUE FOR THE LS VARIANT.
 
-  XMIN(1:MAXSP_NATIVE) = [real :: &
+  XMIN(1:MAXSP_TABLE) = [real :: &
        &0.33, 0.33, 0.25, 0.25, 0.33, 0.25, 0.25, 0.33, 0.25, 0.50,&
        &0.33, 0.25, 0.25, 0.33, 0.33, 0.42, 0.42, 0.42, 1.00, 0.42,&
        &0.33, 0.33, 0.50, 0.42, 0.33, 0.25, 0.25, 0.25, 0.42, 0.33,&
@@ -66,7 +68,7 @@ subroutine BLKDAT_LS
        &0.25, 2.10, 0.42, 0.50, 0.25, 0.25, 0.25, 0.42, 0.33, 0.58,&
        &0.33, 2.10, 0.33, 4.70, 1.00, 2.10, 0.50, 2.10]
 
-  HHTMAX(1:MAXSP_NATIVE) = [real :: &
+  HHTMAX(1:MAXSP_TABLE) = [real :: &
        &14., 20., 18., 18., 20., 18., 18., 20., 16., 24.,&
        &16., 16., 16., 16., 18., 24., 24., 18., 20., 26.,&
        &16., 12., 20., 22., 16., 16., 16., 14., 24., 16.,&
@@ -79,9 +81,9 @@ subroutine BLKDAT_LS
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  IFORST = 1
-  IFORCD = [integer :: 902,903,904,906,907,909,910,913,spread(0,1,12)]
-  ISPSPE = [integer :: 15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,&
+  IFORST(1:MXFRCDS_TABLE) = 1
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 902,903,904,906,907,909,910,913,spread(0,1,12)]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,&
        &33,34,35,36,37,38,39,40,41,42,43,45,46,47,48,50,51,52,&
        &53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68]
 
@@ -95,7 +97,7 @@ subroutine BLKDAT_LS
 
   !  COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'JP ',   'SC ',   'RN ',   'RP ',   'WP ',   'WS ',   'NS ',&
        &'BF ',   'BS ',   'TA ',   'WC ',   'EH ',   'OS ',   'RC ',&
        &'BA ',   'GA ',   'EC ',   'SV ',   'RM ',   'BC ',   'AE ',&
@@ -107,7 +109,7 @@ subroutine BLKDAT_LS
        &'HT ',   'AP ',   'BG ',   'SY ',   'PR ',   'CC ',   'PL ',&
        &'WI ',   'BL ',   'DM ',   'SS ',   'MA ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'105',   '130',   '125',   '125',   '129',   '094',   '091',&
        &'012',   '095',   '071',   '241',   '261',   '299',   '068',&
        &'543',   '544',   '742',   '317',   '316',   '762',   '972',&
@@ -119,7 +121,7 @@ subroutine BLKDAT_LS
        &'500',   '660',   '693',   '731',   '761',   '763',   '760',&
        &'920',   '922',   '923',   '931',   '935']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'PIBA2 ','PISY  ','PIRE  ','PIRE  ','PIST  ','PIGL  ','PIAB  ',&
        &'ABBA  ','PIMA  ','LALA  ','THOC2 ','TSCA  ','2TN   ','JUVI  ',&
        &'FRNI  ','FRPE  ','PODE3 ','ACSA2 ','ACRU  ','PRSE2 ','ULAM  ',&
@@ -133,7 +135,7 @@ subroutine BLKDAT_LS
 
   JTYPE = 0
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'JP1','SC1','RN1','RP1','WP1','WS1','NS1','BF1','BS1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'JP1','SC1','RN1','RP1','WP1','WS1','NS1','BF1','BS1',&
        &'TA1','WC1','EH1','OS1','RC1','BA1','GA1','EC1','SV1',&
        &'RM1','BC1','AE1','RL1','RE1','YB1','BW1','SM1','BM1','AB1',&
        &'WA1','WO1','SW1','BR1','CK1','RO1','BO1','NP1','BH1','PH1',&
@@ -153,7 +155,7 @@ subroutine BLKDAT_LS
        &'WA3','WO3','SW3','BR3','CK3','RO3','BO3','NP3','BH3','PH3',&
        &'SH3','BT3','QA3','BP3','PB3','__3','BN3','WN3','HH3','BK3',&
        &'OH3','BE3','ST3','MM3','AH3','AC3','HK3','DW3','HT3','AP3',&
-       &'BG3','SY3','PR3','CC3','PL3','WI3','BL3','DM3','SS3','MA3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'BG3','SY3','PR3','CC3','PL3','WI3','BL3','DM3','SS3','MA3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !     SPECIES LIST FOR LAKE STATES
 
@@ -229,7 +231,7 @@ subroutine BLKDAT_LS
   !  SIGMAR ARE THE ERROR TERMS FOR DIAMETER GROWTH.  THESE COEFFICIENTS
   !  ARE THE ROOT MEAN SQUARE ERROR FOR EACH EQUATION.
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.68835, 0.68835, 0.60636, 0.60636, 0.70830,&
        &0.70822, 0.70822, 0.61382, 0.65838, 0.76397,&
        &0.65362, 0.55220, 0.60636, 0.60928, 0.69442,&
@@ -248,7 +250,7 @@ subroutine BLKDAT_LS
   !     DATA STATEMENTS FOR VARIABLES IN VARCOM COMMON BLOCK IN THE
   !     FOLLOWING DATA STATEMENTS
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &4.5084,   4.5457,   4.5084,   4.5084,   4.6090,   4.5084,&
        &4.5084,   4.5084,   4.5084,   4.5084,   4.5084,   4.5084,&
        &4.0374,   4.4718,   4.6155,   4.6155,   4.9396,   4.5991,&
@@ -262,7 +264,7 @@ subroutine BLKDAT_LS
        &4.4207,   4.4207,   3.9678,   4.4911,   4.4911,   4.4207,&
        &4.3383,   4.4207]
 
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-6.0116,  -6.8000,  -6.0116,  -6.0116,  -6.1896,  -6.0116,&
        &-6.0116,  -6.0116,  -6.0116,  -6.0116,  -6.0116,  -6.0116,&
        &-4.2964,  -5.0078,  -6.2945,  -6.2945,  -8.1838,  -6.6706,&

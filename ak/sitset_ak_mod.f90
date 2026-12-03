@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: SITSET_AK
@@ -115,17 +116,17 @@ contains
 
     !  DATA STATEMENTS:
 
-    data SDICON(1:MAXSP_NATIVE) / &
+    data SDICON(1:MAXSP_TABLE) / &
          & 790., 602., 592., 387., 412., 412., 500., 654., 679., 762., &
          & 682., 687., 412., 441., 441., 466., 466., 384., 562., 452., &
          & 447., 447., 452./
 
-    data SLO(1:MAXSP_NATIVE) / &
+    data SLO(1:MAXSP_TABLE) / &
          & 35., 20., 25., 25., 30., 30., 20., 40., 15., 30., &
          & 35., 20., 30., 20., 75., 35., 45., 45., 45., 45., &
          & 20., 30., 20./
 
-    data SHI(1:MAXSP_NATIVE) / &
+    data SHI(1:MAXSP_TABLE) / &
          & 105.,  65.,  75.,  55.,  85.,  85.,  55., 125.,  55.,  85., &
          & 105.,  65.,  85., 50., 135., 75., 90., 105.,  85., 105., &
          & 50.,  70.,  50./

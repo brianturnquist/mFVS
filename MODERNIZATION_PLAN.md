@@ -2564,7 +2564,7 @@ several native implementations against the same configuration.
   restored exact parity. The ON profile is excluded from the hotspot
   results. All eight uninstrumented ON pairs matched SP19.
 
-- [ ] **SP14a — Separate the remaining native extents from common storage.**
+- [x] **SP14a — Separate the remaining native extents from common storage.**
   Start with the establishment families in SP09, before compiling all
   implementations into every variant. Give `NSPSPE` and `MXFRCDS`
   storage maxima of 87 and 23, and preserve each default's active sprouting
@@ -2580,12 +2580,62 @@ several native implementations against the same configuration.
   active establishment extents and preserve native outputs and restart
   bytes. Test padded tails on defaults with smaller tables.
 
+  Result, 2 December 2026. The establishment storage is 87 sprouting
+  species and 23 forest codes in
+  every build. `CFG_NSPSPE` and `CFG_MXFRCDS` preserve the native extents.
+  `ESCOMN` keeps its member order and `OCURNF` keeps forest code as the
+  first index. CR initializes all 23 forest-code rows. Its STRP lookup keeps
+  the historical 20-row search. The variant coefficient banks and former
+  BLOCK DATA assignments import their own table lengths from
+  `NATIVE_EXTENTS_MOD`.
+
+  Exact GNU Make parity passed for 24/24 defaults against corrected
+  `513a51c5` and pre-task `a7cb4fb3`, including the SP19 Canadian decks
+  and normalized restart bytes. The IE and NE decks also passed with
+  `NSPSPE` and `MXFRCDS` tails poisoned. IE's initialization image
+  matched `a7cb4fb3` across 1,732 COMMON members with the native table
+  sections compared. First-call library dimensions and species checks
+  passed for IE, BC and ON. The common-source prototype compiled all
+  initializers together, with the ON restart limitation in SP14 below.
+
+  SP15 identity audit, 2 December 2026. The live index reports 859 direct
+  reads of `VARIANTCD` or `LMETRICVAR` in 92 files, excluding `PRGPRM`
+  definitions. Regenerate the file and line list with
+  `python3 -B tests/parity/module_inventory.py --configuration --detail`
+  and filter `sites` to those names. The largest variant branches are in
+  `CRATET`, `MORTS_VBASE` and `REGENT`. The metric reads also cover input,
+  establishment, fire and database/report output.
+
+  `fvsSetCmdLine` reaches `FILOPN` before `GRINIT`. The interactive banner
+  reads the compile-time metric flag and `VARACD` from `CONTRL`. At that
+  point the selected configuration must already supply the banner identity
+  and the initialized I/O defaults. Before `GRINIT`, a client can also
+  call `FVSDIMSIZES` or `fvsSpeciesCodeC`, and `fvsRestart` can reach
+  `GETSTD` and `VARGET` (including `VARGET`'s compile-time restart-layout
+  selection). Bind and initialize the selected default before these paths.
+  Set `VARACD` during `GRINIT` as the per-variant implementations do, and
+  preserve the established restart record layouts when replacing
+  `VARGET` and `VARPUT`'s identity tests.
+
 - [ ] **SP14 — Converge the manifests (checkpoint).**
   Depends on SP14a.
   Give all 24 variants one common source list plus their own `PRGPRM`, and
   build all 24 programs from it. Acceptance: 24/24 identical, including the
   SP19 Canadian decks. Record the revision as the per-variant comparison
   baseline for SP17.
+
+  Blocked on 2 December 2026 by
+  [bug 73](FOUND_BUGS.md#73-ons-fire-initialization-leaves-four-species-snag-classes-undefined).
+  The disposable common-source prototype linked IE and ON with a species
+  storage dimension of 108. ON's `ONRestart.stop` and `ONLimitRestart.stop`
+  each changed 16 normalized bytes, all in the `TFALL` values for two of
+  its four species without explicit snag classes. The establishment-only
+  ON build matched the pre-task reference. Retaining ON's physical
+  `MAXSP = 72` in the common-source build failed to compile inactive
+  species-indexed `DATA` tables such as CS and NE's `BALMOD` tables.
+  The common manifests are deferred under plan rule 4. Resolve the four
+  ON species' intended coefficients as a separate correction before the
+  24-variant SP14 checkpoint and the SP17 baseline.
 
 ## Phase 7. One program
 

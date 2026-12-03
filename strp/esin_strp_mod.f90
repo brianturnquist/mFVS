@@ -19,7 +19,7 @@ contains
     use KEYDMP_MOD, only: KEYDMP
     use KEYRDR_MOD, only: KEYRDR
     use FNDKEY_MOD, only: FNDKEY
-    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_NSPSPE
     use ESRANN_MOD, only: ESRNSD
     use ESPRIN_MOD, only: ESPRIN
     use ESMSGS_MOD, only: ESMSGS
@@ -690,7 +690,7 @@ contains
        IULIM = ISPGRP(IGRP,1)+1
        do IG = 2,IULIM
           IGSP = ISPGRP(IGRP,IG)
-          do I = 1,NSPSPE
+          do I = 1,CFG_NSPSPE
              if (IGSP.eq.ISPSPE(I))NSPCNT = NSPCNT+1
           end do
        end do
@@ -698,7 +698,7 @@ contains
     else if (IS.eq.0) then
        goto 3604
     else
-       do I = 1,NSPSPE
+       do I = 1,CFG_NSPSPE
           if (IS.eq.ISPSPE(I))goto 3604
        end do
     end if

@@ -3,6 +3,8 @@
 !================================================!
 ! KT $Id$
 subroutine BLKDAT_KT
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_KT, &
+       &NSPSPE_TABLE => NSPSPE_KT, MXFRCDS_TABLE => MXFRCDS_KT
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -40,7 +42,7 @@ subroutine BLKDAT_KT
 
   !  TYPE DECLARATIONS AND COMMON STATEMENT FOR CONTROL VARIABLES.
 
-  BKRAT(1:MAXSP_NATIVE) = [real :: 0.964,0.851,0.867,0.915,0.934,0.950,0.969,0.956,&
+  BKRAT(1:MAXSP_TABLE) = [real :: 0.964,0.851,0.867,0.915,0.934,0.950,0.969,0.956,&
        &0.937,0.890,0.934]
 
   COR2 = 1.
@@ -63,17 +65,17 @@ subroutine BLKDAT_KT
 
   !  COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 0.5]
+  XMIN(1:MAXSP_TABLE) = [real :: 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 0.5]
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
-  ISPSPE = 12
+  ISPSPE(1:NSPSPE_TABLE) = 12
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 23.0,27.0,spread(21.0,1,2),22.0,20.0,24.0,&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 23.0,27.0,spread(21.0,1,2),22.0,20.0,24.0,&
        &spread(18.0,1,2),17.0,22.0]
-  IFORCD = [integer :: 103,104,105,106,621,110,113,114,116,117,&
+  IFORCD(1:MXFRCDS_TABLE) = [integer :: 103,104,105,106,621,110,113,114,116,117,&
        &118,109,111,112,412,402,108,102,115,  0]
-  IFORST = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
+  IFORST(1:MXFRCDS_TABLE) = [integer :: 3,  4,  5,  4,  7, 10,  4, 14, 16, 17,&
        &4,  9, 11, 12, 19, 20, 11,  9, 12,  4]
 
   !     OCURHT ZEROES OUT PROBABILITIES WHICH CANNOT OCCUR BY DEFINITION.
@@ -125,15 +127,15 @@ subroutine BLKDAT_KT
   !    10 = PONDEROSA PINE (PP)            PINUS PONDEROSA
   !    11 = OTHER (OT)  grown as MOUNTAIN HEMLOCK   TSUGA MERTENSIANA
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'WP ',   'WL ',   'DF ',   'GF ',   'WH ',   'RC ',   'LP ',&
        &'ES ',   'AF ',   'PP ',   'OT ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'119',   '073',   '202',   '017',   '263',   '242',   '108',&
        &'093',   '019',   '122',   '999']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSHE  ','THPL  ','PICO  ',&
        &'PIEN  ','ABLA  ','PIPO  ','2TREE ']
 
@@ -148,25 +150,25 @@ subroutine BLKDAT_KT
        &820,830,840,850,860,870,890,900,910,920,&
        &925,930,940,950,999,spread(0,1,27)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'WP1','WL1','DF1','GF1','WH1','RC1','LP1','ES1','AF1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'WP1','WL1','DF1','GF1','WH1','RC1','LP1','ES1','AF1',&
        &'PP1','OT1','WP2','WL2','DF2','GF2','WH2','RC2','LP2','ES2',&
        &'AF2','PP2','OT2',&
        &'WP3','WL3','DF3','GF3','WH3','RC3','LP3','ES3','AF3','PP3','OT3'&
-       &], shape(NSP(1:MAXSP_NATIVE,:)))
+       &], shape(NSP(1:MAXSP_TABLE,:)))
 
   !   COMMON STATEMENT FOR COEFFS VARIABLES
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &5.186772,5.054504,4.876799,5.063864,4.927262,4.881348,&
        &4.777827,5.079578,4.930150,5.019903,4.77951]
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-10.421897,-8.618720,-9.146701,-9.892393,-8.727470,-9.628555,&
        &-6.336417,-10.201550,-8.825197,-12.014787,-9.31743]
 
   !  RESIDUAL ERROR ESTIMATES WERE MULTIPLIED BY 0.75 TO APPROXIMATE
   !  CORRECTION FOR MEASUREMENT ERROR; 5/10/91--WRW.
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.4099,  0.4263,  0.4149,  0.4069,  0.3989,  0.4003,&
        &0.3861,  0.4171,  0.4249,  0.3891,  0.3433]
 

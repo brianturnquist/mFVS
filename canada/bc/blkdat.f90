@@ -3,6 +3,8 @@
 !================================================!
 ! CANADA-BC $Id$
 subroutine BLKDAT_BC
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC, &
+       &NSPSPE_TABLE => NSPSPE_BC, MXFRCDS_TABLE => MXFRCDS_BC
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -47,17 +49,17 @@ subroutine BLKDAT_BC
 
   !   COMMON STATEMENT FOR ESCOMN VARIABLE
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0,&
+  XMIN(1:MAXSP_TABLE) = [real :: 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0,&
        &1.0, 1.0, 1.0, 1.0, 1.0]
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
-  ISPSPE = [integer :: 11, 12, 13, 15]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 11, 12, 13, 15]
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232,&
        &1.278,1.325,1.371,1.418,1.464,1.510,1.557,1.603,1.649,1.696,&
        &1.742,1.789]
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 23.0,27.0,spread(21.0,1,2),22.0,20.0,24.0,spread(18.0,1,2),17.0,spread(20.0,1,3),&
+  HHTMAX(1:MAXSP_TABLE) = [real :: 23.0,27.0,spread(21.0,1,2),22.0,20.0,24.0,spread(18.0,1,2),17.0,spread(20.0,1,3),&
        &21.0,20.0]
-  IFORCD = 0
-  IFORST = 0
+  IFORCD(1:MXFRCDS_TABLE) = 0
+  IFORST(1:MXFRCDS_TABLE) = 0
 
   !     &  IFORCD /103,104,105,106,621,110,113,114,116,117,
   !     &         118,109,111,112,412,402,  0,  0,  0,  0/,
@@ -68,20 +70,20 @@ subroutine BLKDAT_BC
   !     OCURNF ZEROES OUT PROBABILITIES ON NATIONAL FORESTS BY SPECIES.
   !     - SET to 0; NOT USED IN STRP VERSION
 
-  OCURHT(1:16,1:MAXSP_NATIVE) = 0.0
-  OCURNF(1:20,1:MAXSP_NATIVE) = 0.0
+  OCURHT(1:16,1:MAXSP_TABLE) = 0.0
+  OCURNF(1:20,1:MAXSP_TABLE) = 0.0
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: 'PW ','LW ','FD ','BG ','HW ','CW ','PL ','SE ',&
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: 'PW ','LW ','FD ','BG ','HW ','CW ','PL ','SE ',&
        &'BL ','PY ','EP ','AT ','AC ','OC ','OH ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        &'119',   '073',   '202',   '017',   '263',   '242',   '108',&
        &'093',   '019',   '122',   '375',   '746',   '747',   '202',&
        &'376']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSHE  ','THPL  ','PICO  ',&
        &'PIEN  ','ABLA  ','PIPO  ','BEPA  ','POTR5 ','POBAT ','SOFT  ',&
        &'HARD  ']
@@ -90,11 +92,11 @@ subroutine BLKDAT_BC
 
   JTYPE = 0
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: 'PW1','LW1','FD1','BG1','HW1','CW1','PL1','SE1','BL1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'PW1','LW1','FD1','BG1','HW1','CW1','PL1','SE1','BL1',&
        &'PY1','EP1','AT1','AC1','OC1','OH1','PW2','LW2','FD2','BG2',&
        &'HW2','CW2','PL2','SE2','BL2','PY2','EP2','AT2','AC2','OC2',&
        &'OH2','PW3','LW3','FD3','BG3','HW3','CW3','PL3','SE3','BL3',&
-       &'PY3','EP3','AT3','AC3','OC3','OH3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       &'PY3','EP3','AT3','AC3','OC3','OH3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !     SPECIES LIST FOR BC VARIANT.
 
@@ -118,11 +120,11 @@ subroutine BLKDAT_BC
 
   !     HT FOR EP,AT,AC TAKEN FROM WC-VARIANT
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        &5.19988, 4.97407, 4.81519, 5.00233, 4.97331, 4.89564,&
        &4.62171, 4.92190, 4.76537, 4.92880, 5.152,   5.152,&
        &5.152,   4.81519, 5.152]
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        &-9.26718,-6.78347,-7.29306,-8.19365,-8.19730,-8.39057,&
        &-5.32481,-8.30289,-7.61062,-9.32795,-13.576, -13.576,&
        &-13.576, -7.29306,-13.576]
@@ -136,7 +138,7 @@ subroutine BLKDAT_BC
   !    &   0.3814,  0.4243,  0.4243,  0.4166,  0.4011,  0.4125,
   !    &   0.3606,  0.4121,  0.4345,  0.4243,  0.5357,  0.5357,
   !    &   0.5357,  0.4243,  0.5357 /
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        &0.1907,  0.2122,  0.2122,  0.2083,  0.2006,  0.2063,&
        &0.1803,  0.2061,  0.2173,  0.2122,  0.2679,  0.2679,&
        &0.2679,  0.2122,  0.2679]

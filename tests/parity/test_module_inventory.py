@@ -8,6 +8,7 @@ from check_module_moves import BATCHES as MOVED_FILES, DEFERRED
 import check_equation_dispatch as dispatch
 from module_inventory import (ENTRY_REVIEWS, ROOT, build_index, collision_inventory, configuration_inventory,
                               entry_inventory, manifest_views)
+from poison_storage import ESTABLISHMENT_STORAGE, native_values
 
 # MOD08a: the random-number groups and BACHLO, by module and legacy wrapper file.
 RNG_GROUPS = {"RANN_MOD": ("base/rann.f90", ("RANN", "RANSED", "RANNGET", "RANNPUT")),
@@ -154,6 +155,18 @@ class ModuleInventoryChecks(unittest.TestCase):
         constant = {s["source"] for s in self.configuration["sites"]
                     if s["name"] in ("VARIANTCD", "LMETRICVAR") and s["use"] == "parameter expression"}
         self.assertEqual(constant, set())
+        # SP14a: the active table lengths agree with each default, while
+        # establishment COMMON uses the same storage bounds in every build.
+        tables = (ROOT / "base/native_extents_mod.f90").read_text()
+        for variant, view in manifest_views().items():
+            prgprm = ROOT / view["PRGPRM.F90"]
+            native = native_values(prgprm)
+            for name in ("MAXSP", *ESTABLISHMENT_STORAGE):
+                table = re.search(rf"\b{name}_{variant.upper()}\s*=\s*(\d+)", tables)
+                self.assertIsNotNone(table, (variant, name))
+                self.assertEqual(int(table[1]), native[name], (variant, name))
+            for name, maximum in ESTABLISHMENT_STORAGE.items():
+                self.assertRegex(prgprm.read_text(), rf"\b{name}\s*=\s*{maximum}\b")
         # SP05: each PRGPRM's native species count (the default active count)
         # equals its storage size; only the poisoned-storage mode raises MAXSP.
         # The PRGPRM files are the manifests' selections, not every copy on

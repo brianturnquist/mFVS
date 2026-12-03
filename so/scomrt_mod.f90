@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; so/scomrt.f90 keeps the
 ! legacy external procedure.
 module SCOMRT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: SCOMRT
@@ -44,7 +45,7 @@ contains
     ! 21=WA, 22=RA, 23=BM, 24=AS, 25=CW, 26=CH, 27=WO, 28=WI, 29=GC,  30=MC,
     ! 31=MB, 32=OS, 33=OH
 
-    data VARADJ(1:MAXSP_NATIVE)/&
+    data VARADJ(1:MAXSP_TABLE)/&
          &0.7,  0.75,  0.7,  0.55,  0.5,  0.65,  0.9,  0.6,  0.6,  0.85,&
          &1.1,  0.55, 0.55,   0.5,  0.7,   0.8,   1.,  0.5,  0.5,   0.5,&
          &1.,   0.9,  0.7,   1.3, 0.85,   1.1,   1.,  1.3,  0.8,   1.1,&

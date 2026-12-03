@@ -7,6 +7,7 @@
 ! dispatch/dubscr_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DUBSCR_CA_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
   public :: DUBSCR_CA
@@ -45,7 +46,7 @@ contains
     real    :: HDR
     real    :: RDANUW
 
-    data IMAP(1:MAXSP_NATIVE)/3*3, 3*1, 2, 2*3, 11*4, 6, 1, 7, 2*4, 24*5, 7/
+    data IMAP(1:MAXSP_TABLE)/3*3, 3*1, 2, 2*3, 11*4, 6, 1, 7, 2*4, 24*5, 7/
 
     data BCR0/&
          &8.042774, 8.477025, 7.558538, 6.489813, 5.000000, 9.000000,&

@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1ec.f90 keeps
 ! the legacy external procedure.
 module RDBLK1EC_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC
   implicit none
   private
   public :: RDBLK1_EC
@@ -61,7 +62,7 @@ contains
 
     !.... The following IRTSPC is for the EC (32 species) variant.
     !....              WP  WL  DF  SF  RC  GF  LP  ES  AF  PP  WH
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: 1,  2,  3, 16,  6,  4,  7,  8,  9, 10,  5,&
+    IRTSPC(1:MAXSP_TABLE) = [integer :: 1,  2,  3, 16,  6,  4,  7,  8,  9, 10,  5,&
          !....              MH  PY  WB  NF  WF  LL  YC  WJ  BM  VN  RA
          &11, 38, 22, 39, 13, 36, 34, 26, 40, 40, 40,&
          !....              PB  GC  DG  AS  CW  WO  PL  WI  OS  OH

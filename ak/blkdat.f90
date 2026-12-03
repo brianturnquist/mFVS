@@ -3,6 +3,8 @@
 !================================================!
 ! AK $Id$
 subroutine BLKDAT_AK
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK, &
+       &NSPSPE_TABLE => NSPSPE_AK, MXFRCDS_TABLE => MXFRCDS_AK
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -79,11 +81,11 @@ subroutine BLKDAT_AK
 
   !  DATA STATEMENTS FOR COMMON ESCOMN VARIABLES
 
-  XMIN(1:MAXSP_NATIVE) = [real :: 1.00,0.50,0.50,0.50,0.50,0.50,0.50,0.50,1.00,0.50, &
+  XMIN(1:MAXSP_TABLE) = [real :: 1.00,0.50,0.50,0.50,0.50,0.50,0.50,0.50,1.00,0.50, &
        & 0.50,0.50,0.50,1.00,1.00,1.00,1.00,1.00,1.00,1.00, &
        & 1.00,1.00,1.00]
 
-  HHTMAX(1:MAXSP_NATIVE) = [real :: 20.0,20.0,12.0,13.0,13.0,13.0,13.0,20.0,9.0,15.0, &
+  HHTMAX(1:MAXSP_TABLE) = [real :: 20.0,20.0,12.0,13.0,13.0,13.0,13.0,20.0,9.0,15.0, &
        & 19.0,10.0,13.0,7.6,30.0,20.0,20.0,16.9,18.0,16.9,7.6,11.0,7.6]
   DBHMID = [real :: 1.0,3.0,5.0,7.0,9.0,12.0,16.0,20.0,24.0,28.0]
   BNORML = [real :: spread(1.0,1,3),1.046,1.093,1.139,1.186,1.232, &
@@ -92,27 +94,27 @@ subroutine BLKDAT_AK
 
   !  REGENERATION MODELING NEEDS
   !  SPROUTING SPECIES INDEX LIST
-  ISPSPE = [integer :: 14,15,16,17,18,19,20,21,22]
+  ISPSPE(1:NSPSPE_TABLE) = [integer :: 14,15,16,17,18,19,20,21,22]
 
   !  FULL ESTABLISHMENT MODEL VARIABLES
 
-  IFORCD = 0 ! NOT USED IN AK
-  IFORST = 0 ! NOT USED IN AK
+  IFORCD(1:MXFRCDS_TABLE) = 0 ! NOT USED IN AK
+  IFORST(1:MXFRCDS_TABLE) = 0 ! NOT USED IN AK
 
   !    OCURHT SETS SPECIES OCCURANCE BY HABITAT TYPE GROUP (0-NO, 1-YES)
   !    OCURHT DIMENSIONED (16,MAXSP)
 
-  OCURHT(1:16,1:MAXSP_NATIVE) = 0.0 ! NOT USED IN AK
+  OCURHT(1:16,1:MAXSP_TABLE) = 0.0 ! NOT USED IN AK
 
   !    OCURNF SETS SPECIES OCCURANCE BY LOCATION (0-NO, 1-YES)
   !    OCURNF DIMENSIONED (20,MAXSP)
 
-  OCURNF(1:20,1:MAXSP_NATIVE) = 0.0 ! NOT USED IN AK
+  OCURNF(1:20,1:MAXSP_TABLE) = 0.0 ! NOT USED IN AK
 
   !    OCURFT SETS SPECIES OCCURANCE BY FOREST TYPE (0-NO, 1-YES)
   !    OCURFT DIMENSIONED (MAXSP (23),FOREST TYPE (14))
 
-  OCURFT(1:MAXSP_NATIVE,1:14) = reshape([real :: &
+  OCURFT(1:MAXSP_TABLE,1:14) = reshape([real :: &
        !    &  SF,  AF,  YC,  TA,  WS,  LS,  BE,  SS,  LP,  RC,  WH,  MH,  OS,
        !    &  AD,  RA,  PB,  AB,  BA,  AS,  CW,  WI,  SU,  OH
        & 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, & ! 122 WHITE SPRUCE
@@ -155,7 +157,7 @@ subroutine BLKDAT_AK
        & 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
 
        & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, & ! OTHER F.T.
-       & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], shape(OCURFT(1:MAXSP_NATIVE,1:14)))
+       & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], shape(OCURFT(1:MAXSP_TABLE,1:14)))
 
   !    DATA STATEMENTS FOR COMMON PDEN VARIABLES
   !    REGNBK IS THE BREAKPOINT DIAMETER FOR TREES GOING INTO PDEN
@@ -164,17 +166,17 @@ subroutine BLKDAT_AK
 
   !  DATA STATEMENTS FOR COMMONS PLTCHR AND PLOT VARIABLES
 
-  JSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
        & 'SF ', 'AF ', 'YC ', 'TA ', 'WS ', 'LS ', 'BE ', 'SS ', &
        & 'LP ', 'RC ', 'WH ', 'MH ', 'OS ', 'AD ', 'RA ', 'PB ', &
        & 'AB ', 'BA ', 'AS ', 'CW ', 'WI ', 'SU ', 'OH ']
 
-  FIAJSP(1:MAXSP_NATIVE) = [character(len=4) :: &
+  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
        & '011', '019', '042', '071', '094', '   ', '095', '098', &
        & '108', '242', '263', '264', '299', '350', '351', '375', &
        & '376', '741', '746', '747', '920', '928', '998']
 
-  PLNJSP(1:MAXSP_NATIVE) = [character(len=6) :: &
+  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
        & 'ABAM  ', 'ABLA  ', 'CANO9 ', 'LALA  ', 'PIGL  ', 'PILU  ', &
        & 'PIMA  ', 'PISI  ', 'PICO  ', 'THPL  ', 'TSHE  ', 'TSME  ', &
        & '2TN   ', 'ALNUS ', 'ALRU2 ', 'BEPA  ', 'BENE4 ', 'POBA2 ', &
@@ -184,7 +186,7 @@ subroutine BLKDAT_AK
        & 470,510,520,530,540,550,570,610,620,640, &
        & 660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  NSP(1:MAXSP_NATIVE,:) = reshape([character(len=4) :: &
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: &
        & 'SF1', 'AF1', 'YC1', 'TA1', 'WS1', 'LS1', 'BE1', 'SS1', &
        & 'LP1', 'RC1', 'WH1', 'MH1', 'OS1', 'AD1', 'RA1', 'PB1', &
        & 'AB1', 'BA1', 'AS1', 'CW1', 'WI1', 'SU1', 'OH1', &
@@ -193,13 +195,13 @@ subroutine BLKDAT_AK
        & 'AB2', 'BA2', 'AS2', 'CW2', 'WI2', 'SU2', 'OH2', &
        & 'SF3', 'AF3', 'YC3', 'TA3', 'WS3', 'LS3', 'BE3', 'SS3', &
        & 'LP3', 'RC3', 'WH3', 'MH3', 'OS3', 'AD3', 'RA3', 'PB3', &
-       & 'AB3', 'BA3', 'AS3', 'CW3', 'WI3', 'SU3', 'OH3'], shape(NSP(1:MAXSP_NATIVE,:)))
+       & 'AB3', 'BA3', 'AS3', 'CW3', 'WI3', 'SU3', 'OH3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   !  DATA STATEMENTS FOR COMMON COEFFS VARIABLES
 
   !      INTERCEPT COEFFICIENTS FOR WYKOFF HT-DBH FORM
 
-  HT1(1:MAXSP_NATIVE) = [real :: &
+  HT1(1:MAXSP_TABLE) = [real :: &
        & 5.047089, 5.047089, 4.683932, 4.350320,  4.633182, &
        & 4.633182, 4.350320, 5.047089, 4.513771, 4.716522, &
        & 5.007972, 4.701229, 4.633182, 4.622461, 4.542755, &
@@ -208,7 +210,7 @@ subroutine BLKDAT_AK
 
   !      SLOPE COEFFICIENTS FOR WYKOFF HT-DBH FORM
 
-  HT2(1:MAXSP_NATIVE) = [real :: &
+  HT2(1:MAXSP_TABLE) = [real :: &
        & -12.629014, -12.629014, -10.690737, -5.776563,  -6.81926, &
        & -6.81926,   -5.776563,  -12.629014, -10.853785, -11.426736, &
        & -12.085418, -12.133655, -6.81926,   -6.696442,  -6.654068, &
@@ -219,7 +221,7 @@ subroutine BLKDAT_AK
   !  CALCULATED VALUES WERE MULTIPLIED BY .75 TO ACCOUNT FOR FIELD
   !  MEASUREMENT ERROR. MARK CASTLE. 4/25/2020
 
-  SIGMAR(1:MAXSP_NATIVE) = [real :: &
+  SIGMAR(1:MAXSP_TABLE) = [real :: &
        & 0.5787,   0.5787,   0.52785,  0.616425, 0.715875, &
        & 0.715875, 0.616425, 0.5787,   0.45735,  0.510525, &
        & 0.530625, 0.519375, 0.715875, 0.61845,  0.58005, &
@@ -232,11 +234,11 @@ subroutine BLKDAT_AK
   !   NOT USED IN NEW AK VARIANT.
   !   MAY BE ABLE TO DELETE THESE INITIALIZE TO ZERO.
 
-  HTT1(1:MAXSP_NATIVE,:) = 0.0
-  HTT2(1:MAXSP_NATIVE,:) = 0.0
+  HTT1(1:MAXSP_TABLE,:) = 0.0
+  HTT2(1:MAXSP_TABLE,:) = 0.0
 
   !      ASYMPTOTE PARAMETER COEFFICIENTS FOR CHAPMAN RICHARDS HT-DBH FORM
-  HTT11(1:MAXSP_NATIVE) = [real :: &
+  HTT11(1:MAXSP_TABLE) = [real :: &
        & 173.578068, 173.578068, 118.005962,  68.53457,  115.991446, &
        & 115.991446,  68.534570, 173.578068,  71.730424, 105.741099, &
        & 141.210402, 108.158839, 115.991446, 115.115222, 131.581959, &
@@ -244,7 +246,7 @@ subroutine BLKDAT_AK
        & 115.115222, 115.115222, 115.115222]
 
   !      RATE PARAMTER COEFFICIENTS FOR CHAPMAN RICHARDS HT-DBH FORM
-  HTT12(1:MAXSP_NATIVE) = [real :: &
+  HTT12(1:MAXSP_TABLE) = [real :: &
        & -0.034704, -0.034704, -0.04487,  -0.149647, -0.068079, &
        & -0.068079, -0.149647, -0.034704, -0.096667, -0.051922, &
        & -0.054102, -0.054874, -0.068079, -0.04711,  -0.03474, &
@@ -252,7 +254,7 @@ subroutine BLKDAT_AK
        & -0.04711,  -0.04711,  -0.04711]
 
   !      SHAPE PARAMTER COEFFICIENTS FOR CHAPMAN RICHARDS HT-DBH FORM
-  HTT13(1:MAXSP_NATIVE) = [real :: &
+  HTT13(1:MAXSP_TABLE) = [real :: &
        & 1.06697,  1.06697,  1.090783, 1.335243, 1.059224, &
        & 1.059224, 1.335243, 1.06697,  1.589409, 1.134463, &
        & 1.248358, 1.309823, 1.059224, 0.795143, 0.783043, &

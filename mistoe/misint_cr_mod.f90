@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISINT_CR_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR
   implicit none
   private
   public :: MISINT_CR
@@ -116,27 +117,27 @@ contains
     !....   (6) Aspen (to be completed)
 
     !.... Species affected or unaffected by dwarf mistletoe.
-    data ((AFIT(I,J),J = 1,MAXSP_NATIVE),I = 1,1)/&
+    data ((AFIT(I,J),J = 1,MAXSP_TABLE),I = 1,1)/&
          &1, 1, 1, 1, 1, 1, 0, 1, 1, 1,&
          &1, 1, 1, 1, 1, 0, 1, 1, 0, 0,&
          &0, 0, 0, 0, 0, 0, 0, 0, 0, 0,&
          &0, 0, 1, 1, 1, 1, 0, 0/
-    data ((AFIT(I,J),J = 1,MAXSP_NATIVE),I = 2,2)/&
+    data ((AFIT(I,J),J = 1,MAXSP_TABLE),I = 2,2)/&
          &1, 1, 1, 1, 1, 1, 0, 1, 1, 1,&
          &1, 1, 1, 1, 1, 0, 1, 1, 0, 0,&
          &0, 0, 0, 0, 0, 0, 0, 0, 0, 0,&
          &0, 0, 1, 1, 1, 1, 0, 0/
-    data ((AFIT(I,J),J = 1,MAXSP_NATIVE),I = 3,3)/&
+    data ((AFIT(I,J),J = 1,MAXSP_TABLE),I = 3,3)/&
          &1, 1, 1, 1, 1, 1, 0, 1, 1, 1,&
          &1, 1, 1, 1, 1, 0, 1, 1, 0, 0,&
          &0, 0, 0, 0, 0, 0, 0, 0, 0, 0,&
          &0, 0, 1, 1, 1, 1, 0, 0/
-    data ((AFIT(I,J),J = 1,MAXSP_NATIVE),I = 4,4)/&
+    data ((AFIT(I,J),J = 1,MAXSP_TABLE),I = 4,4)/&
          &1, 1, 1, 1, 1, 1, 0, 1, 1, 1,&
          &1, 1, 1, 1, 1, 0, 1, 1, 0, 0,&
          &0, 0, 0, 0, 0, 0, 0, 0, 0, 0,&
          &0, 0, 1, 1, 1, 1, 0, 0/
-    data ((AFIT(I,J),J = 1,MAXSP_NATIVE),I = 5,5)/&
+    data ((AFIT(I,J),J = 1,MAXSP_TABLE),I = 5,5)/&
          &1, 1, 1, 1, 1, 1, 0, 1, 1, 1,&
          &1, 1, 1, 1, 1, 0, 1, 1, 0, 0,&
          &0, 0, 0, 0, 0, 0, 0, 0, 0, 0,&
@@ -148,7 +149,7 @@ contains
     !     & 0, 0, 0, 0, 0, 0, 0, 0/
 
     !.... Species character representations.
-    data (ACSP(J),J = 1,MAXSP_NATIVE)/&
+    data (ACSP(J),J = 1,MAXSP_TABLE)/&
          &'AF','CB','DF','GF','WF','MH','RC','WL','BC','LM',&
          &'LP','PI','PP','WB','SW','UJ','BS','ES','WS','AS',&
          &'NC','PW','GO','AW','EM','BK','SO','PB','AJ','RM',&
@@ -156,7 +157,7 @@ contains
 
     !.... Diameter growth rates.
     !.... Southwest Mixed Conifer.
-    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_NATIVE),I = 1,1)/&
+    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_TABLE),I = 1,1)/&
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 1  AF (GF      )
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 2  CB (GF      )
          &1.0,.98,.97,.85,.80,.52,.44,& ! 3  DF (  DF    )
@@ -197,7 +198,7 @@ contains
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/ ! 38 OH not host
 
     !.... Southwest PP and PJ.
-    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_NATIVE),I = 2,2)/&
+    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_TABLE),I = 2,2)/&
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 1  AF (GF      )
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 2  CB (GF      )
          &1.0,.98,.97,.85,.80,.52,.44,& ! 3  DF (  DF    )
@@ -238,7 +239,7 @@ contains
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/ ! 38 OH not host
 
     !.... Black Hills.
-    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_NATIVE),I = 3,3)/&
+    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_TABLE),I = 3,3)/&
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 1  AF (GF      )
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 2  CB (GF      )
          &1.0,.98,.97,.85,.80,.52,.44,& ! 3  DF (  DF    )
@@ -279,7 +280,7 @@ contains
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/ ! 38 OH not host
 
     !.... Spruce-Fir.
-    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_NATIVE),I = 4,4)/&
+    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_TABLE),I = 4,4)/&
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 1  AF (GF      )
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 2  CB (GF      )
          &1.0,.98,.97,.85,.80,.52,.44,& ! 3  DF (  DF    )
@@ -319,7 +320,7 @@ contains
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 37 OS not host
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/ ! 38 OH not host
     !.... Lodgepole Pine.
-    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_NATIVE),I = 5,5)/&
+    data (((ADGP(I,J,K),K = 1,7),J = 1,MAXSP_TABLE),I = 5,5)/&
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 1  AF (GF      )
          &1.0,1.0,1.0,.98,.95,.70,.50,& ! 2  CB (GF      )
          &1.0,.98,.97,.85,.80,.52,.44,& ! 3  DF (  DF    )
@@ -421,7 +422,7 @@ contains
     !.... based on Model type (subvariant) like diameter growth and
     !.... mortaility.
     !....
-    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 1  AF
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 2  CB
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 3  DF
@@ -463,7 +464,7 @@ contains
 
     !.... Mortality coefficients.
     !.... Southwest Mixed Conifer.
-    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_NATIVE),I = 1,1)/&
+    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_TABLE),I = 1,1)/&
          &0.0,     0.00159, 0.00508,& ! 1  AF (GF      )
          &0.0,     0.00159, 0.00508,& ! 2  CB (GF      )
          &0.01319,-0.01627, 0.00822,& ! 3  DF (  DF    )
@@ -504,7 +505,7 @@ contains
          &0.0,0.0,0.0/ ! 38 OH not host
 
     !.... Southwest PP and PJ.
-    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_NATIVE),I = 2,2)/&
+    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_TABLE),I = 2,2)/&
          &0.0,     0.00159, 0.00508,& ! 1  AF (GF      )
          &0.0,     0.00159, 0.00508,& ! 2  CB (GF      )
          &0.01319,-0.01627, 0.00822,& ! 3  DF (  DF    )
@@ -545,7 +546,7 @@ contains
          &0.0,0.0,0.0/ ! 38 OH not host
 
     !.... Black Hills.
-    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_NATIVE),I = 3,3)/&
+    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_TABLE),I = 3,3)/&
          &0.0,     0.00159, 0.00508,& ! 1  AF (GF      )
          &0.0,     0.00159, 0.00508,& ! 2  CB (GF      )
          &0.01319,-0.01627, 0.00822,& ! 3  DF (  DF    )
@@ -586,7 +587,7 @@ contains
          &0.0,0.0,0.0/ ! 38 OH not host
 
     !.... Spruce-Fir.
-    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_NATIVE),I = 4,4)/&
+    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_TABLE),I = 4,4)/&
          &0.0,     0.00159, 0.00508,& ! 1  AF (GF      )
          &0.0,     0.00159, 0.00508,& ! 2  CB (GF      )
          &0.01319,-0.01627, 0.00822,& ! 3  DF (  DF    )
@@ -627,7 +628,7 @@ contains
          &0.0,0.0,0.0/ ! 38 OH not host
 
     !.... Lodgepole Pine.
-    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_NATIVE),I = 5,5)/&
+    data (((APMC(I,J,K),K = 1,3),J = 1,MAXSP_TABLE),I = 5,5)/&
          &0.0,     0.00159, 0.00508,& ! 1  AF (GF      )
          &0.0,     0.00159, 0.00508,& ! 2  CB (GF      )
          &0.01319,-0.01627, 0.00822,& ! 3  DF (  DF    )

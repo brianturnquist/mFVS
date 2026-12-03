@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/formcl_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FORMCL_IE_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE
   implicit none
   private
   public :: FORMCL_IE
@@ -40,7 +41,7 @@ contains
 
     !  COLVILLE FORM CLASS VALUES
 
-    data COLVFC(1:MAXSP_NATIVE,:)/&
+    data COLVFC(1:MAXSP_TABLE,:)/&
          &78., 78., 78., 76., 76., 64., 80., 77., 78., 78., 75.,&
          &81., 75., 78., 56., 56., 56., 77., 76., 70., 70., 70., 75.,&
          &80., 78., 76., 78., 78., 65., 82., 79., 76., 80., 78.,&

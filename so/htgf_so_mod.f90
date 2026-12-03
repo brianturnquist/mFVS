@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: HTGF_SO, HTCONS_SO
@@ -87,20 +88,20 @@ contains
     !      10     PP            INTL                10
     !      11     OT            INTM                 8
 
-    data RHR(1:MAXSP_NATIVE) /&
+    data RHR(1:MAXSP_TABLE) /&
          &15.0, 15.0, 15.0, 20.0, 20.0, 20.0, 12.0, 16.0, 16.0, 13.0,&
          &13.0, 13.0, 20.0, 20.0, 15.0, 15.0, 12.0, 20.0, 20.0, 20.0,&
          &13.0, 13.0, 20.0, 15.0, 12.0, 13.0, 15.0, 12.0, 15.0, 15.0,&
          &15.0, 15.0, 15.0/
 
-    data RHYXS(1:MAXSP_NATIVE) /&
+    data RHYXS(1:MAXSP_TABLE) /&
          &0.10, 0.10, 0.10, 0.20, 0.20, 0.20, 0.01, 0.15, 0.15, 0.05,&
          &0.10, 0.20, 0.05, 0.10, 0.10, 0.10, 0.10, 0.10, 0.20, 0.20,&
          &0.05, 0.05, 0.20, 0.10, 0.01, 0.05, 0.10, 0.01, 0.10, 0.10,&
          &0.10, 0.10, 0.10/
     data RHM /&
          &MAXSP*1.10/
-    data RHB(1:MAXSP_NATIVE) /&
+    data RHB(1:MAXSP_TABLE) /&
          &-1.45,-1.45,-1.45,-1.10,-1.10,-1.10,-1.60,-1.20,-1.20,-1.60,&
          &-1.45,-1.10,-1.20,-1.10,-1.45,-1.60,-1.60,-1.10,-1.10,-1.10,&
          &-1.60,-1.60,-1.10,-1.45,-1.60,-1.60,-1.45,-1.60,-1.45,-1.45,&

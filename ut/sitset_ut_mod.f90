@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_UT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_UT
   implicit none
   private
   public :: SITSET_UT
@@ -59,7 +60,7 @@ contains
     ! BI USES BM (BIGLEAF MAPLE) EQUATIONS FROM SO
     ! OS USES OT (OTHER SP.) EQUATIONS FROM UT
 
-    data SDICON(1:MAXSP_NATIVE) /&
+    data SDICON(1:MAXSP_TABLE) /&
          &621., 409., 570., 634., 620., 562., 679., 620., 602., 446.,&
          &348., 272., 652., 358., 411., 497., 621., 452., 452., 501.,&
          &619., 344., 409., 652./

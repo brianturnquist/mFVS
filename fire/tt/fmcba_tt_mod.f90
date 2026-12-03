@@ -7,6 +7,7 @@
 ! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCBA_TT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
   implicit none
   private
   public :: FMCBA_TT, SNGCOE_TT
@@ -100,7 +101,7 @@ contains
 
     !     herbs, shrubs
 
-    data FULIVE(:,1:MAXSP_NATIVE) /&
+    data FULIVE(:,1:MAXSP_TABLE) /&
          &0.2,   0.1,& !1  WB - use LP
          &0.2,   0.1,& !2  LM - use LP
          &0.2,   0.2,& !3  DF
@@ -124,7 +125,7 @@ contains
 
     !     herbs, shrubs
 
-    data FULIVI(:,1:MAXSP_NATIVE) /&
+    data FULIVI(:,1:MAXSP_TABLE) /&
          &0.4,  1.0,& !1  WB - use LP
          &0.4,  1.0,& !2  LM - use LP
          &0.4,  2.0,& !3  DF
@@ -149,7 +150,7 @@ contains
 
     !     <.25  to1  1-3   3-6 6-12 12-20 20-35 35-50 >50  Lit  Duf
 
-    data FUINIE(:,1:MAXSP_NATIVE) /&
+    data FUINIE(:,1:MAXSP_TABLE) /&
          &0.9, 0.9, 1.2,  7.0, 8.0,  0.0, 0.0,  0.0, 0.0, 0.6, 15.0,& !1  WB - use LP
          &0.9, 0.9, 1.2,  7.0, 8.0,  0.0, 0.0,  0.0, 0.0, 0.6, 15.0,& !2  LM - use LP
          &0.9, 0.9, 1.6,  3.5, 3.5,  0.0, 0.0,  0.0, 0.0, 0.6, 10.0,& !3  DF
@@ -174,7 +175,7 @@ contains
 
     !     <.25  to1  1-3   3-6 6-12 12-20 20-35 35-50 >50  Lit  Duf
 
-    data FUINII(:,1:MAXSP_NATIVE) /&
+    data FUINII(:,1:MAXSP_TABLE) /&
          &0.6, 0.7, 0.8,  2.8, 3.2,  0.0, 0.0,  0.0, 0.0, 0.3,  7.0,& !1  WB - use LP
          &0.6, 0.7, 0.8,  2.8, 3.2,  0.0, 0.0,  0.0, 0.0, 0.3,  7.0,& !2  LM - use LP
          &0.5, 0.5, 1.0,  1.4, 1.4,  0.0, 0.0,  0.0, 0.0, 0.3,  5.0,& !3  DF

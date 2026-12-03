@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/cutstk_mod.f90 when the program is loaded; callers
 ! use the dispatcher. The bodies are unchanged.
 module CUTSTK_LS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_LS
   implicit none
   private
   public :: CUTSTK_LS, AUTSTK_LS, CLSSTK_LS
@@ -45,7 +46,7 @@ contains
     !  SPECIES GROUP 5 - WHITE AND BLACK SPRUCE
     !  SPECIES GROUP 6 - RED AND WHITE PINE
 
-    data JJSP(1:MAXSP_NATIVE)/2*4,3*6,6*5,1,2*6,2*1,3,12*1,7*2,3*1,4*3,5*2,20*3/
+    data JJSP(1:MAXSP_TABLE)/2*4,3*6,6*5,1,2*6,2*1,3,12*1,7*2,3*1,4*3,5*2,20*3/
 
     !  ENTRY AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
 

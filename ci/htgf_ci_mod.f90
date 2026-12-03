@@ -7,6 +7,7 @@
 ! dispatch/htgf_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_CI_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI
   implicit none
   private
   public :: HTGF_CI, HTCONS_CI
@@ -110,7 +111,7 @@ contains
 
     !  DATA STATEMENTS
 
-    data HGLD(1:MAXSP_NATIVE)/&
+    data HGLD(1:MAXSP_TABLE)/&
          &-.04935,  -.3899,  -.4574, -.09775,  -.1555,&
          &-.1219,  -.2454,  -.5720,  -.1997,  -.5657,&
          &0.0,     0.0,     0.0,      0.,      0.,&
@@ -545,7 +546,7 @@ contains
          &2*-13.358E-05,7*-3.809E-05,2*-3.715E-05,-2.607E-05,-5.200E-05,&
          &-1.605E-05,4*-3.631E-05,2*-2.607E-05,-13.358E-05,2*-2.607E-05,&
          &3*-4.460E-05,4*-13.358E-05/
-    data  HGSC(1:MAXSP_NATIVE)/&
+    data  HGSC(1:MAXSP_TABLE)/&
          &-.5342,  .1433,  .1641, -.6458, -.6959,&
          &-.9941, -.6004,  .2089, -.5478,  .7316,&
          &0.0,    0.0,    0.0,    0.0,    0.0,&

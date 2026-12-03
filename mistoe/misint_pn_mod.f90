@@ -7,6 +7,7 @@
 ! dispatch/exmist_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module MISINT_PN_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_PN
   implicit none
   private
   public :: MISINT_PN
@@ -76,7 +77,7 @@ contains
 
     !.... Species character representations
 
-    data (ACSP(I),I = 1,MAXSP_NATIVE)&
+    data (ACSP(I),I = 1,MAXSP_TABLE)&
          &/'SF','WF','GF','AF','RF','SS','NF','YC','IC','ES',&
          &'LP','JP','SP','WP','PP','DF','RW','RC','WH','MH',&
          &'BM','RA','WA','PB','GC','AS','CW','WO','WJ','LL',&
@@ -84,7 +85,7 @@ contains
 
     !.... Species affected by mistletoe
 
-    data (AFIT(I),I = 1,MAXSP_NATIVE)&
+    data (AFIT(I),I = 1,MAXSP_TABLE)&
          &/  0,   0,   0,   1,   1,   0,   0,   0,   0,   0,&
          &1,   0,   0,   0,   0,   1,   0,   0,   1,   1,&
          &0,   0,   0,   0,   0,   0,   0,   0,   0,   0,&
@@ -92,7 +93,7 @@ contains
 
     !.... Diameter growth rates
 
-    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((ADGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,&
@@ -151,7 +152,7 @@ contains
     !.... when appropriat default values are developed, they will be
     !.... set here.
 
-    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_NATIVE)&
+    data ((AHGP(I,J),J = 1,7),I = 1,MAXSP_TABLE)&
          &/1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,&

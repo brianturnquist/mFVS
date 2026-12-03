@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; rd/rdblk1so.f90 keeps
 ! the legacy external procedure.
 module RDBLK1SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: RDBLK1_SO
@@ -61,7 +62,7 @@ contains
 
     !.... The following IRTSPC is for the SO 33 species variant.
 
-    IRTSPC(1:MAXSP_NATIVE) = [integer :: &
+    IRTSPC(1:MAXSP_TABLE) = [integer :: &
          !....     1    2    3    4    5    6    7    8    9   10   11   -- SO index
          !....    WP   SP   DF   WF   MH   IC   LP   ES   SH   PP   JU   -- SO specie
          &1,  12,   3,  13,  11,  14,   7,   8,  15,  10,  26,& !-- RD index

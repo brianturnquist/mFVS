@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISINT_WS_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS
   implicit none
   private
   public :: MISINT_WS
@@ -137,7 +138,7 @@ contains
 
     !  Species character representations
 
-    data (ACSP(I),I = 1,MAXSP_NATIVE)/&
+    data (ACSP(I),I = 1,MAXSP_TABLE)/&
          &'SP', 'DF', 'WF', 'GS', 'IC', 'JP', 'RF', 'PP', 'LP', 'WB',&
          &'WP', 'PM', 'SF', 'KP', 'FP', 'CP', 'LM', 'MP', 'GP', 'WE',&
          &'GB', 'BD', 'RW', 'MH', 'WJ', 'UJ', 'CJ', 'LO', 'CY', 'BL',&
@@ -146,7 +147,7 @@ contains
 
     !  Species affected by mistletoe
 
-    data (AFIT(I),I = 1,MAXSP_NATIVE)/&
+    data (AFIT(I),I = 1,MAXSP_TABLE)/&
          &1,    1,    1,    0,    0,    1,    1,    1,    1,    1,&
          &1,    1,    1,    1,    1,    1,    1,    1,    1,    1,&
          &1,    1,    0,    1,    0,    0,    0,    0,    0,    0,&
@@ -203,7 +204,7 @@ contains
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,& ! 39 (DG)
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0/ ! 40 (BM)
 
-    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_NATIVE)/&
+    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_TABLE)/&
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,& ! 41 (MC)
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,& ! 42 (OS)
          &1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0/ ! 43 (OH)
@@ -275,7 +276,7 @@ contains
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 39 (DG)
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/ ! 40 (BM)
 
-    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_NATIVE)/&
+    data ((ADGP(I,J),J = 1,7),I = 41,MAXSP_TABLE)/&
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 41 (MC)
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0,& ! 42 (OS)
          &1.0,1.0,1.0,1.0,1.0,1.0,1.0/ ! 43 (OH)
@@ -330,7 +331,7 @@ contains
          &0.0,       0.0,       0.0,& ! 39 (DG)
          &0.0,       0.0,       0.0/ ! 40 (BM)
 
-    data ((APMC(I,J),J = 1,3),I = 41,MAXSP_NATIVE)/&
+    data ((APMC(I,J),J = 1,3),I = 41,MAXSP_TABLE)/&
          &0.0,       0.0,       0.0,& ! 41 (MC)
          &0.0,       0.0,       0.0,& ! 42 (OS)
          &0.0,       0.0,       0.0/ ! 43 (OH)

@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/formcl_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FORMCL_FVS_BM_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM
   implicit none
   private
   public :: FORMCL_FVS_BM
@@ -54,7 +55,7 @@ contains
 
     !  MALHEUR FORM CLASS VALUES
 
-    data MALHFC(1:MAXSP_NATIVE,:)/&
+    data MALHFC(1:MAXSP_TABLE,:)/&
          &78., 78., 78., 76., 75., 60., 80., 77., 78., 78.,&
          &80., 80., 56., 56., 77., 76., 60., 77.,&
          &78., 79., 77., 78., 79., 60., 83., 80., 80., 78.,&
@@ -68,7 +69,7 @@ contains
 
     !  OCHOCO FORM CLASS VALUES
 
-    data OCHOFC(1:MAXSP_NATIVE,:)/&
+    data OCHOFC(1:MAXSP_TABLE,:)/&
          &78., 78., 79., 76., 75., 60., 70., 82., 78., 76.,&
          &80., 80., 56., 56., 77., 76., 60.,  77.,&
          &80., 78., 79., 78., 78., 60., 75., 82., 76., 78.,&
@@ -82,7 +83,7 @@ contains
 
     !  UMATILLA FORM CLASS VALUES
 
-    data UMATFC(1:MAXSP_NATIVE,:)/&
+    data UMATFC(1:MAXSP_TABLE,:)/&
          &78., 78., 77., 76., 75., 60., 86., 77., 74., 78.,&
          &80., 80., 56., 56., 77., 76., 60., 77.,&
          &78., 78., 77., 78., 75., 60., 86., 77., 74., 78.,&
@@ -96,7 +97,7 @@ contains
 
     !  WALLOWA-WHITMAN FORM CLASS VALUES
 
-    data WLWHFC(1:MAXSP_NATIVE,:)/&
+    data WLWHFC(1:MAXSP_TABLE,:)/&
          &78., 78., 78., 76., 75., 60., 85., 84., 78., 78.,&
          &80., 80., 56., 56., 77., 76., 60., 77.,&
          &78., 82., 77., 78., 79., 60., 86., 84., 79., 78.,&

@@ -7,6 +7,7 @@
 ! dispatch/crown_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_AK_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: CROWN_AK, CRCONS_AK
@@ -477,7 +478,7 @@ contains
     !  OS  AD  RA  PB  AB  BA  AS  CW  WI  SU  OH
 
     !  CROWN RATIO INTERCEPT COEFFICIENTS
-    data CRINT(1:MAXSP_NATIVE)/ &
+    data CRINT(1:MAXSP_TABLE)/ &
          & -2.818788, -2.818788,  0.655733,  6.469047, -4.02647, &
          & -4.02647,  -2.781735, -2.818788, -0.425173, -0.449694, &
          & -0.364665, -0.47458,  -4.026470,  0.977291, -2.799049, &
@@ -485,7 +486,7 @@ contains
          & -2.406592, -2.406592,  0.977291/
 
     !  CROWN RATIO HT/DBH RATIO COEFFICIENTS
-    data CRHDR(1:MAXSP_NATIVE)/ &
+    data CRHDR(1:MAXSP_TABLE)/ &
          & 0.623633,  0.623633, -0.064716, -1.495754,  0.655230, &
          & 0.655230,  0.438826,  0.623633,  0.295262,  0.104368, &
          & 0.116994,  0.141604,  0.655230, -0.314026,  0.660530, &
@@ -493,7 +494,7 @@ contains
          & 0.347417,  0.347417, -0.314026/
 
     !  CROWN RATIO RELATIVE DENSITY COEFFICIENTS
-    data CRRD(1:MAXSP_NATIVE)/ &
+    data CRRD(1:MAXSP_TABLE)/ &
          & 0.952948, 0.952948, 0.439411, 0.913909, 0.914077, &
          & 0.914077, 0.970251, 0.952948, 0.732675, 0.557638, &
          & 0.573079, 0.590263, 0.914077, 0.848483, 0.987503, &
@@ -501,7 +502,7 @@ contains
          & 0.952753, 0.952753, 0.848483/
 
     !  CROWN RATIO DQMD COEFFICIENTS - CONSISTENT ACROSS ALL SPECIES
-    data CRDQMD(1:MAXSP_NATIVE)/ &
+    data CRDQMD(1:MAXSP_TABLE)/ &
          & -0.174337, -0.174337, -0.174337, -0.051268, -0.051268, &
          & -0.051268, -0.051268, -0.174337, -0.174337, -0.174337, &
          & -0.174337, -0.174337, -0.051268, -0.051268, -0.174337, &

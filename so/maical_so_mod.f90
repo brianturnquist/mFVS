@@ -6,6 +6,7 @@
 ! BINDIMPL routine binds it to the dispatcher in dispatch/maical_mod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MAICAL_SO_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO
   implicit none
   private
   public :: MAICAL_SO
@@ -47,7 +48,7 @@ contains
     ! 21=WA, 22=RA, 23=BM, 24=AS, 25=CW, 26=CH, 27=WO, 28=WI, 29=GC,  30=MC,
     ! 31=MB, 32=OS, 33=OH
 
-    data ISPNUM(1:MAXSP_NATIVE) /&
+    data ISPNUM(1:MAXSP_TABLE) /&
          &119, 117, 202, 015, 264, 122, 108, 093, 101, 122,&
          &101, 015, 021, 101, 101, 101, 101, 101, 101, 101,&
          &746, 746, 746, 746, 746, 746, 746, 746, 746, 746,&
