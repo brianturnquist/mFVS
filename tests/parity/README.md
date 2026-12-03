@@ -9,6 +9,9 @@ the `sqlite3` command and Git.
 Builds and results are temporary. Keep them outside the repository and do not
 commit generated reports, archives, logs or run metadata.
 
+On macOS, prefix a long build or suite command with `caffeinate -i` to prevent
+idle sleep while the command runs. The display can still turn off.
+
 On Windows, use Rtools 4.5's GNU toolchain: put
 `C:\rtools45\x86_64-w64-mingw32.static.posix\bin` (gfortran, gcc, sqlite3)
 and `C:\rtools45\usr\bin` (make) on `PATH`. MSYS make does not hand `TMP` and
@@ -21,7 +24,9 @@ Use a cache directory under your temporary folder rather than `/private/tmp`.
 
 ## Check a change: the whole regression suite
 
-Run this from the repository root before committing a change:
+Run this from the repository root when a task calls for original-F77 parity.
+The [modernization plan](../../MODERNIZATION_PLAN.md#rules-for-every-task)
+sets the scope of batch and task checks.
 
 ```sh
 python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
@@ -39,8 +44,8 @@ It does four things:
    including the stop/restart, database, climate, economics and fire tests.
    It records the status of every FVS invocation and flags any process
    terminated by a signal or a Windows exception.
-4. **Compares every generated file.** Everything must match original F77,
-   including the binary restart (`.stop`) files.
+4. **Compares every generated file**, including the binary restart (`.stop`)
+   files, under the documented original-F77 comparison rules.
 
 It prints one line per variant and ends with `PASS` or `FAIL` and the commits
 compared. Put that last line in the commit message. The exit status is 0 only
@@ -51,7 +56,7 @@ Options:
 | Option | Use |
 |---|---|
 | `--baseline REV` | The commit before the change, used only to find new source files for the source-list check. The default `HEAD` suits uncommitted work; use `HEAD~1` to check the last commit. |
-| `--variants ie sn` | Limit the run while editing. Run all variants before committing a change to shared code. |
+| `--variants ie sn` | Select variants that cover the affected paths in a batch. Omit this option for the all-variant task checkpoint. |
 | `--static-only` | Check only the source lists; takes about a second. |
 | `--workers N`, `--jobs N` | Variants built at once, and compiler processes per build (default 4 and 4). |
 | `--with-new-decks` | Run the working tree's `tests/FVSxx` folders on the references too. Use it when a change adds or edits decks the reference commits do not have; otherwise their outputs appear only in the working tree. |
@@ -59,19 +64,25 @@ Options:
 | `--poison-storage [SIZE ...]` | Raise the working tree's storage sizes and poison inactive COMMON slots (see below). Naming sizes raises only those: `--poison-storage MAXSP` is SP05's species check. With no size, all three are raised (SP06's check). |
 
 Results are cached in `--cache-dir` by each variant's source list, selected
-files, test folder, tool versions and the result format. The first run with
-per-invocation status capture rebuilds old results. A variant with matching
-inputs and result format reuses its results. The cache is disposable.
+files, test folder, tool versions and the result format. Run the original and
+corrected modes sequentially in one disposable cache with the same build
+settings so they can reuse matching candidate results. Use a separate cache
+when ambient compiler or Make settings change, since the run key tracks only
+some of those settings.
 
 When a variant fails, the output names the files that differ and the cached
 folders that hold each version's outputs, so you can `diff` them directly.
 
 ## Corrected reference and immediate pre-change version
 
-Use this for module/procedure/state restructuring after the selected bug fixes:
+Use this at the modernization task checkpoint. Replace `PRE_TASK_REV` with
+the commit from before the task began. For a focused batch check, pass the
+pre-batch revision and add `--variants` with the variants selected for the
+affected paths.
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --immediate PRE_TASK_REV --cache-dir /private/tmp/mfvs-suite
 ```
 
 The fixed corrected source is main
@@ -87,9 +98,7 @@ No F77 source accommodations are applied to corrected/immediate snapshots.
 Corrected/immediate text and database comparisons keep the existing exact
 rules. Restart bytes are exact after run-identifier normalization: neither
 the original TT location allowance nor the original decay-code allowance
-applies. Identical selected inputs share the existing content cache. Use a
-new cache directory when changing ambient compiler/Make switches; those
-settings are not all represented in the suite's run key.
+applies.
 
 SP19 re-pinned the reference to include the BC/ON repairs for bugs 22, 28,
 44 and 47 and the new Canadian decks; against the previous `d31a9ff0` that
@@ -116,16 +125,17 @@ It verifies that a crash after writing the expected output still fails the
 run and that an ordinary nonzero exit is recorded for comparison.
 
 The [module inventory](../../MODULE_INVENTORY.md) records the supported scope,
-known defects, restart/Canadian coverage limits and the first pilot. Run the
-original command separately to keep intentional corrections visible.
+known defects, restart/Canadian coverage limits and the first pilot.
 
 Original BC/ON stop during keyword input (bug 5). Both variants now have
 separately verified keyword, volume, expression and summary repairs, so their
 pristine-original comparisons differ. BC StandStructure now completes without
-its expression-related STOP 20. Compare restructuring against a reproducible
-corrected reference and its immediate baseline; keep those controlled
-comparisons separate from original F77 parity. The focused checks below cover
-the repaired paths that the original decks cannot reach.
+its expression-related STOP 20. The original-F77 command returns status 1 for
+the documented BC and ON differences. When those are the only differences in
+the full suite, record the expected 22/24 result and require BC and ON to pass
+the corrected and immediate comparisons. Investigate any new difference.
+The focused checks below cover the repaired paths that the original decks
+cannot reach.
 
 R04 authorizes integer `**2` in place of real-literal square exponents. The
 reference preparation applies that same mechanical rewrite to its 174 selected
@@ -443,7 +453,7 @@ from its programs, so it also runs where programs have no `.exe` suffix.
 Since SP05 the species check runs on real variants:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage MAXSP --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage MAXSP --cache-dir /private/tmp/mfvs-suite
 ```
 
 It raises only MAXSP (to 108), leaves `MAXSP_NATIVE` and so the active count
@@ -455,7 +465,7 @@ Since SP06 the tree-record and plot limits are active values too
 sizes:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage --cache-dir /private/tmp/mfvs-suite
 ```
 
 MAXTRE goes to 6,000 and MAXPLT to 500, with `MAXTRE_NATIVE` and

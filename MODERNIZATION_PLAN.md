@@ -70,8 +70,8 @@ around four principles.
 
 First, variant identity, species and tree extents, and BLOCK DATA become
 runtime configuration **while the 24 separate builds still exist** (SP04–SP07),
-so the existing suite verifies every step. This replaces MOD16, which would
-have built per-variant configuration modules only to dismantle them.
+so the existing suite can compare each default during the migration. This
+replaces MOD16's proposed per-variant configuration modules.
 
 Second, each procedure family is touched once. When an equation family is
 moved into a module, its implementations receive their unique per-variant
@@ -137,19 +137,18 @@ implementations and consumers before using them.
 1. **Model results must not change.** Preserve equations, coefficients,
    species mappings, units, defaults, kinds, dimensions, expression and
    accumulation order, random draws, argument mutations, diagnostics, output
-   formats, database content and restart data. Each batch must be
-   bit-identical against its immediate predecessor and the corrected
-   reference, and must keep the documented differences from original F77 and
-   the stated BC/ON limits. Do not weaken comparison masks or introduce
-   numerical tolerances to accept restructuring.
+   formats, database content and restart data. Require exact parity under the
+   existing comparison rules for the variants exercised at each checkpoint.
+   Preserve the documented original-F77 differences and BC/ON limits. Keep
+   the existing comparison masks and exact numerical comparisons.
 2. **Work in bounded batches.** Expand a family task into named routine or
-   COMMON-block batches before editing, and verify each batch before starting
-   the next. If a migration fails, correct or undo only that migration.
+   COMMON-block batches before editing. For a mechanical move, verify source
+   lists, run the applicable structural checks, and compare representative
+   variants against the corrected reference and the preceding batch before
+   starting the next. If a migration fails, correct or undo only that migration.
 3. **Convert while the 24 separate builds still exist.** SP04–SP14 keep the 24
-   programs, so the existing suite verifies every step. The single program is
-   linked only once every variant compiles the same sources. After SP18
-   this rule is historical: there is one build, and each task runs the
-   suite for every default through it.
+   programs. The single program is linked only once every variant compiles
+   the same sources. After SP18, use the single program to check each default.
 4. **Keep model corrections separate.** If a checked interface or a layout
    change exposes an invalid legacy call or undefined state, record it in
    `FOUND_BUGS.md` and defer that migration until a separate correctness change
@@ -168,15 +167,22 @@ implementations and consumers before using them.
    Explain dependencies, initialization, aliases and compatibility adapters
    where those details will help future debugging. Avoid unrelated
    reformatting.
-8. **Exercise what changed.** Cover affected variants and all relevant unit
-   systems and entry paths, and run the full suite for shared changes.
-   Supplement existing decks only where they miss a behavior the change could
-   alter, including initialization, multiple stands, callbacks, error paths
-   and stop/restart.
+8. **Exercise what changed.** Choose representative variants from the
+   affected source lists and cover the relevant implementations, unit systems
+   and entry paths. Broaden parity to every affected variant in a batch that
+   changes calculations, shared state layout, restart data or dispatch. Use
+   the full suite for that batch if the affected scope cannot be bounded.
+   At the end of each parity-preserving implementation task, compare all 24
+   defaults once against the corrected and pre-task references. Reuse a final
+   batch result when it already covers that comparison. Apply any additional
+   checks specified by the task. Supplement existing decks only where they
+   miss a behavior the change could alter, including initialization, multiple
+   stands, callbacks, error paths and stop/restart.
 9. **Keep the build honest.** The build may use nothing the original F77 build
    did not; Python remains allowed for test tools only. Check source-list
-   membership (until SP18 removes the source lists) and clean/incremental
-   builds when module dependencies change, and run `git diff --check`.
+   membership (until SP18 removes the source lists) and run `git diff --check`.
+   When module dependencies change, use a build that exercises the affected
+   dependencies to verify clean and incremental compilation.
 10. **Keep evidence out of the repository.** Builds and raw outputs go in
     disposable temporary directories. For each completed task or bounded
     subtask, add a short dated result beneath its entry: affected
@@ -185,30 +191,48 @@ implementations and consumers before using them.
 
 ## Verification commands
 
-Original-F77 comparison:
+For a mechanical batch, replace `PRE_BATCH_REV` with the committed pre-batch
+revision and adjust the example variant list to cover the affected paths.
+
+```sh
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --immediate PRE_BATCH_REV --variants ie bc on --cache-dir /private/tmp/mfvs-suite
+```
+
+For the task checkpoint, use the revision from before the task began in
+`PRE_TASK_REV` and run all 24 defaults.
+
+```sh
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --immediate PRE_TASK_REV --cache-dir /private/tmp/mfvs-suite
+```
+
+Run the original-F77 comparison at the milestones that require it and when
+a change affects a documented difference from original F77.
 
 ```sh
 python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
 ```
 
-Corrected and immediate comparison, used for every migration:
+The original-F77 command returns status 1 for the documented BC and ON
+keyword-input differences. Record the 22/24 result when those are the only
+differences, and require both variants to pass against corrected and
+immediate. Investigate any new difference.
 
-```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --cache-dir /private/tmp/mfvs-corrected
-```
+These commands run the current decks on every selected build. The suite
+records each FVS invocation's exit status, including ordinary nonzero STOP
+codes. A signal or other abnormal termination fails verification even if
+output files match. Run `python3 -B tests/parity/test_suite_status.py` after
+changing that capture. `--immediate REV` selects a committed baseline
+(default HEAD). If a baseline includes uncommitted work, make its source
+state reproducible before starting the batch.
 
-Both commands run the current decks on every build. The suite records each
-FVS invocation's exit status, including ordinary nonzero STOP codes. A
-signal or other abnormal termination fails verification even if output files
-match. Run `python3 -B tests/parity/test_suite_status.py` after changing that
-capture. `--immediate REV` selects a committed pre-change version (default HEAD)
-without changing the fixed corrected reference. If an immediate baseline
-includes uncommitted work, make its source state reproducible before beginning
-a batch. Use a distinct temporary cache/build location for each reference and
-compiler configuration when existing cache identities do not already
-distinguish them; a cached run does not demonstrate that a new module
-dependency or flag was used. After layout changes, repeat a run before calling
-a difference a regression (see the next section).
+Run the commands sequentially against one temporary cache when build settings
+match. Identical candidate inputs can then be reused across reference modes.
+Use a separate cache for different compiler or Make settings that the run key
+does not capture. Use a fresh build to verify new dependencies or flags.
+After layout changes, repeat a differing run before calling it a regression
+(see the next section).
 
 ## Known bugs and the tasks they affect
 
