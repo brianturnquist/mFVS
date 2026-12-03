@@ -17,6 +17,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use FMCROW_MOD, only: FMCROW
     use FMSADD_MOD, only: FMSADD
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION. THIS ROUTINE IS ENTERED

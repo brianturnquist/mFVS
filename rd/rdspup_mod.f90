@@ -13,6 +13,8 @@ module RDSPUP_MOD
 contains
 
   subroutine RDSPUP (I,ISL,IISP,TP,DIAM,RTD)
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPDEL1, OPGET, OPDONE
     implicit none
 
     !  Purpose :

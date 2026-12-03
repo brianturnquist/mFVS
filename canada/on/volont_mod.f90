@@ -13,6 +13,7 @@ module VOLONT_MOD
 contains
 
   subroutine VOLONT
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE SPECIAL VOLUME EQUATIONS SUBMITTED

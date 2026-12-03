@@ -31,6 +31,7 @@ contains
 
   subroutine EXMIST
     use VARCFG_MOD, only: CFG_MAXSP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !  Purpose:

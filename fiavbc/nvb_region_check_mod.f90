@@ -12,6 +12,7 @@ module NVB_REGION_CHECK_MOD
 contains
 
   subroutine NVB_REGION_CHECK
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     ! Common blocks

@@ -17,6 +17,12 @@ contains
     use EVPOST_MOD, only: EVPOST
     use EVTSTV_MOD, only: EVTSTV
     use ALGEVL_MOD, only: ALGEVL
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use LBTRIM_MOD, only: LBTRIM
+    use OPSAME_MOD, only: OPSAME
+    use LBINTR_MOD, only: LBINTR
+    use OPADD_MOD, only: OPSCHD, OPINCR
     implicit none
 
     !     CALLED FROM TREGRO.

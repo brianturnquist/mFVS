@@ -13,6 +13,9 @@ contains
 
   subroutine FMCFMD2 (IYR, FMD)
     use RDPSRT_MOD, only: RDPSRT
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     CALLED FROM: FMBURN, FMPOFL
@@ -482,6 +485,7 @@ contains
   subroutine FMCFMD3 (IYR, FMD)
     use FMCFMD_MOD, only: FMCFMD
     use FMPOCR_MOD, only: FMPOCR
+    use DBCHK_MOD, only: DBCHK
 
     !     CALLED FROM: FMBURN
     !     CALLS    FMPOCR

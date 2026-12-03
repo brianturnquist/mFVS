@@ -114,7 +114,7 @@ names before ENTRY names; that is not a claim that each is a documented API.
 
 | Consumer | Contract |
 |---|---|
-| Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces. The FVS and ERRGRO bodies belong to MOD13. |
+| Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces; since MOD13 the FVS and ERRGRO bodies are in FVS_MOD and ERRGRO_MOD, and the external FVS and fvsGetICCode are their wrappers. |
 | R, C and other shared-library clients | `Cfvs*` character-pointer adapters and matching Fortran `BIND(C)` entries declared in `base/apisubsc.h`. Fortran callers retain the original external routines and character, array and by-reference conventions. |
 | File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
 | Exported data and supporting libraries | Retain the current COMMON symbols, the version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. Migrate their simulator adapters with the corresponding database, fire and volume families. |
@@ -129,11 +129,12 @@ The FVS and growth-control callers of these groups import the module.
 `APISUBS_MOD` contains the seven implementations shared by the Fortran and
 C attribute/file adapters. Their Fortran wrappers retain the DEC attributes
 and the original dummy argument declarations. C bindings retain their
-names and pass-by-reference signatures. `FVS_API_LINKS_MOD` declares the
-existing external model routines used by the checked API path. When a
-callee moves into its own module, replace its boundary declaration and
-update the API callers in that batch. Model callers outside the API and
-stop/restart paths can adopt the checked imports with their own families.
+names and pass-by-reference signatures. `FVS_API_LINKS_MOD` declared the
+existing external model routines used by the checked API path, and each
+declaration gave way to its module when its family moved. Since MOD13 it
+keeps only FILOPN, FILCLOSE, GENRPT, GETSTD and PUTSTD for CMDLINE_MOD,
+whose callees import CMDLINE_MOD themselves, so importing them back would
+make a module cycle.
 
 ## Shared-state ownership and lifetime
 
@@ -849,6 +850,37 @@ four differ only in member names, and SITEFPRM's H1 is INTEGER*4 in
 BLKINIT stays per variant: it is each variant's load-time root, bound to the
 C name `fvsBlockDataInit`, and MOD12 + SP10 left it for SP15's per-default
 initialization. The collision report lists it as SP15's.
+
+### MOD13: core orchestration and restart
+
+Added 2 December 2026; `check_equation_dispatch.py` (task `MOD13`, the
+default) checks the working tree against `b2d02d82`. The MOD13 core and
+restart families had 163 files outside modules. 154 moved whole by MOD10's
+method, in seven batches ordered callees first (see the plan): 212
+procedures and ENTRY points, with the 16 ENTRY groups (MOD13's 15 and DGF)
+intact. Not moved: the seven SP08 stub hosts' legacy files (already
+wrappers), EXBM (bug 13) and SVBLKD (BLOCK DATA, MOD25).
+
+- Two module cycles are broken where the call is simplest. CMDLINE_MOD
+  calls FILOPN, FILCLOSE, GENRPT, GETSTD and PUTSTD, whose modules import
+  its accessors; it keeps calling their legacy externals through
+  FVS_API_LINKS_MOD's boundary interfaces, the only ones left there.
+  MCNVRT's call to OPLIST's entry OPKEY (OPLIST calls MCNVRT) stays on the
+  legacy external.
+- REGENT's SITERANGE call (5 variants link it) and MORTS_VBASE's MSBMRT call
+  (19) stay external for MOD12's reason, and MOD12's variant-guarded calls
+  and CUTQFA's bug 78 call moved with their files.
+- The `!DEC$` export attributes of FVS, fvsGetICCode and GENRPT are on the
+  external wrappers, which are the exported symbols; no module procedure
+  has any. GENRPT's REFERENCE line named two ENTRY dummies; each entry's
+  wrapper names its own.
+- `base/main.f90` imports FVS and fvsGetICCode, and `base/apisubs.f90`
+  SPESRT, OPADD and OPINCR, from their modules.
+
+The checked interfaces rejected one call, present in original F77: OPADD's
+entry OPINCR passes OPCYCL the first element of its `IY(1)` dummy for a
+41-element array (new **bug 83**, a declaration defect). It stays on
+OPCYCL's legacy external, listed as deferred.
 
 ## Target module layers and first pilot
 

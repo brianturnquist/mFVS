@@ -14,6 +14,8 @@ contains
 
   subroutine RDOWIN
     use VARCFG_MOD, only: CFG_MAXSP
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use OPADD_MOD, only: OPREDT, OPINCR
     implicit none
 
     !  Purpose :

@@ -21,6 +21,11 @@ contains
     use UPCASE_MOD, only: UPCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use ESIN_MOD, only: ESNOAU
+    use ERRGRO_MOD, only: ERRGRO
+    use RCDSET_MOD, only: RCDSET
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     !     CLIMATE EXTENSION

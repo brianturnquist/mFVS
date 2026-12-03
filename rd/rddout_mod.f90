@@ -18,6 +18,7 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
     use RDDST_MOD, only: RDDST
+    use GENRPT_MOD, only: GETLUN, GETID
     implicit none
 
     !  Purpose :

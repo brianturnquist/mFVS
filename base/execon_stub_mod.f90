@@ -25,6 +25,7 @@ module EXECON_STUB_MOD
 contains
 
   subroutine EXECON
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR THE ECON EXTENSION.

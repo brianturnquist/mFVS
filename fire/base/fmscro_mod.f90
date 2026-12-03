@@ -14,6 +14,7 @@ contains
 
   subroutine FMSCRO (I,SP,DEADYR,DSNAGS,ICALL)
     use FMSNGDK_MOD, only: FMSNGDK
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

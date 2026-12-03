@@ -27,6 +27,9 @@ contains
     use RDINF_MOD, only: RDINF
     use RDCENT_MOD, only: RDCENT
     use RDMORT_MOD, only: RDMORT
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use OPADD_MOD, only: OPADD
     implicit none
 
     !  MAIN ROOT DISEASE SUBROUTINE.  CONTROLS SPREAD OF DISEASE

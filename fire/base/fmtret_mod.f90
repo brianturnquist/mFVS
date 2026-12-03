@@ -17,6 +17,8 @@ contains
     use FMSSEE_MOD, only: FMSSEE
     use FMSCRO_MOD, only: FMSCRO
     use FMSADD_MOD, only: FMSADD
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -183,6 +185,8 @@ contains
   end subroutine FMTRET
 
   subroutine FMFMOV(IYR)
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDEL1, OPCHPR, OPDONE
 
     !     CALLED FROM: FMMAIN
     !     This routine has been extracted from FMCWD.

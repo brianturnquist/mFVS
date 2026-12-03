@@ -23,6 +23,11 @@ contains
     use CFVOL_MOD, only: CFVOL
     use EXECON_MOD, only: ECVOL
     use NATCRS_MOD, only: NATCRS, OBFVOL, OCFVOL
+    use DBCHK_MOD, only: DBCHK
+    use VOLKEY_MOD, only: VOLKEY
+    use BFTOPK_MOD, only: BFTOPK
+    use COMP_MOD, only: COMP
+    use DIST_MOD, only: DIST
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY

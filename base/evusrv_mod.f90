@@ -18,6 +18,8 @@ contains
     use ALGCMP_MOD, only: ALGCMP
     use ALGEXP_MOD, only: ALGEXP
     use ALGKEY_MOD, only: ALGKEY
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     !     CALLED FROM INITRE.  READS, COMPILES, AND STORES USER

@@ -16,6 +16,7 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

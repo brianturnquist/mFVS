@@ -13,6 +13,7 @@ module FMMOIS_MOD
 contains
 
   subroutine FMMOIS (FMOIS, MOIS)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMBURN

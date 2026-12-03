@@ -13,6 +13,7 @@ module FMR6FALL_MOD
 contains
 
   subroutine FMR6FALL(KSP,SML,JADJ,X)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSNAG

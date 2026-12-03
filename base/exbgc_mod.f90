@@ -13,6 +13,7 @@ module EXBGC_MOD
 contains
 
   subroutine EXBGC
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTERNAL REFERENCES FOR THE BGC MODEL (KELSEY MILNER)

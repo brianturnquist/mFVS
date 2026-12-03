@@ -14,6 +14,7 @@ contains
 
   subroutine FVSOLDGRO(ISPC,VN,D,H,BBFV)
     use BRATIO_MOD, only: BRATIO
+    use DBCHK_MOD, only: DBCHK
     implicit none
     !   OLDGRO COMPUTES VOLUMES OF OLD GROWTH TREES WITH
     !   (D GT 35  OR H GT 190).   32-foot log rule.

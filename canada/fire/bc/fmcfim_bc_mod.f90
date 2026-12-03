@@ -15,6 +15,7 @@ contains
 
   subroutine FMCFIM_BC (IYR, FMD, UWIND, IBYRAM, FLAMEHT, CANBURN, ROS)
     use FMGFMV_MOD, only: FMGFMV
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMBURN

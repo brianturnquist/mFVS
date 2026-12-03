@@ -14,6 +14,7 @@ module HTDBH_LS_MOD
 contains
 
   subroutine HTDBH_LS (IFOR,ISPC,D,H,MODE)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CONTAINS THE DEFAULT HEIGHT-DIAMETER RELATIONSHIPS

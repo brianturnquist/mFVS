@@ -14,6 +14,7 @@ contains
 
   subroutine DBSPPGET (WK3, IPNT, ILIMIT)
     use DBSCLOSE_MOD, only: DBSCLOSE
+    use PUTGETSUBS_MOD, only: IFREAD
     implicit none
 
     ! Common blocks
@@ -94,6 +95,7 @@ contains
 
   subroutine DBSCHGET (CBUFF, IPNT, LNCBUF)
     use DBSOPEN_MOD, only: DBSOPEN
+    use PUTGETSUBS_MOD, only: CHREAD
     implicit none
 
     !  **DBSCHGET--DBS DATE OF LAST REVISION: 05/14/2015

@@ -13,6 +13,9 @@ module ESGENT_AK_MOD
 contains
 
   subroutine ESGENT_AK (ITRNIN)
+    use DBCHK_MOD, only: DBCHK
+    use SPESRT_MOD, only: SPESRT
+    use REGENT_MOD, only: REGENT
     implicit none
 
     ! ESTB $Id: esgent.f 2448 2018-07-10 17:04:02Z gedixon $

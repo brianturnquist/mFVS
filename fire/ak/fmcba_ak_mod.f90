@@ -18,6 +18,9 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
     use FMPHOTOVAL_MOD, only: FMPHOTOVAL
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     SINGLE-STAND VERSION

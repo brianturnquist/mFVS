@@ -13,6 +13,7 @@ module FMCMPR_MOD
 contains
 
   subroutine FMCMPR (NCLAS)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE IS USED TO COMPRESS THE TREE RECORDS ARRAYS FOR

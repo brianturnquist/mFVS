@@ -23,6 +23,9 @@ contains
     use HABTYP_MOD, only: HABTYP
     use FMPHOTOCODE_MOD, only: FMPHOTOCODE
     use FMINIT_MOD, only: FMLNKD
+    use RCDSET_MOD, only: RCDSET
+    use OPNEW_MOD, only: OPNEW
+    use FORTYP_MOD, only: FORTYP
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE

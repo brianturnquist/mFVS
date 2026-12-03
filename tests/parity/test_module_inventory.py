@@ -77,7 +77,8 @@ class ModuleInventoryChecks(unittest.TestCase):
     def test_native_entry_contracts_remain_separate(self) -> None:
         # SP12: one DGF for every variant. EM's entry, which receives IDTYPE,
         # has its own name; the DGCONS_ENTRY include fragments are gone.
-        dgf = self.unit("vbase/dgf.f90", "DGF")
+        # MOD13f moved the group intact into DGF_MOD.
+        dgf = self.unit("vbase/dgf_mod.f90", "DGF")
         self.assertEqual(len(dgf["variants"]), 24)
         self.assertEqual({e["name"]: e["arguments"] for e in dgf["entries"]},
                          {"DGCONS": [], "DGCONS_EM": ["IDTYPE"]})
@@ -171,11 +172,13 @@ class ModuleInventoryChecks(unittest.TestCase):
                 self.assertEqual(native, storage, (prgprm, size))
         # SP06 moved every tree and plot active extent to CFG_MAXTRE,
         # CFG_MAXTP1 and CFG_MAXPLT. Only the reviewed storage uses remain:
-        # the SSTAGE helpers' dimension dummies and the STATS EQUIVALENCE
-        # (in STATS_MOD since MOD11c).
+        # the SSTAGE helpers' dimension dummies (in SSTAGE_MOD since MOD13e,
+        # and in their legacy wrappers) and the STATS EQUIVALENCE (in
+        # STATS_MOD since MOD11c).
         remaining = {(s["source"], s["name"]) for s in self.configuration["sites"]
                      if s["name"] in ("MAXTRE", "MAXTP1", "MAXPLT") and s["kind"] == "active extent"}
-        self.assertEqual(remaining, {("base/sstage.f90", "MAXTRE"), ("base/stats_mod.f90", "MAXPLT")})
+        self.assertEqual(remaining, {("base/sstage.f90", "MAXTRE"), ("base/sstage_mod.f90", "MAXTRE"),
+                                     ("base/stats_mod.f90", "MAXPLT")})
         flagged = {key for key in self.configuration["flagged"] if key.startswith(("MAXTRE", "MAXPLT"))}
         self.assertEqual(flagged, {"MAXTRE restart"})  # RDTREE's storage declaration in PUTSTD/GETSTD
 
@@ -419,8 +422,12 @@ class ModuleInventoryChecks(unittest.TestCase):
             expected |= set(spec["deferred"]) | set(spec["left_external"]) | set(spec.get("boundary_calls", ()))
         # A deferred call moves with its file (SP12 moved BC's VOLS, and its
         # bug 80 ECVOL call, into VOLS_BC_MOD); entries for files that no
-        # longer exist are superseded by the later task's entry.
-        expected = {(path, name) for path, name in expected if (ROOT / path).exists()}
+        # longer exist are superseded by the later task's entry, and so are
+        # entries for a legacy file a later whole-file move left holding only
+        # wrappers (MOD13 moved CUTQFA, DGF, REGENT... with MOD12's calls).
+        wrappers = {p for spec in tasks for files in spec["whole"].values() for p in files}
+        expected = {(path, name) for path, name in expected
+                    if (ROOT / path).exists() and path not in wrappers}
         self.assertEqual(sorted(set(missing)), sorted(expected))
 
 

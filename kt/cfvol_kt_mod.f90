@@ -17,6 +17,9 @@ contains
     use FORMCL_MOD, only: FORMCL
     use KTFCTR_MOD, only: KTFCTR
     use RXDIBS_MOD, only: RXDIBS
+    use RCDSET_MOD, only: RCDSET
+    use BEHPRM_MOD, only: BEHPRM
+    use BEHRE_MOD, only: BEHRE
     implicit none
 
     ! THIS ROUTINE CALCULATES TOTAL CUBIC FOOT VOLUME USING A NUMBER OF
@@ -37,7 +40,7 @@ contains
     real    :: SMDIA(20),GLOGLN(20)
     logical :: TKILL,LCONE,LOGOK,LMRCH,CTKFLG
     integer :: INC,ITHT,ISPC,I,LAST,NUMLOG
-    real    :: BARK,VMAX,VM,VN,D2H,H,D,TSIZE,VOLT,BEHRE,STUMP,DMRCH,HTMRCH
+    real    :: BARK,VMAX,VM,VN,D2H,H,D,TSIZE,VOLT,STUMP,DMRCH,HTMRCH
     real    :: RCF,VOLM,S3,TD,DIB,FC,HTRUNC,D1SQ,TLOG,D2SQ,XLOG
     real    :: PLEFT,VOLLOG,DTSQ,PK
 

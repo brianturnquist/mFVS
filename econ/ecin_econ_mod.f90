@@ -36,6 +36,9 @@ contains
     !  NSP    - array of species character codes used by a specific variant, includes both species and tree-value-class codes
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use ERRGRO_MOD, only: ERRGRO
+    use RCDSET_MOD, only: RCDSET
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     ! Common blocks
@@ -778,6 +781,7 @@ contains
     !    Loads keyword parameters submitted via PARMS on the Event Monitor
   subroutine loadParms(activityCode, field)
     use KEYDMP_MOD, only: KEYDMP
+    use OPNEWC_MOD, only: OPNEWC
     ! Variables
     integer,intent(in) :: activityCode,field
     if (parmsField /= field) then !Error, word PARMS does not begin in correct field
@@ -795,6 +799,7 @@ contains
 
     !    Registers a keyword on the Event Monitor
   subroutine addEvent(activityCode, minDate, NPRMS, prmsIndex)
+    use OPNEW_MOD, only: OPMODE, OPNEW
     ! Variables
     integer,intent(in) :: activityCode,minDate,NPRMS,prmsIndex
     integer :: activityDate,waitTime

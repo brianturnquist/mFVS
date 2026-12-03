@@ -16,6 +16,7 @@ contains
   real function CLCWD(Q10,REF)
     use ALGSLP_MOD, only: ALGSLP
     use CLHAB_MOD, only: CLHAB
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CLIMATE EXTENSION -- COMPUTES MAT_BASED DECAY MODIFIER BASED ON HABITAT

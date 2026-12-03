@@ -87,6 +87,7 @@ contains
     !    Impact values must be supplied by MistHMod keyword.
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !.... Parameter statements.

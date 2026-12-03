@@ -14,6 +14,7 @@ contains
 
   subroutine FMSVSYNC
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     STAND VISUALIZATION GENERATION

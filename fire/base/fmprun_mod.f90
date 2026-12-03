@@ -14,6 +14,7 @@ contains
 
   subroutine FMPRUN(CTCRWN)
     use FMCROW_MOD, only: FMCROW
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION.

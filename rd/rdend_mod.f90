@@ -16,6 +16,7 @@ contains
     use RDSSIZ_MOD, only: RDSSIZ
     use RDSTP_MOD, only: RDSTP
     use RDSUM_MOD, only: RDSUM
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

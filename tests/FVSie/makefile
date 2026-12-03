@@ -1,6 +1,7 @@
 
 all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
-	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag IEStubOnly
+	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag IEStubOnly \
+	IECoreOptions
 
 iet01 :
 	@echo Test iet01, basic functionality
@@ -164,6 +165,12 @@ IEStubOnly :
 	rm -f IEStubOnly.out IEStubOnly.sum
 	-../../bin/FVSie --keywordfile=IEStubOnly.key
 	@echo "Test IEStubOnly ended"
+
+IECoreOptions :
+	@echo "Test IECoreOptions (MOD13 core options: DEBUG, SVS, CHEAPO, labels, THINQFA)"
+	rm -f IECoreOptions.out IECoreOptions.sum fort.13
+	-../../bin/FVSie --keywordfile=IECoreOptions.key
+	@echo "Test IECoreOptions ended"
 
 clean : 
 #	remove calibStats files

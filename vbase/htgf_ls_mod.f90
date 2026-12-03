@@ -17,6 +17,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use BALMOD_MOD, only: BALMOD
     use HTCALC_MOD, only: HTCALC
+    use DBCHK_MOD, only: DBCHK
+    use MULTS_MOD, only: MULTS
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT

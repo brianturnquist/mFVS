@@ -15,6 +15,7 @@ module EXBRUS_MOD
 contains
 
   subroutine EXBRUS
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     ENTRY POINTS FOR PROGNOSIS EXTERNAL REFERENCES TO

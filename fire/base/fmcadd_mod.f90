@@ -13,6 +13,7 @@ module FMCADD_MOD
 contains
 
   subroutine FMCADD
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMMAIN

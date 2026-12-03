@@ -16,6 +16,7 @@ contains
 
   subroutine CVOUT_COVR
     use CVNOHD_MOD, only: CVNOHD
+    use GROHED_MOD, only: GROHED
     implicit none
 
     !  PRINTS (PRE- AND POST-THIN) **COVER** STATISTICS BY CYCLE.

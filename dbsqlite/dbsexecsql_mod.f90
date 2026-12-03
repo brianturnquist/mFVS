@@ -14,6 +14,7 @@ contains
 
   subroutine DBSEXECSQL (SQLCMD,IConn,LSCHED,IRC)
     use DBSPRSSQL_MOD, only: DBSPRSSQL
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     PURPOSE: EXECUTES USER DEFINED QUERIES UPON OPENED

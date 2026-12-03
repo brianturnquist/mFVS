@@ -16,6 +16,7 @@ contains
 
   subroutine CWCALC_VIE(ISPC,P,D,H,CR,IICR,CW,IWHO,JSTND2)
     use R5CRWD_MOD, only: R5CRWD
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     ! Common blocks

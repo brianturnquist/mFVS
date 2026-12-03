@@ -12,6 +12,7 @@ module NVBEQDEF_MOD
 contains
 
   subroutine NVBEQDEF (SPCD, VOLEQ)
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     ! Common blocks

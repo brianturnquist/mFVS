@@ -16,6 +16,7 @@ contains
     use BRATIO_MOD, only: BRATIO
     use FMSVOL_MOD, only: FMSVL2
     use HTDBH_MOD, only: HTDBH
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMCROW

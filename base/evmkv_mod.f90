@@ -13,6 +13,7 @@ module EVMKV_MOD
 contains
 
   subroutine EVMKV(CTOK)
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     CREATES A NEW VARIABLE, IF IT CAN!

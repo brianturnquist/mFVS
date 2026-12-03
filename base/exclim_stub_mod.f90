@@ -22,6 +22,7 @@ module EXCLIM_STUB_MOD
 contains
 
   subroutine EXCLIM
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR CLIMATE EXTENSION CALLS

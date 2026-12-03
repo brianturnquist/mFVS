@@ -18,6 +18,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use EXMIST_MOD, only: MISMRT
     use DBSMISDM_MOD, only: DBSMIS5, DBSMIS6
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETID, GETLUN
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  Purpose:

@@ -14,6 +14,7 @@ module MISDAM_MISTOE_MOD
 contains
 
   subroutine MISDAM_MISTOE(ITREE,ICODES)
+    use DBCHK_MOD, only: DBCHK
 
     ! MISTOE
 

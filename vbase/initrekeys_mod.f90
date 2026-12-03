@@ -22,6 +22,7 @@ contains
 
   subroutine INKTIMEINT(I2,LNOTBK,ARRAY,I,KEYWRD,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     include 'PRGPRM.f90'
@@ -61,6 +62,7 @@ contains
 
   subroutine INKNUMCYCLE(ARRAY,KEYWRD,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     include 'PRGPRM.f90'
@@ -82,6 +84,7 @@ contains
   end subroutine INKNUMCYCLE
 
   subroutine INKTREELIST(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -124,6 +127,9 @@ contains
   end subroutine INKTREELIST
 
   subroutine INKDEBUG(LNOTBK,ARRAY,IDBCYC,LKECHO,KEYWRD,RECORD,IRC,DEBUG,IKEXIT)
+    use DBPRSE_MOD, only: DBPRSE
+    use DBALL_MOD, only: DBALL
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     include 'PRGPRM.f90'
@@ -167,6 +173,7 @@ contains
 
   subroutine INKADDFILE(LNOTBK,KEYWRD,ARRAY,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     include 'PRGPRM.f90'
@@ -194,6 +201,9 @@ contains
   subroutine INKTHINAUTO(IDT,LNOTBK,ARRAY,IPRMPT,KEYWRD,KARD,KODE,IRTNCD,PRMS,&
        &LKECHO,I,IKEXIT)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -250,6 +260,7 @@ contains
   end subroutine INKTHINAUTO
 
   subroutine INKNOCALIB(IS,KEYWRD,ARRAY,KARD,IGRP,IULIM,IG,IGSP,ILEN,LKECHO,J)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -316,6 +327,7 @@ contains
 
   subroutine INKNOHTDREG(IS,KEYWRD,ARRAY,KARD,IGRP,IULIM,IG,IGSP,LNOTBK,ILEN,LKECHO,&
        &J)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -412,6 +424,7 @@ contains
   end subroutine INKNOHTDREG
 
   subroutine INKCHEAPO(LNOTBK,ARRAY,LKECHO,KEYWRD)
+    use ECVOLS_MOD, only: ECAVAL
     implicit none
 
     include 'PRGPRM.f90'
@@ -438,6 +451,7 @@ contains
 
   subroutine INKCOMPRESS(LNOTBK,ARRAY,IDT,KODE,LKECHO,KEYWRD,I)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -551,6 +565,7 @@ contains
   end subroutine INKDELOTAB
 
   subroutine INKCUTLIST(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -585,6 +600,9 @@ contains
   subroutine INKRESETAGE(IDT,IPRMPT,KEYWRD,ARRAY,KARD,KODE,IRTNCD,LNOTBK,LKECHO,&
        &IKEXIT)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -632,6 +650,7 @@ contains
   end subroutine INKRESETAGE
 
   subroutine INKMANAGED(IDT,LNOTBK,ARRAY,KODE,LKECHO,KEYWRD)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -666,6 +685,7 @@ contains
   end subroutine INKMANAGED
 
   subroutine INKFVSSTAND(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -704,6 +724,7 @@ contains
 
   subroutine INKPOINTREF(LNOTBK,ARRAY,KEYWRD,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     include 'PRGPRM.f90'
@@ -758,6 +779,7 @@ contains
 
   subroutine INKCYCLEAT(NEWYR,ARRAY,KEYWRD,KARD,I,J,K,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     include 'PRGPRM.f90'
@@ -801,6 +823,7 @@ contains
   end subroutine INKCYCLEAT
 
   subroutine INKATRTLIST(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'

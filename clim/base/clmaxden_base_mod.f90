@@ -17,6 +17,8 @@ contains
   subroutine CLMAXDEN_BASE (SDIDEF,XMAX)
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     CLIMATE EXTENSION

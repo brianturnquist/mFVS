@@ -22,6 +22,11 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use RDROOT_MOD, only: RDROOT
     use RDSTP_MOD, only: RDSTP
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use GETSED_MOD, only: GETSED
+    use OPNEW_MOD, only: OPNEW
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     !  Purpose :

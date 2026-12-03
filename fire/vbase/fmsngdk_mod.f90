@@ -14,6 +14,7 @@ contains
 
   subroutine FMSNGDK(VAR,KSP,D,DKTIME)
     use FMR6SDCY_MOD, only: FMR6SDCY
+    use SVHABT_MOD, only: SVHABT
     implicit none
 
     !     SNAG DECAY PREDICTION

@@ -15,6 +15,7 @@ contains
   subroutine EVIF (KEYWRD,ARRAY,LNOTBK,IRECNT,IREAD,RECORD, &
        & KARD,JOSTND,LDEBUG,LKECHO)
     use EVCOMP_MOD, only: EVCOMP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     COMPILES AND STORES THE IF EXPRESSION.

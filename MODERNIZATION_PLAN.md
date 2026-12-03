@@ -21,8 +21,9 @@ families. MOD14 then moved the stub-only extensions into modules, leaving
 EXBM to bug 13 and newmist's BLOCK DATA to MOD20. SP12 closed the remaining
 name collisions (ON's and the U.S. volume entries, VOLS, BC's copy of NVEL's
 default-equation routine with NVEL now linked into BC, and EM's DGCONS
-entry), leaving only BLKINIT, each variant's load-time root, to SP15. The
-next task is MOD13 (core simulation orchestration).
+entry), leaving only BLKINIT, each variant's load-time root, to SP15.
+MOD13 moved core orchestration and restart into checked modules. MOD15
+is next and closes the procedure-interface inventory.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -228,6 +229,7 @@ reaches them.
 | MOD08, MOD12 batches that contain them | 8, 13, 17–19, 36–39, 45, 56 | Undefined or debug-only reads. Review in the batch; do not force an interface through with casts or blanket initialization. |
 | IE BFVOL's RXDIBS call (MOD12f) | 79 | IE's BFVOL declares RXDIBS's integer log count REAL. It stays on RXDIBS's legacy external until a separate model correction, with a deck for board-foot methods 3 and 4. |
 | CUTQFA's CLSSTK calls (MOD12a) | 78 | CUTQFA passes the integer `0` for CLSSTK's real lower height limit. It stays on CLSSTK's legacy external, listed as deferred, until a separate fix passes `0.`. |
+| OPINCR's OPCYCL call (MOD13b) | 83 | OPINCR declares its cycle-year dummy `IY(1)` and passes its first element to `OPCYCL`, which declares 41 elements. Every caller supplies all 41 years. The call stays on the legacy external until the dummy declaration is fixed separately. |
 | ESUCKR's DBSSPRT calls (MOD11g) | 77 | The two U.S. ESUCKR copies (ESUCKR_ESTB and ESUCKR_STRP since SP09 + MOD14, which moved them unchanged) pass a two-character label that DBSSPRT reads as three. They stay on DBSSPRT's legacy external, listed as deferred, until a separate fix lengthens the label. |
 | BC's VOLS ECVOL call (SP08c) | 80 | BC's VOLS passes ECVOL the older five-argument list its economics stub declared. It stays on ECVOL's legacy external, listed as deferred, until a separate fix passes the real routine's four arguments. SP12d moved the call, unchanged, into VOLS_BC_MOD. |
 | FMCROWW's NATCRS call (SP12c) | 82 | FMCROWW passes NATCRS a LOGICAL for its one-character live/dead code (and its crown species group as the species index). It stays on NATCRS's legacy external, listed as deferred, until a separate fix passes `'L'`; the species index needs its own model decision. |
@@ -2350,12 +2352,107 @@ several native implementations against the same configuration.
   variant. FMCROWW's NATCRS call (bug 82) stays unchecked. Windows and Linux
   were not run (MOD06a).
 
-- [ ] **MOD13 — Migrate core simulation orchestration.**
+- [x] **MOD13 — Migrate core simulation orchestration.**
   Depends on its callee batches above. Work through initialization, cycle
   control, tree updates, treatments and stand completion in dependency order.
   Keep the FVS external adapter stable. Acceptance: full projections,
   multi-stand execution and stop/resume preserve call order, side effects and
   output; public entry paths remain compatible.
+
+  Scope, 2 December 2026. The inventory's MOD13 families (core and
+  restart) still had 163 files outside modules. Nine are not moved: the
+  legacy files of the seven SP08 stub hosts (EXCLIM, EXCOV, EXECON, EXFERT,
+  EXMIST, EXORGANON, EXRD), which already hold only wrappers; EXBM, blocked
+  by bug 13 (MOD14); and SVBLKD, BLOCK DATA left for MOD25. The other 154
+  files have one implementation each, so nothing is dispatched: they move
+  whole by MOD10's method, with all 16 ENTRY groups intact (the inventory's
+  15 MOD13 groups plus DGF). The seven batches put callees first so each
+  batch's callers can import what it moved:
+  - **MOD13a**, debugging controls, errors, files and reports, and numeric
+    leaves (14): DBINIT, DBADD, DBSCAN, DBALL, DBCHK, DBPRSE, ERRGRO,
+    RCDSET, GENRPT, FILOPN, GETSED, EIGEN, TVALUE, AUTCOR.
+  - **MOD13b**, activity scheduling and stand/activity labels (32): the
+    OP* option processor (OPINIT ... OPRDAT, OPLIST with MCNVRT), LNKINT,
+    LNKCHN, the LB* label-set routines and ECOPLS.
+  - **MOD13c**, decoders, initialization, site and stand-definition input
+    (33): SPDECD, SGDECD, PTGDECD, HBDECD, SETUP, NOTRE, the INTR* tree
+    readers, SPESRT, PVREF6, SITERANGE, SETCUBICDFLTS, MORTALLOC, FORTYP,
+    GHEADS, GROHED, SDICAL, SDICHK, STKVAL, PTBAL, MBACAL, BEHPRM, BEHRE,
+    TRNASP, TRNSLO, DAMCDS, DAMPRO, BASDAM, VOLKEY, RESAGE, SDEFET, SDEFLN.
+  - **MOD13d**, stand visualization (30): the SV* files in `base/` and
+    SVOUT and SVSTART in `vbase/`.
+  - **MOD13e**, tree records, statistics, damage and structural stage (26):
+    TREDEL, TREMOV, TRESOR, TRIPLE, REASS, COMPRS, COMCUP, UPDATE, DENSE,
+    COMP, DIST, DGSCOR, EXTREE, ISSTAG, KSSTAG, SSTAGE, CWIDTH, SCALEF,
+    BFTOPK, MSBMRT, CUTQFA, ECVOLS, MULTS, HTGSTP, PRTEXM, PRTRLS.
+  - **MOD13f**, growth and the cycle driver (8): DGF, DGDRIV, REGENT,
+    CRATET, CUTS, GRADD, GRINCR, TREGRO.
+  - **MOD13g**, restart and the stand loop (11): STASH, PUTGETSUBS,
+    VARGET, VARPUT, CHGET, CHPUT, FMPPGET, FMPPPUT, GETSTD, PUTSTD and
+    FVS itself.
+
+  Two module cycles would follow from importing every call, and each is
+  broken where the call is simplest:
+  - CMDLINE_MOD (MOD09) calls FILOPN, FILCLOSE, GENRPT, GETSTD and PUTSTD,
+    whose modules import CMDLINE_MOD's accessors (fvsSetRtnCode,
+    fvsGetRestartCode...). CMDLINE_MOD keeps calling them through
+    FVS_API_LINKS_MOD's boundary interfaces (none has arguments).
+  - OPLIST calls MCNVRT, and MCNVRT calls OPLIST's entry OPKEY (the
+    recursion OPLIST declares). MCNVRT's one-argument OPKEY call stays on the
+    legacy external.
+  Two calls in shared files stay external because not every variant of the
+  caller links the callee (MOD12's reason): REGENT's SITERANGE (5
+  variants) and MORTS_VBASE's MSBMRT (19). FVS, fvsGetICCode and GENRPT
+  carry `!DEC$` export attributes; those move to the external wrappers,
+  which are the exported symbols, and each module procedure has none.
+  `base/main.f90` and `base/apisubs.f90` import FVS, fvsGetICCode, SPESRT,
+  OPADD and OPINCR from their modules, and FVS_API_LINKS_MOD keeps only the
+  five cycle interfaces.
+
+  Result, 2 December 2026 (macOS arm64, GNU Fortran 15.2.0). MOD13a–g
+  moved 154 files and 212 procedures and ENTRY points. The legacy files
+  forward from the original symbols. The [inventory](MODULE_INVENTORY.md#mod13-core-orchestration-and-restart)
+  records the external calls kept for module ordering, variant-specific
+  linking and deferred bugs 78 and 83.
+
+  - All seven batch inventories of cached suite runs were rechecked against
+    the preceding batch and corrected `513a51c5`, 24/24 for every batch with
+    the pre-existing decks. The completed migration with `IECoreOptions`
+    passes 24/24 against corrected `513a51c5` and immediate `b2d02d82`,
+    including full projections, multiple stands, exit status and restart
+    files. Against original F77, 22/24 match with the documented comparison
+    rules. BC and ON still stop at keyword input in original F77.
+  - The whole-file check accounts for the moved bodies and wrappers, all
+    24 source lists, and 491 other changed Fortran sources. All 373 compiler
+    probes pass from clean AK, BM, CA and IE builds and from an existing
+    build tree. The 16 inventory tests pass, and BLKINIT is the only
+    remaining name collision. `git diff --check` passes with the existing
+    CRLF line endings recognized.
+  - All 24 variants build cleanly with Make. In IE a no-op compiles
+    nothing, a body comment recompiles only OPADD_MOD, and an interface
+    change recompiles OPADD_MOD and exactly its 15 direct importers.
+    The COMMON startup images for declarations in includes and the
+    species codes read at library load match `b2d02d82` in all 24 variants.
+  - `IECoreOptions` exercises DEBUG parsing and scans, stand and activity
+    labels, CHEAPO records, SVS processing and a THINQFA treatment completed
+    in cycle 2. A disposable IE run with SVS writing enabled matched all
+    seven visualization files against `b2d02d82`.
+  - GNU coverage from the 24 variant decks and `IECoreOptions` reached
+    185 of 212 entry points. MOD13a–g reached 20/23, 39/46, 34/41, 23/30,
+    35/38, 11/11 and 23/23 respectively. The coverage includes every moved
+    growth-driver and restart entry point. It measures entry, with branch
+    coverage and argument mutation outside that count.
+  - The Make API checks pass for IE, BC and ON, including stops and tree
+    edits in IE. The IE memory-table client matches file output across nine
+    stands. All 24 Make libraries preserve the symbol names and kinds that
+    `b2d02d82` exported and add 206–212 module symbols per variant. Focused
+    checks pass for CWD reuse, stocking, snag volumes, the EM REGENT case
+    and the Canadian repairs.
+  - CMake 4.4.3 with the MOD09 Darwin flags reproduces all 62 IE Make
+    outputs. The IE CMake library passes the API smoke test with global
+    loading. The candidate and `b2d02d82` both require global loading for
+    the split C shim under these flags. Windows and Linux qualification is
+    tracked in MOD06a.
 
 - [ ] **MOD15 — Close the procedure-interface inventory.**
   Depends on MOD08–MOD14. Reconcile definitions and callers with MOD03,

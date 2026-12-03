@@ -15,6 +15,7 @@ module EXDFB_MOD
 contains
 
   subroutine EXDFB
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR DFB CALLS

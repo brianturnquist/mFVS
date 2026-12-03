@@ -13,6 +13,7 @@ module DMCW_MOD
 contains
 
   subroutine DMCW(DMTRCW)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     ! **DMCW --NISI Date of last revision: 15-July-2008

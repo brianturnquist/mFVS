@@ -21,6 +21,8 @@ contains
     use BRATIO_MOD, only: BRATIO
     use GVRVOL_MOD, only: GVRVOL
     use VOLONT_MOD, only: HONER, MOWRASKI, ZAKHT, ZAKVOL
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !  THIS SUBROUTINE CALLS THE APPROPRIATE VOLUME CALCULATION ROUTINE

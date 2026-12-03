@@ -14,6 +14,7 @@ contains
 
   subroutine CVSHAP (LTHIN)
     use CVMAPSP_MOD, only: CVMAPSP
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  SUBROUTINE CVSHAP ASSIGNS EACH TREE CROWN TO ONE OF FIVE SHAPES.

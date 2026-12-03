@@ -17,6 +17,7 @@ contains
     use RDRANN_MOD, only: RDRANN
     use RDSLP_MOD, only: RDSLP
     use RDRATE_MOD, only: RDRATE
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE RATE OF SPREAD OF DISEASE CENTER

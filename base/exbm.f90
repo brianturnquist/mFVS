@@ -3,6 +3,7 @@
 !=========================================!
 ! BASE $Id$
 subroutine EXBM
+  use ERRGRO_MOD, only: ERRGRO
   implicit none
 
   !     EXTERNAL REFERENCES FOR THE Westwide Pine Beetle model

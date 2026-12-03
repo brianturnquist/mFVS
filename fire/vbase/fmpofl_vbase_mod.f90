@@ -27,6 +27,8 @@ contains
     use FMFINT_MOD, only: FMFINT
     use FMCFIR_MOD, only: FMCFIR
     use FMEFF_MOD, only: FMEFF
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN
     implicit none
 
     !  SINGLE-STAND VERSION

@@ -15,6 +15,7 @@ module CVGO_COVR_MOD
 contains
 
   subroutine CVGO_COVR (LCVATV)
+    use OPSTUS_MOD, only: OPSTUS, OPEVAC
     implicit none
 
     !     FIND OUT IF THE COVER/BROWSE MODELS WILL BE ROUTINELY

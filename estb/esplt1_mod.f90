@@ -14,6 +14,7 @@ contains
 
   subroutine ESPLT1 (ITREI,IMC1,NPNVRS,IPVARS)
     use VARCFG_MOD, only: CFG_MAXPLT
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     CALLED BY INTREE TO PASS PLOT SPECIFIC VARIABLES TO THE

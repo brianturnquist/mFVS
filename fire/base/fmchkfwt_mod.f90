@@ -14,6 +14,7 @@ module FMCHKFWT_MOD
 contains
 
   logical function FMCHKFWT(I2)
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     CALLED FROM: FMDYN, FMCFMD (WS,NC,IC)

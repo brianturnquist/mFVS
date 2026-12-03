@@ -17,6 +17,9 @@ contains
   subroutine FFIN_BASE (JOSTND,IRECNT,KEYWRD,ARRAY,LNOTBK,KARD,IPRMPT, &
        & ICYC,IREAD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     !     PART OF THE FERTILIZER OPTION.  CALLED BY INITRE TO ENTER

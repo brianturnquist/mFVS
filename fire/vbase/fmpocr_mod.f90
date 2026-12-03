@@ -14,6 +14,7 @@ contains
 
   subroutine FMPOCR(IYR,ICALL)
     use DBSFMCANPR_MOD, only: DBSFMCANPR
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMBURN

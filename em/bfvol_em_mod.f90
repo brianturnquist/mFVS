@@ -16,6 +16,7 @@ contains
        &BTKFLG)
     use LOGS_MOD, only: LOGS
     use RXDIBS_MOD, only: RXDIBS
+    use SCALEF_MOD, only: SCALEF
     implicit none
 
     ! Common blocks

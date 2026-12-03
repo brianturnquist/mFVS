@@ -16,6 +16,7 @@ contains
        & IRECNT,IREAD,JOSTND,IRC)
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     CALLED FROM EVUSRV AND HVIN (AND PERHAPS OTHER PLACES).

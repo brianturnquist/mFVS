@@ -13,6 +13,7 @@ module CVSCON_MOD
 contains
 
   subroutine CVSCON
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  CONTAINS COEFFICIENT VALUES FOR COMPUTING TOTAL SHRUB COVER,

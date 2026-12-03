@@ -25,6 +25,8 @@ contains
     use FMSOILHEAT_MOD, only: FMSOILHEAT
     use FMEFF_MOD, only: FMEFF
     use EXCFIM_MOD, only: FMCFIM, FMCANC
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
     implicit none
 
     !     CALLED FROM: FMMAIN

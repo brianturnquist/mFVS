@@ -15,6 +15,7 @@ contains
 
   subroutine RDPPPT_RD (WK3, IPNT, ILIMIT)
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+    use PUTGETSUBS_MOD, only: LFWRIT, IFWRIT, BFWRIT
     implicit none
 
     !  Purpose:

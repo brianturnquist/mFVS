@@ -28,6 +28,7 @@ contains
     use FVSSIERRALOG_MOD, only: FVSSIERRALOG
     use TWIGBF_MOD, only: TWIGBF
     use TWIGCF_MOD, only: TWIGCF
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALLS THE VOLINIT ROUTINE TO ACCESS THE

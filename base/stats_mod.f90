@@ -16,6 +16,7 @@ contains
     use DBSSTATS_MOD, only: DBSSTATS
     use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_MAXPLT
     use VARCFG_MOD, only: CFG_MAXSP
+    use TVALUE_MOD, only: TVALUE
     implicit none
 
     !  THIS ROUTINE COMPUTES STATISTICS THAT DESCRIBE THE INPUT

@@ -55,6 +55,26 @@ contains
     use EXDFTM_MOD, only: TMINIT, DFTMIN
     use EXBUDL_MOD, only: BWEINT, BWEIN
     use EXBRUS_MOD, only: BRINIT, BRIN
+    use ERRGRO_MOD, only: ERRGRO
+    use DBINIT_MOD, only: DBINIT
+    use GETSED_MOD, only: GETSED
+    use OPINIT_MOD, only: OPINIT
+    use LBDSET_MOD, only: LBDSET
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
+    use LBSPLR_MOD, only: LBSPLR
+    use LBAGLR_MOD, only: LBAGLR
+    use DAMPRO_MOD, only: DAMPRO
+    use TRNSLO_MOD, only: TRNSLO
+    use TRNASP_MOD, only: TRNASP
+    use SPDECD_MOD, only: SPDECD
+    use FORTYP_MOD, only: FORTYP
+    use PTGDECD_MOD, only: PTGDECD
+    use SVINIT_MOD, only: SVINIT
+    use SVKEY_MOD, only: SVKEY
+    use ISSTAG_MOD, only: ISSTAG
+    use TRESOR_MOD, only: TRESOR
+    use KSSTAG_MOD, only: KSSTAG
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)

@@ -17,6 +17,9 @@ contains
   subroutine FFERT_BASE
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
     implicit none
 
     !  THIS SUBROUTINE COMPUTES A RATIO OF THE FERTILIZATION TREATMENT

@@ -15,6 +15,10 @@ contains
   subroutine HABTYP_NC (KARD2,ARRAY2)
     use CRDECD_MOD, only: CRDECD
     use PVREF5_MOD, only: PVREF5
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use PVREF6_MOD, only: PVREF6
+    use HBDECD_MOD, only: HBDECD
     implicit none
 
     !  TRANSLATES PLANT ASSOCIATION OR HABITAT TYPE INTO A SUBSCRIPT, ITYPE,

@@ -13,6 +13,10 @@ module HABTYP_EC_MOD
 contains
 
   subroutine HABTYP_EC (KARD2,ARRAY2)
+    use ERRGRO_MOD, only: ERRGRO
+    use DBCHK_MOD, only: DBCHK
+    use PVREF6_MOD, only: PVREF6
+    use HBDECD_MOD, only: HBDECD
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF

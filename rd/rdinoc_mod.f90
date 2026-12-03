@@ -13,6 +13,7 @@ module RDINOC_MOD
 contains
 
   subroutine RDINOC(LICALL)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

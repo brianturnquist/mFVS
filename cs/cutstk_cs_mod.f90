@@ -14,6 +14,7 @@ module CUTSTK_CS_MOD
 contains
 
   subroutine CUTSTK_CS
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING

@@ -15,6 +15,7 @@ contains
   subroutine ESSUBH_SN (I,HHT,EMSQR,DILATE,DELAY,ELEV,IHTSER,GENTIM,&
        &TRAGE)
     use HTCALC_MOD, only: HTCALC
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     ! Common blocks

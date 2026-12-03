@@ -39,6 +39,10 @@ contains
     use ESGENT_MOD, only: ESGENT
     use ESCPRS_MOD, only: ESCPRS
     use EXBRUS_MOD, only: BRESTB
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPDEL1, OPGET, OPDONE
+    use GROHED_MOD, only: GROHED
     implicit none
 
     ! AK estab.f

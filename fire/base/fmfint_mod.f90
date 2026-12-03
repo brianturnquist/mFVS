@@ -14,6 +14,7 @@ contains
 
   subroutine FMFINT (IYR, BYRAM, FLAME, FTYP, HPA, ICALL)
     use FMGFMV_MOD, only: FMGFMV
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM FMBURN

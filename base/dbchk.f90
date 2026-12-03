@@ -2,26 +2,17 @@
 !   Check debugging requests   !
 !==============================!
 ! BASE $Id$
-subroutine DBCHK (LDEBG,SUBIN,NC,ICYC)
+! External compatibility wrappers for DBCHK_MOD's DBCHK (MOD13a). It keeps the
+! legacy external symbol and argument types for API clients and any caller not
+! yet using the module.
+
+subroutine DBCHK(LDEBG,SUBIN,NC,ICYC)
+  use DBCHK_MOD, only: DBCHK_CHECKED => DBCHK
   implicit none
-
-  !     CALLED TO FIND OUT IF 'SUBIN' IS BEING DEBUGED DURING CYCLE
-  !     'ICYC'.  LDEBG IS RETURNED TRUE IF YES, FALSE OTHERWISE.  NC
-  !     IS THE NUMBER OF CHARACTER IN STRING SUBIN.
-
-  ! Common blocks
-  include 'DBSTK.f90'
-
-  ! Variables
-  character(len=*) :: SUBIN
-  integer :: ICYC,NC
   logical :: LDEBG
-
-  LDEBG = .false.
-  if (ITOP.gt.0) then
-     call DBSCAN (LDEBG,ALLSUB,6,0)
-     if (.not.LDEBG) call DBSCAN (LDEBG,ALLSUB,6,ICYC)
-     if (.not.LDEBG) call DBSCAN (LDEBG,SUBIN,NC,ICYC)
-  end if
+  character(len=*) :: SUBIN
+  integer :: NC
+  integer :: ICYC
+  call DBCHK_CHECKED(LDEBG,SUBIN,NC,ICYC)
   return
 end subroutine DBCHK

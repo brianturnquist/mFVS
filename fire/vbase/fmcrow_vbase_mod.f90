@@ -15,6 +15,7 @@ contains
 
   subroutine FMCROW_VBASE
     use FMCROWE_MOD, only: FMCROWE
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSDIT, FMPRUN

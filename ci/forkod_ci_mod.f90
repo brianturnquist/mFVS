@@ -12,6 +12,7 @@ module FORKOD_CI_MOD
 contains
 
   subroutine FORKOD_CI
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !  **FORKOD--CI   DATE OF LAST REVISION:  06/20/11

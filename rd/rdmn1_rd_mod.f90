@@ -21,6 +21,12 @@ contains
     use RDTOUT_MOD, only: RDTOUT
     use RDRANI_MOD, only: RDRANI
     use RDSETP_MOD, only: RDSETP
+    use DBCHK_MOD, only: DBCHK
+    use OPADD_MOD, only: OPADD
+    use SPESRT_MOD, only: SPESRT
+    use COMPRS_MOD, only: COMPRS
+    use DIST_MOD, only: DIST
+    use COMP_MOD, only: COMP
     implicit none
 
     !  THIS SUBROUTINE IS CALLED FROM PROGNOSIS MAIN AND INITIALIZES THE

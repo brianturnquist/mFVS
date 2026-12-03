@@ -285,10 +285,11 @@ F77 that the restart and tree-file allowance does not cover. Its `fort.15` and
 `fort.16` outputs are bug 76 in [FOUND_BUGS.md](../../FOUND_BUGS.md); the
 references produce them too.
 
-## Per-variant dispatchers (MOD12 + SP10, SP11 + MOD14, SP08 + MOD14, SP09 + MOD14, MOD14, SP12)
+## Per-variant dispatchers and whole-file moves (MOD12 + SP10, SP11 + MOD14, SP08 + MOD14, SP09 + MOD14, MOD14, SP12, MOD13)
 
 ```sh
-python3 -B tests/parity/check_equation_dispatch.py                      # SP12, working tree
+python3 -B tests/parity/check_equation_dispatch.py                      # MOD13, working tree
+python3 -B tests/parity/check_equation_dispatch.py --task SP12          # SP12 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task MOD14         # MOD14 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task MOD12         # MOD12 + SP10 as committed
 python3 -B tests/parity/check_equation_dispatch.py --task SP11          # SP11 + MOD14 as committed
@@ -348,11 +349,12 @@ the adapter where NVEL's `voleqdef.f90` was linked, and give BC the NVEL
 block every other variant links. The repairs and reviewed edits of SP12a
 (bug 75) and SP12b (DGCONS) are in `SP12_REVIEWED`.
 
-`--task` selects the tables. `MOD12`, `SP11`, `SP08`, `SP09` and `MOD14`
-check the commits that completed them (`--candidate`, default `e6e1b61f`,
-`dca1cc91`, `2f874ab7`, `8fbe63f0` and `d3de4dd3`) against the commits
-before them (`a30adfc4`, `e6e1b61f`, `dca1cc91`, `2f874ab7`, `8fbe63f0`);
-`SP12` (the default) checks the working tree against `d3de4dd3`. `--candidate REV` checks any commit instead of the working
+`--task` selects the tables. `MOD12`, `SP11`, `SP08`, `SP09`, `MOD14` and
+`SP12` check the commits that completed them (`--candidate`, default
+`e6e1b61f`, `dca1cc91`, `2f874ab7`, `8fbe63f0`, `d3de4dd3` and `b2d02d82`)
+against the commits before them (`a30adfc4`, `e6e1b61f`, `dca1cc91`,
+`2f874ab7`, `8fbe63f0`, `d3de4dd3`); `MOD13` (the default) checks the
+working tree against `b2d02d82`. `--candidate REV` checks any commit instead of the working
 tree. An implementation module must hold the frozen units indented by two
 columns, changed only on the renamed SUBROUTINE, FUNCTION, ENTRY and END
 lines (a renamed function keeps its result variable through `result`).
@@ -368,12 +370,16 @@ only imports, removed declarations and the edits listed in `REVIEWED`. For
 SP11, the three FMBIOGRP includes must have become `FMBIOGRP_BC`, `_IE` and
 `_KT` in their own modules, each holding the include's assignment
 unchanged and called by its variant's BLKINIT right after FMCBLK_BASE.
-`NOT_DISPATCHED`, `DEFERRED` (bugs 78–80 and 82) and `LEFT_EXTERNAL` record
+`NOT_DISPATCHED`, `DEFERRED` (bugs 78–80, 82 and 83) and `LEFT_EXTERNAL` record
 the names and calls left out, with their reasons; the inventory test
 requires every other caller to import what it calls.
 
-The compiler controls use the `.mod` files of a built tree (IE is built in a
-temporary copy unless `--build-tree` names one). For every dispatched name,
+The compiler controls use the `.mod` files of a built tree. A whole-file
+probe uses IE if its frozen source list contains the original file, or the
+first variant in alphabetical order that contains it. The checker builds
+the required variants in a temporary tree. To reuse a build for all of
+MOD13, pass `--build-tree` with AK, BM, CA and IE already built.
+For every dispatched name,
 generic or not, and every whole-file procedure, a call with one argument
 too many and a call with every argument of the wrong type must be rejected
 through the module, while names with a legacy external still accept both.
@@ -389,6 +395,25 @@ changes are each reported once: a moved body line, a renamed ENTRY point, a
 module's public list, a dispatcher's argument order, a binder target, a
 foreign import, a manifest line, a call in `VOLEQDEF_BC_MOD` reverted to
 NVEL's name, the bug 75 repair and the NVEL adapter's body.
+
+MOD13 (core orchestration and restart) dispatches nothing: its seven
+batches (MOD13a–g) move 154 files whole by MOD10's method. Its tables add
+`MOD13_LEFT_EXTERNAL` for calls kept external by structure (the CMDLINE_MOD
+and MCNVRT/OPLIST module cycles, and callees that not every variant of the
+caller links), `MOD13_KEPT_INTERFACES` for the five boundary interfaces
+FVS_API_LINKS_MOD keeps for CMDLINE_MOD, and `MOD13_DEC_MOVES`: the `!DEC$`
+export attributes of FVS, fvsGetICCode and GENRPT moved from the module
+bodies to the external wrappers, and the check requires each wrapper to
+hold exactly its own lines and no module body any. Undeclared dummies that
+only a DIMENSION statement bounds (SSTGHP's) keep those bounds, and a CRLF
+frozen source (`base/main.f90`) is compared without carriage returns.
+Eleven planted changes are each reported: a moved body line, a renamed
+ENTRY point, a module's public list, a wrapper's argument order and a
+declaration, a caller statement, a foreign import, a manifest line, a
+`!DEC$` line kept in a module or dropped from a wrapper, and a reverted
+reviewed edit. An import that closes a module cycle is an allowed import
+shape here; the inventory test reports it, since the call is then missing
+from `LEFT_EXTERNAL`'s callers.
 
 ## Poisoned storage (SP03)
 

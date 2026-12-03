@@ -20,6 +20,7 @@ contains
        &IFOREST,FORDUM,IS,ARRAY,KARD,IGRP,IULIM,LNOTBK,IG,IGSP,ISPEC,PROD,&
        &ERRFLAG,ILEN,I)
     use VOLEQDEF_MOD, only: VOLEQDEF
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -567,6 +568,8 @@ contains
   end subroutine INVVOLEQNUM
 
   subroutine INVMCFDLN(ARRAY,IS,LNOTBK,LKECHO,KARD,KEYWRD)
+    use ERRGRO_MOD, only: ERRGRO
+    use SDEFLN_MOD, only: SDEFLN
     implicit none
 
     include 'PRGPRM.f90'
@@ -622,6 +625,8 @@ contains
   end subroutine INVMCFDLN
 
   subroutine INVBFFDLN(ARRAY,IS,LNOTBK,LKECHO,KARD,KEYWRD)
+    use ERRGRO_MOD, only: ERRGRO
+    use SDEFLN_MOD, only: SDEFLN
     implicit none
 
     include 'PRGPRM.f90'
@@ -672,6 +677,9 @@ contains
 
   subroutine INVMCDEFECT(ARRAY,IGSP,IG,IULIM,IGRP,ILEN,IS,IPRMPT,I,IRTNCD,LNOTBK,LOPEVN,&
        &LKECHO,KARD,KEYWRD,IKEXIT)
+    use ERRGRO_MOD, only: ERRGRO
+    use SPDECD_MOD, only: SPDECD
+    use SDEFET_MOD, only: SDEFET
     implicit none
 
     include 'PRGPRM.f90'
@@ -941,6 +949,8 @@ contains
 
   subroutine INVBFDEFECT(ARRAY,IGSP,IG,IULIM,IGRP,ILEN,IS,IPRMPT,I,IRTNCD,LNOTBK,LOPEVN,&
        &LKECHO,KARD,KEYWRD,IKEXIT)
+    use SPDECD_MOD, only: SPDECD
+    use SDEFET_MOD, only: SDEFET
     implicit none
 
     include 'PRGPRM.f90'

@@ -19,6 +19,8 @@ contains
     use RANN_MOD, only: RANN
     use BRATIO_MOD, only: BRATIO
     use DUBSCR_MOD, only: DUBSCR
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN

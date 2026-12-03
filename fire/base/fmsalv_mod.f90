@@ -15,6 +15,9 @@ contains
   subroutine FMSALV (IYR,SALVTPA)
     use FMSVOL_MOD, only: FMSVOL, FMSVL2
     use FMCWD_MOD, only: CWD1
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPCHPR
+    use SVSALV_MOD, only: SVSALV
     implicit none
 
     !     SINGLE-STAND VERSION

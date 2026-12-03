@@ -18,6 +18,8 @@ contains
     use BADIST_MOD, only: BADIST
     use BRATIO_MOD, only: BRATIO
     use GEMCR_MOD, only: GEMCR
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND

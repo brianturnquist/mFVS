@@ -18,6 +18,7 @@ contains
     use FMCWD_MOD, only: CWD3
     use FMCBIO_MOD, only: FMCBIO
     use FMSADD_MOD, only: FMSADD
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

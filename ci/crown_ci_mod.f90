@@ -19,6 +19,8 @@ contains
     use BRATIO_MOD, only: BRATIO
     use DUBSCR_MOD, only: DUBSCR
     use ADJMAI_MOD, only: ADJMAI
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND

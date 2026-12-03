@@ -23,6 +23,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use BRATIO_MOD, only: BRATIO
     use EXMIST_MOD, only: MISGET
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use SDICAL_MOD, only: SDICLS
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.

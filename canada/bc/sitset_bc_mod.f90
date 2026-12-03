@@ -16,6 +16,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use BECSET_MOD, only: BECSET
     use VOLEQDEF_MOD, only: VOLEQDEF
+    use RCDSET_MOD, only: RCDSET
+    use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES

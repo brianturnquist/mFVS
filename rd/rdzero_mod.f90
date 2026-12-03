@@ -13,6 +13,7 @@ module RDZERO_MOD
 contains
 
   subroutine RDZERO
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE TAKES THE CENTERS, CHECKS IF THE RADIUS OF ANY IS ZERO

@@ -15,6 +15,8 @@ contains
   subroutine ESPRIN (IACTK,IDSDAT,IRECNT,KEYWRD,ARRAY,&
        &LNOTBK,JOSTND,KARD)
     use KEYDMP_MOD, only: KEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     !     PART OF THE ESTABLISHMENT SUBSYSTEM.  CALLED BY ESIN TO

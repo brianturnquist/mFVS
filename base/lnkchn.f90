@@ -2,35 +2,14 @@
 !   Link activity chains   !
 !==========================!
 ! BASE $Id$
-subroutine LNKCHN (ITREE)
+! External compatibility wrappers for LNKCHN_MOD's LNKCHN (MOD13b). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+
+subroutine LNKCHN(ITREE)
+  use LNKCHN_MOD, only: LNKCHN_CHECKED => LNKCHN
   implicit none
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'ARRAYS.f90'
-  include 'CONTRL.f90'
-  include 'PLOT.f90'
-
-  ! Variables
-  integer :: ITREE,II,KPTRII,IR
-
-  II = ISP(ITREE)
-  if (IBEGIN(II) .ne. 0) go to 30
-  IBEGIN(II) = ITREE
-  NUMSP = NUMSP + 1
-  IUSED(NUMSP) = NSP(II,1)
-  IREF(II) = NUMSP
-  go to 40
-  30 continue
-  KPTRII = KPTR(II)
-  IND2(KPTRII) = ITREE
-  40 continue
-  KPTR(II) = ITREE
-  IR = IREF(II)
-
-  !     COUNT NUMBER OF TREE RECORDS PER SPECIES
-
-  KOUNT(IR) = KOUNT(IR) + 1
-
+  integer :: ITREE
+  call LNKCHN_CHECKED(ITREE)
   return
 end subroutine LNKCHN

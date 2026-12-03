@@ -14,6 +14,7 @@ module FMCANC_BC_MOD
 contains
 
   subroutine FMCANC_BC (IYR,FMOIS,CFTMP,CANBURN,ROS,INTSTY,FCLS)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

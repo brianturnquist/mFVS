@@ -15,6 +15,9 @@ contains
   subroutine ESADDT(ICALL)
     use MYOPEN_MOD, only: MYOPEN
     use VARCFG_MOD, only: CFG_VARIANTCD
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPGETC, OPDONE, OPDEL1
+    use OPRDAT_MOD, only: OPRDAT
     implicit none
 
     !     ADD NEW TREES FROM A FILE OR EXTERNAL DATA BASE.

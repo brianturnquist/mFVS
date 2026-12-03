@@ -13,6 +13,7 @@ module CVBCAL_MOD
 contains
 
   subroutine CVBCAL(HTINDX)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE IS CALLED BY **CVBROW** TO COMPUTE CORRECTION

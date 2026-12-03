@@ -15,6 +15,7 @@ module EXMPB_MOD
 contains
 
   subroutine EXMPB
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR MPB CALLS

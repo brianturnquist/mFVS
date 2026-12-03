@@ -21,6 +21,14 @@ contains
     use ESRANN_MOD, only: ESRNSD
     use ESPRIN_MOD, only: ESPRIN
     use ESMSGS_MOD, only: ESMSGS
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use ERRGRO_MOD, only: ERRGRO
+    use GETSED_MOD, only: GETSED
+    use OPNEW_MOD, only: OPMODE, OPNEW
+    use OPNEWC_MOD, only: OPNEWC
+    use OPCACT_MOD, only: OPCACT
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     !     OPTION PROCESSOR FOR ESTABLISHMENT MODEL

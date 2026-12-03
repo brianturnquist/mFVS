@@ -18,6 +18,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
     use EXCLIM_MOD, only: CLMORTS
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use SDICAL_MOD, only: SDICAL
     implicit none
 
     ! VWC $Id$

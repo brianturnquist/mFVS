@@ -1,7 +1,7 @@
 """Check per-variant dispatch: MOD12 + SP10 (equations), SP11 + MOD14 (fire),
 SP08 + MOD14 (stubbed extensions), SP09 + MOD14 (establishment) and SP12
-(remaining collisions), and MOD14's whole-file moves of the stub-only
-extensions.
+(remaining collisions), and the whole-file moves of MOD14 (stub-only
+extensions) and MOD13 (core orchestration and restart).
 
 Each batch moved every implementation of some colliding families into its
 own module and put one dispatcher per family in dispatch/. For an
@@ -16,12 +16,15 @@ implementation. Names whose implementations have different argument lists are
 generic interfaces with one specific per argument list. Files of the family
 without a name collision moved whole into modules by the MOD10/MOD11 method.
 
---task selects the task. MOD12, SP11, SP08, SP09 and MOD14 compare the commit
-that completed them (--candidate, default MOD12_DONE, SP11_DONE, SP08_DONE,
-SP09_DONE or MOD14_DONE) with the commit before them (PRE_MOD12, PRE_SP11,
-PRE_SP08, PRE_SP09, PRE_MOD14); SP12, the default, compares the working tree
-with the commit before it (PRE_SP12). MOD14 dispatches nothing: it only moves
-files whole, so its compiler controls have no dispatcher or unbound control.
+--task selects the task. MOD12, SP11, SP08, SP09, MOD14 and SP12 compare the
+commit that completed them (--candidate, default MOD12_DONE, SP11_DONE,
+SP08_DONE, SP09_DONE, MOD14_DONE or SP12_DONE) with the commit before them
+(PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09, PRE_MOD14, PRE_SP12); MOD13, the
+default, compares the working tree with the commit before it (PRE_MOD13).
+MOD14 and MOD13 dispatch nothing: they only move files whole, so their
+compiler controls have no dispatcher or unbound control. MOD13 also requires
+the !DEC$ export attributes to be on the external wrappers only
+(MOD13_DEC_MOVES).
 SP12's hosts VARVOL (ON) and FVSVOL (U.S.) keep their names, like SP08's stub
 hosts; ON's thirteen-argument NATCRS is dispatched under its own name,
 NATCRS_ARGS13; BC's copy of NVEL's voleqdef.f90 is renamed NAME_BC (calls
@@ -81,7 +84,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_module_moves import (DECL, END_UNIT, TYPE_DECL, code_part, dummy_types,  # noqa: E402
-                                only_names, statements, strip_names, units, wrong_literal)
+                                only_names, split_top, statements, strip_names, units, wrong_literal)
 from module_inventory import implementation_tag  # noqa: E402
 from prepare_builds import copy_working_tree  # noqa: E402
 
@@ -604,6 +607,157 @@ SP12_REVIEWED: dict[str, list] = {
 }
 
 
+# The commit that completed SP12; its sources are what --task SP12 checks.
+SP12_DONE = "b2d02d8239d5592ab3b6549ba682751e257cf930"
+
+# ---------------------------------------------------------------- MOD13 (core orchestration)
+# Last commit before MOD13; its sources are the oracle.
+PRE_MOD13 = SP12_DONE
+
+# MOD13 dispatches nothing: the core simulation and restart files have one
+# implementation each and move whole, ENTRY groups intact, in dependency order
+# (callees first). EXBM stays blocked by bug 13 (MOD14), SVBLKD stays BLOCK
+# DATA (MOD25), and the SP08 stub hosts (EXCLIM, EXCOV...) already moved.
+MOD13_BATCHES: dict[str, tuple[str, ...]] = {}
+MOD13_NOT_DISPATCHED: dict[str, str] = {}
+MOD13_WHOLE_FILES = {
+    # Debugging controls, errors, files, reports and numeric leaves.
+    "MOD13a": ("base/dbinit.f90", "base/dbadd.f90", "base/dbscan.f90", "base/dball.f90", "base/dbchk.f90",
+               "base/dbprse.f90", "base/errgro.f90", "base/rcdset.f90", "base/genrpt.f90", "base/filopn.f90",
+               "base/getsed.f90", "base/eigen.f90", "base/tvalue.f90", "base/autcor.f90"),
+    # Activity scheduling (the option processor) and stand/activity labels.
+    "MOD13b": ("base/opinit.f90", "base/opcset.f90", "base/opcycl.f90", "base/opdon2.f90", "base/opstus.f90",
+               "base/opexpn.f90", "base/opmerg.f90", "base/mcnvrt.f90", "base/oplist.f90", "base/opcact.f90",
+               "base/opeval.f90", "base/opnew.f90", "base/opnewc.f90", "base/opsame.f90", "base/opadd.f90",
+               "base/opfind.f90", "base/opget2.f90", "base/opget3.f90", "base/oprdat.f90", "base/lnkint.f90",
+               "base/lnkchn.f90", "base/lbget1.f90", "base/lbmemr.f90", "base/lbsplw.f90", "base/lbintr.f90",
+               "base/lbunin.f90", "base/lbdset.f90", "base/lbstrd.f90", "base/lbtrim.f90", "base/lbaglr.f90",
+               "base/lbsplr.f90", "base/ecopls.f90"),
+    # Decoders, initialization, site and stand-definition input.
+    "MOD13c": ("base/spdecd.f90", "base/sgdecd.f90", "base/ptgdecd.f90", "base/hbdecd.f90", "base/setup.f90",
+               "base/notre.f90", "base/intrdead.f90", "base/intrfin.f90", "base/intrscrn.f90",
+               "base/spesrt.f90", "vbase/pvref6.f90", "vbase/siterange.f90", "vbase/setcubicdflts.f90",
+               "vbase/mortalloc.f90", "vbase/fortyp.f90", "vbase/gheads.f90", "vbase/grohed.f90",
+               "vbase/sdical.f90", "base/sdichk.f90", "vbase/stkval.f90", "vbase/ptbal.f90",
+               "base/mbacal.f90", "base/behprm.f90", "base/behre.f90", "base/trnasp.f90", "base/trnslo.f90",
+               "base/damcds.f90", "base/dampro.f90", "base/basdam.f90", "base/volkey.f90", "base/resage.f90",
+               "base/sdefet.f90", "base/sdefln.f90"),
+    # Stand visualization.
+    "MOD13d": ("base/svcdbh.f90", "base/svcmp1.f90", "base/svcmp2.f90", "base/svcmp3.f90", "base/svcrol.f90",
+               "base/svcuts.f90", "base/svcwd.f90", "base/svdfln.f90", "base/svestb.f90", "base/svgrnd.f90",
+               "base/svgtpl.f90", "base/svgtpt.f90", "base/svhabt.f90", "base/svinit.f90", "base/svkey.f90",
+               "base/svlcol.f90", "base/svlnol.f90", "base/svlsol.f90", "base/svmort.f90", "base/svntr.f90",
+               "base/svobol.f90", "base/svonln.f90", "base/svrmov.f90", "base/svsalv.f90", "base/svsnad.f90",
+               "base/svsnage.f90", "base/svtdel.f90", "base/svtrip.f90", "vbase/svout.f90",
+               "vbase/svstart.f90"),
+    # Tree records, statistics, damage and structural stage.
+    "MOD13e": ("base/tredel.f90", "base/tremov.f90", "base/tresor.f90", "base/triple.f90", "base/reass.f90",
+               "base/comprs.f90", "base/comcup.f90", "base/update.f90", "base/dense.f90", "base/comp.f90",
+               "base/dist.f90", "base/dgscor.f90", "base/extree.f90", "base/isstag.f90", "base/ksstag.f90",
+               "base/sstage.f90", "base/cwidth.f90", "base/scalef.f90", "base/bftopk.f90", "base/msbmrt.f90",
+               "base/cutqfa.f90", "base/ecvols.f90", "base/mults.f90", "base/htgstp.f90", "vbase/prtexm.f90",
+               "vbase/prtrls.f90"),
+    # Growth and the cycle driver.
+    "MOD13f": ("vbase/dgf.f90", "vbase/dgdriv.f90", "vbase/regent.f90", "vbase/cratet.f90", "vbase/cuts.f90",
+               "base/gradd.f90", "base/grincr.f90", "base/tregro.f90"),
+    # Restart and the stand loop, FVS itself.
+    "MOD13g": ("pg/stash.f90", "pg/putgetsubs.f90", "vbase/varget.f90", "vbase/varput.f90", "pg/chget.f90",
+               "pg/chput.f90", "pg/fmppget.f90", "pg/fmppput.f90", "pg/getstd.f90", "pg/putstd.f90",
+               "base/fvs.f90"),
+}
+# Calls kept on the legacy external, each for a structural reason:
+# * CMDLINE_MOD (MOD09) calls FILOPN, FILCLOSE, GENRPT, GETSTD and PUTSTD
+#   through FVS_API_LINKS_MOD's boundary interfaces. Their modules import
+#   CMDLINE_MOD's accessors, so importing them back would make a module cycle.
+# * OPLIST calls MCNVRT, and MCNVRT calls OPLIST's entry OPKEY (the recursion
+#   OPLIST declares); MCNVRT's call stays external to break the module cycle.
+# * Shared files whose variants do not all link the callee (MOD12's reason):
+#   REGENT calls SITERANGE (5 variants) and MORTS_VBASE calls MSBMRT (19).
+# * MOD12's variant-guarded calls, moved with their files.
+MOD13_LEFT_EXTERNAL = {
+    ("base/cmdline_mod.f90", "FILOPN"), ("base/cmdline_mod.f90", "FILCLOSE"),
+    ("base/cmdline_mod.f90", "GENRPT"), ("base/cmdline_mod.f90", "GETSTD"),
+    ("base/cmdline_mod.f90", "PUTSTD"),
+    ("base/mcnvrt_mod.f90", "OPKEY"), ("vbase/regent_mod.f90", "SITERANGE"),
+    ("vbase/morts_vbase_mod.f90", "MSBMRT"),
+    ("vbase/cratet_mod.f90", "AVHT40"), ("vbase/cratet_mod.f90", "HTONT"), ("vbase/cratet_mod.f90", "SMHTRG"),
+    ("vbase/dgdriv_mod.f90", "SEIMORT"), ("vbase/dgf_mod.f90", "SEILTDG"), ("vbase/dgf_mod.f90", "DGFASP"),
+    ("vbase/dgf_mod.f90", "GEMDG"), ("vbase/dgf_mod.f90", "DGFCOA"), ("vbase/dgf_mod.f90", "DGFCOB"),
+    ("vbase/dgf_mod.f90", "DGFJUN"), ("vbase/dgf_mod.f90", "DGFRA"), ("vbase/dgf_mod.f90", "DGFRWGS"),
+    ("vbase/dgf_mod.f90", "RWGSDG"), ("vbase/regent_mod.f90", "SEISTHG"), ("vbase/regent_mod.f90", "HTGR5"),
+    ("vbase/regent_mod.f90", "SMHGDG"),
+}
+MOD13_DEFERRED = {
+    # MOD12a's bug 78 call, moved with CUTQFA into CUTQFA_MOD (MOD13e).
+    ("base/cutqfa_mod.f90", "CLSSTK"): "bug 78: integer 0 passed for the real lower height limit HL",
+    ("base/opadd_mod.f90", "OPCYCL"): "bug 83: OPINCR passes its IY(1) dummy's element IY(1) for OPCYCL's "
+                                      "IY(MAXCY1)",
+}
+# FVS_API_LINKS_MOD keeps the boundary interfaces of the cycle's callees.
+MOD13_KEPT_INTERFACES = {"base/fvs_api_links_mod.f90": {"FILOPN", "FILCLOSE", "GENRPT", "GETSTD", "PUTSTD"}}
+# The !DEC$ export attributes of the exported names belong to the external
+# symbol, which is the wrapper's: each wrapper takes those of its name, and
+# the module procedure has none (under Intel Fortran both would otherwise
+# claim the alias). GENRPT's REFERENCE line names two ENTRY dummies; each
+# entry's wrapper names its own.
+MOD13_DEC_MOVES = {
+    "base/fvs.f90": {"FVS": ['!DEC$ ATTRIBUTES DLLEXPORT, C, DECORATE, ALIAS : "FVS" :: FVS',
+                             "!DEC$ ATTRIBUTES REFERENCE :: IRTNCD"]},
+    "base/errgro.f90": {"FVSGETICCODE": ["!DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE :: FVSGETICCODE",
+                                         "!DEC$ ATTRIBUTES ALIAS : 'FVSGETICCODE' :: FVSGETICCODE",
+                                         "!DEC$ ATTRIBUTES REFERENCE :: I"]},
+    "base/genrpt.f90": {"GENRPT": ["!DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'GENRPT'::GENRPT"],
+                        "GETID": ["!DEC$ ATTRIBUTES REFERENCE :: IFID"],
+                        "GETLUN": ["!DEC$ ATTRIBUTES REFERENCE :: JROUT"],
+                        "GETNRPTS": ["!DEC$ ATTRIBUTES REFERENCE :: IFID"],
+                        "SETNRPTS": ["!DEC$ ATTRIBUTES REFERENCE :: IFID"]},
+}
+MOD13_REVIEWED: dict[str, list] = {
+    # MOD13a: the DEC lines leave the module bodies (see MOD13_DEC_MOVES).
+    "base/errgro.f90": [("!DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE :: FVSGETICCODE", None),
+                        ("!DEC$ ATTRIBUTES ALIAS : 'FVSGETICCODE' :: FVSGETICCODE", None),
+                        ("!DEC$ ATTRIBUTES REFERENCE :: I", None)],
+    "base/genrpt.f90": [("!DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'GENRPT'::GENRPT", None),
+                        ("!DEC$ ATTRIBUTES REFERENCE :: JROUT,IFID", None)],
+    # MOD13g: FVS's DEC lines leave its module body too.
+    "base/fvs.f90": [('!DEC$ ATTRIBUTES DLLEXPORT, C, DECORATE, ALIAS : "FVS" :: FVS', None),
+                     ("!DEC$ ATTRIBUTES REFERENCE :: IRTNCD", None)],
+    # MOD09's boundary interfaces give way to the modules; FILOPN, FILCLOSE,
+    # GENRPT, GETSTD and PUTSTD stay for CMDLINE_MOD (MOD13_LEFT_EXTERNAL).
+    "base/fvs_api_links_mod.f90": [
+        ("  public :: FVS, fvsGetICCode, FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD",
+         "  public :: FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD"),
+        ("  public :: SPESRT, OPADD, OPINCR", None), ("", None),
+        ("  !     These routines still belong to the simulator families that define",
+         "  !     The external contracts of the routines CMDLINE_MOD calls. Since"),
+        ("  !     them. Declare their existing external contracts here for the API",
+         "  !     MOD13 they are module procedures, but their modules import"),
+        ("  !     callers. Replace each interface with a USE when its family moves.",
+         "  !     CMDLINE_MOD, so importing them back would make a module cycle;"),
+        ("  !     Keep the Intel calling convention on the two exported entries.",
+         "  !     CMDLINE_MOD calls their legacy external wrappers through these"),
+        (None, "  !     interfaces instead. Every other API caller imports its callee's"),
+        (None, "  !     module."),
+        ("    subroutine FVS(IRTNCD)", None),
+        ('!DEC$ ATTRIBUTES C, DECORATE, ALIAS : "FVS" :: FVS', None),
+        ("!DEC$ ATTRIBUTES REFERENCE :: IRTNCD", None), ("      integer :: IRTNCD", None),
+        ("    end subroutine FVS", None), ("", None),
+        ("    subroutine fvsGetICCode(I)", None),
+        ("!DEC$ ATTRIBUTES C, DECORATE, ALIAS : 'FVSGETICCODE' :: FVSGETICCODE", None),
+        ("!DEC$ ATTRIBUTES REFERENCE :: I", None), ("      integer :: I", None),
+        ("    end subroutine fvsGetICCode", None), ("", None),
+        ("    subroutine SPESRT", None), ("    end subroutine SPESRT", None), ("", None),
+        ("    subroutine OPADD(IDT,IACTK,ISTUS,NPRMS,PRMS,KODE)", None),
+        ("      integer :: IDT,IACTK,ISTUS,NPRMS,KODE", None), ("      real    :: PRMS(NPRMS)", None),
+        ("    end subroutine OPADD", None), ("", None), ("    subroutine OPINCR(IY,ICYC,NCYC)", None),
+        ("      integer :: IY(1),ICYC,NCYC", None), ("    end subroutine OPINCR", None),
+    ],
+    "base/main.f90": [("  USE FVS_API_LINKS_MOD, ONLY: FVS, FVSGETICCODE", None)],
+    "base/apisubs.f90": [("  use FVS_API_LINKS_MOD, only: OPADD, OPINCR", None),
+                         ("  use FVS_API_LINKS_MOD, only: SPESRT", None)],
+}
+
+
 def is_stub(path: str) -> bool:
     """A file of the former stub library: a NAME_STUB implementation under SP08."""
     return TASK == "SP08" and path.startswith(("base/ex", "fire/base/ex"))
@@ -637,15 +791,19 @@ TASKS = {
               "not_dispatched": MOD14_NOT_DISPATCHED, "whole": MOD14_WHOLE_FILES,
               "left_external": MOD14_LEFT_EXTERNAL, "deferred": MOD14_DEFERRED, "reviewed": MOD14_REVIEWED,
               "plan_task": "MOD14"},
-    "SP12": {"label": "SP12", "frozen": PRE_SP12, "candidate": None, "batches": SP12_BATCHES,
+    "SP12": {"label": "SP12", "frozen": PRE_SP12, "candidate": SP12_DONE, "batches": SP12_BATCHES,
              "not_dispatched": SP12_NOT_DISPATCHED, "whole": SP12_WHOLE_FILES,
              "left_external": SP12_LEFT_EXTERNAL, "deferred": SP12_DEFERRED, "reviewed": SP12_REVIEWED,
              "plan_task": "SP12", "resolves": SP12_RESOLVES, "renamed_only": SP12_RENAMED_ONLY,
              "own_names": tuple(SP12_OWN_NAMES.values()), "boundary_calls": SP12_BOUNDARY_CALLS},
+    "MOD13": {"label": "MOD13", "frozen": PRE_MOD13, "candidate": None, "batches": MOD13_BATCHES,
+              "not_dispatched": MOD13_NOT_DISPATCHED, "whole": MOD13_WHOLE_FILES,
+              "left_external": MOD13_LEFT_EXTERNAL, "deferred": MOD13_DEFERRED, "reviewed": MOD13_REVIEWED,
+              "plan_task": "MOD13"},
 }
 
 # The tables of the task being checked; configure() selects them.
-TASK = "SP12"
+TASK = "MOD13"
 BATCHES: dict = {}
 NOT_DISPATCHED: dict = {}
 WHOLE_FILES: dict = {}
@@ -663,7 +821,7 @@ def configure(task: str) -> None:
     REVIEWED = {path: list(pairs) for path, pairs in spec["reviewed"].items()}
 
 
-configure("SP12")
+configure("MOD13")
 
 VARIANT_DIRS = {v: v for v in ("ak", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls", "nc",
                                "ne", "oc", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws")}
@@ -694,13 +852,15 @@ def preload(paths) -> None:
             continue
         size = int(header[2])
         body = out[header_end + 1:header_end + 1 + size]
-        FROZEN_CACHE[path] = tuple(body.decode("latin1").split("\n"))
+        FROZEN_CACHE[path] = tuple(body.decode("latin1").replace("\r\n", "\n").split("\n"))
         pos = header_end + 1 + size + 1
 
 
 def frozen(path: str) -> tuple[str, ...]:
     if path not in FROZEN_CACHE:
-        FROZEN_CACHE[path] = tuple(git("show", f"{ARGS.frozen}:{path}").split("\n"))
+        # git show keeps a CRLF file's carriage returns (base/main.f90);
+        # current() reads with universal newlines, so drop them here too.
+        FROZEN_CACHE[path] = tuple(git("show", f"{ARGS.frozen}:{path}").replace("\r\n", "\n").split("\n"))
     return FROZEN_CACHE[path]
 
 
@@ -864,6 +1024,8 @@ def strip_continued(line: str, names: set[str]) -> str | None:
 def compare(path: str, old: list[str], new: list[str], modules: dict[str, set[str]], names: set[str],
             pairs: set[tuple[str, str]] = frozenset(), key: str | None = None) -> list[str]:
     """Differences other than imports, removed declarations/interfaces and accepted pairs."""
+    if TASK == "MOD13":
+        names = names - MOD13_KEPT_INTERFACES.get(key or path, set())
     old = drop_interfaces(old, names)
     in_declaration = set()
     for first, last, code in statements(old):
@@ -1086,6 +1248,16 @@ def typed(lines: list[str], unit: dict) -> dict[str, str]:
     for name in unit["args"] + [a for e in unit["entries"] for a in e["args"]] + [unit["name"]]:
         if name not in types and name[0] in rules:
             types[name] = rules[name[0]]
+    # MOD13e: SSTGHP types six array dummies implicitly and bounds them only
+    # in a DIMENSION statement; they keep those bounds.
+    for _, _, code in statements(lines[unit["header_end"] + 1:stop]):
+        if code.lower().startswith("dimension"):
+            for ent in split_top(code[9:].lstrip(" :")):
+                m = re.match(r"([A-Za-z]\w*)\s*(\(.*\))", ent)
+                name = m[1].upper()
+                dummies = unit["args"] + [a for e in unit["entries"] for a in e["args"]]
+                if name in dummies and name not in types:
+                    types[name] = implicit_type(name) + m[2].replace(" ", "").upper()
     # SP08: bounds that use the unit's own integer constants (ECVOL's
     # MAX_DIA_TYPE and MAX_VOL_TYPE) are compared by value, as a binding is.
     if TASK == "SP08":
@@ -1376,7 +1548,7 @@ def check_nvel_adapter() -> list[str]:
 
 def blkinit_pairs(variant: str) -> list:
     v = variant.upper()
-    if TASK in ("SP08", "SP09", "MOD14", "SP12"):
+    if TASK in ("SP08", "SP09", "MOD14", "SP12", "MOD13"):
         return []
     if TASK == "SP11":
         if not biogrp():
@@ -1413,6 +1585,23 @@ def definitions_left(names: set[str], sources: dict) -> list[str]:
                     if name in names:
                         problems.append(f"{path}: still defines {name}")
     return sorted(set(problems))
+
+
+def check_dec_moves(whole: dict) -> list[str]:
+    """MOD13: each exported wrapper keeps its !DEC$ attributes; no module body has any."""
+    problems = []
+    for path, info in sorted(whole.items()):
+        if info["batch"] not in ARGS.batch:
+            continue
+        if any(line.lstrip().upper().startswith("!DEC$") for line in current(info["module_file"])):
+            problems.append(f"{info['module_file']}: a module procedure keeps !DEC$ attributes")
+        new = current(path)
+        for unit in units(new):
+            wanted = MOD13_DEC_MOVES.get(path, {}).get(unit["name"], [])
+            have = [x for x in new[unit["start"]:unit["end"]] if x.upper().startswith("!DEC$")]
+            if have != wanted:
+                problems.append(f"{path}: wrapper {unit['name']} has DEC lines {have}, not {wanted}")
+    return problems
 
 
 def biogrp() -> bool:
@@ -1464,24 +1653,26 @@ WHOLE: dict = {}
 def main() -> int:
     global ARGS
     first = argparse.ArgumentParser(add_help=False)
-    first.add_argument("--task", choices=sorted(TASKS), default="SP12")
+    first.add_argument("--task", choices=sorted(TASKS), default="MOD13")
     configure(first.parse_known_args()[0].task)
     spec = TASKS[TASK]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", choices=sorted(TASKS), default="SP12",
+    parser.add_argument("--task", choices=sorted(TASKS), default="MOD13",
                         help="MOD12 (equations, MOD12 + SP10), SP11 (fire, SP11 + MOD14), SP08 (stubbed "
                              "extensions, SP08 + MOD14), SP09 (establishment, SP09 + MOD14), MOD14 "
-                             "(stub-only extensions) or SP12 (remaining collisions; default)")
+                             "(stub-only extensions), SP12 (remaining collisions) or MOD13 (core "
+                             "orchestration; default)")
     parser.add_argument("--frozen", default=spec["frozen"],
-                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09, PRE_MOD14 or "
-                             "PRE_SP12)")
+                        help="Commit before the task (PRE_MOD12, PRE_SP11, PRE_SP08, PRE_SP09, PRE_MOD14, "
+                             "PRE_SP12 or PRE_MOD13)")
     parser.add_argument("--candidate", default=spec["candidate"],
                         help="Commit to check instead of the working tree (default MOD12_DONE for MOD12, "
                              "SP11_DONE for SP11, SP08_DONE for SP08, SP09_DONE for SP09, MOD14_DONE for "
-                             "MOD14)")
+                             "MOD14, SP12_DONE for SP12)")
     parser.add_argument("--batch", nargs="+", choices=sorted(BATCHES) + sorted(WHOLE_FILES),
                         default=sorted(BATCHES) + sorted(WHOLE_FILES))
-    parser.add_argument("--build-tree", type=Path, help="Tree already built with make FVSie.setup")
+    parser.add_argument("--build-tree", type=Path,
+                        help="Tree already built for IE and the variants selected for whole-file probes")
     parser.add_argument("--static-only", action="store_true", help="Skip the compiler controls")
     parser.add_argument("--root", type=Path, default=ROOT, help="Read the working tree from this copy")
     ARGS = parser.parse_args()
@@ -1572,6 +1763,8 @@ def check() -> int:
     problems += definitions_left(names, sources)
     if TASK == "SP12" and "SP12e" in ARGS.batch:
         problems += check_nvel_adapter()
+    if TASK == "MOD13":
+        problems += check_dec_moves(whole)
 
     moved = set(sources) | {i["module_file"] for i in sources.values() if "module_file" in i}
     moved |= set(whole) | {i["module_file"] for i in whole.values()}
@@ -1630,6 +1823,13 @@ def check() -> int:
           "declarations and reviewed edits")
 
     if not ARGS.static_only:
+        # Pick a build that actually links each module. Use the frozen
+        # manifests so a missing candidate entry cannot change the choice.
+        views = frozen_views()
+        preferred = ["ie", *sorted(views.keys() - {"ie"})]
+        probe_variants = {path: next(v for v in preferred if f"../{path}" in views[v])
+                          for path in whole}
+        targets = [f"FVS{v}.setup" for v in sorted({"ie", *probe_variants.values()})]
         with tempfile.TemporaryDirectory(prefix="mfvs-dispatch-") as scratch:
             work = Path(scratch)
             tree = ARGS.build_tree
@@ -1640,10 +1840,10 @@ def check() -> int:
                 else:
                     copy_working_tree(ROOT, tree)
                 copy_working_tree(ROOT / "volume/NVEL", tree / "volume/NVEL")
-                run = subprocess.run(["make", "FVSie.setup", "-j8"], cwd=tree / "bin", capture_output=True, text=True)
+                run = subprocess.run(["make", *targets, "-j8"], cwd=tree / "bin", capture_output=True, text=True)
                 if run.returncode:
-                    raise SystemExit(f"build of FVSie failed:\n{run.stdout[-2000:]}{run.stderr[-2000:]}")
-            problems += controls(groups, sources, selected, tree.resolve(), work / "probes")
+                    raise SystemExit(f"build failed ({', '.join(targets)}):\n{run.stdout[-2000:]}{run.stderr[-2000:]}")
+            problems += controls(groups, sources, selected, tree.resolve(), work / "probes", probe_variants)
     for problem in problems:
         print("FAIL " + problem)
     print("PASS" if not problems else f"FAIL {len(problems)} problems")
@@ -1659,7 +1859,8 @@ def compile_ok(directory: Path, source: str, include: Path, link: list[str] | No
     return run.returncode == 0, run.stderr
 
 
-def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: Path) -> list[str]:
+def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: Path,
+             probe_variants: dict[str, str]) -> list[str]:
     include = tree / "bin" / "FVSie_buildDir"
     jobs = []
     for host, names in sorted(groups.items()):
@@ -1700,13 +1901,11 @@ def controls(groups: dict, sources: dict, selected: set[str], tree: Path, work: 
         if set(names) & selected:
             jobs.append(("bind", module, bind, "a procedure with another interface", probe, None))
 
-    # Whole-file modules (MOD12f), probed in a build that selects them.
-    views = {m.name[3:5]: m.read_text().split() for m in (tree / "bin").glob("FVS??_sourceList.txt")}
+    # Some whole-file modules are absent from IE, so use the selected build.
     for path, info in sorted(WHOLE.items()):
         if info["batch"] not in ARGS.batch:
             continue
-        selecting = [v for v, f in views.items() if f"../{info['module_file']}" in f]
-        variant = "ie" if "ie" in selecting else selecting[0]
+        variant = probe_variants[path]
         old = list(frozen(path))
         for unit in units(old):
             types = typed(old, unit)

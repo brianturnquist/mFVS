@@ -12,6 +12,7 @@ module DBSCARBBIOSUMRY_MOD
 contains
 
   subroutine DBSCARBBIOSUMRY
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     ! Common blocks

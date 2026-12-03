@@ -16,6 +16,7 @@ contains
 
   subroutine HABTYP_BC (KARD2,ARRAY2)
     use UPCASE_MOD, only: UPCASE
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSLATES BEC STRINGS INTO VARIOUS USEFUL FORMATS;

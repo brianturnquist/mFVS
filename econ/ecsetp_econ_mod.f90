@@ -29,6 +29,7 @@ contains
     !  MAXSP  - maximum number of species codes used by a specific variant, from PRGPRM.F77.
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     ! Common blocks

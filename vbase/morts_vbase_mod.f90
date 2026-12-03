@@ -96,6 +96,8 @@ contains
       use BRATIO_MOD, only: BRATIO
       use VARMRT_MOD, only: VARMRT
       use EXCLIM_MOD, only: CLMORTS
+      use DBCHK_MOD, only: DBCHK
+      use SDICAL_MOD, only: SDICAL
       implicit none
 
       !  SDI-BASED MORTALITY.  SDI BASED MORTALITY IS ALWAYS USED. ADDITIONAL
@@ -972,6 +974,8 @@ contains
     subroutine MORPRG(LCON)
       use BRATIO_MOD, only: BRATIO
       use EXCLIM_MOD, only: CLMORTS
+      use DBCHK_MOD, only: DBCHK
+      use SDICAL_MOD, only: SDICAL
       implicit none
 
       !  PROGNOSIS MORTALITY (CI, IE, KT).  MORTALITY RATE IS PREDICTED FROM
@@ -1164,6 +1168,8 @@ contains
     subroutine MORPAC(LCON)
       use BRATIO_MOD, only: BRATIO
       use EXCLIM_MOD, only: CLMORTS
+      use DBCHK_MOD, only: DBCHK
+      use SDICAL_MOD, only: SDICAL
       implicit none
 
       !  OP, PN AND WC MORTALITY: ORGANON NWO/SWO EQUATIONS, SMALL-TREE
@@ -1647,6 +1653,9 @@ contains
     subroutine MORBC(LCON)
       use BRATIO_MOD, only: BRATIO
       use EXCLIM_MOD, only: CLMORTS
+      use DBCHK_MOD, only: DBCHK
+      use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+      use SDICAL_MOD, only: SDICAL
       implicit none
 
       !  BC: MOVED UNCHANGED EXCEPT THAT FIXMORT IS THE SHARED FIXMRT.
@@ -2453,6 +2462,8 @@ contains
     subroutine MORON(LCON)
       use BRATIO_MOD, only: BRATIO
       use VARMRT_MOD, only: VARMRT
+      use DBCHK_MOD, only: DBCHK
+      use SDICAL_MOD, only: SDICAL
       implicit none
 
       ! ON'S PUBLIC VARMRT TAKES DQ10 AS A FOURTH ARGUMENT. VARMRT_MOD'S
@@ -3316,6 +3327,7 @@ contains
     end subroutine MORON
 
     subroutine MMULT(LSKIP)
+      use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
       implicit none
 
       !  PROCESS MORTMULT KEYWORD.  LSKIP IS TRUE FOR THE VARIANTS (CI, EM,
@@ -3880,6 +3892,7 @@ contains
     subroutine FIXMRT
       use RDPSRT_MOD, only: RDPSRT
       use BRATIO_MOD, only: BRATIO
+      use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
       implicit none
 
       !  FIXMORT PROCESSING, SHARED BY ALL 23 CONSUMERS.  BC AND ON PRINT

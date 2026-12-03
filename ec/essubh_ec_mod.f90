@@ -15,6 +15,7 @@ contains
   subroutine ESSUBH_EC (I,HHT,EMSQR,DILATE,DELAY,ELEV,IHTSER,GENTIM,&
        &TRAGE)
     use SMHTGF_MOD, only: SMHTGF
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS

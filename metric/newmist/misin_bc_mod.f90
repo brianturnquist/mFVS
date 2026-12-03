@@ -20,6 +20,12 @@ contains
     use MISTPRT_MOD, only: MISTPRT
     use VARCFG_MOD, only: CFG_MAXSP
     use DMRANN_MOD, only: DMRNSD
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use GETSED_MOD, only: GETSED
+    use OPNEW_MOD, only: OPNEW
+    use OPNEWC_MOD, only: OPNEWC
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     !  Purpose:

@@ -15,6 +15,7 @@ contains
 
   subroutine RDTDEL_RD(IVAC,IREC)
     use EXRD_MOD, only: RDATV
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE DELETES AND PACKS THE ROOT DISEASE TREE LISTS.

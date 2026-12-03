@@ -13,6 +13,7 @@ module ESPLT2_MOD
 contains
 
   subroutine ESPLT2 (IPTKNT)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED BY INITRE TO TRANSLATE PLOT SPECIFIC VARIABLES FOR ESTAB

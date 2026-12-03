@@ -18,6 +18,8 @@ contains
     use BRATIO_MOD, only: BRATIO
     use BALMOD_MOD, only: BALMOD
     use HTONT_MOD, only: HTONT
+    use DBCHK_MOD, only: DBCHK
+    use MULTS_MOD, only: MULTS
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT

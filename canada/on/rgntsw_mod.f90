@@ -21,6 +21,8 @@ contains
     use CCFCAL_MOD, only: CCFCAL
     use HTONT_MOD, only: ONHTDBH
     use ONSTHG_MOD, only: ONSTHG
+    use DBCHK_MOD, only: DBCHK
+    use MULTS_MOD, only: MULTS
     implicit none
 
     !  THIS SUBROUTINE PREDICTS DIAMETER AND HT GROWTH FOR SOFTWOODS THAT

@@ -13,6 +13,8 @@ module FVSSIERRALOG_MOD
 contains
 
   subroutine FVSSIERRALOG(VN,VM,VMAX,ISPC,D,H,BARK,LCONE,CTKFLG)
+    use BEHPRM_MOD, only: BEHPRM
+    use BEHRE_MOD, only: BEHRE
     implicit none
     !  This routine
 
@@ -22,7 +24,7 @@ contains
     include 'CONTRL.f90'
 
     ! Variables
-    real    :: VN,VM,VMAX,D,H,BARK,ALVN,BEHRE,STUMP
+    real    :: VN,VM,VMAX,D,H,BARK,ALVN,STUMP
     real    :: DMRCH,HTMRCH,S3,VOLM,VOLT
     logical :: LCONE,CTKFLG
     integer :: ISPC

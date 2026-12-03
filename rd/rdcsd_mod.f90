@@ -13,6 +13,7 @@ module RDCSD_MOD
 contains
 
   subroutine RDCSD(ISPI,DBHLIM,THRESH,CRIT)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

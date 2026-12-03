@@ -15,6 +15,7 @@ contains
   subroutine GVRVOL (VN,VM,BBFV,ISPC,D,H,TKILL,BARK,ITRNC,VMAX,&
        &CTKFLG,BTKFLG,IT)
     use NBOLT_MOD, only: NBOLT
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  GEVORKIANTZ VOLUME CALCULATION METHOD (METHC AND/OR METHB=5)

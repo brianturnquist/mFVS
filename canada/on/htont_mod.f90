@@ -13,6 +13,7 @@ module HTONT_MOD
 contains
 
   subroutine HTONT(ISPC,D_IN,Q_IN,BA_FT,HT_FT)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE DOES THE ACTUAL HEIGHT CALCULATIONS FOR

@@ -17,6 +17,8 @@ contains
     use BACHLO_MOD, only: BACHLO
     use SVRANN_MOD, only: SVRANN
     use FMSVOL_MOD, only: FMSVL2
+    use DBCHK_MOD, only: DBCHK
+    use SVOUT_MOD, only: SVOUT
     implicit none
 
     !     STAND VISUALIZATION GENERATION

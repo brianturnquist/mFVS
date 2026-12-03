@@ -19,6 +19,9 @@ contains
     use CVSCON_MOD, only: CVSCON
     use CVCW_MOD, only: CVCW
     use CVBCAL_MOD, only: CVBCAL
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !   COMPUTES TOTAL SHRUB COVER, AND PROBABILITY OF OCCURRENCE, HEIGHT,

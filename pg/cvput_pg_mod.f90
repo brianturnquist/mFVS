@@ -15,6 +15,7 @@ module CVPUT_PG_MOD
 contains
 
   subroutine CVPUT_PG (WK3, IPNT, ILIMIT, ICYC, ITRN)
+    use PUTGETSUBS_MOD, only: IFWRIT, LFWRIT, BFWRIT
     implicit none
 
     !     STORE THE COVER DATA FOR A GIVEN STAND.

@@ -19,6 +19,11 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN, GETID
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use OPADD_MOD, only: OPADD, OPINCR
+    use SDICAL_MOD, only: SDICAL
     implicit none
 
     !     CLIMATE EXTENSION--AUTOMATIC ESTABLISHMENT ROUTINE

@@ -38,6 +38,10 @@ contains
   subroutine FMKSALVSP(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,JSP,NSP,ILEN,LKECHO,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -132,6 +136,9 @@ contains
   subroutine FMKMOISTURE(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,II,PRMS,LKECHO,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -214,6 +221,7 @@ contains
   end subroutine FMKMOISTURE
 
   subroutine FMKPOTFIRE(ICALL,KEYWRD,LKECHO)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'
@@ -245,6 +253,7 @@ contains
   end subroutine FMKPOTFIRE
 
   subroutine FMKSNAGFALL(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,LKECHO)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -297,6 +306,7 @@ contains
   end subroutine FMKSNAGFALL
 
   subroutine FMKSNAGBRK(JSP,NSP,KEYWRD,ARRAY,KARD,YRS50,YRS30,LNOTBK,LKECHO)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -439,6 +449,7 @@ contains
   end subroutine FMKSNAGBRK
 
   subroutine FMKSNAGDCAY(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,LKECHO)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -480,6 +491,7 @@ contains
   end subroutine FMKSNAGDCAY
 
   subroutine FMKSNAGOUT(ICALL,KEYWRD,IDT,PRMS,LNOTBK,ARRAY,LKECHO,MYACT,NPARMS,KODE)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -540,6 +552,7 @@ contains
   end subroutine FMKSNAGOUT
 
   subroutine FMKFUELPOOL(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,IDEC,LKECHO)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -582,6 +595,9 @@ contains
   subroutine FMKPILEBURN(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,I,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -720,6 +736,9 @@ contains
   subroutine FMKDROUGHT(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -784,6 +803,7 @@ contains
   end subroutine FMKDROUGHT
 
   subroutine FMKSNAGPSFT(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,LKECHO)
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -831,6 +851,9 @@ contains
   subroutine FMKFUELMODL(MYACT,NPARMS,IDT,LNOTBK,ARRAY,IPRMPT,KEYWRD,KARD,NVALS,&
        &KODE,IRTNCD,I,PRMS,LKECHO,X,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -937,6 +960,8 @@ contains
   subroutine FMKFUELFOTO(ICALL,KEYWRD,NPARMS,PRMS,IDT,LNOTBK,ARRAY,REF,PHOTOREF,J,K,&
        &CHARCODE,LKECHO,MYACT,KODE)
     use FMPHOTOCODE_MOD, only: FMPHOTOCODE
+    use RCDSET_MOD, only: RCDSET
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -1113,6 +1138,9 @@ contains
   subroutine FMKFMODLIST(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,PRMS,NPARMS,LKECHO,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -1184,6 +1212,9 @@ contains
   subroutine FMKFUELTRET(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -1266,6 +1297,7 @@ contains
   end subroutine FMKFUELTRET
 
   subroutine FMKFUELREPT(KEYWRD,LKECHO)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'
@@ -1303,6 +1335,7 @@ contains
   end subroutine FMKFUELREPT
 
   subroutine FMKMORTREPT(KEYWRD,LKECHO)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'
@@ -1340,6 +1373,7 @@ contains
   end subroutine FMKMORTREPT
 
   subroutine FMKSOILHEAT(KEYWRD,LNOTBK,LKECHO,ARRAY)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'
@@ -1381,6 +1415,7 @@ contains
   end subroutine FMKSOILHEAT
 
   subroutine FMKCARBREPT(KEYWRD,LKECHO,ICALL)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'
@@ -1421,6 +1456,7 @@ contains
   end subroutine FMKCARBREPT
 
   subroutine FMKCARBCUT(KEYWRD,LKECHO,ICALL)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'
@@ -1505,6 +1541,7 @@ contains
   end subroutine FMKCANFPROF
 
   subroutine FMKFUELINIT(KEYWRD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,PRMS,ARRAY,KODE,MYACT,I)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -1598,6 +1635,8 @@ contains
 
   subroutine FMKSNAGINIT(NSP,KEYWRD,KARD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,PRMS,ARRAY,KODE,&
        &MYACT,JSP,I)
+    use OPNEW_MOD, only: OPNEW
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     include 'PRGPRM.f90'
@@ -1834,6 +1873,9 @@ contains
   subroutine FMKFIRECALC(KEYWRD,KARD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,NVALS,IRTNCD,PRMS,&
        &ARRAY,KODE,IPRMPT,MYACT,IKEXIT)
     use FMIN_MOD, only: FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -1973,6 +2015,7 @@ contains
   end subroutine FMKFIRECALC
 
   subroutine FMKFUELSOFT(KEYWRD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,PRMS,ARRAY,KODE,MYACT,I)
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     include 'PRGPRM.f90'
@@ -2057,6 +2100,7 @@ contains
   end subroutine FMKFUELSOFT
 
   subroutine FMKFUELDCAY(KEYWRD,LNOTBK,LKECHO,J,ARRAY,IDEC,ID,I)
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     include 'PRGPRM.f90'

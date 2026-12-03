@@ -582,7 +582,8 @@ def build_index() -> dict:
 SIZE_NAMES = ("MAXSP", "MAXTRE", "MAXTP1", "MAXPLT", "NSPSPE", "MXFRCDS")
 IDENTITY_NAMES = ("VARIANTCD", "LMETRICVAR", "VARACD")
 CONFIG_WORD = re.compile(r"\b(" + "|".join(SIZE_NAMES + IDENTITY_NAMES) + r")\b", re.I)
-SERIALIZERS = {"pg/putstd.f90", "pg/getstd.f90"}
+# MOD13g moved both bodies into PUTSTD_MOD and GETSTD_MOD.
+SERIALIZERS = {"pg/putstd.f90", "pg/getstd.f90", "pg/putstd_mod.f90", "pg/getstd_mod.f90"}
 RELATION = r"(?:\.(?:eq|ne|lt|le|gt|ge)\.|==|/=|<=?|>=?)"
 
 
@@ -946,10 +947,11 @@ ENTRY_REVIEWS = {
         "treatment": "blocked (bug 74)",
         "note": "EVALSO branches to EVTHEN's label 5 and reads LKECHO, which EVALSO does not receive; "
                 "an ALSOTRY keyword stops the program with a segmentation fault."},
-    "base/sstage.f90:SSTAGE": {
+    "base/sstage_mod.f90:SSTAGE": {
         "treatment": "intact",
         "note": "Guarded by FMFLAG: SSTAGE sets it to 0, so FMSTCL and FMDBH are written only after "
-                "FMSSTAGE; FMSSTAGE sets it to 1 and returns at label 100 before LSUPRT is read."},
+                "FMSSTAGE; FMSSTAGE sets it to 1 and returns at label 100 before LSUPRT is read. "
+                "MOD13e moved the group intact into SSTAGE_MOD."},
     "base/exbm.f90:EXBM": {
         "treatment": "blocked (bug 13)",
         "note": "BMIN writes with BMPPIN's dummies IRECNT and JOPPRT."},

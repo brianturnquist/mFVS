@@ -12,6 +12,7 @@ module FORKOD_BM_MOD
 contains
 
   subroutine FORKOD_BM
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !  **FORKOD--BM   DATE OF LAST REVISION:  02/20/08

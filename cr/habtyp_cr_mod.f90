@@ -16,6 +16,8 @@ contains
     use CRDECD_MOD, only: CRDECD
     use PVREF2_MOD, only: PVREF2
     use PVREF3_MOD, only: PVREF3
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF

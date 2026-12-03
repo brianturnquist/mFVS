@@ -15,6 +15,7 @@ contains
   subroutine BECSET
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     THE PRINCIPAL TASK IS TO RESOLVE SITE AND BEC INFORMATION

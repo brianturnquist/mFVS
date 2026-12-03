@@ -13,6 +13,7 @@ module RDSTP_MOD
 contains
 
   subroutine RDSTP (ISL,IISP,DEN,DIAM,RTD)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  ADD INSIDE INFECTED STUMPS TO STUMP ARRAYS. ONLY ADD THE INFECTED PORTION

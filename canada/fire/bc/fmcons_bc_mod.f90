@@ -15,6 +15,8 @@ contains
 
   subroutine FMCONS_BC(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)
     use EVTSTV_MOD, only: EVSET4
+    use DBCHK_MOD, only: DBCHK
+    use OPADD_MOD, only: OPADD, OPINCR
     implicit none
 
     !     CALLED FROM: FMBURN

@@ -13,6 +13,7 @@ module MISDAM_BC_MOD
 contains
 
   subroutine MISDAM_BC(ITREE,ICODES)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  **MISDAM--MS  Date of last revision:  07/15/94

@@ -2,33 +2,15 @@
 !   Stand visualization: SVCMP2   !
 !=================================!
 ! BASE $Id$
+! External compatibility wrappers for SVCMP2_MOD's SVCMP2 (MOD13d). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+
 subroutine SVCMP2(ITARG,ISOUR)
+  use SVCMP2_MOD, only: SVCMP2_CHECKED => SVCMP2
   implicit none
-
-  !     STAND VISUALIZATION GENERATION
-  !     N.L.CROOKSTON -- RMRS MOSCOW -- NOVEMBER 1998
-
-  !     REGISTER MOVEMENTS OF TREE RECORDS WITH THE VISUALIZATION DATA
-
-  !     INPUT:
-  !     ITARG IS A TARGET LOCATION TO WHICH A TREE WILL BE PLACED
-  !     ISOUR IS THE INDEX OF THE TREE BEING MOVED.
-
-  !     CALLED FROM COMPRS AND TREDEL.
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'SVDATA.f90'
-  include 'CONTRL.f90'
-  include 'WORKCM.f90'
-
-  ! Variables
-  integer :: ISOUR,ITARG
-  integer :: IWKCM1(MAXTRE)
-  equivalence (IWKCM1,WORK1)
-
-  if (JSVOUT.eq.0) return
-
-  IWKCM1(ISOUR) = ITARG
+  integer :: ITARG
+  integer :: ISOUR
+  call SVCMP2_CHECKED(ITARG,ISOUR)
   return
 end subroutine SVCMP2

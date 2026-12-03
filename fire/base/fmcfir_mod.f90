@@ -14,6 +14,7 @@ contains
 
   subroutine FMCFIR (IYR,FMOIS,WMULT,SWIND,CFTMP,OINIT1,OACT1,HPA)
     use FMFINT_MOD, only: FMFINT
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

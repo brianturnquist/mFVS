@@ -15,6 +15,7 @@ contains
 
   subroutine MAICAL_BM
     use ADJMAI_MOD, only: ADJMAI
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE MAI FOR THE STAND. IT IS CALLED

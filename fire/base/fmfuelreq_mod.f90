@@ -9,6 +9,7 @@ module FMFUELREQ_MOD
 contains
 
   subroutine FMFUELREQ(ICALL,KEYWRD,LKECHO)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'

@@ -15,6 +15,9 @@ contains
   subroutine FMSOILHEAT (IYR, LNMOUT)
     use ALGSLP_MOD, only: ALGSLP
     use FMMOIS_MOD, only: FMMOIS
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETID, GETLUN
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     CALLED FROM: FMBURN

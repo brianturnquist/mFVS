@@ -17,6 +17,7 @@ contains
     use KEYDMP_MOD, only: KEYDMP
     use MYOPEN_MOD, only: MYOPEN
     use UNBLNK_MOD, only: UNBLNK
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     PROCESSES THE OPEN KEYWORD.

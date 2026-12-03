@@ -136,6 +136,7 @@ contains
 
     !    Check for re-initialization of investment period and calculate years within current cycle prior to re-initialization if needed
   subroutine processEconStart()
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     ! Variables
     integer               :: evntYear = 0
     integer,dimension(1) :: econStart = (/ECON_START_YEAR/)
@@ -352,6 +353,11 @@ contains
   subroutine calcEcon()
     use DBSECHARV_MOD, only: DBSECHARV_CLOSE, DBSECHARV_INSERT, DBSECHARV_OPEN
     use DBSECSUM_MOD, only: DBSECSUM, GETDBSECONSTATUS
+    use GENRPT_MOD, only: GETLUN
+    use OPGET2_MOD, only: OPGET2
+    use OPDON2_MOD, only: OPDON2
+    use OPSTUS_MOD, only: OPSTUS
+    use OPGET3_MOD, only: OPGET3
     implicit none
 
     ! Variables
@@ -1190,6 +1196,7 @@ contains
     end subroutine calcAnnCostRevSEV
 
   subroutine writeTableHeaders()
+    use GENRPT_MOD, only: GETID, GETLUN
     implicit none
     ! Variables
     integer :: headTableId

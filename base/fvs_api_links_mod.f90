@@ -6,26 +6,15 @@ module FVS_API_LINKS_MOD
   implicit none
   private
 
-  public :: FVS, fvsGetICCode, FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD
-  public :: SPESRT, OPADD, OPINCR
+  public :: FILOPN, FILCLOSE, GENRPT, GETSTD, PUTSTD
 
-  !     These routines still belong to the simulator families that define
-  !     them. Declare their existing external contracts here for the API
-  !     callers. Replace each interface with a USE when its family moves.
-  !     Keep the Intel calling convention on the two exported entries.
+  !     The external contracts of the routines CMDLINE_MOD calls. Since
+  !     MOD13 they are module procedures, but their modules import
+  !     CMDLINE_MOD, so importing them back would make a module cycle;
+  !     CMDLINE_MOD calls their legacy external wrappers through these
+  !     interfaces instead. Every other API caller imports its callee's
+  !     module.
   interface
-    subroutine FVS(IRTNCD)
-!DEC$ ATTRIBUTES C, DECORATE, ALIAS : "FVS" :: FVS
-!DEC$ ATTRIBUTES REFERENCE :: IRTNCD
-      integer :: IRTNCD
-    end subroutine FVS
-
-    subroutine fvsGetICCode(I)
-!DEC$ ATTRIBUTES C, DECORATE, ALIAS : 'FVSGETICCODE' :: FVSGETICCODE
-!DEC$ ATTRIBUTES REFERENCE :: I
-      integer :: I
-    end subroutine fvsGetICCode
-
     subroutine FILOPN
     end subroutine FILOPN
 
@@ -40,17 +29,5 @@ module FVS_API_LINKS_MOD
 
     subroutine PUTSTD
     end subroutine PUTSTD
-
-    subroutine SPESRT
-    end subroutine SPESRT
-
-    subroutine OPADD(IDT,IACTK,ISTUS,NPRMS,PRMS,KODE)
-      integer :: IDT,IACTK,ISTUS,NPRMS,KODE
-      real    :: PRMS(NPRMS)
-    end subroutine OPADD
-
-    subroutine OPINCR(IY,ICYC,NCYC)
-      integer :: IY(1),ICYC,NCYC
-    end subroutine OPINCR
   end interface
 end module FVS_API_LINKS_MOD

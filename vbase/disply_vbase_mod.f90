@@ -20,6 +20,12 @@ contains
     use DISPTREES_MOD, only: DISPTREES
     use DBSSUMRY_MOD, only: DBSSUMRY2
     use SUMOUT_MOD, only: SUMOUT
+    use LBSPLW_MOD, only: LBSPLW
+    use OPLIST_MOD, only: OPLIST
+    use FORTYP_MOD, only: FORTYP
+    use GROHED_MOD, only: GROHED
+    use PRTEXM_MOD, only: PRTEXM
+    use ECVOLS_MOD, only: ECEND, ECLBL
     implicit none
 
     !  **DISPLY** PRINTS STAND AND TREE STATISTICS AT THE BEGINNING

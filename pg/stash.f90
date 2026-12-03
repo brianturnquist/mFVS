@@ -2,84 +2,42 @@
 !   pg : stash   !
 !================!
 ! PG $Id$
-subroutine STASH (BUFFER,ILIMIT)
+! External compatibility wrappers for STASH_MOD's STASH, CHSTSH, DSTASH and
+! CHDSTH (MOD13g). They keep the legacy external symbols and argument types for
+! API clients and any caller not yet using the module.
+
+subroutine STASH(BUFFER,ILIMIT)
+  use STASH_MOD, only: STASH_CHECKED => STASH
   implicit none
-
-  !     STASH A BUFFER FULL OF DATA
-
-  !     BUFFER= BUFFER FULL OF DATA TO BE STASHED.
-  !     ILIMIT= LENGTH OF THE BUFFER.
-
-  ! Common blocks
-  include 'GLBLCNTL.f90'
-
-  ! Variables
+  real :: BUFFER(ILIMIT)
   integer :: ILIMIT
-  real    :: BUFFER (ILIMIT)
-  write (JSTASH) BUFFER
+  call STASH_CHECKED(BUFFER,ILIMIT)
   return
-end
+end subroutine STASH
 
-subroutine CHSTSH (CBUFF,LNCBUF)
+subroutine CHSTSH(CBUFF,LNCBUF)
+  use STASH_MOD, only: CHSTSH_CHECKED => CHSTSH
   implicit none
-
-  !     STASH A BUFFER FULL OF DATA
-
-  !     CBUFF= A CHAR BUFFER FULL OF DATA TO BE STASHED
-  !     ILIMIT= LENGTH OF THE BUFFER.
-
-  ! Common blocks
-  include 'GLBLCNTL.f90'
-
-  ! Variables
-  integer :: LNCBUF
   character(len=1) :: CBUFF(LNCBUF)
-  write (JSTASH) CBUFF
+  integer :: LNCBUF
+  call CHSTSH_CHECKED(CBUFF,LNCBUF)
   return
-end
+end subroutine CHSTSH
 
-subroutine DSTASH (BUFFER,IPNT)
+subroutine DSTASH(BUFFER,IPNT)
+  use STASH_MOD, only: DSTASH_CHECKED => DSTASH
   implicit none
-
-  !     GET DATA STASHED WITH STASH.
-
-  ! Common blocks
-  include 'GLBLCNTL.f90'
-
-  ! Variables
-  integer :: IPNT,ISIZE
-  real    :: BUFFER (IPNT)
-  if (seekReadPos.gt.0) then
-     inquire (UNIT = JDSTASH,SIZE = ISIZE)
-     if (seekReadPos .gt. isize) goto 10
-     read (JDSTASH,ERR = 10,POS = seekReadPos) BUFFER
-     seekReadPos = -1
-  else
-     read (JDSTASH,end = 10,ERR = 10) BUFFER
-  end if
-  return
-  10 continue
-  call fvsSetRtnCode(2) ! signal end of file
-  return
-end
-
-subroutine CHDSTH (CBUFF,IPNT)
-  implicit none
-
-  !     GET A BUFFER FULL OF DATA
-
-  !     CBUFF= A CHAR BUFFER FULL OF DATA FETCHED
-  !     IPNT= LENGTH OF THE BUFFER.
-
-  ! Common blocks
-  include 'GLBLCNTL.f90'
-
-  ! Variables
+  real :: BUFFER(IPNT)
   integer :: IPNT
+  call DSTASH_CHECKED(BUFFER,IPNT)
+  return
+end subroutine DSTASH
+
+subroutine CHDSTH(CBUFF,IPNT)
+  use STASH_MOD, only: CHDSTH_CHECKED => CHDSTH
+  implicit none
   character(len=1) :: CBUFF(IPNT)
-  read (JDSTASH,end = 10,ERR = 10) CBUFF
+  integer :: IPNT
+  call CHDSTH_CHECKED(CBUFF,IPNT)
   return
-  10 continue
-  call fvsSetRtnCode(2) ! signal end of file
-  return
-end
+end subroutine CHDSTH

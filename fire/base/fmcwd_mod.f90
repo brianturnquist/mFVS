@@ -15,6 +15,7 @@ contains
   subroutine FMCWD(IYR)
     use DEBUG_MOD, only: ANY_DEBUG,NVEL_DEBUG => DEBUG
     use FMSVOL_MOD, only: FMSVL2
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSNAG

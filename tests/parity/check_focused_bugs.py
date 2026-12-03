@@ -29,8 +29,8 @@ CASES = {"bc": ("constants", "summary"),
 # MOD11 moved EVLDX and the two FIA writers into modules, and MOD12 + SP10
 # moved the metric DBSSUMRY into DBSSUMRY_METRIC_MOD; their bodies are rebuilt
 # with the checks through the module files. SP12 moved the VOLS
-# implementations and ON's VARVOL into modules too.
-REPAIRED = {"evldx.f90", "vols.f90", "fmsvol.f90", "varvol.f90", "regent.f90",
+# implementations and ON's VARVOL into modules too, and MOD13f moved REGENT.
+REPAIRED = {"evldx.f90", "vols.f90", "fmsvol.f90", "varvol.f90", "regent.f90", "regent_mod.f90",
             "dbs_fiavbc_cutlst.f90", "dbs_fiavbc_atrtls.f90", "evldx_mod.f90",
             "dbs_fiavbc_cutlst_mod.f90", "dbs_fiavbc_atrtls_mod.f90", "dbssumry_metric_mod.f90",
             "vols_bc_mod.f90", "vols_on_mod.f90", "vols_ie_mod.f90", "varvol_on_mod.f90"}

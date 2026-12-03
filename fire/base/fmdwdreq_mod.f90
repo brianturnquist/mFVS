@@ -9,6 +9,7 @@ module FMDWDREQ_MOD
 contains
 
   subroutine FMDWDREQ(ICALL,KEYWRD,LKECHO)
+    use GENRPT_MOD, only: GETID
     implicit none
 
     include 'PRGPRM.f90'

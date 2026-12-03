@@ -71,6 +71,8 @@ contains
     !        LF95 FORTRAN compiler warnings.
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !.... Parameter statements.

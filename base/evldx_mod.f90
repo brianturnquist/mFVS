@@ -23,6 +23,8 @@ contains
     use FMEVMON_MOD, only: FMEVRIN, FMEVTBM, FMEVCARB, FMEVLSF, FMDWD
     use EXCLIM_MOD, only: CLACTV, CLSPVIAB
     use EXMIST_MOD, only: MISGET
+    use DBCHK_MOD, only: DBCHK
+    use SDICAL_MOD, only: SDICLS, RDCLS, RDSLTR
     implicit none
 
     !     CALLED FROM ALGEVL

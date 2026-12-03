@@ -14,6 +14,7 @@ contains
 
   subroutine HABTYP_EM (KARD2,ARRAY2)
     use PVREF1_MOD, only: PVREF1
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSLATES HABITAT-TYPE CODE INTO A SUBSCRIPT, IEMTYP, AND IF

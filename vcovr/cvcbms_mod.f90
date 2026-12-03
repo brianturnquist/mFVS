@@ -14,6 +14,7 @@ contains
 
   subroutine CVCBMS (LTHIN)
     use CVMAPSP_MOD, only: CVMAPSP
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  **CVCBMS** COMPUTES FOLIAGE BIOMASS FOR INDIVIDUAL TREES.

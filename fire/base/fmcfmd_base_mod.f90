@@ -19,6 +19,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use FMCBA_MOD, only: PNFGS, PNWET
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

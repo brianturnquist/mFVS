@@ -20,6 +20,8 @@ contains
     use FMCWD_MOD, only: CWD1V, CWD2V
     use FMSNGHT_MOD, only: FMSNGHT
     use FMSNGDK_MOD, only: FMSNGDK
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     CALLED FROM: FMMAIN

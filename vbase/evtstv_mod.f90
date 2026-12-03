@@ -19,6 +19,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use EXORGANON_MOD, only: GETORGV
     use EXMIST_MOD, only: MISGET
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
+    use SDICAL_MOD, only: RDCLS2
     implicit none
 
     !     CALLED FROM EVMON, LOADS AND MAINTAINS THE TEST VARIABLE TABLES.

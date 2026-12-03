@@ -15,6 +15,7 @@ contains
   subroutine DMOPTS
     use VARCFG_MOD, only: CFG_MAXPLT
     use DMNAC_MOD, only: DMNAC
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     ! **DMOPTS -- NISI  Date of last revision: April 10 1994

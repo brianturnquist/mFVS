@@ -16,6 +16,7 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use FMCBA_EM_MOD, only: EMMD
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

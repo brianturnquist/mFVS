@@ -19,6 +19,7 @@ contains
   subroutine FMEVMON
     use VARCFG_MOD, only: CFG_MAXTRE
     use FMSVOL_MOD, only: FMSVOL, FMSVL2
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: EVLDX

@@ -13,6 +13,7 @@ module FMMODSEL_MOD
 contains
 
   subroutine FMMODSEL (LDYN,FMD)
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     CALLED FROM: FMDYN, FMSHRUB

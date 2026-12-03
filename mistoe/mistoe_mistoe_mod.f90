@@ -152,6 +152,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use RANN_MOD, only: RANN
     use EXMIST_MOD, only: MISINF, MISMRT
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !.... Parameter statements.

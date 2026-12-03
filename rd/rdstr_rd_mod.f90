@@ -19,6 +19,7 @@ contains
     use RDSPUP_MOD, only: RDSPUP
     use RDSADD_MOD, only: RDSADD
     use RDSUM_MOD, only: RDSUM
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  SUBROUTINE FOR DECREASING INFESTED TREES WHEN CUTTING OR

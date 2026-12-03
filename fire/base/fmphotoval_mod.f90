@@ -13,6 +13,8 @@ module FMPHOTOVAL_MOD
 contains
 
   subroutine FMPHOTOVAL (FotoRef, Fotocode, FotoVal, FotoValS)
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     CONTAINS THE SURFACE FUEL VALUES (TONS/ACRE) CORRESPONDING TO

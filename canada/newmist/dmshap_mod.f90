@@ -13,6 +13,7 @@ module DMSHAP_MOD
 contains
 
   subroutine DMSHAP(DMTRCW, IDMSHP)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     ! **DMSHAP -- NISI Date of last revision: 08/05/94

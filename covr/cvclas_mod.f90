@@ -14,6 +14,7 @@ contains
 
   subroutine CVCLAS (LTHIN)
     use RDPSRT_MOD, only: RDPSRT
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE IS CALLED BY **CVBROW** OR **CVCNOP** TO COMPUTE A

@@ -15,6 +15,7 @@ contains
 
   subroutine FMCFMD_AK (IYR, FMD)
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  SINGLE-STAND VERSION

@@ -14,6 +14,8 @@ contains
 
   subroutine FMPHOTOCODE (FotoRef, CFotoCode, Fotocode, Icall)
     use UPCASE_MOD, only: UPCASE
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     TRANSLATES THE CHARACTER PHOTO SERIES PHOTO CODE INTO AN

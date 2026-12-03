@@ -15,6 +15,7 @@ module EXDFTM_MOD
 contains
 
   subroutine EXDFTM
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR DFTM CALLS

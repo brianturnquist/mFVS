@@ -14,6 +14,8 @@ contains
 
   subroutine FMCHRVOUT (IYR)
     use DBSFMHRPT_MOD, only: DBSFMHRPT
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN
     implicit none
 
     !     SINGLE-STAND VERSION

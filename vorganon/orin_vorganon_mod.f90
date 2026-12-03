@@ -17,6 +17,7 @@ contains
     use KEYRDR_MOD, only: KEYRDR
     use FNDKEY_MOD, only: FNDKEY
     use ORG_INTREE_MOD, only: ORG_INTREE
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     ORGANON EXTENSION KEYWORD PROCESSOR.

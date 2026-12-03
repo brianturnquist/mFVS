@@ -16,6 +16,8 @@ contains
     use DBSFMCRPT_MOD, only: DBSFMCRPT
     use FMSVOL_MOD, only: FMSVL2
     use FMCBIO_MOD, only: FMCBIO
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN
     implicit none
 
     !     SINGLE-STAND VERSION

@@ -16,6 +16,8 @@ contains
     use ALGCMP_MOD, only: ALGCMP
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
+    use RCDSET_MOD, only: RCDSET
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     CALLED FROM EVIF.  READS LOGICAL EXPRESSIONS AND CALLS

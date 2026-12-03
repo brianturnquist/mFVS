@@ -17,6 +17,7 @@ contains
     use PCTILE_MOD, only: PCTILE
     use RDPSRT_MOD, only: RDPSRT
     use FMCROWW_MOD, only: FMCROWW
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSDIT, FMPRUN

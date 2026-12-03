@@ -14,6 +14,7 @@ module RDDAM_RD_MOD
 contains
 
   subroutine RDDAM_RD (II,ICODES)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

@@ -18,6 +18,7 @@ contains
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
     use UPKEY_MOD, only: UPKEY
+    use GROHED_MOD, only: GROHED
     implicit none
 
     !     KEYWORD CARD READER FOR THE STAND PROGNOSIS SYSTEM

@@ -21,6 +21,7 @@ module EXCOV_STUB_MOD
 contains
 
   subroutine EXCOV
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !  EXTRA EXTERNAL REFERENCES FOR CVCNOP AND CVBROW CALLS.

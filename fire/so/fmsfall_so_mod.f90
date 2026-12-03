@@ -16,6 +16,7 @@ contains
        &RSOFT,RSMAL,DFALLN)
     use FMR6SDCY_MOD, only: FMR6SDCY
     use FMR6FALL_MOD, only: FMR6FALL
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SNAG FALL PREDICTION

@@ -16,6 +16,8 @@ contains
     use FVSOLDFST_MOD, only: FVSOLDFST
     use FVSOLDGRO_MOD, only: FVSOLDGRO
     use FVSOLDSEC_MOD, only: FVSOLDSEC
+    use BEHPRM_MOD, only: BEHPRM
+    use BEHRE_MOD, only: BEHRE
     implicit none
     !  This routine calculates volumes for the AK variant using
     !  the Bruce and Demars method METHC = 8
@@ -32,7 +34,6 @@ contains
     ! Variables
     real    :: VMAX,BARK,H,D,VM,VN,BBF,VVN,VOLT
     real    :: DMRCH,HTMRCH,VOLM,S3,STUMP
-    real    :: BEHRE
     integer :: ISPC
     logical :: LCONE,CTKFLG
 

@@ -17,6 +17,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use FMCBA_EC_MOD, only: ECMOIST
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
+    use SSTAGE_MOD, only: FMSSTAGE
     implicit none
 
     !     SINGLE-STAND VERSION

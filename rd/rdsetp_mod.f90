@@ -20,6 +20,7 @@ contains
     use RDRANP_MOD, only: RDRANP
     use RDSUM_MOD, only: RDSUM
     use RDINOC_MOD, only: RDINOC
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  SUBROUTINE FOR CALCULATING VALUES OF ROOT DISEASE VARIABLES

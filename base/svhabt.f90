@@ -2,21 +2,14 @@
 !   Stand visualization: SVHABT   !
 !=================================!
 ! BASE $Id$
+! External compatibility wrappers for SVHABT_MOD's SVHABT (MOD13d). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+
 subroutine SVHABT(XMOD)
+  use SVHABT_MOD, only: SVHABT_CHECKED => SVHABT
   implicit none
-
-  !     STAND VISUALIZATION GENERATION
-  !     J.J.MARCHINEK -- RMRS MOSCOW -- JUNE 1998
-
-  !     USED FOR PROCESSING HABITAT INFORMATION FOR SNAGS
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'SVDEAD.f90'
-
-  ! Variables
-  real    :: XMOD
-  XMOD = 1.
-
+  real :: XMOD
+  call SVHABT_CHECKED(XMOD)
   return
 end subroutine SVHABT

@@ -24,6 +24,10 @@ contains
     use VARCFG_MOD, only: CFG_LMETRICVAR
     use DBSSTANDIN_MOD, only: DBSSTANDIN
     use FMINIT_MOD, only: FMLNKD
+    use ERRGRO_MOD, only: ERRGRO
+    use RCDSET_MOD, only: RCDSET
+    use OPNEW_MOD, only: OPNEW
+    use OPCACT_MOD, only: OPCACT
     implicit none
 
     !     OPTION PROCESSOR FOR DATA BASE CONNECTIVITY
@@ -938,6 +942,8 @@ contains
 
   subroutine DBSIN_GETCMD(INFILE,JOSTND,IRECNT,CMDBUF,KODE,LKECHO)
     use UPCASE_MOD, only: UPCASE
+    use RCDSET_MOD, only: RCDSET
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     PRIVATE ROUTINE TO DBSIN, USED TO LOAD THE CMDBUF.

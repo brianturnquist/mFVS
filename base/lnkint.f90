@@ -2,25 +2,13 @@
 !   Initialize activity links   !
 !===============================!
 ! BASE $Id$
-subroutine LNKINT
-  use VARCFG_MOD, only: CFG_MAXSP
+! External compatibility wrappers for LNKINT_MOD's LNKINT (MOD13b). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+
+subroutine LNKINT()
+  use LNKINT_MOD, only: LNKINT_CHECKED => LNKINT
   implicit none
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-
-  ! Variables
-  integer :: I
-
-  NUMSP = 0
-  do I = 1,CFG_MAXSP
-     ISCT(I,1) = 0
-     ISCT(I,2) = 0
-     IBEGIN(I) = 0
-     IREF(I) = 0
-     KOUNT(I) = 0
-     20 continue
-  end do
+  call LNKINT_CHECKED()
   return
 end subroutine LNKINT

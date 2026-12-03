@@ -14,6 +14,9 @@ contains
 
   subroutine HABTYP_LS (KARD2,ARRAY2)
     use PVREF9_MOD, only: PVREF9
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use HBDECD_MOD, only: HBDECD
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF

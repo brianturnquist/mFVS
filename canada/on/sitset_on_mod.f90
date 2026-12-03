@@ -15,6 +15,8 @@ contains
   subroutine SITSET_ON
     use VARCFG_MOD, only: CFG_MAXSP
     use VOLEQDEF_MOD, only: VOLEQDEF
+    use DBCHK_MOD, only: DBCHK
+    use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     implicit none
 
     ! THIS SUBROUTINE LOADS THE SITELG ARRAY WITH A SITE INDEX FOR EACH

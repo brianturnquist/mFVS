@@ -13,6 +13,7 @@ module CVCW_MOD
 contains
 
   subroutine CVCW (LTHIN)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.

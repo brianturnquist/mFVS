@@ -17,6 +17,8 @@ contains
     use DBSRD_MOD, only: DBSRD1
     use VARCFG_MOD, only: CFG_MAXSP
     use RDDOUT_MOD, only: RDDOUT
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN, GETID
     implicit none
 
     !  PRODUCES SUMMARY OUTPUT IN TABLE FORM FROM THE ROOT

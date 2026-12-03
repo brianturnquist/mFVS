@@ -14,6 +14,7 @@ contains
 
   subroutine HABTYP_CI (KARD2,ARRAY2)
     use PVREF4_MOD, only: PVREF4
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO SUBSCRIPTS:

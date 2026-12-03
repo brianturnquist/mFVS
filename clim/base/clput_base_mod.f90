@@ -15,6 +15,7 @@ contains
 
   subroutine CLPUT_BASE (WK3,IPNT,ILIMIT)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: IFWRIT, BFWRIT
     implicit none
 
     !     CLIMATE EXTENSION - STORES THE CLIMATE COMMON
@@ -84,6 +85,7 @@ contains
 
   subroutine CLGET_BASE (WK3,IPNT,ILIMIT)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: IFREAD, BFREAD
     implicit none
 
     !     CLIMATE EXTENSION - GETS THE CLIMATE COMMON

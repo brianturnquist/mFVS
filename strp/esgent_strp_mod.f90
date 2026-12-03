@@ -15,6 +15,9 @@ module ESGENT_STRP_MOD
 contains
 
   subroutine ESGENT_STRP (ITRNIN)
+    use DBCHK_MOD, only: DBCHK
+    use SPESRT_MOD, only: SPESRT
+    use REGENT_MOD, only: REGENT
     implicit none
 
     !     USES REGENT TO ADD HEIGHT INCREMENT TO REGENERATED TREES

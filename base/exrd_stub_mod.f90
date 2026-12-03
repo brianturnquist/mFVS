@@ -29,6 +29,7 @@ module EXRD_STUB_MOD
 contains
 
   subroutine EXRD
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR THE WESTERN ROOT DISEASE MODEL

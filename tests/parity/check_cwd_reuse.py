@@ -34,6 +34,13 @@ def main() -> None:
         shutil.copy2(ROOT / "dispatch/dispatch_mod.f90", directory / "dispatch_mod.f90")
         shutil.copy2(ROOT / "dispatch/fmsvol_mod.f90", directory / "fmsvol_mod.f90")
         shutil.copy2(Path(__file__).with_name("cwd_reuse_cases.f90"), directory / "driver.f90")
+        # MOD13a: FMCWD imports DBCHK from DBCHK_MOD. This fixture module
+        # answers as the driver's external DBCHK does for the frozen routine.
+        (directory / "dbchk_fixture.f90").write_text(
+            "module DBCHK_MOD\n  implicit none\n  private\n  public :: DBCHK\ncontains\n"
+            "  subroutine DBCHK(LDEBG,SUBIN,NC,ICYC)\n    include 'DBSTK.f90'\n    logical :: LDEBG\n"
+            "    character(len=*) :: SUBIN\n    integer :: NC,ICYC\n    LDEBG = ITOP.gt.0\n"
+            "  end subroutine DBCHK\nend module DBCHK_MOD\n")
         for manifest in sorted((ROOT / "bin").glob("FVS??_sourceList.txt")):
             selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                         for name in manifest.read_text().split()}
@@ -43,7 +50,7 @@ def main() -> None:
             subprocess.run(["gfortran", "-g", "-fcheck=all", "-finit-real=snan",
                             "-ffpe-trap=invalid,zero,underflow,overflow", "-fbacktrace",
                             "debug_mod.f90", "varcfg_mod.f90", "dispatch_mod.f90", "fmsvol_mod.f90",
-                            "original.f90", "current_mod.f90", "current.f90", "driver.f90",
+                            "dbchk_fixture.f90", "original.f90", "current_mod.f90", "current.f90", "driver.f90",
                             "-o", "check"], cwd=directory, check=True)
             result = subprocess.run([str(directory / "check")], cwd=directory, check=True,
                                     capture_output=True, text=True)

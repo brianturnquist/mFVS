@@ -14,6 +14,8 @@ contains
 
   subroutine FMUSRFM (IYR, FMD)
     use RDPSRT_MOD, only: RDPSRT
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
     implicit none
 
     !     PROCESSES THE FUELMODL KEYWORD AND THE FUELTRET KEYWORD.

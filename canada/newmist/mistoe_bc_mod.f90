@@ -18,6 +18,8 @@ contains
     use DMTREG_MOD, only: DMTREG
     use DMMDMR_MOD, only: DMMDMR
     use EXMIST_MOD, only: MISINF, MISMRT
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  **MISTOE--MS  Date of last revision:  03/10/05

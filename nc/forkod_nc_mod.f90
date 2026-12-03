@@ -13,6 +13,7 @@ module FORKOD_NC_MOD
 contains
 
   subroutine FORKOD_NC
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSLATES FOREST CODE INTO A SUBSCRIPT, IFOR, AND IF

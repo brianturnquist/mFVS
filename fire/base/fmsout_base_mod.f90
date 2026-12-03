@@ -17,6 +17,8 @@ contains
     use FMSRECORD_MOD, only: FMSRECORD
     use VARCFG_MOD, only: CFG_MAXSP
     use FMSVOL_MOD, only: FMSVOL
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     ! FIRE-BASE

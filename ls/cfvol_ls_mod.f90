@@ -16,6 +16,7 @@ contains
   subroutine CFVOL_LS(ISPC,D,HZ,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,&
        &CTKFLG)
     use NBOLT_MOD, only: NBOLT
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     ! THIS ROUTINE CALCULATES CUBIC FOOT VOLUME USING A

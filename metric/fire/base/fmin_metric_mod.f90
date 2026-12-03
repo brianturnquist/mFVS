@@ -28,6 +28,11 @@ contains
          &FMKPOTFWIND, FMKPOTFTEMP, FMKCARBCALC, FMKFIRECALC, &
          &FMKFUELSOFT, FMKFUELDCAY, FMKPOTFMOIS, FMKDUFFPROD
     use FMIN_MOD, only: FMKEYRDR, FMKEYDMP
+    use ERRGRO_MOD, only: ERRGRO
+    use GENRPT_MOD, only: GETID
+    use OPNEWC_MOD, only: OPNEWC
+    use OPNEW_MOD, only: OPNEW
+    use SPDECD_MOD, only: SPDECD
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -1410,6 +1415,7 @@ contains
     use UPCASE_MOD, only: UPCASE
     use UPKEY_MOD, only: UPKEY
     use FMIN_MOD, only: FMKEYDMP
+    use GROHED_MOD, only: GROHED
     implicit none
 
     !  **FMKEYRDR DATE OF LAST REVISION:  10/20/09

@@ -13,6 +13,7 @@ contains
 
   subroutine MISINT_BC
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
 
     !  Purpose:
     !     Mistletoe parameter initialization routine. This routine is

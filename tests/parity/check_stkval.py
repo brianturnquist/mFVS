@@ -51,7 +51,18 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="mfvs-stkval-") as temporary:
         directory = Path(temporary)
         (directory / "original.f90").write_text(corrected_reference(original))
+        # Since MOD13c STKVAL lives in STKVAL_MOD and imports DBCHK_MOD; the
+        # legacy file keeps the external wrapper the driver calls. The
+        # fixture's DBCHK_MOD reads the same trace control as the driver's
+        # external DBCHK, which the frozen routine calls.
+        shutil.copy2(ROOT / "vbase/stkval_mod.f90", directory / "current_mod.f90")
         shutil.copy2(ROOT / "vbase/stkval.f90", directory / "current.f90")
+        (directory / "dbchk_fixture.f90").write_text(
+            "module DBCHK_MOD\n  implicit none\n  private\n  public :: DBCHK\ncontains\n"
+            "  subroutine DBCHK(LDEBG,SUBIN,NC,ICYC)\n    logical :: LDEBG,TRACE\n"
+            "    character(len=*) :: SUBIN\n    integer :: NC,ICYC\n"
+            "    common /STKVAL_TEST_CONTROL/ TRACE\n    LDEBG = TRACE\n"
+            "  end subroutine DBCHK\nend module DBCHK_MOD\n")
         shutil.copy2(Path(__file__).with_name("stkval_cases.f90"), directory / "driver.f90")
         for variant in args.variants:
             # Use each consumer's actual include selection and COMMON dimensions.
@@ -62,8 +73,9 @@ def main() -> None:
                 shutil.copy2(selected[name], directory / name)
             # STKVAL takes its active species count from this variant's VARCFG_MOD.
             subprocess.run(["gfortran", "-g", "-ffpe-trap=invalid,zero,underflow,overflow",
-                            "-fbacktrace", "-fcheck=bounds", "varcfg_mod.f90", "original.f90",
-                            "current.f90", "driver.f90", "-o", "check"], cwd=directory, check=True)
+                            "-fbacktrace", "-fcheck=bounds", "varcfg_mod.f90", "dbchk_fixture.f90",
+                            "original.f90", "current_mod.f90", "current.f90", "driver.f90", "-o", "check"],
+                           cwd=directory, check=True)
             subprocess.run([str(directory / "check")], cwd=directory, check=True)
 
 

@@ -28,12 +28,14 @@ def main() -> None:
             # own module, reached through FMSVOL_MOD and its legacy externals;
             # BIND_FMSVOL binds the variant's implementation as BINDIMPL does.
             # SP12: FMSVOL_BASE imports NATCRS_MOD; the driver binds OCFVOL.
+            # MOD13c: CFTOPK_IE imports BEHPRM_MOD and BEHRE_MOD, whose legacy
+            # files keep the external wrappers.
             implementation = next(name for name in selected
                                   if name.startswith("fmsvol_") and name not in ("fmsvol_mod.f90", "fmsvol_ext.f90"))
             tag = implementation[len("fmsvol_"):-len("_mod.f90")].upper()
             sources = ("varcfg_mod.f90", "dispatch_mod.f90", "natcrs_mod.f90", "bratio_mod.f90", "cftopk_mod.f90",
-                       "cfvol_mod.f90", "cftopk_ext.f90", "cftopk_ie_mod.f90", "fmsvol_mod.f90", "fmsvol_ext.f90",
-                       implementation, "behprm.f90", "behre.f90")
+                       "cfvol_mod.f90", "cftopk_ext.f90", "behprm_mod.f90", "behre_mod.f90", "cftopk_ie_mod.f90",
+                       "fmsvol_mod.f90", "fmsvol_ext.f90", implementation, "behprm.f90", "behre.f90")
             for name in ("PRGPRM.f90", "FMPARM.f90", "FMCOM.f90", "CONTRL.f90", "COEFFS.f90") + sources:
                 shutil.copy2(selected[name], directory / name)
             (directory / "bind_fmsvol.f90").write_text(

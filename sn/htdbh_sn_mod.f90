@@ -13,6 +13,7 @@ module HTDBH_SN_MOD
 contains
 
   subroutine HTDBH_SN (IFOR,ISPC,D,H,MODE)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CONTAINS THE DEFAULT HEIGHT-DIAMETER RELATIONSHIPS

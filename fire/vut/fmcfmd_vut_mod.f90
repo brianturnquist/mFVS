@@ -20,6 +20,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use FMSVOL_MOD, only: FMSVL2, FMSVOL
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
+    use SSTAGE_MOD, only: FMSSTAGE
     implicit none
 
     !  SINGLE-STAND VERSION

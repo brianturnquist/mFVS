@@ -15,6 +15,8 @@ contains
   subroutine RDBB4
     use VARCFG_MOD, only: CFG_MAXSP
     use RDAREA_MOD, only: RDAREA
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use OPADD_MOD, only: OPCOPY, OPINCR
     implicit none
 
     !  Purpose :

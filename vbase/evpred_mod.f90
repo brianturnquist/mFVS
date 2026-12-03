@@ -17,6 +17,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use FMINIT_MOD, only: FMATV
     use FMEVMON_MOD, only: FMEVMSN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE COMPUTES VALUES OF PRE-DEFINED EVENT MONITOR

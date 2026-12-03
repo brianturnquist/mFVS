@@ -16,6 +16,8 @@ contains
   subroutine HABTYP_UT (KARD2,ARRAY2)
     use PVREF4_MOD, only: PVREF4
     use CRDECD_MOD, only: CRDECD
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF

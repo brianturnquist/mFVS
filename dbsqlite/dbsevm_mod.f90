@@ -15,6 +15,7 @@ contains
   subroutine DBSEVM (ITODO,IACTK,IDT,JOSTND)
     use DBSEXECSQL_MOD, only: DBSEXECSQL
     use DBSOPEN_MOD, only: DBSOPEN
+    use OPFIND_MOD, only: OPGETC, OPDONE
     implicit none
 
     !     PURPOSE: TO RUN SCHEDULED DBS COMMANDS

@@ -19,6 +19,9 @@ contains
     use CROWN_MOD, only: CRCONS
     use MORTS_MOD, only: MORCON
     use HTGF_MOD, only: HTCONS
+    use DBCHK_MOD, only: DBCHK
+    use DGF_MOD, only: DGCONS
+    use REGENT_MOD, only: REGCON
     implicit none
 
     !  MOST OF THE MODELS IN THE PROGNOSIS PROGRAM CONTAIN TERMS

@@ -19,6 +19,7 @@ contains
     !     PURPOSE: TO OUTPUT THE ATRTLIST DATA TO THE DATABASE
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     ! Common blocks

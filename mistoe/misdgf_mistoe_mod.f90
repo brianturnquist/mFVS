@@ -72,6 +72,8 @@ contains
     !        Removed parameter file (misprm.f77)
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !.... Parameter statements.

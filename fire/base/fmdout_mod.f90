@@ -17,6 +17,8 @@ contains
     use DBSFMDWVOL_MOD, only: DBSFMDWVOL
     use DBSFUELS_MOD, only: DBSFUELS
     use FMSVOL_MOD, only: FMSVOL, FMSVL2
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN
     implicit none
 
     !     SINGLE-STAND VERSION

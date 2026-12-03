@@ -2,28 +2,15 @@
 !   Stand visualization: SVNTR   !
 !================================!
 ! BASE $Id$
-subroutine SVNTR (XP,NP)
-  use SVRANN_MOD, only: SVRANN
+! External compatibility wrappers for SVNTR_MOD's SVNTR (MOD13d). It keeps the
+! legacy external symbol and argument types for API clients and any caller not
+! yet using the module.
+
+subroutine SVNTR(XP,NP)
+  use SVNTR_MOD, only: SVNTR_CHECKED => SVNTR
   implicit none
-
-  !     STAND VISUALIZATION GENERATION
-  !     N.L.CROOKSTON -- RMRS MOSCOW -- NOVEMBER 1998
-
-  !     GIVEN XP, THE NUMBER OF TREES PER ACRE,
-  !     RETURN NP, THE NUMBER OF TREE RECORDS TO PROCESS
-
-  ! Variables
-  real    :: XX,XP,X
+  real :: XP
   integer :: NP
-  NP = 0
-  XX = XP
-  if (XX.gt.1.) then
-     NP = IFIX(XP)
-     XX = XX-FLOAT(NP)
-  end if
-  if (XX.gt. .00001) then
-     call SVRANN(X)
-     if (X.lt.XX) NP = NP+1
-  end if
+  call SVNTR_CHECKED(XP,NP)
   return
 end subroutine SVNTR

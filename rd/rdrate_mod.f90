@@ -13,6 +13,7 @@ module RDRATE_MOD
 contains
 
   subroutine RDRATE (NSIM)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES SPREAD RATE TO APPLY TO EACH CENTER

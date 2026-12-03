@@ -13,6 +13,7 @@ module RDAREA_MOD
 contains
 
   subroutine RDAREA
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

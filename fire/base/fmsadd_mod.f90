@@ -16,6 +16,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use FMSCRO_MOD, only: FMSCRO
     use FMCBIO_MOD, only: FMCBIO
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPGET
     implicit none
 
     ! PURPOSE:

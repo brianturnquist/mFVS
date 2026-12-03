@@ -14,6 +14,7 @@ contains
 
   subroutine FMSSUM (IYR)
     use DBSFMSSNAG_MOD, only: DBSFMSSNAG
+    use GENRPT_MOD, only: GETLUN, GETID
     implicit none
 
     !  Purpose:

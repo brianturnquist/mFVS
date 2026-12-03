@@ -18,6 +18,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use PUTGETSP_MOD, only: BFRDSP,IFRDSP,LFRDSP
     use PUTGETTR_MOD, only: BFRDTR
+    use PUTGETSUBS_MOD, only: IFREAD, LFREAD, BFREAD
     implicit none
 
     !     STORE THE ECONOMIC DATA FOR A GIVEN STAND.

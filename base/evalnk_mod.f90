@@ -13,6 +13,7 @@ module EVALNK_MOD
 contains
 
   subroutine EVALNK (JOSTND,IEN,IALNK)
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     CALLED FROM EVMON:  FOR A GIVEN EVENT, IEN, FINDS A

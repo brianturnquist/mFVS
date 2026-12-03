@@ -14,6 +14,7 @@ module RDSLP_MOD
 contains
 
   real function RDSLP(X,XX,YY,N)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Given two arrays XX and YY, each of dimension N, representing

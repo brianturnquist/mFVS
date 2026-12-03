@@ -41,6 +41,7 @@ contains
     !     MAXSP:  From PRGPRM; maximum number of species.
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !.... Parameter statements.

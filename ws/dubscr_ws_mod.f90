@@ -15,6 +15,7 @@ contains
   subroutine DUBSCR_WS(ISPC,D,H,PRD,QMDPLT,CR,TPCT,TPCCF)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES INSERTED BY

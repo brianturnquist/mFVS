@@ -19,6 +19,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DUNN_MOD, only: GETDUNN
     use FMPHOTOVAL_MOD, only: FMPHOTOVAL
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     SINGLE-STAND VERSION

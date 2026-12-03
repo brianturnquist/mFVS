@@ -15,6 +15,7 @@ contains
   subroutine RDBOUT
     use DBSRD_MOD, only: DBSRD3
     use VARCFG_MOD, only: CFG_MAXSP
+    use GENRPT_MOD, only: GETLUN, GETID
     implicit none
 
     !  Purpose :

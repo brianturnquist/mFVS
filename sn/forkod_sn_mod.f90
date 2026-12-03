@@ -12,6 +12,7 @@ module FORKOD_SN_MOD
 contains
 
   subroutine FORKOD_SN
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     ! SN $ID: FORKOD.F 2591 2018-12-14 18:21:52Z TCOURTER $

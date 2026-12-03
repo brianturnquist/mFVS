@@ -15,6 +15,7 @@ module CVGET_PG_MOD
 contains
 
   subroutine CVGET_PG (WK3, IPNT, ILIMIT)
+    use PUTGETSUBS_MOD, only: IFREAD, LFREAD, BFREAD
     implicit none
 
     !     GET THE COVER DATA FOR A GIVEN STAND.

@@ -17,6 +17,11 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
     use FINDAG_MOD, only: FINDAG
+    use OPADD_MOD, only: OPADD
+    use SPESRT_MOD, only: SPESRT
+    use COMPRS_MOD, only: COMPRS
+    use DIST_MOD, only: DIST
+    use COMP_MOD, only: COMP
     implicit none
 
     ! Common blocks

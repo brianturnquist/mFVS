@@ -13,6 +13,7 @@ module FMCBIO_MOD
 contains
 
   subroutine FMCBIO (D, KSP, ABIO, MBIO, RBIO)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     SINGLE-STAND VERSION

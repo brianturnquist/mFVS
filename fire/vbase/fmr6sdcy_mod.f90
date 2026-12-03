@@ -13,6 +13,7 @@ module FMR6SDCY_MOD
 contains
 
   subroutine FMR6SDCY (KSP, DBH, X, Y, SML)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSNAG

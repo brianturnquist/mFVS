@@ -18,6 +18,7 @@ contains
     use RDSSIZ_MOD, only: RDSSIZ
     use RDSTP_MOD, only: RDSTP
     use RDSUM_MOD, only: RDSUM
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE INFECTION OF THE ROOT SYSTEMS OF

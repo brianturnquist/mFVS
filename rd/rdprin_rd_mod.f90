@@ -17,6 +17,7 @@ contains
     use RDROOT_MOD, only: RDROOT
     use RDSSIZ_MOD, only: RDSSIZ
     use RDSTP_MOD, only: RDSTP
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE NUMBER OF TREES PER ACRE THAT EACH

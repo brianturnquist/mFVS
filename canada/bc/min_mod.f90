@@ -14,6 +14,7 @@ contains
 
   subroutine MIN(ISC,AGE,FIZ,DBH,HT,SH,TD,HTRUNC,GROSIMP,TVOLIMP)
     use LOG_MOD, only: LOG
+    use DBCHK_MOD, only: DBCHK
 
     !C  -by Tim Hammond.
     !C

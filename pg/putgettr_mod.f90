@@ -40,6 +40,7 @@ contains
 
   subroutine BFWRTR (BUFFER,IPNT,ILIMIT,VARBLE,NWORD,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use PUTGETSUBS_MOD, only: BFWRIT
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     real    :: VARBLE(MAXTRE,*)
@@ -57,6 +58,7 @@ contains
 
   subroutine BFRDTR (BUFFER,IPNT,ILIMIT,VARBLE,NWORD,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use PUTGETSUBS_MOD, only: BFREAD
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     real    :: VARBLE(MAXTRE,*)

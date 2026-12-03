@@ -16,6 +16,11 @@ contains
     use PCTILE_MOD, only: PCTILE
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use SPESRT_MOD, only: SPESRT
+    use TREDEL_MOD, only: TREDEL
+    use DIST_MOD, only: DIST
+    use COMP_MOD, only: COMP
     implicit none
 
     !  THIS SUBROUTINE LOOPS THRU THE TREELIST TO DETERMINE IF

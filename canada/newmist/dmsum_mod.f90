@@ -13,6 +13,7 @@ module DMSUM_MOD
 contains
 
   subroutine DMSUM(DMTRCW, IDMSHP)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     ! **DMSUM --     DATE OF LAST REVISION:  02/23/96

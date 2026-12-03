@@ -31,6 +31,8 @@ contains
     use FMCADD_MOD, only: FMCADD
     use FMOLDC_MOD, only: FMOLDC
     use FMSVSYNC_MOD, only: FMSVSYNC
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     THIS ROUTINE IS THE 'MAIN' FIRE ROUTINE. IT LOOPS OVER

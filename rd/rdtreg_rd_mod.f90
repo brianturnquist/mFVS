@@ -26,6 +26,8 @@ contains
     use RDRDEL_MOD, only: RDRDEL
     use RDGROW_MOD, only: RDGROW
     use RDINOC_MOD, only: RDINOC
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  Purpose :

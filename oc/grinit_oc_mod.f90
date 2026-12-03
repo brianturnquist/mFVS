@@ -14,6 +14,8 @@ contains
 
   subroutine GRINIT_OC
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1
+    use DBINIT_MOD, only: DBINIT
+    use LNKINT_MOD, only: LNKINT
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES

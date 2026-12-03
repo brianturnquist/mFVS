@@ -33,6 +33,7 @@ contains
 
   subroutine BFWRSP (BUFFER,IPNT,ILIMIT,VARBLE,NCOL,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: BFWRIT
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     real    :: VARBLE(MAXSP,*)
@@ -44,6 +45,7 @@ contains
 
   subroutine BFRDSP (BUFFER,IPNT,ILIMIT,VARBLE,NCOL,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: BFREAD
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     real    :: VARBLE(MAXSP,*)
@@ -55,6 +57,7 @@ contains
 
   subroutine IFWRSP (BUFFER,IPNT,ILIMIT,VARBLE,NCOL,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: IFWRIT
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     integer :: VARBLE(MAXSP,*)
@@ -66,6 +69,7 @@ contains
 
   subroutine IFRDSP (BUFFER,IPNT,ILIMIT,VARBLE,NCOL,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: IFREAD
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     integer :: VARBLE(MAXSP,*)
@@ -77,6 +81,7 @@ contains
 
   subroutine LFWRSP (BUFFER,IPNT,ILIMIT,VARBLE,NCOL,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: LFWRIT
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     logical :: VARBLE(MAXSP,*)
@@ -88,6 +93,7 @@ contains
 
   subroutine LFRDSP (BUFFER,IPNT,ILIMIT,VARBLE,NCOL,IBEGIN)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: LFREAD
     include 'PRGPRM.f90'
     real    :: BUFFER(*)
     logical :: VARBLE(MAXSP,*)

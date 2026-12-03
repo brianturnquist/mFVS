@@ -6,6 +6,7 @@ subroutine EVTACT
   use KEYDMP_MOD, only: KEYDMP
   use ALGCMP_MOD, only: ALGCMP
   use UPCASE_MOD, only: UPCASE
+  use ERRGRO_MOD, only: ERRGRO
   implicit none
 
   !     ESTABLISHES THE LINKAGE BETWEEN AN EVENT, REFERENCED BY THE MOST

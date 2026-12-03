@@ -13,6 +13,7 @@ module DBSPPPUT_MOD
 contains
 
   subroutine DBSPPPUT (WK3, IPNT, ILIMIT)
+    use PUTGETSUBS_MOD, only: IFWRIT
     implicit none
 
     ! Common blocks
@@ -95,6 +96,7 @@ contains
 
   subroutine DBSCHPUT (CBUFF, IPNT, LNCBUF)
     use DBSCLOSE_MOD, only: DBSCLOSE
+    use PUTGETSUBS_MOD, only: CHWRIT
     implicit none
 
     !  **DBSCHPUT--DBS DATE OF LAST REVISION: 05/14/2015

@@ -19,6 +19,8 @@ contains
     use HTCALC_MOD, only: HTCALC
     use FINDAG_MOD, only: FINDAG
     use EXMIST_MOD, only: MISHGF
+    use DBCHK_MOD, only: DBCHK
+    use MULTS_MOD, only: MULTS
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT

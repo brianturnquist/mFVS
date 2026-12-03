@@ -16,6 +16,7 @@ contains
   subroutine RDMN2_RD (XFINT)
     use RDSUM_MOD, only: RDSUM
     use RDSHST_MOD, only: RDSHST
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  SETS UP INITIAL CONDITIONS FOR THE OTHER AGENTS AND ROOT DISEASE

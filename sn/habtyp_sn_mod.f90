@@ -13,6 +13,9 @@ module HABTYP_SN_MOD
 contains
 
   subroutine HABTYP_SN (KARD2,ARRAY2)
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use HBDECD_MOD, only: HBDECD
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF

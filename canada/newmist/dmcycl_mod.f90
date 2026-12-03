@@ -15,6 +15,8 @@ contains
   subroutine DMCYCL
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
     implicit none
 
     ! **DMCYCL -- NISI  Date of last revision April 7 1994

@@ -19,6 +19,9 @@ contains
     use CH4BSR_MOD, only: CH4BSR
     use CH4SRT_MOD, only: CH4SRT
     use FNDKEY_MOD, only: FNDKEY
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use OPNEW_MOD, only: OPNEW
     implicit none
 
     !  PROCESSES OPTIONS AND WRITES OPTION TABLE FOR COVER ROUTINES.

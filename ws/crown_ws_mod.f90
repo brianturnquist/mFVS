@@ -17,6 +17,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use RANN_MOD, only: RANN
     use DUBSCR_MOD, only: DUBSCR
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use SDICAL_MOD, only: SDICAL, SDICLS
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND

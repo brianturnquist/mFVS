@@ -13,6 +13,7 @@ module FORKOD_WS_MOD
 contains
 
   subroutine FORKOD_WS
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     TRANSTLATES FOREST CODE INTO A SUBSCRIPT, IFOR, AND IF

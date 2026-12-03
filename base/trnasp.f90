@@ -2,19 +2,13 @@
 !   Convert azimuths to radians   !
 !=================================!
 ! BASE $Id$
-subroutine TRNASP
+! External compatibility wrappers for TRNASP_MOD's TRNASP (MOD13c). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+
+subroutine TRNASP()
+  use TRNASP_MOD, only: TRNASP_CHECKED => TRNASP
   implicit none
-
-  !  TRNASP DECODES THE INPUT AZIMUTH VALUE GIVEN IN DEGREES AND CONVERTS
-  !  THE VALUE TO RADIANS. THE VALUE IS THEN ASSIGNED TO THE VARIABLE
-  !  ASPECT.
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'PLOT.f90'
-
-  !   CONVERT ASPECT TO RADIANS.
-
-  ASPECT = ASPECT*0.0174533
+  call TRNASP_CHECKED()
   return
 end subroutine TRNASP

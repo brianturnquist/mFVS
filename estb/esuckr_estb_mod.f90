@@ -21,6 +21,8 @@ contains
     use EXMIST_MOD, only: MISPUTZ
     use ESSPRT_MOD, only: NSPREC, ESASID, ASSPTN, ESSPRT
     use ESCPRS_MOD, only: ESCPRS
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.

@@ -19,6 +19,13 @@ contains
     use SPCTRN_MOD, only: SPCTRN
     use EXRD_MOD, only: RDATV, RDTRES
     use ESPLT1_MOD, only: ESPLT1
+    use DBCHK_MOD, only: DBCHK
+    use ERRGRO_MOD, only: ERRGRO
+    use LNKCHN_MOD, only: LNKCHN
+    use INTRSCRN_MOD, only: INTRSCRN
+    use DAMCDS_MOD, only: DAMCDS
+    use INTRDEAD_MOD, only: INTRDEAD
+    use INTRFIN_MOD, only: INTRFIN
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,

@@ -81,6 +81,7 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use PUTGETSP_MOD, only: BFWRSP
+    use PUTGETSUBS_MOD, only: LFWRIT, BFWRIT, IFWRIT
     implicit none
 
     !.... Parameter statements for numeric variable processing.
@@ -160,6 +161,7 @@ contains
 
   subroutine MSCHPUT_MISTOE (CBUFF, IPNT, LNCBUF)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PUTGETSUBS_MOD, only: CHWRIT
     implicit none
 
     !  **MSCHPUT--MS  DATE OF LAST REVISION:  07/10/15

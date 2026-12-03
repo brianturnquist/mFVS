@@ -16,6 +16,7 @@ contains
     use RDINUP_MOD, only: RDINUP
     use RDSPL2_MOD, only: RDSPL2
     use RDAREA_MOD, only: RDAREA
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

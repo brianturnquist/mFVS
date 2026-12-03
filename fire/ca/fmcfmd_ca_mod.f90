@@ -20,6 +20,8 @@ contains
     use FINDMOD_MOD, only: FINDMOD
     use FMDYN_MOD, only: FMDYN
     use FMSHRUB_MOD, only: FMSHRUB
+    use DBCHK_MOD, only: DBCHK
+    use RCDSET_MOD, only: RCDSET
     implicit none
 
     !     SINGLE-STAND VERSION

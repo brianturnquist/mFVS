@@ -17,6 +17,7 @@ contains
     use RDRANN_MOD, only: RDRANN
     use RDMREC_MOD, only: RDMREC
     use RDSUM_MOD, only: RDSUM
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  Purpose :

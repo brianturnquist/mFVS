@@ -16,6 +16,7 @@ contains
 
   subroutine MISRAN_MISTOE(IARRAY,ISIZE)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use DBCHK_MOD, only: DBCHK
 
     !  Purpose:
     !     Randomly inserts integers from 1 to ISIZE into the first ISIZE

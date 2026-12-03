@@ -16,6 +16,9 @@ contains
   subroutine CROWN_AK
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use DUBSCR_MOD, only: DUBSCR
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use SDICAL_MOD, only: SDICAL, SDICLS
     implicit none
 
     !  THIS ROUTINE IS CALLED FROM **CRATET** TO DUB

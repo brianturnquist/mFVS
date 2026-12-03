@@ -19,6 +19,10 @@ contains
     use BRATIO_MOD, only: BRATIO
     use CFTOPK_MOD, only: CFTOPK
     use CFVOL_MOD, only: CFVOL
+    use DBCHK_MOD, only: DBCHK
+    use VOLKEY_MOD, only: VOLKEY
+    use COMP_MOD, only: COMP
+    use DIST_MOD, only: DIST
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY

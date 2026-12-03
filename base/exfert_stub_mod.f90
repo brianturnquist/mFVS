@@ -18,6 +18,7 @@ module EXFERT_STUB_MOD
 contains
 
   subroutine EXFERT
+    use ERRGRO_MOD, only: ERRGRO
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR FERTILIZER CALLS

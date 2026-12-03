@@ -20,6 +20,12 @@ contains
     use ESCPRS_MOD, only: ESCPRS
     use ESUCKR_MOD, only: ESUCKR
     use ESTAB_MOD, only: ESTAB
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
+    use OPSTUS_MOD, only: OPSTUS
+    use OPADD_MOD, only: OPADD
+    use OPCSET_MOD, only: OPCSET
+    use SPESRT_MOD, only: SPESRT
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.

@@ -21,6 +21,8 @@ contains
     use FMSVTOBJ_MOD, only: FMSVTOBJ
     use FMSVOUT_MOD, only: FMSVOUT
     use FMSADD_MOD, only: FMSADD
+    use DBCHK_MOD, only: DBCHK
+    use SVMORT_MOD, only: SVMORT
     implicit none
 
     !     SINGLE-STAND VERSION

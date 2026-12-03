@@ -16,6 +16,7 @@ contains
   subroutine ESSUBH_WC (I,HHT,EMSQR,DILATE,DELAY,ELEVDUM,IHTSER,GENTIM,&
        &TRAGE)
     use SMHGDG_MOD, only: SMHGDG
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS

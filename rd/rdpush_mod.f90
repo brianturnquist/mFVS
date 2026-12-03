@@ -13,6 +13,7 @@ module RDPUSH_MOD
 contains
 
   subroutine RDPUSH
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !  PROCESSES THE PSTUMP KEYWORD.

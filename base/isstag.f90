@@ -2,47 +2,22 @@
 !   Initialize structural stage classification   !
 !================================================!
 ! BASE $Id$
-subroutine ISSTAG
+! External compatibility wrappers for ISSTAG_MOD's ISSTAG and RQSSTG (MOD13e).
+! They keep the legacy external symbols and argument types for API clients and
+! any caller not yet using the module.
+
+subroutine ISSTAG()
+  use ISSTAG_MOD, only: ISSTAG_CHECKED => ISSTAG
   implicit none
-
-  !   INITIALIZE THE STAND STRUCTURAL STAGE CLASSES CALCULATIONS.
-  !   SEE SUBROUTINE SSTAGE.
-
-  !   N.L.CROOKSTON - INT MOSCOW - JUNE 1996 AND WITH
-  !   A.R.STAGE - INT MOSCOW - JUNE 1997
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'SSTGMC.f90'
-
-  ! Variables
-  logical :: LON,LPRT
-  integer :: I,J
-
-  !     INITIALIZE THE STAND STRUCTURAL STAGE ROUTINE.
-
-  ISTRCL = 0
-  LCALC = .false.
-  LPRNT = .true.
-  SSDBH = 5.
-  SAWDBH = 25.
-  GAPPCT = 30.
-  PCTSMX = 30.
-  CCMIN = 5.
-  TPAMIN = 200.
-  IRREF = -1
-  do I = 1,33
-     do J = 1,2
-        OSTRST(I,J) = 0
-     end do
-  end do
+  call ISSTAG_CHECKED()
   return
-
-  entry RQSSTG (LON,LPRT)
-
-  !     ENTRY USED TO REQUEST STRUCTURE CLASSIFICATION WITHOUT KEYWORDS
-
-  LCALC = LON
-  LPRNT = LPRT
-
 end subroutine ISSTAG
+
+subroutine RQSSTG(LON,LPRT)
+  use ISSTAG_MOD, only: RQSSTG_CHECKED => RQSSTG
+  implicit none
+  logical :: LON
+  logical :: LPRT
+  call RQSSTG_CHECKED(LON,LPRT)
+  return
+end subroutine RQSSTG

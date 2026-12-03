@@ -17,6 +17,8 @@ contains
   subroutine CLGMULT_BASE(TREEMULT)
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     implicit none
 
     !     CLIMATE EXTENSION -- COMUTES TREE-LEVEL GROWTH MULTIPLIER

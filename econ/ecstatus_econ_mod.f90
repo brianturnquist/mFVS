@@ -17,6 +17,7 @@ module ECSTATUS_ECON_MOD
 contains
 
   subroutine ECSTATUS_ECON(ICYC, NCYC, IY, beforeCuts)
+    use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
 
     ! Author Fred Martin, WA DNR,
     ! Determines ECON and PRETEND status each cycle.

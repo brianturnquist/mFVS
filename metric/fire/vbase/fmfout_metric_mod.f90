@@ -18,6 +18,8 @@ contains
     use DBSFMMORT_MOD, only: DBSFMMORT
     use FMBURNREPORT_MOD, only: FMBURNREPORT
     use VARCFG_MOD, only: CFG_MAXSP
+    use DBCHK_MOD, only: DBCHK
+    use GENRPT_MOD, only: GETLUN
     implicit none
 
     !     SINGLE-STAND VERSION

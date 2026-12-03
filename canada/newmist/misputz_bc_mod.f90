@@ -14,6 +14,7 @@ module MISPUTZ_BC_MOD
 contains
 
   subroutine MISPUTZ_BC(ITREE,IDMR)
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  **MISPUTZ--MS  Date of last revision:  03/06/01

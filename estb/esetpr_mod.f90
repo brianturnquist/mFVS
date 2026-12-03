@@ -14,6 +14,8 @@ contains
 
   subroutine ESETPR (METH,ZMECH,ZBURN,PNONE,PMECH,PBURN,IALN,&
        &IDSDAT,KDT,IP)
+    use OPGET2_MOD, only: OPGET2
+    use OPDON2_MOD, only: OPDON2
     implicit none
 
     !     SET SITE PREPARATION FOR THE REGENERATION MODEL.

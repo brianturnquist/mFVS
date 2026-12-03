@@ -16,6 +16,7 @@ contains
   subroutine FMCFMD_LS (IYR, FMD)
     use FINDMOD_MOD, only: FINDMOD
     use FMDYN_MOD, only: FMDYN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  SINGLE-STAND VERSION

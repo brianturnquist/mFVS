@@ -2654,3 +2654,29 @@ from the equation of whichever native species has index 2.
 `'L'`, which is what NVEL now substitutes, so results cannot change; then
 FMCROWW can import NATCRS from NATCRS_MOD. Decide the species index
 separately, as a model correction with its own comparison.
+
+## 83. OPINCR declares the cycle-year array with one element and passes it as 41
+
+**Variants:** every variant (`base/opadd.f90`, OPADD_MOD's OPADD since
+MOD13b).
+
+**Location:** OPADD declares its dummy `integer :: IY(1)`, the pre-Fortran 77
+way of writing an array of unknown size. Its entry OPINCR receives the
+model's cycle-year array there (every caller passes CONTRL's `IY(MAXCY1)`)
+and calls `OPCYCL (NCYC,IY(1))`. OPCYCL (`base/opcycl.f90`) declares
+`integer :: IY(MAXCY1)`, 41 elements, and reads up to `IY(NCYC+1)`.
+
+**Status:** found 2 December 2026 when MOD13b gave OPCYCL a checked
+interface: gfortran rejects the call ("Actual argument contains too few
+elements for dummy argument 'iy' (1/41)"). Present in the pinned original
+F77 (`base/opadd.f`: `INTEGER IY(1)` and `CALL OPCYCL (NCYC,IY(1))`).
+Unfixed; OPADD_MOD's OPCYCL call stays on OPCYCL's legacy external, listed
+as deferred, which does not check it.
+
+The defect is in the declaration only. Every caller passes the whole
+41-element array, so OPCYCL reads the real cycle years, and the schedule is
+unaffected.
+
+**Suggested fix:** declare the dummy `IY(*)` (or `IY(MAXCY1)` with
+PRGPRM), which changes no value read, then let OPADD_MOD import OPCYCL.
+The suite should still match; make it a separate change.

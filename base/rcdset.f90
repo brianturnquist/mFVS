@@ -2,20 +2,15 @@
 !   Set simulator return codes   !
 !================================!
 ! BASE $Id$
-subroutine RCDSET (IC,LRETRN)
+! External compatibility wrappers for RCDSET_MOD's RCDSET (MOD13a). It keeps
+! the legacy external symbol and argument types for API clients and any caller
+! not yet using the module.
+
+subroutine RCDSET(IC,LRETRN)
+  use RCDSET_MOD, only: RCDSET_CHECKED => RCDSET
   implicit none
-
-  !     SETS THE RETURN CODE FOR THE PROGNOSIS MODEL.
-
-  ! Common blocks
-  include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-
-  ! Variables
   integer :: IC
   logical :: LRETRN
-
-  if (IC.gt.ICCODE) ICCODE = IC
-  if (.not.LRETRN) call fvsSetRtnCode (1)
+  call RCDSET_CHECKED(IC,LRETRN)
   return
 end subroutine RCDSET

@@ -20,6 +20,7 @@ contains
     use CVCBMS_MOD, only: CVCBMS
     use CVSUM_MOD, only: CVSUM
     use CVCLAS_MOD, only: CVCLAS
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !  **CVCNOP** CONTROLS THE CALLS TO THE CROWN WIDTH, CROWN SHAPE,

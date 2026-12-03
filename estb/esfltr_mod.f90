@@ -16,6 +16,7 @@ contains
     use IAPSRT_MOD, only: IAPSRT
     use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXPLT
     use VARCFG_MOD, only: CFG_MAXSP
+    use OPGET2_MOD, only: OPGET2
     implicit none
 
     !      CALLED AFTER CRATET TO COLLECT INVENTORY INFORMATION FOR

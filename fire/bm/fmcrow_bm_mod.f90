@@ -17,6 +17,7 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use FMCROWW_MOD, only: FMCROWW
     use FMCROWE_MOD, only: FMCROWE
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSDIT, FMPRUN

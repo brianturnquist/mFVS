@@ -14,6 +14,7 @@ contains
 
   subroutine FMR6HTLS (KSP,X)
     use RANN_MOD, only: RANN
+    use DBCHK_MOD, only: DBCHK
     implicit none
 
     !     CALLED FROM: FMSNAG
