@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from prepare_builds import source_entries
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -272,7 +273,7 @@ def manifest_views() -> dict[str, dict[str, str]]:
     """Each variant's selected files by upper-case basename (its include view)."""
     views = {}
     for manifest in sorted((ROOT / "bin").glob("FVS??_sourceList.txt")):
-        paths = [(manifest.parent / name).resolve().relative_to(ROOT).as_posix() for name in manifest.read_text().split()]
+        paths = [(manifest.parent / name).resolve().relative_to(ROOT).as_posix() for name in source_entries(manifest)]
         views[manifest.name[3:5]] = {Path(path).name.upper(): path for path in paths}
     return views
 

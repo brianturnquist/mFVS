@@ -47,7 +47,6 @@ contains
 
     data DBLK/'                          '/
     data none/'NONE'/
-    data LV2HTCP /.true./
 
     BEC%Region = "KAM"
     BEC%Zone = "ICH "

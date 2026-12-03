@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from prepare_builds import source_entries
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -158,7 +159,7 @@ def stage_includes(variant: str, target: Path) -> None:
     listed = {(ROOT / name).resolve() for name in (ROOT / "bin/fortran_includes.txt").read_text().split()}
     manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
     target.mkdir(parents=True)
-    for name in manifest.read_text().split():
+    for name in source_entries(manifest):
         path = (manifest.parent / name).resolve()
         if path in listed or path.suffix.lower() in (".f77", ".inc"):
             shutil.copy2(path, target / path.name)

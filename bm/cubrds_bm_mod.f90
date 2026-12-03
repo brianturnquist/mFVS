@@ -3,7 +3,7 @@
 !=========================================!
 ! BM $Id$
 ! Checked home of CUBRDS_BM (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; bm/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; bm/cubrds_bm.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_BM_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM

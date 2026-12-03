@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-UT $Id$
 ! Checked home of FMCBLK_UT (SP11 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; fire/ut/fmcblk.f90 keeps
+! this module, so the compiler checks their arguments; fire/ut/fmcblk_ut.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_UT_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_UT

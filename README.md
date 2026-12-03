@@ -83,7 +83,7 @@ make all         # all 24 variants
 make clean       # remove build directories and programs
 ```
 
-Programs are written to `bin/`. Each variant uses `bin/FVSxx_buildDir`, from the files listed in `bin/FVSxx_sourceList.txt`. Compilation reads the original source paths and stages regular copies of selected includes/headers, preserving the variant's lookup view. Objects, module files, dependency files and local completion receipts stay in the build directory. The version string is taken from git, and a build made from a working tree with uncommitted changes is marked `-dirty`.
+Programs are written to `bin/`. Every variant builds `bin/FVS_common_sources.txt` with its own `PRGPRM.f90`, selected by `bin/FVSxx_sourceList.txt`. Compilation reads the original source paths and stages regular copies of selected includes and headers in `bin/FVSxx_buildDir`. Objects, module files, dependencies and completion receipts stay in that build directory. The version string is taken from git, and a build made from a working tree with uncommitted changes is marked `-dirty`.
 
 GNU Make uses Fortran `-O2 -ffp-contract=off`, keeping debug information and
 the existing floating-point traps. For unoptimized debugging, run
@@ -149,7 +149,7 @@ Each test runs a variant on the keyword files in its `tests/FVSxx` folder. It th
 
 | Folder | Contents |
 |---|---|
-| `bin/` | Makefile and the per-variant source lists |
+| `bin/` | Build recipes, common source list and native `PRGPRM` selections |
 | `base/`, `common/`, `vbase/` | Core model shared by all variants, and the include files (common blocks) |
 | `ak/` … `ws/`, `canada/` | Variant-specific code; `canada/` holds BC and ON |
 | `metric/` | Metric-unit copies of routines for BC and ON that have not yet been merged |

@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from prepare_builds import source_entries
 
 sys.dont_write_bytecode = True
 
@@ -68,7 +69,7 @@ def main() -> None:
             # Use each consumer's actual include selection and COMMON dimensions.
             manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
             selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
-                        for name in manifest.read_text().split()}
+                        for name in source_entries(manifest)}
             for name in ("PRGPRM.f90", "CONTRL.f90", "ARRAYS.f90", "PLOT.f90", "varcfg_mod.f90"):
                 shutil.copy2(selected[name], directory / name)
             # STKVAL takes its active species count from this variant's VARCFG_MOD.

@@ -84,7 +84,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_module_moves import (DECL, END_UNIT, TYPE_DECL, code_part, dummy_types,  # noqa: E402
                                 only_names, split_top, statements, strip_names, units, wrong_literal)
 from module_inventory import implementation_tag  # noqa: E402
-from prepare_builds import copy_working_tree  # noqa: E402
+from prepare_builds import copy_working_tree, source_entries  # noqa: E402
 
 # ---------------------------------------------------------------- MOD12 + SP10
 # Last commit before MOD12 + SP10; its sources are the oracle for every batch.
@@ -1572,7 +1572,7 @@ def definitions_left(names: set[str], sources: dict) -> list[str]:
     """Top-level or ENTRY definitions of dispatched names outside their dispatchers."""
     problems = []
     for manifest in sorted((ARGS.root / "bin").glob("FVS??_sourceList.txt")):
-        for entry in manifest.read_text().split():
+        for entry in source_entries(manifest):
             path = entry[3:]
             if not path.endswith(".f90") or path.startswith(("volume/NVEL/", "dispatch/")):
                 continue

@@ -89,7 +89,9 @@ The fixed corrected source is main
 `513a51c53ab74d14cbd5bd0b5aaf257c9a5687e2` (Phase 4, re-pinned by SP19 on 19 November 2026; previously
 `d31a9ff0`), with NVEL
 `2503c0de71cb07b7d04c4d2edba38a3ff27237fc`. Both identities are pinned in
-`prepare_builds.py`. The suite also checks HEAD as the immediate pre-change
+`prepare_builds.py`. For bug 73 the suite applies the frozen
+`corrected-bug73.patch` to that source snapshot before compiling it. The
+suite also checks HEAD as the immediate pre-change
 commit; `--immediate REV` selects another committed immediate version without
 changing that fixed reference. It derives each commit's own NVEL gitlink.
 No F77 source accommodations are applied to corrected/immediate snapshots.
@@ -456,9 +458,10 @@ Since SP05 the species check runs on real variants:
 python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage MAXSP --cache-dir /private/tmp/mfvs-suite
 ```
 
-It raises only MAXSP (to 108), leaves `MAXSP_NATIVE` and so the active count
-`CFG_MAXSP` at each variant's own value, and compares every output, restart
-files included, with the unpoisoned references.
+It sets MAXSP to 108, which is also the shared storage capacity since SP14.
+It poisons the slots after `MAXSP_NATIVE`, leaves `CFG_MAXSP` at each
+variant's own count, and compares every output, including restart files,
+with the unpoisoned references.
 
 Since SP06 the tree-record and plot limits are active values too
 (`CFG_MAXTRE`, `CFG_MAXTP1`, `CFG_MAXPLT`), so the default raises all three
@@ -470,11 +473,10 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --
 
 MAXTRE goes to 6,000 and MAXPLT to 500, with `MAXTRE_NATIVE` and
 `MAXPLT_NATIVE` left native. ON's tree storage and NE's species storage are
-already the largest, so those sizes are not exercised there. ON's
-`ONRestart.stop` and `ONLimitRestart.stop` differ in 16 bytes each under
-this mode: TFALL for two of ON's four species that LS's fire initialization
-never assigns (bug 73 in [FOUND_BUGS.md](../../FOUND_BUGS.md)), a
-layout-dependent undefined read. Every other output matches.
+already the largest, so those sizes are not exercised there. Earlier ON
+poisoned builds exposed a layout-dependent snag-class read in both restart
+files. The bug 73 correction initializes those classes and is included in
+the corrected reference. [Bug 73](../../FOUND_BUGS.md#73-ons-fire-initialization-leaves-four-species-snag-classes-undefined)
 
 For SP14a, name the two establishment sizes to poison the padding in
 `ISPSPE`, `IFORCD`, `IFORST` and `OCURNF`. IE and NE exercise different

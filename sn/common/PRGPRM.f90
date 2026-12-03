@@ -10,7 +10,7 @@ integer :: MAXTRE,MAXTP1,MAXPLT,MAXSP,MAXCYC,MAXCY1,MAXSTR,MXFRCDS
 parameter (MAXTRE = 3000)
 parameter (MAXTP1 = MAXTRE+1)
 parameter (MAXPLT = 500)
-parameter (MAXSP = 90)
+parameter (MAXSP = 108)
 parameter (MAXCYC = 40)
 parameter (MAXCY1 = MAXCYC+1)
 parameter (MAXSTR = 20)
@@ -19,9 +19,8 @@ integer :: MXFRCDS_NATIVE
 parameter (MXFRCDS_NATIVE = 20)
 
 !     MAXSP_NATIVE = THE VARIANT'S OWN SPECIES COUNT (SP05). MAXSP IS THE
-!                    STORAGE SIZE; IT EQUALS MAXSP_NATIVE HERE BUT MAY BE
-!                    LARGER. LOOPS, CHECKS, RESTARTS AND THE API USE THE
-!                    ACTIVE COUNT CFG_MAXSP (VARCFG_MOD), WHICH DEFAULTS TO
+!                    COMMON STORAGE SIZE. LOOPS, CHECKS, RESTARTS AND THE
+!                    API USE CFG_MAXSP (VARCFG_MOD), WHICH DEFAULTS TO
 !                    MAXSP_NATIVE.
 integer :: MAXSP_NATIVE
 parameter (MAXSP_NATIVE = 90)

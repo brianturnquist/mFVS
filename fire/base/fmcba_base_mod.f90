@@ -6,7 +6,7 @@
 ! FMCBA_BASE, SNGCOE_BASE. Each of these variants' BINDIMPL routine binds them
 ! to the dispatcher in dispatch/fmcba_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged. NIFMHAB keeps its name:
-! callers import it from this module, and fire/base/fmcba.f90 keeps the legacy
+! callers import it from this module, and fire/base/fmcba_base.f90 keeps the legacy
 ! external procedure.
 module FMCBA_BASE_MOD
   implicit none

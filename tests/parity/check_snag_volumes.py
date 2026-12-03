@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from prepare_builds import source_entries
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +22,7 @@ def main() -> None:
         for variant in ("bc", "on"):
             manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
             selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
-                        for name in manifest.read_text().split()}
+                        for name in source_entries(manifest)}
             # MOD12 + SP10: FMSVOL imports the BRATIO, CFTOPK and CFVOL
             # dispatchers; the driver binds them (CFTOPK to the real CFTOPK_IE).
             # SP11 + MOD14: FMSVOL itself is the variant's FMSVOL_TAG in its

@@ -3,7 +3,7 @@
 !=========================================!
 ! CA $Id$
 ! Checked home of CUBRDS_CA (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; ca/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; ca/cubrds_ca.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_CA_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA

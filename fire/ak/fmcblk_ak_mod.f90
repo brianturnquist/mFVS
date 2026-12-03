@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-AK $Id$
 ! Checked home of FMCBLK_AK (SP11 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; fire/ak/fmcblk.f90 keeps
+! this module, so the compiler checks their arguments; fire/ak/fmcblk_ak.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_AK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK

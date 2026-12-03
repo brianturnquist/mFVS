@@ -33,6 +33,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from prepare_builds import source_entries
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -147,7 +148,7 @@ def check_formats() -> list[str]:
     # No quote-joined split may remain in any selected source.
     remaining = []
     for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
-        for name in manifest.read_text().split():
+        for name in source_entries(manifest):
             path = (manifest.parent / name).resolve()
             if path.suffix.lower() != ".f90":
                 continue

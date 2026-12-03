@@ -57,7 +57,7 @@ import tempfile
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prepare_builds import copy_working_tree  # noqa: E402
+from prepare_builds import copy_working_tree, source_entries  # noqa: E402
 
 # Last commit before MOD10; its sources are the oracle for every batch below.
 PRE_MOD10 = "d61b24000a043ef98345a4fbe5db7952621e3e06"
@@ -486,7 +486,7 @@ def compile_ok(directory: Path, source: str, include: Path) -> tuple[bool, str]:
 def controls(modules: dict[str, dict], tree: Path, work: Path) -> list[str]:
     views = {}
     for manifest in sorted((tree / "bin").glob("FVS??_sourceList.txt")):
-        views[manifest.name[3:5]] = manifest.read_text().split()
+        views[manifest.name[3:5]] = source_entries(manifest)
     jobs = []
     for module, info in sorted(modules.items()):
         selecting = [v for v, files in views.items() if f"../{info['module_file']}" in files]
@@ -588,7 +588,7 @@ def main() -> int:
                 tree = work / "tree"
                 copy_working_tree(ROOT, tree)
                 copy_working_tree(ROOT / "volume/NVEL", tree / "volume/NVEL")
-                views = {m.name[3:5]: m.read_text().split() for m in (tree / "bin").glob("FVS??_sourceList.txt")}
+                views = {m.name[3:5]: source_entries(m) for m in (tree / "bin").glob("FVS??_sourceList.txt")}
                 needed = set()
                 for info in selected.values():
                     selecting = [v for v, f in views.items() if f"../{info['module_file']}" in f]

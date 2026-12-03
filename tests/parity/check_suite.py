@@ -4,8 +4,9 @@ For every requested variant this builds the original F77 reference (with the
 documented R04 square rewrites and BC/ON link accommodations) and the
 working tree, runs that variant's whole `tests/FVSxx` makefile in each, and
 requires every generated file to match, restart (`.stop`) files included.
-With --reference corrected, compare against the committed corrected sources
-and the immediate pre-change commit instead, without original-defect masks.
+With --reference corrected, compare against the pinned corrected sources
+(with the frozen bug 73 source correction) and the immediate pre-change
+commit instead, without original-defect masks.
 
 Results are cached by the content of each variant's build and test inputs, so
 the reference is built once, and a variant the change does not touch is not
@@ -31,10 +32,10 @@ sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 
 from compare_outputs import UUID, compare_directories
 import poison_storage
-from prepare_builds import (CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
+from prepare_builds import (COMMON_SOURCE_LIST, CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
                             REFERENCE, REFERENCE_NVEL, ROOT, archive,
                             copy_working_tree, git, reference_accommodations,
-                            selected_inputs, sha256)
+                            selected_inputs, sha256, source_entries)
 from run_fvs import STATUS_PREFIX, crashed
 
 SOURCE_SUFFIXES = (".f90", ".f", ".f77", ".for", ".inc", ".c", ".cpp", ".h")
@@ -68,9 +69,14 @@ def static_check(baseline: str) -> list[str]:
     """Catch source-list mistakes before any compiler runs."""
     problems = []
     listed = set()
+    common_sources = (ROOT / "bin" / COMMON_SOURCE_LIST).is_file()
     for variant in variants_in(ROOT):
         manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
-        names = manifest.read_text().split()
+        if common_sources:
+            native = manifest.read_text().split()
+            if len(native) != 1 or Path(native[0]).name != "PRGPRM.f90":
+                problems.append(f"{manifest.name}: expected only its native PRGPRM.f90")
+        names = source_entries(manifest)
         for name in names:
             path = (manifest.parent / name).resolve()
             listed.add(path)
@@ -110,6 +116,11 @@ def snapshot(state: str, revision: str | None, target: Path) -> None:
     archive(ROOT / "volume/NVEL", nvel, target / "volume/NVEL", target.with_suffix(".nvel.tar"))
     if state == "original":
         reference_accommodations(target)
+    elif state == "corrected":
+        # Apply the science correction to the pre-module implementation, so
+        # SP14 is compared against an independent model with the same fix.
+        patch = Path(__file__).with_name("corrected-bug73.patch")
+        subprocess.run(["git", "apply", str(patch)], cwd=target, check=True)
 
 
 def use_working_decks(tree: Path, variants: list[str]) -> None:
@@ -377,7 +388,8 @@ def main() -> int:
     stores: dict[tuple[str, str], Path] = {}
     for state, revision in references + [("candidate", None)]:
         tree = cache / "trees" / state
-        print(f"Preparing {state}" + (f" {revision[:8]}" if revision else " (working tree)"), flush=True)
+        print(f"Preparing {state}" + (f" {revision[:8]}" if revision else " (working tree)")
+              + (" + bug 73" if state == "corrected" else ""), flush=True)
         snapshot(state, revision, tree)
         if revision is not None and args.with_new_decks:
             use_working_decks(tree, args.variants)
@@ -426,6 +438,8 @@ def main() -> int:
         failed = []
         label = (f"original F77 {revision[:8]} with R04 squares" if state == "original"
                  else f"{state} {revision[:8]}")
+        if state == "corrected":
+            label += " + bug 73"
         for variant in args.variants:
             reference, candidate = stores[state, variant], stores["candidate", variant]
             differences = compare(reference, candidate, variant, original_defects=state == "original")

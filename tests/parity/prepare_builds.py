@@ -34,6 +34,16 @@ REFERENCE_NVEL = "38548071d5aa652bb90c7f111f86b427f798a1c9"
 # Re-pinned by SP19 (19 November 2026); previously d31a9ff0 (MOD02).
 CORRECTED_REFERENCE = "513a51c53ab74d14cbd5bd0b5aaf257c9a5687e2"
 CORRECTED_REFERENCE_NVEL = "2503c0de71cb07b7d04c4d2edba38a3ff27237fc"
+COMMON_SOURCE_LIST = "FVS_common_sources.txt"
+
+
+def source_entries(manifest: Path) -> list[str]:
+    """Read the native selection followed by the common sources, in link order."""
+    entries = manifest.read_text().split()
+    common = manifest.with_name(COMMON_SOURCE_LIST)
+    if common.is_file():
+        entries.extend(common.read_text().split())
+    return entries
 
 
 def git(repo: Path, *args: str) -> str:
@@ -91,7 +101,7 @@ def reference_square_rewrites(snapshot: Path) -> list[tuple[Path, str, str]]:
                        r"(\*\*\s*)(2\.0*(?:[eE][+-]?0+)?)(?![\w.])")
     selected = sorted({(manifest.parent / name).resolve()
                        for manifest in (snapshot / "bin").glob("FVS??_sourceList.txt")
-                       for name in manifest.read_text().split()
+                       for name in source_entries(manifest)
                        if name.lower().endswith((".f", ".for", ".f90"))})
     changes = []
     for path in selected:
@@ -155,13 +165,16 @@ def selected_inputs(snapshot: Path, variant: str) -> dict[str, str]:
     """Hash manifests, include classification, and every selected input file."""
     manifest = snapshot / "bin" / f"FVS{variant}_sourceList.txt"
     paths = [manifest, snapshot / "bin/makefile"]
+    common = manifest.with_name(COMMON_SOURCE_LIST)
+    if common.is_file():
+        paths.append(common)
     # Build helpers can change selected objects and must invalidate run caches.
     paths.extend(path for path in (snapshot / "bin/fvsbuild.c", snapshot / "bin/shared_compile.py",
                                    snapshot / "bin/build_dependencies.py") if path.exists())
     includes = snapshot / "bin/fortran_includes.txt"
     if includes.exists():
         paths.append(includes)
-    selected = [(manifest.parent / name).resolve() for name in manifest.read_text().split()]
+    selected = [(manifest.parent / name).resolve() for name in source_entries(manifest)]
     paths.extend(selected)
     basenames = [p.name for p in selected]
     if len(basenames) != len(set(basenames)):

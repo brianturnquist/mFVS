@@ -9,8 +9,8 @@ pre-SP07 commit and from the working tree, and compares:
    writes every member of every COMMON block the variant's includes declare,
    in layout order, before anything else runs. The two dumps must be
    identical byte for byte; a difference is reported by COMMON block and
-   member. SP14a added padding to the establishment tables, so dump their
-   active sections in both builds.
+   member. Compare the COMMON blocks selected by the original variant, using
+   the active ranges of arrays padded in SP14a and SP14.
 2. Library load. A C driver loads the variant's shared library and, as its
    first call, asks fvsSpeciesCodeC for every species' alpha, FIA and PLANTS
    codes (initialized by BLKDAT). Both libraries must give the same codes,
@@ -39,7 +39,8 @@ sys.dont_write_bytecode = True
 
 from check_suite import make_command, snapshot, variants_in  # noqa: E402
 from module_inventory import ROOT, build_index, manifest_views, statements  # noqa: E402
-from poison_storage import native_values, variant_includes  # noqa: E402
+from poison_storage import array_shapes, native_values, variant_includes  # noqa: E402
+from prepare_builds import source_entries  # noqa: E402
 
 FROZEN = "89f36161"  # the commit before SP07
 SPECIES_DRIVER = r"""
@@ -67,22 +68,29 @@ int main(int argc, char **argv)
 def dumper_source(index: dict, view: dict[str, str], variant: str) -> str:
     """A MAIN program writing every COMMON member, with a member index."""
     extents = native_values(ROOT / view["PRGPRM.F90"])
-    forest_rows = extents["MXFRCDS"]
-    establishment = {"IFORCD": f"IFORCD(1:{forest_rows})", "IFORST": f"IFORST(1:{forest_rows})",
-                     "ISPSPE": f"ISPSPE(1:{extents['NSPSPE']})", "OCURNF": f"OCURNF(1:{forest_rows},:)"}
+    bounds = {name: str(extents[name]) for name in ("MAXSP", "MXFRCDS", "NSPSPE")}
+    # ECON's harvest arrays derive their storage limit from MAXSP.
+    bounds["MAX_HARVESTS"] = f"int(0.5 * (MAXCYC * {extents['MAXSP']} + 1))"
+    padded = re.compile(r"\b(" + "|".join(bounds) + r")\b", re.I)
     layouts = {(b["source"], b["name"]): b["members"] for b in index["common_layouts"] if b["scope"] is None}
     parts, calls = [], []
     for number, (source, prefix) in enumerate(variant_includes(index, view, variant), 1):
         blocks = [(name, members) for (src, name), members in sorted(layouts.items()) if src == source]
         if not blocks:
             continue
+        sections = {}
+        for member, _, dims in array_shapes(ROOT / source):
+            if any(padded.search(dim) for dim in dims):
+                sections[member] = [padded.sub(lambda m: bounds[m[0].upper()],
+                                               dim if ":" in dim else f"1:{dim}")
+                                    if padded.search(dim) else ":" for dim in dims]
         lines = [f"  subroutine DUMP_{number}(DMPU, IDXU)",
                  "    implicit none",
                  *(f"    include '{name}'" for name in prefix),
                  "    integer :: DMPU, IDXU, DMPPOS"]
         for block, members in blocks:
             for member in members:
-                section = establishment.get(member, member) if block == "ESCOMN" else member
+                section = f"{member}({','.join(sections[member])})" if member in sections else member
                 lines += ["    inquire(unit=DMPU, pos=DMPPOS)",
                           f"    write(IDXU, '(A,1X,A,1X,A,1X,I0)') '{Path(source).name}', '{block}', '{member}', DMPPOS",
                           f"    write(DMPU) {section}"]
@@ -172,18 +180,21 @@ def main() -> int:
         snapshot("candidate", None, trees["new"])
         snapshot("candidate", None, trees["planted"])
         # Planted control: one value of IE's BLKDAT changed in a third tree.
-        blkdat = trees["planted"] / "ie/blkdat.f90"
+        blkdat = trees["planted"] / "ie/blkdat_ie.f90"
         text, count = re.subn(r"(XMIN\(1:MAXSP_TABLE\) = \[real :: )1\.0", r"\g<1>1.5",
                               blkdat.read_text(encoding="latin1"), count=1)
         if count != 1:
-            raise RuntimeError("planted control: XMIN assignment not found in ie/blkdat.f90")
+            raise RuntimeError(f"planted control: XMIN assignment not found in {blkdat.name}")
         blkdat.write_text(text, encoding="latin1")
         driver = work / "species_codes"
         (work / "species_codes.c").write_text(SPECIES_DRIVER)
         subprocess.run(["gcc", "-o", str(driver), str(work / "species_codes.c")], check=True)
 
         def one(variant: str) -> list[str]:
-            source = dumper_source(index, views[variant], variant)
+            manifest = trees["old"] / "bin" / f"FVS{variant}_sourceList.txt"
+            old_names = {Path(entry).name.upper() for entry in source_entries(manifest)}
+            view = {name: path for name, path in views[variant].items() if name in old_names}
+            source = dumper_source(index, view, variant)
             found = []
             states = ("old", "new", "planted") if variant == "ie" else ("old", "new")
             dumps, codes = {}, {}

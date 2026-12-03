@@ -6,7 +6,7 @@
 ! SNGCOE_CI. The CI BINDIMPL routine binds them to the dispatcher in
 ! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged. CIPVG and CIS9B keep their names:
-! callers import them from this module, and fire/ci/fmcba.f90 keeps the legacy
+! callers import them from this module, and fire/ci/fmcba_ci.f90 keeps the legacy
 ! external procedures.
 module FMCBA_CI_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI

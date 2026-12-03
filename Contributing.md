@@ -62,12 +62,12 @@ Run comparisons in temporary directories and discard generated outputs and build
 
 ## How the build works
 
-Each variant is built from the files listed in `bin/FVSxx_sourceList.txt`. Make
-compiles original source paths and stages selected includes/headers as regular
-files in `bin/FVSxx_buildDir`. This has a few consequences:
+Each variant uses `bin/FVS_common_sources.txt` and the `PRGPRM.f90` named
+by its `bin/FVSxx_sourceList.txt`. Make compiles original source paths and
+stages selected includes and headers in `bin/FVSxx_buildDir`.
 
-- **Unique file names.** Every source file's name must be unique across the whole repository, or one file will silently replace another in the build directory.
-- **New files.** A new source file must be added to the source list of every variant that uses it. A new include file must also be listed in `bin/fortran_includes.txt`.
+- Every file selected for a build needs a unique basename in that build. The build helper rejects duplicates.
+- Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.
 - **Build helper.** `bin/fvsbuild.c` prepares dependencies (`prepare`) and
   reuses audited compilations (`compile`). Make and CMake compile it with the C
   compiler they already require. It must keep running nothing but the

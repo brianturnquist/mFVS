@@ -8,8 +8,8 @@
   RDBLK1, ESBLKD) into ordinary routines. BLOCK DATA values were in place as
   soon as an FVS program or library was loaded, before any entry point ran,
   and any exported routine may be the first one a caller uses. This
-  constructor therefore calls the variant's BLKINIT (bound to the name
-  fvsBlockDataInit, in the variant's blkdat.f90) at that same moment, once
+  constructor calls the shared fvsBlockDataInit entry in blkinit_fvs.f90.
+  The entry runs the initializer for this build's native default once
   per process. Nothing calls it again per stand.
 
   The constructor is in the same program or library as the Fortran routines

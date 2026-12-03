@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-IE, KT, BC $Id$
 ! Checked home of FMCBLK_BASE (SP11 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; fire/base/fmcblk.f90
+! this module, so the compiler checks their arguments; fire/base/fmcblk_base.f90
 ! keeps the legacy external procedure.
 module FMCBLK_BASE_MOD
   implicit none

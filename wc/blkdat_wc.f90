@@ -1,10 +1,10 @@
 !================================================!
 !   Initialize model coefficients and defaults   !
 !================================================!
-! OP $Id$
-subroutine BLKDAT_OP
-  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_OP, &
-       &NSPSPE_TABLE => NSPSPE_OP, MXFRCDS_TABLE => MXFRCDS_OP
+! WC $Id$
+subroutine BLKDAT_WC
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC, &
+       &NSPSPE_TABLE => NSPSPE_WC, MXFRCDS_TABLE => MXFRCDS_WC
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -31,10 +31,11 @@ subroutine BLKDAT_OP
   HCOR2 = 1.
   RCOR2 = 1.0
   BKRAT = 0.
+
   TREFMT = '(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
        &2I1,F3.0)'
 
-  YR = 5.0
+  YR = 10.0
   IRECNT = 0
   ICCODE = 0
 
@@ -69,16 +70,16 @@ subroutine BLKDAT_OP
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  !     SPECIES LIST FOR OP VARIANT
+  !     SPECIES LIST FOR WEST CASCADES VARIANT
 
   !     1 = PACIFIC SILVER FIR (SF)      ABIES AMABILIS
   !     2 = WHITE FIR (WF)               ABIES CONCOLOR
   !     3 = GRAND FIR (GF)               ABIES GRANDIS
   !     4 = SUBALPINE FIR (AF)           ABIES LASIOCARPA
   !     5 = CALIFORNIA RED FIR (RF)      ABIES MAGNIFICA
-  !     6 = SITKA SPRUCE (SS)            PICEA SITCHENSIS
+  !     6 =
   !     7 = NOBLE FIR (NF)               ABIES PROCERA
-  !     8 = ALASKA CEDAR (YC)/           CALLITROPSIS NOOTKATENSIS
+  !     8 = ALASKA CEDAR (YC)            CALLITROPSIS NOOTKATENSIS
   !     9 = INCENSE CEDAR (IC)           LIBOCEDRUS DECURRENS
   !    10 = ENGELMANN SPRUCE (ES)        PICEA ENGELMANNII
   !    11 = LODGEPOLE PINE (LP)          PINUS CONTORTA
@@ -93,12 +94,13 @@ subroutine BLKDAT_OP
   !    20 = MOUNTAIN HEMLOCK (MH)        TSUGA MERTENSIANA
   !    21 = BIGLEAF MAPLE (BM)           ACER MACROPHYLLUM
   !    22 = RED ALDER (RA)               ALNUS RUBRA
-  !    23 = PACIFIC MADRONE (MA)         ARBUTUS MENZIESII
-  !    24 = TANOAK (TO)                  LITHOCARPUS DENSIFLORUS
-  !    25 = GIANT CHINKAPIN (GC)         CHRYSOLEPIS CHRYSOPHYLLA
+  !    23 = WHITE ALDER (WA)             ALNUS RHOMBIFOLIA
+  !    24 = PAPER BIRCH (PB)             BETULA PAPYRIFERA
+  !    25 = GIANT CHINQUAPIN (GC)        CHRYSOLEPIS CHRYSOPHYLLA
   !                                      var. CHRYSOPHYLLA
   !    26 = QUAKING ASPEN (AS)           POPULUS TREMULOIDES
-  !    27 = BLACK COTTONWOOD (CW)        POPULUS TRICHOCARPA
+  !    27 = BLACK COTTONWOOD (CW)        POPULUS POPULUS BALSAMIFERA ssp.
+  !                                      TRICHOCARPA
   !    28 = OREGON WHITE OAK (WO)        QUERCUS GARRYANA
   !    29 = WESTERN JUNIPER (WJ)         JUNIPERUS OCCIDENTALIS
   !    30 = SUBALPINE LARCH (LL)         LARIX LYALLII
@@ -109,30 +111,30 @@ subroutine BLKDAT_OP
   !    35 = HAWTHORN (HT)                CRATAEGUS
   !    36 = BITTER CHERRY (CH)           PRUNUS EMARGINATA
   !    37 = WILLOW (WI)                  SALIX
-  !    38 = ---
+  !    38 =
   !    39 = OTHER (OT)
 
   JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'SF ',   'WF ',   'GF ',   'AF ',   'RF ',   'SS ',   'NF ',&
+       &'SF ',   'WF ',   'GF ',   'AF ',   'RF ',   '   ',   'NF ',&
        &'YC ',   'IC ',   'ES ',   'LP ',   'JP ',   'SP ',   'WP ',&
        &'PP ',   'DF ',   'RW ',   'RC ',   'WH ',   'MH ',   'BM ',&
-       &'RA ',   'MA ',   'TO ',   'GC ',   'AS ',   'CW ',   'WO ',&
+       &'RA ',   'WA ',   'PB ',   'GC ',   'AS ',   'CW ',   'WO ',&
        &'WJ ',   'LL ',   'WB ',   'KP ',   'PY ',   'DG ',   'HT ',&
        &'CH ',   'WI ',   '   ',   'OT ']
 
   FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'011',   '015',   '017',   '019',   '020',   '098',   '022',&
+       &'011',   '015',   '017',   '019',   '020',   '   ',   '022',&
        &'042',   '081',   '093',   '108',   '116',   '117',   '119',&
        &'122',   '202',   '211',   '242',   '263',   '264',   '312',&
-       &'351',   '361',   '631',   '431',   '746',   '747',   '815',&
+       &'351',   '352',   '375',   '431',   '746',   '747',   '815',&
        &'064',   '072',   '101',   '103',   '231',   '492',   '500',&
        &'768',   '920',   '   ',   '999']
 
   PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'ABAM  ','ABCO  ','ABGR  ','ABLA  ','ABMA  ','PISI  ','ABPR  ',&
+       &'ABAM  ','ABCO  ','ABGR  ','ABLA  ','ABMA  ','      ','ABPR  ',&
        &'CANO9 ','CADE27','PIEN  ','PICO  ','PIJE  ','PILA  ','PIMO3 ',&
        &'PIPO  ','PSME  ','SESE3 ','THPL  ','TSHE  ','TSME  ','ACMA3 ',&
-       &'ALRU2 ','ARME  ','LIDE3 ','CHCHC4','POTR5 ','POBAT ','QUGA4 ',&
+       &'ALRU2 ','ALRH2 ','BEPA  ','CHCHC4','POTR5 ','POBAT ','QUGA4 ',&
        &'JUOC  ','LALY  ','PIAL  ','PIAT  ','TABR2 ','CONU4 ','CRATA ',&
        &'PREM  ','SALIX ','      ','2TREE ']
 
@@ -140,17 +142,17 @@ subroutine BLKDAT_OP
        &470,510,520,530,540,550,570,610,620,640,&
        &660,670,680,690,710,720,730,830,850,999,spread(0,1,92)]
 
-  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'SF1','WF1','GF1','AF1','RF1','SS1','NF1','YC1',&
+  NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'SF1','WF1','GF1','AF1','RF1','__1','NF1','YC1',&
        &'IC1','ES1','LP1','JP1','SP1','WP1','PP1','DF1','RW1','RC1',&
-       &'WH1','MH1','BM1','RA1','MA1','TO1','GC1','AS1','CW1','WO1','WJ1',&
+       &'WH1','MH1','BM1','RA1','WA1','PB1','GC1','AS1','CW1','WO1','WJ1',&
        &'LL1','WB1','KP1','PY1','DG1','HT1','CH1','WI1','__1','OT1',&
-       &'SF2','WF2','GF2','AF2','RF2','SS2','NF2','YC2',&
+       &'SF2','WF2','GF2','AF2','RF2','__2','NF2','YC2',&
        &'IC2','ES2','LP2','JP2','SP2','WP2','PP2','DF2','RW2','RC2',&
-       &'WH2','MH2','BM2','RA2','MA2','TO2','GC2','AS2','CW2','WO2','WJ2',&
+       &'WH2','MH2','BM2','RA2','WA2','PB2','GC2','AS2','CW2','WO2','WJ2',&
        &'LL2','WB2','KP2','PY2','DG2','HT2','CH2','WI2','__2','OT2',&
-       &'SF3','WF3','GF3','AF3','RF3','SS3','NF3','YC3',&
+       &'SF3','WF3','GF3','AF3','RF3','__3','NF3','YC3',&
        &'IC3','ES3','LP3','JP3','SP3','WP3','PP3','DF3','RW3','RC3',&
-       &'WH3','MH3','BM3','RA3','MA3','TO3','GC3','AS3','CW3','WO3','WJ3',&
+       &'WH3','MH3','BM3','RA3','WA3','PB3','GC3','AS3','CW3','WO3','WJ3',&
        &'LL3','WB3','KP3','PY3','DG3','HT3','CH3','WI3','__3','OT3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   ! COMMON STATEMENT FOR COEFFS VARIABLES
@@ -159,29 +161,26 @@ subroutine BLKDAT_OP
   !   AND LARGER.
 
   HT1(1:MAXSP_TABLE) = [real :: &
-       &5.487, spread(5.308,1,2), spread(5.313,1,2), 5.517, 5.327, 5.143, spread(5.188,1,2), 4.865,&
-       &5.333, spread(5.382,1,2), 5.333, 5.563, 5.3401, 5.233, 5.355, 5.081,&
-       &4.700, 4.875, spread(5.152,1,7), spread(5.188,1,4), spread(5.152,1,6)]
+       &5.288, spread(5.308,1,2), spread(5.313,1,3), 5.327, 5.143, spread(5.188,1,2), 4.865, 5.333,&
+       &spread(5.382,1,2), 5.333, 5.288, 5.3401, 5.271, 5.298, 5.081, 4.700,&
+       &4.886, spread(5.152,1,7), spread(5.188,1,4), spread(5.152,1,6)]
 
   HT2(1:MAXSP_TABLE) = [real :: &
-       &-16.701, spread(-13.624,1,2), spread(-15.321,1,2), -17.944, -15.450, -13.497,&
-       &spread(-13.801,1,2), -9.305, -17.762, spread(-15.866,1,2), -17.762, -16.475,&
-       &-15.9354, -14.737, -13.878, -13.430, -6.326, -8.639,&
-       &spread(-13.576,1,7), spread(-13.801,1,4), spread(-13.576,1,6)]
+       &-14.147, spread(-13.624,1,2), spread(-15.321,1,3), -15.450, -13.497, spread(-13.801,1,2),&
+       &-9.305, -17.762, spread(-15.866,1,2), -17.762, -14.147, -15.9354, -14.996,&
+       &-13.240, -13.430, -6.326, -8.792, spread(-13.576,1,7), spread(-13.801,1,4),&
+       &spread(-13.576,1,6)]
 
-  !  SIGMAR VALUES FOR SF,SS,DF,RC,WH,RA MULTIPLIED BY .75
-  !  TO CORRECT FOR BIAS IN THE FITTING PROCEDURE.
-  !  **REFIT CHANGES SPCS SS,DF,RC,WH (1,6,16,18,19) DMD 060396
+  !  SIGMAR VALUES FOR
   !  **REFIT OF WO(28) by GOULD&HARRINGTON ESM 041910
 
   SIGMAR(1:MAXSP_TABLE) = [real :: &
-       &0.3428, spread(0.4390,1,2), 0.3960, 0.3102, 0.3769, 0.4275,&
-       &0.3931, spread(0.4842,1,2), 0.3690, 0.3222, spread(0.5494,1,2), 0.3222,&
-       &0.2679, 0.6178, 0.3625, 0.3402, 0.3751, 0.5107,&
-       &0.3328, spread(0.5357,1,5), 0.236, 0.5357, spread(0.4842,1,4), spread(0.5357,1,6)]
+       &0.5450, spread(0.4390,1,2), 0.3960, spread(0.3102,1,2), 0.4275, 0.3931,&
+       &spread(0.4842,1,2), 0.3690, 0.3222, spread(0.5494,1,2), 0.3222, 0.4456,&
+       &0.6178, 0.4442, 0.4104, 0.3751, 0.5107, 0.7487,&
+       &spread(0.5357,1,5), 0.236, 0.5357, spread(0.4842,1,4), spread(0.5357,1,6)]
 
-  ! DATA STATEMENTS FOR VARIABLES IN VARCOM COMMON BLOCK.
-
+  !   DATA STATEMENTS FOR VARIABLES IN VARCOM COMMON BLOCK.
   !   HTT1 IS USED TO STORE THE HEIGHT DUBBING COEFFICIENTS FOR TREES
   !   LESS THAN 5.0" DBH.
 
@@ -231,7 +230,7 @@ subroutine BLKDAT_OP
   KOLIST = 27
   FSTOPEN = .false.
 
-end subroutine BLKDAT_OP
+end subroutine BLKDAT_WC
 
 
 !     SP07: RUN THIS VARIANT'S FORMER BLOCK DATA INITIALIZERS ONCE PER PROCESS.
@@ -240,33 +239,35 @@ end subroutine BLKDAT_OP
 !     EFFECT. NOTHING RESETS THEM PER STAND: SOME ARE CHANGED DURING A RUN
 !     AND KEEP THEIR NEW VALUES, AS BEFORE.
 !
-!     EACH VARIANT DEFINES BLKINIT IN ITS OWN BLKDAT FILE WHILE THE 24
-!     PROGRAMS ARE BUILT SEPARATELY. THE INITIALIZERS WRITE DISJOINT
-!     STORAGE, AS THE BLOCK DATA UNITS DID, SO THEIR ORDER DOES NOT MATTER.
+!     EACH VARIANT KEEPS ITS OWN INITIALIZER. THE COMMON BLKINIT
+!     CALLS ONLY THE INITIALIZER FOR THE SELECTED NATIVE DEFAULT.
+!     THE FORMER BLOCK DATA ROUTINES KEEP THEIR NATIVE CALL ORDER.
 !
-!     BINDIMPL_OP RUNS FIRST: IT BINDS THE VARIANT'S EQUATION AND FIRE
+!     BINDIMPL_WC RUNS FIRST: IT BINDS THE VARIANT'S EQUATION AND FIRE
 !     IMPLEMENTATIONS TO THEIR DISPATCHERS (MOD12 + SP10, SP11 + MOD14).
 
-subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
-  use BINDIMPL_OP_MOD, only: BINDIMPL_OP
+subroutine BLKINIT_WC()
+  use BINDIMPL_WC_MOD, only: BINDIMPL_WC
   use CUBRDS_WC_MOD, only: CUBRDS_WC
-  use FMCBLK_OP_MOD, only: FMCBLK_OP
+  use FMCBLK_WC_MOD, only: FMCBLK_WC
+  use RDBLK1WC_MOD, only: RDBLK1_WC
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
   implicit none
 
   ! Check the native initializer without changing its external linkage.
   interface
-    subroutine BLKDAT_OP()
-    end subroutine BLKDAT_OP
+    subroutine BLKDAT_WC()
+    end subroutine BLKDAT_WC
   end interface
 
   logical, save :: LDONE = .false.
 
   if (LDONE) return
   LDONE = .true.
-  call BINDIMPL_OP
-  call BLKDAT_OP
+  call BINDIMPL_WC
+  call BLKDAT_WC
   call CUBRDS_WC
-  call FMCBLK_OP
+  call FMCBLK_WC
+  call RDBLK1_WC
   call ESBLKD_STRP
-end subroutine BLKINIT
+end subroutine BLKINIT_WC

@@ -3,9 +3,9 @@ ak/common/PRGPRM.f90
 bm/common/PRGPRM.f90
 ca/common/PRGPRM.f90
 canada/bc/BCPLOT.f90
-canada/bc/PRGPRM.f90
+canada/bc/common/PRGPRM.f90
 canada/newmist/DMCOM.f90
-canada/on/PRGPRM.f90
+canada/on/common/PRGPRM.f90
 ci/common/PRGPRM.f90
 common/ARRAYS.f90
 common/CALCOM.f90

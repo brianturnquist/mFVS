@@ -1398,6 +1398,7 @@ static int prepare(const char *root, const char *manifest_arg, int native)
   static const char *const scanned_suffixes[] = {".f90", ".f", ".for", ".c", ".cpp", ".h", ".inc", NULL};
   Prepare ctx;
   char *manifest = resolve(manifest_arg), *manifest_dir = dir_name(manifest), *text, *headers_file;
+  char *common_manifest = join(manifest_dir, "FVS_common_sources.txt");
   char *makefile_path, *tool_source, *cache, settings_key[65], helper_tool[65], helper_rules[65];
   List paths = {0}, headers = {0}, names = {0}, scan_old = {0};
   Unit *units;
@@ -1415,6 +1416,14 @@ static int prepare(const char *root, const char *manifest_arg, int native)
   if (!text) die("cannot read %s", manifest);
   split_words(text, &names);
   free(text);
+  /* The common paths follow the variant's PRGPRM in the same directory. */
+  if (is_file(common_manifest)) {
+    text = read_file(common_manifest, &n);
+    if (!text) die("cannot read %s", common_manifest);
+    split_words(text, &names);
+    free(text);
+  }
+  free(common_manifest);
   for (i = 0; i < names.n; i++) {
     char *joined = join(manifest_dir, names.v[i]);
     list_own(&paths, resolve(joined));

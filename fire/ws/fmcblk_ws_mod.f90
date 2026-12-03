@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-WS $Id$
 ! Checked home of FMCBLK_WS (SP11 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; fire/ws/fmcblk.f90 keeps
+! this module, so the compiler checks their arguments; fire/ws/fmcblk_ws.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_WS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS

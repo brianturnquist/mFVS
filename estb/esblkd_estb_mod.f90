@@ -3,7 +3,7 @@
 !===================!
 ! ESTB $Id$
 ! Checked home of ESBLKD_ESTB (SP09 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; estb/esblkd.f90 keeps
+! this module, so the compiler checks their arguments; estb/esblkd_estb.f90 keeps
 ! the legacy external procedure.
 module ESBLKD_ESTB_MOD
   implicit none

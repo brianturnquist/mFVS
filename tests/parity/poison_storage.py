@@ -75,10 +75,21 @@ def raise_storage(prgprm: Path, storage: dict[str, int]) -> None:
 def array_shapes(include: Path) -> list[tuple[str, str, list[str]]]:
     """(name, declared type, dimension texts) for every COMMON array in an include."""
     members, declared = [], {}
+    dimensions = {}
     for _, code in statements(str(include)):
         declared.update(declarations(code))
-        for _, names in common_blocks(code):
+        blocks = common_blocks(code)
+        for _, names in blocks:
             members.extend(names)
+        if blocks:
+            fields = re.sub(r"/\s*\w*\s*/", ",", code[6:])
+        elif re.match(r"dimension\b", code, re.I):
+            fields = code[9:].strip().removeprefix("::")
+        else:
+            continue
+        for field in split_fields(fields):
+            if match := re.fullmatch(r"(\w+)\s*\((.*)\)", field):
+                dimensions[match[1].upper()] = split_fields(match[2])
     shapes = []
     for name in members:
         declaration = declared.get(name)
@@ -90,6 +101,8 @@ def array_shapes(include: Path) -> list[tuple[str, str, list[str]]]:
         attribute = re.search(r"dimension\s*\(([^)]*)\)", head, re.I)
         if dims or attribute:
             shapes.append((name, head.strip().lower(), split_fields((dims or attribute)[1])))
+        elif name in dimensions:
+            shapes.append((name, head.strip().lower(), dimensions[name]))
     return shapes
 
 

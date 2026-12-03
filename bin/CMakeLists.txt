@@ -42,7 +42,15 @@ foreach (sourceList ${tobuild})
     string(REPLACE "_sourceList.txt" "" prgName ${slfn})
 
     # Read and adjust source paths
-    file(STRINGS ${sourceList} sourceListStrings NEWLINE_CONSUME)
+    # Read the common sources after the variant's PRGPRM.
+    set(commonSources "${CMAKE_CURRENT_SOURCE_DIR}/FVS_common_sources.txt")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${sourceList}")
+    file(READ "${sourceList}" sourceListStrings)
+    if(EXISTS "${commonSources}")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${commonSources}")
+        file(READ "${commonSources}" commonSourceStrings)
+        string(APPEND sourceListStrings "\n${commonSourceStrings}")
+    endif()
     string(REPLACE "../" "../../" newsourceList "${sourceListStrings}")
 
     # Extract the sub-project CMakeLists logic (text after the tag)

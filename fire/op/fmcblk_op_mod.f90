@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-OP $Id$
 ! Checked home of FMCBLK_OP (SP11 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; fire/op/fmcblk.f90 keeps
+! this module, so the compiler checks their arguments; fire/op/fmcblk_op.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_OP_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_OP

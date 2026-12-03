@@ -3,7 +3,7 @@
 !===================!
 ! STRP $Id$
 ! Checked home of ESBLKD_STRP (SP09 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; strp/esblkd.f90 keeps
+! this module, so the compiler checks their arguments; strp/esblkd_strp.f90 keeps
 ! the legacy external procedure.
 module ESBLKD_STRP_MOD
   implicit none

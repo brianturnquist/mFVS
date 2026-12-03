@@ -3,7 +3,7 @@
 !=========================================!
 ! IE $Id$
 ! Checked home of CUBRDS_IE (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; ie/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; ie/cubrds_ie.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_IE_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE

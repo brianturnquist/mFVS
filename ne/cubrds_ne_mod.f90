@@ -3,7 +3,7 @@
 !=========================================!
 ! NE $Id$
 ! Checked home of CUBRDS_NE (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; ne/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; ne/cubrds_ne.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_NE_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NE

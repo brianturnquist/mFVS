@@ -169,13 +169,16 @@ contains
     !  SPECIES NOT LISTED WERE CLASSED AS 4 IF NOT IN
     !  WOOD HANDBOOK
 
+    !  ON GIVES PLANTATIONS SEPARATE GROWTH INDICES. USE THE SAME FIRE
+    !  COEFFICIENTS AS THEIR NATURAL SPECIES (ON SITSET: 69/1, 70/5,
+    !  71/6, 72/9). LS USES ONLY THE FIRST 68 INDICES.
     do I = 1,CFG_MAXSP
 
        select case (I)
 
           !  JACK PINE
 
-       case (1)
+       case (1,69)
           V2T(I) = 24.9
           TFALLCLS(I) = 4
           LEAFLF(I) = 2.0
@@ -211,7 +214,7 @@ contains
 
           !  EASTERN WHITE PINE
 
-       case (5)
+       case (5,70)
           V2T(I) = 21.2
           TFALLCLS(I) = 4
           LEAFLF(I) = 2.0
@@ -220,7 +223,7 @@ contains
 
           !  WHITE SPRUCE
 
-       case (6)
+       case (6,71)
           V2T(I) = 23.1
           TFALLCLS(I) = 4
           LEAFLF(I) = 8.0
@@ -247,7 +250,7 @@ contains
 
           !  BLACK SPRUCE
 
-       case (9)
+       case (9,72)
           V2T(I) = 23.7
           TFALLCLS(I) = 4
           LEAFLF(I) = 8.0
@@ -788,7 +791,7 @@ contains
        end select
 
        select case (I)
-       case (1:14)
+       case (1:14,69:72)
           LSW(I) = .true.
        case default
           LSW(I) = .false.

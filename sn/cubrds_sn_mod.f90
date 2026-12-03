@@ -3,7 +3,7 @@
 !=========================================!
 ! SN $Id$
 ! Checked home of CUBRDS_SN (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; sn/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; sn/cubrds_sn.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_SN_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SN

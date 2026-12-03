@@ -2334,9 +2334,8 @@ in `fire/ls/fmvinit_ls_mod.f90`, which ON's binder binds to FMVINIT.
 
 **Status:** found 29 November 2026 during SP06, when ON's `ONRestart.stop`
 differed in 16 bytes under poisoned storage (all three sizes raised).
-Present in the pinned original F77 reference. Unfixed: SP11 + MOD14 moved
-the routine without changing it (plan rule 4), so the fix remains a
-separate change.
+Present in the pinned original F77 reference. Fixed on 3 December 2026
+before the SP14 common-source checkpoint.
 
 ON has 72 species, and its first 68 follow LS's order, but the routine's
 `select case (I)` stops at case 68. For ON's species 69–72 (`JP`, `WP`,
@@ -2360,9 +2359,23 @@ changed `TFALL` values were the same as in the poisoned-storage run.
 The ON build with only the new establishment-table capacities matched
 the pre-SP14a reference.
 
-**Suggested fix:** give species 69–72 explicit cases, presumably those of
-their counterparts among the first 68, which is a science choice; then rerun
-ON's fire, snag and restart decks.
+**Fix:** ON's `SITSET` explicitly pairs each plantation index with its
+natural species. Share the fire coefficients for those pairs, including
+their softwood classification (`LSW`).
+
+| ON plantation index | Natural counterpart |
+|---|---|
+| 69 `JP`, jack pine | 1 `PJ` |
+| 70 `WP`, eastern white pine | 5 `PW` |
+| 71 `SP`, white spruce | 6 `SW` |
+| 72 `BP`, black spruce | 9 `SB` |
+
+The native correction matched all nine LS outputs and 39 of 41 ON outputs
+against pre-fix `4ce21c56` and `513a51c5`. The two ON restart files kept
+their lengths and each changed 126 normalized bytes in the four species'
+fire state. The focused `on-fire-classes` case checks the initialized values
+after seeding all four slots with different values. It passes with the fix
+and fails on the old initializer.
 
 ## 74. The ALSOTRY keyword reads an echo flag that EVALSO does not receive
 

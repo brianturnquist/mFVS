@@ -1,10 +1,10 @@
 !================================================!
 !   Initialize model coefficients and defaults   !
 !================================================!
-! PN $Id$
-subroutine BLKDAT_PN
-  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_PN, &
-       &NSPSPE_TABLE => NSPSPE_PN, MXFRCDS_TABLE => MXFRCDS_PN
+! OP $Id$
+subroutine BLKDAT_OP
+  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_OP, &
+       &NSPSPE_TABLE => NSPSPE_OP, MXFRCDS_TABLE => MXFRCDS_OP
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -34,7 +34,7 @@ subroutine BLKDAT_PN
   TREFMT = '(I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,&
        &2I1,F3.0)'
 
-  YR = 10.0
+  YR = 5.0
   IRECNT = 0
   ICCODE = 0
 
@@ -69,7 +69,7 @@ subroutine BLKDAT_PN
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  !     SPECIES LIST FOR PACIFIC COAST VARIANT
+  !     SPECIES LIST FOR OP VARIANT
 
   !     1 = PACIFIC SILVER FIR (SF)      ABIES AMABILIS
   !     2 = WHITE FIR (WF)               ABIES CONCOLOR
@@ -78,7 +78,7 @@ subroutine BLKDAT_PN
   !     5 = CALIFORNIA RED FIR (RF)      ABIES MAGNIFICA
   !     6 = SITKA SPRUCE (SS)            PICEA SITCHENSIS
   !     7 = NOBLE FIR (NF)               ABIES PROCERA
-  !     8 = ALASKA CEDAR (YC)            CALLITROPSIS NOOTKATENSIS
+  !     8 = ALASKA CEDAR (YC)/           CALLITROPSIS NOOTKATENSIS
   !     9 = INCENSE CEDAR (IC)           LIBOCEDRUS DECURRENS
   !    10 = ENGELMANN SPRUCE (ES)        PICEA ENGELMANNII
   !    11 = LODGEPOLE PINE (LP)          PINUS CONTORTA
@@ -93,10 +93,10 @@ subroutine BLKDAT_PN
   !    20 = MOUNTAIN HEMLOCK (MH)        TSUGA MERTENSIANA
   !    21 = BIGLEAF MAPLE (BM)           ACER MACROPHYLLUM
   !    22 = RED ALDER (RA)               ALNUS RUBRA
-  !    23 = WHITE ALDER (WA)             ALNUS RHOMBIFOLIA
-  !    24 = PAPER BIRCH (PB)             BETULA PAPYRIFERA
-  !    25 = GIANT CHINQUAPIN (GC)        CHRYSOLEPIS CHRYSOPHYLLA
-  !                                      var.  CHRYSOPHYLLA
+  !    23 = PACIFIC MADRONE (MA)         ARBUTUS MENZIESII
+  !    24 = TANOAK (TO)                  LITHOCARPUS DENSIFLORUS
+  !    25 = GIANT CHINKAPIN (GC)         CHRYSOLEPIS CHRYSOPHYLLA
+  !                                      var. CHRYSOPHYLLA
   !    26 = QUAKING ASPEN (AS)           POPULUS TREMULOIDES
   !    27 = BLACK COTTONWOOD (CW)        POPULUS TRICHOCARPA
   !    28 = OREGON WHITE OAK (WO)        QUERCUS GARRYANA
@@ -116,7 +116,7 @@ subroutine BLKDAT_PN
        &'SF ',   'WF ',   'GF ',   'AF ',   'RF ',   'SS ',   'NF ',&
        &'YC ',   'IC ',   'ES ',   'LP ',   'JP ',   'SP ',   'WP ',&
        &'PP ',   'DF ',   'RW ',   'RC ',   'WH ',   'MH ',   'BM ',&
-       &'RA ',   'WA ',   'PB ',   'GC ',   'AS ',   'CW ',   'WO ',&
+       &'RA ',   'MA ',   'TO ',   'GC ',   'AS ',   'CW ',   'WO ',&
        &'WJ ',   'LL ',   'WB ',   'KP ',   'PY ',   'DG ',   'HT ',&
        &'CH ',   'WI ',   '   ',   'OT ']
 
@@ -124,7 +124,7 @@ subroutine BLKDAT_PN
        &'011',   '015',   '017',   '019',   '020',   '098',   '022',&
        &'042',   '081',   '093',   '108',   '116',   '117',   '119',&
        &'122',   '202',   '211',   '242',   '263',   '264',   '312',&
-       &'351',   '352',   '375',   '431',   '746',   '747',   '815',&
+       &'351',   '361',   '631',   '431',   '746',   '747',   '815',&
        &'064',   '072',   '101',   '103',   '231',   '492',   '500',&
        &'768',   '920',   '   ',   '999']
 
@@ -132,7 +132,7 @@ subroutine BLKDAT_PN
        &'ABAM  ','ABCO  ','ABGR  ','ABLA  ','ABMA  ','PISI  ','ABPR  ',&
        &'CANO9 ','CADE27','PIEN  ','PICO  ','PIJE  ','PILA  ','PIMO3 ',&
        &'PIPO  ','PSME  ','SESE3 ','THPL  ','TSHE  ','TSME  ','ACMA3 ',&
-       &'ALRU2 ','ALRH2 ','BEPA  ','CHCHC4','POTR5 ','POBAT ','QUGA4 ',&
+       &'ALRU2 ','ARME  ','LIDE3 ','CHCHC4','POTR5 ','POBAT ','QUGA4 ',&
        &'JUOC  ','LALY  ','PIAL  ','PIAT  ','TABR2 ','CONU4 ','CRATA ',&
        &'PREM  ','SALIX ','      ','2TREE ']
 
@@ -142,15 +142,15 @@ subroutine BLKDAT_PN
 
   NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'SF1','WF1','GF1','AF1','RF1','SS1','NF1','YC1',&
        &'IC1','ES1','LP1','JP1','SP1','WP1','PP1','DF1','RW1','RC1',&
-       &'WH1','MH1','BM1','RA1','WA1','PB1','GC1','AS1','CW1','WO1','WJ1',&
+       &'WH1','MH1','BM1','RA1','MA1','TO1','GC1','AS1','CW1','WO1','WJ1',&
        &'LL1','WB1','KP1','PY1','DG1','HT1','CH1','WI1','__1','OT1',&
        &'SF2','WF2','GF2','AF2','RF2','SS2','NF2','YC2',&
        &'IC2','ES2','LP2','JP2','SP2','WP2','PP2','DF2','RW2','RC2',&
-       &'WH2','MH2','BM2','RA2','WA2','PB2','GC2','AS2','CW2','WO2','WJ2',&
+       &'WH2','MH2','BM2','RA2','MA2','TO2','GC2','AS2','CW2','WO2','WJ2',&
        &'LL2','WB2','KP2','PY2','DG2','HT2','CH2','WI2','__2','OT2',&
        &'SF3','WF3','GF3','AF3','RF3','SS3','NF3','YC3',&
        &'IC3','ES3','LP3','JP3','SP3','WP3','PP3','DF3','RW3','RC3',&
-       &'WH3','MH3','BM3','RA3','WA3','PB3','GC3','AS3','CW3','WO3','WJ3',&
+       &'WH3','MH3','BM3','RA3','MA3','TO3','GC3','AS3','CW3','WO3','WJ3',&
        &'LL3','WB3','KP3','PY3','DG3','HT3','CH3','WI3','__3','OT3'], shape(NSP(1:MAXSP_TABLE,:)))
 
   ! COMMON STATEMENT FOR COEFFS VARIABLES
@@ -231,7 +231,7 @@ subroutine BLKDAT_PN
   KOLIST = 27
   FSTOPEN = .false.
 
-end subroutine BLKDAT_PN
+end subroutine BLKDAT_OP
 
 
 !     SP07: RUN THIS VARIANT'S FORMER BLOCK DATA INITIALIZERS ONCE PER PROCESS.
@@ -240,35 +240,33 @@ end subroutine BLKDAT_PN
 !     EFFECT. NOTHING RESETS THEM PER STAND: SOME ARE CHANGED DURING A RUN
 !     AND KEEP THEIR NEW VALUES, AS BEFORE.
 !
-!     EACH VARIANT DEFINES BLKINIT IN ITS OWN BLKDAT FILE WHILE THE 24
-!     PROGRAMS ARE BUILT SEPARATELY. THE INITIALIZERS WRITE DISJOINT
-!     STORAGE, AS THE BLOCK DATA UNITS DID, SO THEIR ORDER DOES NOT MATTER.
+!     EACH VARIANT KEEPS ITS OWN INITIALIZER. THE COMMON BLKINIT
+!     CALLS ONLY THE INITIALIZER FOR THE SELECTED NATIVE DEFAULT.
+!     THE FORMER BLOCK DATA ROUTINES KEEP THEIR NATIVE CALL ORDER.
 !
-!     BINDIMPL_PN RUNS FIRST: IT BINDS THE VARIANT'S EQUATION AND FIRE
+!     BINDIMPL_OP RUNS FIRST: IT BINDS THE VARIANT'S EQUATION AND FIRE
 !     IMPLEMENTATIONS TO THEIR DISPATCHERS (MOD12 + SP10, SP11 + MOD14).
 
-subroutine BLKINIT() bind(C, name='fvsBlockDataInit')
-  use BINDIMPL_PN_MOD, only: BINDIMPL_PN
+subroutine BLKINIT_OP()
+  use BINDIMPL_OP_MOD, only: BINDIMPL_OP
   use CUBRDS_WC_MOD, only: CUBRDS_WC
-  use FMCBLK_PN_MOD, only: FMCBLK_PN
-  use RDBLK1PN_MOD, only: RDBLK1_PN
+  use FMCBLK_OP_MOD, only: FMCBLK_OP
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
   implicit none
 
   ! Check the native initializer without changing its external linkage.
   interface
-    subroutine BLKDAT_PN()
-    end subroutine BLKDAT_PN
+    subroutine BLKDAT_OP()
+    end subroutine BLKDAT_OP
   end interface
 
   logical, save :: LDONE = .false.
 
   if (LDONE) return
   LDONE = .true.
-  call BINDIMPL_PN
-  call BLKDAT_PN
+  call BINDIMPL_OP
+  call BLKDAT_OP
   call CUBRDS_WC
-  call FMCBLK_PN
-  call RDBLK1_PN
+  call FMCBLK_OP
   call ESBLKD_STRP
-end subroutine BLKINIT
+end subroutine BLKINIT_OP

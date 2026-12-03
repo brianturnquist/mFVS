@@ -10,6 +10,7 @@ program FOCUSED_BUG_CASES
   ! ON's thirteen-argument NATCRS is dispatched under its own name since SP12;
   ! the legacy external NATCRS has the U.S. twenty-one-argument contract.
   use NATCRS_MOD, only: NATCRS_ARGS13
+  use FMVINIT_MOD, only: FMVINIT
   implicit none
   include 'PRGPRM.f90'
   include 'CONTRL.f90'
@@ -24,8 +25,10 @@ program FOCUSED_BUG_CASES
   include 'PDEN.f90'
   include 'FMPARM.f90'
   include 'FMCOM.f90'
+  include 'FMFCOM.f90'
   character(len=16) :: TESTCASE
   integer :: I,J,IRC,IRET,MODE,ITOP,EQERR
+  integer, parameter :: ON_PLANTED(4) = [69,70,71,72], ON_NATURAL(4) = [1,5,6,9]
   integer :: fsql3_open,fsql3_close
   real :: VALUE(1),BEFOREBA,TESTD,TESTH,TESTBARK,BRATIO
   real :: EXPECTN,EXPECTM,DUMMYBF,MAXVOL,UNUSEDSCF,TESTHT,OBSERVED,EXPECTED
@@ -65,6 +68,29 @@ program FOCUSED_BUG_CASES
      JOSTND = 30
      open(JOSTND,file='listing.out',status='replace')
      select case (trim(TESTCASE))
+     case ('on-fire-classes')
+        if (VARIANTCD.ne.'ON') error stop 'requires the ON fire implementation'
+        ! Seed the planted indices as if a previous stand had changed them.
+        ! Initialization must assign the same fire values as the natural codes.
+        V2T(ON_PLANTED) = -1.0
+        LEAFLF(ON_PLANTED) = -1.0
+        DKRCLS(ON_PLANTED) = -1
+        TFALL(ON_PLANTED,:) = -1.0
+        DECAYX(ON_PLANTED) = -1.0
+        FALLX(ON_PLANTED) = -1.0
+        ALLDWN(ON_PLANTED) = -1.0
+        HTX(ON_PLANTED,:) = -1.0
+        LSW(ON_PLANTED) = .false.
+        call FMVINIT
+        if (any(V2T(ON_PLANTED).ne.V2T(ON_NATURAL))) error stop 'planted volume-to-weight'
+        if (any(LEAFLF(ON_PLANTED).ne.LEAFLF(ON_NATURAL))) error stop 'planted leaf life'
+        if (any(DKRCLS(ON_PLANTED).ne.DKRCLS(ON_NATURAL))) error stop 'planted decay classes'
+        if (any(TFALL(ON_PLANTED,:).ne.TFALL(ON_NATURAL,:))) error stop 'planted crown fall'
+        if (any(DECAYX(ON_PLANTED).ne.DECAYX(ON_NATURAL))) error stop 'planted snag decay'
+        if (any(FALLX(ON_PLANTED).ne.FALLX(ON_NATURAL))) error stop 'planted snag fall'
+        if (any(ALLDWN(ON_PLANTED).ne.ALLDWN(ON_NATURAL))) error stop 'planted snag persistence'
+        if (any(HTX(ON_PLANTED,:).ne.HTX(ON_NATURAL,:))) error stop 'planted snag height loss'
+        if (.not.all(LSW(ON_PLANTED))) error stop 'planted softwoods'
      case ('constants')
         do I = 1,MAXPRM
            PARMS(I) = real(I)

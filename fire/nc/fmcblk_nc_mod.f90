@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-NC $Id$
 ! Checked home of FMCBLK_NC (SP11 + MOD14). Internal callers import it from
-! this module, so the compiler checks their arguments; fire/nc/fmcblk.f90 keeps
+! this module, so the compiler checks their arguments; fire/nc/fmcblk_nc.f90 keeps
 ! the legacy external procedure.
 module FMCBLK_NC_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NC

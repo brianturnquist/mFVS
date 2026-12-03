@@ -3,7 +3,7 @@
 !=========================================!
 ! TT $Id$
 ! Checked home of CUBRDS_TT (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; tt/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; tt/cubrds_tt.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_TT_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT

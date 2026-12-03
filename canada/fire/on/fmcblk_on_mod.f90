@@ -4,7 +4,7 @@
 ! CANADA-FIRE-ON $Id$
 ! Checked home of FMCBLK_ON (SP11 + MOD14). Internal callers import it from
 ! this module, so the compiler checks their arguments;
-! canada/fire/on/fmcblk.f90 keeps the legacy external procedure.
+! canada/fire/on/fmcblk_on.f90 keeps the legacy external procedure.
 module FMCBLK_ON_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none

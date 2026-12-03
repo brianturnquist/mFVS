@@ -3,7 +3,7 @@
 !=========================================!
 ! EC $Id$
 ! Checked home of CUBRDS_EC (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; ec/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; ec/cubrds_ec.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_EC_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC

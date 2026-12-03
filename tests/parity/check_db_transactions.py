@@ -30,6 +30,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from compare_outputs import database
+from prepare_builds import source_entries
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = "f1a2538e58dfac63198f3d6b2047e27f87a695a1"  # before the batch
@@ -112,7 +113,7 @@ def build(directory: Path) -> Path:
     (directory / "probes.c").write_text(PROBES)
     manifest = ROOT / "bin" / "FVSie_sourceList.txt"
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
-                for name in manifest.read_text().split()}
+                for name in source_entries(manifest)}
     # MOD11d/MOD11e moved both routines into modules; their legacy files are wrappers.
     modules = [name for name in ("dbsreference_mod.f90", "dbsfmcanpr_mod.f90") if name in selected]
     for name in ("PRGPRM.f90", "DBSCOM.f90", "CONTRL.f90", "PLOT.f90", "VOLSTD.f90",

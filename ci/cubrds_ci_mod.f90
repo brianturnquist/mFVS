@@ -3,7 +3,7 @@
 !=========================================!
 ! CI $Id$
 ! Checked home of CUBRDS_CI (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; ci/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; ci/cubrds_ci.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_CI_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI

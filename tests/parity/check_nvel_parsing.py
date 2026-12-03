@@ -37,7 +37,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from prepare_builds import ROOT, archive, copy_working_tree
+from prepare_builds import ROOT, archive, copy_working_tree, source_entries
 
 NVEL = ROOT / "volume/NVEL"
 BASELINE_NVEL = "d0e634fad1f91a2897bdc5f0c07bd0d21f658750"  # before O06-O08
@@ -367,7 +367,7 @@ def listed_nvel() -> list[str]:
     """NVEL Fortran sources compiled by at least one variant."""
     names = set()
     for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
-        for entry in manifest.read_text().split():
+        for entry in source_entries(manifest):
             if entry.startswith("../volume/NVEL/") and entry.endswith(".f90"):
                 names.add(entry.removeprefix("../volume/NVEL/"))
     return sorted(names)
@@ -483,13 +483,13 @@ def block_data_codes(name: str) -> list[str]:
     """Distinct 4-character values given to NAME by any variant's BLKDAT.
 
     Since SP07 the former DATA statements are assignments of an array
-    constructor, for example `JSP(1:MAXSP_NATIVE) = [character(len=4) :: ...]`.
+    constructor, for example `JSP(1:MAXSP_TABLE) = [character(len=4) :: ...]`.
     """
     values = set()
     statement = re.compile(rf"^\s*{name}\s*(?:\([^)]*\))?\s*=\s*\[[^\]]*?::(.*?)\]", re.I | re.M | re.S)
     for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
-        for entry in manifest.read_text().split():
-            if entry.endswith("blkdat.f90"):
+        for entry in source_entries(manifest):
+            if re.search(r"/blkdat_[a-z]{2}\.f90$", entry):
                 text = (manifest.parent / entry).read_text()
                 for block in statement.findall(text):
                     values.update(v.ljust(4)[:4] for v in re.findall(r"'([^']*)'", block))

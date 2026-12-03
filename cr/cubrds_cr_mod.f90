@@ -3,7 +3,7 @@
 !=========================================!
 ! CR $Id$
 ! Checked home of CUBRDS_CR (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; cr/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; cr/cubrds_cr.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_CR_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR

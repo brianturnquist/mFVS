@@ -3,7 +3,7 @@
 !=========================================!
 ! WS $Id$
 ! Checked home of CUBRDS_WS (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; ws/cubrds.f90 keeps the
+! module, so the compiler checks their arguments; ws/cubrds_ws.f90 keeps the
 ! legacy external procedure.
 module CUBRDS_WS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS

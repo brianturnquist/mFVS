@@ -21,10 +21,11 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from check_suite import snapshot
+from prepare_builds import source_entries
 
 ROOT = Path(__file__).resolve().parents[2]
 CASES = {"bc": ("constants", "summary"),
-         "on": ("constants", "summary", "live", "natcrs"),
+         "on": ("constants", "summary", "live", "natcrs", "on-fire-classes"),
          "em": ("regent",), "ie": ("constants", "fia")}
 # MOD11 moved EVLDX and the two FIA writers into modules, and MOD12 + SP10
 # moved the metric DBSSUMRY into DBSSUMRY_METRIC_MOD; their bodies are rebuilt
@@ -66,7 +67,7 @@ def link_driver(tree: Path, variant: str, directory: Path) -> Path:
     directory.mkdir()
     manifest = tree / "bin" / f"FVS{variant}_sourceList.txt"
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
-                for name in manifest.read_text().split()}
+                for name in source_entries(manifest)}
     includes = {(tree / name).resolve() for name in
                 (tree / "bin/fortran_includes.txt").read_text().split()}
     for name, source in selected.items():

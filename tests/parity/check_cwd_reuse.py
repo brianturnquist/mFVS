@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from prepare_builds import source_entries
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,7 +44,7 @@ def main() -> None:
             "  end subroutine DBCHK\nend module DBCHK_MOD\n")
         for manifest in sorted((ROOT / "bin").glob("FVS??_sourceList.txt")):
             selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
-                        for name in manifest.read_text().split()}
+                        for name in source_entries(manifest)}
             for name in ("PRGPRM.f90", "FMPARM.f90", "FMCOM.f90", "FMFCOM.f90",
                          "CONTRL.f90", "DBSTK.f90", "VOLSTD.f90", "varcfg_mod.f90"):
                 shutil.copy2(selected[name], directory / name)

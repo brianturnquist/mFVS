@@ -8,7 +8,7 @@ from check_module_moves import BATCHES as MOVED_FILES, DEFERRED
 import check_equation_dispatch as dispatch
 from module_inventory import (ENTRY_REVIEWS, ROOT, build_index, collision_inventory, configuration_inventory,
                               entry_inventory, manifest_views)
-from poison_storage import ESTABLISHMENT_STORAGE, native_values
+from poison_storage import ESTABLISHMENT_STORAGE, STORAGE, native_values
 
 # MOD08a: the random-number groups and BACHLO, by module and legacy wrapper file.
 RNG_GROUPS = {"RANN_MOD": ("base/rann.f90", ("RANN", "RANSED", "RANNGET", "RANNPUT")),
@@ -149,7 +149,8 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertTrue(all(site["kind"] in kinds and site["use"] for site in self.configuration["sites"]))
         # SP11 + MOD14 removed FMBIOGRP and SP12 DGCONS_ENTRY: only PRGPRM still differs by variant.
         self.assertEqual(set(self.configuration["per_variant_includes"]), {"PRGPRM.F90"})
-        self.assertLessEqual({"MAXSP", "MAXTRE", "VARIANTCD", "LMETRICVAR"}, set(self.configuration["parameters"]))
+        self.assertLessEqual({"MAXSP_NATIVE", "MAXTRE", "VARIANTCD", "LMETRICVAR"},
+                             set(self.configuration["parameters"]))
         # SP04 converted every constant-expression identity test to runtime
         # values in VARCFG_MOD (base/varcfg_mod.f90): none may remain.
         constant = {s["source"] for s in self.configuration["sites"]
@@ -167,8 +168,8 @@ class ModuleInventoryChecks(unittest.TestCase):
                 self.assertEqual(int(table[1]), native[name], (variant, name))
             for name, maximum in ESTABLISHMENT_STORAGE.items():
                 self.assertRegex(prgprm.read_text(), rf"\b{name}\s*=\s*{maximum}\b")
-        # SP05: each PRGPRM's native species count (the default active count)
-        # equals its storage size; only the poisoned-storage mode raises MAXSP.
+        # SP14: every build compiles the same species-indexed tables at the
+        # maximum capacity, while the tree-record and plot limits remain native.
         # The PRGPRM files are the manifests' selections, not every copy on
         # disk (build directories hold staged, possibly stale, copies).
         for prgprm in sorted({ROOT / view["PRGPRM.F90"] for view in manifest_views().values()}):
@@ -176,7 +177,9 @@ class ModuleInventoryChecks(unittest.TestCase):
             storage = re.findall(r"parameter\s*\(\s*MAXSP\s*=\s*(\d+)\s*\)", text, re.I)
             native = re.findall(r"parameter\s*\(\s*MAXSP_NATIVE\s*=\s*(\d+)\s*\)", text, re.I)
             self.assertEqual(len(storage), 1, prgprm)
-            self.assertEqual(native, storage, prgprm)
+            self.assertEqual(storage, [str(STORAGE["MAXSP"])], prgprm)
+            self.assertEqual(len(native), 1, prgprm)
+            self.assertLessEqual(int(native[0]), int(storage[0]), prgprm)
             # SP06: the same for the tree-record and plot limits.
             for size in ("MAXTRE", "MAXPLT"):
                 storage = re.findall(rf"parameter\s*\(\s*{size}\s*=\s*(\d+)\s*\)", text, re.I)
@@ -197,9 +200,7 @@ class ModuleInventoryChecks(unittest.TestCase):
 
     def test_block_data_initializers_run_from_blkinit(self) -> None:
         # SP07: only the shared BLOCK DATA units remain, each a single copy.
-        # Every variant's BLKINIT calls exactly the former per-variant BLOCK
-        # DATA routines its manifest selects, and no DATA statement is left in
-        # them, so none is forgotten when a manifest changes.
+        # Each native initializer still runs one routine per active family.
         block_data = self.configuration["block_data"]
         self.assertEqual(set(block_data), {"DBSBLKD", "DMBLKD", "KEYWDS", "SETGLBLCNTL", "SVBLKD"})
         self.assertTrue(all(len(sources) == 1 for sources in block_data.values()))
@@ -207,19 +208,25 @@ class ModuleInventoryChecks(unittest.TestCase):
         # groups, which FMCBLK_BASE used to take from an include.
         former = re.compile(r"(BLKDAT|CUBRDS|FMCBLK|FMBIOGRP|RDBLK1|ESBLKD)_\w+$")
         units = self.index["units"]
+        called = set()
         for variant in sorted(manifest_views()):
             with self.subTest(variant=variant):
-                initializers = {u["name"] for u in units if former.match(u["name"]) and variant in u["variants"]
-                                and u["kind"] != "module"}
-                dispatchers = [u for u in units if u["name"] == "BLKINIT" and variant in u["variants"]]
-                self.assertEqual(len(dispatchers), 1)
-                # MOD12 + SP10: BINDIMPL_XX binds the variant's equation implementations first.
-                self.assertEqual({c["name"] for c in dispatchers[0]["calls"]},
-                                 initializers | {f"BINDIMPL_{variant.upper()}"})
-                self.assertEqual(len(initializers), len({n.split("_")[0] for n in initializers}))
+                code = variant.upper()
+                root, = [u for u in units if u["name"] == f"BLKINIT_{code}"]
+                binder, *initializers = [call["name"] for call in root["calls"]]
+                self.assertEqual(binder, f"BINDIMPL_{code}")
+                self.assertEqual(initializers[0], f"BLKDAT_{code}")
+                self.assertTrue(all(former.fullmatch(name) for name in initializers))
+                families = {name.split("_")[0] for name in initializers}
+                self.assertEqual(len(initializers), len(families))
+                self.assertLessEqual({"BLKDAT", "FMCBLK", "ESBLKD"}, families)
+                self.assertEqual("CUBRDS" in families, variant != "bc")
+                self.assertEqual("FMBIOGRP" in families, variant in {"bc", "ie", "kt"})
+                called.update(initializers)
         for unit in units:
-            if former.match(unit["name"]):
+            if unit["kind"] != "module" and former.match(unit["name"]):
                 self.assertFalse(unit["data"], unit["name"])
+                self.assertIn(unit["name"], called)
 
     def test_collision_families_are_consistent(self) -> None:
         # SP02: no name is defined twice for one variant, proposed names are
@@ -234,9 +241,8 @@ class ModuleInventoryChecks(unittest.TestCase):
             for dependency in family["depends_on"]:
                 self.assertTrue(families[dependency]["level"] < family["level"]
                                 or dependency in family["cycle"], (family["name"], dependency))
-        # SP12 closed the SP02 table: only BLKINIT, each variant's load-time
-        # root, still collides, and it is SP15's.
-        self.assertEqual({n: f["task"] for n, f in families.items()}, {"BLKINIT": "SP15"})
+        # SP14 gave the native load-time roots distinct names.
+        self.assertEqual(families, {})
         # NVEL already defines FORMCL_BM, so the FVS implementation took the
         # fallback name when MOD12 + SP10 moved it.
         self.assertEqual(self.unit("bm/formcl_fvs_bm_mod.f90", "FORMCL_FVS_BM")["parent"].split(":")[-1],
@@ -369,13 +375,21 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(deferred, expected, missing)
 
     def test_native_load_time_initializer_interfaces(self) -> None:
-        # BLKINIT still links the selected native initializer as an external.
-        # Its declaration must match the unchanged zero-argument definition.
-        roots = [unit for unit in self.units if unit["name"] == "BLKINIT"]
-        self.assertEqual(len(roots), len(manifest_views()))
-        for unit in roots:
-            variant, = unit["variants"]
-            initializer = f"BLKDAT_{variant.upper()}"
+        # The shared C entry selects the same native root and zero-argument
+        # interface for each build. Each root calls its own BLKDAT.
+        root, = [unit for unit in self.units if unit["name"] == "BLKINIT"]
+        variants = {v.upper() for v in manifest_views()}
+        self.assertEqual({name.upper() for name in root["variants"]}, variants)
+        source = (ROOT / root["source"]).read_text()
+        choices = re.findall(r"case \('([A-Z]{2})'\)\s+call BLKINIT_([A-Z]{2})\(\)", source)
+        self.assertEqual(sorted(choices), [(code, code) for code in sorted(variants)])
+        interfaces = {item["code"].upper() for item in root["interfaces"]}
+        for code in sorted(variants):
+            name = f"BLKINIT_{code}"
+            self.assertIn(f"SUBROUTINE {name}()", interfaces)
+            unit, = [unit for unit in self.units if unit["name"] == name]
+            self.assertEqual(unit["arguments"], [])
+            initializer = f"BLKDAT_{code}"
             actual = [call for call in unit["calls"] if call["name"] == initializer]
             self.assertEqual([call["arguments"] for call in actual], [[]], unit["id"])
             definition = self.unit(unit["source"], initializer)
@@ -398,13 +412,12 @@ class ModuleInventoryChecks(unittest.TestCase):
         families = {f["name"]: f for f in self.collisions["families"]}
         self.assertEqual(resolved & set(families), set())
         # A task's deferred names are left until a later task resolves them
-        # (SP12 resolved MOD12 + SP10's NVEL and VARVOL names); SP12 records
-        # the one name left, BLKINIT, for SP15.
-        later = {n for spec in tasks for n in spec.get("resolves", ())}
+        # (SP12 resolved MOD12 + SP10's NVEL and VARVOL names). SP14 closed
+        # the last collision when it retained one constructor entry point.
+        later = {n for spec in tasks for n in spec.get("resolves", ())} | {"BLKINIT"}
         for spec in tasks:
             left = {n for n, f in families.items() if f["task"] == spec["plan_task"]}
             self.assertLessEqual(left, set(spec["not_dispatched"]), spec["label"])
-        self.assertEqual(set(families), set(dispatch.TASKS["SP12"]["not_dispatched"]))
         self.assertEqual(set().union(*(spec["not_dispatched"] for spec in tasks)) - later, set(families))
         # NVEL's helpers are only renamed (BC's copies); ON's 13-argument
         # NATCRS is dispatched under its own name.
@@ -425,6 +438,10 @@ class ModuleInventoryChecks(unittest.TestCase):
         homes = {}
         for path in (p for spec in tasks for files in spec["whole"].values() for p in files):
             # The legacy file's first wrapper names the module it forwards to.
+            if not (ROOT / path).is_file():
+                # SP14 gave colliding wrapper filenames a directory suffix.
+                old = Path(path)
+                path = str(old.with_stem(f"{old.stem}_{old.parent.name}"))
             wrapper = next(u for u in self.units if u["source"] == path and u["parent"] is None)
             module = re.match(r"use (\w+), only:", wrapper["uses"][0])[1].upper()
             module_file = str(Path(path).parent / f"{module[:-4].lower()}_mod.f90")

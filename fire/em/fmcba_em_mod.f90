@@ -6,7 +6,7 @@
 ! SNGCOE_EM. The EM BINDIMPL routine binds them to the dispatcher in
 ! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged. EMMD keeps its name: callers import it
-! from this module, and fire/em/fmcba.f90 keeps the legacy external procedure.
+! from this module, and fire/em/fmcba_em.f90 keeps the legacy external procedure.
 module FMCBA_EM_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM
   implicit none

@@ -276,10 +276,10 @@ per-variant: BLKDAT ×24, FMCBLK ×21, CUBRDS ×20, RDBLK1 ×15 and ESBLKD ×2.
 SP07 turned those 82 units into routines named as SP02 proposed
 (`BLKDAT_IE`, `FMCBLK_BASE`, `CUBRDS_WC`, `ESBLKD_STRP`, ...), with their DATA
 statements, and the three `FMBIOGRP` DATA statements they include, written as
-assignments of the same values. Each variant's `blkdat.f90` defines
-`BLKINIT`, which calls that variant's initializers; the load-time
-constructor in `base/blkinit.c` runs it once per process, when BLOCK DATA
-values used to take effect. Five single-copy BLOCK DATA units remain:
+assignments of the same values. At SP14 each variant's `blkdat_XX.f90`
+defines `BLKINIT_XX`. The common `fvsBlockDataInit` entry selects that root
+when called by the load-time constructor in `base/blkinit.c`, at the point
+when BLOCK DATA values used to take effect. Five single-copy BLOCK DATA units remain:
 KEYWDS, DBSBLKD, SVBLKD, SETGLBLCNTL and BC's DMBLKD.
 
 Every statement that names one of these inputs, or the runtime `VARACD`,
@@ -349,7 +349,7 @@ are 316 (audit 309, which counted lines); BLOCK DATA is 87 in both.
 than one definition across the 24 manifests at SP02, with 746 extra
 definitions and 957 implementations; the audit estimated 211 and about 750.
 After SP07 there are 207: the five BLOCK DATA families are gone, and
-`BLKINIT`, one per variant until SP15, is new. After MOD12 + SP10 there are
+`BLKINIT`, one per variant until SP14, is new. After MOD12 + SP10 there are
 157: each dispatched equation name has one definition, its dispatcher (see
 below), and SP10's remaining 21 are the names it deferred. After SP11 +
 MOD14 there are 136: none of SP11's 21 fire names collides any more. After
@@ -357,9 +357,9 @@ SP08 + MOD14 there are 52: none of SP08's 84 extension names collides any
 more. After SP09 + MOD14 there are 23: none of SP09's 29 establishment names
 collides any more (SP02 counted 30; ESBLKD stopped colliding when SP07 gave
 its two initializers the names ESBLKD_ESTB and ESBLKD_STRP). After SP12
-there is 1: `BLKINIT`, each variant's load-time root, which the report now
-assigns to SP15 (kind `load-time root`); every other SP02 row is closed (see
-"SP12: remaining collisions" below). No name
+there is 1: `BLKINIT`, each variant's load-time root. SP14 gave the native
+roots distinct names and kept one common `fvsBlockDataInit` entry, closing
+the name collision. No name
 is defined twice for one variant. The audit's six apparent same-variant
 duplicates (CFTOPK in BC/ON, BALMOD in CS/LS/NE, R9CLARK in ON) are explicit
 `interface` bodies, not definitions. Module procedures are excluded, since
@@ -847,9 +847,9 @@ layout (member sizes and shapes); TAPER's two declarations and SITEFPRM's
 four differ only in member names, and SITEFPRM's H1 is INTEGER*4 in
 `start2.f90` and REAL*4 in `whphg.f90`, the same storage.
 
-BLKINIT stays per variant: it is each variant's load-time root, bound to the
-C name `fvsBlockDataInit`, and MOD12 + SP10 left it for SP15's per-default
-initialization. The collision report lists it as SP15's.
+BLKINIT stayed per variant at SP12. At SP14 a common `fvsBlockDataInit`
+entry selects the native `BLKINIT_XX`. The load-time constructor stays in
+place until SP15 moves initialization to variant selection.
 
 ### MOD13: core orchestration and restart
 

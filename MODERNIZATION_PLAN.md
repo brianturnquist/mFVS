@@ -2617,25 +2617,51 @@ several native implementations against the same configuration.
   preserve the established restart record layouts when replacing
   `VARGET` and `VARPUT`'s identity tests.
 
-- [ ] **SP14 — Converge the manifests (checkpoint).**
+- [x] **SP14 — Converge the manifests (checkpoint).**
   Depends on SP14a.
   Give all 24 variants one common source list plus their own `PRGPRM`, and
   build all 24 programs from it. Acceptance: 24/24 identical, including the
   SP19 Canadian decks. Record the revision as the per-variant comparison
   baseline for SP17.
 
-  Blocked on 2 December 2026 by
-  [bug 73](FOUND_BUGS.md#73-ons-fire-initialization-leaves-four-species-snag-classes-undefined).
-  The disposable common-source prototype linked IE and ON with a species
-  storage dimension of 108. ON's `ONRestart.stop` and `ONLimitRestart.stop`
-  each changed 16 normalized bytes, all in the `TFALL` values for two of
-  its four species without explicit snag classes. The establishment-only
-  ON build matched the pre-task reference. Retaining ON's physical
-  `MAXSP = 72` in the common-source build failed to compile inactive
-  species-indexed `DATA` tables such as CS and NE's `BALMOD` tables.
-  The common manifests are deferred under plan rule 4. Resolve the four
-  ON species' intended coefficients as a separate correction before the
-  24-variant SP14 checkpoint and the SP17 baseline.
+  Result, 3 December 2026. The native correction for
+  [bug 73](FOUND_BUGS.md#73-ons-fire-initialization-leaves-four-species-snag-classes-undefined)
+  initializes ON's four plantation indices using their natural counterparts'
+  fire coefficients and softwood flags. It changed 126 normalized bytes in
+  each of ON's two restart files. All changed bytes were traced to those
+  species' fire state. The focused fire and snag regression detects the
+  missing initialization on the unfixed build.
+
+  Make and CMake now read `bin/FVS_common_sources.txt` after the native
+  `PRGPRM` selection. The list contains 2,252 paths. `MAXSP` is 108 in
+  every build. The active species, tree-record and plot limits are still
+  native to each variant. Distinct filenames preserve the legacy wrappers
+  in Make's flat staging layout. The existing `fvsBlockDataInit` C symbol
+  selects one native `BLKINIT_XX`, which keeps that default's original
+  initializer order and procedure bindings. BC's `LV2HTCP` is assigned by
+  `BLKDAT_BC` at load. This preserves BC's once-per-process default and
+  prevents the linked BC routine from initializing that COMMON flag in
+  other variants.
+
+  All 24 GNU Make executables and shared libraries built on macOS arm64.
+  All 24 suites matched `513a51c5` with the frozen bug 73 source patch and
+  `4ce21c56` with only the native bug 73 change applied. Both comparisons
+  include the SP19 decks, exit statuses and exact normalized restart bytes.
+  First-call library checks passed for IE, BC and ON. The active startup
+  images matched native `0cbf738a` for 1,732 IE and 1,776 BC COMMON members.
+  The IE planted-control edit was detected, and a no-op Make build compiled
+  and linked nothing. CMake generated the
+  combined source selections for these three defaults. With the MOD09
+  Darwin flags, the IE CMake fire library built with CFIM. The explicit
+  conversions in CFIM produce the same GNU Make object bytes. Windows
+  Make qualification is tracked in MOD06a.
+
+  **SP17 per-variant baseline.** Use the revision introducing
+  `bin/FVS_common_sources.txt`, with NVEL `2503c0de`. The GNU Make input
+  fingerprint is
+  `a7e058ecc9765cd72d5b9322d73d2e87685e485332419548c5d6099b1ab663e2`,
+  the SHA-256 of the sorted JSON map of `prepare_builds.selected_inputs`
+  keyed by the 24 variant codes.
 
 ## Phase 7. One program
 
