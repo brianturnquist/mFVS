@@ -265,10 +265,6 @@ foreach(fn ${fileList})
     elseif(fn_low MATCHES "\\.(c|cpp)$")
         if(fname MATCHES "(sqlite3|fvsqlite3|apisubsc)\\.c")
             list(APPEND CsourceSQL "${fn}")
-        elseif(fname STREQUAL "blkinit.c")
-            # SP07: the load-time constructor must be in the library that
-            # holds the variant's Fortran initializers.
-            list(APPEND FsourceFVS "${fn}")
         else()
             list(APPEND CsourceFFE "${fn}")
         endif()

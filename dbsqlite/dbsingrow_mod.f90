@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsingrow.f90 keeps
 ! the legacy external procedure.
 module DBSINGROW_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSINGROW
@@ -49,7 +50,7 @@ contains
 
     !     DEFINE TAABLENAME
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &'FVS_Regen_Ingrow_Metric'//CHAR(0))
     else
@@ -59,7 +60,7 @@ contains
     !     SITE PREP SUMMARY
 
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Regen_Ingrow_Metric('//&
                &'CaseID           text not null,'//&
                &'StandID          text not null,'//&
@@ -88,7 +89,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Ingrow_Metric',&
             &' (CaseID,StandID,Year,IngrowthTotalTph,',&
             &' SpeciesFVS,SpeciesPLANTS,SpeciesFIA,IngrowthTph)',&

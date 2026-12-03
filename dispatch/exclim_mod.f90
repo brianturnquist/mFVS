@@ -6,8 +6,7 @@
 ! CLACTV, CLSETACTV, CLPUT, CLGET, CLIN, CLKEY, CLGMULT, CLMORTS, CLMAXDEN,
 ! CLAUESTB and CLSPVIAB (SP08 + MOD14). Callers import the names from this
 ! module, so the compiler checks their arguments. Each call goes to the
-! implementation that the variant's BINDIMPL routine bound when the program or
-! library was loaded (base/blkinit.c runs BLKINIT, which calls it): a variant
+! implementation that the variant table binds at selection: a variant
 ! that links the extension binds its real routines, and one that does not binds
 ! the stubs that reproduce the former stub library. Implementations by suffix:
 ! _BASE (BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC,
@@ -23,6 +22,19 @@ module EXCLIM_MOD
   public :: CLPUT, CLPUT_BIND, CLGET, CLGET_BIND, CLIN, CLIN_BIND, CLKEY
   public :: CLKEY_BIND, CLGMULT, CLGMULT_BIND, CLMORTS, CLMORTS_BIND, CLMAXDEN
   public :: CLMAXDEN_BIND, CLAUESTB, CLAUESTB_BIND, CLSPVIAB, CLSPVIAB_BIND
+
+  public :: CLINIT_IFACE
+  public :: CLACTV_IFACE
+  public :: CLSETACTV_IFACE
+  public :: CLPUT_IFACE
+  public :: CLGET_IFACE
+  public :: CLIN_IFACE
+  public :: CLKEY_IFACE
+  public :: CLGMULT_IFACE
+  public :: CLMORTS_IFACE
+  public :: CLMAXDEN_IFACE
+  public :: CLAUESTB_IFACE
+  public :: CLSPVIAB_IFACE
 
   abstract interface
     subroutine CLINIT_IFACE()

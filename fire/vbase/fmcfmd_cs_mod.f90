@@ -7,6 +7,7 @@
 ! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCFMD_CS_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMCFMD_CS
@@ -178,7 +179,7 @@ contains
           X = HT(I)
           Y = FMPROB(I)
           !  CS COUNTS BOTH CEDARS; SN COUNTS EASTERN REDCEDAR ONLY.
-          if (ISP(I).eq.2.or.(VARIANTCD.eq.'CS'.and.ISP(I).eq.1)) then
+          if (ISP(I).eq.2.or.(CFG_VARIANTCD.eq.'CS'.and.ISP(I).eq.1)) then
              RCHT = RCHT + X
              RCTPA = RCTPA + Y
           end if
@@ -187,7 +188,7 @@ contains
        !  RETAIN CS'S ZERO-DENSITY GUARD AND SN'S UNCONDITIONAL DIVIDE.
        !  THE HEIGHT AVERAGING AND MOISTURE-WEIGHT DEFECTS ARE TRACKED
        !  SEPARATELY AS BUGS 40-41; THIS SHARED ROUTINE PRESERVES THEM.
-       if (VARIANTCD.eq.'CS') then
+       if (CFG_VARIANTCD.eq.'CS') then
           if (RCTPA .gt.0) RCHT = RCHT/RCTPA
        else
           RCHT = RCHT/RCTPA

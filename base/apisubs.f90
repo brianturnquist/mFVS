@@ -16,6 +16,7 @@
 
 subroutine fvsDimSizes(ntrees,ncycles,nplots,maxtrees,maxspecies, &
      & maxplots,maxcycles)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
   implicit none
   ! Common blocks
@@ -29,6 +30,17 @@ subroutine fvsDimSizes(ntrees,ncycles,nplots,maxtrees,maxspecies, &
 
   ! Variables
   integer :: ntrees,ncycles,nplots,maxtrees,maxspecies,maxplots,maxcycles
+  if (.not.VARIANT_SELECTED()) then
+     ntrees = -FVS_NO_VARIANT
+     ncycles = -FVS_NO_VARIANT
+     nplots = -FVS_NO_VARIANT
+     maxtrees = -FVS_NO_VARIANT
+     maxspecies = -FVS_NO_VARIANT
+     maxplots = -FVS_NO_VARIANT
+     maxcycles = -FVS_NO_VARIANT
+     return
+  end if
+
   if (LSTART) then
      ntrees = IREC1
   else
@@ -45,6 +57,7 @@ end subroutine fvsDimSizes
 
 subroutine fvsSummary(summary,icycle,ncycles,maxrow,maxcol, &
      & rtnCode)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   implicit none
 
   ! Common blocks
@@ -58,6 +71,11 @@ subroutine fvsSummary(summary,icycle,ncycles,maxrow,maxcol, &
 
   ! Variables
   integer :: summary(22),icycle,ncycles,maxrow,maxcol,rtnCode
+
+  if (.not.VARIANT_SELECTED()) then
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
 
   maxrow = maxcy1
   maxcol = 22
@@ -226,6 +244,7 @@ end subroutine fvsEvmonAttr
 
 subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
      & in_plot,in_tpa,ntrees,rtnCode)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use RDPSRT_MOD, only: RDPSRT
   use VARCFG_MOD, only: CFG_MAXTRE
   use CWCALC_MOD, only: CWCALC
@@ -256,6 +275,11 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
        & in_tpa(ntrees)
   real :: cw,crdum
   integer :: ntrees,rtnCode,i
+
+  if (.not.VARIANT_SELECTED()) then
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
 
   rtnCode = 0
   if (ntrees == 0 .or. ntrees+itrn > CFG_MAXTRE) then
@@ -340,6 +364,7 @@ end subroutine fvsAddTrees
 
 subroutine fvsSpeciesCode(fvs_code,fia_code,plant_code, &
      & indx,nchfvs,nchfia,nchplant,rtnCode)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -362,6 +387,14 @@ subroutine fvsSpeciesCode(fvs_code,fia_code,plant_code, &
   character(len=4) :: fia_code
   character(len=6) :: plant_code
 
+  if (.not.VARIANT_SELECTED()) then
+     nchfvs = 0
+     nchfia = 0
+     nchplant = 0
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
+
   if (indx == 0 .or. indx > CFG_MAXSP) then
      nchfvs = 0
      nchfia = 0
@@ -382,6 +415,7 @@ end subroutine fvsSpeciesCode
 #ifdef CMPgcc
 subroutine fvsSpeciesCodeC(fvs_code,fia_code,plant_code,indx) &
      & bind(c, name = "fvsSpeciesCodeC")
+  use VARCFG_MOD, only: VARIANT_SELECTED
   use iso_c_binding
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
@@ -400,6 +434,13 @@ subroutine fvsSpeciesCodeC(fvs_code,fia_code,plant_code,indx) &
   character(c_char),dimension(5),bind(c) :: fvs_code
   character(c_char),dimension(5),bind(c) :: fia_code
   character(c_char),dimension(7),bind(c) :: plant_code
+  if (.not.VARIANT_SELECTED()) then
+     fvs_code(1) = char(0)
+     fia_code(1) = char(0)
+     plant_code(1) = char(0)
+     return
+  end if
+
   if (indx == 0 .or. indx > CFG_MAXSP) then
      fvs_code(1) = char(0)
      fia_code(1) = char(0)
@@ -426,6 +467,7 @@ end subroutine fvsSpeciesCodeC
 #endif
 
 subroutine fvsCutTrees(pToCut,ntrees,rtnCode)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use VARCFG_MOD, only: CFG_MAXTRE
 
   ! Common blocks
@@ -439,6 +481,11 @@ subroutine fvsCutTrees(pToCut,ntrees,rtnCode)
   ! Variables
   integer :: ntrees,rtnCode
   double precision :: pToCut(ntrees)
+  if (.not.VARIANT_SELECTED()) then
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
+
   pToCut = 0.
   if (ntrees <= 0 .or. ntrees > CFG_MAXTRE) then
      rtnCode = 1
@@ -453,6 +500,7 @@ end subroutine fvsCutTrees
 #ifdef CMPgcc
 subroutine fvsStandIDC(sID,sCN,mID,mCase) &
      & bind(c, name = "fvsStandIDC")
+  use VARCFG_MOD, only: VARIANT_SELECTED
   use iso_c_binding
   implicit none
 
@@ -467,6 +515,14 @@ subroutine fvsStandIDC(sID,sCN,mID,mCase) &
   character(c_char),dimension(len(DBCN  )+1),bind(c) :: sCN
   character(c_char),dimension(len(MGMID )+1),bind(c) :: mID
   character(c_char),dimension(len(CASEID)+1),bind(c) :: mCase
+
+  if (.not.VARIANT_SELECTED()) then
+     sID(1) = char(0)
+     sCN(1) = char(0)
+     mID(1) = char(0)
+     mCase(1) = char(0)
+     return
+  end if
 
   ncsID = len_trim(NPLT)
   ncCN = len_trim(DBCN)
@@ -493,6 +549,7 @@ end subroutine fvsStandIDC
 #endif
 
 subroutine fvsStandID(sID,sCN,mID,ncsID,ncCN,ncmID)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
 
   ! Common blocks
   include "PRGPRM.f90"
@@ -507,6 +564,16 @@ subroutine fvsStandID(sID,sCN,mID,ncsID,ncCN,ncmID)
   character(len=len(NPLT)) :: sID
   character(len=len(DBCN)) :: sCN
   character(len=len(MGMID)) :: mID
+
+  if (.not.VARIANT_SELECTED()) then
+     sID = ' '
+     sCN = ' '
+     mID = ' '
+     ncsID = -FVS_NO_VARIANT
+     ncCN = -FVS_NO_VARIANT
+     ncmID = -FVS_NO_VARIANT
+     return
+  end if
 
   sID = trim(NPLT)
   sCN = trim(DBCN)
@@ -553,6 +620,7 @@ subroutine fvsCloseFile(filename,nch)
 end subroutine fvsCloseFile
 
 subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use OPADD_MOD, only: OPADD, OPINCR
   implicit none
 
@@ -585,6 +653,11 @@ subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
   real(kind = 8) :: inprms(nprms)
   real(kind = 4) :: prms(mxtopass)
 
+  if (.not.VARIANT_SELECTED()) then
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
+
   if (ICYC == 0) then
      rtnCode = 3
      return
@@ -610,6 +683,7 @@ end subroutine fvsAddActivity
 
 subroutine fvsSVSDimSizes(nsvsobjs,ndeadobjs,ncwdobjs, &
      & mxsvsobjs,mxdeadobjs,mxcwdobjs)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   implicit none
   ! Common blocks
   include "PRGPRM.f90"
@@ -623,6 +697,16 @@ subroutine fvsSVSDimSizes(nsvsobjs,ndeadobjs,ncwdobjs, &
 
   ! Variables
   integer :: nsvsobjs,ndeadobjs,ncwdobjs,mxsvsobjs,mxdeadobjs,mxcwdobjs
+
+  if (.not.VARIANT_SELECTED()) then
+     nsvsobjs = -FVS_NO_VARIANT
+     ndeadobjs = -FVS_NO_VARIANT
+     ncwdobjs = -FVS_NO_VARIANT
+     mxsvsobjs = -FVS_NO_VARIANT
+     mxdeadobjs = -FVS_NO_VARIANT
+     mxcwdobjs = -FVS_NO_VARIANT
+     return
+  end if
 
   nsvsobjs = NSVOBJ
   ndeadobjs = NDEAD

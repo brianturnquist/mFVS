@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMIN, FMKEY, FMKEYDMP, FMKEYRDR (SP11 + MOD14).
 ! Callers import the names from this module, so the compiler checks their
-! arguments. Each call goes to the implementation that the variant's BINDIMPL
-! routine bound when the program or library was loaded (base/blkinit.c runs
-! BLKINIT, which calls it). Implementations: FMIN_BASE (AK, BM, CA, CI, CR, CS,
+! arguments. Each call goes to the implementation that the variant table binds at selection. Implementations: FMIN_BASE (AK, BM, CA, CI, CR, CS,
 ! EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS); FMIN_METRIC
 ! (BC, ON). dispatch/fmin_ext.f90 keeps the legacy external symbols (FMIN,
 ! FMKEY, FMKEYDMP, FMKEYRDR) for callers outside the model.
@@ -18,6 +16,11 @@ module FMIN_MOD
 
   public :: FMIN, FMIN_BIND, FMKEY, FMKEY_BIND, FMKEYDMP, FMKEYDMP_BIND
   public :: FMKEYRDR, FMKEYRDR_BIND
+
+  public :: FMIN_IFACE
+  public :: FMKEY_IFACE
+  public :: FMKEYDMP_IFACE
+  public :: FMKEYRDR_IFACE
 
   abstract interface
     subroutine FMIN_IFACE(ICALL,NSP,LKECHO)

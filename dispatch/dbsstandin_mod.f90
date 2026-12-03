@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for DBSSTANDIN (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant's BINDIMPL routine bound when
-! the program or library was loaded (base/blkinit.c runs BLKINIT, which calls
-! it). Implementations: DBSSTANDIN_METRIC (BC, ON); DBSSTANDIN_VDBSQLITE (AK,
+! goes to the implementation that the variant table binds at selection. Implementations: DBSSTANDIN_METRIC (BC, ON); DBSSTANDIN_VDBSQLITE (AK,
 ! BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT,
 ! WC, WS). dispatch/dbsstandin_ext.f90 keeps the legacy external symbols
 ! (DBSSTANDIN) for callers outside the model.
@@ -15,6 +13,8 @@ module DBSSTANDIN_MOD
   private
 
   public :: DBSSTANDIN, DBSSTANDIN_BIND
+
+  public :: DBSSTANDIN_IFACE
 
   abstract interface
     subroutine DBSSTANDIN_IFACE(SQLSTR,LKECHO)

@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; base/sdichk.f90 keeps the legacy
 ! external procedure.
 module SDICHK_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: SDICHK
@@ -97,7 +98,7 @@ contains
        194 continue
     end do
     UPLIM = TMD0*PMSDIU
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(JOSTND,9195)&
             &TEMTPA /ACRtoHA,&
             &UPLIM  /ACRtoHA,&
@@ -124,7 +125,7 @@ contains
             & /2('***************'/),/)
     end if
     LFIXSD = .true.
-    if (.not. LMETRICVAR) then
+    if (.not. CFG_LMETRICVAR) then
        call ERRGRO(.true.,41)
     end if
     200 continue

@@ -152,15 +152,14 @@ DEFAULT_PROGRAM = "FVS{variant}"
 def program_target(template: str, variant: str) -> tuple[str, str]:
     """The command a variant's decks run, and the make target that builds it.
 
-    The default runs each variant's own program. A template such as
-    "FVSall --variant={variant}" will select a default configuration of a
-    combined program once SP15/SP16 provide one; until then the build target
-    must still be one of the per-variant programs.
+    The default runs each variant's own program. The working tree can use
+    "FVS --variant={variant}" while the pinned SP14 and older references
+    continue to run their per-variant programs.
     """
     command = template.format(variant=variant)
     target = command.split()[0]
-    if not re.fullmatch(r"FVS[a-z]{2}", target):
-        raise RuntimeError(f"no build rule for program {target!r} before SP15/SP16")
+    if not re.fullmatch(r"FVS(?:[a-z]{2})?", target):
+        raise RuntimeError(f"no build rule for program {target!r}")
     return command, target
 
 
@@ -208,20 +207,27 @@ def run_decks(directory: Path, variant: str, command: str, program: Path,
     return [line for line in lines if PROCESS_STATUS.fullmatch(line) or STATUS_LINE.match(line)]
 
 
+def build_program(tree: Path, target: str, jobs: int, env: dict[str, str], log_path: Path) -> Path:
+    with log_path.open("wb") as log:
+        built = subprocess.run(make_command(f"{target}.setup", f"-j{jobs}"), cwd=tree / "bin",
+                               env=env, stdout=log, stderr=subprocess.STDOUT)
+    program = tree / "bin" / (f"{target}.exe" if WINDOWS else target)
+    if built.returncode or not program.is_file():
+        raise RuntimeError(f"build failed; see {log_path}")
+    return program
+
+
 def build_and_run(tree: Path, variant: str, tests: dict[str, str], store: Path,
-                  jobs: int, env: dict[str, str], template: str = DEFAULT_PROGRAM) -> None:
+                  jobs: int, env: dict[str, str], template: str = DEFAULT_PROGRAM,
+                  program: Path | None = None) -> None:
     """Build the program a variant's decks use, run them, keep only generated files."""
     command, target = program_target(template, variant)
     scratch = store.with_name(store.name + ".partial")
     if scratch.exists():
         shutil.rmtree(scratch)
     (scratch / "files").mkdir(parents=True)
-    with (scratch / "build.log").open("wb") as log:
-        built = subprocess.run(make_command(f"{target}.setup", f"-j{jobs}"), cwd=tree / "bin",
-                               env=env, stdout=log, stderr=subprocess.STDOUT)
-    program = tree / "bin" / (f"{target}.exe" if WINDOWS else target)
-    if built.returncode or not program.is_file():
-        raise RuntimeError(f"build failed; see {scratch / 'build.log'}")
+    if program is None:
+        program = build_program(tree, target, jobs, env, scratch / "build.log")
     directory = tree / "tests" / f"FVS{variant}"
     status = run_decks(directory, variant, command, program, scratch / "suite.log", env)
     # The rewritten makefile is an input, not a result.
@@ -417,10 +423,16 @@ def main() -> int:
             print(f"  building and testing {len(pending)} of {len(args.variants)} variants; "
                   f"the rest are cached", flush=True)
 
+        program = None
+        if pending and state == "candidate" and program_target(args.program, pending[0][0])[1] == "FVS":
+            # One executable, separate processes and case directories. Never
+            # ask parallel workers to make changes in the same build directory.
+            program = build_program(tree, "FVS", args.jobs, env, cache / "build-FVS.log")
+
         def work(item: tuple[str, dict[str, str]]) -> str | None:
             try:
                 build_and_run(tree, item[0], item[1], stores[state, item[0]], args.jobs, env,
-                              args.program if mode else DEFAULT_PROGRAM)
+                              args.program if mode else DEFAULT_PROGRAM, program)
             except (RuntimeError, subprocess.TimeoutExpired) as error:
                 return f"FAIL {item[0]} ({state}): {error}"
             return None

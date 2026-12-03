@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for the volume entries NATCRS, OCFVOL, OBFVOL and
 ! GETEQN (SP12). Callers import the names from this module, so the compiler
-! checks their arguments. Each call goes to the implementation that the
-! variant's BINDIMPL routine bound when the program or library was loaded
-! (base/blkinit.c runs BLKINIT, which calls it). Implementations:
+! checks their arguments. Each call goes to the implementation that the variant table binds at selection. Implementations:
 ! NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME and GETEQN_VVOLUME (the 22
 ! U.S. variants, vvolume/fvsvol_vvolume_mod.f90); NATCRS_ON, OCFVOL_ON,
 ! OBFVOL_ON and GETEQN_ON (ON, canada/on/varvol_on_mod.f90). BC links neither.
@@ -25,6 +23,13 @@ module NATCRS_MOD
 
   public :: NATCRS, NATCRS_BIND, NATCRS_ARGS13, NATCRS_ARGS13_BIND, OCFVOL, OCFVOL_BIND, OBFVOL
   public :: OBFVOL_BIND, GETEQN, GETEQN_LEN10_BIND, GETEQN_LEN11_BIND
+
+  public :: NATCRS_IFACE
+  public :: NATCRS_ARGS13_IFACE
+  public :: OCFVOL_IFACE
+  public :: OBFVOL_IFACE
+  public :: GETEQN_LEN10_IFACE
+  public :: GETEQN_LEN11_IFACE
 
   abstract interface
     subroutine NATCRS_IFACE(TCF,MCF,SCF,BBFV,ISPC,D,H,TKILL,CRATIO,BARK,ITRNC,VMAX,BFMAX,RCULL,DECAY,WDSTMS,BIODRYIN,LIVEDEAD,CTKFLG,BTKFLG,IT)

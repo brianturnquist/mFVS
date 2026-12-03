@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMFOUT (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FMFOUT_METRIC (BC, ON); FMFOUT_VBASE (AK, BM, CA, CI, CR,
 ! CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/fmfout_ext.f90 keeps the legacy external symbols (FMFOUT) for
@@ -15,6 +14,8 @@ module FMFOUT_MOD
   private
 
   public :: FMFOUT, FMFOUT_BIND
+
+  public :: FMFOUT_IFACE
 
   abstract interface
     subroutine FMFOUT_IFACE(IYR,FLAME,FMD,IFIRE,CFTMP)

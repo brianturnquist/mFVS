@@ -2,6 +2,7 @@
 !   Write the normal-precision FVSSTD live-tree record   !
 !=======================================================!
 module FVSSTDREC_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FVSSTDREC
@@ -28,7 +29,7 @@ contains
     ! imperial eastern variants retain their reported volume selection,
     ! while metric callers retain CFV/WK1 and PTOCFV/PMRCFV. Scheduling,
     ! density-format selection and PDBH/PHT resets remain in the caller.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       ! Ontario's alternate volume methods divide BFV by FT3toM3 in VOLS
       ! to compensate for this output factor. Keep that producer contract
       ! and the original conversion-before-rounding of integer heights.

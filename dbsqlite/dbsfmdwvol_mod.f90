@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmdwvol.f90
 ! keeps the legacy external procedure.
 module DBSFMDWVOL_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFMDWVOL
@@ -66,7 +67,7 @@ contains
     call DBSCASE(1)
     iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
     !     INSURE THE DOWN WOOD VOLUME TABLE EXISTS IN DATBASE
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_Down_Wood_Vol_Metric"//CHAR(0))
     else
@@ -74,7 +75,7 @@ contains
             &"FVS_Down_Wood_Vol"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Down_Wood_Vol_Metric('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -126,7 +127,7 @@ contains
 
     VARD = VAR
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Down_Wood_Vol_Metric(CaseID,',&
             &'StandID,Year,DWD_Volume_0to76_Hard,DWD_Volume_76to152_Hard,',&
             &'DWD_Volume_152to305_Hard,DWD_Volume_305to508_Hard,',&

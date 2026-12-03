@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; vbase/prtrls.f90 keeps the legacy
 ! external procedure.
 module PRTRLS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: PRTRLS
@@ -260,7 +261,7 @@ contains
                    !  EASTERN VARIANTS
 
                 case ('CS','LS','NE','SN','ON')
-                   if (LMETRICVAR) then
+                   if (CFG_LMETRICVAR) then
                       write (KOLIST,9010) CLAB1(ITPLAB),NPLT,MGMID,&
                            &CLAB2(IWHO),ICYC,IFINT,JYR,IP
                       9010 format(/'COMPLETE ',A4,' LIST -- STAND: ',A26,T58,'MGMTID: ',&
@@ -295,7 +296,7 @@ contains
                    !  WESTERN VARIANTS
 
                 case default
-                   if (LMETRICVAR) then
+                   if (CFG_LMETRICVAR) then
                       write (KOLIST,9011) CLAB1(ITPLAB),NPLT,MGMID,&
                            &CLAB2(IWHO),ICYC,IFINT,JYR,IP
                       9011 format(/'COMPLETE ',A4,' LIST -- STAND: ',A26,T58,'MGMTID: ',&
@@ -396,7 +397,7 @@ contains
 
              ICDF = (DEFECT(I)-((DEFECT(I)/10000)*10000))/100
              IBDF = DEFECT(I)-((DEFECT(I)/100)*100)
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 IPTBAL = NINT(PTBALT(I)*FT2pACRtoM2pHA)
              else
                 IPTBAL = NINT(PTBALT(I))
@@ -414,7 +415,7 @@ contains
              case ('CS','LS','NE','SN','ON')
                 if (LFORMT) then
                    if (P.lt.9999.9995.and. DP.lt.9999.9995) then
-                      if (LMETRICVAR) then
+                      if (CFG_LMETRICVAR) then
                          write(KOLIST,9021) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                               &ISPECL(I),IPVEC(ITRE(I)),&
                               &P/ACRtoHA,&
@@ -447,7 +448,7 @@ contains
                               &1X,I2,1X,I2,1X,I3)
                       end if
                    else
-                      if (LMETRICVAR) then
+                      if (CFG_LMETRICVAR) then
                          write(KOLIST,9021) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                               &ISPECL(I),IPVEC(ITRE(I)),&
                               &P/ACRtoHA,&
@@ -477,7 +478,7 @@ contains
                       end if
                    end if
                 else
-                   if (LMETRICVAR) then
+                   if (CFG_LMETRICVAR) then
                       write(KOLIST,*) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                            &ISPECL(I),IPVEC(ITRE(I)),&
                            &P/ACRtoHA,&
@@ -508,7 +509,7 @@ contains
              case default
                 if (LFORMT) then
                    if (P.lt.9999.9995.and. DP.lt.9999.9995) then
-                      if (LMETRICVAR) then
+                      if (CFG_LMETRICVAR) then
                          write(KOLIST,9023) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                               &ISPECL(I),IPVEC(ITRE(I)),&
                               &P/ACRtoHA,&
@@ -541,7 +542,7 @@ contains
                               &1X,I3)
                       end if
                    else
-                      if (LMETRICVAR) then
+                      if (CFG_LMETRICVAR) then
                          write(KOLIST,9024) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                               &ISPECL(I),IPVEC(ITRE(I)),&
                               &P/ACRtoHA,&
@@ -575,7 +576,7 @@ contains
                       end if
                    end if
                 else
-                   if (LMETRICVAR) then
+                   if (CFG_LMETRICVAR) then
                       write(KOLIST,*) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                            &ISPECL(I),IPVEC(ITRE(I)),&
                            &P/ACRtoHA,&
@@ -619,7 +620,7 @@ contains
 
           if ((.not.LTREE).and.LFORMT.and.LHD) then
              if (LFORMT) call GROHED (KOLIST)
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 write (KOLIST,9011) CLAB1(ITPLAB),NPLT,MGMID,&
                      &CLAB2(IWHO),ICYC,IFINT,JYR,IP
              else
@@ -645,7 +646,7 @@ contains
 
           ICDF = (DEFECT(I)-((DEFECT(I)/10000)*10000))/100
           IBDF = DEFECT(I)-((DEFECT(I)/100)*100)
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              IPTBAL = NINT(PTBALT(I)*FT2pACRtoM2pHA)
           else
              IPTBAL = NINT(PTBALT(I))
@@ -663,7 +664,7 @@ contains
 
           if (LFORMT) then
              if (P.lt.9999.9995.and. DP.lt.9999.9995) then
-                if (LMETRICVAR) then
+                if (CFG_LMETRICVAR) then
                    write(KOLIST,9021) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                         &ISPECL(I),IPVEC(ITRE(I)),&
                         &P/ACRtoHA,&
@@ -688,7 +689,7 @@ contains
                         &((ITRUNC(I)+5)/100)
                 end if
              else
-                if (LMETRICVAR) then
+                if (CFG_LMETRICVAR) then
                    write(KOLIST,9020) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                         &ISPECL(I),IPVEC(ITRE(I)),&
                         &P/ACRtoHA,&
@@ -714,7 +715,7 @@ contains
                 end if
              end if
           else
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 write(KOLIST,*) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
                      &ISPECL(I),IPVEC(ITRE(I)),&
                      &P/ACRtoHA,&

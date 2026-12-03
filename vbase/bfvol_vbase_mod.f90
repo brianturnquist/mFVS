@@ -7,6 +7,7 @@
 ! dispatch/bfvol_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module BFVOL_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: BFVOL_VBASE
@@ -356,9 +357,9 @@ contains
 
     !  ONLY THE ALLEN PATH READS THESE TABLES. SELECT ITS TWO SCALARS
     !  AFTER THE LOG-RULE AND USER-EQUATION BYPASSES, AS IN THE ORIGINALS.
-    !  VARIANTCD IS CONSTANT FOR THE BUILD; OTHER NATIVE BANKS ARE UNUSED.
+    !  READ THE COEFFICIENT BANK FOR THE SELECTED VARIANT.
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('CI')
        D2HBRK = D2HBRKCI(ISPC)
        COFBVS = COFBVSCI(ISPC)

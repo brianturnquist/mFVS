@@ -7,6 +7,7 @@
 ! compiler checks their arguments; base/opfind.f90 keeps the legacy external
 ! procedures.
 module OPFIND_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: OPFIND, OPGET, OPGETC, OPCHPR, OPDONE, OPDEL1, OPDEL2, OPDEL3
@@ -84,7 +85,7 @@ contains
 
     !     SET THE DEFAULT VALUE FOR THE IMPERIAL->METRIC CONVERSIONS
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        do I = 1,N_METRIC_PRMS
           XMLT(I) = 1.
        end do
@@ -129,7 +130,7 @@ contains
     if (IACT(IREFN,2).lt.0) then
        call OPEVAL (IREFN,IRC)
        if (IRC.ne.0) return
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           call MCNVRT (IACT(IREFN,1),1,PRMS,XMLT)
        end if
     end if
@@ -151,7 +152,7 @@ contains
     !     MOVE THE PARAMETERS.
 
     do J = J1,J2
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           IX = J-J1+1
           if (IX .gt.0.and. IX .le. N_METRIC_PRMS)&
                &PARMS(J) = PARMS(J)*XMLT(IX)

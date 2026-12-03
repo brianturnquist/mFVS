@@ -6,8 +6,7 @@
 ! ECSTATUS, ECHARV, ECCALC, ECIN, ECKEY, ECINIT, ECNGET, ECNPUT, ECVOL and
 ! GETISPRETENDACTIVE (SP08 + MOD14). Callers import the names from this module,
 ! so the compiler checks their arguments. Each call goes to the implementation
-! that the variant's BINDIMPL routine bound when the program or library was
-! loaded (base/blkinit.c runs BLKINIT, which calls it): a variant that links
+! that the variant table binds at selection: a variant that links
 ! the extension binds its real routines, and one that does not binds the stubs
 ! that reproduce the former stub library. Implementations by suffix: _ECON (AK,
 ! BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT,
@@ -24,6 +23,18 @@ module EXECON_MOD
   public :: ECCALC, ECCALC_BIND, ECIN, ECIN_BIND, ECKEY, ECKEY_BIND, ECINIT
   public :: ECINIT_BIND, ECNGET, ECNGET_BIND, ECNPUT, ECNPUT_BIND, ECVOL
   public :: ECVOL_BIND, GETISPRETENDACTIVE, GETISPRETENDACTIVE_BIND
+
+  public :: ECSETP_IFACE
+  public :: ECSTATUS_IFACE
+  public :: ECHARV_IFACE
+  public :: ECCALC_IFACE
+  public :: ECIN_IFACE
+  public :: ECKEY_IFACE
+  public :: ECINIT_IFACE
+  public :: ECNGET_IFACE
+  public :: ECNPUT_IFACE
+  public :: ECVOL_IFACE
+  public :: GETISPRETENDACTIVE_IFACE
 
   abstract interface
     subroutine ECSETP_IFACE(IY)

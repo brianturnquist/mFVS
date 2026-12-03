@@ -2,6 +2,7 @@
 !   Handle the DESIGN keyword in INITRE      !
 !============================================!
 module INITDESIGN_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: INITDESIGN
@@ -23,7 +24,7 @@ contains
 
     ! Convert the incoming fields before testing presence, as in the metric
     ! readers. Only fields 1-7 belong to DESIGN; leave the other five intact.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       if (ARRAY(1) .lt.0.0) then
         ARRAY(1) = ARRAY(1) / HAtoACR
       else
@@ -54,7 +55,7 @@ contains
       XXG = GROSPC
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       if (BAF .lt.0.0) then
         XBAF = BAF/ACRtoHA
       else

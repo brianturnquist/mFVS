@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for CWCALC (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: CWCALC_LS (CS, LS, NE, ON, SN); CWCALC_VIE (AK, BC, BM, CA,
 ! CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS).
 ! dispatch/cwcalc_ext.f90 keeps the legacy external symbols (CWCALC) for
@@ -15,6 +14,8 @@ module CWCALC_MOD
   private
 
   public :: CWCALC, CWCALC_BIND
+
+  public :: CWCALC_IFACE
 
   abstract interface
     subroutine CWCALC_IFACE(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)

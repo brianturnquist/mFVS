@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/htgf_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module HTGF_LS_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: HTGF_LS, HTCONS_LS
@@ -56,7 +57,7 @@ contains
 
     !  HTCALC EQUATION SET
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('CS')
        IVARSP = 2
     case ('NE')
@@ -87,7 +88,7 @@ contains
 
        do I3 = I1,I2
           I = IND1(I3)
-          if (VARIANTCD .eq. 'CS') BAL = (1.0-(PCT(I)/100.))*BA
+          if (CFG_VARIANTCD .eq. 'CS') BAL = (1.0-(PCT(I)/100.))*BA
 
           !   CALL HTCALC TO CALCULATE AGE BASED ON CURRENT TREE HEIGHT
 
@@ -118,14 +119,14 @@ contains
           !  TEMPER THE ADJUSTMENT BY RELATIVE HEIGHT
           !  ADD A RANDOM INCREMENT COMMENSURATE WITH DG RANDOM INCREMENT.
 
-          if (VARIANTCD .eq. 'CS') then
+          if (CFG_VARIANTCD .eq. 'CS') then
              call BALMOD(ISPC,DBH(I),BAL,BA,GMOD,DEBUG)
-          else if (VARIANTCD .eq. 'LS') then
+          else if (CFG_VARIANTCD .eq. 'LS') then
              call BALMOD(ISPC,DBH(I),BA,RMSQD,GMOD,DEBUG)
           else
              call NEBALM(ISPC,DBH(I),GMOD)
           end if
-          if (VARIANTCD .eq. 'LS') then
+          if (CFG_VARIANTCD .eq. 'LS') then
              if (DEBUG)write(JOSTND,*)' AFTER BALMOD GMOD,HT,AVH= ',&
                   &GMOD,HT(I),AVH
           else
@@ -137,7 +138,7 @@ contains
           GMOD = (1.0-((1.0-GMOD)*(1.0-RELHTA)))*0.8
           HTG(I) = HTG(I)*(1.0+OLDRN(I))*GMOD
 
-          if (VARIANTCD .eq. 'LS') then
+          if (CFG_VARIANTCD .eq. 'LS') then
              if (DEBUG)write(JOSTND,*)' I,HTG,RELHTA,GMOD,OLDRN= ',&
                   &I,HTG(I),RELHTA,GMOD,OLDRN(I)
           else

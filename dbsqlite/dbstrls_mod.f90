@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbstrls.f90 keeps
 ! the legacy external procedure.
 module DBSTRLS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSTRLS
@@ -71,7 +72,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or. VARACD.eq.'SN' .or.&
             &VARACD.eq.'NE' .or. VARACD.eq.'ON') then
           TBLNAME = 'FVS_TreeList_East_Metric'
@@ -95,7 +96,7 @@ contains
     iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
     iRet = fsql3_tableexists(IoutDBref,TRIM(TBLNAME)//CHAR(0))
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE ' // TRIM(TBLNAME) //&
                &' (CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -181,7 +182,7 @@ contains
     !     `SCuFt`
     !     TO ACCOUNT FOR ADDING TO DATABASE CREATED PROIR TO UPGRADE
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO ',TBLNAME,&
             &' (CaseID,StandID,Year,PrdLen,',&
             &'TreeId,TreeIndex,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
@@ -254,7 +255,7 @@ contains
 
              !           SET CROWN WIDTH.
 
-             if (.not. LMETRICVAR) then
+             if (.not. CFG_LMETRICVAR) then
                 CW = CRWDTH(I)
              end if
 
@@ -266,7 +267,7 @@ contains
 
              !           SET TRUNCATED (TOPKILL) HEIGHT
 
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 ITRNK = INT(real((ITRUNC(I)+5)*.01*FTtoM))
              else
                 ITRNK = INT((ITRUNC(I)+5)/100)
@@ -320,20 +321,20 @@ contains
              ColNumber = ColNumber+1
              iRet = fsql3_bind_int(IoutDBref,ColNumber,ISPECL(I))
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 iRet = fsql3_bind_int(IoutDBref,ColNumber,IPVEC(ITRE(I)))
              else
                 iRet = fsql3_bind_int(IoutDBref,ColNumber,ITRE(I))
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = P/ACRtoHA
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,P)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = DP/ACRtoHA
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -341,14 +342,14 @@ contains
                 DDBH = DBH(I)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = DBH(I)*INtoCM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,DDBH)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = DGI*INtoCM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -356,7 +357,7 @@ contains
                 DHT = HT(I)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = HT(I)*FTtoM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -364,7 +365,7 @@ contains
                 DHTG = HTG(I)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = HTG(I)*FTtoM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -373,7 +374,7 @@ contains
              ColNumber = ColNumber+1
              iRet = fsql3_bind_int(IoutDBref,ColNumber,ICR(I))
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = CRWDTH(I)*FTtoM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -381,11 +382,11 @@ contains
              end if
              ColNumber = ColNumber+1
              iRet = fsql3_bind_int(IoutDBref,ColNumber,IDMR)
-             if (.not. LMETRICVAR) then
+             if (.not. CFG_LMETRICVAR) then
                 DPCT = PCT(I)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = PCT(I)
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -394,7 +395,7 @@ contains
              ColNumber = ColNumber+1
              iRet = fsql3_bind_int(IoutDBref,ColNumber,IPTBAL)
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = CFV(I)*FT3toM3
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -402,7 +403,7 @@ contains
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,DCFV)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = WK1(I)*FT3toM3
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -410,7 +411,7 @@ contains
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,DWK1)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = BFV(I)*FT3toM3
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -428,7 +429,7 @@ contains
              ColNumber = ColNumber+1
              iRet = fsql3_bind_int(IoutDBref,ColNumber,ITRNK)
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = ESTHT*FTtoM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -436,18 +437,18 @@ contains
              end if
              ColNumber = ColNumber+1
              iRet = fsql3_bind_int(IoutDBref,ColNumber,IPVEC(ITRE(I)))
-             if (.not. LMETRICVAR) then
+             if (.not. CFG_LMETRICVAR) then
                 DHT2TD2 = HT2TD(I,2)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = HT2TD(I,2)*FTtoM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,DHT2TD2)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = HT2TD(I,1)*FTtoM
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -455,7 +456,7 @@ contains
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,DHT2TD1)
              end if
              ColNumber = ColNumber+1
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 XB = TREAGE
                 iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
              else
@@ -499,7 +500,7 @@ contains
 
        !       SET TRUNCATED (TOPKILL) HEIGHT
 
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           ITRNK = INT(real((ITRUNC(I)+5)*.01*FTtoM))
        else
           ITRNK = INT((ITRUNC(I)+5)/100)
@@ -510,7 +511,7 @@ contains
        !       BEEN SET, IN WHICH CASE IT IS EQUAL TO CURRENT HEIGHT
 
        if (NORMHT(I) .ne.0) then
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              ESTHT = ((real(NORMHT(I))+5)/100)
           else
              ESTHT = (real(NORMHT(I))+5)/100
@@ -561,20 +562,20 @@ contains
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,ISPECL(I))
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           iRet = fsql3_bind_int(IoutDBref,ColNumber,IPVEC(ITRE(I)))
        else
           iRet = fsql3_bind_int(IoutDBref,ColNumber,ITRE(I))
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = P/ACRtoHA
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
           iRet = fsql3_bind_double(IoutDBref,ColNumber,P)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = DP/ACRtoHA
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -582,14 +583,14 @@ contains
           DDBH = DBH(I)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = DBH(I)*INtoCM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
           iRet = fsql3_bind_double(IoutDBref,ColNumber,DDBH)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = DGI*INtoCM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -597,7 +598,7 @@ contains
           DHT = HT(I)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = HT(I)*FTtoM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -605,7 +606,7 @@ contains
           DHTG = HTG(I)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = HTG(I)*FTtoM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -614,7 +615,7 @@ contains
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,ICR(I))
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = CRWDTH(I)*FTtoM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -622,11 +623,11 @@ contains
        end if
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,IDMR)
-       if (.not. LMETRICVAR) then
+       if (.not. CFG_LMETRICVAR) then
           DPCT = PCT(I)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = PCT(I)
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -635,7 +636,7 @@ contains
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,IPTBAL)
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = CFV(I)*FT3toM3
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -643,7 +644,7 @@ contains
           iRet = fsql3_bind_double(IoutDBref,ColNumber,DCFV)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = WK1(I)*FT3toM3
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -651,7 +652,7 @@ contains
           iRet = fsql3_bind_double(IoutDBref,ColNumber,DWK1)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = BFV(I)*FT3toM3
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -669,7 +670,7 @@ contains
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,ITRNK)
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = ESTHT*FTtoM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -677,18 +678,18 @@ contains
        end if
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,IPVEC(ITRE(I)))
-       if (.not. LMETRICVAR) then
+       if (.not. CFG_LMETRICVAR) then
           DHT2TD2 = HT2TD(I,2)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = HT2TD(I,2)*FTtoM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
           iRet = fsql3_bind_double(IoutDBref,ColNumber,DHT2TD2)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = HT2TD(I,1)*FTtoM
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else
@@ -696,7 +697,7 @@ contains
           iRet = fsql3_bind_double(IoutDBref,ColNumber,DHT2TD1)
        end if
        ColNumber = ColNumber+1
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XB = TREAGE
           iRet = fsql3_bind_double(IoutDBref,ColNumber,XB)
        else

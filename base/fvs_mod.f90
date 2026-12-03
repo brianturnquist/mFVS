@@ -20,7 +20,7 @@ contains
     use EVTSTV_MOD, only: EVTSTV
     use PCTILE_MOD, only: PCTILE
     use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetCmdLine, fvsRestart, fvsStopPoint, getAmStopping, ClearRestartCode
-    use VARCFG_MOD, only: CFG_MAXTP1
+    use VARCFG_MOD, only: CFG_MAXTP1, VARIANT_SELECTED, FVS_NO_VARIANT
     use FVSSTD_MOD, only: FVSSTD
     use DISPLY_MOD, only: DISPLY
     use INITRE_MOD, only: INITRE
@@ -91,6 +91,11 @@ contains
     integer :: IRSTRTCD,ISTOPDONE,IRTNCD,ISTOPRES,lenCl
 
     !     ******************     EXECUTION BEGINS     ******************
+
+    if (.not.VARIANT_SELECTED()) then
+       IRTNCD = FVS_NO_VARIANT
+       return
+    end if
 
     DEBUG = .false.
 

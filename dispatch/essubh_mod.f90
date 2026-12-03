@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESSUBH (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESSUBH_AK (AK); ESSUBH_BM (BM); ESSUBH_CA (CA, OC);
 ! ESSUBH_CI (CI); ESSUBH_CR (CR); ESSUBH_CS (CS); ESSUBH_EC (EC); ESSUBH_EM
 ! (EM); ESSUBH_IE (IE); ESSUBH_KT (KT); ESSUBH_LS (LS); ESSUBH_NC (NC);
@@ -19,6 +18,10 @@ module ESSUBH_MOD
   private
 
   public :: ESSUBH, ESSUBH_ARGS7_BIND, ESSUBH_ARGS9_BIND, ESSUBH_ARGS11_BIND
+
+  public :: ESSUBH_ARGS7_IFACE
+  public :: ESSUBH_ARGS9_IFACE
+  public :: ESSUBH_ARGS11_IFACE
 
   abstract interface
     subroutine ESSUBH_ARGS7_IFACE(I,HHT,DELAY,GENTIM,TRAGE,JOSTND,DEBUG)

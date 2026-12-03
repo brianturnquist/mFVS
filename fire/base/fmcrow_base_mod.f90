@@ -7,6 +7,7 @@
 ! dispatch/fmcrow_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCROW_BASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMCROW_BASE
@@ -133,7 +134,7 @@ contains
        !       TABLE LENGTHS DIFFER. USE THE COMPILE-TIME VARIANT SO THE
        !       SPECIES MAPPING DOES NOT DEPEND ON GRINIT HAVING RUN.
 
-       if (VARIANTCD .eq. 'NC') then
+       if (CFG_VARIANTCD .eq. 'NC') then
           SPI = ISPMAPNC(ISP(I))
        else
           SPI = ISPMAPKT(ISP(I))

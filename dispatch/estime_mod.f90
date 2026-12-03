@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESTIME (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESTIME_AK (AK); ESTIME_ESTB (BC, BM, CA, CI, CR, CS, EC, EM,
 ! IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS). ESTIME has
 ! implementations with different argument lists, so its name is a generic
@@ -16,6 +15,9 @@ module ESTIME_MOD
   private
 
   public :: ESTIME, ESTIME_ARGS0_BIND, ESTIME_ARGS2_BIND
+
+  public :: ESTIME_ARGS0_IFACE
+  public :: ESTIME_ARGS2_IFACE
 
   abstract interface
     subroutine ESTIME_ARGS0_IFACE()

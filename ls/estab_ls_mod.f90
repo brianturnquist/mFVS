@@ -15,7 +15,7 @@ contains
 
   subroutine ESTAB_LS (KDT)
     use DBSTALLY_MOD, only: DBSTALLY
-    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS
+    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS, CFG_MAXSP
     use BACHLO_MOD, only: BACHLO
     use ESRANN_MOD, only: ESRANN, ESRNSD
     use CWCALC_MOD, only: CWCALC
@@ -74,7 +74,7 @@ contains
     integer :: L,K,IBRKUP,JJ,MXRR,ITP,ISHADE,IPNSPE,IDO,ITPP,IEVTYR
     integer :: IREP,NTIMES,IPOLD,ITYPEP,IEND,ISTART,NCOUNT,IPYEAR
     integer :: IACTK,NP,IZERO,MYDO,II,ISER,J,NN,ITODO,NTODO,IDUP,N,I
-    integer :: KDT,NOFSPE,ITRNIN,NEWTPP
+    integer :: KDT,ITRNIN,NEWTPP
     real    :: ZHARV,FLOKDT,FLONPT,TCROP1,TCROP2,TTOTTP,DUP,DUPNPT,PNONE
     real    :: DRAW,SUM,FTEMP,FTEMP2,GENTIM,SUM1,SUM2,TBAAA,SUMPRB
     character(len=3) :: FINAL
@@ -82,7 +82,7 @@ contains
     data CBLANK/'  '/,CPREP/'NONE','MECH','BURN','ROAD'/,CTOPO/&
          &'BOTM','LOWR',' MID','UPPR','RIDG'/,MYTYPE/9*1,2*5,2*2,3*3,4,&
          &12*5,1/,IDCMP1/10000000/,MYHABG/4*1,4*2,3,4,6*5/,&
-         &MYACTS/430,431,491,493/,NOFSPE/MAXSP_NATIVE/
+         &MYACTS/430,431,491,493/
     data FINAL/"ALL"/
 
     !     INITIALIZE ARRAYS AND VARIABLES
@@ -109,7 +109,7 @@ contains
        40 continue
     end do
     do I = 1,2
-       do N = 1,NOFSPE
+       do N = 1,CFG_MAXSP
           FIRST(I,N) = 0.1
        end do
     end do
@@ -117,7 +117,7 @@ contains
     TCROP2 = 0.0
     TTOTTP = 0.0
     WTAVEHT = 0.0
-    do I = 1,NOFSPE
+    do I = 1,CFG_MAXSP
        TOTTPA(I) = 0.0
        AVEHT(I) = 0.0
        SUMPX(I) = 0.0
@@ -206,7 +206,7 @@ contains
        FTEMP = DBH(I)
        if (FTEMP.ge.REGNBK) go to 177
        NN = ISP(I)
-       if (NN.lt.1.or.NN.gt.NOFSPE) go to 177
+       if (NN.lt.1.or.NN.gt.CFG_MAXSP) go to 177
        FTEMP2 = PROB(I)
        PASTPA(NN) = PASTPA(NN)+FTEMP2
        TCROP2 = TCROP2 +FTEMP2
@@ -389,14 +389,14 @@ contains
              IHAB = IPHAB(NNID)
              ISER = MYHABG(IHAB)
              if (DEBUG) then
-                write(JOSTND,6033) NNID,NOFSPE,IPREP,NTALLY,ISER,IFO,&
+                write(JOSTND,6033) NNID,CFG_MAXSP,IPREP,NTALLY,ISER,IFO,&
                      &SLO,BAA,ELEV,ASPECT
                 6033 format(/,72('='),/,'PLOT=',I4,'  NOFSPE=',I4,'  IPREP=',I3,&
                      &'  NTALLY=',I3,'  ISER=',I3,/,'IFO=',I3,&
                      &'  SLO=',F5.2,'  BAA=',F7.2,'  ELEV=',F6.1,'  ASPECT=',F7.3)
-                write(JOSTND,*) 'OCURHT = ',(OCURHT(IHAB,I),I = 1,NOFSPE)
-                write(JOSTND,*) 'OCURNF = ',(OCURNF(IFO,I),I = 1,NOFSPE)
-                write(JOSTND,*) 'XESMLT = ',(XESMLT(I),I = 1,NOFSPE)
+                write(JOSTND,*) 'OCURHT = ',(OCURHT(IHAB,I),I = 1,CFG_MAXSP)
+                write(JOSTND,*) 'OCURNF = ',(OCURNF(IFO,I),I = 1,CFG_MAXSP)
+                write(JOSTND,*) 'XESMLT = ',(XESMLT(I),I = 1,CFG_MAXSP)
              end if
              if (STOADJ.lt.0.0001) go to 137
 
@@ -758,7 +758,7 @@ contains
        232 continue
     end do
     233 continue
-    do N = 1,NOFSPE
+    do N = 1,CFG_MAXSP
        AVEHT(N) = SUMPX(N)/(SUMPI(N)+ .00001)
        if (BESTPA(N).lt.0.5) AVEHT(N) = 0.0
        TOTPCT(N) = (TOTTPA(N)/(TTOTTP+.00001))*100.0
@@ -791,7 +791,7 @@ contains
          &' IN THE FALL OF',I5,'.')
     N = 0
     CLAST(1) = CBLANK
-    do I = 1,NOFSPE
+    do I = 1,CFG_MAXSP
        if (IPLANT(I).lt.1) go to 207
        N = N+1
        CLAST(N) = NSP(I,1)(1:2)
@@ -812,7 +812,7 @@ contains
          &'SPECIES',/,5X,7('-'),1X,5('-'),1X,5('-'),5X,5('-'),1X,5('-'),&
          &1X,7('-'),5X,5('-'),1X,5('-'),1X,7('-') )
     SUMPRB = 1.1
-    do I = 1,NOFSPE
+    do I = 1,CFG_MAXSP
        if (TOTTPA(I).le.0..and. BESTPA(I).le.0..and. PASTPA(I).le.0.)&
             &go to 222
        write(JOREGT,6014) NSP(I,1)(1:2),TOTTPA(I),TOTPCT(I),BESTPA(I),&
@@ -837,7 +837,7 @@ contains
 
     call DBCHK (DEBUG,'ESPSUM',6,ICYC)
     if (DEBUG) then
-       write(JOREGT,6018) (NSP(I,1),I = 1,NOFSPE)
+       write(JOREGT,6018) (NSP(I,1),I = 1,CFG_MAXSP)
        6018 format('IN ESTAB (ESPSUM PLOT SUMMARY): '/&
             &'     SLOPE ASPECT HAB. TOPO SITE       ',&
             &' <------PLOT OVERSTORY DENSITY (SQ.FT./ACRE)----->',/,&
@@ -848,7 +848,7 @@ contains
           NN = IPHYS(NNID)
           ITEMP = IPPREP(I*IDUP)
           write(JOREGT,6020) NNID,PSLO(NNID),N,IPHAB(NNID),CTOPO(NN),&
-               &CPREP(ITEMP),BAAA(NNID),(OVER(J,NNID),J = 1,NOFSPE)
+               &CPREP(ITEMP),BAAA(NNID),(OVER(J,NNID),J = 1,CFG_MAXSP)
           6020 format(1X,I3,F6.2,I6,2X,I3,1X,1X,A4,5X,A4,F6.0,&
                &(/,2X,11F4.0))
           221 continue

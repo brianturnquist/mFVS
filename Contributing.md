@@ -24,7 +24,8 @@ not authorize other arithmetic changes; see the [parity guidance](tests/parity/R
 The `.save` files in `tests/` contain results from upstream FVS releases, and some tests differ from them or stop with a non-zero code even in unmodified code. They therefore cannot show whether *your* change altered results. For module/procedure/state restructuring, compare with the fixed post-repair source and the immediate pre-change commit:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --cache-dir /private/tmp/mfvs-corrected
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --immediate 5d5becbf --program 'FVS --variant={variant}' --cache-dir /private/tmp/mfvs-suite
 ```
 
 The suite checks source membership, runs the current decks on all three
@@ -62,9 +63,10 @@ Run comparisons in temporary directories and discard generated outputs and build
 
 ## How the build works
 
-Each variant uses `bin/FVS_common_sources.txt` and the `PRGPRM.f90` named
-by its `bin/FVSxx_sourceList.txt`. Make compiles original source paths and
-stages selected includes and headers in `bin/FVSxx_buildDir`.
+Make uses the common source list and `common/PRGPRM.f90` to build `FVS`
+once. It compiles original source paths and stages selected includes and
+headers in `bin/FVS_buildDir`. The runtime configuration is selected before
+opening a keyword or restart file.
 
 - Every file selected for a build needs a unique basename in that build. The build helper rejects duplicates.
 - Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.

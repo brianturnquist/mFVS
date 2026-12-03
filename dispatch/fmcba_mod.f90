@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMCBA, SNGCOE, PNFGS, PNWET (SP11 + MOD14).
 ! Callers import the names from this module, so the compiler checks their
-! arguments. Each call goes to the implementation that the variant's BINDIMPL
-! routine bound when the program or library was loaded (base/blkinit.c runs
-! BLKINIT, which calls it). Implementations: FMCBA_AK (AK); FMCBA_BASE (BC, IE,
+! arguments. Each call goes to the implementation that the variant table binds at selection. Implementations: FMCBA_AK (AK); FMCBA_BASE (BC, IE,
 ! KT); FMCBA_BM (BM); FMCBA_CA (CA, OC); FMCBA_CI (CI); FMCBA_CR (CR); FMCBA_CS
 ! (CS); FMCBA_EC (EC); FMCBA_EM (EM); FMCBA_LS (LS, ON); FMCBA_NC (NC);
 ! FMCBA_NE (NE); FMCBA_PN (OP, PN); FMCBA_SN (SN); FMCBA_SO (SO); FMCBA_TT
@@ -19,6 +17,11 @@ module FMCBA_MOD
 
   public :: FMCBA, FMCBA_BIND, SNGCOE, SNGCOE_BIND, PNFGS, PNFGS_BIND, PNWET
   public :: PNWET_BIND
+
+  public :: FMCBA_IFACE
+  public :: SNGCOE_IFACE
+  public :: PNFGS_IFACE
+  public :: PNWET_IFACE
 
   abstract interface
     subroutine FMCBA_IFACE(IYR,ISWTCH)

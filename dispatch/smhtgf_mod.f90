@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for SMHTGF (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: SMHTGF_BM (BM); SMHTGF_CA (CA, OC); SMHTGF_CI (CI);
 ! SMHTGF_EC (EC); SMHTGF_EM (EM); SMHTGF_SO (SO); SMHTGF_TT (TT); SMHTGF_WS
 ! (WS). SMHTGF has implementations with different argument lists, so its name
@@ -19,6 +18,14 @@ module SMHTGF_MOD
   public :: SMHTGF, SMHTGF_ARGS5_BIND, SMHTGF_ARGS7_BIND, SMHTGF_ARGS8_BIND
   public :: SMHTGF_ARGS8_EC_BIND, SMHTGF_ARGS9_BIND, SMHTGF_ARGS10_BIND
   public :: SMHTGF_ARGS11_BIND
+
+  public :: SMHTGF_ARGS5_IFACE
+  public :: SMHTGF_ARGS7_IFACE
+  public :: SMHTGF_ARGS8_IFACE
+  public :: SMHTGF_ARGS8_EC_IFACE
+  public :: SMHTGF_ARGS9_IFACE
+  public :: SMHTGF_ARGS10_IFACE
+  public :: SMHTGF_ARGS11_IFACE
 
   abstract interface
     subroutine SMHTGF_ARGS5_IFACE(ISPC,I,HTGRTH,CR,TPCCF)

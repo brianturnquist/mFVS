@@ -2,6 +2,7 @@
 !   mistoe : mistprt_mod   !
 !==========================!
 module MISTPRT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: MISTPRT
@@ -23,7 +24,7 @@ contains
     ! Only the input and echoed threshold use metric units. MISPRT and
     ! both mistletoe models continue to compare DMRMIN with DBH in inches.
     PRTMIS = .true.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       if (LNOTBK(1).and.ARRAY(1).ge.0.0) DMRMIN = ARRAY(1)*CMtoIN
       if (LKECHO)write(JOSTND,620) KEYWRD,DMRMIN*INtoCM
     else

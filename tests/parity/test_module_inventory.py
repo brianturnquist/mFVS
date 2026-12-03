@@ -147,45 +147,19 @@ class ModuleInventoryChecks(unittest.TestCase):
         kinds = {"storage dimension", "active extent", "identity test", "initializer"}
         self.assertTrue(self.configuration["sites"])
         self.assertTrue(all(site["kind"] in kinds and site["use"] for site in self.configuration["sites"]))
-        # SP11 + MOD14 removed FMBIOGRP and SP12 DGCONS_ENTRY: only PRGPRM still differs by variant.
-        self.assertEqual(set(self.configuration["per_variant_includes"]), {"PRGPRM.F90"})
-        self.assertLessEqual({"MAXSP_NATIVE", "MAXTRE", "VARIANTCD", "LMETRICVAR"},
-                             set(self.configuration["parameters"]))
-        # SP04 converted every constant-expression identity test to runtime
-        # values in VARCFG_MOD (base/varcfg_mod.f90): none may remain.
-        constant = {s["source"] for s in self.configuration["sites"]
-                    if s["name"] in ("VARIANTCD", "LMETRICVAR") and s["use"] == "parameter expression"}
-        self.assertEqual(constant, set())
-        # SP14a: the active table lengths agree with each default, while
-        # establishment COMMON uses the same storage bounds in every build.
-        tables = (ROOT / "base/native_extents_mod.f90").read_text()
-        for variant, view in manifest_views().items():
-            prgprm = ROOT / view["PRGPRM.F90"]
-            native = native_values(prgprm)
-            for name in ("MAXSP", *ESTABLISHMENT_STORAGE):
-                table = re.search(rf"\b{name}_{variant.upper()}\s*=\s*(\d+)", tables)
-                self.assertIsNotNone(table, (variant, name))
-                self.assertEqual(int(table[1]), native[name], (variant, name))
-            for name, maximum in ESTABLISHMENT_STORAGE.items():
-                self.assertRegex(prgprm.read_text(), rf"\b{name}\s*=\s*{maximum}\b")
-        # SP14: every build compiles the same species-indexed tables at the
-        # maximum capacity, while the tree-record and plot limits remain native.
-        # The PRGPRM files are the manifests' selections, not every copy on
-        # disk (build directories hold staged, possibly stale, copies).
-        for prgprm in sorted({ROOT / view["PRGPRM.F90"] for view in manifest_views().values()}):
-            text = prgprm.read_text(encoding="latin1")
-            storage = re.findall(r"parameter\s*\(\s*MAXSP\s*=\s*(\d+)\s*\)", text, re.I)
-            native = re.findall(r"parameter\s*\(\s*MAXSP_NATIVE\s*=\s*(\d+)\s*\)", text, re.I)
-            self.assertEqual(len(storage), 1, prgprm)
-            self.assertEqual(storage, [str(STORAGE["MAXSP"])], prgprm)
-            self.assertEqual(len(native), 1, prgprm)
-            self.assertLessEqual(int(native[0]), int(storage[0]), prgprm)
-            # SP06: the same for the tree-record and plot limits.
-            for size in ("MAXTRE", "MAXPLT"):
-                storage = re.findall(rf"parameter\s*\(\s*{size}\s*=\s*(\d+)\s*\)", text, re.I)
-                native = re.findall(rf"parameter\s*\(\s*{size}_NATIVE\s*=\s*(\d+)\s*\)", text, re.I)
-                self.assertEqual(len(storage), 1, (prgprm, size))
-                self.assertEqual(native, storage, (prgprm, size))
+        # SP15: there is one PRGPRM for storage and identity is selected
+        # at runtime. The separate variant-table report checks native sizes.
+        self.assertEqual(self.configuration["per_variant_includes"], {})
+        self.assertEqual(self.configuration["parameters"], {})
+        self.assertEqual({view["PRGPRM.F90"] for view in manifest_views().values()},
+                         {"common/PRGPRM.f90"})
+        identity = {site["name"] for site in self.configuration["sites"]}
+        self.assertTrue({"CFG_VARIANTCD", "CFG_LMETRICVAR"} <= identity)
+        self.assertFalse({"VARIANTCD", "LMETRICVAR"} & identity)
+        writers = {site["source"] for site in self.configuration["sites"]
+                   if site["name"] == "VARACD" and site["use"] == "runtime assignment"}
+        self.assertEqual(writers, {"base/varcfg_mod.f90"})
+        self.assertEqual(native_values(ROOT / "common/PRGPRM.f90"), STORAGE | ESTABLISHMENT_STORAGE)
         # SP06 moved every tree and plot active extent to CFG_MAXTRE,
         # CFG_MAXTP1 and CFG_MAXPLT. Only the reviewed storage uses remain:
         # the SSTAGE helpers' dimension dummies (in SSTAGE_MOD since MOD13e,
@@ -213,8 +187,7 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(variant=variant):
                 code = variant.upper()
                 root, = [u for u in units if u["name"] == f"BLKINIT_{code}"]
-                binder, *initializers = [call["name"] for call in root["calls"]]
-                self.assertEqual(binder, f"BINDIMPL_{code}")
+                initializers = [call["name"] for call in root["calls"]]
                 self.assertEqual(initializers[0], f"BLKDAT_{code}")
                 self.assertTrue(all(former.fullmatch(name) for name in initializers))
                 families = {name.split("_")[0] for name in initializers}
@@ -374,17 +347,13 @@ class ModuleInventoryChecks(unittest.TestCase):
             expected = sorted(DEFERRED)
         self.assertEqual(deferred, expected, missing)
 
-    def test_native_load_time_initializer_interfaces(self) -> None:
-        # The shared C entry selects the same native root and zero-argument
-        # interface for each build. Each root calls its own BLKDAT.
-        root, = [unit for unit in self.units if unit["name"] == "BLKINIT"]
-        variants = {v.upper() for v in manifest_views()}
-        self.assertEqual({name.upper() for name in root["variants"]}, variants)
-        source = (ROOT / root["source"]).read_text()
-        choices = re.findall(r"case \('([A-Z]{2})'\)\s+call BLKINIT_([A-Z]{2})\(\)", source)
-        self.assertEqual(sorted(choices), [(code, code) for code in sorted(variants)])
-        interfaces = {item["code"].upper() for item in root["interfaces"]}
-        for code in sorted(variants):
+    def test_selected_initializer_interfaces(self) -> None:
+        # SP15's selected row points to a checked, zero-argument initializer.
+        table = self.unit("base/variant_defaults_mod.f90", "VARIANT_DEFAULTS_MOD")
+        interfaces = {item["code"].upper() for item in table["interfaces"]}
+        self.assertFalse(any(u["name"].startswith("BINDIMPL_") for u in self.units))
+        self.assertNotIn("base/blkinit.c", self.index["files"])
+        for code in sorted(v.upper() for v in manifest_views()):
             name = f"BLKINIT_{code}"
             self.assertIn(f"SUBROUTINE {name}()", interfaces)
             unit, = [unit for unit in self.units if unit["name"] == name]

@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; base/oprdat.f90 keeps the legacy
 ! external procedure.
 module OPRDAT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: OPRDAT
@@ -44,7 +45,7 @@ contains
     !     IMPERIAL VARIANTS READ AT MOST 10 PARAMETERS PER ACTIVITY; METRIC
     !     VARIANTS READ UP TO N_METRIC_PRMS SO THEY CAN BE UNIT-CONVERTED.
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        MXREAD = MXADDP
     else
        MXREAD = 10
@@ -67,7 +68,7 @@ contains
           read (WKSTR1,*) IACTK,IDT,NPRMS,(PRMS(I),I = 1, &
                & MIN(NPRMS,MXREAD))
           if (IDT.ge.IY(ICYC)) then
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 call MCNVRT(IACTK,1,PRMS,CPRMS)
                 do I = 1,NPRMS
                    PRMS(I) = PRMS(I) * CPRMS(I)

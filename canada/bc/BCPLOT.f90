@@ -33,21 +33,24 @@ end TYPE
 
 !     STRUCTURE FOR THE FITTED MORTALITY MODELS.
 
+! This coefficient bank belongs to the BC model at every default.
+integer, parameter :: BCPLOT_SPECIES = 15
+
 TYPE MRT_DESCRIPTION
    !  NATIVE COEFFICIENT TABLE (SP05): COMPONENTS HAVE THE VARIANT'S OWN
    !  SPECIES EXTENT, NOT THE SPECIES STORAGE SIZE.
    SEQUENCE
    character (LEN = 15)  :: PrettyName ! BEC to site series
    character (LEN = 1)   :: pad ! stop alignment warning
-   logical             :: FIT(MAXSP_NATIVE) ! TRUE=fitted
-   real                :: CON(MAXSP_NATIVE) ! constant
-   real                :: INVDBH(MAXSP_NATIVE) ! 1./diameter (cm**-1)
-   real                :: DBH(MAXSP_NATIVE) ! diameter (cm)
-   real                :: DBHSQ(MAXSP_NATIVE) ! diameter (cm**2)
-   real                :: RDBH(MAXSP_NATIVE) ! relative diameter (cm/cm)
-   real                :: BAL(MAXSP_NATIVE) ! BAL (m**2/ha)
-   real                :: SQRTBA(MAXSP_NATIVE) ! SQRT((m**2/ha)**0.5)
-   real                :: SPH(MAXSP_NATIVE) ! stems/ha (all trees)
+   logical             :: FIT(BCPLOT_SPECIES) ! TRUE=fitted
+   real                :: CON(BCPLOT_SPECIES) ! constant
+   real                :: INVDBH(BCPLOT_SPECIES) ! 1./diameter (cm**-1)
+   real                :: DBH(BCPLOT_SPECIES) ! diameter (cm)
+   real                :: DBHSQ(BCPLOT_SPECIES) ! diameter (cm**2)
+   real                :: RDBH(BCPLOT_SPECIES) ! relative diameter (cm/cm)
+   real                :: BAL(BCPLOT_SPECIES) ! BAL (m**2/ha)
+   real                :: SQRTBA(BCPLOT_SPECIES) ! SQRT((m**2/ha)**0.5)
+   real                :: SPH(BCPLOT_SPECIES) ! stems/ha (all trees)
 end TYPE
 
 !     STRUCTURE FOR THE FITTED LARGE TREE HEIGHT GROWTH MODELS.
@@ -58,22 +61,22 @@ TYPE LTH_DESCRIPTION
    SEQUENCE
    character (LEN = 15)  :: PrettyName ! BEC to site series
    character (LEN = 1)   :: pad ! stop alignment warning
-   logical             :: FIT(MAXSP_NATIVE) ! TRUE=fitted
-   real                :: MLT(MAXSP_NATIVE) ! mult (READCORH keywd)
-   real                :: A1(MAXSP_NATIVE) ! species constant
-   real                :: B1(MAXSP_NATIVE) !
-   real                :: B2(MAXSP_NATIVE) !
-   real                :: SI(MAXSP_NATIVE) ! site constant
-   real                :: B3(MAXSP_NATIVE) !
-   real                :: C(MAXSP_NATIVE) !
+   logical             :: FIT(BCPLOT_SPECIES) ! TRUE=fitted
+   real                :: MLT(BCPLOT_SPECIES) ! mult (READCORH keywd)
+   real                :: A1(BCPLOT_SPECIES) ! species constant
+   real                :: B1(BCPLOT_SPECIES) !
+   real                :: B2(BCPLOT_SPECIES) !
+   real                :: SI(BCPLOT_SPECIES) ! site constant
+   real                :: B3(BCPLOT_SPECIES) !
+   real                :: C(BCPLOT_SPECIES) !
 
-   real                :: CN(MAXSP_NATIVE) ! new structure
-   real                :: CNSI(MAXSP_NATIVE) !
-   real                :: DG(MAXSP_NATIVE) !
-   real                :: DG2(MAXSP_NATIVE) !
-   real                :: DBH1(MAXSP_NATIVE) !
-   real                :: DBH2(MAXSP_NATIVE) !
-   real                :: HT2(MAXSP_NATIVE) !
+   real                :: CN(BCPLOT_SPECIES) ! new structure
+   real                :: CNSI(BCPLOT_SPECIES) !
+   real                :: DG(BCPLOT_SPECIES) !
+   real                :: DG2(BCPLOT_SPECIES) !
+   real                :: DBH1(BCPLOT_SPECIES) !
+   real                :: DBH2(BCPLOT_SPECIES) !
+   real                :: HT2(BCPLOT_SPECIES) !
 end TYPE
 
 !     STRUCTURE FOR THE SMALL TREE GROWTH MODELS.
@@ -84,16 +87,16 @@ TYPE STG_DESCRIPTION
    SEQUENCE
    character (LEN = 15)  :: PrettyName ! BEC to site series
    character (LEN = 1)   :: pad ! stop alignment warning
-   logical             :: FIT(MAXSP_NATIVE) ! TRUE=fitted
-   real                :: CON(MAXSP_NATIVE) ! spp,SI,site constants
-   real                :: LNHT(MAXSP_NATIVE) ! ln(ht) - ln(m)
-   real                :: HT(MAXSP_NATIVE) ! ht - m
-   real                :: CCF(MAXSP_NATIVE) ! ccf
-   real                :: BAL(MAXSP_NATIVE) ! BA larger trees - m**2ha
-   real                :: EXPMLT(MAXSP_NATIVE) ! Mutliplier  !SBS only
-   real                :: HCCFL(MAXSP_NATIVE) ! HT/CCF      !SBS only
-   real                :: CCFSL(MAXSP_NATIVE) ! CCFS/CCFL   !SBS only
-   real                :: SD(MAXSP_NATIVE) ! standard deviation
+   logical             :: FIT(BCPLOT_SPECIES) ! TRUE=fitted
+   real                :: CON(BCPLOT_SPECIES) ! spp,SI,site constants
+   real                :: LNHT(BCPLOT_SPECIES) ! ln(ht) - ln(m)
+   real                :: HT(BCPLOT_SPECIES) ! ht - m
+   real                :: CCF(BCPLOT_SPECIES) ! ccf
+   real                :: BAL(BCPLOT_SPECIES) ! BA larger trees - m**2ha
+   real                :: EXPMLT(BCPLOT_SPECIES) ! Mutliplier  !SBS only
+   real                :: HCCFL(BCPLOT_SPECIES) ! HT/CCF      !SBS only
+   real                :: CCFSL(BCPLOT_SPECIES) ! CCFS/CCFL   !SBS only
+   real                :: SD(BCPLOT_SPECIES) ! standard deviation
 end TYPE
 
 TYPE (BEC_DESCRIPTION) BEC

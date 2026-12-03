@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; fire/base/fmssum.f90 keeps
 ! the legacy external procedure.
 module FMSSUM_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FMSSUM
@@ -61,7 +62,7 @@ contains
        end do
     end do
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        do I = 1,7
           TSF(I) = TSF(I) / ACRtoHA
           THD(I) = THD(I) / ACRtoHA
@@ -81,7 +82,7 @@ contains
 
     if (ISNGSM .eq.0) then
        call GETID (ISNGSM)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write (JOUT,9010) ISNGSM,NPLT,MGMID,&
                &((INT(SNPRCL(I)*INtoCM),I = 1,6),K = 1,2)
           9010 format (/I6,' $#*%'//,114('-')/&

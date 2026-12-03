@@ -6,6 +6,7 @@
 ! them from this module, so the compiler checks their arguments; vbase/dgf.f90
 ! keeps the legacy external procedures.
 module DGF_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: DGF, DGCONS, DGCONS_EM
@@ -71,24 +72,24 @@ contains
     entry DGCONS_EM(IDTYPE)
     LCONS = .true.
     1 continue
-    if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'WC') call DGFPAC(LCONS)
-    if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT') call DGFTU(LCONS)
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'EM') call DGFIE(LCONS)
-    if (VARIANTCD.eq.'CI') call DGFCI(LCONS)
-    if (VARIANTCD.eq.'KT') call DGFKT(LCONS)
-    if (VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'LS') call DGFCLS(LCONS)
-    if (VARIANTCD.eq.'EC') call DGFEC(LCONS)
-    if (VARIANTCD.eq.'SO') call DGFSO(LCONS)
-    if (VARIANTCD.eq.'NC') call DGFNC(LCONS)
-    if (VARIANTCD.eq.'WS') call DGFWS(LCONS)
-    if (VARIANTCD.eq.'AK') call DGFAK(LCONS)
-    if (VARIANTCD.eq.'SN') call DGFSN(LCONS)
-    if (VARIANTCD.eq.'NE') call DGFNE(LCONS)
-    if (VARIANTCD.eq.'ON') call DGFON(LCONS)
-    if (VARIANTCD.eq.'CR') call DGFCR(LCONS)
-    if (VARIANTCD.eq.'BC') call DGFBC(LCONS)
-    if (VARIANTCD.eq.'BM') call DGFBM(LCONS)
+    if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'WC') call DGFPAC(LCONS)
+    if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT') call DGFTU(LCONS)
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'EM') call DGFIE(LCONS)
+    if (CFG_VARIANTCD.eq.'CI') call DGFCI(LCONS)
+    if (CFG_VARIANTCD.eq.'KT') call DGFKT(LCONS)
+    if (CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'LS') call DGFCLS(LCONS)
+    if (CFG_VARIANTCD.eq.'EC') call DGFEC(LCONS)
+    if (CFG_VARIANTCD.eq.'SO') call DGFSO(LCONS)
+    if (CFG_VARIANTCD.eq.'NC') call DGFNC(LCONS)
+    if (CFG_VARIANTCD.eq.'WS') call DGFWS(LCONS)
+    if (CFG_VARIANTCD.eq.'AK') call DGFAK(LCONS)
+    if (CFG_VARIANTCD.eq.'SN') call DGFSN(LCONS)
+    if (CFG_VARIANTCD.eq.'NE') call DGFNE(LCONS)
+    if (CFG_VARIANTCD.eq.'ON') call DGFON(LCONS)
+    if (CFG_VARIANTCD.eq.'CR') call DGFCR(LCONS)
+    if (CFG_VARIANTCD.eq.'BC') call DGFBC(LCONS)
+    if (CFG_VARIANTCD.eq.'BM') call DGFBM(LCONS)
     return
 
   contains
@@ -793,7 +794,7 @@ contains
             ! OC/OP EQUATIONS ARE PREDICTING 10-YEAR DIAMETER GROWTH, CONVERT
             ! THIS TO A 5-YR ESTIMATE IN REAL SCALE AND THEN LOAD INTO WK2
 
-            if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                TDDS = EXP(DDS)
                DDS = ALOG(TDDS/2.0)
             end if
@@ -4441,7 +4442,7 @@ contains
 
             !  BOUND QMD AND THEN CROWN RATIO FOR SOME SPECIES.
 
-            if (VARIANTCD.eq.'CS') then
+            if (CFG_VARIANTCD.eq.'CS') then
                select case (ISPC)
                case(50) ! BO
                   if (QMDGE5.gt.12.) QMDGE5 = 12.

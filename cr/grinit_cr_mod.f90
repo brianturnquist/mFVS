@@ -46,7 +46,6 @@ contains
     data none/'NONE'/
     integer :: I,J,K
 
-    VARACD = 'CR'
     ECOREG = ''
     CFCTYPE = 'F'
     BFCTYPE = 'F'

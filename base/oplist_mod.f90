@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; base/oplist.f90 keeps
 ! the legacy external procedures.
 module OPLIST_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: OPLIST, OPKEY
@@ -153,7 +154,7 @@ contains
     if (.not.LFIRST) write (JOSTND,15)
     TITL = SUMMR
     if (LFIRST) TITL = SCHED
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write (JOSTND,9010) TITL,NPLT,MGMID,ITITLE
        if (LFIRST) write (JOSTND,9011)
        if (.not.LFIRST) write (JOSTND,9012)
@@ -245,7 +246,7 @@ contains
 
           !     INITIALIZE THE PARAMETER MULTIPLIERS FOR METRIC CONVERSION.
 
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              do IARY = 1,N_METRIC_PRMS
                 PRMMLT(IARY) = 1.0
              end do
@@ -254,13 +255,13 @@ contains
           !     FIND THE ACTIVITY KODE (IACTK) IN THE TRANSLATION TABLE.
 
           call OPBISR (NTRSLT,ITRSL1,IACTK,KEY)
-          if (.not.LMETRICVAR .and. IACTK.eq.490) KEY = 0
+          if (.not.CFG_LMETRICVAR .and. IACTK.eq.490) KEY = 0
 
           !     IF THE ACTIVITY KODE IS NOT IN THE TRANSLATION TABLE;
           !     THEN: LOAD THE KEYWRD WITH '*UNKNOWN' AND BRANCH TO WRITE.
 
           if (KEY.le.0) goto 36
-          if (LMETRICVAR) call MCNVRT(IACTK,2,PARMS,PRMMLT)
+          if (CFG_LMETRICVAR) call MCNVRT(IACTK,2,PARMS,PRMMLT)
           KEY = ITRSL2(KEY)
           goto 40
           36 continue
@@ -356,7 +357,7 @@ contains
           !     IF WRITTING THE COMPUTE'S, THEN ONLY WRITE 1 PARM.
 
           if (LOC.eq.1) J2 = J1
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              write (JOSTND,60) TAB2(LOC),KEYWRD,IDT, &
                   & (PARMS(J)*PRMMLT(J-J1+1),J = J1,J2)
           else
@@ -380,7 +381,7 @@ contains
           if (J1.le.0) goto 95
           J2 = IACT(I,3)
           if (LOC.eq.1) J2 = J1
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (K.eq.0) write(JOSTND,91) TAB2(LOC),KEYWRD,IDT,ID, &
                   & (PARMS(J)*PRMMLT(J-J1+1),J = J1,J2)
              if (K.gt.0) write(JOSTND,92) TAB2(LOC),KEYWRD,IDT, &
@@ -419,7 +420,7 @@ contains
 
     entry OPKEY(IKEY)
     call OPBISR (NTRSLT,ITRSL1,IKEY,IKEY2)
-    if (.not.LMETRICVAR .and. IKEY.eq.490) return
+    if (.not.CFG_LMETRICVAR .and. IKEY.eq.490) return
     if (IKEY2.le.0) return
     IKEY = ITRSL2(IKEY2)
     return

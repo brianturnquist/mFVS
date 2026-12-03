@@ -5,9 +5,7 @@
 ! Per-variant dispatcher for the cover extension's entry points CVINIT, CVIN,
 ! CVGO, CVCNOP, CVBROW, CVOUT, CVKEY, CVGET and CVPUT (SP08 + MOD14). Callers
 ! import the names from this module, so the compiler checks their arguments.
-! Each call goes to the implementation that the variant's BINDIMPL routine
-! bound when the program or library was loaded (base/blkinit.c runs BLKINIT,
-! which calls it): a variant that links the extension binds its real routines,
+! Each call goes to the implementation that the variant table binds at selection: a variant that links the extension binds its real routines,
 ! and one that does not binds the stubs that reproduce the former stub library.
 ! Implementations by suffix: _COVR (AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC,
 ! OP, PN, SO, TT, UT, WC, WS); _PG (AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC,
@@ -24,6 +22,16 @@ module EXCOV_MOD
   public :: CVINIT, CVINIT_BIND, CVIN, CVIN_BIND, CVGO, CVGO_BIND, CVCNOP
   public :: CVCNOP_BIND, CVBROW, CVBROW_BIND, CVOUT, CVOUT_BIND, CVKEY
   public :: CVKEY_BIND, CVGET, CVGET_BIND, CVPUT, CVPUT_BIND
+
+  public :: CVINIT_IFACE
+  public :: CVIN_IFACE
+  public :: CVGO_IFACE
+  public :: CVCNOP_IFACE
+  public :: CVBROW_IFACE
+  public :: CVOUT_IFACE
+  public :: CVKEY_IFACE
+  public :: CVGET_IFACE
+  public :: CVPUT_IFACE
 
   abstract interface
     subroutine CVINIT_IFACE()

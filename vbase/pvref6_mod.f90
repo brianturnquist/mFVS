@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; vbase/pvref6.f90 keeps the legacy
 ! external procedure.
 module PVREF6_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: PVREF6
@@ -4432,7 +4433,7 @@ contains
          &'CWS531',  '653',     '-',       '-',       'CWS531',  '-',       '-',       '-',       '-',&
          &'CWS533',  '653',     '-',       '-',       'CWS331',  '-',       '-',       '-',       '-'/
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('BM')
        IV = 1
     case ('CA','OC')

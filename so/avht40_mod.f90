@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; so/avht40.f90 keeps the
 ! legacy external procedure.
 module AVHT40_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: AVHT40
@@ -33,20 +34,20 @@ contains
     AVH = 0.
     if (ITRN.le.0) goto 70
     SSUMN = 0.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        TARG = 100.0/HAtoACR ! METRIC VERSION = 40.47/AC
     end if
     do I = 1,ITRN
        II = IND(I)
        P = PROB(II)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (SSUMN+P.gt.TARG) P = TARG-SSUMN
        else
           if (SSUMN+P.gt.40.0) P = 40.0-SSUMN
        end if
        SSUMN = SSUMN+P
        AVH = AVH+HT(II)*P
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (SSUMN.ge.TARG) go to 65
        else
           if (SSUMN.ge.40.0) go to 65

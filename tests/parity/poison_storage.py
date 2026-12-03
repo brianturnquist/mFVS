@@ -51,8 +51,11 @@ def native_values(prgprm: Path) -> dict[str, int]:
     """The default's own sizes, read from its PRGPRM before any rewrite."""
     values = {}
     for _, code in statements(str(prgprm)):
-        if re.match(r"parameter\b", code, re.I):
-            for item in split_fields(re.sub(r"^parameter\s*\((.*)\)\s*$", r"\1", code, flags=re.I)):
+        legacy = re.fullmatch(r"parameter\s*\((.*)\)", code, re.I)
+        declaration = re.match(r"^integer\s*,\s*parameter\s*::\s*(.*)", code, re.I)
+        bounds = legacy or declaration
+        if bounds:
+            for item in split_fields(bounds[1]):
                 name, _, value = item.partition("=")
                 if value.strip().isdigit():
                     values[name.strip().upper()] = int(value)

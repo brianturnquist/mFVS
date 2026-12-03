@@ -2,6 +2,7 @@
 !   Write one cycle-summary text data record      !
 !=================================================!
 module SUMOUTREC_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: SUMOUTREC
@@ -22,7 +23,7 @@ contains
     ! Preserve the caller's leading dimension, including metric DISPLY's
     ! existing I20=20 stride (bug 30). Convert the already-rounded integers
     ! only in these expressions; headings and DBSSUMRY remain in SUMOUT.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       write(JOUT,20)&
       &IOSUM(1,I),&
       &IOSUM(2,I),&

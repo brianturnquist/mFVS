@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for HTDBH (SP08 + MOD14). Callers import the name from
 ! this module, so the compiler checks their arguments. Each call goes to the
-! implementation that the variant's BINDIMPL routine bound when the program or
-! library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! implementation that the variant table binds at selection.
 ! Implementations by suffix: _BM (BM); _CA (CA, OC); _CS (CS); _EC (EC); _NC
 ! (NC); _NE (NE); _PN (AK, OP, PN); _SN (SN); _SO (SO); _LS (LS, ON); _WC (WC);
 ! _WS (WS); the stubs (BC, CI, CR, EM, IE, TT, UT). dispatch/htdbh_ext.f90
@@ -15,6 +14,8 @@ module HTDBH_MOD
   private
 
   public :: HTDBH, HTDBH_BIND
+
+  public :: HTDBH_IFACE
 
   abstract interface
     subroutine HTDBH_IFACE(IFOR,ISPC,D,H,MODE)

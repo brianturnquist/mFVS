@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/cwcalc_mod.f90 when the program is loaded; callers
 ! use the dispatcher. The bodies are unchanged.
 module CWCALC_LS_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: CWCALC_LS
@@ -122,7 +123,7 @@ contains
 
     !  SET THE EQUATION NUMBER
 
-    if (VARIANTCD .eq. 'ON') then
+    if (CFG_VARIANTCD .eq. 'ON') then
        SPCODE = JSP2ON(ISPC)
     else
        SPCODE = NSP(ISPC,1)(1:2)

@@ -2,6 +2,7 @@
 !   fire/base : fmsrecord_mod   !
 !===============================!
 module FMSRECORD_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
   private
@@ -34,7 +35,7 @@ contains
     ! Average in native units in FMSOUT before entering this block. Metric
     ! volumes retain the original FT3toM3 factor and acre basis; changing it
     ! to a volume-per-hectare factor is a separate scientific decision.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       do JYR = 1,YRLAST
          do IDC = 1,CFG_MAXSP
             do JCL = 1,6
@@ -68,7 +69,7 @@ contains
     !     Print the snag output headings.
 
     if (LSHEAD) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JSNOUT,201) NPLT
           write(JSNOUT,222)
           write(JSNOUT,212)

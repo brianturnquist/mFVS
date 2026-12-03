@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for SITSET (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: SITSET_AK (AK); SITSET_BC (BC); SITSET_BM (BM); SITSET_CA
 ! (CA); SITSET_CI (CI); SITSET_CR (CR); SITSET_CS (CS); SITSET_EC (EC);
 ! SITSET_EM (EM); SITSET_IE (IE); SITSET_KT (KT); SITSET_LS (LS); SITSET_NC
@@ -18,6 +17,8 @@ module SITSET_MOD
   private
 
   public :: SITSET, SITSET_BIND
+
+  public :: SITSET_IFACE
 
   abstract interface
     subroutine SITSET_IFACE()

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for HTCALC (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: HTCALC_AK (AK); HTCALC_BM (BM); HTCALC_CA (CA, OC);
 ! HTCALC_EC (EC); HTCALC_LS (CS, LS, NE); HTCALC_NC (NC); HTCALC_ON (ON);
 ! HTCALC_PN (OP, PN); HTCALC_SN (SN); HTCALC_SO (SO); HTCALC_WC (WC);
@@ -19,6 +18,12 @@ module HTCALC_MOD
 
   public :: HTCALC, HTCALC_ARGS6_BIND, HTCALC_ARGS7_BIND, HTCALC_ARGS8_BIND
   public :: HTCALC_ARGS11_BIND, HTCALC_ARGS14_BIND
+
+  public :: HTCALC_ARGS6_IFACE
+  public :: HTCALC_ARGS7_IFACE
+  public :: HTCALC_ARGS8_IFACE
+  public :: HTCALC_ARGS11_IFACE
+  public :: HTCALC_ARGS14_IFACE
 
   abstract interface
     subroutine HTCALC_ARGS6_IFACE(SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG)

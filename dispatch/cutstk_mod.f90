@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10). Callers
 ! import the names from this module, so the compiler checks their arguments.
-! Each call goes to the implementation that the variant's BINDIMPL routine
-! bound when the program or library was loaded (base/blkinit.c runs BLKINIT,
-! which calls it). Implementations: CUTSTK_CR (CR); CUTSTK_CS (CS); CUTSTK_IE
+! Each call goes to the implementation that the variant table binds at selection. Implementations: CUTSTK_CR (CR); CUTSTK_CS (CS); CUTSTK_IE
 ! (AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC,
 ! WS); CUTSTK_LS (LS); CUTSTK_NE (NE); CUTSTK_ON (ON). dispatch/cutstk_ext.f90
 ! keeps the legacy external symbols (CUTSTK, AUTSTK, CLSSTK) for callers
@@ -16,6 +14,10 @@ module CUTSTK_MOD
   private
 
   public :: CUTSTK, CUTSTK_BIND, AUTSTK, AUTSTK_BIND, CLSSTK, CLSSTK_BIND
+
+  public :: CUTSTK_IFACE
+  public :: AUTSTK_IFACE
+  public :: CLSSTK_IFACE
 
   abstract interface
     subroutine CUTSTK_IFACE()

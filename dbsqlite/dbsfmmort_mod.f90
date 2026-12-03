@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmmort.f90 keeps
 ! the legacy external procedure.
 module DBSFMMORT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFMMORT
@@ -101,7 +102,7 @@ contains
 
     call DBSCASE(1)
     iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_Mortality_Metric"//CHAR(0))
     else
@@ -109,7 +110,7 @@ contains
             &"FVS_Mortality"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Mortality_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -164,7 +165,7 @@ contains
           return
        end if
     end if
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        SQLStmtStr = 'INSERT INTO FVS_Mortality_Metric (CaseID,'//&
             &'StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,'//&
             &'Killed_class1,Total_class1,'//&

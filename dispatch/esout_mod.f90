@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESOUT (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESOUT_ESTB (AK, CI, EM, IE, KT); ESOUT_STRP (BC, BM, CA, CR,
 ! CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/esout_ext.f90 keeps the legacy external symbols (ESOUT) for callers
@@ -15,6 +14,8 @@ module ESOUT_MOD
   private
 
   public :: ESOUT, ESOUT_BIND
+
+  public :: ESOUT_IFACE
 
   abstract interface
     subroutine ESOUT_IFACE(LFG)

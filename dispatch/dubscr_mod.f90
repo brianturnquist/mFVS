@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for DUBSCR (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: DUBSCR_AK (AK); DUBSCR_BC (BC); DUBSCR_BM (BM); DUBSCR_CA
 ! (CA, OC); DUBSCR_CI (CI); DUBSCR_CR (CR); DUBSCR_EC (EC); DUBSCR_EM (EM);
 ! DUBSCR_IE (IE); DUBSCR_KT (KT); DUBSCR_NC (NC); DUBSCR_SN (SN); DUBSCR_SO
@@ -20,6 +19,12 @@ module DUBSCR_MOD
 
   public :: DUBSCR, DUBSCR_ARGS2_BIND, DUBSCR_ARGS5_BIND, DUBSCR_ARGS6_BIND
   public :: DUBSCR_ARGS8_BIND, DUBSCR_ARGS8_BC_BIND
+
+  public :: DUBSCR_ARGS2_IFACE
+  public :: DUBSCR_ARGS5_IFACE
+  public :: DUBSCR_ARGS6_IFACE
+  public :: DUBSCR_ARGS8_IFACE
+  public :: DUBSCR_ARGS8_BC_IFACE
 
   abstract interface
     subroutine DUBSCR_ARGS2_IFACE(D,CR)

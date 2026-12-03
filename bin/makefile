@@ -146,8 +146,8 @@ ifdef sourceFileList
   # Simply expanded: Make re-expands an exported recursive variable for every
   # recipe it starts, so a $(shell) here ran once per compile and, where process
   # creation is slow (Windows/MSYS), left a -j build effectively serial (bug 69).
-  # Keep the full manifest inside Make. The native PRGPRM comes first,
-  # followed by the common sources in link order.
+  # Keep the full manifest inside Make. PRGPRM comes first, followed by
+  # the common sources in link order.
   sourceList := $(shell cat $(sourceFileList) $(wildcard $(dir $(sourceFileList))FVS_common_sources.txt))
   # Converted includes retain .f90 names but are never compiled alone.
   include_names := $(notdir $(shell cat $(FVS_ROOT)/bin/fortran_includes.txt))
@@ -157,10 +157,11 @@ ifdef sourceFileList
  endif
 endif
 
-# Targets are: all (All varaints), Canada (Canada variants), US (US variants)
+# all builds the single program and library. Canada and US keep the
+# transitional per-variant targets until SP18.
 #              clean (removes build directories containing copies of source files and objects)
 
-all : $(addsuffix $(SLIBSUFX),$(FVSprgs)) $(addsuffix $(PRGSUFX),$(FVSprgs))
+all : FVS$(SLIBSUFX) FVS$(PRGSUFX)
 
 Canada : $(addsuffix $(SLIBSUFX),$(CANprgs)) $(addsuffix $(PRGSUFX),$(CANprgs))
 
@@ -171,7 +172,7 @@ clean :
 
 # Packaging is opt-in. The linker writes stripped release copies from each
 # variant's objects, in link order; developer binaries are never changed.
-FVS_PACKAGE_VARIANTS ?= $(FVSprgs)
+FVS_PACKAGE_VARIANTS ?= FVS
 FVS_PACKAGE_DIR ?= $(FVS_ROOT)/bin/release
 ifeq ($(OSARCH),osx)
 FVS_RELEASE_LDFLAGS ?= -Wl,-S -Wl,-x

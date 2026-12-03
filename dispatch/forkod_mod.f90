@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FORKOD (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FORKOD_AK (AK); FORKOD_BC (BC); FORKOD_BM (BM); FORKOD_CA
 ! (CA, OC); FORKOD_CI (CI); FORKOD_CR (CR); FORKOD_CS (CS); FORKOD_EC (EC);
 ! FORKOD_EM (EM); FORKOD_IE (IE); FORKOD_KT (KT); FORKOD_LS (LS); FORKOD_NC
@@ -18,6 +17,8 @@ module FORKOD_MOD
   private
 
   public :: FORKOD, FORKOD_BIND
+
+  public :: FORKOD_IFACE
 
   abstract interface
     subroutine FORKOD_IFACE()

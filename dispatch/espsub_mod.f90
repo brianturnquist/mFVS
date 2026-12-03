@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESPSUB (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESPSUB_AK (AK); ESPSUB_EM (EM); ESPSUB_ESTB (CI, IE, KT).
 ! ESPSUB has implementations with different argument lists, so its name is a
 ! generic interface with one specific per argument list and no legacy external
@@ -15,6 +14,9 @@ module ESPSUB_MOD
   private
 
   public :: ESPSUB, ESPSUB_ARGS0_BIND, ESPSUB_ARGS1_BIND
+
+  public :: ESPSUB_ARGS0_IFACE
+  public :: ESPSUB_ARGS1_IFACE
 
   abstract interface
     subroutine ESPSUB_ARGS0_IFACE()

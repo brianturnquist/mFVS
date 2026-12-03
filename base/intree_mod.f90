@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; base/intree.f90 keeps the
 ! legacy external procedure.
 module INTREE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: INTREE
@@ -151,7 +152,7 @@ contains
     LSTKNT = IPTKNT
 
     if (LRDGO .and. LRDTE) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JOSTND,9895) ITRRR
        else
           write(JOSTND,895) ITRRR
@@ -212,7 +213,7 @@ contains
        !     &        ,CULL(I),DECAYCD(I),WDLDSTEM(I)
        !  A TREE FILE RECORD HAS NO DECAY CODE; DO NOT KEEP THE CODE OF AN
        !  EARLIER RECORD STORED AT THIS POSITION (FOUND_BUGS 12).
-       if (.not.LMETRICVAR) DECAYCD(I) = 0
+       if (.not.CFG_LMETRICVAR) DECAYCD(I) = 0
        if (ABIRTH(I).le.0) then
           ABIRTH(I) = 0
           LBIRTH(I) = .false.
@@ -225,7 +226,7 @@ contains
     !  MAKE CORRECTIONS TO DECAY CODE IF NECESSARY. THIS FOLLOWS THE READ
     !  FROM EITHER SOURCE, SO THAT ITH IS THIS RECORD'S HISTORY CODE
     !  (FOUND_BUGS 12).
-    if (.not.LMETRICVAR) then
+    if (.not.CFG_LMETRICVAR) then
        if (ITH.gt.5.and.(DECAYCD(I).lt.1.or.DECAYCD(I).gt.5)) then
           DECAYCD(I) = 3
        else if (ITH .le. 5 .and. DECAYCD(I) .ne. 0) then
@@ -248,7 +249,7 @@ contains
             & DBSKODE, ' LBIRTH= ',LBIRTH(I)
     end if
     if (IDTREE(I) .gt. IDCMP1-1) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JOSTND,9035)
        else
           write(JOSTND,35)
@@ -276,7 +277,7 @@ contains
     if (IHIT1.gt.0 .or. IHIT2.gt.0 .or. IHIT3.gt.0) then
        NSITET = NSITET + 1
        if (NSITET .gt. MAXSTR)go to 34
-       if (.not.LMETRICVAR .and. CSPI .eq. '        ') CSPI = 'OT      '
+       if (.not.CFG_LMETRICVAR .and. CSPI .eq. '        ') CSPI = 'OT      '
        CSPI = ADJUSTL(CSPI)
        do IUP = 1,8
           call UPCASE(CSPI(IUP:IUP))
@@ -303,7 +304,7 @@ contains
        call SPCTRN (CSPI, ISPI)
        33 continue
        SITETR(NSITET,1) = ISPI
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SITETR(NSITET,2) = DBH(I) * CMtoIN
           SITETR(NSITET,3) = HT(I)  * MtoFT
        else
@@ -355,7 +356,7 @@ contains
     !     CONVERT METRIC INPUT INTO US MEASUREMENTS
     !     Note that HTG is in meters
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        DBH(I) = DBH(I)  * CMtoIN
        DG(I) = DG(I)   * CMtoIN
        HT(I) = HT(I)   * MtoFT
@@ -385,14 +386,14 @@ contains
     !        THAT VALUE, THE RUN WILL BE TERMINATED BECAUSE ACCURATE TPA VALUES
     !        CAN NOT BE CALCULATED.
 
-    if (LMETRICVAR .and. IPTINV .eq. 1) ITREI = 1
+    if (CFG_LMETRICVAR .and. IPTINV .eq. 1) ITREI = 1
     if ( IPTKNT .lt. LSTKNT ) go to 50
     do IPP = LSTKNT, IPTKNT
        if ( IPVEC(IPP) .eq. ITREI) then
           !         TREE RECORD IS ON EXISTING PLOT
           go to 60
        else
-          if (.not.LMETRICVAR .and. IPTINV .eq. 1) then ! ALL TREES ON 1 PLOT (1 ABOVE)
+          if (.not.CFG_LMETRICVAR .and. IPTINV .eq. 1) then ! ALL TREES ON 1 PLOT (1 ABOVE)
              !           A SINGLE PLOT HAS BEEN SPECIFIED BUT NEW PLOT ID HAS BEEN
              !           READ. PLOT ID WILL BE SET TO 1 SINCE MULTIPLE PLOT IDS
              !           EXIST IN THE INPUT TREE RECORDS.
@@ -443,7 +444,7 @@ contains
     !  SET SPECIES DATA BASE TABLE OUTPUT FORMAT ARRAY
     !  JSPIN BASED ON INPUT SPECIES CODE FORMAT
 
-    if (.not.LMETRICVAR .and. CSPI .eq. '        ') CSPI = 'OT      '
+    if (.not.CFG_LMETRICVAR .and. CSPI .eq. '        ') CSPI = 'OT      '
     CSPI = ADJUSTL(CSPI)
     do IUP = 1,8
        call UPCASE(CSPI(IUP:IUP))
@@ -481,7 +482,7 @@ contains
     do ICNTR2 = 1,INOSPC
        if (CSPI.eq.ANOSPC(ICNTR2)) go to 74
     end do
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(JOSTND,9075) CSPI,JSP(ISPI)
     else
        write(JOSTND,75) CSPI,JSP(ISPI)
@@ -502,7 +503,7 @@ contains
     ISP(I) = ISPI
 
     !---------- HANDLE WOODLAND SPECIES STEM COUNT NOW THAT WE KNOW INPUT SPECIES
-    if (.not.LMETRICVAR) then
+    if (.not.CFG_LMETRICVAR) then
        read(FIAJSP(ISPI), '(I4)')FIASPCD
        select case (FIASPCD)
        case (62,  63,  65,  66, 69, 106, 133, 134, &
@@ -600,7 +601,7 @@ contains
 
     LBIRTH(IREC2) = LBIRTH(I)
     LBIRTH(I) = .false.
-    if (.not.LMETRICVAR) then
+    if (.not.CFG_LMETRICVAR) then
        CULL(IREC2) = CULL(I)
        DECAYCD(IREC2) = DECAYCD(I)
 

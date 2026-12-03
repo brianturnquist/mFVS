@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESMSGS (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESMSGS_ESTB (AK, CI, EM, IE, KT); ESMSGS_STRP (BC, BM, CA,
 ! CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/esmsgs_ext.f90 keeps the legacy external symbols (ESMSGS) for
@@ -15,6 +14,8 @@ module ESMSGS_MOD
   private
 
   public :: ESMSGS, ESMSGS_BIND
+
+  public :: ESMSGS_IFACE
 
   abstract interface
     subroutine ESMSGS_IFACE(JOREGT)

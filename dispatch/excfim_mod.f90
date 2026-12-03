@@ -5,8 +5,7 @@
 ! Per-variant dispatcher for the Canadian crown fire extension's entry points
 ! FMCANC and FMCFIM (SP08 + MOD14). Callers import the names from this module,
 ! so the compiler checks their arguments. Each call goes to the implementation
-! that the variant's BINDIMPL routine bound when the program or library was
-! loaded (base/blkinit.c runs BLKINIT, which calls it): a variant that links
+! that the variant table binds at selection: a variant that links
 ! the extension binds its real routines, and one that does not binds the stubs
 ! that reproduce the former stub library. Implementations by suffix: _BC (BC,
 ! ON); the stubs (AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP,
@@ -17,6 +16,9 @@ module EXCFIM_MOD
   private
 
   public :: FMCANC, FMCANC_BIND, FMCFIM, FMCFIM_BIND
+
+  public :: FMCANC_IFACE
+  public :: FMCFIM_IFACE
 
   abstract interface
     subroutine FMCANC_IFACE(IYR,FMOIS,CFTMP,CANBURN,ROS,INTSTY,FCLS)

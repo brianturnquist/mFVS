@@ -210,7 +210,6 @@
 ../common/VARCOM.f90
 ../common/VOLSTD.f90
 ../common/WORKCM.f90
-../ak/bindimpl_ak_mod.f90
 ../ak/blkdat_ak.f90
 ../ak/bratio_ak_mod.f90
 ../ak/ccfcal_ak_mod.f90
@@ -314,7 +313,6 @@
 ../base/algspp.f90
 ../base/apisubsc.h
 ../base/apisubsc.c
-../base/blkinit.c
 ../base/fvs_api_links_mod.f90
 ../base/apisubs_mod.f90
 ../base/apisubs.f90
@@ -1254,7 +1252,6 @@
 ../common/TWIGCOM.f90
 ../canada/bc/becset_mod.f90
 ../canada/bc/becset.f90
-../canada/bc/bindimpl_bc_mod.f90
 ../canada/bc/blkdat_bc.f90
 ../vbase/bratio_vbase_mod.f90
 ../canada/bc/ccfcal_bc_mod.f90
@@ -1557,7 +1554,6 @@
 ../canada/newmist/misputz_bc_mod.f90
 ../canada/newmist/mistoe_bc_mod.f90
 ../bm/bfvol_bm_mod.f90
-../bm/bindimpl_bm_mod.f90
 ../bm/blkdat_bm.f90
 ../bm/bmtmrt_mod.f90
 ../bm/bmtmrt.f90
@@ -1601,7 +1597,6 @@
 ../mistoe/misint_bm_mod.f90
 ../rd/rdblk1bm_mod.f90
 ../rd/rdblk1bm.f90
-../ca/bindimpl_ca_mod.f90
 ../ca/blkdat_ca.f90
 ../ca/bratio_ca_mod.f90
 ../ca/ccfcal_ca_mod.f90
@@ -1648,7 +1643,6 @@
 ../fire/ws/fmshrub.f90
 ../mistoe/misint_ca_mod.f90
 ../vbase/bfvol_vbase_mod.f90
-../ci/bindimpl_ci_mod.f90
 ../ci/blkdat_ci.f90
 ../ci/bratio_ci_mod.f90
 ../ci/ccfcal_ci_mod.f90
@@ -1690,7 +1684,6 @@
 ../rd/rdblk1ci_mod.f90
 ../rd/rdblk1ci.f90
 ../cr/badist_cr_mod.f90
-../cr/bindimpl_cr_mod.f90
 ../cr/blkdat_cr.f90
 ../cr/bratio_cr_mod.f90
 ../cr/ccfcal_cr_mod.f90
@@ -1730,7 +1723,6 @@
 ../rd/rdblk1cr_mod.f90
 ../rd/rdblk1cr.f90
 ../cs/balmod_cs_mod.f90
-../cs/bindimpl_cs_mod.f90
 ../cs/blkdat_cs.f90
 ../cs/crown_cs_mod.f90
 ../cs/cubrds_cs_mod.f90
@@ -1766,7 +1758,6 @@
 ../fire/base/fmsnft_mod.f90
 ../fire/base/fmsnft.f90
 ../fire/cs/fmvinit_cs_mod.f90
-../ec/bindimpl_ec_mod.f90
 ../ec/blkdat_ec.f90
 ../ec/bratio_ec_mod.f90
 ../ec/ccfcal_ec_mod.f90
@@ -1799,7 +1790,6 @@
 ../rd/rdblk1ec_mod.f90
 ../rd/rdblk1ec.f90
 ../em/bfvol_em_mod.f90
-../em/bindimpl_em_mod.f90
 ../em/blkdat_em.f90
 ../em/ccfcal_em_mod.f90
 ../em/crown_em_mod.f90
@@ -1838,7 +1828,6 @@
 ../rd/rdblk1em_mod.f90
 ../rd/rdblk1em.f90
 ../ie/bfvol_ie_mod.f90
-../ie/bindimpl_ie_mod.f90
 ../ie/blkdat_ie.f90
 ../ie/ccfcal_ie_mod.f90
 ../ie/crown_ie_mod.f90
@@ -1864,7 +1853,6 @@
 ../mistoe/misint_ie_mod.f90
 ../rd/rdblk1ie_mod.f90
 ../rd/rdblk1ie.f90
-../kt/bindimpl_kt_mod.f90
 ../kt/blkdat_kt.f90
 ../kt/ccfcal_kt_mod.f90
 ../kt/cftopk_kt_mod.f90
@@ -1896,7 +1884,6 @@
 ../rd/rdblk1_mod.f90
 ../rd/rdblk1.f90
 ../ls/balmod_ls_mod.f90
-../ls/bindimpl_ls_mod.f90
 ../ls/blkdat_ls.f90
 ../ls/bratio_ls_mod.f90
 ../ls/crown_ls_mod.f90
@@ -1920,7 +1907,6 @@
 ../fire/ls/fmsfall_ls_mod.f90
 ../fire/ls/fmvinit_ls_mod.f90
 ../nc/bfvol_nc_mod.f90
-../nc/bindimpl_nc_mod.f90
 ../nc/blkdat_nc.f90
 ../nc/bratio_nc_mod.f90
 ../nc/ccfcal_nc_mod.f90
@@ -1954,7 +1940,6 @@
 ../rd/rdblk1nc.f90
 ../ne/badist_ne_mod.f90
 ../ne/balmod_ne_mod.f90
-../ne/bindimpl_ne_mod.f90
 ../ne/blkdat_ne.f90
 ../ne/crown_ne_mod.f90
 ../ne/cubrds_ne_mod.f90
@@ -1973,7 +1958,6 @@
 ../fire/ne/fmneft.f90
 ../fire/ne/fmsfall_ne_mod.f90
 ../fire/ne/fmvinit_ne_mod.f90
-../oc/bindimpl_oc_mod.f90
 ../oc/blkdat_oc.f90
 ../oc/grinit_oc_mod.f90
 ../oc/htgf_oc_mod.f90
@@ -2005,7 +1989,6 @@
 ../organon/woodq2.f90
 ../organon/woodqual.f90
 ../canada/on/balmod_on_mod.f90
-../canada/on/bindimpl_on_mod.f90
 ../canada/on/blkdat_on.f90
 ../canada/on/bratio_on_mod.f90
 ../canada/on/crown_on_mod.f90
@@ -2041,7 +2024,6 @@
 ../base/exbgc.f90
 ../canada/fire/on/fmcblk_on_mod.f90
 ../canada/fire/on/fmcblk_on.f90
-../op/bindimpl_op_mod.f90
 ../op/blkdat_op.f90
 ../vbase/crown_pn_mod.f90
 ../op/grinit_op_mod.f90
@@ -2070,7 +2052,6 @@
 ../fire/base/fmvinit_base_mod.f90
 ../fire/base/fmcfmd_base_mod.f90
 ../mistoe/misint_pn_mod.f90
-../pn/bindimpl_pn_mod.f90
 ../pn/blkdat_pn.f90
 ../vbase/grinit_vbase_mod.f90
 ../pn/sitset_pn_mod.f90
@@ -2080,7 +2061,6 @@
 ../fire/pn/fmcrow_pn_mod.f90
 ../rd/rdblk1pn_mod.f90
 ../rd/rdblk1pn.f90
-../sn/bindimpl_sn_mod.f90
 ../sn/blkdat_sn.f90
 ../sn/bratio_sn_mod.f90
 ../sn/crown_sn_mod.f90
@@ -2105,7 +2085,6 @@
 ../fire/sn/fmcrow_sn_mod.f90
 ../fire/sn/fmvinit_sn_mod.f90
 ../so/bfvol_so_mod.f90
-../so/bindimpl_so_mod.f90
 ../so/blkdat_so.f90
 ../so/bratio_so_mod.f90
 ../so/ccfcal_so_mod.f90
@@ -2143,7 +2122,6 @@
 ../rd/rdblk1so_mod.f90
 ../rd/rdblk1so.f90
 ../ut/bfvol_ut_mod.f90
-../tt/bindimpl_tt_mod.f90
 ../tt/blkdat_tt.f90
 ../tt/bratio_tt_mod.f90
 ../tt/ccfcal_tt_mod.f90
@@ -2172,7 +2150,6 @@
 ../mistoe/misint_tt_mod.f90
 ../rd/rdblk1tt_mod.f90
 ../rd/rdblk1tt.f90
-../ut/bindimpl_ut_mod.f90
 ../ut/blkdat_ut.f90
 ../ut/bratio_ut_mod.f90
 ../ut/ccfcal_ut_mod.f90
@@ -2198,7 +2175,6 @@
 ../mistoe/misint_ut_mod.f90
 ../rd/rdblk1ut_mod.f90
 ../rd/rdblk1ut.f90
-../wc/bindimpl_wc_mod.f90
 ../wc/blkdat_wc.f90
 ../wc/bratio_wc_mod.f90
 ../wc/ccfcal_wc_mod.f90
@@ -2216,7 +2192,6 @@
 ../mistoe/misint_wc_mod.f90
 ../rd/rdblk1wc_mod.f90
 ../rd/rdblk1wc.f90
-../ws/bindimpl_ws_mod.f90
 ../ws/blkdat_ws.f90
 ../ws/bratio_ws_mod.f90
 ../ws/ccfcal_ws_mod.f90
@@ -2249,4 +2224,5 @@
 ../rd/rdblk1ws_mod.f90
 ../rd/rdblk1ws.f90
 ../base/native_extents_mod.f90
-../base/blkinit_fvs.f90
+../base/variant_defaults_mod.f90
+../base/variant_selection_mod.f90

@@ -8,6 +8,7 @@
 ! dispatcher in dispatch/exclim_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module CLAUESTB_BASE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: CLAUESTB_BASE, CLSPVIAB_BASE
@@ -181,7 +182,7 @@ contains
        if (JCLREF.eq.0) then
           call GETID (JCLREF)
           write (JOUT,'(1X,I5," $#*%")') JCLREF
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              write (JOUT,9043)
              9043 format(/T8,'CLIMATE-FVS VERSION 2.0 VIABILITY',&
                   &' AND EFFECTS REPORT'/,69('-')/T11,'SP VIA-',&
@@ -226,7 +227,7 @@ contains
             &INDXSPECIES(I).gt.0) then
           I2 = 1
           if (JOUT.gt.0) then
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 write (JOUT,45) JCLREF,IY(ICYC),JSP(I),SPVIAB(I),&
                      &SPBA(I)*FT2pACRtoM2pHA,&
                      &SPTPA(I)/ACRtoHA,&
@@ -239,7 +240,7 @@ contains
              end if
              45 format (1X,I5,1X,I4,3X,A2,F7.3,F7.2,F7.1,5F6.3,F9.1)
           end if
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              call DBSCLSUM(NPLT,IY(ICYC),JSP(I),SPVIAB(I),&
                   &SPBA(I)*FT2pACRtoM2pHA,&
                   &SPTPA(I)/ACRtoHA,&

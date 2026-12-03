@@ -7,6 +7,7 @@
 ! dispatch/fmcrow_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCROW_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMCROW_VBASE
@@ -118,7 +119,7 @@ contains
 
        !  ARGUMENTS TO PASS
 
-       select case (VARIANTCD)
+       select case (CFG_VARIANTCD)
        case ('LS')
           SPI = MAPLS(ISP(I))
        case ('ON')
@@ -132,7 +133,7 @@ contains
        H = HT(I)
        IC = ICR(I)
        SG = V2T(ISP(I))
-       if (VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE') then
+       if (CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE') then
           if (DEBUG) write(JOSTND,8) ISP(I),SPI
           8 format(' FMCROW ISP(I) = ',I2,' SPI=',I5)
        end if
@@ -154,7 +155,7 @@ contains
                &' CROWNW=',CROWNW(I,J)
        end do
 
-       if (VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE') then
+       if (CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE') then
           if (DEBUG) write(JOSTND,9) D,CROWNW(I,0),CROWNW(I,1),&
                &CROWNW(I,2),CROWNW(I,3),CROWNW(I,4),CROWNW(I,5)
           9 format(' FMCROW DBH = ',F5.1,' CROWNW=',6F10.4)

@@ -3,6 +3,8 @@
 !==================================================!
 ! BASE $Id$
 module CMDLINE_MOD
+  use VARCFG_MOD, only: VARIANT_SELECTED, NORMALIZE_VARIANT, CFG_VARIANTCD, &
+       &FVS_NO_VARIANT, FVS_VARIANT_CONFLICT
   implicit none
   private
 
@@ -29,6 +31,39 @@ contains
     character(len=256) :: arg
     character(len=lenCL) :: theCmdLine
     character(len=1024) :: cmdLcopy
+
+    if (.not.VARIANT_SELECTED()) then
+       IRTNCD = FVS_NO_VARIANT
+       return
+    end if
+
+    if (lenCL > 0) then
+       cmdLcopy = theCmdLine(:lenCL)
+    else
+       cmdLcopy = " "
+       n = command_argument_count()
+       i = 0
+       do
+          i = i+1
+          if (i > n) exit
+          call get_command_argument(i,arg,iend,irtn)
+          if (irtn /= 0) exit
+          if (i == 1) then
+             cmdLcopy = arg(:iend) // " "
+          else
+             cmdLcopy = trim(cmdLcopy)// " " // arg(:iend)
+          end if
+       end do
+       lenCL = len_trim(cmdLcopy)
+    end if
+
+
+    ! Check a variant option against the already selected default before
+    ! clearing command state or opening a keyword, stop or restart file.
+    if (.not.VARIANT_OPTION_MATCHES(cmdLcopy)) then
+       IRTNCD = FVS_VARIANT_CONFLICT
+       return
+    end if
 
     !     make sure the files are closed if resetting with the cmdLine.
     !     (this is only done if a none-zero return or restart code is set)
@@ -59,26 +94,6 @@ contains
 
     jstash = -1
     jdstash = -1
-
-    if (lenCL > 0) then
-       cmdLcopy = theCmdLine(:lenCL)
-    else
-       cmdLcopy = " "
-       n = command_argument_count()
-       i = 0
-       do
-          i = i+1
-          if (i > n) exit
-          call get_command_argument(i,arg,iend,irtn)
-          if (irtn /= 0) exit
-          if (i == 1) then
-             cmdLcopy = arg(:iend) // " "
-          else
-             cmdLcopy = trim(cmdLcopy)// " " // arg(:iend)
-          end if
-       end do
-       lenCL = len_trim(cmdLcopy)
-    end if
 
     if (lenCL == 0) goto 100
 
@@ -195,6 +210,29 @@ contains
     return
   end subroutine fvsSetCmdLine
 
+  logical function VARIANT_OPTION_MATCHES(COMMAND)
+    character(len=*), intent(in) :: COMMAND
+    integer :: FIRST,LAST,START,WIDTH
+    character(len=*), parameter :: WHITE = ' '//achar(9)
+
+    VARIANT_OPTION_MATCHES = .false.
+    START = 1
+    do while (START <= len_trim(COMMAND))
+       FIRST = verify(COMMAND(START:),WHITE)
+       if (FIRST == 0) exit
+       START = START+FIRST-1
+       WIDTH = scan(COMMAND(START:),WHITE)-1
+       if (WIDTH < 0) WIDTH = len_trim(COMMAND)-START+1
+       LAST = START+WIDTH-1
+       if (COMMAND(START:LAST) == '--variant') return
+       if (index(COMMAND(START:LAST),'--variant=') == 1) then
+          if (NORMALIZE_VARIANT(COMMAND(START+10:LAST)) /= CFG_VARIANTCD) return
+       end if
+       START = LAST+1
+    end do
+    VARIANT_OPTION_MATCHES = .true.
+  end function VARIANT_OPTION_MATCHES
+
   subroutine fvsGetStoppointCodes (spptcd,spptyr)
     implicit none
 
@@ -204,6 +242,12 @@ contains
 
     ! Variables
     integer :: spptcd,spptyr
+    if (.not.VARIANT_SELECTED()) then
+       spptcd = -FVS_NO_VARIANT
+       spptyr = -FVS_NO_VARIANT
+       return
+    end if
+
     spptcd = minorstopptcode
     spptyr = minorstopptyear
     return
@@ -218,6 +262,7 @@ contains
 
     ! Variables
     integer :: spptcd,spptyr
+    if (.not.VARIANT_SELECTED()) return
     minorstopptcode = spptcd
     minorstopptyear = spptyr
     return
@@ -232,6 +277,11 @@ contains
 
     ! Variables
     integer :: restrtcd
+    if (.not.VARIANT_SELECTED()) then
+       restrtcd = -FVS_NO_VARIANT
+       return
+    end if
+
     if (fvsRtnCode == 0) then
        restrtcd = restartcode
     else
@@ -239,6 +289,7 @@ contains
     end if
     return
     entry clearrestartcode
+    if (.not.VARIANT_SELECTED()) return
     restartcode = 0
     return
   end subroutine fvsGetRestartCode
@@ -254,6 +305,11 @@ contains
     integer :: restrtcd
 
     !     if the current return code is not zero, then no restart is reasonable.
+
+    if (.not.VARIANT_SELECTED()) then
+       restrtcd = -FVS_NO_VARIANT
+       return
+    end if
 
     if (fvsRtnCode /= 0) then
        restartcode = -1
@@ -298,6 +354,11 @@ contains
 
     ! Variables
     integer :: restrtcd
+    if (.not.VARIANT_SELECTED()) then
+       restrtcd = -FVS_NO_VARIANT
+       return
+    end if
+
     if (readFilePos == -1) then
        call fvsSetRtnCode (1)
     else
@@ -323,6 +384,11 @@ contains
     character(mxch) :: fn
 
     !     nch of 251 is key to save, not load, filename
+    if (.not.VARIANT_SELECTED()) then
+       nch = -FVS_NO_VARIANT
+       return
+    end if
+
     if (nch == 251) then
        keywordfile = fn
        return
@@ -346,6 +412,7 @@ contains
     integer :: rtnCode
 
 
+    if (.not.VARIANT_SELECTED()) return
     fvsRtnCode = rtnCode
 
     !     if in an error state, close the files.
@@ -362,6 +429,11 @@ contains
     ! Variables
     integer :: rtnCode
 
+
+    if (.not.VARIANT_SELECTED()) then
+       rtnCode = FVS_NO_VARIANT
+       return
+    end if
 
     rtnCode = fvsRtnCode
     return
@@ -380,6 +452,11 @@ contains
 
     ! Variables
     integer :: LOCODE,ISTOPDONE,i,tmpyr
+
+    if (.not.VARIANT_SELECTED()) then
+       ISTOPDONE = -FVS_NO_VARIANT
+       return
+    end if
 
     ISTOPDONE = 0
     stopstatcd = 0
@@ -451,6 +528,11 @@ contains
     !     the stop point was found and "returning" is in progress.
 
     entry getAmStopping (ISTOPDONE)
+    if (.not.VARIANT_SELECTED()) then
+       ISTOPDONE = -FVS_NO_VARIANT
+       return
+    end if
+
     if (stopstatcd > 0) then
        ISTOPDONE = 1
     else

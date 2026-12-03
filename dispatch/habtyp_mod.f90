@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for HABTYP (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: HABTYP_AK (AK, CS, NE, ON); HABTYP_BC (BC); HABTYP_BM (BM);
 ! HABTYP_CA (CA, OC); HABTYP_CI (CI); HABTYP_CR (CR); HABTYP_EC (EC);
 ! HABTYP_EM (EM); HABTYP_IE (IE); HABTYP_KT (KT); HABTYP_LS (LS); HABTYP_NC
@@ -19,6 +18,9 @@ module HABTYP_MOD
   private
 
   public :: HABTYP, HABTYP_LEN10_BIND, HABTYP_LEN20_BIND
+
+  public :: HABTYP_LEN10_IFACE
+  public :: HABTYP_LEN20_IFACE
 
   abstract interface
     subroutine HABTYP_LEN10_IFACE(KARD2,ARRAY2)

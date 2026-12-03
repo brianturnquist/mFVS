@@ -3,6 +3,7 @@
 !==================================================!
 ! BASE $Id$
 module APISUBS_MOD
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   implicit none
   private
 
@@ -43,6 +44,11 @@ contains
     real(kind = 8)      :: attr(ntrees)
     character(len=10) :: name
     character(len=4)  :: action
+
+    if (.not.VARIANT_SELECTED()) then
+       rtnCode = FVS_NO_VARIANT
+       return
+    end if
 
     name = name(1:nch)
     action = action(1:3)
@@ -191,6 +197,11 @@ contains
     character(len=10) :: name
     character(len=4)  :: action
 
+    if (.not.VARIANT_SELECTED()) then
+       rtnCode = FVS_NO_VARIANT
+       return
+    end if
+
     if (nch == 0 .or. nch > 10) then
        rtnCode = 4
        return
@@ -309,6 +320,11 @@ contains
     character(len=9)  :: name
     character(len=4)  :: action
     character(len=8)  :: upname
+
+    if (.not.VARIANT_SELECTED()) then
+       rtnCode = FVS_NO_VARIANT
+       return
+    end if
 
     upname = ' '
     upname = name(1:nch)
@@ -724,6 +740,11 @@ contains
     character(len=10) :: name
     character(len=4)  :: action
 
+    if (.not.VARIANT_SELECTED()) then
+       rtnCode = FVS_NO_VARIANT
+       return
+    end if
+
     if (nch == 0 .or. nch > 10) then
        rtnCode = 4
        return
@@ -1042,6 +1063,11 @@ contains
     real(kind = 8)      :: attr(nobjs)
     character(len=10) :: name
     character(len=4)  :: action
+
+    if (.not.VARIANT_SELECTED()) then
+       rtnCode = FVS_NO_VARIANT
+       return
+    end if
 
     if (nch == 0 .or. nch > 10) then
        rtnCode = 4

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMSFALL (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FMSFALL_BASE (BC, CA, CI, CS, IE, KT, NC, OC, SN, WS);
 ! FMSFALL_EM (EM); FMSFALL_LS (LS, ON); FMSFALL_NE (NE); FMSFALL_PN (AK, BM,
 ! EC, OP, PN, WC); FMSFALL_SO (SO); FMSFALL_VUT (CR, TT, UT).
@@ -16,6 +15,8 @@ module FMSFALL_MOD
   private
 
   public :: FMSFALL, FMSFALL_BIND
+
+  public :: FMSFALL_IFACE
 
   abstract interface
     subroutine FMSFALL_IFACE(IYR,KSP,D,ORIGDEN,DENTTL,ISWTCH,RSOFT,RSMAL,DFALLN)

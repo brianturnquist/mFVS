@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for NBOLT (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: NBOLT_CS (CS); NBOLT_LS (LS); NBOLT_NE (NE); NBOLT_ON (ON);
 ! NBOLT_SN (SN). dispatch/nbolt_ext.f90 keeps the legacy external symbols
 ! (NBOLT) for callers outside the model.
@@ -16,6 +15,8 @@ module NBOLT_MOD
   include 'PRGPRM.f90'
 
   public :: NBOLT, NBOLT_BIND
+
+  public :: NBOLT_IFACE
 
   abstract interface
     subroutine NBOLT_IFACE(ISPC,H,D,DBHMIN,BFMIND,SINDX,TOPDOB,BFTDOB,JOSTND,DEBUG,IHT1,IHT2)

@@ -45,6 +45,7 @@
 #endif
 
 module dbstables_mod
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use, intrinsic :: iso_c_binding, only: c_int, c_double, c_char,&
        &c_null_char
   use, intrinsic :: iso_fortran_env, only: real64
@@ -52,6 +53,7 @@ module dbstables_mod
   private
 
   public :: RC_OK, RC_NOT_FOUND, RC_TOO_SMALL, RC_BAD_NAME, NAMELEN
+  public :: VARIANT_SELECTED, FVS_NO_VARIANT
   public :: mem_on, tbl_check, tbl_names, tbl_columns, tbl_nrow
   public :: tbl_select, tbl_step, tbl_finalize, tbl_double
   public :: tbl_text, tbl_put, tbl_drop
@@ -163,6 +165,10 @@ subroutine tbl_check(name, nch, tname, rtncode)
   integer,intent(out) :: rtncode
   integer :: i
 
+  if (.not.VARIANT_SELECTED()) then
+     rtncode = FVS_NO_VARIANT
+     return
+  end if
   tname = ' '
   rtncode = RC_BAD_NAME
   if (nch < 1.or. nch > NAMELEN) return
@@ -347,6 +353,7 @@ subroutine tbl_drop(tname)
   !     call. Changing the setting closes the current output database, so
   !     switching memory mode off discards the tables. rtnCode is always 0.
 subroutine fvsSetMemoryTables(on, rtnCode)
+  use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use DBSCLOSE_MOD, only: DBSCLOSE
   implicit none
   ! Common blocks
@@ -360,6 +367,10 @@ subroutine fvsSetMemoryTables(on, rtnCode)
   integer,intent(out) :: rtnCode
   integer :: inew
 
+  if (.not.VARIANT_SELECTED()) then
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
   inew = merge(1, 0, on /= 0)
   if (inew /= IMEMDB) then
      IMEMDB = 0
@@ -391,6 +402,10 @@ subroutine fvsTableList(names, nch, ntables, rtnCode)
   character(len=NAMELEN),allocatable :: tnames(:)
   integer :: i,mxch
 
+  if (.not.VARIANT_SELECTED()) then
+     rtnCode = FVS_NO_VARIANT
+     return
+  end if
   mxch = nch
   nch = 0
   ntables = 0

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for BADIST (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: BADIST_CR (CR, EM, IE, TT, UT); BADIST_NE (NE).
 ! dispatch/badist_ext.f90 keeps the legacy external symbols (BADIST) for
 ! callers outside the model.
@@ -14,6 +13,8 @@ module BADIST_MOD
   private
 
   public :: BADIST, BADIST_BIND
+
+  public :: BADIST_IFACE
 
   abstract interface
     subroutine BADIST_IFACE(DEBUG)

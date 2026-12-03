@@ -5,8 +5,7 @@
 ! Per-variant dispatcher for the fertilization extension's entry points FFIN
 ! and FFERT (SP08 + MOD14). Callers import the names from this module, so the
 ! compiler checks their arguments. Each call goes to the implementation that
-! the variant's BINDIMPL routine bound when the program or library was loaded
-! (base/blkinit.c runs BLKINIT, which calls it): a variant that links the
+! the variant table binds at selection: a variant that links the
 ! extension binds its real routines, and one that does not binds the stubs that
 ! reproduce the former stub library. Implementations by suffix: _BASE (AK, BM,
 ! CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC,
@@ -17,6 +16,9 @@ module EXFERT_MOD
   private
 
   public :: FFIN, FFIN_BIND, FFERT, FFERT_BIND
+
+  public :: FFIN_IFACE
+  public :: FFERT_IFACE
 
   abstract interface
     subroutine FFIN_IFACE(JOSTND,IRECNT,KEYWRD,ARRAY,LNOTBK,KARD,IPRMPT,ICYC,IREAD,LKECHO)

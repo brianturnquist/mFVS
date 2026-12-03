@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMCROWW (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FMCROWW_BASE (AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC,
 ! OP, PN, SO, TT, UT, WC, WS); FMCROWW_BC (BC). dispatch/fmcroww_ext.f90 keeps
 ! the legacy external symbols (FMCROWW) for callers outside the model.
@@ -14,6 +13,8 @@ module FMCROWW_MOD
   private
 
   public :: FMCROWW, FMCROWW_BIND
+
+  public :: FMCROWW_IFACE
 
   abstract interface
     subroutine FMCROWW_IFACE(SPI,D,H,ITRNC,IC,HP,SG,XV)

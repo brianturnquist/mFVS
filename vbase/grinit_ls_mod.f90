@@ -7,6 +7,7 @@
 ! dispatch/grinit_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module GRINIT_LS_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: GRINIT_LS
@@ -51,7 +52,6 @@ contains
     data DBLK/'                          '/
     data none/'NONE'/
 
-    VARACD = VARIANTCD
     ECOREG = ''
     CFCTYPE = 'F'
     BFCTYPE = 'F'
@@ -174,7 +174,7 @@ contains
     IDG = 0
     IFINT = 10
     IFINTH = 5
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('CS')
        IFOR = 1
     case ('NE')
@@ -342,7 +342,7 @@ contains
 
     !  NE: INITIALIZE TWIGCOM COMMON VARIABLES
 
-    if (VARIANTCD .eq. 'NE') then
+    if (CFG_VARIANTCD .eq. 'NE') then
        do I = 1,50
           EBAU(I) = 0.
        end do

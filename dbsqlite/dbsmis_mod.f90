@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbsmis.f90 keeps the legacy external procedures.
 module DBSMIS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSMIS1, DBSMIS2, DBSMIS3
@@ -71,7 +72,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_DM_Spp_Sum_Metric"//CHAR(0))
     else
@@ -79,7 +80,7 @@ contains
             &"FVS_DM_Spp_Sum"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_DM_Spp_Sum_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -117,7 +118,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*) 'INSERT INTO FVS_DM_Spp_Sum_Metric',&
             &' (CaseID,StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'Mean_DMR,Mean_DMI,Inf_TPH,',&
@@ -212,12 +213,12 @@ contains
        iRet = fsql3_reset(IoutDBref)
     end do
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_finalize(IoutDBref)
     end if
 
     iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
-    if (.not. LMETRICVAR) then
+    if (.not. CFG_LMETRICVAR) then
        iRet = fsql3_finalize(IoutDBref)
     end if
     if (iRet.ne.0) then
@@ -290,7 +291,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_DM_Stnd_Sum_Metric"//CHAR(0))
     else
@@ -298,7 +299,7 @@ contains
             &"FVS_DM_Stnd_Sum"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_DM_Stnd_Sum_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -353,7 +354,7 @@ contains
     STDMRB = STDMR
     STDMIB = STDMI
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_DM_Stnd_Sum_Metric(CaseID,',&
             &'StandID,Year,Age,Stnd_TPH,Stnd_BA,Stnd_Vol,Inf_TPH,Inf_BA,',&
             &'Inf_Vol,Mort_TPH,Mort_BA,Mort_Vol,Inf_TPH_Pct,Inf_Vol_Pct,',&
@@ -430,13 +431,13 @@ contains
 
     iRet = fsql3_step(IoutDBref)
     iRet = fsql3_finalize(IoutDBref)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
     end if
     if (iRet.ne.0) then
        IDM2 = 0
     end if
-    if (.not. LMETRICVAR) then
+    if (.not. CFG_LMETRICVAR) then
        return
     end if
 
@@ -503,7 +504,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_DM_Sz_Sum_Metric"//CHAR(0))
     else
@@ -511,7 +512,7 @@ contains
             &"FVS_DM_Sz_Sum"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_DM_Sz_Sum_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -551,7 +552,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*) 'INSERT INTO FVS_DM_Sz_Sum_Metric',&
             &' (CaseID,StandID,Year,Type,',&
             &char(39),'0-5cm',   char(39),',',&
@@ -639,17 +640,17 @@ contains
 
     end do
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_finalize(IoutDBref)
     end if
 
     iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
-    if (.not. LMETRICVAR) then
+    if (.not. CFG_LMETRICVAR) then
        iRet = fsql3_finalize(IoutDBref)
     end if
     if (iRet.ne.0) then
        IDM3 = 0
-       if (.not. LMETRICVAR) then
+       if (.not. CFG_LMETRICVAR) then
           return
        end if
     end if

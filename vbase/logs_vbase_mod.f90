@@ -7,6 +7,7 @@
 ! to the dispatcher in dispatch/logs_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module LOGS_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: LOGS_VBASE
@@ -83,10 +84,10 @@ contains
     !  SPECIES ONTO A TAPER MODEL.
 
     !  SELECT THE ORIGINAL MAPPING AFTER THE TWO SPECIAL-CASE RETURNS.
-    !  VARIANTCD IS CONSTANT FOR EACH BUILD; THE LOG CALCULATION BELOW
-    !  IS SHARED WITHOUT CHANGING ITS ROUNDING OR MERCHANTABILITY GATES.
+    !  THE LOG CALCULATION BELOW SHARES THE ORIGINAL ROUNDING AND
+    !  MERCHANTABILITY GATES.
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('NE')
        JSP = IMAPNE(ISP)
     case ('CA','CR','OC','OP','PN','WC')

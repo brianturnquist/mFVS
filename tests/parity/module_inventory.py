@@ -438,7 +438,7 @@ def build_index() -> dict:
                 assigned.add(match[1])
             if re.match(r"^(READ|OPEN|INQUIRE|CLOSE|REWIND|BACKSPACE|ENDFILE)\b", masked):
                 io_mutations.update(WORD.findall(masked))
-            for match in re.finditer(r"\bCALL\s+(\w+)\b\s*(\()?|\b([A-Z]\w*)\s*\(", masked):
+            for match in re.finditer(r"\bCALL\s+(\w+(?:%\w+)*)\b\s*(\()?|\b([A-Z]\w*)\s*\(", masked):
                 target = match[1] or match[3]
                 if match[3] and masked[:match.start(3)].rstrip().endswith("%"):
                     continue  # derived-type component/array, not a global procedure
@@ -460,7 +460,7 @@ def build_index() -> dict:
                     continue  # scalar character substring, not a function
                 calls.append({"name": target, "line": line, "arguments": actuals,
                               "boundary": ("statement-function" if target in local_names
-                                           else "procedure-pointer" if target in pointers
+                                           else "procedure-pointer" if target in pointers or "%" in target
                                            else "procedure-dummy" if target in unit["arguments"]
                                            else "entry-dummy" if target in entry_arguments
                                            else "SQLite" if target.startswith("FSQL3_")
@@ -581,7 +581,7 @@ def build_index() -> dict:
 # SP01: compile-time variant inputs (configuration inventory).
 
 SIZE_NAMES = ("MAXSP", "MAXTRE", "MAXTP1", "MAXPLT", "NSPSPE", "MXFRCDS")
-IDENTITY_NAMES = ("VARIANTCD", "LMETRICVAR", "VARACD")
+IDENTITY_NAMES = ("VARIANTCD", "LMETRICVAR", "VARACD", "CFG_VARIANTCD", "CFG_LMETRICVAR")
 CONFIG_WORD = re.compile(r"\b(" + "|".join(SIZE_NAMES + IDENTITY_NAMES) + r")\b", re.I)
 # MOD13g moved both bodies into PUTSTD_MOD and GETSTD_MOD.
 SERIALIZERS = {"pg/putstd.f90", "pg/getstd.f90", "pg/putstd_mod.f90", "pg/getstd_mod.f90"}
@@ -616,7 +616,8 @@ def config_use(code: str, name: str) -> tuple[str, str]:
     if not size:
         if name.upper() == "VARACD" and re.search(r"\bvaracd\s*=(?!=)", low):
             return "identity test", "runtime assignment"
-        return "identity test", "runtime test" if name.upper() == "VARACD" else "compile-time test"
+        runtime = name.upper() in {"VARACD", "CFG_VARIANTCD", "CFG_LMETRICVAR"}
+        return "identity test", "runtime test" if runtime else "compile-time test"
     if re.match(r"do\b[^=]*=", low) and re.search(r",[^,]*\b" + word + r"\b", low.split("=", 1)[1]):
         return "active extent", "loop bound"
     if re.search(RELATION + r"\s*\(?\s*" + word + r"\b|\b" + word + r"\s*\)?\s*" + RELATION, low):
@@ -1059,12 +1060,21 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
     called = Counter(c["name"] for u in index["units"] for c in u["calls"])
     called.update(p["procedure"] for u in index["units"] for p in u["procedure_arguments"]
                   if not p["callee"].endswith("_BIND"))
-    # MOD12 + SP10: a variant's BINDIMPL passes each implementation to its
-    # dispatcher's X_BIND routine. The implementation is called only if the
-    # dispatched name is (a generic's specifics are named NAME_ARGSn[_TAG] or
-    # NAME_LENn).
+    # The implementation is reachable only if its dispatcher is called.
+    # SP14 used direct binder calls; SP15 assigns the same procedures through
+    # typed components of a variant-default row.
     bindings = [{"unit": u["id"], "line": p["line"], "bind": p["callee"], "procedure": p["procedure"]}
                 for u in index["units"] for p in u["procedure_arguments"] if p["callee"].endswith("_BIND")]
+    binders = {u["name"] for u in index["units"] if u["name"].endswith("_BIND")}
+    for unit in index["units"]:
+        if unit["name"] != "INITIALIZE_VARIANT" or unit["source"] != "base/variant_defaults_mod.f90":
+            continue
+        for line, code in statements(str(ROOT / unit["source"])):
+            if row := re.fullmatch(r"DEFAULT\s*=\s*VARIANT_DEFAULT\((.*)\)", code, re.I):
+                for field, procedure in re.findall(r"\b(\w+)\s*=\s*(\w+)", row[1].upper()):
+                    bind = f"{field}_BIND"
+                    if bind in binders:
+                        bindings.append({"unit": unit["id"], "line": line, "bind": bind, "procedure": procedure})
     for binding in bindings:
         base = binding["bind"][:-len("_BIND")]
         if called[base] or called[re.sub(r"_(ARGS\d+(_\w+)?|LEN\d+)$", "", base)]:

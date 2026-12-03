@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; vbase/grohed.f90 keeps the legacy
 ! external procedure.
 module GROHED_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: GROHED
@@ -21,8 +22,7 @@ contains
     !     WRITES HEADER FOR BASE MODEL PORTION OF PROGNOSIS SYSTEM
 
     !     THE TITLE TEXT IS SELECTED BY VARIANT (AND, IN CR, BY MODEL TYPE).
-    !     THE VARIANT IS TAKEN FROM VARIANTCD (PRGPRM) BECAUSE THE FIRST HEADER
-    !     IS WRITTEN BEFORE GRINIT SETS VARACD.
+    !     VARIANT SELECTION SETS THE IDENTITY BEFORE THE FIRST HEADER.
     !     TITLES ARE WRITTEN EXACTLY AS IN THE FORMER PER-VARIANT ROUTINES,
     !     INCLUDING TRAILING BLANKS, BECAUSE THE RV: FIELD IS TAB-POSITIONED.
 
@@ -52,13 +52,13 @@ contains
 
     !     ONTARIO USES ITS OWN LAYOUT, WHICH ALSO SHOWS THE VARIANT CODE.
 
-    if (VARIANTCD .eq. 'ON') then
+    if (CFG_VARIANTCD .eq. 'ON') then
        write (IUNIT,30) VARACD,SVN,REV,DAT,TIM
        return
     end if
 
     INDENT = ''
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('AK')
        TITLE = ' -- ALASKA '
     case ('BC')
@@ -120,7 +120,7 @@ contains
        INDENT = '    '
        TITLE = ' -- WEST SIDE SIERRA NEVADA PROGNOSIS'
     case default
-       TITLE = ' -- '//VARIANTCD
+       TITLE = ' -- '//CFG_VARIANTCD
     end select
 
     write (IUNIT,40) INDENT,SVN,TITLE,REV,DAT,TIM

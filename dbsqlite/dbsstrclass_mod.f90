@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsstrclass.f90
 ! keeps the legacy external procedure.
 module DBSSTRCLASS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSSTRCLASS
@@ -151,7 +152,7 @@ contains
     if (NTREES .eq.0) return
 
     call DBSCASE(1)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_StrClass_Metric"//CHAR(0))
     else
@@ -159,7 +160,7 @@ contains
             &"FVS_StrClass"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_StrClass_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -325,7 +326,7 @@ contains
     BS2DBH = S2DBH
     BS3DBH = S3DBH
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_StrClass_Metric (CaseID,',&
             &'StandID,Year,Removal_Code,Stratum_1_DBH,Stratum_1_Nom_Ht,',&
             &'Stratum_1_Lg_Ht,Stratum_1_Sm_Ht,Stratum_1_Crown_Base,',&

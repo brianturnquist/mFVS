@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESXCSH (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESXCSH_AK (AK); ESXCSH_CI (CI); ESXCSH_EM (EM); ESXCSH_IE
 ! (IE); ESXCSH_KT (KT). ESXCSH has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
@@ -16,6 +15,9 @@ module ESXCSH_MOD
   private
 
   public :: ESXCSH, ESXCSH_ARGS5_BIND, ESXCSH_ARGS6_BIND
+
+  public :: ESXCSH_ARGS5_IFACE
+  public :: ESXCSH_ARGS6_IFACE
 
   abstract interface
     subroutine ESXCSH_ARGS5_IFACE(TIME2,II,HHT,JOSTND,DEBUG)

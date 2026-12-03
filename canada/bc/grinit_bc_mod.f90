@@ -60,7 +60,6 @@ contains
     LV2ATV = .false.
     LV2HDR = .false.
 
-    VARACD = 'BC'
     call LNKINT
     do I = 1,CFG_MAXSP
        IORDER(I) = 0

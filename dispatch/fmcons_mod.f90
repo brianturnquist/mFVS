@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMCONS (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FMCONS_BC (BC, ON); FMCONS_IE (AK, BM, CA, CI, CR, CS, EC,
 ! EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, TT, UT, WC, WS); FMCONS_SO (SO).
 ! dispatch/fmcons_ext.f90 keeps the legacy external symbols (FMCONS) for
@@ -15,6 +14,8 @@ module FMCONS_MOD
   private
 
   public :: FMCONS, FMCONS_BIND
+
+  public :: FMCONS_IFACE
 
   abstract interface
     subroutine FMCONS_IFACE(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)

@@ -7,6 +7,7 @@
 ! dispatch/grinit_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module GRINIT_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: GRINIT_VBASE
@@ -50,7 +51,6 @@ contains
     !     PN/WC SHARE INITIALIZATION. SELECT THEIR FOUR ORIGINAL DEFAULTS
     !     FROM THE PARAMETER THAT IS AVAILABLE BEFORE GRINIT HAS RUN.
 
-    VARACD = VARIANTCD
     ECOREG = ''
     CFCTYPE = 'F'
     BFCTYPE = 'F'
@@ -155,7 +155,7 @@ contains
     BRK = 5.0
     DGSD = 1.7
     EFF = 1.0
-    if (VARIANTCD.eq.'WC') then
+    if (CFG_VARIANTCD.eq.'WC') then
        ELEV = 35.
     else
        ELEV = 7.
@@ -177,7 +177,7 @@ contains
     IDG = 0
     IFINT = 10
     IFINTH = 5
-    if (VARIANTCD.eq.'WC') then
+    if (CFG_VARIANTCD.eq.'WC') then
        IFOR = 6
     else
        IFOR = 2
@@ -218,7 +218,7 @@ contains
     SAMWT = -1E25
     SLOPE = 5.0
     TLAT = 46.
-    if (VARIANTCD.eq.'WC') then
+    if (CFG_VARIANTCD.eq.'WC') then
        TLONG = 122.
     else
        TLONG = 123.

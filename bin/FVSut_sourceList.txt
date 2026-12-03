@@ -1,1 +1,1 @@
-../ut/common/PRGPRM.f90
+../common/PRGPRM.f90

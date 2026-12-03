@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbscuts.f90 keeps
 ! the legacy external procedure.
 module DBSCUTS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSCUTS
@@ -73,7 +74,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or. VARACD.eq.'SN' .or.&
             &VARACD.eq.'NE' .or. VARACD.eq.'ON') then
           TBLNAME = 'FVS_CutList_East_Metric'
@@ -110,7 +111,7 @@ contains
     end if
     IRCODE = fsql3_tableexists(IoutDBref,TRIM(TBLNAME)//CHAR(0))
     if (IRCODE.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE ' // TRIM(TBLNAME) //&
                &' (CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -195,7 +196,7 @@ contains
     !     `SCuFt`,
     !     TO ACCOUNT FOR ADDING TO DATABASE CREATED PROIR TO UPGRADE
 
-    if (.not. LMETRICVAR) then
+    if (.not. CFG_LMETRICVAR) then
        iRet = fsql3_addcolifabsent(IoutDBref,TRIM(TBLNAME)//CHAR(0),&
             &"SCuFt"//CHAR(0),"real"//CHAR(0))
     end if
@@ -245,7 +246,7 @@ contains
 
              ICDF = (DEFECT(I)-((DEFECT(I)/10000)*10000))/100
              IBDF = DEFECT(I)-((DEFECT(I)/100)*100)
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 IPTBAL = NINT(PTBALT(I)*FT2pACRtoM2pHA)
              else
                 IPTBAL = NINT(PTBALT(I))
@@ -277,7 +278,7 @@ contains
              CSPECIE2 = PLNJSP(ISP(I))
              CSPECIE3 = FIAJSP(ISP(I))
 
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 write(SQLStmtStr,*)'INSERT INTO ',TBLNAME,&
                      &' (CaseID,StandID,Year,PrdLen,',&
                      &'TreeId,TreeIndex,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&

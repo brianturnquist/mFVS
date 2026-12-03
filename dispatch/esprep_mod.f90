@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESPREP (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESPREP_AK (AK); ESPREP_ESTB (CI, EM, IE, KT); ESPREP_STRP
 ! (BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
 ! ESPREP has implementations with different argument lists, so its name is a
@@ -16,6 +15,9 @@ module ESPREP_MOD
   private
 
   public :: ESPREP, ESPREP_ARGS3_BIND, ESPREP_ARGS4_BIND
+
+  public :: ESPREP_ARGS3_IFACE
+  public :: ESPREP_ARGS4_IFACE
 
   abstract interface
     subroutine ESPREP_ARGS3_IFACE(PNONE,PMECH,PBURN)

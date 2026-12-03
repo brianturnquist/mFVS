@@ -2,6 +2,7 @@
 !   fire/base : fmdwdreq_mod   !
 !==============================!
 module FMDWDREQ_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FMDWDREQ
@@ -35,7 +36,7 @@ contains
 
     ! FMDOUT still interprets metric requests as sentinel flags (bug 24).
     ! Keep producer and consumer paired until a separate model correction.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       IDWRPB = -1
       IDWRPE = -1
     else

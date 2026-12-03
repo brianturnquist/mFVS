@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for DBSFMPF (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: DBSFMPF_METRIC (BC, ON); DBSFMPF_VDBSQLITE (AK, BM, CA, CI,
 ! CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/dbsfmpf_ext.f90 keeps the legacy external symbols (DBSFMPF) for
@@ -15,6 +14,8 @@ module DBSFMPF_MOD
   private
 
   public :: DBSFMPF, DBSFMPF_BIND
+
+  public :: DBSFMPF_IFACE
 
   abstract interface
     subroutine DBSFMPF_IFACE(IYEAR,NPLT,SFLMSU,MFLMSU,SFLMTO,MFLMTO,SFTYPE,MFTYPE,SPTRCH,MPTRCH,TORCHI,CROWNI,CNPYHT,CNPYDNST,SMORTBA,MMORTBA,SMORTVOL,MMORTVOL,SPSMOKE,MPSMOKE,SFUELMOD,SFUELWT,FUELMOD,FUELWT,KODE)

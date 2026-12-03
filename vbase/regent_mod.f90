@@ -6,6 +6,7 @@
 ! this module, so the compiler checks their arguments; vbase/regent.f90 keeps
 ! the legacy external procedures.
 module REGENT_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: REGENT, REGCON
@@ -18,7 +19,7 @@ contains
 
     !  REGENT COMPUTES SMALL-TREE HEIGHT AND DIAMETER INCREMENTS; REGCON
     !  INITIALIZES THE SITE CONSTANTS BEFORE CALIBRATION. BOTH PUBLIC ENTRY
-    !  CONTRACTS ARE UNCHANGED. CONSTANT VARIANTCD GUARDS SELECT ONLY THE
+    !  CONTRACTS ARE UNCHANGED. THE SELECTED VARIANT USES ITS
     !  NATIVE FAMILY, INCLUDING ITS COEFFICIENTS, RANDOM DRAWS, TRIPLING,
     !  PERIOD CONVERSIONS AND DIAGNOSTICS.
     !  CA/OC SHARE THEIR SMHTGF/HTDBH CALCULATION WITH OC ORGANON GUARDS.
@@ -55,43 +56,43 @@ contains
     entry REGCON
     LCON = .true.
     1 continue
-    if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'OC') &
+    if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'OC') &
          &call REGCAOC(LCON)
-    if (VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'NE') &
+    if (CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'NE') &
          &call REGCLS(LCON)
-    if (VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'WC') &
+    if (CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'WC') &
          &call REGPAC(LCON)
-    if (VARIANTCD.eq.'AK') &
+    if (CFG_VARIANTCD.eq.'AK') &
          &call REGAK(LCON)
-    if (VARIANTCD.eq.'BM') &
+    if (CFG_VARIANTCD.eq.'BM') &
          &call REGBM(LCON)
-    if (VARIANTCD.eq.'BC') &
+    if (CFG_VARIANTCD.eq.'BC') &
          &call REGBC(LCON)
-    if (VARIANTCD.eq.'ON') &
+    if (CFG_VARIANTCD.eq.'ON') &
          &call REGON(LCON)
-    if (VARIANTCD.eq.'CI') &
+    if (CFG_VARIANTCD.eq.'CI') &
          &call REGCI(LCON)
-    if (VARIANTCD.eq.'CR') &
+    if (CFG_VARIANTCD.eq.'CR') &
          &call REGCR(LCON)
-    if (VARIANTCD.eq.'EC') &
+    if (CFG_VARIANTCD.eq.'EC') &
          &call REGEC(LCON)
-    if (VARIANTCD.eq.'EM') &
+    if (CFG_VARIANTCD.eq.'EM') &
          &call REGEM(LCON)
-    if (VARIANTCD.eq.'IE') &
+    if (CFG_VARIANTCD.eq.'IE') &
          &call REGIE(LCON)
-    if (VARIANTCD.eq.'KT') &
+    if (CFG_VARIANTCD.eq.'KT') &
          &call REGKT(LCON)
-    if (VARIANTCD.eq.'NC') &
+    if (CFG_VARIANTCD.eq.'NC') &
          &call REGNC(LCON)
-    if (VARIANTCD.eq.'SN') &
+    if (CFG_VARIANTCD.eq.'SN') &
          &call REGSN(LCON)
-    if (VARIANTCD.eq.'SO') &
+    if (CFG_VARIANTCD.eq.'SO') &
          &call REGSO(LCON)
-    if (VARIANTCD.eq.'TT') &
+    if (CFG_VARIANTCD.eq.'TT') &
          &call REGTT(LCON)
-    if (VARIANTCD.eq.'UT') &
+    if (CFG_VARIANTCD.eq.'UT') &
          &call REGUT(LCON)
-    if (VARIANTCD.eq.'WS') &
+    if (CFG_VARIANTCD.eq.'WS') &
          &call REGWS(LCON)
     return
 
@@ -245,7 +246,7 @@ contains
                !  OC: SET ORGANON TREE FLAG TO NON-VALID TREE BECAUSE THIS IS A NEW
                !  SEEDLING
 
-               if (VARIANTCD.eq.'OC') IORG(I) = 0
+               if (CFG_VARIANTCD.eq.'OC') IORG(I) = 0
 
                !  CALCULATE CROWN RATIO FOR NEWLY REGENERATED TREES.
 
@@ -282,7 +283,7 @@ contains
                  &RELHT,DEBUG,JOSTND)
 
             if (DEBUG) then
-               if (VARIANTCD.eq.'OC') then
+               if (CFG_VARIANTCD.eq.'OC') then
                   write(JOSTND,*)'AFTER CALL SMHTGF D,CR,BA,BAL,SI,',&
                        &'HTGRR =',D,CR,BA,BAL,SI,HTGRR
                else
@@ -316,7 +317,7 @@ contains
 
             !  OC: IF THIS IS A VALID ORGANON TREE, HTG WAS SET IN HTGF
 
-            if (VARIANTCD.eq.'OC') then
+            if (CFG_VARIANTCD.eq.'OC') then
                if (LORGANON .and. (IORG(K) .eq.1)) XWT = 1.0
             end if
 
@@ -428,7 +429,7 @@ contains
                   !  OC: IF THIS IS A VALID ORGANON TREE, DG WAS SET IN DGDRIV AND IS
                   !  ALREADY ON A 5-YR BASIS
 
-                  if (VARIANTCD.eq.'OC') then
+                  if (CFG_VARIANTCD.eq.'OC') then
                      if (LORGANON .and. (IORG(K) .eq.1)) XDWT = 1.0
                   end if
                   DGSM = (DK-DKK)*BARK*XRDGRO
@@ -524,7 +525,7 @@ contains
             call SMHTGF(ISPC,D,H,CR,BA,BAL,SI,EDH,RELHT,&
                  &DEBUG,JOSTND)
             if (DEBUG) then
-               if (VARIANTCD.eq.'OC') then
+               if (CFG_VARIANTCD.eq.'OC') then
                   write(JOSTND,*)'AFTER CALL SMHTGF D,CR,BA,BAL,SI,',&
                        &'EDH =',D,CR,BA,BAL,SI,EDH
                else
@@ -577,7 +578,7 @@ contains
 
       !  END OF CALIBRATION LOOP.  PRINT CALIBRATION STATISTICS AND RETURN
 
-      if (VARIANTCD.eq.'OC') then
+      if (CFG_VARIANTCD.eq.'OC') then
          write(JOSTND,9996) (NUMCAL(I),I = 1,NUMSP)
       else
          write(JOSTND,9993) (NUMCAL(I),I = 1,NUMSP)
@@ -602,7 +603,7 @@ contains
 
       ! OC: IF DEBUGGING, WRITE RESULTS TO THE OUTPUT FILE
 
-      if (VARIANTCD.eq.'OC') then
+      if (CFG_VARIANTCD.eq.'OC') then
          if (DEBUG) then
             do I = 1,ITRN
                write(JOSTND,*)' LEAVING REGENT I,ISP,DBH,DG,HT,HTG,IORG= ',&
@@ -742,10 +743,10 @@ contains
 
       if (LCON) go to 9998
       HTGR = 0.0
-      if (VARIANTCD.eq.'CS') then
+      if (CFG_VARIANTCD.eq.'CS') then
          IVARN = 2
          DIAM(1:96) = DIAMCS
-      else if (VARIANTCD.eq.'LS') then
+      else if (CFG_VARIANTCD.eq.'LS') then
          IVARN = 1
          DIAM(1:68) = DIAMLS
       else
@@ -801,14 +802,14 @@ contains
          CON = RHCON(ISPC) * EXP(HCOR(ISPC))
          XMX = XMAX(ISPC)
          XMN = XMIN(ISPC)
-         if (VARIANTCD.eq.'NE') XMN = 1.5
+         if (CFG_VARIANTCD.eq.'NE') XMN = 1.5
          DGMX = DGMAX(ISPC) * SCALE
 
          !  PROCESS NEXT TREE RECORD.
 
          do I3 = I1,I2
             I = IND1(I3)
-            if (VARIANTCD.eq.'CS') BAL = (1.0-(PCT(I)/100.))*BA
+            if (CFG_VARIANTCD.eq.'CS') BAL = (1.0-(PCT(I)/100.))*BA
             IPCCF = ITRE(I)
             D = DBH(I)
             if (D .ge. XMX) go to 25
@@ -828,7 +829,7 @@ contains
                CR = CR + 0.07985 * RAN
                if (CR .gt..90) CR = .90
                if (CR .lt..20) CR = .20
-               if (VARIANTCD.eq.'NE') then
+               if (CFG_VARIANTCD.eq.'NE') then
                   ICR(I) = INT((CR*100.0)+0.5)
                else
                   ICR(I) = NINT(CR*100.0)
@@ -856,7 +857,7 @@ contains
             IVAR = IVARN
             YRS = 10.
             H = HT(I)
-            if (VARIANTCD.eq.'LS') AGET = ABIRTH(I)
+            if (CFG_VARIANTCD.eq.'LS') AGET = ABIRTH(I)
             call HTCALC (MODE0,IVAR,ISPC,SITEAR(ISPC),YRS,H,AGET,HTMAX,&
                  &HTG1,JOSTND,DEBUG)
 
@@ -890,14 +891,14 @@ contains
             !  POTENTIALLY ONLY AFFECT HEIGHT GROWTH HALF AS MUCH AS DIA GROWTH
             !  TEMPER THE ADJUSTMENT BY RELATIVE HEIGHT
 
-            if (VARIANTCD.eq.'CS') then
+            if (CFG_VARIANTCD.eq.'CS') then
                call BALMOD(ISPC,D,BAL,BA,GMOD,DEBUG)
-            else if (VARIANTCD.eq.'LS') then
+            else if (CFG_VARIANTCD.eq.'LS') then
                call BALMOD(ISPC,D,BA,RMSQD,GMOD,DEBUG)
             else
                call NEBALM(ISPC,D,GMOD)
             end if
-            if (VARIANTCD.eq.'LS') then
+            if (CFG_VARIANTCD.eq.'LS') then
                if (DEBUG)write(JOSTND,*)'AFTER BALMOD GMOD,HT,AVH= ',&
                     &GMOD,HT(I),AVH
             else
@@ -1120,7 +1121,7 @@ contains
 
          do I3 = I1,I2
             I = IND1(I3)
-            if (VARIANTCD.eq.'CS') BAL = (1.0-(PCT(I)/100.))*BA
+            if (CFG_VARIANTCD.eq.'CS') BAL = (1.0-(PCT(I)/100.))*BA
             H = HT(I)
             K = I
             if (IHTG.lt.2) H = H-HTG(I)
@@ -1139,7 +1140,7 @@ contains
             IVAR = IVARN
             YRS = 10.
             H = HT(I)
-            if (VARIANTCD.eq.'LS') AGET = ABIRTH(I)
+            if (CFG_VARIANTCD.eq.'LS') AGET = ABIRTH(I)
             call HTCALC (MODE0,IVAR,ISPC,SITEAR(ISPC),YRS,H,AGET,HTMAX,&
                  &HTG1,JOSTND,DEBUG)
 
@@ -1157,9 +1158,9 @@ contains
             !  POTENTIALLY ONLY AFFECT HEIGHT GROWTH HALF AS MUCH AS DIA GROWTH
             !  TEMPER THE ADJUSTMENT BY RELATIVE HEIGHT
 
-            if (VARIANTCD.eq.'CS') then
+            if (CFG_VARIANTCD.eq.'CS') then
                call BALMOD(ISPC,DBH(I),BAL,BA,GMOD,DEBUG)
-            else if (VARIANTCD.eq.'LS') then
+            else if (CFG_VARIANTCD.eq.'LS') then
                D = DBH(I)
                call BALMOD(ISPC,DBH(I),BA,RMSQD,GMOD,DEBUG)
             else
@@ -1188,7 +1189,7 @@ contains
             !  PRINT DEBUG INFO IF DESIRED.
 
             if (DEBUG) then
-               if (VARIANTCD.eq.'NE') then
+               if (CFG_VARIANTCD.eq.'NE') then
                write(JOSTND,9997) NPLT,I,ISPC,H,DBH(I),ICR(I),&
                     &PCT(I),RELDM1,RHCON(ISPC),EDH,TERM,HTGR,SCALE3,HGADJ(ISPC),&
                     &ICR(I)
@@ -1360,7 +1361,7 @@ contains
 
       if (LCON) go to 9998
 
-      if (VARIANTCD.ne.'OP') REGYR = 10.0
+      if (CFG_VARIANTCD.ne.'OP') REGYR = 10.0
 
       !  CHECK FOR DEBUG.
 
@@ -1452,7 +1453,7 @@ contains
 
                !  SET ORGANON VALID TREE FLAG
 
-               if (VARIANTCD.eq.'OP') IORG(I) = 0
+               if (CFG_VARIANTCD.eq.'OP') IORG(I) = 0
 
                !  ASSIGN CROWN RATIO FOR NEWLY ESTABLISHED TREES.
                !  SET THE DUMMY FOR DIA LOOKUP TO 1 (= MGT STAND)
@@ -1498,7 +1499,7 @@ contains
             HK = H+HTGR
             DK = D+DGR
             ! PN/WC retain two successive five-year predictions.
-            if (VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OP') then
             if (DEBUG) write(JOSTND,*)' AFTER SMHGDG K,ISPC,D,H,HTGR,DGR,',&
                  &'HK,DK = ',K,ISPC,D,H,HTGR,DGR,HK,DK
             else
@@ -1522,7 +1523,7 @@ contains
             if (DGSD.ge.1.0) ZZRAN = BACHLO(0.0,1.0,RANN)
             if ((ZZRAN .gt.0.5) .or. (ZZRAN .lt. -2.0)) go to 3
 
-            if (VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OP') then
             if (DEBUG)write(JOSTND,*)' ZZRAN,XRHGRO,SCALE,FNT,CON,WK4(I)= ',&
                  &ZZRAN,XRHGRO,SCALE,FNT,CON,WK4(I)
             else
@@ -1548,7 +1549,7 @@ contains
 
             !  IF THIS IS A VALID ORGANON TREE, HTG WAS SET IN HTGF
 
-            if (VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OP') then
               if (LORGANON .and. (IORG(K) .eq.1)) XWT = 1.0
             end if
 
@@ -1587,7 +1588,7 @@ contains
             !  IF THIS IS A VALID ORGANON TREE, DG WAS SET IN DGDRIV AND IS ALREADY
             !  ON A 5-YR BASIS
 
-            if (VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OP') then
               if (LORGANON .and. (IORG(K) .eq.1)) go to 23
             end if
 
@@ -1873,7 +1874,7 @@ contains
 
       !  END OF CALIBRATION LOOP.  PRINT CALIBRATION STATISTICS AND RETURN
 
-      if (VARIANTCD.eq.'OP') then
+      if (CFG_VARIANTCD.eq.'OP') then
          write(JOSTND,9993) (NUMCAL(I),I = 1,NUMSP)
       else
          write(JOSTND,9996) (NUMCAL(I),I = 1,NUMSP)
@@ -1896,7 +1897,7 @@ contains
       91 if (DEBUG)write(JOSTND,9995)ICYC
       9995 format('LEAVING SUBROUTINE REGENT  CYCLE =',I5)
 
-      if (VARIANTCD.eq.'OP') then
+      if (CFG_VARIANTCD.eq.'OP') then
       ! IF DEBUGGING, WRITE RESULTS TO THE OUTPUT FILE
 
       if (DEBUG) then

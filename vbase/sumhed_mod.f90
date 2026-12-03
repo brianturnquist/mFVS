@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; vbase/sumhed.f90 keeps the
 ! legacy external procedure.
 module SUMHED_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: SUMHED
@@ -57,7 +58,7 @@ contains
        1 format(/T19,'CR-',A2,' FVS VARIANT -- RV:',A10/)
 
     case default
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JOSCRN,3) VARACD,REV
           3 format(/T19,A2,' FVS METRIC VARIANT -- RV:',A10/)
        else

@@ -2,6 +2,7 @@
 !   Write a removal or residual tree-distribution record   !
 !========================================================!
 module DISPTREES_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DISPTREES
@@ -23,7 +24,7 @@ contains
     ! CUTS supplies six diameter statistics followed by tree density.
     ! Convert only the printed values; DISPLY still owns the report gates
     ! and blank lines, and later calculations need the native-unit arrays.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       write(JOSTND,9004) AT,&
            &(ONT(I)*INtoCM,I = 1,6),&
            &ONT(7)/ACRtoHA,&

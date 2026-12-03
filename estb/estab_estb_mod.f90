@@ -18,7 +18,7 @@ contains
     use DBSPLOTHAB_MOD, only: DBSPLOTHAB
     use DBSSITEPREP_MOD, only: DBSSITEPREP
     use DBSTALLY_MOD, only: DBSTALLY
-    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS
+    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS, CFG_MAXSP
     use BACHLO_MOD, only: BACHLO
     use ESRANN_MOD, only: ESRANN, ESRNSD
     use CWCALC_MOD, only: CWCALC
@@ -91,7 +91,7 @@ contains
     integer :: MXRR,NUM2PK,NBEST,NUMSPE,ITPP,ITIME,IEVTYR,IHTSER,IREP
     integer :: NTIMES,IPOLD,ITYPEP,IEND,ISTART,NCOUNT,IPYEAR,IACTK,NP
     integer :: IZERO,MYDO,II,ISER,J,NN,MATCH,ITODO,NTODO,IDUP,N,I,INGRO
-    integer :: ITRNIN,NOFSPE,KDT
+    integer :: ITRNIN,KDT
     real    :: DRAW,SHORTY,PNONE,DUPNPT,DUP,TTOTTP,TCROP1,TCROP2
     real    :: PASMAX,FLONPT,FLOKDT,ZHARV,SUMHTS(MAXSP)
     integer*4 :: IDCMP1,ITMP,ITEMP,ITOOMP
@@ -125,7 +125,7 @@ contains
          &12*5,1/,MAXTPP/9,7,5,5,10,8,9,5,21,25,10,10,11,7,10,8/,&
          &IDCMP1/10000000/,MYHABG/4*1,4*2,3,4,6*5/,MYHTS/1,3*2,4*3,2*4,&
          &6*5/,MAXSPP/4,3*3,5,4,6,4,2*6,4,2*5,4,6,4/,MYACTS/430,431,&
-         &491,493/,NOFSPE/MAXSP_NATIVE/,MAXING/4,4,3,3,5,4,5,4,7,7,5,5,5,4,5,4/
+         &491,493/,MAXING/4,4,3,3,5,4,5,4,7,7,5,5,5,4,5,4/
     data HABTYP/&
          &'PSME/ VAGL, LIBO, VACA',&
          &'PSME/ CARU, CAGE, GRASS',&
@@ -193,14 +193,14 @@ contains
        40 continue
     end do
     do I = 1,2
-       do N = 1,NOFSPE
+       do N = 1,CFG_MAXSP
           FIRST(I,N) = 0.1
        end do
     end do
     TCROP1 = 0.0
     TCROP2 = 0.0
     TTOTTP = 0.0
-    do I = 1,NOFSPE
+    do I = 1,CFG_MAXSP
        TOTTPA(I) = 0.0
        AVEHT(I) = 0.0
        SUMPX(I) = 0.0
@@ -327,7 +327,7 @@ contains
        FTEMP = DBH(I)
        if (FTEMP.ge.REGNBK) go to 177
        NN = ISP(I)
-       if (NN.lt.1.or.NN.gt.NOFSPE) go to 177
+       if (NN.lt.1.or.NN.gt.CFG_MAXSP) go to 177
        FTEMP2 = PROB(I)
        PASTPA(NN) = PASTPA(NN)+FTEMP2
        TCROP2 = TCROP2 +FTEMP2
@@ -528,14 +528,14 @@ contains
              ISER = MYHABG(IHAB)
              IHTSER = MYHTS(IHAB)
              if (DEBUG) then
-                write(JOSTND,6033) NNID,NOFSPE,IPREP,NTALLY,ISER,IFO,&
+                write(JOSTND,6033) NNID,CFG_MAXSP,IPREP,NTALLY,ISER,IFO,&
                      &SLO,BAA,ELEV,ASPECT
                 6033 format(/,72('='),/,'PLOT=',I4,'  NOFSPE=',I4,'  IPREP=',I3,&
                      &'  NTALLY=',I3,'  ISER=',I3,/,'IFO=',I3,&
                      &'  SLO=',F5.2,'  BAA=',F7.2,'  ELEV=',F6.1,'  ASPECT=',F7.3)
-                write(JOSTND,*) 'OCURHT = ',(OCURHT(IHAB,I),I = 1,NOFSPE)
-                write(JOSTND,*) 'OCURNF = ',(OCURNF(IFO,I),I = 1,NOFSPE)
-                write(JOSTND,*) 'XESMLT = ',(XESMLT(I),I = 1,NOFSPE)
+                write(JOSTND,*) 'OCURHT = ',(OCURHT(IHAB,I),I = 1,CFG_MAXSP)
+                write(JOSTND,*) 'OCURNF = ',(OCURNF(IFO,I),I = 1,CFG_MAXSP)
+                write(JOSTND,*) 'XESMLT = ',(XESMLT(I),I = 1,CFG_MAXSP)
              end if
              if (STOADJ.lt.0.0001) go to 137
 
@@ -645,7 +645,7 @@ contains
              if (INGRO.eq.1) TIME = SHORTY
              ITIME = INT(TIME+0.5)
              call ESTIME (IDSDAT,(IDSDAT+ITIME))
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 PADV(I) = 0.0
                 PSUB(I) = 0.0
                 PXCS(I) = 0.0
@@ -657,11 +657,11 @@ contains
              if (DEBUG) then
                 write(JOSTND,7010) TIME
                 write(JOSTND,7020) BWB4,BWAF,REGT,SQREGT,SQBWAF
-                write(JOSTND,7002) (PADV(I),I = 1,NOFSPE)
+                write(JOSTND,7002) (PADV(I),I = 1,CFG_MAXSP)
                 7002 format('PADV=',15F6.3)
-                write(JOSTND,7003) (PSUB(I),I = 1,NOFSPE)
+                write(JOSTND,7003) (PSUB(I),I = 1,CFG_MAXSP)
                 7003 format('PSUB=',15F6.3)
-                write(JOSTND,7005) (PXCS(I),I = 1,NOFSPE)
+                write(JOSTND,7005) (PXCS(I),I = 1,CFG_MAXSP)
                 7005 format('PXCS=',15F6.3)
              end if
 
@@ -699,11 +699,11 @@ contains
                    call ESRANN (DRAW)
                    72 continue
                 end do
-                do I = 1,NOFSPE
+                do I = 1,CFG_MAXSP
                    call ESRANN (DRAW)
                    73 continue
                 end do
-                do I = 1,NOFSPE*2
+                do I = 1,CFG_MAXSP*2
                    call ESRANN (DRAW)
                    74 continue
                 end do
@@ -771,7 +771,7 @@ contains
 
              SUM = 0.0
              NSPNZ = 0
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 IBEST(I) = 0
                 FTEMP = PADV(I)+PSUB(I)
                 if (FTEMP.gt.0.0001) NSPNZ = NSPNZ+1
@@ -779,11 +779,11 @@ contains
                 SUMUP(I) = FTEMP
                 56 continue
              end do
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 if (SUM .gt.0.)SUMUP(I) = SUMUP(I)/SUM
                 57 continue
              end do
-             if (DEBUG) write (JOSTND,7003) (SUMUP(I),I = 1,NOFSPE)
+             if (DEBUG) write (JOSTND,7003) (SUMUP(I),I = 1,CFG_MAXSP)
              if (NUMSPE.gt.NSPNZ) NUMSPE = NSPNZ
              do I = 1,6
                 call ESRANN (DRAW)
@@ -793,7 +793,7 @@ contains
              do I = 1,NUMSPE
                 SUM = 0.0
                 DRAW = WK6(I)
-                do J = 1,NOFSPE-1
+                do J = 1,CFG_MAXSP-1
                    SUM = SUM+SUMUP(J)
                    if (DRAW.gt.SUM) go to 59
                    SUMUP(J) = 0.0
@@ -801,38 +801,38 @@ contains
                    go to 58
                    59 continue
                 end do
-                IBEST(NOFSPE) = 1
-                SUMUP(NOFSPE) = 0.0
+                IBEST(CFG_MAXSP) = 1
+                SUMUP(CFG_MAXSP) = 0.0
                 58 continue
                 SUM = 0.0
-                do N = 1,NOFSPE
+                do N = 1,CFG_MAXSP
                    SUM = SUM+SUMUP(N)
                    47 continue
                 end do
                 if (SUM.lt.0.0001) go to 60
-                do N = 1,NOFSPE
+                do N = 1,CFG_MAXSP
                    if (SUM .gt.0.)SUMUP(N) = SUMUP(N)/SUM
                    61 continue
                 end do
                 60 continue
              end do
-             if (DEBUG) write (JOSTND,7004) (IBEST(I),I = 1,NOFSPE)
+             if (DEBUG) write (JOSTND,7004) (IBEST(I),I = 1,CFG_MAXSP)
              7004 format('ARRAY IBEST ',20I5)
 
              !     DETERMINE ADV/SUBS STATUS OF THE FIRST TREE OF EACH SPECIES.
 
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 PADV(I) = 0.0
                 PSUB(I) = 0.0
              end do
              if (NTALLY.eq.1) call ESPADV
              call ESPSUB
              do I = 1,2
-                do N = 1,NOFSPE
+                do N = 1,CFG_MAXSP
                    ICHOI(I,N) = 0
                 end do
              end do
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 call ESRANN (DRAW)
                 if (IBEST(I).ne.1) go to 63
                 SUM = PADV(I)+PSUB(I)
@@ -850,13 +850,13 @@ contains
              if (DEBUG) write (JOSTND,7010) TIME,IEVTYR
              call ESTIME (IEVTYR,KDT)
              if (DEBUG) write (JOSTND,7020) BWB4,BWAF,REGT,SQREGT,SQBWAF
-             do I = 1,NOFSPE*2
+             do I = 1,CFG_MAXSP*2
                 call ESRANN (DRAW)
                 WK6(I) = DRAW
                 122 continue
              end do
              NDRAW = 0
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 NDRAW = NDRAW+1
                 TALL(I) = 0.001
                 STOMLT(I) = 1.0
@@ -894,7 +894,7 @@ contains
                 FIRST(2,I) = SQRT(DILATE)
                 99 continue
              end do
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 if (IBEST(I).ne.1) go to 114
                 TALL(I) = TALL(I)+HTADJ(I)
                 if (TALL(I)-XMIN(I).lt.0.2) TALL(I) = XMIN(I)+0.2
@@ -902,34 +902,34 @@ contains
                 114 continue
              end do
              if (DEBUG) then
-                write (JOSTND,7008) (TALL(I),I = 1,NOFSPE)
+                write (JOSTND,7008) (TALL(I),I = 1,CFG_MAXSP)
                 7008 format('TALLEST TREE',T14,20F5.2)
-                write (JOSTND,7016) (HTADJ(I),I = 1,NOFSPE)
+                write (JOSTND,7016) (HTADJ(I),I = 1,CFG_MAXSP)
                 7016 format('ARRAY HTADJ',T14,20F5.2)
-                write (JOSTND,7017) (ICHOI(1,I),I = 1,NOFSPE)
+                write (JOSTND,7017) (ICHOI(1,I),I = 1,CFG_MAXSP)
                 7017 format('ICHOI (ADV)',T14,20I5)
-                write (JOSTND,7018) (ICHOI(2,I),I = 1,NOFSPE)
+                write (JOSTND,7018) (ICHOI(2,I),I = 1,CFG_MAXSP)
                 7018 format('      (SUB)',T14,20I5)
-                write (JOSTND,7019) (STOMLT(I),I = 1,NOFSPE)
+                write (JOSTND,7019) (STOMLT(I),I = 1,CFG_MAXSP)
                 7019 format('ARRAY STOMLT',T14,20F5.2)
              end if
 
              !     MAKE SURE THERE IS A PROB FOR EXCESS TREES IF THERE IS A BEST
              !     TREE OF THE SAME SPECIES ON THE PLOT.
 
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 WK6(I) = PXCS(I) *FLOAT(IBEST(I))
                 if (IBEST(I).ne.1) go to 141
                 if (WK6(I).lt.0.0001) WK6(I) = 0.0001
                 141 continue
              end do
              SUM = 0.0
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 SUM = SUM+WK6(I)
                 140 continue
              end do
              if (SUM .gt.0.)SUMUP(1) = WK6(1)/SUM
-             do I = 2,NOFSPE-1
+             do I = 2,CFG_MAXSP-1
                 if (SUM .gt.0.) then
                    SUMUP(I) = SUMUP(I-1) + WK6(I)/SUM
                 else
@@ -937,9 +937,9 @@ contains
                 end if
                 142 continue
              end do
-             if (DEBUG) write (JOSTND,7005) (SUMUP(I),I = 1,NOFSPE)
+             if (DEBUG) write (JOSTND,7005) (SUMUP(I),I = 1,CFG_MAXSP)
              ITP = ITPP
-             J = ITPP+NOFSPE
+             J = ITPP+CFG_MAXSP
              do I = 1,J
                 NOTE(I) = 0
                 ICODE(I) = 0
@@ -953,7 +953,7 @@ contains
              !     ASSIGN SPECIES & HEIGHT TO FIRST TREE OF EACH SPECIES
 
              N = 0
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 NULL(I) = 0
                 ILSP(I) = 0
                 if (IBEST(I).eq.0) go to 146
@@ -981,13 +981,13 @@ contains
              do N = ITEMP,ITPP
                 NDRAW = NDRAW+1
                 DRAW = WK6(NDRAW)
-                do I = 1,NOFSPE-1
+                do I = 1,CFG_MAXSP-1
                    if (DRAW.gt.SUMUP(I)) go to 148
                    II = I
                    go to 150
                    148 continue
                 end do
-                II = NOFSPE
+                II = CFG_MAXSP
                 150 continue
                 ICODE(N) = II
                 IASEP(N) = 3
@@ -1180,7 +1180,7 @@ contains
 
              !     STEP 2:  IDENTIFY THE TALLEST TREE OF EACH ADDITIONAL SPECIES
 
-             do J = 1,NOFSPE
+             do J = 1,CFG_MAXSP
                 do I = ISTART,ITP
                    if (ICODE(I).ne.J) go to 168
                    if (NOTE(I).eq.1) go to 168
@@ -1191,7 +1191,7 @@ contains
                 end do
                 169 continue
              end do
-             do J = 1,NOFSPE
+             do J = 1,CFG_MAXSP
                 if (NULL(J).eq.1) go to 170
                 ITEMP = ILSP(J)
                 if (ITEMP.eq.0) go to 170
@@ -1244,7 +1244,7 @@ contains
                 if (MODE.eq.1) write(JOSTND,6006) (I,ICODE(I),HEIGHT(I),NOTE(I),&
                      &IASEP(I),ESPROB(I),HTIMLT(I),  I = ITPP+1,ITP)
              end if
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 EXCESS(I) = 0.0
                 SUMHTS(I) = 0.0
                 SUMESP(I) = 0.0
@@ -1355,9 +1355,9 @@ contains
 
              !     PASS EXCESS TREES TO THE TREE LIST.  EXIT=STMT 228
 
-             do I = 1,NOFSPE
+             do I = 1,CFG_MAXSP
                 if (EXCESS(I).lt.0.5) go to 228
-                if (SUMESP(I).lt.0.00011.and.I.lt.NOFSPE) then
+                if (SUMESP(I).lt.0.00011.and.I.lt.CFG_MAXSP) then
                    SUMESP(I+1) = SUMESP(I+1)+SUMESP(I)
                    SUMESP(I) = 0.0
                    go to 228
@@ -1606,7 +1606,7 @@ contains
        232 continue
     end do
     233 continue
-    do N = 1,NOFSPE
+    do N = 1,CFG_MAXSP
        AVEHT(N) = SUMPX(N)/(SUMPI(N)+ .00001)
        if (BESTPA(N).lt.0.5) AVEHT(N) = 0.0
        TOTPCT(N) = (TOTTPA(N)/(TTOTTP+.00001))*100.0
@@ -1653,7 +1653,7 @@ contains
          &' STOCKING IS ',F6.4,' IN THE FALL OF',I5,'.')
     N = 0
     CLAST(1) = CBLANK
-    do I = 1,NOFSPE
+    do I = 1,CFG_MAXSP
        if (IPLANT(I).lt.1) go to 207
        N = N+1
        CLAST(N) = NSP(I,1)(1:2)
@@ -1675,7 +1675,7 @@ contains
          &'SPECIES',/,5X,7('-'),1X,5('-'),1X,5('-'),5X,5('-'),1X,5('-'),&
          &1X,7('-'),5X,5('-'),1X,5('-'),1X,7('-') )
     WTAVEHT = 0.0
-    do I = 1,NOFSPE
+    do I = 1,CFG_MAXSP
        if (TOTTPA(I).le.0..and. BESTPA(I).le.0..and. PASTPA(I).le.0.)&
             &go to 222
        write(JOREGT,6014) NSP(I,1),TOTTPA(I),TOTPCT(I),BESTPA(I),&
@@ -1713,11 +1713,11 @@ contains
     end if
     6011 format(F7.1,' ',A,&
          &'TREES/ACRE ADDED IN THE FALL OF',I5)
-    write(JOREGT,6029) (NSP(I,1),I = 1,NOFSPE)
+    write(JOREGT,6029) (NSP(I,1),I = 1,CFG_MAXSP)
     6029 format(/('   SPECIES:',20(2X,A2,1X)))
-    write(JOREGT,6032)(TOTTPA(J),J = 1,NOFSPE)
+    write(JOREGT,6032)(TOTTPA(J),J = 1,CFG_MAXSP)
     6032 format(/('TREES/ACRE:',20F5.0))
-    do M = 1,NOFSPE
+    do M = 1,CFG_MAXSP
        if (TOTTPA(M).gt.0) call DBSINGROW(KDT,TTOTTP,NSP(M,1),&
             &TOTTPA(M))
     end do
@@ -1728,7 +1728,7 @@ contains
 
     call DBCHK (DEBUG,'ESPSUM',6,ICYC)
     if (DEBUG) then
-       write(JOREGT,6018) (NSP(I,1),I = 1,NOFSPE)
+       write(JOREGT,6018) (NSP(I,1),I = 1,CFG_MAXSP)
        6018 format('IN ESTAB (ESPSUM PLOT SUMMARY): '/&
             &'     SLOPE ASPECT HAB. TOPO SITE       ',&
             &' <------PLOT OVERSTORY DENSITY (SQ.FT./ACRE)----->',/,&
@@ -1739,7 +1739,7 @@ contains
           NN = IPHYS(NNID)
           ITEMP = IPPREP(I*IDUP)
           write(JOREGT,6020) NNID,PSLO(NNID),N,IPHAB(NNID),CTOPO(NN),&
-               &CPREP(ITEMP),PROB1(I*IDUP),BAAA(NNID),(OVER(J,NNID),J = 1,NOFSPE)
+               &CPREP(ITEMP),PROB1(I*IDUP),BAAA(NNID),(OVER(J,NNID),J = 1,CFG_MAXSP)
           6020 format(1X,I3,F6.2,I6,2X,I3,1X,2(1X,A4),F7.4,F6.0,&
                &(/,2X,25F4.0))
           221 continue

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FINDAG (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FINDAG_AK (AK); FINDAG_BM (BM); FINDAG_CA (CA, OC);
 ! FINDAG_CI (CI); FINDAG_CR (CR); FINDAG_CS (CS, LS); FINDAG_EC (EC);
 ! FINDAG_EM (EM); FINDAG_IE (BC, IE); FINDAG_KT (KT); FINDAG_NC (NC);
@@ -18,6 +17,8 @@ module FINDAG_MOD
   private
 
   public :: FINDAG, FINDAG_BIND
+
+  public :: FINDAG_IFACE
 
   abstract interface
     subroutine FINDAG_IFACE(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1,HTMAX2,DEBUG)

@@ -7,6 +7,7 @@
 ! it to the dispatcher in dispatch/fmsfall_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module FMSFALL_BASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMSFALL_BASE
@@ -129,14 +130,14 @@ contains
     !     CS/SN SHARE THE CAPPED-RATE, 12-INCH ALGORITHM. KEEP THEIR
     !     SPECIES-1 DIFFERENCE, THEN RETURN BEFORE THE CI/IE ALGORITHM.
 
-    if (VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'SN') then
+    if (CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'SN') then
        !  In Ozarks, fall down breakpt dbh is 12 inches. Also for redcedar
        !  and juniper species snags, the last 5% last long, even for small trees.
 
        MODRATE = BASE * FALLX(KSP)
        if (MODRATE .gt.1) MODRATE = 1
-       if ((D .lt.12.0) .and. ((VARIANTCD.eq.'CS'.and.KSP.gt.2).or.&
-            &(VARIANTCD.eq.'SN'.and.KSP.ne.2))) then
+       if ((D .lt.12.0) .and. ((CFG_VARIANTCD.eq.'CS'.and.KSP.gt.2).or.&
+            &(CFG_VARIANTCD.eq.'SN'.and.KSP.ne.2))) then
           DFALLN = MODRATE * ORIGDEN
        else
 
@@ -185,7 +186,7 @@ contains
        ! THIS ADJUSTMENT BELONGS ONLY TO CI. THE OTHER CONSUMERS USED
        ! THE IE IMPLEMENTATION, WHICH LEAVES BASE UNCHANGED HERE.
 
-       if (VARIANTCD .eq. 'CI') then
+       if (CFG_VARIANTCD .eq. 'CI') then
           if (KSP .eq.8.or. KSP .eq.2) BASE = MAX(0.01, BASE * 0.32)
        end if
 

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMCFMD (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FMCFMD_AK (AK, NE); FMCFMD_BASE (OP, PN, WC); FMCFMD_BM
 ! (BM); FMCFMD_CA (CA, OC); FMCFMD_CI (CI); FMCFMD_CS (CS, SN); FMCFMD_EC (EC);
 ! FMCFMD_EM (EM); FMCFMD_IE (BC, IE, KT); FMCFMD_LS (LS, ON); FMCFMD_NC (NC);
@@ -17,6 +16,8 @@ module FMCFMD_MOD
   private
 
   public :: FMCFMD, FMCFMD_BIND
+
+  public :: FMCFMD_IFACE
 
   abstract interface
     subroutine FMCFMD_IFACE(IYR,FMD)

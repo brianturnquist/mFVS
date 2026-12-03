@@ -2,6 +2,7 @@
 !   fire/vbase : fmburnreport_mod   !
 !===================================!
 module FMBURNREPORT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FMBURNREPORT
@@ -29,7 +30,7 @@ contains
 
     ! Metric BURNREPT still uses the old negative begin flag (bug 25).
     ! Preserve this independently of the imperial begin/end-year contract.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        LPRINT = IFMBRB .lt.0.and. IFIRE .ge.0
     else
        LPRINT = IYR .ge. IFMBRB .and. IYR .le. IFMBRE .and. IFIRE .ge.0
@@ -38,7 +39,7 @@ contains
        WIND = FWIND
        FLAMOUT = FLAME
        SCORCH = SCH
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           WIND = FWIND*MItoKM
           FLAMOUT = FLAME*FTtoM
           SCORCH = SCH*FTtoM
@@ -65,7 +66,7 @@ contains
           write (JROUT,40) IDBRN
           write (JROUT,45) IDBRN
           write (JROUT,46) IDBRN
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              write (JROUT,48) IDBRN
           else
              write (JROUT,47) IDBRN

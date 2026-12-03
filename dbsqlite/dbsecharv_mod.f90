@@ -7,6 +7,7 @@
 ! checks their arguments; dbsqlite/dbsecharv.f90 keeps the legacy external
 ! procedures.
 module DBSECHARV_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSECHARV_OPEN, DBSECHARV_INSERT, DBSECHARV_CLOSE
@@ -34,7 +35,7 @@ contains
     !     Make sure we have an up-to-date case ID.
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_EconHarvestValue_Metric"//CHAR(0))
     else
@@ -42,7 +43,7 @@ contains
             &//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_EconHarvestValue_Metric ('&
                &// 'CaseID text not null,'&
                &// 'Year int not null,'&
@@ -88,7 +89,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        SQLStmtStr = 'INSERT INTO FVS_EconHarvestValue_Metric ' //&
             &'(CaseID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,' //&
             &'Min_DIB,Max_DIB,Min_DBH,Max_DBH,TPH_Removed,TPH_Value,' //&
@@ -177,7 +178,7 @@ contains
     iRet = fsql3_reset(IoutDBref)
     if (iRet>0) then
        iRet = fsql3_errmsg(IoutDBref, msg, 100)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           print *,"FVS_EconHarvestValue_Metric step error: ",trim(msg)
        else
           print *,"FVS_EconHarvestValue step error: ",trim(msg)
@@ -200,7 +201,7 @@ contains
     iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
     if (iRet>0) then
        iRet = fsql3_errmsg(IoutDBref, msg, 100)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           print *,"FVS_EconHarvestValue_Metric commit error: ",trim(msg)
        else
           print *,"FVS_EconHarvestValue commit error: ",trim(msg)
@@ -209,7 +210,7 @@ contains
     iRet = fsql3_finalize (IoutDBref)
     if (iRet>0) then
        iRet = fsql3_errmsg(IoutDBref, msg, 100)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           print *,"FVS_EconHarvestValue_Metric finalize error: ",trim(msg)
        else
           print *,"FVS_EconHarvestValue finalize error: ",trim(msg)

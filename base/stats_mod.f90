@@ -6,6 +6,7 @@
 ! so the compiler checks their arguments; base/stats.f90 keeps the legacy
 ! external procedure.
 module STATS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: STATS
@@ -80,7 +81,7 @@ contains
 
     !  INITIALIZE.
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        LABELS(1:4) = LABMET
        LABELS(5:6) = ' '
     else
@@ -140,7 +141,7 @@ contains
        TOTBA(ISPC) = TOTBA(ISPC)+TBA
        TOTCF(ISPC) = TOTCF(ISPC)+TCF
        TOTBF(ISPC) = TOTBF(ISPC)+TBF
-       if (.not.LMETRICVAR) then
+       if (.not.CFG_LMETRICVAR) then
           TBIOMASS = (ABVGRD_BIO(I)*P)/2000
           TCARB = (ABVGRD_CARB(I)*P)/2000
           TOTBIO(ISPC) = TOTBIO(ISPC)+TBIOMASS
@@ -153,7 +154,7 @@ contains
        SUMBA(J) = SUMBA(J)+IPTINV*TBA
        SUMBF(J) = SUMBF(J)+IPTINV*TBF
        SUMCF(J) = SUMCF(J)+IPTINV*TCF
-       if (.not.LMETRICVAR) then
+       if (.not.CFG_LMETRICVAR) then
           SUMBIO(J) = SUMBIO(J)+IPTINV*TBIOMASS
           SUMCARB(J) = SUMCARB(J)+IPTINV*TCARB
        end if
@@ -164,7 +165,7 @@ contains
        TOTBA(ISPC) = TOTBA(ISPC)/GROSPC
        TOTCF(ISPC) = TOTCF(ISPC)/GROSPC
        TOTBF(ISPC) = TOTBF(ISPC)/GROSPC
-       if (.not.LMETRICVAR) then
+       if (.not.CFG_LMETRICVAR) then
           TOTBIO(ISPC) = TOTBIO(ISPC)/GROSPC
           TOTCARB(ISPC) = TOTCARB(ISPC)/GROSPC
        end if
@@ -175,7 +176,7 @@ contains
 
     write(JOSTND,9000)
     9000 format(/)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(JOSTND,9101)
        write(JOSTND,9102)
     else
@@ -202,7 +203,7 @@ contains
        ICF(ROWS) = TOTCF(I)
        IBIO(ROWS) = TOTBIO(I)
        ICARB(ROWS) = TOTCARB(I)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JOSTND,9103) JSP(I), &
                & NSP(I,1)(1:2), &
                & TOTBF(I)*FT3pACRtoM3pHA, &
@@ -234,7 +235,7 @@ contains
     write(JOSTND,9008)IALP
     9008 format(T31,'STANDARD  COEFF OF SAMPLE',T67,I4,'%', &
          & T83,'SAMPLING ERROR IN')
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(JOSTND,9106)
     else
        write(JOSTND,9006)
@@ -256,7 +257,7 @@ contains
     !  THE LABELS. IF THE BASAL AREA SUM IS ZERO, NOTHING FURTHER IS
     !  PRINTED OR WRITTEN TO THE DATABASE.
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        call PTSTAT (SUMT,1,1,ACRtoHA,LPOS)
        call PTSTAT (SUMCF,2,2,FT3pACRtoM3pHA,LPOS)
        call PTSTAT (SUMBF,3,3,0.,LPOS)
@@ -280,7 +281,7 @@ contains
     do I = 1,CFG_MAXSP
        CNT = CNT+1
        SPECCD(CNT) = SP(I)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           TPA(CNT) = ITPA(I)/ACRtoHA
           BAREA(CNT) = IBA(I)*FT2pACRtoM2pHA
           BFVOL(CNT) = IBF(I)*0.

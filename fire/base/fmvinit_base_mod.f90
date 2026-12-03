@@ -7,6 +7,7 @@
 ! dispatch/fmvinit_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMVINIT_BASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMVINIT_BASE
@@ -280,7 +281,7 @@ contains
           !         PN: SITKA SPRUCE. WC USED THE DOUGLAS-FIR GROUP FOR
           !         INDEX 6. ITS OTHER DEFAULTS MATCH; KEEP V2T DISTINCT.
        case (6)
-          if (VARIANTCD.eq.'WC') then
+          if (CFG_VARIANTCD.eq.'WC') then
              V2T(I) = 28.1
           else
              V2T(I) = 20.6
@@ -874,7 +875,7 @@ contains
       integer, intent(in) :: ISPC
 
       FMVSPECIES = ISPC
-      if (VARIANTCD.eq.'OP'.and.ISPC.eq.24) FMVSPECIES = 25
+      if (CFG_VARIANTCD.eq.'OP'.and.ISPC.eq.24) FMVSPECIES = 25
     end function FMVSPECIES
   end subroutine FMVINIT_BASE
 

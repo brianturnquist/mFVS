@@ -2,6 +2,7 @@
 !   Request the down wood cover report in FMIN   !
 !===============================================!
 module FMDWCVREQ_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FMDWCVREQ
@@ -34,7 +35,7 @@ contains
 
     ! Metric FMDOUT uses a sentinel flag; imperial FMDOUT uses year bounds.
     ! Preserve both contracts until the separate bug-24 model correction.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       IDWCVB = -1
       IDWCVE = -1
     else

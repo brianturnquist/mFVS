@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbsecsum.f90 keeps the legacy external procedures.
 module DBSECSUM_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSECSUM, GETDBSECONSTATUS
@@ -52,14 +53,14 @@ contains
     call DBSCASE(1)
 
     !     Ensure that the FVS_EconSummary table exists in the DB.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_EconSummary_Metric"//CHAR(0))
     else
        iRet = fsql3_tableexists(IoutDBref,"FVS_EconSummary"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_EconSummary_Metric ('&
                &// 'CaseID text not null, '&
                &// 'StandID text not null, '&
@@ -111,7 +112,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr, *) 'INSERT INTO ',&
             &'FVS_EconSummary_Metric (CaseID, StandID, Year, Period,',&
             &'Pretend_Harvest, Undiscounted_Cost, Undiscounted_Revenue,',&

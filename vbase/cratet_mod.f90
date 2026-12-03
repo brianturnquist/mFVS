@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; vbase/cratet.f90 keeps the legacy
 ! external procedure.
 module CRATET_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: CRATET
@@ -436,7 +437,7 @@ contains
          &'               PACIFIC DOGWOOD:',&
          &'                WILLOW SPECIES:'/
 
-    if (VARIANTCD.eq.'KT') then
+    if (CFG_VARIANTCD.eq.'KT') then
        RAD = 0.
        SOLN = 0.
     end if
@@ -444,8 +445,8 @@ contains
     !  CHECK FOR DEBUG.
 
     call DBCHK (DEBUG,'CRATET',6,ICYC)
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-         &VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+         &CFG_VARIANTCD.eq.'BC') then
        !  ORIGINAL IE,BC NOTE:
 
        !  GROWTH EQUATIONS USED FOR LM AND PY WERE FIT
@@ -472,7 +473,7 @@ contains
 
        TEMCCF = 0.
     end if
-    if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
        !  ORGANON
        !  IF NECESSARY, CALL PREPARE TO FILL IN THE MISSING VALUES
@@ -504,8 +505,8 @@ contains
        if (DEBUG)write(JOSTND,*)' RVARS(1-5)= ',(RVARS(I),I = 1,5)
        if (DEBUG)write(JOSTND,*)' INDS(1-10)= ',(INDS(I),I = 1,10)
     end if
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
        !  ORIGINAL OC NOTE:
 
        !  SET ORGANON TREE INDICATOR (0 = NO, 1 = YES).
@@ -540,8 +541,8 @@ contains
        ! USE FVS LOGIC.
 
        do I = 1,IREC1
-          if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-               &VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+               &CFG_VARIANTCD.eq.'BC') then
              P = PROB(I)
              D = DBH(I)
              DM1 = 0.
@@ -549,7 +550,7 @@ contains
              call CCFCAL(ISP(I),D,DM1,IDM1,P,.false.,CCFT,CW,1)
              TEMCCF = TEMCCF + CCFT
           end if
-          if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
              ! CHECK TO SEE IF TREE MEETS DIAMETER LOWER LIMITS
              ! TREES WITH MEASURED HEIGHTS NEED TO MEET HEIGHT LOWER LIMITS FOR CALL TO PREPARE
@@ -560,7 +561,7 @@ contains
                 IHFLAG = 1
              end if
              if (DBH(I) .ge.0.1.and. IHFLAG .eq.1) then
-                if (VARIANTCD.eq.'OC') then
+                if (CFG_VARIANTCD.eq.'OC') then
 
                    ! CHECK TO SEE IF THIS IS A BIG6 SPECIES
 
@@ -579,7 +580,7 @@ contains
                       IORG(I) = 0
                    end select
                 end if
-                if (VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'OP') then
 
                    ! CHECK TO SEE IF THIS IS A BIG6 SPECIES
 
@@ -604,11 +605,11 @@ contains
           end if
        end do
     end if
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-         &VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+         &CFG_VARIANTCD.eq.'BC') then
        if (TEMCCF .lt.125.)TEMCCF = 125.
     end if
-    if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        if (DEBUG)write(JOSTND,*)' IN CRATET IREC1,NVALID,NBIG6= ',&
             &IREC1,NVALID,NBIG6
 
@@ -759,16 +760,16 @@ contains
        end do
        if (DEBUG)write(JOSTND,*)' NVALID,NUNLOAD= ',NVALID,NUNLOAD
     end if
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
 
        if (DEBUG) then
-          if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-               &VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+               &CFG_VARIANTCD.eq.'BC') then
              write(JOSTND,*)'SITEAR BEFORE = '
              write(JOSTND,8998) (NSP(J,1)(1:2),SITEAR(J),J = 1,CFG_MAXSP)
           end if
-          if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
              do I = 1,18
                 write(JOSTND,9220) I, ACALIB(1,I),&
                      &I, ACALIB(2,I),&
@@ -780,12 +781,12 @@ contains
           end if
        end if
     end if
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI'.or.&
-         &VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI'.or.&
+         &CFG_VARIANTCD.eq.'BC') then
        do ISPC = 1,CFG_MAXSP
           SI = SITEAR(ISPC)
           H = 0.
-          if (VARIANTCD.eq.'IE') then
+          if (CFG_VARIANTCD.eq.'IE') then
              select case (ISPC)
 
              ! SPECIES USING ALEXANDER, TACKLE, & DAHMS 1967, RES NOTE RM-29
@@ -797,7 +798,7 @@ contains
                 SITEAR(ISPC) = H
              end select
           end if
-          if (VARIANTCD.eq.'TT') then
+          if (CFG_VARIANTCD.eq.'TT') then
              select case (ISPC)
 
              ! SPECIES USING ALEXANDER, TACKLE, & DAHMS 1967, RES NOTE RM-29
@@ -822,7 +823,7 @@ contains
              case(10)
              end select
           end if
-          if (VARIANTCD.eq.'UT') then
+          if (CFG_VARIANTCD.eq.'UT') then
              select case (ISPC)
 
              ! SPECIES USING ALEXANDER, TACKLE, & DAHMS 1967, RES NOTE RM-29
@@ -850,7 +851,7 @@ contains
                 SITEAR(ISPC) = H
              end select
           end if
-          if (VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'CI') then
              select case (ISPC)
 
              ! SPECIES USING ALEXANDER, TACKLE, & DAHMS 1967, RES NOTE RM-29
@@ -862,10 +863,10 @@ contains
                 SITEAR(ISPC) = H
              end select
           end if
-          if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CI') then
              if (DEBUG)write(16,*)'ISPC,SI,TEMCCF,H= ',ISPC,SI,TEMCCF,H
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
              select case (ISPC)
 
              ! SPECIES USING ALEXANDER, TACKLE, & DAHMS 1967, RES NOTE RM-29
@@ -884,7 +885,7 @@ contains
           write(JOSTND,8998) (NSP(J,1)(1:2),SITEAR(J),J = 1,CFG_MAXSP)
        end if
     end if
-    if (VARIANTCD.eq.'SN') then
+    if (CFG_VARIANTCD.eq.'SN') then
 
        !  WRITE SIDMAX, BY SPECIES, TO OUTPUT
 
@@ -898,7 +899,7 @@ contains
           92 continue
        end do
     end if
-    if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
        !  LOAD ACALIB(I,J) WITH ANY CALIBRATION VALUES COMPUTED IN **PREPARE**
        !  WHICH WERE NOT LOADED BY KEYWORD ENTRY
@@ -913,27 +914,27 @@ contains
           end do
        end do
     end if
-    if (VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        93 continue
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-         &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+         &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
        !  IF THERE ARE TREE RECORDS, BRANCH TO PREFORM CALIBRATION.
 
        AX = 0.
     end if
     if (ITRN.gt.0) go to 1
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
 
        !   CALL MAICAL TO CALCULATE MAI
 
@@ -946,7 +947,7 @@ contains
     call REGENT(.false.,1)
     1 continue
     do I = 1,CFG_MAXSP
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           ISPFL(I) = 0
        end if
        SPCNT(I,1) = 0.0
@@ -958,79 +959,79 @@ contains
        5 continue
     end do
     if ((ITRN.le.0).and.(IREC2.ge.CFG_MAXTP1))go to 245
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
        !  PRINT SPECIES LABELS AND NUMBER OF OBSERVATIONS IN CONTROL
        !  TABLE.  THEN, RESET COUNTERS TO ZERO.
 
        write(JOSTND,'(//''CALIBRATION STATISTICS:''//)')
     end if
-    if (VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
        !  PRINT SPECIES LABELS AND NUMBER OF OBSERVATIONS IN CONTROL
        !  TABLE.  THEN, RESET COUNTERS TO ZERO.
 
        write(JOSTND,'(//'' CALIBRATION STATISTICS:''//)')
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
        write(JOSTND,9000) (IUSED(I), I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'ON') then
        write(JOSTND,10020) (IUSED(I), I = 1,NUMSP)
     end if
     if (NUMSP .le.11) then
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-            &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+            &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,9001) (UNDER, I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           write(JOSTND,10006) (UNDER, I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10021) (UNDER, I = 1,NUMSP)
        end if
     else
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-            &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+            &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,9001) (UNDER, I = 1,11)
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           write(JOSTND,10006) (UNDER, I = 1,11)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10021) (UNDER, I = 1,11)
        end if
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        write(JOSTND,9002) (KOUNT(I), I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'BC') then
        write(JOSTND,10009) (KOUNT(I), I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'ON') then
        write(JOSTND,10022) (KOUNT(I), I = 1,NUMSP)
     end if
     do I = 1,CFG_MAXSP
@@ -1042,12 +1043,12 @@ contains
     !   CALL MBACAL TO IDENTIFY SITE SPECIES
 
     call MBACAL
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
 
        !   CALL MAICAL TO CALCULATE MAI
 
@@ -1068,7 +1069,7 @@ contains
     end do
     call RDPSRT(ITRN,DBH,IND,.false.)
     ONTREM(7) = 0.0
-    if (VARIANTCD.eq.'KT') then
+    if (CFG_VARIANTCD.eq.'KT') then
        do I = 1,CFG_MAXTRE
           HTKEEP(I) = 0.
           20 continue
@@ -1098,7 +1099,7 @@ contains
        DG(I) = -1.0
        230 continue
     end do
-    if (VARIANTCD.eq.'AK') then
+    if (CFG_VARIANTCD.eq.'AK') then
 
        !  CALL SDICAL TO LOAD THE POINT MAX SDI WEIGHTED BY SPECIES ARRAY XMAXPT()
        !  RECENT DEAD ARE NOT INCLUDED. IF THEY NEED TO BE, SDICAL.F NEEDS MODIFIED
@@ -1122,15 +1123,15 @@ contains
        ISPC = ISP(I)
        IPTR = IREF(ISPC)
        if (IMC(I).eq.7)KNT(IPTR) = KNT(IPTR)+1
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           if (DEBUG) write(JOSTND,9003) I,IMC(I),ISPC
        end if
-       if (VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           if (DEBUG) write(JOSTND,10010) I,IMC(I),ISPC
        end if
        if (ITRN.gt.0) then
@@ -1153,18 +1154,18 @@ contains
     !  WRITE CALIBRATION TABLE ENTRY FOR NON-PROJECTABLE RECORDS AND RESET
     !  KNT ARRAY TO ZERO.
 
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        write(JOSTND,9004) (KNT(I),I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'BC') then
        write(JOSTND,10011) (KNT(I),I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'ON') then
        write(JOSTND,10023) (KNT(I),I = 1,NUMSP)
     end if
 
@@ -1188,15 +1189,15 @@ contains
     !  COLUMN HEADINGS.
 
     if (ISPC.ne.NUMSP) then
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           write(JOSTND,52)
        end if
-       if (VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10012)
        end if
        do I = 1,CFG_MAXSP
@@ -1205,29 +1206,29 @@ contains
           IUSED(J) = NSP(I,1)
           55 continue
        end do
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,9000) (IUSED(I), I = 1, NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10020) (IUSED(I), I = 1, NUMSP)
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-            &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+            &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,9001) (UNDER, I = 1, NUMSP)
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           write(JOSTND,10006) (UNDER, I = 1, NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10021) (UNDER, I = 1, NUMSP)
        end if
     else
@@ -1258,25 +1259,25 @@ contains
     !  DEFAULT VALUES.
 
     do ISPC = 1,CFG_MAXSP
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-            &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+            &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           AA(ISPC) = 0.
           BB(ISPC) = 0.
        end if
        I1 = ISCT(ISPC,1)
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-            &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+            &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           if (I1.le.0) go to 141
        end if
-       if (VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT') then
           if (I1.le.0) then
              AAHT = HT1(ISPC)
              BBHT = HT2(ISPC)
@@ -1285,7 +1286,7 @@ contains
        end if
        I2 = ISCT(ISPC,2)
        IPTR = IREF(ISPC)
-       if (VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'WS') then
           select case (ISPC)
           case(9:10,12,14:17,19:20,25:27)
              SIZE = 5.0
@@ -1293,7 +1294,7 @@ contains
              SIZE = 3.0
           end select
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
 
           !  INITIALIZE SUMS FOR THIS SPECIES.
 
@@ -1306,15 +1307,15 @@ contains
        K2 = 0
        K3 = 0
        K4 = 0
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-            &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+            &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           SUMX = 0.0
        end if
-       if (VARIANTCD.eq.'EC') then
+       if (CFG_VARIANTCD.eq.'EC') then
 
           select case (ISPC)
 
@@ -1330,7 +1331,7 @@ contains
 
           end select
        end if
-       if (VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'WS') then
 
           !  DETERMINE SITE CLASS
 
@@ -1343,7 +1344,7 @@ contains
           if (R5SI.gt.85.0.and. R5SI.le.100.0)SC = 1.0
           if (R5SI.gt.100.0)SC = 0.0
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           SUMXX = 0.0
           SUMYY = 0.0
           SUMXY = 0.0
@@ -1357,31 +1358,31 @@ contains
           H = HT(I)
           NH = NORMHT(I)
           D = DBH(I)
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
 
              if (LMHTDUB(ISPC)) then
                 HM = H * FTtoM
                 DM = D * INtoCM
              end if
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-               &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.&
-               &VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+               &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.&
+               &CFG_VARIANTCD.eq.'ON') then
              BX = HT2(ISPC)
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
              !  BYPASS SUMS FOR TREES WITH MISSING HEIGHT OR TRUNCATED TOPS.
 
              if (H.le.4.5.or. NH.lt.0.or. D.lt.3.0) go to 70
           end if
-          if (VARIANTCD.eq.'TT') then
+          if (CFG_VARIANTCD.eq.'TT') then
              select case(ISPC)
              case (13,16)
                 if (H.le.4.5.or. NH.lt.0.or. D.lt.5.0) go to 70
@@ -1389,7 +1390,7 @@ contains
                 if (H.le.4.5.or. NH.lt.0.or. D.lt.3.0) go to 70
              end select
           end if
-          if (VARIANTCD.eq.'UT') then
+          if (CFG_VARIANTCD.eq.'UT') then
              select case(ISPC)
              case (21,20)
                 if (H.le.4.5.or. NH.lt.0.or. D.lt.5.0) go to 70
@@ -1397,7 +1398,7 @@ contains
                 if (H.le.4.5.or. NH.lt.0.or. D.lt.3.0) go to 70
              end select
           end if
-          if (VARIANTCD.eq.'BM') then
+          if (CFG_VARIANTCD.eq.'BM') then
 
              ! FOR SPECIES FROM THE WC VARIANT, THE HT1 AND HT2 COEFFICIENTS ONLY
              ! APPLY TO TREES GREATER THAN 5.0 INCHES.
@@ -1405,7 +1406,7 @@ contains
              if ((ISPC.eq.13.or. ISPC.eq.14.or. ISPC.eq.16.or. ISPC.eq.18)&
                   &.and. D.lt.5.0)go to 70
           end if
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OP') then
 
              !  BYPASS SUMS FOR TREES WITH MISSING HEIGHT OR TRUNCATED TOPS.
              !  SEPERATE EQUATIONS ARE USED FOR TREES 5" AND LARGER VS TREES
@@ -1414,7 +1415,7 @@ contains
 
              if (H.le.4.5.or. NH.lt.0.or. D.lt.5.0) go to 70
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
              if (ICR(I).le.0) then
                 JCR = 5
              else
@@ -1437,7 +1438,7 @@ contains
                 if (H.le.4.5.or. NH.lt.0.or. D.lt.3.0) go to 70
              end select
           end if
-          if (VARIANTCD.eq.'EC') then
+          if (CFG_VARIANTCD.eq.'EC') then
 
              !  BYPASS SUMS FOR TREES WITH MISSING HEIGHT OR TRUNCATED TOPS.
 
@@ -1448,13 +1449,13 @@ contains
 
              if (H.le.4.5.or. NH.lt.0.or. D.lt.BKPT) go to 70
           end if
-          if (VARIANTCD.eq.'WS') then
+          if (CFG_VARIANTCD.eq.'WS') then
 
              !  BYPASS SUMS FOR TREES WITH MISSING HEIGHT OR TRUNCATED TOPS.
 
              if (H.le.4.5.or. NH.lt.0.or. D.lt.SIZE) go to 70
           end if
-          if (VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'CI') then
              BBHT = HT2(ISPC)
 
              !  BYPASS SUMS FOR TREES WITH MISSING HEIGHT OR TRUNCATED TOPS.
@@ -1467,26 +1468,26 @@ contains
              end select
           end if
           K1 = K1+1
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-               &VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+               &CFG_VARIANTCD.eq.'ON') then
              XX = BX/(D+1.)
           end if
-          if (VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'CI') then
              XX = BBHT / (D + 1.)
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
              YY = ALOG(H-4.5)
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
 
              if (LMHTDUB(ISPC)) then
                 YY = ALOG(HM - 1.3)
@@ -1496,15 +1497,15 @@ contains
                 XX = BX / (D + 1.)
              end if
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              SUMX = SUMX+YY-XX
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
              XX = SQRT(D)
              YY = H
              XY = XX*YY
@@ -1527,12 +1528,12 @@ contains
           if (H.gt.0.0.and. NH.eq.0) go to 80
           K2 = K2+1
           IND2(K2) = I
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
              !  END OF SUMMATION LOOP FOR THIS SPECIES.
 
@@ -1546,55 +1547,55 @@ contains
        !  DUB HEIGHTS USING DEFAULT COEFFICIENTS FOR THIS SPECIES.
 
        KNT(IPTR) = K3
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-            &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+            &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
              if (K1.lt.3.or..not. LHTDRG(ISPC)) go to 100
           end if
-          if (VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'ON') then
              if (K1.lt.3.or..not. LHTDRG(ISPC)) go to 110
           end if
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'CR'.or.&
-            &VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'CR'.or.&
+            &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           XN = FLOAT(K1)
        end if
-       if (VARIANTCD.eq.'AK') then
+       if (CFG_VARIANTCD.eq.'AK') then
           if (K1 .lt. 3 .or. .not. LHTDRG(ISPC)) go to 100
        end if
-       if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'SO'.or.&
-            &VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'SO'.or.&
+            &CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           XN = real(K1)
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-            &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+            &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           AA(ISPC) = SUMX/XN
        end if
-       if (VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'WS') then
           if (DEBUG)write(JOSTND,*)'ISPC,AA,SUMX,XN= ',&
                &ISPC,AA(ISPC),SUMX,XN
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-            &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+            &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
           !  IF THE INTERCEPT IS NEGATIVE, USE THE DEFAULT VALUES.
 
@@ -1602,7 +1603,7 @@ contains
              IABFLG(ISPC) = 0
           end if
        end if
-       if (VARIANTCD.eq.'CI') then
+       if (CFG_VARIANTCD.eq.'CI') then
           AAHT = SUMX / XN
 
           !  IF THE INTERCEPT IS NEGATIVE, USE THE DEFAULT VALUES.
@@ -1613,7 +1614,7 @@ contains
              go to 110
           end if
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           Z1 = XN*SUMXY-SUMXX*SUMYY
           Z2 = XN*SUMX2-SUMXX*SUMXX
           if (Z1.eq.0.0.or. Z2.eq.0.0) then
@@ -1633,12 +1634,12 @@ contains
 
           if (BBHT.ge.0.0) go to 110
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
           !  ORIGINAL EM,IE,BC NOTE:
 
           !  DUB IN MISSING HEIGHTS.
@@ -1655,29 +1656,29 @@ contains
 
           100 continue
        end if
-       if (VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'WS') then
           AHATR5 = A(IFOR)
           BHATR5 = B(IFOR)
           CHATR5 = C(IFOR)
           if (DEBUG) write(JOSTND,9114)AHATR5,BHATR5,CHATR5
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-            &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+            &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
           AX = HT1(ISPC)
           BX = HT2(ISPC)
           if (IABFLG(ISPC) .eq.0) AX = AA(ISPC)
        end if
-       if (VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT') then
           AAHT = HT1(ISPC)
        end if
-       if (VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'KT') then
           BBHT = HT2(ISPC)
           COUNTER = 1.0
        end if
-       if (VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'ON') then
           !  ORIGINAL CI,KT NOTE:
 
           !  DUB IN MISSING HEIGHTS.
@@ -1697,34 +1698,34 @@ contains
        if (K2.eq.0) go to 140
        do JJ = 1,K2
           II = IND2(JJ)
-          if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'SO') then
              if (ICR(II).le.0) then
-                if (VARIANTCD.eq.'BM') then
+                if (CFG_VARIANTCD.eq.'BM') then
                    JCR = 4
                 end if
-                if (VARIANTCD.eq.'SO') then
+                if (CFG_VARIANTCD.eq.'SO') then
                    JCR = 5
                 end if
              else
                 JCR = ((ICR(II)-1)/10)+1
-                if (VARIANTCD.eq.'BM') then
+                if (CFG_VARIANTCD.eq.'BM') then
                    if (JCR.gt.7)JCR = 7
                    if (JCR.le.0)JCR = 4
                 end if
-                if (VARIANTCD.eq.'SO') then
+                if (CFG_VARIANTCD.eq.'SO') then
                    if (JCR.gt.9)JCR = 9
                    if (JCR.le.0)JCR = 5
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'EC') then
+          if (CFG_VARIANTCD.eq.'EC') then
              JCR = ((ICR(II)-1)/10)+1
           end if
           D = DBH(II)
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'OP') then
              JCR = ((ICR(II)-1)/10)+1
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
 
              !  LOGIC FROM SORNEC 11 (HTT1,HTT2 VARIABLES)
 
@@ -1737,65 +1738,65 @@ contains
                 BX = HT2(ISPC)
              end select
           end if
-          if (VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'ON') then
              AX = HT1(ISPC)
              BX = HT2(ISPC)
           end if
-          if (VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'ON') then
              if (IABFLG(ISPC) .eq.0) AX = AA(ISPC)
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
              DM = DBH(II) * INtoCM
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-               &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+               &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
              TKILL = NORMHT(II) .lt.0
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
              if (DEBUG)write(JOSTND,10000) ISPC,AX,BX,IABFLG(ISPC)
           end if
-          if (VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'ON') then
 
              TKILL = NORMHT(II) .lt.0.
           end if
 
           if (D .le.0.1) then
              H = 1.01
-             if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-                  &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-                  &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-                  &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-                  &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-                  &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
-                if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-                     &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-                     &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-                     &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-                     &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI') then
+             if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+                  &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+                  &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                  &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+                  &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+                  &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+                     &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+                     &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                     &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+                     &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI') then
                    go to 10031
                 end if
-                if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
                    go to 10030
                 end if
              end if
-             if (VARIANTCD.eq.'KT') then
+             if (CFG_VARIANTCD.eq.'KT') then
                 go to 10031
              end if
-             if (VARIANTCD.eq.'AK') then
+             if (CFG_VARIANTCD.eq.'AK') then
                 go to 105
              end if
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC') then
 
              H = EXP(AX+BX/(D+1.0))+4.5
           end if
-          if (VARIANTCD.eq.'UT') then
+          if (CFG_VARIANTCD.eq.'UT') then
              select case(ISPC)
 
              case (21,20)
@@ -1833,7 +1834,7 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end select
           end if
-          if (VARIANTCD.eq.'BM') then
+          if (CFG_VARIANTCD.eq.'BM') then
 
              !  IF D<5.0 AND THE SPECIES IS FROM THE WC VARIANT, USE WC SMALL TREE
              !  DUBBING FUNCTION, OTHRWISE USE THE WYKOFF EQUATION.
@@ -1853,17 +1854,17 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end if
           end if
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'OP') then
 
              if (D .lt.5.0.and. ISPC .ne.17) then
                 IICR = ICR(II)
                 if (IICR.le.0)IICR = 40
-                if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN') then
+                if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN') then
                    H = HTT1(ISPC,1) + HTT1(ISPC,2)*D&
                         &+ HTT1(ISPC,3)*FLOAT(IICR) + HTT1(ISPC,4)*D*D&
                         &+ HTT1(ISPC,5)
                 end if
-                if (VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'OP') then
                    H = HTT1(ISPC,1) + HTT1(ISPC,2)*D&
                         &+ HTT1(ISPC,3)*real(IICR) + HTT1(ISPC,4)*D*D&
                         &+ HTT1(ISPC,5)
@@ -1875,7 +1876,7 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end if
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
 
              !  LOGIC FOR SPECIES FROM WC VARIANT (SEPARATE EQS. FOR SMALL TREES)
 
@@ -1899,7 +1900,7 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end select
           end if
-          if (VARIANTCD.eq.'EC') then
+          if (CFG_VARIANTCD.eq.'EC') then
 
              select case (ISPC)
 
@@ -1927,27 +1928,27 @@ contains
 
              end select
           end if
-          if (VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'ON') then
 
              !     CALL HTONT ROUTINE TO PROCESS ONTARIO EQUATIONS,
 
              call HTONT(ISPC,D,RMSQD,BA,H)
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-               &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.&
-               &VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.&
-               &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
-             if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-                  &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.&
-                  &VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.&
-                  &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+               &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.&
+               &CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.&
+               &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
+             if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+                  &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.&
+                  &CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.&
+                  &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                 if (DEBUG) write(JOSTND,88) AX,BX,D,H
              end if
-             if (VARIANTCD.eq.'ON') then
+             if (CFG_VARIANTCD.eq.'ON') then
                 if (DEBUG) write(JOSTND,10024) AX,BX,D,H
              end if
           end if
-          if (VARIANTCD.eq.'BM') then
+          if (CFG_VARIANTCD.eq.'BM') then
 
              ! SMALL PP & OS USE A DIFFERENT LOGIC. RJ 7-26-88
 
@@ -1963,7 +1964,7 @@ contains
              if (ISPC.eq.6.or. ISPC.eq.11.or. ISPC.eq.12.or. ISPC.eq.15)&
                   &go to 10030
           end if
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'OP') then
 
              ! SMALL PP USE A DIFFERENT LOGIC. RJ 7-26-88
              ! HARDWIRE CROWN AT 6 AND CHANGE SPLINE POINT TO 4.0" TO GET SMOOTH
@@ -1974,15 +1975,15 @@ contains
                 H = 8.31485 + 3.03659*D - 0.59200*JCR
              end if
           end if
-          if (VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC') then
+          if (CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC') then
 
              ! SMALL PP USE A DIFFERENT LOGIC. RJ 7-26-88
 
              if (ISPC.eq.10.and. D.lt.3.0) then
-                if (VARIANTCD.eq.'SO') then
+                if (CFG_VARIANTCD.eq.'SO') then
                    if (JCR .gt.7)JCR = 7
                 end if
-                if (VARIANTCD.eq.'EC') then
+                if (CFG_VARIANTCD.eq.'EC') then
                    if (ICR(II).le.0) then
                       JCR = 4
                    else
@@ -1994,7 +1995,7 @@ contains
                 H = 8.31485 + 3.03659*D - 0.59200*JCR
              end if
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
 
              !  USE INVENTORY EQUATIONS IF CALIBRATION OF THE HT-DBH FUNCTION IS TURNED
              !  OFF, OR IF WYKOFF CALIBRATION DID NOT OCCUR.
@@ -2003,14 +2004,14 @@ contains
 
              if (ISPC.eq.11.or.ISPC.eq.16.or.ISPC.eq.24)go to 105
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
              if (DEBUG)write(JOSTND,*) 'WYKOFF EQN DUBBING',' ISPC=',ISPC, &
                   & ' AX=',AX,' BX=',BX,' D=',D,' H=',H
           end if
-          if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-               &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'AK'.or.&
-               &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+               &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'AK'.or.&
+               &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
 
              !  USE INVENTORY EQUATIONS IF CALIBRATION OF THE HT-DBH FUNCTION IS TURNED
              !  OFF, OR IF WYKOFF CALIBRATION DID NOT OCCUR.
@@ -2019,20 +2020,20 @@ contains
 
              if (.not.LHTDRG(ISPC) .or.&
                   &(LHTDRG(ISPC) .and. IABFLG(ISPC).eq.1)) then
-                if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-                     &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-                     &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'OC'.or.&
-                     &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+                     &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                     &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'OC'.or.&
+                     &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
                    call HTDBH (IFOR,ISPC,D,H,0)
                 end if
-                if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-                     &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-                     &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'OC'.or.&
-                     &VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+                     &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                     &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'OC'.or.&
+                     &CFG_VARIANTCD.eq.'OP') then
                    if (DEBUG)write(JOSTND,*)'INVENTORY EQN DUBBING IFOR,ISPC,D,H= '&
                         &,IFOR,ISPC,D,H
                 end if
-                if (VARIANTCD.eq.'AK') then
+                if (CFG_VARIANTCD.eq.'AK') then
                    AX1 = HTT11(ISPC)
                    BX1 = HTT12(ISPC)
                    CX1 = HTT13(ISPC)
@@ -2041,13 +2042,13 @@ contains
                       write(JOSTND,9009) ISPC,AX1,BX1,CX1,D,H
                    end if
                 end if
-                if (VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'ON') then
                    if (DEBUG)write(JOSTND,*)' INVENTORY EQN DUBBING IFOR,ISPC,D,H= '&
                         &,IFOR,ISPC,D,H
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'TT') then
+          if (CFG_VARIANTCD.eq.'TT') then
              select case(ISPC)
 
              case (13,16)
@@ -2089,7 +2090,7 @@ contains
                 end if
              end select
           end if
-          if (VARIANTCD.eq.'WS') then
+          if (CFG_VARIANTCD.eq.'WS') then
 
              select case(ISPC)
 
@@ -2143,7 +2144,7 @@ contains
              end if
              if (ISPC .eq.5) H = H * .76
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
 
              ! ADJUST HEIGHT IMPUTATION BASED ON SPECIES
              ! AD, WI, OH: ASSUME MULTIPLIER OF 0.45
@@ -2161,10 +2162,10 @@ contains
 
              if (H .le. 4.5) H = 4.5
           end if
-          if (VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'AK') then
              105 continue
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
 
              !  IF THERE ARE LESS THAN THREE OBSERVATIONS FOR A SPECIES OR LHTDRG
              !  IS FALSE OR REGRESSED COEFFICIENTS DO NOT FORMULATE A GOOD EQUATION
@@ -2206,7 +2207,7 @@ contains
                   &' XN=',XN,' AA=',AAHT,' H=',H,' SMA=',SMA(ISPC),' RAD=',&
                   &RAD,' SOLN=',SOLN,' ISPC=',ISPC
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
 
              if (LMHTDUB(ISPC)) then
                 H = (EXP(AX+BX/(DM+1.0))+1.3) * MtoFT
@@ -2214,19 +2215,19 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end if
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'CS'.or.&
-               &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-               &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-               &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'CS'.or.&
+               &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+               &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+               &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
              if (H .lt.4.5) H = 4.5
           end if
-          if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.&
-               &VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.&
+               &CFG_VARIANTCD.eq.'ON') then
              10030 continue
           end if
-          if (VARIANTCD.eq.'CR') then
+          if (CFG_VARIANTCD.eq.'CR') then
 
              ! SPECIAL BLACK HILLS MODIFICATION TO HEIGHT DUBBING LOGIC.
              ! BH DEFAULT EQUATION FOR ALL SPECIES, USE CALIBRATED LOGISTIC EQUATION
@@ -2243,7 +2244,7 @@ contains
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'CI') then
 
              select case(ISPC)
              case(11,12,13,14,16,17,19)
@@ -2282,40 +2283,40 @@ contains
                 end if
              end select
           end if
-          if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI') then
 
              if (H .le.4.5) H = 4.5
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
              if (HTKEEP(II) .lt.4.5)HTKEEP(II) = 4.5
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT') then
              10031 continue
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              if (TKILL) go to 120
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
              if (TKILL) go to 120
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              HT(II) = H
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
              if (ISPFL(ISPC) .eq.1) then
                 HT(II) = HTKEEP(II)
              else
@@ -2338,50 +2339,50 @@ contains
              end if
           else
              if (HT(II).gt.0.0) then
-                if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.&
-                     &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-                     &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-                     &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-                     &VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-                     &VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.&
+                     &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+                     &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+                     &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+                     &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+                     &CFG_VARIANTCD.eq.'OP') then
                    if (HT(II).lt.(real(ITRUNC(II))*0.01))&
                         &HT(II) = real(ITRUNC(II))*0.01
                 end if
-                if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'BC') then
+                if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'BC') then
                    if (HT(II).lt.(real(ITRUNC(II))*0.01))&
                         &HT(II) = ITRUNC(II)*0.01
                 end if
-                if (VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'ON') then
                    if (HT(II).lt.(ITRUNC(II)*0.01)) HT(II) = ITRUNC(II)*0.01
                 end if
              else
-                if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.&
-                     &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-                     &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-                     &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-                     &VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-                     &VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.&
+                     &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+                     &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+                     &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+                     &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+                     &CFG_VARIANTCD.eq.'OP') then
                    HT(II) = real(ITRUNC(II))*0.01
                 end if
-                if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
                    HT(II) = ITRUNC(II)*0.01
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'TT'.or.&
-               &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-               &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.&
-               &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'TT'.or.&
+               &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+               &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.&
+               &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
              if (real(NORMHT(II))*0.01.lt.HT(II)) NORMHT(II) = INT(HT(II)*100.0)
           end if
-          if (VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'ON') then
              if (NORMHT(II)*0.01.lt.HT(II)) NORMHT(II) = INT(HT(II)*100.0)
           end if
-          if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'AK') then
              if (real(NORMHT(II)*0.01).lt.HT(II)) NORMHT(II) = INT(HT(II)*100.0)
           end if
-          if (VARIANTCD.eq.'WS') then
+          if (CFG_VARIANTCD.eq.'WS') then
 
              !  IF FOR SOME STRANGE REASON THE TRUNCATED HEIGHT IS GREATER THAN THE
              !  NORMAL HEIGHT, RELY ON THE DATA--RESET HT TO BE EQUAL TO ITRUNC AND
@@ -2396,12 +2397,12 @@ contains
           125 continue
           130 continue
        end do
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           KNT2(IPTR) = K4
        end if
 
@@ -2409,71 +2410,71 @@ contains
        !  DEBUG UNIT IF DESIRED.
 
        140 continue
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'BC') then
           if (.not.DEBUG) go to 141
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'BC') then
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'IE') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE') then
              write(JOSTND,9005) ISPC,AX,BX,HT1(ISPC),HT2(ISPC)
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
              write(JOSTND,10013) ISPC,AX,BX,HT1(ISPC),HT2(ISPC)
           end if
        end if
-       if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           KNT2(IPTR) = K4 + KNTOHT(ISPC)
           if (DEBUG)write(JOSTND,*)' ISPC,IPTR,K4,KNTOHT,KNT2= ',&
                &ISPC,IPTR,K4,KNTOHT(ISPC),KNT2(IPTR)
        end if
-       if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-            &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-            &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-            &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+            &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+            &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+            &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
           if (DEBUG) then
-             if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-                  &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'OC'.or.&
-                  &VARIANTCD.eq.'OP') then
-                if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-                     &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+             if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                  &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'OC'.or.&
+                  &CFG_VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+                     &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                    write(JOSTND,10000) ISPC,AX,BX,IABFLG(ISPC)
                 end if
-                if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS') then
+                if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS') then
                    write(JOSTND,10005) ISPC,AX,BX,IABFLG(ISPC)
                 end if
              end if
-             if (VARIANTCD.eq.'NC') then
+             if (CFG_VARIANTCD.eq.'NC') then
                 write(JOSTND,10002) ISPC,AX,BX
              end if
-             if (VARIANTCD.eq.'CS') then
+             if (CFG_VARIANTCD.eq.'CS') then
                 write(JOSTND,10003) ISPC,BX,IABFLG(ISPC)
              end if
-             if (VARIANTCD.eq.'NE') then
+             if (CFG_VARIANTCD.eq.'NE') then
                 write(JOSTND,10000) ISPC,AX,BX,IABFLG(ISPC)
              end if
-             if (VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'ON') then
-                if (VARIANTCD.eq.'LS') then
+             if (CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'LS') then
                    write(JOSTND,10004) ISPC,IABFLG(ISPC)
                 end if
-                if (VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'ON') then
                    write(JOSTND,10025) ISPC,IABFLG(ISPC)
                 end if
              end if
-             if (VARIANTCD.eq.'SO') then
+             if (CFG_VARIANTCD.eq.'SO') then
                 write(JOSTND,*)'END OF HEIGHT DUBBING FOR SPECIES = ',ISPC
              end if
-             if (VARIANTCD.eq.'AK') then
+             if (CFG_VARIANTCD.eq.'AK') then
                 write(JOSTND,10007) ISPC,K2,AX,BX
              end if
           end if
        end if
-       if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT') then
+       if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT') then
           write(JOSTND,29005) ISPC,AX,BX,IABFLG(ISPC)
        end if
-       if (VARIANTCD.eq.'CR') then
+       if (CFG_VARIANTCD.eq.'CR') then
           write(JOSTND,29005) ISPC,AX,BX,IABFLG(ISPC)
        end if
-       if (VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT') then
+       if (CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT') then
           write(JOSTND,9005) ISPC,AAHT,BBHT,HT1(ISPC),HT2(ISPC)
        end if
 
@@ -2483,15 +2484,15 @@ contains
        if (IREC2.gt. CFG_MAXTRE) go to 150
        do II = IREC2,CFG_MAXTRE
           if (ISP(II).ne.ISPC) go to 145
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-               &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+               &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              AX = HT1(ISPC)
              BX = HT2(ISPC)
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
              if (ICR(II).le.0) then
                 JCR = 5
              else
@@ -2500,14 +2501,14 @@ contains
                 if (JCR.le.0)JCR = 5
              end if
           end if
-          if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              if (IABFLG(ISPC) .eq.0) AX = AA(ISPC)
           end if
-          if (VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'BC'.or.&
-               &VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'BC'.or.&
+               &CFG_VARIANTCD.eq.'ON') then
              D = DBH(II)
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
 
              !  LOGIC FROM SORNEC 11 (HTT1,HTT2 VARIABLES)
 
@@ -2520,14 +2521,14 @@ contains
                 BX = HT2(ISPC)
              end select
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR') then
              if (IABFLG(ISPC) .eq.0) AX = AA(ISPC)
           end if
-          if (VARIANTCD.eq.'BM') then
+          if (CFG_VARIANTCD.eq.'BM') then
              if (ICR(II).le.0) then
                 JCR = 4
              else
@@ -2536,35 +2537,35 @@ contains
                 if (JCR.le.0)JCR = 4
              end if
           end if
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'OP') then
              JCR = ((ICR(II)-1)/10)+1
           end if
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'OP') then
              IICR = ICR(II)
              if (IICR.le.0)IICR = 40
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-               &VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+               &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OP') then
              D = DBH(II)
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
              H = 0.0
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
              DM = DBH(II) * INtoCM
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-               &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+               &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
              TKILL = NORMHT(II) .lt.0
           end if
-          if (VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'ON') then
              TKILL = NORMHT(II) .lt.0.
           end if
           if (HT(II).gt.0..and. TKILL) go to 142
@@ -2574,18 +2575,18 @@ contains
              H = 1.01
              go to 144
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
              AX = HT1(ISPC)
              BX = HT2(ISPC)
              if (IABFLG(ISPC) .eq. 0) AX = AA(ISPC)
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC') then
 
              H = EXP(AX+BX/(D+1.0))+4.5
           end if
-          if (VARIANTCD.eq.'BM') then
+          if (CFG_VARIANTCD.eq.'BM') then
 
              !  IF D<5.0 AND THE SPECIES IS FROM THE WC VARIANT, USE WC SMALL TREE
              !  DUBBING FUNCTION, OTHRWISE USE THE WYKOFF EQUATION.
@@ -2619,15 +2620,15 @@ contains
              if (ISPC.eq.6.or. ISPC.eq.11.or. ISPC.eq.12.or. ISPC.eq.15)&
                   &go to 10032
           end if
-          if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'OP') then
 
              if (D .lt.5.0) then
-                if (VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN') then
+                if (CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN') then
                    H = HTT1(ISPC,1) + HTT1(ISPC,2)*D&
                         &+ HTT1(ISPC,3)*FLOAT(IICR) + HTT1(ISPC,4)*D*D&
                         &+ HTT1(ISPC,5)
                 end if
-                if (VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'OP') then
                    H = HTT1(ISPC,1) + HTT1(ISPC,2)*D&
                         &+ HTT1(ISPC,3)*real(IICR) + HTT1(ISPC,4)*D*D&
                         &+ HTT1(ISPC,5)
@@ -2648,7 +2649,7 @@ contains
                 H = 8.31485 + 3.03659*D - 0.59200*JCR
              end if
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
 
              !  LOGIC FOR SPECIES FROM WC VARIANT (SEPARATE EQS. FOR SMALL TREES)
 
@@ -2673,7 +2674,7 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end select
           end if
-          if (VARIANTCD.eq.'EC') then
+          if (CFG_VARIANTCD.eq.'EC') then
 
              select case (ISPC)
 
@@ -2701,15 +2702,15 @@ contains
 
              end select
           end if
-          if (VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC') then
+          if (CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC') then
 
              !  SMALL PP USES A DIFFERENT LOGIC. RJ 7-26-88
 
              if (ISPC.eq.10.and. D.lt.3.0) then
-                if (VARIANTCD.eq.'SO') then
+                if (CFG_VARIANTCD.eq.'SO') then
                    if (JCR .gt.7)JCR = 7
                 end if
-                if (VARIANTCD.eq.'EC') then
+                if (CFG_VARIANTCD.eq.'EC') then
                    if (ICR(II).le.0) then
                       JCR = 4
                    else
@@ -2721,7 +2722,7 @@ contains
                 H = 8.31485 + 3.03659*D - 0.59200*JCR
              end if
           end if
-          if (VARIANTCD.eq.'SO') then
+          if (CFG_VARIANTCD.eq.'SO') then
 
              !  USE INVENTORY EQUATIONS IF CALIBRATION OF THE HT-DBH FUNCTION IS TURNED
              !  OFF, OR IF WYKOFF CALIBRATION DID NOT OCCUR.
@@ -2730,14 +2731,14 @@ contains
 
              if (ISPC.eq.11.or. ISPC.eq.16.or. ISPC.eq.24) go to 106
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
              if (DEBUG)write(JOSTND,*) 'WYKOFF EQN DUBBING DEAD',' ISPC=',ISPC, &
                   & ' AX=',AX,' BX=',BX,' D=',D,' H=',H
           end if
-          if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-               &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'AK'.or.&
-               &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+               &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'AK'.or.&
+               &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
              !  USE INVENTORY EQUATIONS IF CALIBRATION OF THE HT-DBH FUNCTION IS TURNED
              !  OFF, OR IF WYKOFF CALIBRATION DID NOT OCCUR.
@@ -2746,15 +2747,15 @@ contains
 
              if (.not.LHTDRG(ISPC) .or.&
                   &(LHTDRG(ISPC) .and. IABFLG(ISPC).eq.1)) then
-                if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-                     &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-                     &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'OC'.or.&
-                     &VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+                     &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                     &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'OC'.or.&
+                     &CFG_VARIANTCD.eq.'OP') then
                    call HTDBH (IFOR,ISPC,D,H,0)
                    if (DEBUG)write(JOSTND,*)'INVENTORY EQN DUBBING IFOR,ISPC,D,H= '&
                         &,IFOR,ISPC,D,H
                 end if
-                if (VARIANTCD.eq.'AK') then
+                if (CFG_VARIANTCD.eq.'AK') then
                    AX1 = HTT11(ISPC)
                    BX1 = HTT12(ISPC)
                    CX1 = HTT13(ISPC)
@@ -2765,7 +2766,7 @@ contains
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'TT') then
+          if (CFG_VARIANTCD.eq.'TT') then
              select case(ISPC)
 
              case (13,16)
@@ -2803,7 +2804,7 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end select
           end if
-          if (VARIANTCD.eq.'UT') then
+          if (CFG_VARIANTCD.eq.'UT') then
              select case(ISPC)
 
              case (21,20)
@@ -2841,7 +2842,7 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end select
           end if
-          if (VARIANTCD.eq.'WS') then
+          if (CFG_VARIANTCD.eq.'WS') then
 
              select case(ISPC)
 
@@ -2895,11 +2896,11 @@ contains
              end if
              if (ISPC .eq.5) H = H * .76
           end if
-          if (VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'WS') then
+          if (CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'WS') then
 
              106 continue
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
 
              !  IF THERE ARE LESS THAN THREE OBSERVATIONS FOR A SPECIES OR LHTDRG
              !  IS FALSE OR REGRESSED COEFFICIENTS DO NOT FORMULATE A GOOD EQUATION
@@ -2935,7 +2936,7 @@ contains
                      &H = SMA(ISPC)*D+4.5
              end if
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
 
              if (LMHTDUB(ISPC)) then
                 H = (EXP(AX+BX/(DM+1.0))+1.3) * MtoFT
@@ -2943,24 +2944,24 @@ contains
                 H = EXP(AX+BX/(D+1.0))+4.5
              end if
           end if
-          if (VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'ON') then
 
              !     CALL HTONT ROUTINE TO PROCESS ONTARIO EQUATIONS,
 
              call HTONT(ISPC,D,RMSQD,BA,H)
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'CS'.or.&
-               &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-               &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-               &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'CS'.or.&
+               &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+               &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+               &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              if (H .lt.4.5) H = 4.5
           end if
-          if (VARIANTCD.eq.'BM') then
+          if (CFG_VARIANTCD.eq.'BM') then
 
              10032 continue
           end if
-          if (VARIANTCD.eq.'CR') then
+          if (CFG_VARIANTCD.eq.'CR') then
 
              ! SPECIAL BLACK HILLS MODIFICATION TO HEIGHT DUBBING LOGIC.
              ! BH DEFAULT EQUATION FOR ALL SPECIES, USE CALIBRATED LOGISTIC EQUATION
@@ -2977,7 +2978,7 @@ contains
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'CI') then
 
              select case(ISPC)
 
@@ -3017,7 +3018,7 @@ contains
                 end if
              end select
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
 
              ! ADJUST HEIGHT IMPUTATION BASED ON SPECIES
              ! AD, WI, OH: ASSUME MULTIPLIER OF 0.45
@@ -3033,25 +3034,25 @@ contains
                 H = H * 1.00
              end select
           end if
-          if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.&
-               &VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.&
+               &CFG_VARIANTCD.eq.'AK') then
 
              if (H .le.4.5) H = 4.5
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
              if (HTKEEP(II).lt.4.5)HTKEEP(II) = 4.5
           end if
           144 continue
           if (TKILL) go to 142
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-               &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-               &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-               &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+               &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+               &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+               &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
              HT(II) = H
           end if
-          if (VARIANTCD.eq.'KT') then
+          if (CFG_VARIANTCD.eq.'KT') then
              if (ISPFL(ISPC) .eq.1) then
                 HT(II) = HTKEEP(II)
              else
@@ -3074,51 +3075,51 @@ contains
              end if
           else
              if (HT(II).gt.0.0) then
-                if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.&
-                     &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.&
-                     &VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-                     &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.&
-                     &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.&
+                     &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.&
+                     &CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+                     &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.&
+                     &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                    if (HT(II).lt.(real(ITRUNC(II))*0.01))&
                         &HT(II) = real(ITRUNC(II))*0.01
                 end if
-                if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'BC') then
+                if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'BC') then
                    if (HT(II).lt.(real(ITRUNC(II))*0.01)) HT(II) = ITRUNC(II)*0.01
                 end if
-                if (VARIANTCD.eq.'LS') then
+                if (CFG_VARIANTCD.eq.'LS') then
                    if (HT(II).lt.(real(ITRUNC(II)*0.01)))&
                         &HT(II) = real(ITRUNC(II))*0.01
                 end if
-                if (VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'ON') then
                    if (HT(II).lt.(ITRUNC(II)*0.01)) HT(II) = ITRUNC(II)*0.01
                 end if
              else
-                if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.&
-                     &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-                     &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-                     &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-                     &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.&
+                     &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+                     &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+                     &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+                     &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                    HT(II) = real(ITRUNC(II))*0.01
                 end if
-                if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
                    HT(II) = ITRUNC(II)*0.01
                 end if
-                if (VARIANTCD.eq.'CI') then
+                if (CFG_VARIANTCD.eq.'CI') then
                    HT(II) = real(ITRUNC(II)*0.01)
                 end if
              end if
           end if
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'ON') then
              if (NORMHT(II)*0.01.lt.HT(II)) NORMHT(II) = INT(HT(II)*100.0)
           end if
-          if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-               &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.&
-               &VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-               &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.&
-               &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+               &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.&
+               &CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+               &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.&
+               &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
              if (real(NORMHT(II))*0.01.lt.HT(II)) NORMHT(II) = INT(HT(II)*100.0)
           end if
-          if (VARIANTCD.eq.'WS') then
+          if (CFG_VARIANTCD.eq.'WS') then
 
              !  IF FOR SOME STRANGE REASON THE TRUNCATED HEIGHT IS GREATER THAN THE
              !  NORMAL HEIGHT, RELY ON THE DATA--RESET HT TO BE EQUAL TO ITRUNC AND
@@ -3138,17 +3139,17 @@ contains
 
           146 continue
           if (TKILL) then
-             if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'WC'.or.&
-                  &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'ON') then
+             if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'WC'.or.&
+                  &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'ON') then
                 HS = ITRUNC(II) * 0.01
              end if
-             if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-                  &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.&
-                  &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-                  &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'BC') then
+             if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+                  &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.&
+                  &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+                  &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'BC') then
                 HS = real(ITRUNC(II)) * 0.01
              end if
-             if (VARIANTCD.eq.'OP') then
+             if (CFG_VARIANTCD.eq.'OP') then
                 HS = real(ITRUNC(II) * 0.01)
              end if
           else
@@ -3162,53 +3163,53 @@ contains
 
        150 continue
     end do
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-         &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-         &VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-         &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+         &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+         &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+         &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
        !  END OF HEIGHT DUBBING SEGMENT.  PRINT CONTROL TABLE ENTRIES FOR
        !  USEABLE HEIGHTS AND MISSING HEIGHTS, AND REINITIALIZE COUNTERS.
 
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           write(JOSTND,9006) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS') then
           write(JOSTND,19006) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,10014) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10026) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.&
-            &VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.&
+            &CFG_VARIANTCD.eq.'OP') then
           write(JOSTND,9007) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS') then
           write(JOSTND,19007) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'AK') then
+       if (CFG_VARIANTCD.eq.'AK') then
           write(JOSTND,10008) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,10015) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10027) (KNT(I),I = 1,NUMSP)
        end if
     end if
-    if (VARIANTCD.eq.'TT') then
+    if (CFG_VARIANTCD.eq.'TT') then
        write(JOSTND,19006) (KNT2(I),I = 1,NUMSP)
        write(JOSTND,19007) (KNT(I),I = 1,NUMSP)
     end if
@@ -3217,7 +3218,7 @@ contains
        KNT2(I) = 0
        160 continue
     end do
-    if (VARIANTCD.eq.'OC') then
+    if (CFG_VARIANTCD.eq.'OC') then
 
        !  ADD THE NUMBER OF MISSING CROWN RATIOS DUBBED BY ORGANON TO THE
        !  NUMBER BEING DUBBED BY FVS.
@@ -3246,7 +3247,7 @@ contains
        if (ITRE(I).le.0) ITRE(I) = 9999
        190 continue
     end do
-    if (VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OP') then
 
        !  ADD THE NUMBER OF MISSING CROWN RATIOS DUBBED BY ORGANON TO THE
        !  NUMBER BEING DUBBED BY FVS.
@@ -3272,83 +3273,83 @@ contains
     !  CALL **CROWN** IF ANY CROWN RATIOS ARE MISSING.
 
     if (MISSCR)call CROWN
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-         &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.&
-         &VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.&
-         &VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+         &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.&
+         &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.&
+         &CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
        !  PRINT CONTROL TABLE ENTRY FOR MISSING CROWN RATIOS; RESET COUNTERS.
 
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-            &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-            &VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-            &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+            &CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+            &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           write(JOSTND,9008) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS') then
+       if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS') then
           write(JOSTND,19008) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,10016) (KNT2(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10028) (KNT2(I),I = 1,NUMSP)
        end if
     end if
-    if (VARIANTCD.eq.'EM') then
+    if (CFG_VARIANTCD.eq.'EM') then
        do I = 1,11
           KNT2(I) = 0
           200 continue
        end do
     end if
-    if (VARIANTCD.eq.'TT') then
+    if (CFG_VARIANTCD.eq.'TT') then
        write(JOSTND,19008) (KNT2(I),I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.&
-         &VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.&
-         &VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.&
-         &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.&
-         &VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.&
+         &CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.&
+         &CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.&
+         &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.&
+         &CFG_VARIANTCD.eq.'ON') then
        do I = 1,CFG_MAXSP
           KNT2(I) = 0
           10033 continue
        end do
     end if
-    if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
 
        !   CALL AVHT40 TO CALCULATE AVERAGE HEIGHT. THIS CALL IS NEEDED
        !   IN SORNEC BECAUSE DGF ROUTINE USES AVH IN CALCULATION OF DDS.
 
        call AVHT40
     end if
-    if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CR') then
+    if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CR') then
        AGERNG = 1000.
        YOUNG = 1000.
        OLD = 0.
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI') then
 
        !  ESTIMATE MISSING TOTAL TREE AGE
        !  NOTE: IN THIS VARIANT, FINDAG CALLS POTHTG WHICH SETS ABIRTH(I)
 
        if (DEBUG)write(JOSTND,*)'IN CRATET, CALLING FINDAG'
     end if
-    if (VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'BC') then
 
        !  ESTIMATE MISSING TOTAL TREE AGES
 
        if (DEBUG)write(JOSTND,*)' IN CRATET, CALLING FINDAG'
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'BC') then
        do I = 1,ITRN
-          if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CI') then
+          if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CI') then
              if (ABIRTH(I) .le.0.) then
                 SITAGE = 0.0
                 SITHT = 0.0
@@ -3356,19 +3357,19 @@ contains
                 HTMAX = 0.0
                 HTMAX2 = 0.0
                 ISPC = ISP(I)
-                if (VARIANTCD.eq.'EM') then
+                if (CFG_VARIANTCD.eq.'EM') then
                    D = DBH(I)
                 end if
-                if (VARIANTCD.eq.'CI') then
+                if (CFG_VARIANTCD.eq.'CI') then
                    D1 = DBH(I)
                 end if
                 H = HT(I)
                 D2 = 0.0
-                if (VARIANTCD.eq.'EM') then
+                if (CFG_VARIANTCD.eq.'EM') then
                    call FINDAG(I,ISPC,D,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,&
                         &DEBUG)
                 end if
-                if (VARIANTCD.eq.'CI') then
+                if (CFG_VARIANTCD.eq.'CI') then
                    call FINDAG(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,&
                         &DEBUG)
                    if (SITAGE .gt.0.)ABIRTH(I) = SITAGE
@@ -3376,10 +3377,10 @@ contains
              !       IF(SITAGE .GT. 0.)ABIRTH(I)=SITAGE
              end if
           end if
-          if (VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'BC') then
              ISPC = ISP(I)
           end if
-          if (VARIANTCD.eq.'IE') then
+          if (CFG_VARIANTCD.eq.'IE') then
              select case (ISPC)
              case(18,20,21)
                 if (ABIRTH(I) .le.0.) then
@@ -3397,7 +3398,7 @@ contains
                 end if
              end select
           end if
-          if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CR') then
+          if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CR') then
              H = HT(I)
              if (ABIRTH(I) .le.0.0.or. ABIRTH(I).gt.999.) then
                 SITAGE = 0.0
@@ -3424,7 +3425,7 @@ contains
              end if
              210 continue
           end if
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
              select case (ISPC)
              case(11,12,13,15)
                 if (ABIRTH(I) .le.0.) then
@@ -3444,8 +3445,8 @@ contains
           end if
        end do
     end if
-    if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-         &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN') then
+    if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+         &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN') then
        do I = 1,CFG_MAXSP
           KNT2(I) = 0
           10034 continue
@@ -3456,26 +3457,26 @@ contains
 
        call AVHT40
     end if
-    if (VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'CR') then
+    if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'CR') then
 
        ! COMPUTE AGE RANGE.
 
        AGERNG = ABS(OLD - YOUNG)
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-         &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+         &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
        !  CALL DGDRIV TO CALIBRATE DIAMETER GROWTH EQUATIONS.
 
        if (DEBUG)write(JOSTND,*)'CALL DGDRIV FROM CRATET SECOND TIME'
     end if
-    if (VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM') then
+    if (CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM') then
        if (DEBUG) write(JOSTND,*)'CALL DGDRIV FROM CRATET SECOND',&
             &' TIME'
     end if
-    if (VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'ON') then
 
        !  CALL DGDRIV TO CALIBRATE DIAMETER GROWTH EQUATIONS.
 
@@ -3496,16 +3497,16 @@ contains
        233 continue
     end do
     236 continue
-    if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-         &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+         &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
        !  ESTIMATE MISSING TOTAL TREE AGES
 
        if (DEBUG)write(JOSTND,*)'IN CRATET, CALLING FINDAG'
     end if
-    if (VARIANTCD.eq.'AK') then
+    if (CFG_VARIANTCD.eq.'AK') then
 
        !  ESTIMATE MISSING TOTAL TREE AGE
        !  AK VARIANT DOES NOT ESTIMATE TREE AGE. IF AGE IS PROVIDED ON INPUT
@@ -3514,22 +3515,22 @@ contains
 
        if (DEBUG)write(JOSTND,*)'IN CRATET, SET TREE AGE 0 IF LT 0'
     end if
-    if (VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'ON') then
 
        !  ESTIMATE MISSING TREE AGE
 
        if (DEBUG)write(JOSTND,*)' IN CRATET, CALLING FINDAG'
     end if
-    if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-         &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-         &VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+         &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+         &CFG_VARIANTCD.eq.'ON') then
        do I = 1,ITRN
-          if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-               &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-               &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-               &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'ON') then
+          if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+               &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+               &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+               &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'ON') then
              if (ABIRTH(I) .le.0.) then
                 SITAGE = 0.0
                 SITHT = 0.0
@@ -3537,30 +3538,30 @@ contains
                 HTMAX = 0.0
                 HTMAX2 = 0.0
                 ISPC = ISP(I)
-                if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-                     &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+                     &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                    D1 = DBH(I)
                 end if
-                if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.&
-                     &VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.&
+                     &CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'ON') then
                    D = DBH(I)
                 end if
                 H = HT(I)
                 D2 = 0.0
-                if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-                     &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+                if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+                     &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
                    call FINDAG(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,&
                         &DEBUG)
                 end if
-                if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.&
-                     &VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'ON') then
+                if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.&
+                     &CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'ON') then
                    call FINDAG(I,ISPC,D,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,&
                         &DEBUG)
                 end if
                 if (SITAGE .gt.0.)ABIRTH(I) = SITAGE
              end if
           end if
-          if (VARIANTCD.eq.'AK') then
+          if (CFG_VARIANTCD.eq.'AK') then
              if (ABIRTH(I) .lt. 0.) then
                 ABIRTH(I) = 0.0
              end if
@@ -3590,38 +3591,38 @@ contains
     call DIST(ITRN,ONTCUR,WK3)
     call COMP(OSPCT,IOSPCT,SPCNT)
     if (ITRN.le.0) go to 500
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'CS'.or.&
-         &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-         &VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-         &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'CS'.or.&
+         &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+         &CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+         &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
 
        !  CALL **DENSE** TO CALCULATE STAND DENSITY STATISTICS FOR
        !  INITIAL INVENTORY.
 
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'CS'.or.&
-            &VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.&
-            &VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-            &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.&
-            &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'CS'.or.&
+            &CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.&
+            &CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+            &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.&
+            &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           if (DEBUG) write(JOSTND,9013) ICYC
        end if
-       if (VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
           if (DEBUG) write(JOSTND,10017) ICYC
        end if
     end if
     call DENSE
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.&
-         &VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.&
-         &VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.&
-         &VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.&
+         &CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.&
+         &CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.&
+         &CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'BC') then
 
        !  COUNT AND PRINT NUMBER OF RECORDS WITH MISTLETOE.
 
        call MISCNT(KNT)
     end if
-    if (VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'ON') then
        do I = 1,CFG_MAXSP
           KNT(I) = 0
           246 continue
@@ -3634,35 +3635,35 @@ contains
           247 continue
        end do
     end if
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.&
-         &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.&
-         &VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP'.or.&
-         &VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
-       if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'EC'.or.&
-            &VARIANTCD.eq.'WS'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+         &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.&
+         &CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP'.or.&
+         &CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'EC'.or.&
+            &CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT') then
           write(JOSTND,248) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.&
-            &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'WC'.or.VARIANTCD.eq.'PN'.or.&
-            &VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'AK'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+       if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+            &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.&
+            &CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
           write(JOSTND,10001) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'CR') then
+       if (CFG_VARIANTCD.eq.'CR') then
           write(JOSTND,20248) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'BC') then
           write(JOSTND,10018) (KNT(I),I = 1,NUMSP)
        end if
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           write(JOSTND,10029) (KNT(I),I = 1,NUMSP)
        end if
     end if
-    if (VARIANTCD.eq.'TT') then
+    if (CFG_VARIANTCD.eq.'TT') then
        write(JOSTND,248) (KNT(I),I = 1,NUMSP)
     end if
-    if (VARIANTCD.eq.'UT') then
+    if (CFG_VARIANTCD.eq.'UT') then
        write(JOSTND,20248) (KNT(I),I = 1,NUMSP)
     end if
 
@@ -3670,7 +3671,7 @@ contains
     !  MAXIMUM SDI.  RESET MAXIMUM SDI IF THIS IS THE CASE.
 
     call SDICHK
-    if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
 
        !  WRITE THE ORGANON SETTINGS TABLE FOR FVS-ORGANON VARIANTS
 
@@ -3678,15 +3679,15 @@ contains
     end if
 
     500 continue
-    if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'IE'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'NE'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'SN'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'WC'.or.&
-         &VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'SO'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'WS'.or.&
-         &VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'KT'.or.VARIANTCD.eq.'AK'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
+         &CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'SO'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'WS'.or.&
+         &CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'AK'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        if (DEBUG)write(JOSTND,510)ICYC
     end if
-    if (VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') then
+    if (CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
        if (DEBUG)write(JOSTND,10019)ICYC
     end if
 

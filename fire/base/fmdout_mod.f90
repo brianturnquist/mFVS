@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; fire/base/fmdout.f90 keeps
 ! the legacy external procedure.
 module FMDOUT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FMDOUT
@@ -90,7 +91,7 @@ contains
     LPRINT = .true.
     LPRINT2 = .true.
     LPRINT3 = .true.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (IFLALB .gt.0) LPRINT = .false.
        if (IDWRPB .gt.0) LPRINT2 = .false.
        if (IDWCVB .gt.0) LPRINT3 = .false.
@@ -414,7 +415,7 @@ contains
     !     CALL THE DBS MODULE TO OUTPUT FUEL DATA TO A DATABASE
 
     DBSKODE = 1
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        CONV = TItoTM/ACRtoHA
        call DBSFUELS(IYR,NPLT,TOTLIT*CONV,TOTDUF*CONV,SMALL2*CONV,&
             &LARGE2*CONV,(CWD(3,4,1,5)+CWD(3,4,2,5))*CONV,&
@@ -456,14 +457,14 @@ contains
        write (JROUT,44) IDFLAL,NPLT,MGMID
        write(JROUT,700) IDFLAL
        write(JROUT,703) IDFLAL
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JROUT,9704) IDFLAL
        else
           write(JROUT,704) IDFLAL
        end if
        write(JROUT,705) IDFLAL
        write(JROUT,710) IDFLAL
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JROUT,9715) IDFLAL
           write(JROUT,9720) IDFLAL
        else
@@ -499,7 +500,7 @@ contains
             &'  >7.6 TOTAL BIOMASS CONS REMOVED')
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(JROUT,730) IDFLAL,IYR,TOTLIT*CONV,TOTDUF*CONV,&
             &SMALL2*CONV,LARGE2*CONV,&
             &(CWD(3,4,1,5)+CWD(3,4,2,5))*CONV,&
@@ -549,7 +550,7 @@ contains
     V1(14) = CWDVOL(3,8,1,5)
     V1(15) = CWDVOL(3,9,1,5)
     V1(16) = CWDVOL(3,10,1,5)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        CONV2 = FT3pACRtoM3pHA
        V1(1) = (CWDVOL(3,1,2,5)+CWDVOL(3,2,2,5)+CWDVOL(3,3,2,5))*CONV2
        V1(9) = (CWDVOL(3,1,1,5)+CWDVOL(3,2,1,5)+CWDVOL(3,3,1,5))*CONV2
@@ -572,14 +573,14 @@ contains
        write(JROUT,802) IDDWRP
        write (JROUT,44) IDDWRP,NPLT,MGMID
        write(JROUT,800) IDDWRP
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JROUT,9803) IDDWRP
        else
           write(JROUT,803) IDDWRP
        end if
        write(JROUT,804) IDDWRP
        write(JROUT,805) IDDWRP
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JROUT,9820) IDDWRP
        else
           write(JROUT,820) IDDWRP
@@ -648,14 +649,14 @@ contains
        write(JROUT,902) IDDWCV
        write (JROUT,44) IDDWCV,NPLT,MGMID
        write(JROUT,900) IDDWCV
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JROUT,9903) IDDWCV
        else
           write(JROUT,903) IDDWCV
        end if
        write(JROUT,904) IDDWCV
        write(JROUT,905) IDDWCV
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(JROUT,9920) IDDWCV
        else
           write(JROUT,920) IDDWCV

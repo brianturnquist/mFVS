@@ -3,6 +3,7 @@
 !=================!
 ! ORGANON $Id$
 subroutine ORGSPC(INSPEC,OUTSPC)
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
 
   ! THIS SUBROUTINE CONVERTS AN FVS SPECIES SEQUENCE NUMBER TO A VALID
@@ -100,7 +101,7 @@ subroutine ORGSPC(INSPEC,OUTSPC)
        !       WB   KP   PY   DG   HT   CH   WI        OT
        &202, 202, 231, 492, 492, 492, 920, 492, 492/
 
-  if (VARIANTCD.eq.'OC') then
+  if (CFG_VARIANTCD.eq.'OC') then
      OUTSPC = OSPMAPOC(INSPEC)
   else
      OUTSPC = OSPMAPOP(INSPEC)

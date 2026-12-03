@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/crown_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module CROWN_PN_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_PN
   implicit none
   private
@@ -222,7 +223,7 @@ contains
        I1 = ISCT(ISPC,1)
        if (I1.eq.0) go to 70
        I2 = ISCT(ISPC,2)
-       if (VARIANTCD .eq. 'WC') then
+       if (CFG_VARIANTCD .eq. 'WC') then
           JSPC = IMAPWC(ISPC) + IBANK
        else
           JSPC = IMAP(ISPC)
@@ -309,7 +310,7 @@ contains
 
           !  OP: START ORGANON
 
-          if (VARIANTCD .eq. 'OP') then
+          if (CFG_VARIANTCD .eq. 'OP') then
              if (LORGANON .and. (IORG(I) .eq.1)) then
                 CRNEW(I) = ANINT( CR2(I) * 100.0 ) ! INTEGER - CROWN RATIO
                 CHG = CRNEW(I) - real(ICR(I))
@@ -409,7 +410,7 @@ contains
 
           ! OP: DON'T DO THIS NEXT STATEMENT FOR ORGANON TREES
 
-          if (VARIANTCD .ne. 'OP' .or.&
+          if (CFG_VARIANTCD .ne. 'OP' .or.&
                &((.not. LORGANON) .and. (IORG(I) .ne.1))) then
              if (ICRI.lt.10.and. CRNMLT(ISPC).eq.1.0)ICRI = INT(CRMAX + 0.5)
           end if
@@ -449,7 +450,7 @@ contains
 
           ! OP: DON'T DO THIS NEXT STATEMENT FOR ORGANON TREES
 
-          if (VARIANTCD .ne. 'OP' .or.&
+          if (CFG_VARIANTCD .ne. 'OP' .or.&
                &((.not. LORGANON) .and. (IORG(I) .ne.1))) then
              if (ICRI .lt.10.and. CRNMLT(ISPC).eq.1) ICRI = 10
           end if

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMCROW (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FMCROW_AK (AK); FMCROW_BASE (KT, NC); FMCROW_BC (BC);
 ! FMCROW_BM (BM); FMCROW_CA (CA, OC); FMCROW_CI (CI); FMCROW_CR (CR); FMCROW_EC
 ! (EC); FMCROW_EM (EM); FMCROW_IE (IE); FMCROW_OP (OP); FMCROW_PN (PN, WC);
@@ -17,6 +16,8 @@ module FMCROW_MOD
   private
 
   public :: FMCROW, FMCROW_BIND
+
+  public :: FMCROW_IFACE
 
   abstract interface
     subroutine FMCROW_IFACE()

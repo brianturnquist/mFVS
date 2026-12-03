@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; base/cwidth.f90 keeps the legacy
 ! external procedure.
 module CWIDTH_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: CWIDTH
@@ -68,7 +69,7 @@ contains
        ISPC = ISP(I)
        P = PROB(I)
        D = DBH(I)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           DM = DBH(I)*INtoCM
        end if
        H = HT(I)
@@ -77,7 +78,7 @@ contains
        CRWDTH(I) = 0.0
        if (LSPCWE(ISPC)) then
           if (D .lt. CWTDBH(ISPC)) then
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 CW = CWDS0(ISPC)+CWDS1(ISPC)*DM+&
                      &CWDS2(ISPC)*(DM**CWDS3(ISPC))
              else
@@ -85,7 +86,7 @@ contains
                      & CWDS2(ISPC)*(DBH(I)**CWDS3(ISPC))
              end if
           else
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 CW = CWDL0(ISPC)+CWDL1(ISPC)*DM+&
                      &CWDL2(ISPC)*(DM**CWDL3(ISPC))
              else
@@ -93,17 +94,17 @@ contains
                      & CWDL2(ISPC)*(DBH(I)**CWDL3(ISPC))
              end if
           end if
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              CRWDTH(I) = CW*MtoFT
           end if
        else
           IWHO = 0
           call CWCALC(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              CRWDTH(I) = CW
           end if
        end if
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (DEBUG)write(JOSTND,*)' LIVE: I,ISPC,D,H,CW= ',&
                &I,ISPC,D,CR,CW
        else
@@ -125,7 +126,7 @@ contains
        ISPC = ISP(I)
        P = PROB(I)
        D = DBH(I)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           DM = DBH(I)*INtoCM
        end if
        H = HT(I)
@@ -133,7 +134,7 @@ contains
        CRWDTH(I) = 0.0
        if (LSPCWE(ISPC)) then
           if (D .lt. CWTDBH(ISPC)) then
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 CW = CWDS0(ISPC)+CWDS1(ISPC)*DM+&
                      &CWDS2(ISPC)*(DM**CWDS3(ISPC))
                 CRWDTH(I) = CW * MtoFT
@@ -142,7 +143,7 @@ contains
                      & CWDS2(ISPC)*(DBH(I)**CWDS3(ISPC))
              end if
           else
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 CW = CWDL0(ISPC)+CWDL1(ISPC)*DM+&
                      &CWDL2(ISPC)*(DM**CWDL3(ISPC))
              else
@@ -150,17 +151,17 @@ contains
                      & CWDL2(ISPC)*(DBH(I)**CWDL3(ISPC))
              end if
           end if
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              CRWDTH(I) = CW*MtoFT
           end if
        else
           IWHO = 0
           call CWCALC(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              CRWDTH(I) = CW
           end if
        end if
-       if (.not. LMETRICVAR) then
+       if (.not. CFG_LMETRICVAR) then
           CRWDTH(I) = CW
        end if
        if (DEBUG)write(JOSTND,*)' DEAD: I,ISPC,D,H,CW= ', &

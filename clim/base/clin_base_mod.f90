@@ -8,6 +8,7 @@
 ! dispatch/exclim_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CLIN_BASE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: CLIN_BASE, CLKEY_BASE
@@ -115,7 +116,7 @@ contains
 
     if (LKECHO .and. LCLIMATE) write(JOSTND,105) KEYWRD
     105 format (/A8,'   CLIMATE EXTENSION ACTIVE, END OF OPTIONS.')
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO .and..not. LCLIMATE) write(JOSTND,9106) KEYWRD
        9106 format (/A8,'   CLIMATE EXTENSION MISSING REQUIRED DATA ',&
             &'AND IS NOT ACTIVE. END OF OPTIONS.')
@@ -428,7 +429,7 @@ contains
     if (LNOTBK(1)) IDT = IFIX(ARRAY(1))
     if (.not.LNOTBK(1)) then
        if (LNOTBK(2)) AESTOCK = ARRAY(2)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (LNOTBK(3)) AESNTREES = ARRAY(3)/ACRtoHA
        else
           if (LNOTBK(3)) AESNTREES = ARRAY(3)
@@ -436,7 +437,7 @@ contains
        if (LNOTBK(4)) NESPECIES = IFIX(ARRAY(4))
        if (NESPECIES.gt.CFG_MAXSP) NESPECIES = CFG_MAXSP
        LAESTB = .true.
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (LKECHO)write(JOSTND,9410) KEYWRD,AESTOCK,AESNTREES,NESPECIES
           9410 format (/A8,'   TURN ON AUTOMATIC',&
                &' ESTABLISHMENT IN THE CLIMATE MODEL. STOCKING THRESHOLD= ',&
@@ -465,7 +466,7 @@ contains
           PRMS(2) = AESNTREES
           PRMS(3) = NESPECIES
           if (LNOTBK(2)) PRMS(1) = ARRAY(2)
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (LNOTBK(3)) PRMS(2) = ARRAY(3)/ACRtoHA
           else
              if (LNOTBK(3)) PRMS(2) = ARRAY(3)
@@ -473,7 +474,7 @@ contains
           if (LNOTBK(4)) PRMS(3) = IFIX(ARRAY(4))
           call OPNEW (KODE,IDT,2802,3,PRMS)
           if (KODE .gt.0) goto 10
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,9425) KEYWRD,IDT,PRMS(1),&
                   &PRMS(2)*ACRtoHA,IFIX(PRMS(3))
              9425 format (/A8,'   DATE/CYCLE=',I5,' TURN ON AUTOMATIC',&

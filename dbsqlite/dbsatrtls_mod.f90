@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsatrtls.f90 keeps
 ! the legacy external procedure.
 module DBSATRTLS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSATRTLS
@@ -75,7 +76,7 @@ contains
 
     !     UPDATED TO CONSOLIDATE TABLES.  DISTINCT EAST/WEST TABLES NO LONGER NEEDED (2024 DW)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or. VARACD.eq.'SN' .or.&
             &VARACD.eq.'NE' .or. VARACD.eq.'ON') then
           TBLNAME = 'FVS_ATRTList_East_Metric'
@@ -109,7 +110,7 @@ contains
 
     IRCODE = fsql3_tableexists(IoutDBref,TRIM(TBLNAME)//CHAR(0))
     if (IRCODE.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE ' // TRIM(TBLNAME) //&
                &' (CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -195,7 +196,7 @@ contains
     !     `SCuFt`,
     !     TO ACCOUNT FOR ADDING TO DATABASE CREATED PROIR TO UPGRADE
 
-    if (.not. LMETRICVAR) then
+    if (.not. CFG_LMETRICVAR) then
        iRet = fsql3_addcolifabsent(IoutDBref,TRIM(TBLNAME)//CHAR(0),&
             &"SCuFt"//CHAR(0),"real"//CHAR(0))
     end if
@@ -276,7 +277,7 @@ contains
              CSPECIE2 = PLNJSP(ISP(I))
              CSPECIE3 = FIAJSP(ISP(I))
 
-             if (LMETRICVAR) then
+             if (CFG_LMETRICVAR) then
                 write(SQLStmtStr,*)'INSERT INTO ',TBLNAME,&
                      &' (CaseID,StandID,Year,PrdLen,',&
                      &'TreeId,TreeIndex,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&

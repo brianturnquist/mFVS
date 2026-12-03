@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmburn.f90 keeps
 ! the legacy external procedure.
 module DBSFMBURN_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFMBURN
@@ -109,14 +110,14 @@ contains
     if (IBURN.eq.2) KODE = 0
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,"FVS_BurnReport_Metric"&
             &//CHAR(0))
     else
        iRet = fsql3_tableexists(IoutDBref,"FVS_BurnReport"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_BurnReport_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -191,7 +192,7 @@ contains
     WTB(3) = INT((WT(3)*100.)+0.5)
     WTB(4) = INT((WT(4)*100.)+0.5)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_BurnReport_Metric (CaseID,',&
             &'StandID,Year,One_Hr_Moisture,Ten_Hr_Moisture,',&
             &'Hundred_Hr_Moisture,Thousand_Hr_Moisture,Duff_Moisture,',&

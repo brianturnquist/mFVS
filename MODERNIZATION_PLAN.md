@@ -2665,7 +2665,7 @@ several native implementations against the same configuration.
 
 ## Phase 7. One program
 
-- [ ] **SP15 — Single program with a configuration table.**
+- [x] **SP15 — Single program with a configuration table.**
   Depends on SP14 and its extent/initializer work. Use one `PRGPRM` holding
   the storage maxima and a table of the 24 defaults with identity, active
   extents, metric flag, extension flags and initialization routines.
@@ -2704,19 +2704,33 @@ several native implementations against the same configuration.
   table report shows, and initialized data read through the API after
   selection matches the SP14 library's first-call values.
 
+  Result, 3 December 2026. The GNU Make `FVS` executable and shared library
+  select and initialize one default per process. The executable requires
+  `--variant=xx` for model runs, and clients call `fvsSelectVariantC` before
+  using the model API. `tests/parity/check_variant_defaults.py --report`
+  generates a CSV from the runtime table. All 24 defaults matched the
+  SP14 extents, metric and extension flags, and all 4,066 bindings to the
+  228 typed dispatch entries matched `5d5becbf`.
+
+  On macOS arm64 with GNU Make and gfortran, initial API dimensions,
+  species codes and `baimult` values matched the native SP14 libraries
+  for all 24 defaults. The selection checks exercised rejected CLI and
+  API calls, idempotent selection, and the BC and ON metric startup headers.
+  One executable passed 24/24 variants against the corrected reference
+  (`513a51c5` with bug 73 corrected) and 24/24 against SP14 (`5d5becbf`),
+  including the SP19 Canadian decks and restart files.
+
 - [ ] **SP16 — Build the single program and convert the API clients.**
   Depends on MOD06a's Windows Make qualification.
-  Add Make and CMake targets that compile and link the `FVS` executable
-  and library once; the per-variant targets stay until SP18 for
-  comparison. CMake needs distinct target names for the two, each with
-  `OUTPUT_NAME FVS`, as the per-variant `FVS_${varName}` library target
-  does now. Check every `FVS*` glob and pattern in the build, harness and
-  test scripts so that it does not match the new `FVS` outputs by
-  accident. BC's CFIM C++ code is now linked into the one program, so
-  the link step needs the C++ runtime for every configuration. Let
-  `check_suite.py` build `FVS` for a `--program` template (its
-  `program_target` accepts only `FVSxx` targets today), so the unchanged
-  test makefiles run through `--program "FVS --variant={variant}"`.
+  Qualify the GNU Make targets introduced by SP15 and add canonical CMake
+  targets that compile and link the `FVS` executable and library once.
+  CMake needs distinct target names for the two, each with `OUTPUT_NAME FVS`,
+  as the per-variant `FVS_${varName}` library target does now. Audit `FVS*`
+  globs in the build, harness and test scripts for accidental matches with
+  the single-program outputs. BC's CFIM C++ code is linked into the one
+  program, so the link step needs the C++ runtime for every configuration.
+  Use the SP15 `check_suite.py` template `--program "FVS --variant={variant}"`
+  to exercise the existing deck makefiles through the new targets.
   Convert the in-repository API clients (`tests/APIviaR`,
   `tests/APImemTables`) to load `FVS` and select their variant first.
   Qualify the other build paths here, on the single-program recipe, rather
@@ -2737,7 +2751,7 @@ several native implementations against the same configuration.
   Acceptance: bit-identical results; coverage limits recorded honestly.
 
 - [ ] **SP18 — Retire the per-variant builds and names.**
-  Depends on SP17. Remove the per-variant `PRGPRM` files, source lists,
+  Depends on SP17. Remove the remaining per-variant source lists,
   build recipes and `FVSxx` targets. Convert the test makefiles,
   `tests/check_test_results_US.sh` and the harness default
   (`DEFAULT_PROGRAM`) to `FVS --variant=xx`; the harness keeps

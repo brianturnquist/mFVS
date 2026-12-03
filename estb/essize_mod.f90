@@ -2,6 +2,7 @@
 !   estb : essize_mod   !
 !=======================!
 module ESSIZE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: ESSIZE
@@ -32,7 +33,7 @@ contains
     PROB(ITRN) = PREM*SMULT
     HTI = 0.
     if (DEBUG) then
-      if (LMETRICVAR) then
+      if (CFG_LMETRICVAR) then
         write(JOSTND,*)' BEFORE SPRTHT VARACD,ISSP,SI,ISHAG= ',&
              &VARACD,ISSP,SITEAR(ISSP),ISHAG
       else
@@ -42,7 +43,7 @@ contains
     end if
     call SPRTHT (VARACD,ISSP,SITEAR(ISSP),ISHAG,HTI)
     if (DEBUG) then
-      if (LMETRICVAR) then
+      if (CFG_LMETRICVAR) then
         write(JOSTND,*)' AFTER SPRTHT HTI= ',HTI
       else
         write(JOSTND,*)'AFTER SPRTHT HTI= ',HTI

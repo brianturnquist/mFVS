@@ -2,6 +2,7 @@
 !   Fire-model keyword handlers shared by FMIN   !
 !================================================!
 module FMINKEYS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -1325,7 +1326,7 @@ contains
     if (IDFUL .eq.0) call GETID (IDFUL)
 
     ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        IFMFLB = -1
        IFMFLE = -1
     else
@@ -1363,7 +1364,7 @@ contains
     if (IDMRT .eq.0) call GETID (IDMRT)
 
     ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        IFMMRB = -1
        IFMMRE = -1
     else
@@ -1400,7 +1401,7 @@ contains
     if (IDSHEAT .eq.0) call GETID (IDSHEAT)
 
     ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ISHEATB = -1
        ISHEATE = -1
     else
@@ -1445,7 +1446,7 @@ contains
     if (IDCRPT .eq.0) call GETID (IDCRPT)
 
     ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ICRPTB = -1
        ICRPTE = -1
     else
@@ -1487,7 +1488,7 @@ contains
     if (IDCHRV .eq.0) call GETID (IDCHRV)
 
     ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ICHRVB = -1
        ICHRVE = -1
     else
@@ -1529,7 +1530,7 @@ contains
     call DBSFMLINK(ICANPR)
 
     ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ICFPB = -1
        ICFPE = -1
     else
@@ -1607,7 +1608,7 @@ contains
     if (LNOTBK(10)) PRMS(10) = ARRAY(10)
     if (LNOTBK(11)) PRMS(11) = ARRAY(11)
     if (LNOTBK(12)) PRMS(12) = ARRAY(12)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write(JOSTND,12110) KEYWRD,(PRMS(I),I = 1,12)
 
        do I = 1,NPARMS
@@ -1696,7 +1697,7 @@ contains
     if (LNOTBK(4)) PRMS(4) = ARRAY(4)
     if (LNOTBK(5)) PRMS(5) = ARRAY(5)
     if (LNOTBK(6)) PRMS(6) = ARRAY(6)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write(JOSTND,12210) KEYWRD,KARD(1)(1:3),(PRMS(I),I = 2,6)
 
        if (PRMS(2) .gt.0.0) PRMS(2) = PRMS(2) * CMtoIN
@@ -1740,7 +1741,7 @@ contains
     logical :: LKECHO
     real :: ARRAY(12)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        !                        OPTION NUMBER 35 -- POTFWIND
 
        if (LNOTBK(1)) PREWND(1) = ARRAY(1) * KMtoMI
@@ -1781,7 +1782,7 @@ contains
     logical :: LKECHO
     real :: ARRAY(12)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        !                        OPTION NUMBER 36 -- POTFTEMP
 
        if (LNOTBK(1)) POTEMP(1) = ARRAY(1) * CtoF1 + CtoF2
@@ -1841,7 +1842,7 @@ contains
     if (LNOTBK(1)) ICMETH = MAX(0,MIN(1,INT(ARRAY(1))))
     if (LNOTBK(2)) ICMETRC = MAX(0,MIN(2,INT(ARRAY(2))))
     if (LNOTBK(3)) CRDCAY = MAX(0.0,MIN(1.0,ARRAY(3)))
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LNOTBK(4)) CDBRK(1) = MAX(0.0,MIN(999.0,ARRAY(4)))*CMtoIN
        if (LNOTBK(5)) CDBRK(2) = MAX(0.0,MIN(999.0,ARRAY(5)))*CMtoIN
 
@@ -1966,7 +1967,7 @@ contains
 
     if (LNOTBK(2)) PRMS(1) = MAX(0,MIN(2,INT(ARRAY(2))))
     if (LNOTBK(3)) PRMS(2) = MAX(0,MIN(2,INT(ARRAY(3))))
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LNOTBK(4)) PRMS(3) = MAX(0.0,ARRAY(4)) / FTtoM
        if (LNOTBK(5)) PRMS(4) = MAX(0.0,ARRAY(5)) / FTtoM
        if (LNOTBK(6)) PRMS(5) = MAX(0.0,ARRAY(6)) / FTtoM
@@ -2076,7 +2077,7 @@ contains
     if (LNOTBK(7)) PRMS(7) = ARRAY(7)
     if (LNOTBK(8)) PRMS(8) = ARRAY(8)
     if (LNOTBK(9)) PRMS(9) = ARRAY(9)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write(JOSTND,15310) KEYWRD,(PRMS(I),I = 1,9)
 
        do I = 1,NPARMS
@@ -2172,7 +2173,7 @@ contains
              TODUFF(I,IDEC) = DKR(I,IDEC) * PRDUFF(I,IDEC)
              1620 continue
           end do
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,11650) KEYWRD,IDEC,DKR(10,IDEC),&
                   &DKR(11,IDEC),(DKR(I,IDEC),I = 1,4)
           else
@@ -2192,7 +2193,7 @@ contains
              end do
              1635 continue
           end do
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,11655) KEYWRD,DKR(10,4),DKR(11,4),&
                   &(DKR(I,4),I = 1,4)
           else
@@ -2280,7 +2281,7 @@ contains
     end do
 
     if (IFIRE .eq.1) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (LKECHO)write(JOSTND,13050) KEYWRD, 'SEVERE',&
                &(PRESVL(IFIRE,IARRY)*100.0,IARRY = 2,8)
        else
@@ -2288,7 +2289,7 @@ contains
                &(PRESVL(IFIRE,IARRY)*100.0,IARRY = 2,8)
        end if
     else
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (LKECHO)write(JOSTND,13050) KEYWRD, 'MODERATE',&
                &(PRESVL(IFIRE,IARRY)*100.0,IARRY = 2,8)
        else
@@ -2368,7 +2369,7 @@ contains
              TODUFF(I,IDEC) = PRDUFF(I,IDEC) * DKR(I,IDEC)
              1720 continue
           end do
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,11750) KEYWRD,IDEC,&
                   &PRDUFF(10,IDEC), (PRDUFF(I,IDEC),I = 1,4)
           else
@@ -2386,7 +2387,7 @@ contains
              end do
              1735 continue
           end do
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,11755) KEYWRD, PRDUFF(10,4),&
                   &(PRDUFF(I,4),I = 1,4)
           else

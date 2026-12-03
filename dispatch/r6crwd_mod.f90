@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for R6CRWD (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: R6CRWD_BC (BC); R6CRWD_VSO (AK, CA, EC, IE, KT, NC, OC, OP,
 ! PN, SO, WC). dispatch/r6crwd_ext.f90 keeps the legacy external symbols
 ! (R6CRWD) for callers outside the model.
@@ -14,6 +13,8 @@ module R6CRWD_MOD
   private
 
   public :: R6CRWD, R6CRWD_BIND
+
+  public :: R6CRWD_IFACE
 
   abstract interface
     subroutine R6CRWD_IFACE(ISPC,D,H,CRWDTH)

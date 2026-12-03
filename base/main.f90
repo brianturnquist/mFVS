@@ -3,6 +3,8 @@ PROGRAM MAIN
   USE FVSVERSION
   use ERRGRO_MOD, only: fvsGetICCode
   use FVS_MOD, only: FVS
+  use VARIANT_SELECTION_MOD, only: SELECT_COMMAND_LINE_VARIANT
+  use, intrinsic :: iso_fortran_env, only: error_unit
   IMPLICIT NONE
 
   INTEGER rtnCode, lenCL, i, arglen, argstat
@@ -26,6 +28,12 @@ PROGRAM MAIN
       WRITE(*,'(A)') ibuf(1:nch)
       STOP
     END IF
+  END IF
+
+  CALL SELECT_COMMAND_LINE_VARIANT(rtnCode)
+  IF (rtnCode .NE. 0) THEN
+    WRITE(error_unit,'(A)') 'FVS requires one valid --variant=xx selection.'
+    STOP 1
   END IF
 
   lenCL = 0

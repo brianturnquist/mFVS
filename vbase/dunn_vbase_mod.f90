@@ -7,6 +7,7 @@
 ! them to the dispatcher in dispatch/dunn_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module DUNN_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: DUNN_VBASE, GETDUNN_VBASE
@@ -60,7 +61,7 @@ contains
     !   SET SITE INDEX VALUES BASED ON DUNNING VALUES ENTERED.
 
     do ISPC = 1,CFG_MAXSP
-       if (VARIANTCD.eq.'NC') then
+       if (CFG_VARIANTCD.eq.'NC') then
           ADJFAC = ADJFACNC(ISPC)
        else
           ADJFAC = ADJFACCA(ISPC)

@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! vbase/gheads.f90 keeps the legacy external procedures.
 module GHEADS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: GHEADS, FIAHEAD, VOLEQHEAD
@@ -44,7 +45,7 @@ contains
        !  EASTERN TWIGS VARIANTS
 
     case ('CS','LS','NE','ON')
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write (KOSTND,9010)
           9010 format(/T41,&
                &'STAND COMPOSITION (BASED ON STOCKABLE AREA)'/&
@@ -71,7 +72,7 @@ contains
        !  WESTERN AND SOUTHERN VARIANTS
 
     case default
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write (KOSTND,9020)
           9020 format(/T41,&
                &'STAND COMPOSITION (BASED ON STOCKABLE AREA)'/&
@@ -112,7 +113,7 @@ contains
        !  EASTERN TWIGS VARIANTS
 
     case ('CS','LS','NE','ON')
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write (KOTREE,9035)
           9035 format(&
                &/126('-')&
@@ -148,7 +149,7 @@ contains
        !  WESTERN AND SOUTHERN VARIANTS
 
     case default
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write (KOTREE,9040)
           9040 format(&
                &/126('-')&
@@ -198,7 +199,7 @@ contains
 
     entry VOLEQHEAD(KOSTND)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(KOSTND,9220)
        9220 format(/T35,'NATIONAL VOLUME ESTIMATOR LIBRARY EQUATION NUMBERS',&
             &/,4('SPECIES CUBIC FOOT BOARD FOOT ')/&

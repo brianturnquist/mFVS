@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for DBSSUMRY, DBSSUMRY2 (MOD12 + SP10). Callers
 ! import the names from this module, so the compiler checks their arguments.
-! Each call goes to the implementation that the variant's BINDIMPL routine
-! bound when the program or library was loaded (base/blkinit.c runs BLKINIT,
-! which calls it). Implementations: DBSSUMRY_METRIC (BC, ON);
+! Each call goes to the implementation that the variant table binds at selection. Implementations: DBSSUMRY_METRIC (BC, ON);
 ! DBSSUMRY_VDBSQLITE (AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC,
 ! OP, PN, SN, SO, TT, UT, WC, WS). DBSSUMRY has implementations with different
 ! argument lists, so its name is a generic interface with one specific per
@@ -19,6 +17,10 @@ module DBSSUMRY_MOD
 
   public :: DBSSUMRY, DBSSUMRY_ARGS28_BIND, DBSSUMRY_ARGS30_BIND, DBSSUMRY2
   public :: DBSSUMRY2_BIND
+
+  public :: DBSSUMRY_ARGS28_IFACE
+  public :: DBSSUMRY_ARGS30_IFACE
+  public :: DBSSUMRY2_IFACE
 
   abstract interface
     subroutine DBSSUMRY_ARGS28_IFACE(IYEAR,IAGE,NPLT,ITPA,IBA,ISDI,ICCF,ITOPHT,FQMD,ITCUFT,IMCUFT,IBDFT,IRTPA,IRTCUFT,IRMCUFT,IRBDFT,IATBA,IATSDI,IATCCF,IATTOPHT,FATQMD,IPRDLEN,IACC,IMORT,YMAI,IFORTP,ISZCL,ISTCL)

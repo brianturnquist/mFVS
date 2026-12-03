@@ -11,6 +11,11 @@
 
 #include "apisubsc.h"
 
+void CfvsSelectVariant(char **code,int *length,int *rtnCode)
+{
+  fvsSelectVariantC(*code,length,rtnCode);
+}
+
 void CfvsSetCmdLine(char **theCmdLine,int *lenCL,int *IRTNCD)
 {
   fvsSetCmdLineC(*theCmdLine,lenCL,IRTNCD);  

@@ -7,6 +7,7 @@
 ! dispatcher in dispatch/crown_mod.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module CROWN_CA_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA
   implicit none
   private
@@ -281,7 +282,7 @@ contains
 
           !  OC: START ORGANON
 
-          if (VARIANTCD .eq. 'OC') then
+          if (CFG_VARIANTCD .eq. 'OC') then
              if (LORGANON .and. (IORG(I) .eq.1)) then
                 CRNEW(I) = ANINT( CR2(I) * 100.0 ) ! INTEGER - CROWN RATIO
                 CHG = CRNEW(I) - real(ICR(I))
@@ -383,7 +384,7 @@ contains
 
           ! OC: DON'T DO THIS NEXT STATEMENT FOR ORGANON TREES
 
-          if (VARIANTCD .ne. 'OC' .or.&
+          if (CFG_VARIANTCD .ne. 'OC' .or.&
                &((.not. LORGANON) .and. (IORG(I) .ne.1))) then
              if (ICRI.lt.10.and. CRNMLT(ISPC).eq.1.0)ICRI = INT(CRMAX+0.5)
           end if
@@ -424,7 +425,7 @@ contains
 
           ! OC: DON'T DO THIS NEXT STATEMENT FOR ORGANON TREES
 
-          if (VARIANTCD .ne. 'OC' .or.&
+          if (CFG_VARIANTCD .ne. 'OC' .or.&
                &((.not. LORGANON) .and. (IORG(I) .ne.1))) then
              if (ICRI .lt.10.and. CRNMLT(ISPC).eq.1) ICRI = 10
           end if

@@ -6,6 +6,7 @@
 ! module, so the compiler checks its arguments; vbase/siterange.f90 keeps the
 ! legacy external procedure.
 module SITERANGE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: SITERANGE
@@ -262,12 +263,12 @@ contains
     SILOW = 0.
     SIHIGH = 999.
     if (IWHO.ne.1.and.IWHO.ne.2) then
-       if (VARIANTCD.ne.'BM'.or.IWHO.ne.3) return
+       if (CFG_VARIANTCD.ne.'BM'.or.IWHO.ne.3) return
     end if
 
     !  EACH BUILD READS ONLY ITS ORIGINAL NATIVE TABLE EXTENT.
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('CI')
        SILOW = SITELOCI(IS)
        SIHIGH = SITEHICI(IS)

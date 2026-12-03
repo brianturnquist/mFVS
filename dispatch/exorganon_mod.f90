@@ -5,8 +5,7 @@
 ! Per-variant dispatcher for the ORGANON extension's entry points ORIN,
 ! ORGTRIP, ORGTAB and GETORGV (SP08 + MOD14). Callers import the names from
 ! this module, so the compiler checks their arguments. Each call goes to the
-! implementation that the variant's BINDIMPL routine bound when the program or
-! library was loaded (base/blkinit.c runs BLKINIT, which calls it): a variant
+! implementation that the variant table binds at selection: a variant
 ! that links the extension binds its real routines, and one that does not binds
 ! the stubs that reproduce the former stub library. Implementations by suffix:
 ! _ORGANON (OC, OP); _VORGANON (OC, OP); the stubs (AK, BC, BM, CA, CI, CR, CS,
@@ -19,6 +18,11 @@ module EXORGANON_MOD
 
   public :: ORIN, ORIN_BIND, ORGTRIP, ORGTRIP_BIND, ORGTAB, ORGTAB_BIND
   public :: GETORGV, GETORGV_BIND
+
+  public :: ORIN_IFACE
+  public :: ORGTRIP_IFACE
+  public :: ORGTAB_IFACE
+  public :: GETORGV_IFACE
 
   abstract interface
     subroutine ORIN_IFACE(DEBUG,LKECHO,LNOTRE)

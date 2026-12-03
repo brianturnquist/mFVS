@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESPADV (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESPADV_AK (AK); ESPADV_CI (CI); ESPADV_EM (EM); ESPADV_IE
 ! (IE); ESPADV_KT (KT). ESPADV has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
@@ -16,6 +15,9 @@ module ESPADV_MOD
   private
 
   public :: ESPADV, ESPADV_ARGS0_BIND, ESPADV_ARGS1_BIND
+
+  public :: ESPADV_ARGS0_IFACE
+  public :: ESPADV_ARGS1_IFACE
 
   abstract interface
     subroutine ESPADV_ARGS0_IFACE()

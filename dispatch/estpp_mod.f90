@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESTPP (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESTPP_AK (AK); ESTPP_ESTB (CI, EM, IE, KT). ESTPP has
 ! implementations with different argument lists, so its name is a generic
 ! interface with one specific per argument list and no legacy external symbol;
@@ -15,6 +14,9 @@ module ESTPP_MOD
   private
 
   public :: ESTPP, ESTPP_ARGS2_BIND, ESTPP_ARGS5_BIND
+
+  public :: ESTPP_ARGS2_IFACE
+  public :: ESTPP_ARGS5_IFACE
 
   abstract interface
     subroutine ESTPP_ARGS2_IFACE(VAL,TPP)

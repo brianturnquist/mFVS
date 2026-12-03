@@ -8,6 +8,7 @@
 ! to the dispatcher in dispatch/esin_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module ESIN_STRP_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: ESIN_STRP, ESNOAU_STRP, ESKEY_STRP
@@ -214,7 +215,7 @@ contains
 
     !     OPTION NUMBER 2 -- PLANT                                   PLANT
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ARRAY(3) = ARRAY(3) / HAtoACR
        ARRAY(6) = ARRAY(6) * MtoFT
     end if
@@ -250,7 +251,7 @@ contains
     if (KODE.gt.0) goto 10
     ILEN = 3
     if (IS.lt.0)ILEN = ISPGRP(-IS,92)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write(JOSTND,91220) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
             &ARRAY(3) /ACRtoHA,&
             &ARRAY(4),&
@@ -275,7 +276,7 @@ contains
 
     !     OPTION NUMBER 3 -- NATURAL                               NATURAL
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ARRAY(3) = ARRAY(3) / HAtoACR
        ARRAY(6) = ARRAY(6) * MtoFT
     end if
@@ -533,7 +534,7 @@ contains
        call ERRGRO (.true.,4)
        goto 10
     end if
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ARRAY(3) = ARRAY(3) * MtoFT
     end if
 
@@ -546,7 +547,7 @@ contains
     if (KODE.gt.0) goto 10
     ILEN = 3
     if (IS.lt.0)ILEN = ISPGRP(-IS,92)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write(JOSTND,2530) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
             &ARRAY(3) * FTtoM
     else
@@ -650,7 +651,7 @@ contains
     IACTK = 450
     IDT = 1
     if (LNOTBK(1)) IDT = IFIX(ARRAY(1))
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ARRAY(5) = ARRAY(5) * CMtoIN
        ARRAY(6) = ARRAY(6) * CMtoIN
     end if
@@ -715,7 +716,7 @@ contains
     if (.not.LNOTBK(3))ARRAY(3) = 1.
     if (.not.LNOTBK(4))ARRAY(4) = 1.
     if (.not.LNOTBK(5))ARRAY(5) = 0.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (.not.LNOTBK(6))ARRAY(6) = 999. * CMtoIN
     else
        if (.not.LNOTBK(6))ARRAY(6) = 999.
@@ -725,7 +726,7 @@ contains
     if (KODE.gt.0) goto 10
     ILEN = 3
     if (IS.lt.0)ILEN = ISPGRP(-IS,92)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write(JOSTND,3606) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
             &ARRAY(3),&
             &ARRAY(4),&

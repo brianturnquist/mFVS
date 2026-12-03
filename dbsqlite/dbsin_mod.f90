@@ -6,6 +6,7 @@
 ! callers import them from this module, so the compiler checks their
 ! arguments; dbsqlite/dbsin.f90 keeps the legacy external procedures.
 module DBSIN_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSIN, DBSKEY, DBSWW, DBSIN_GETCMD
@@ -204,7 +205,7 @@ contains
 
        !       OUTPUT DATABASE HAS BEEN OPENED. CREATE CASE
 
-       if (.not.LMETRICVAR) call DBSCASE(1)
+       if (.not.CFG_LMETRICVAR) call DBSCASE(1)
     end if
     goto 10
     300 continue

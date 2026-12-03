@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESUCKR (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESUCKR_ESTB (AK, CI, EM, IE, KT); ESUCKR_METRIC (BC, ON);
 ! ESUCKR_STRP (BM, CA, CR, CS, EC, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC,
 ! WS). dispatch/esuckr_ext.f90 keeps the legacy external symbols (ESUCKR) for
@@ -15,6 +14,8 @@ module ESUCKR_MOD
   private
 
   public :: ESUCKR, ESUCKR_BIND
+
+  public :: ESUCKR_IFACE
 
   abstract interface
     subroutine ESUCKR_IFACE()

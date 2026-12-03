@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for MORTS, MORCON (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant's BINDIMPL routine bound when
-! the program or library was loaded (base/blkinit.c runs BLKINIT, which calls
-! it). Implementations: MORTS_AK (AK); MORTS_VBASE (BC, BM, CA, CI, CR, CS,
+! goes to the implementation that the variant table binds at selection. Implementations: MORTS_AK (AK); MORTS_VBASE (BC, BM, CA, CI, CR, CS,
 ! EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/morts_ext.f90 keeps the legacy external symbols (MORTS, MORCON) for
 ! callers outside the model.
@@ -15,6 +13,9 @@ module MORTS_MOD
   private
 
   public :: MORTS, MORTS_BIND, MORCON, MORCON_BIND
+
+  public :: MORTS_IFACE
+  public :: MORCON_IFACE
 
   abstract interface
     subroutine MORTS_IFACE()

@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmcrpt.f90 keeps
 ! the legacy external procedure.
 module DBSFMCRPT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFMCRPT
@@ -111,7 +112,7 @@ contains
 
     !     INSURE MAIN CARBON TABLE EXISTS IN DATBASE
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_Carbon_Metric"//CHAR(0))
     else
@@ -119,7 +120,7 @@ contains
             &"FVS_Carbon"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Carbon_Metric('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -163,7 +164,7 @@ contains
 
     VARD = VAR
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Carbon_Metric(CaseID,',&
             &'StandID,Year,Aboveground_Total_Live,Aboveground_Merch_Live,',&
             &'Belowground_Live,Belowground_Dead,Standing_Dead,',&

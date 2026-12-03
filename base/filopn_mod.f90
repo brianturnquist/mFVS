@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! base/filopn.f90 keeps the legacy external procedures.
 module FILOPN_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FILOPN, FILClose, openIfClosed
@@ -129,7 +130,7 @@ contains
        !  (DEFAULT)) AT THIS POINT BECAUSE KEYWORDS HAVE NOT BEEN READ.
 
        call REVISE (VARACD,REV)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write(*,9002) VARACD,REV
           9002 format(/T20,A2,' FVS METRIC VARIANT -- RV:',A10/)
        else

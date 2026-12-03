@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for GRINIT (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: GRINIT_AK (AK); GRINIT_BC (BC); GRINIT_BM (BM); GRINIT_CA
 ! (CA); GRINIT_CI (CI); GRINIT_CR (CR); GRINIT_EC (EC); GRINIT_EM (EM);
 ! GRINIT_IE (IE); GRINIT_KT (KT); GRINIT_LS (CS, LS, NE); GRINIT_NC (NC);
@@ -18,6 +17,8 @@ module GRINIT_MOD
   private
 
   public :: GRINIT, GRINIT_BIND
+
+  public :: GRINIT_IFACE
 
   abstract interface
     subroutine GRINIT_IFACE()

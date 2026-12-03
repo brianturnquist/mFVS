@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for BRATIO (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: BRATIO_AK (AK); BRATIO_BM (BM); BRATIO_CA (CA, OC);
 ! BRATIO_CI (CI); BRATIO_CR (CR); BRATIO_EC (EC); BRATIO_KT (CS, KT, NE);
 ! BRATIO_LS (LS); BRATIO_NC (NC); BRATIO_ON (ON); BRATIO_PN (OP, PN);
@@ -17,6 +16,8 @@ module BRATIO_MOD
   private
 
   public :: BRATIO, BRATIO_BIND
+
+  public :: BRATIO_IFACE
 
   abstract interface
     function BRATIO_IFACE(IS,D,H)

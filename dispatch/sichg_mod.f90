@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for SICHG (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: SICHG_BM (BM); SICHG_CA (CA, OC); SICHG_EC (EC); SICHG_NC
 ! (NC); SICHG_PN (OP, PN); SICHG_SO (SO); SICHG_WC (WC); SICHG_WS (WS). SICHG
 ! has implementations with different argument lists, so its name is a generic
@@ -18,6 +17,9 @@ module SICHG_MOD
   include 'PRGPRM.f90'
 
   public :: SICHG, SICHG_ARGS3_BIND, SICHG_ARGS4_BIND
+
+  public :: SICHG_ARGS3_IFACE
+  public :: SICHG_ARGS4_IFACE
 
   abstract interface
     subroutine SICHG_ARGS3_IFACE(ISISP,SSITE,SIAGE)

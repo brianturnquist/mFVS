@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; vdbsqlite/dbsfmpfc.f90 keeps
 ! the legacy external procedure.
 module DBSFMPFC_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFMPFC
@@ -54,7 +55,7 @@ contains
        FCOND = "Moderate"
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_PotFire_Cond_Metric"//CHAR(0))
     else
@@ -62,7 +63,7 @@ contains
             &"FVS_PotFire_Cond"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_PotFire_Cond_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -94,7 +95,7 @@ contains
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet.ne.0) then
           iRet = fsql3_errmsg(IinDBref, Msg, MxMsg)
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              print *,"FVS_PotFire_Cond_Metric exec direct error:",&
                   &Msg(:iRet)
           else
@@ -114,7 +115,7 @@ contains
     DMOIST6 = MOIST6
     DMOIST7 = MOIST7
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_PotFire_Cond_Metric ',&
             &'(CaseID,StandID,Fire_Condition,Wind_Speed,Temperature,',&
             &'One_Hr_Moisture,Ten_Hr_Moisture,',&
@@ -136,7 +137,7 @@ contains
 
     if (iRet.ne.0) then
        iRet = fsql3_errmsg(IinDBref, Msg, MxMsg)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           print *,"FVS_PotFire_Cond_Metric prepare error:",Msg(:iRet)
        else
           print *,"FVS_PotFire_Cond prepare error:",Msg(:iRet)
@@ -178,7 +179,7 @@ contains
     iRet = fsql3_step(IoutDBref)
     if (iRet.ne.0) then
        iRet = fsql3_errmsg(IinDBref, Msg, MxMsg)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           print *,"FVS_PotFire_Cond_Metric step error:",Msg(:iRet)
        else
           print *,"FVS_PotFire_Cond step error:",Msg(:iRet)
@@ -188,7 +189,7 @@ contains
     iRet = fsql3_finalize(IoutDBref)
     if (iRet.ne.0) then
        iRet = fsql3_errmsg(IinDBref, Msg, MxMsg)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           print *,"FVS_PotFire_Cond_Metric finalize error:",Msg(:iRet)
        else
           print *,"FVS_PotFire_Cond finalize error:",Msg(:iRet)

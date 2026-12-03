@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for VOLS (SP12). Callers import the names from this
 ! module, so the compiler checks their arguments. Each call goes to the
-! implementation that the variant's BINDIMPL routine bound when the program or
-! library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! implementation that the variant table binds at selection.
 ! Implementations: VOLS_BC (BC); VOLS_IE (AK, BM, CA, CI, CR, CS, EC, EM, IE,
 ! KT, LS, NC, NE, PN, SN, SO, TT, UT, WC, WS); VOLS_ON (ON); VOLS_ORGANON (OC,
 ! OP). dispatch/vols_ext.f90 keeps the legacy external symbols (VOLS) for
@@ -15,6 +14,8 @@ module VOLS_MOD
   private
 
   public :: VOLS, VOLS_BIND
+
+  public :: VOLS_IFACE
 
   abstract interface
     subroutine VOLS_IFACE()

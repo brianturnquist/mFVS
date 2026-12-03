@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; vbase/dgdriv.f90 keeps the legacy
 ! external procedure.
 module DGDRIV_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: DGDRIV
@@ -47,8 +48,7 @@ contains
 
     !  SHARED BY ALL 24 BUILT VARIANTS; ACD IS NOT PART OF THIS FAMILY.
     !  VARACD SELECTS THE ORIGINAL TABLES, SPECIES RULES AND OUTPUT.
-    !  VARIANTCD GUARDS OPTIONAL ORGANON/BC CALLS AT COMPILE TIME SO OTHER
-    !  EXECUTABLES NEED NEITHER THEIR ROUTINES NOR THEIR COMMON-BLOCK STATE.
+    !  CFG_VARIANTCD GUARDS CALLS USED ONLY BY ORGANON OR BC.
     !  SFINTBC RETAINS BC'S INTEGER ARITHMETIC; SFINT REMAINS REAL ELSEWHERE.
 
     ! Common blocks
@@ -255,7 +255,7 @@ contains
 
     !  RECALL THE VARIANCE MULTIPLIER FROM THE PRECEDING CYCLE (PVMLT).
 
-    if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        if (ITRN.eq.0) then
           INDS(4) = 1
           INDS(11) = 1
@@ -288,7 +288,7 @@ contains
     !  OC/OP KEEP THE ORIGINAL ORGANON PREPARATION, EXECUTE CALL,
     !  MORTALITY ARRAYS AND LN(DDS) CONVERSION IN THEIR ORIGINAL ORDER.
 
-    if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+    if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
        if (DEBUG) then
           do I = 1,ITRN
              write(JOSTND,*)' AFTER DGF, I,ISPC,DBH,HT,LN(DDS)= ',&
@@ -644,7 +644,7 @@ contains
        if (DEBUG) write(JOSTND,9002) SIGMA(1:CFG_MAXSP),XDMULT(1:CFG_MAXSP),BKRAT(1:CFG_MAXSP),COR(1:CFG_MAXSP)
     end if
     9002 format(/11(F11.5))
-    if (VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'BC') then
        SFINTBC = IY(ICYC+1)-IY(1)
     else
        SFINT = IY(ICYC+1)-IY(1)
@@ -737,7 +737,7 @@ contains
        !  ATTENUATE THE CORRECTION TERM FOR THE NEXT CYCLE.
 
        if (.not.LDGCAL(ISPC)) go to 15
-       if (VARIANTCD.eq.'BC') then
+       if (CFG_VARIANTCD.eq.'BC') then
           CORMLT = EXP(-0.02773*SFINTBC)
        else
           CORMLT = EXP(-0.02773*SFINT)
@@ -777,7 +777,7 @@ contains
           if (VARACD.eq.'LS') then
              if (DEBUG) write(JOSTND,*)'IN DGDRIVE CALL DGSCOR'
           end if
-          if (VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'OP') then
+          if (CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
              if (LORGANON.and.LORGSP) then
                 OLDRN(I) = 0.
                 FRM = 1.
@@ -808,7 +808,7 @@ contains
           !  GROWTH, IF ANY.
 
           DG(I) = DG(I) * MISDGF(I,ISPC)
-          if (VARIANTCD.eq.'BC') then
+          if (CFG_VARIANTCD.eq.'BC') then
              if (LV2ATV) then
                 call SEIMORT(ISPC,DBH(I),X0)
                 DG(I) = DG(I)*X0
@@ -1011,7 +1011,7 @@ contains
 
     !  INITIALIZE SFINT TO RESTART ATTENUATION FOR THE NEXT PROJECTION.
 
-    if (VARIANTCD.eq.'BC') then
+    if (CFG_VARIANTCD.eq.'BC') then
        SFINTBC = 0.0
     else
        SFINT = 0.0

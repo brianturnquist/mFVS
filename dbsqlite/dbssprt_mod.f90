@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbssprt.f90 keeps
 ! the legacy external procedure.
 module DBSSPRT_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSSPRT
@@ -51,7 +52,7 @@ contains
 
     !     DEFINE TABLENAME
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,'FVS_Regen_Sprouts_Metric'&
             &//CHAR(0))
     else
@@ -61,7 +62,7 @@ contains
     !       REGENERATION FROM STUMP & ROOT SPROUTS
 
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Regen_Sprouts_Metric('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -105,7 +106,7 @@ contains
        end do
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Sprouts_Metric',&
             &' (CaseID,StandID,Year,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,SprtTph,SprtAveHt)',&

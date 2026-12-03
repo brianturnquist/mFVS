@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESINIT, ESEZCR (SP09 + MOD14). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! goes to the implementation that the variant table binds at selection.
 ! Implementations: ESINIT_CI (CI); ESINIT_ESTB (AK, EM, IE, KT); ESINIT_STRP
 ! (BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/esinit_ext.f90 keeps the legacy external symbols (ESINIT, ESEZCR)
@@ -15,6 +14,9 @@ module ESINIT_MOD
   private
 
   public :: ESINIT, ESINIT_BIND, ESEZCR, ESEZCR_BIND
+
+  public :: ESINIT_IFACE
+  public :: ESEZCR_IFACE
 
   abstract interface
     subroutine ESINIT_IFACE()

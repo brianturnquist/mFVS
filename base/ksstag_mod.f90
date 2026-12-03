@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; base/ksstag.f90 keeps the legacy
 ! external procedure.
 module KSSTAG_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: KSSTAG
@@ -59,7 +60,7 @@ contains
 
     !     THE DBH BREAK BETWEEN SEEDLING/SAPLINGS AND POLE-SIZED TREES
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LNOTBK(3)) SSDBH = ARRAY(3) * CMtoIN
        if (LNOTBK(4)) SAWDBH = ARRAY(4) * CMtoIN
     else
@@ -76,7 +77,7 @@ contains
     !     THE MINIMUM TREES/ACRE THAT MUST BE EXCEEDED FOR A STAND
     !     THAT HAS LESS THAN 5% COVER TO BE CLASSIFIED STAND INIT.
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LNOTBK(6)) TPAMIN = ARRAY(6) / HAtoACR
     else
        if (LNOTBK(6)) TPAMIN = ARRAY(6)
@@ -88,7 +89,7 @@ contains
 
     if (LNOTBK(7)) PCTSMX = ARRAY(7)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        if (LKECHO)write (IPRINT,9200) KEYWRD,ARRAY(1),GAPPCT,&
             &SSDBH*INtoCM,SAWDBH*INtoCM,CCMIN,&
             &TPAMIN / ACRtoHA,PCTSMX

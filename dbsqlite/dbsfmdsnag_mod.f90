@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmdsnag.f90
 ! keeps the legacy external procedure.
 module DBSFMDSNAG_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFMDSNAG
@@ -106,7 +107,7 @@ contains
 
     iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_SnagDet_Metric"//CHAR(0))
     else
@@ -114,7 +115,7 @@ contains
             &"FVS_SnagDet"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_SnagDet_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -161,7 +162,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_SnagDet_Metric ',&
             &'(CaseID,StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'DBH_Class,Death_DBH,',&

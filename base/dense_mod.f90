@@ -6,6 +6,7 @@
 ! so the compiler checks its arguments; base/dense.f90 keeps the legacy
 ! external procedure.
 module DENSE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DENSE
@@ -143,7 +144,7 @@ contains
        BAAA(IP) = 0.0
        PCCF(IP) = 0.0
        PTPA(IP) = 0.0
-       if (.not. LMETRICVAR) then
+       if (.not. CFG_LMETRICVAR) then
           PTPAA(IP) = 0.0
           PRDA(IP) = 0.0
        end if
@@ -190,7 +191,7 @@ contains
           TPROB = TPROB+P
           D = DBH(I)
           if (LBKDEN.and.LREDO)  D = WK3(I)
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              if ((D.ge.DBHSDI).and.LZEIDE)SUMDR0 = SUMDR0+P*(D)**1.605 ! ADD ZEIDE SUMS IF DIA. >=DBHSDI
           else
              if (D.ge.DBHSDI)SUMDR0 = SUMDR0+P*(D)**1.605 ! ADD ZEIDE SUMS IF DIA. >=DBHSDI
@@ -224,7 +225,7 @@ contains
           if (D.lt.REGNBK) go to 10
           BAAA(IP) = BAAA(IP)+BATREE*PI/GROSPC
           OVER(ISPC,IP) = OVER(ISPC,IP)+BATREE*PI/GROSPC
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              PTPAA(IP) = PTPAA(IP)+P*PI/GROSPC
              if (XMAXPT(IP) .gt. 0.0) then
                 PRDA(IP) = PRDA(IP)+(P*(D/10.)**1.605*PI/GROSPC)/XMAXPT(IP)
@@ -265,7 +266,7 @@ contains
     RMSQD = 0.
     if (ITRN.gt.0.and.TPROB.gt.0.0) then
        RMSQD = SQRT (TSUMD2 / TPROB)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (LZEIDE)DR016 = (SUMDR0/TPROB)**(1./1.605)
        else
           DR016 = (SUMDR0/TPROB)**(1./1.605)
@@ -306,20 +307,20 @@ contains
     AVH = 0.
     if (ITRN.le.0) goto 70
     SSUMN = 0.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        TARG = 100.0/HAtoACR ! METRIC VERSION = 40.47/AC
     end if
     do I = 1,ITRN
        II = IND(I)
        P = PROB(II)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (SSUMN+P.gt.TARG) P = TARG-SSUMN
        else
           if (SSUMN+P.gt.40.0) P = 40.0-SSUMN
        end if
        SSUMN = SSUMN+P
        AVH = AVH+HT(II)*P
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (SSUMN.ge.TARG) go to 65
        else
           if (SSUMN.ge.40.0) go to 65

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESNSPE (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESNSPE_AK (AK); ESNSPE_ESTB (CI, EM, IE, KT). ESNSPE has
 ! implementations with different argument lists, so its name is a generic
 ! interface with one specific per argument list and no legacy external symbol;
@@ -15,6 +14,9 @@ module ESNSPE_MOD
   private
 
   public :: ESNSPE, ESNSPE_ARGS5_BIND, ESNSPE_ARGS5_AK_BIND
+
+  public :: ESNSPE_ARGS5_IFACE
+  public :: ESNSPE_ARGS5_AK_IFACE
 
   abstract interface
     subroutine ESNSPE_ARGS5_IFACE(PSPE,TPPLN,ISER,ITPP,TPP)

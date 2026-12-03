@@ -6,6 +6,7 @@
 ! Internal callers import them from this module, so the compiler checks their
 ! arguments; base/sstage.f90 keeps the legacy external procedures.
 module SSTAGE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   private
   public :: SSTAGE, FMSSTAGE, SSTGHP, SSTGHTPA, UPDATECCCOEF
 
@@ -698,7 +699,7 @@ contains
     OSTRST(33,J) = FLOAT(ISTRCL) ! structure class
 
     DBSKODE = 1
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        call DBSSTRCLASS(IY(ICYCLE), NPLT, ICD,&
             &DBHS1*INtoCM,&
             &INT(IHTS1*FTtoM),&
@@ -749,7 +750,7 @@ contains
 
     if (IRREF.gt.0 .and. .not. LSUPRT .and. NTREES .gt. 0) then
        call GETLUN(IOUT)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           write (IOUT,90) IRREF,IY(ICYCLE),ICD,&
                &DBHS1*INtoCM,&
                &INT(IHTS1*FTtoM),&

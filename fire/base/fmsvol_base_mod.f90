@@ -8,6 +8,7 @@
 ! to the dispatcher in dispatch/fmsvol_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module FMSVOL_BASE_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_VARIANTCD
   implicit none
   private
   public :: FMSVOL_BASE, FMSVL2_BASE
@@ -146,7 +147,7 @@ contains
     BTKFLG = .false.
 
     if (METHC(ISPC).eq.6.or. METHC(ISPC).eq.10) then
-       if (VARIANTCD.eq.'ON') then
+       if (CFG_VARIANTCD.eq.'ON') then
           call ONNATCRS
        else
           call NATCRS (TCF,MCF,SCF,BBFV,ISPC,D,H,LTKIL,&
@@ -164,7 +165,7 @@ contains
     !     ON's volume routines return only total and merchantable cubic volume.
     !     OCFVOL uses a small positive placeholder below the merchantable DBH;
     !     it is not a merchantable bole to integrate with the Behre taper.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        SCF = 0.0
        if (D.lt.DBHMIN(ISPC)) MCF = 0.0
     end if

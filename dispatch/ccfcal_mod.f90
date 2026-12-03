@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for CCFCAL (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: CCFCAL_AK (AK); CCFCAL_BC (BC); CCFCAL_BM (BM); CCFCAL_CA
 ! (CA, OC); CCFCAL_CI (CI); CCFCAL_CR (CR); CCFCAL_EC (EC); CCFCAL_EM (EM);
 ! CCFCAL_IE (IE); CCFCAL_KT (KT); CCFCAL_LS (CS, LS, NE, ON, SN); CCFCAL_NC
@@ -17,6 +16,8 @@ module CCFCAL_MOD
   private
 
   public :: CCFCAL, CCFCAL_BIND
+
+  public :: CCFCAL_IFACE
 
   abstract interface
     subroutine CCFCAL_IFACE(ISPC,D,H,JCR,P,LTHIN,CCFT,CRWDTH,MODE)

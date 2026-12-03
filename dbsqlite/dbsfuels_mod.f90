@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfuels.f90 keeps
 ! the legacy external procedure.
 module DBSFUELS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSFUELS
@@ -66,7 +67,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_Fuels_Metric"//CHAR(0))
     else
@@ -74,7 +75,7 @@ contains
             &"FVS_Fuels"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Fuels_Metric('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -147,7 +148,7 @@ contains
     FOLIAGEB = FOLIAGE
     STANDLT3B = STANDLT3
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Fuels_Metric (CaseID,',&
             &'StandID,Year,Surface_Litter,Surface_Duff,Surface_lt76,',&
             &'Surface_ge76,Surface_76to152,Surface_152to305,Surface_ge305,',&

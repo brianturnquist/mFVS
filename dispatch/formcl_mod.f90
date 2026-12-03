@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FORMCL (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FORMCL_BASE (AK, CI, CR, CS, EM, KT, LS, NE, ON, SN, TT,
 ! UT, WS); FORMCL_FVS_BM (BM); FORMCL_FVS_CA (CA, OC); FORMCL_FVS_EC (EC);
 ! FORMCL_FVS_PN (OP, PN); FORMCL_FVS_SO (SO); FORMCL_FVS_WC (WC); FORMCL_IE
@@ -16,6 +15,8 @@ module FORMCL_MOD
   private
 
   public :: FORMCL, FORMCL_BIND
+
+  public :: FORMCL_IFACE
 
   abstract interface
     subroutine FORMCL_IFACE(ISPC,IFOR,D,FC)

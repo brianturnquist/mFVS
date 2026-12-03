@@ -2,6 +2,7 @@
 !   Handle SQLite stand sampling-design fields    !
 !=================================================!
 module DBSSTANDDESIGN_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSSTANDDESIGN_READ,DBSSTANDDESIGN
@@ -22,7 +23,7 @@ contains
     ! Presence is determined in input units, before converting even a NULL
     ! sentinel. The reader retains SQL traversal and the overlaid data array.
     if (VALUE .ne. NullReal) IPRESENT = 1
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
       select case (IFIELD)
       case (10)
         if (VALUE .lt.0.0) then
@@ -53,7 +54,7 @@ contains
     if (Basal_LI.ne.NullInt) then
       BAF = VALUES(1)
       ! Preserve the original positive-BAF metric echo error (bug 32).
-      if (LMETRICVAR) then
+      if (CFG_LMETRICVAR) then
         if (LKECHO)write(JOSTND,'(T12,''BASAL_AREA_FACTOR: '',T34,F6.1)') BAF / ACRtoHA
       else
         if (LKECHO)write(JOSTND,'(T12,''BASAL_AREA_FACTOR: '',T34,F6.1)') BAF
@@ -61,7 +62,7 @@ contains
     end if
     if (PlotArea_LI.ne.NullInt) then
       FPA = VALUES(2)
-      if (LMETRICVAR) then
+      if (CFG_LMETRICVAR) then
         if (LKECHO)write(JOSTND,'(T12,''INV_PLOT_SIZE: '',T34,F6.0)') FPA / ACRtoHA
       else
         if (LKECHO)write(JOSTND,'(T12,''INV_PLOT_SIZE: '',T34,F6.0)') FPA
@@ -69,7 +70,7 @@ contains
     end if
     if (BPDBH_LI.ne.NullInt) then
       BRK = VALUES(3)
-      if (LMETRICVAR) then
+      if (CFG_LMETRICVAR) then
         if (LKECHO)write(JOSTND,'(T12,''BRK_DBH: '',T34,F6.1)') BRK * INtoCM
       else
         if (LKECHO)write(JOSTND,'(T12,''BRK_DBH: '',T34,F6.1)') BRK

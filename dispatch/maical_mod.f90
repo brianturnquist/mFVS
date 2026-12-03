@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for MAICAL (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: MAICAL_AK (AK); MAICAL_BM (BM, TT); MAICAL_CR (CR);
 ! MAICAL_EM (EM); MAICAL_IE (IE); MAICAL_KT (CA, CI, CS, EC, KT, LS, NC, NE,
 ! OC, ON, OP, PN, SN, WC, WS); MAICAL_SO (SO); MAICAL_UT (UT).
@@ -16,6 +15,8 @@ module MAICAL_MOD
   private
 
   public :: MAICAL, MAICAL_BIND
+
+  public :: MAICAL_IFACE
 
   abstract interface
     subroutine MAICAL_IFACE()

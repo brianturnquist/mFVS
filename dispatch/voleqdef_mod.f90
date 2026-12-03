@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for VOLEQDEF (SP12). FVS's callers (SITSET and
 ! INVVOLEQNUM) import VOLEQDEF from this module, so the compiler checks their
-! arguments. Each call goes to the implementation that the variant's BINDIMPL
-! routine bound when the program or library was loaded (base/blkinit.c runs
-! BLKINIT, which calls it). Implementations: VOLEQDEF_BC (BC), BC's copy of an
+! arguments. Each call goes to the implementation that the variant table binds at selection. Implementations: VOLEQDEF_BC (BC), BC's copy of an
 ! older NVEL voleqdef.f90; VOLEQDEF_NVEL (the other 23 variants), which calls
 ! NVEL's VOLEQDEF. The external name VOLEQDEF belongs to NVEL
 ! (volume/NVEL/voleqdef.f90), whose own routines call it directly, so this
@@ -16,6 +14,8 @@ module VOLEQDEF_MOD
   private
 
   public :: VOLEQDEF, VOLEQDEF_BIND
+
+  public :: VOLEQDEF_IFACE
 
   abstract interface
     subroutine VOLEQDEF_IFACE(VAR,REGN,FORST,DIST,SPEC,PROD,VOLEQ,ERRFLAG)

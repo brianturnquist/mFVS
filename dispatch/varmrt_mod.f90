@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for VARMRT (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: VARMRT_CA (CA, OC); VARMRT_CR (CR); VARMRT_EC (EC);
 ! VARMRT_ON (ON); VARMRT_SN (SN); VARMRT_VBASE (CS, LS, NE); VARMRT_WS (WS).
 ! VARMRT has implementations with different argument lists, so its name is a
@@ -16,6 +15,9 @@ module VARMRT_MOD
   private
 
   public :: VARMRT, VARMRT_ARGS3_BIND, VARMRT_ARGS4_BIND
+
+  public :: VARMRT_ARGS3_IFACE
+  public :: VARMRT_ARGS4_IFACE
 
   abstract interface
     subroutine VARMRT_ARGS3_IFACE(TOKILL,DEBUG,SUMKIL)

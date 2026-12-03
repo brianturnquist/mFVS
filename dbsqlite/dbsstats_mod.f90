@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsstats.f90 keeps
 ! the legacy external procedure.
 module DBSSTATS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSSTATS
@@ -62,7 +63,7 @@ contains
 
     !     DEFINE TABLENAME
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet1 = fsql3_tableexists(IoutDBref,&
             &'FVS_Stats_Species_Metric'//CHAR(0))
     else
@@ -72,7 +73,7 @@ contains
     !       GENERAL SPECIES SUMMARY FOR THE CRUISE (PER ACRE OR HECTARE)
 
     if (iRet1.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Stats_Species_Metric('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -107,7 +108,7 @@ contains
        end if
     end if
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Stats_Species_Metric',&
             &' (CaseID,StandID,Year,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
@@ -146,7 +147,7 @@ contains
     CFVOL1 = CFVOL
     TPA1 = TPA
     BAREA1 = BAREA
-    if (.not.LMETRICVAR) then
+    if (.not.CFG_LMETRICVAR) then
        CARBON = AGCARB
        BIOMASS = AGBIO
     end if
@@ -162,7 +163,7 @@ contains
     ColNumber = ColNumber+1
     iRet1 = fsql3_bind_text(IoutDBref,ColNumber,CSP3,&
          &LEN_TRIM(CSP3))
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        ColNumber = ColNumber+1
        iRet1 = fsql3_bind_double(IoutDBref,ColNumber,BFVOL1)
        ColNumber = ColNumber+1

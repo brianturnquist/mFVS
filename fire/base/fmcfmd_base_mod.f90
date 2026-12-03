@@ -7,6 +7,7 @@
 ! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCFMD_BASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMCFMD_BASE
@@ -220,7 +221,7 @@ contains
           case (28,24,25)
              ! OP POOLS SPECIES 24 WITH WO/GC. PN LEAVES IT IN DFCT.
              ! KEEP THE ORIGINAL ADDITION ORDER FOR EACH VARIANT.
-             if (VARIANTCD .eq. 'OP') then
+             if (CFG_VARIANTCD .eq. 'OP') then
                 CTBA(WOCT) = FMTBA(28) + FMTBA(24) + FMTBA(25)
              else if (I .eq. 24) then
                 CTBA(DFCT) = CTBA(DFCT) + FMTBA(I)

@@ -1,53 +1,64 @@
 !==================================================!
-!   base : varcfg_mod (runtime variant configuration)   !
+!   base : varcfg_mod (runtime variant configuration)
 !==================================================!
-! BASE $Id$
-
-!     RUNTIME COPIES OF THE PRGPRM VARIANT CONSTANTS (SP04).
-!
-!     CFG_VARIANTCD AND CFG_LMETRICVAR HOLD THE PROGRAM'S COMPILE-TIME
-!     VARIANTCD AND LMETRICVAR. THEY ARE INITIALIZED WHEN THE PROGRAM IS
-!     LOADED, SO THEY ARE SET BEFORE ANY ROUTINE READS THEM, INCLUDING
-!     GRINIT, FILOPN AND THE FVS ENTRY POINTS. A ROUTINE THAT NEEDED A
-!     VARIANT VALUE IN A CONSTANT CONTEXT (A PARAMETER STATEMENT, A CASE
-!     SELECTOR OR A DATA-DRIVEN BANK OFFSET) READS THESE INSTEAD.
-!
-!     VARACD IN COMMON CONTRL IS UNCHANGED; IT IS ONLY SET ONCE GRINIT HAS
-!     RUN. NO VALUE HERE IS CHANGED AFTER LOADING. THE ACTIVE SPECIES,
-!     TREE-RECORD AND PLOT LIMITS (SP05, SP06) ARE KEPT HERE TOO.
-!
-!     PRGPRM IS INCLUDED BELOW, SO THIS MODULE IS COMPILED IN EACH VARIANT'S
-!     BUILD DIRECTORY, ALONGSIDE THE VARIANT'S OTHER PRGPRM CONSUMERS.
-
+!     THESE VALUES ARE SET ONCE, BEFORE BINDING AND INITIALIZING THE
+!     SELECTED DEFAULT. THE PRGPRM DIMENSIONS ARE STORAGE CAPACITIES.
 module VARCFG_MOD
   implicit none
   private
 
   include 'PRGPRM.f90'
 
-  character(len=2), public :: CFG_VARIANTCD = VARIANTCD
-  logical,          public :: CFG_LMETRICVAR = LMETRICVAR
+  integer, parameter, public :: FVS_NO_VARIANT = 5
+  integer, parameter, public :: FVS_UNKNOWN_VARIANT = 6
+  integer, parameter, public :: FVS_VARIANT_CONFLICT = 7
+  character(len=2), public, protected :: CFG_VARIANTCD = '  '
+  logical, public, protected :: CFG_LMETRICVAR = .false.
+  integer, public, protected :: CFG_MAXSP = 0
+  integer, public, protected :: CFG_MAXTRE = 0, CFG_MAXTP1 = 0, CFG_MAXPLT = 0
+  integer, public, protected :: CFG_NSPSPE = 0, CFG_MXFRCDS = 0
 
-  !  CFG_MAXSP IS THE ACTIVE SPECIES COUNT (SP05): THE EXTENT OF EVERY
-  !  SPECIES LOOP, CHECK, RESTART TRANSFER AND API RESULT. MAXSP IS ONLY
-  !  THE STORAGE SIZE. IT DEFAULTS TO THE VARIANT'S MAXSP_NATIVE.
-  integer,          public, protected :: CFG_MAXSP = MAXSP_NATIVE
+  public :: NORMALIZE_VARIANT, VARIANT_SELECTED, SET_VARIANT_CONFIG
 
-  !  CFG_MAXTRE IS THE ACTIVE TREE-RECORD LIMIT AND CFG_MAXPLT THE ACTIVE
-  !  PLOT LIMIT (SP06); MAXTRE AND MAXPLT ARE ONLY THE STORAGE SIZES.
-  !  LIVE RECORDS OCCUPY 1..ITRN AND INPUT DEAD RECORDS IREC2..CFG_MAXTRE,
-  !  SO THE DEAD-RECORD REGION, THE "NO DEAD RECORDS" VALUE OF IREC2
-  !  (CFG_MAXTP1), COMPRESSION AND TRIPLING THRESHOLDS, ESTABLISHMENT
-  !  ROOM, RESTART TRANSFERS AND THE API LIMITS ALL USE THESE. THEY
-  !  DEFAULT TO THE VARIANT'S MAXTRE_NATIVE AND MAXPLT_NATIVE.
-  !  CFG_MAXTP1 IS ALWAYS CFG_MAXTRE+1; ANYTHING THAT LATER SETS
-  !  CFG_MAXTRE MUST SET IT TOO.
-  integer,          public, protected :: CFG_MAXTRE = MAXTRE_NATIVE
-  integer,          public, protected :: CFG_MAXTP1 = MAXTRE_NATIVE+1
-  integer,          public, protected :: CFG_MAXPLT = MAXPLT_NATIVE
+contains
 
-  !  ESTABLISHMENT USES ONLY THE ACTIVE PREFIX OF EACH SHARED TABLE.
-  integer,          public, protected :: CFG_NSPSPE = NSPSPE_NATIVE
-  integer,          public, protected :: CFG_MXFRCDS = MXFRCDS_NATIVE
+  pure function NORMALIZE_VARIANT(TEXT) result(CODE)
+    character(len=*), intent(in) :: TEXT
+    character(len=2) :: CODE
+    integer :: I, LETTER
+
+    CODE = '  '
+    if (len_trim(TEXT) /= len(CODE)) return
+    do I = 1,len(CODE)
+       LETTER = iachar(TEXT(I:I))
+       if (LETTER >= iachar('a') .and. LETTER <= iachar('z')) LETTER = LETTER - iachar('a') + iachar('A')
+       CODE(I:I) = achar(LETTER)
+    end do
+  end function NORMALIZE_VARIANT
+
+  pure logical function VARIANT_SELECTED()
+    VARIANT_SELECTED = CFG_VARIANTCD /= '  '
+  end function VARIANT_SELECTED
+
+  subroutine SET_VARIANT_CONFIG(CODE,METRIC,SPECIES,TREES,PLOTS,SPROUTING,FORESTS)
+    character(len=2), intent(in) :: CODE
+    logical, intent(in) :: METRIC
+    integer, intent(in) :: SPECIES,TREES,PLOTS,SPROUTING,FORESTS
+
+    include 'CONTRL.f90'
+
+    CFG_VARIANTCD = CODE
+    CFG_LMETRICVAR = METRIC
+    CFG_MAXSP = SPECIES
+    CFG_MAXTRE = TREES
+    CFG_MAXTP1 = TREES+1
+    CFG_MAXPLT = PLOTS
+    CFG_NSPSPE = SPROUTING
+    CFG_MXFRCDS = FORESTS
+
+    ! Keep the existing CONCHR layout and the name used in model reports.
+    ! The selected configuration is the sole writer of its identity.
+    VARACD = CFG_VARIANTCD
+  end subroutine SET_VARIANT_CONFIG
 
 end module VARCFG_MOD

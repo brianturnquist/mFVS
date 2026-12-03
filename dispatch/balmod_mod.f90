@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for BALMOD (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: BALMOD_CS (CS); BALMOD_LS (LS); BALMOD_NE (NE); BALMOD_ON
 ! (ON). BALMOD has implementations with different argument lists, so its name
 ! is a generic interface with one specific per argument list and no legacy
@@ -16,6 +15,9 @@ module BALMOD_MOD
   private
 
   public :: BALMOD, BALMOD_ARGS3_BIND, BALMOD_ARGS6_BIND
+
+  public :: BALMOD_ARGS3_IFACE
+  public :: BALMOD_ARGS6_IFACE
 
   abstract interface
     subroutine BALMOD_ARGS3_IFACE(ISPC,D,GMOD)

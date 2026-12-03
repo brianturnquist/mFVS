@@ -2,6 +2,7 @@
 !   fire/vbase : fmpotcond_mod   !
 !================================!
 module FMPOTCOND_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: FMPOTCOND
@@ -33,7 +34,7 @@ contains
           if (IDPM .eq.2) M = 3
           call FMMOIS(M, MOIS)
           IPRES = IDPM
-          if (LMETRICVAR) IPRES = IDPL
+          if (CFG_LMETRICVAR) IPRES = IDPL
           if (PRESVL(IPRES,1) .eq.1) then
              MOIS(1,1) = PRESVL(IDPM,2)
              MOIS(1,2) = PRESVL(IDPM,3)
@@ -43,7 +44,7 @@ contains
              MOIS(2,1) = PRESVL(IDPM,7)
              MOIS(2,2) = PRESVL(IDPM,8)
           end if
-          if (LMETRICVAR) then
+          if (CFG_LMETRICVAR) then
              call DBSFMPFC(NPLT,PREWND(IDPM)*MItoKM,&
                   &INT(POTEMP(IDPM)*FtoC1+FtoC2),&
                   &(100.0*MOIS(1,1)),(100.0*MOIS(1,2)),(100.0*MOIS(1,3)),&

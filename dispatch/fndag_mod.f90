@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FNDAG (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: FNDAG_CR (CR); FNDAG_UT (TT, UT). FNDAG has implementations
 ! with different argument lists, so its name is a generic interface with one
 ! specific per argument list and no legacy external symbol; each variant binds
@@ -15,6 +14,9 @@ module FNDAG_MOD
   private
 
   public :: FNDAG, FNDAG_ARGS5_BIND, FNDAG_ARGS7_BIND
+
+  public :: FNDAG_ARGS5_IFACE
+  public :: FNDAG_ARGS7_IFACE
 
   abstract interface
     subroutine FNDAG_ARGS5_IFACE(TAGE,SITE,RHT,BAUTBA,DEBUG)

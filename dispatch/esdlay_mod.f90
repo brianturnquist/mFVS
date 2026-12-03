@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESDLAY (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESDLAY_AK (AK); ESDLAY_EM (EM); ESDLAY_VBASE (CI, IE, KT).
 ! dispatch/esdlay_ext.f90 keeps the legacy external symbols (ESDLAY) for
 ! callers outside the model.
@@ -14,6 +13,8 @@ module ESDLAY_MOD
   private
 
   public :: ESDLAY, ESDLAY_BIND
+
+  public :: ESDLAY_IFACE
 
   abstract interface
     subroutine ESDLAY_IFACE(ISPE,IAS,DRAW,DELAY)

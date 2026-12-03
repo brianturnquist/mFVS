@@ -7,8 +7,7 @@
 ! MISINT, MISKEY, MISMRT, MISPRT, MISPUT, MISPUTZ, MISRAN, MISTOE, MSCHGET,
 ! MSCHPUT, MSPPGT and MSPPPT (SP08 + MOD14). Callers import the names from this
 ! module, so the compiler checks their arguments. Each call goes to the
-! implementation that the variant's BINDIMPL routine bound when the program or
-! library was loaded (base/blkinit.c runs BLKINIT, which calls it): a variant
+! implementation that the variant table binds at selection: a variant
 ! that links the extension binds its real routines, and one that does not binds
 ! the stubs that reproduce the former stub library. Implementations by suffix:
 ! _BC (BC); _MISTOE (AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN,
@@ -31,6 +30,29 @@ module EXMIST_MOD
   public :: MISPUTZ_BIND, MISRAN, MISRAN_BIND, MISTOE, MISTOE_BIND, MSCHGET
   public :: MSCHGET_BIND, MSCHPUT, MSCHPUT_BIND, MSPPGT, MSPPGT_BIND, MSPPPT
   public :: MSPPPT_BIND
+
+  public :: MISACT_IFACE
+  public :: MISCNT_IFACE
+  public :: MISCPF_IFACE
+  public :: MISDAM_IFACE
+  public :: MISDGF_IFACE
+  public :: MISGET_IFACE
+  public :: MISHGF_IFACE
+  public :: MISIN_IFACE
+  public :: MISIN0_IFACE
+  public :: MISINF_IFACE
+  public :: MISINT_IFACE
+  public :: MISKEY_IFACE
+  public :: MISMRT_IFACE
+  public :: MISPRT_IFACE
+  public :: MISPUT_IFACE
+  public :: MISPUTZ_IFACE
+  public :: MISRAN_IFACE
+  public :: MISTOE_IFACE
+  public :: MSCHGET_IFACE
+  public :: MSCHPUT_IFACE
+  public :: MSPPGT_IFACE
+  public :: MSPPPT_IFACE
 
   abstract interface
     subroutine MISACT_IFACE(LACTV)

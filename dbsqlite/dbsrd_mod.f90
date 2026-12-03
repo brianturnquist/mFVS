@@ -6,6 +6,7 @@
 ! them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbsrd.f90 keeps the legacy external procedures.
 module DBSRD_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSRD1, DBSRD2, DBSRD3
@@ -81,7 +82,7 @@ contains
     !     CALL DBSCASE TO MAKE SURE WE HAVE AN UP TO DATE CASEID
 
     call DBSCASE(1)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_RD_Sum_Metric"//CHAR(0))
     else
@@ -89,7 +90,7 @@ contains
             &"FVS_RD_Sum"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_RD_Sum_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -161,7 +162,7 @@ contains
 
     !     DEFINE DATABASE INSERT STATEMENT
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*) 'INSERT INTO FVS_RD_Sum_Metric',&
             &' (CaseID,StandID,Year,Age,RD_Type,Num_Centers,RD_Area,',&
             &'Spread_M_per_Year,Stumps_per_Ha,Stumps_BA,',&
@@ -310,7 +311,7 @@ contains
     !     CALL DBSCASE TO MAKE SURE WE HAVE AN UP TO DATE CASEID
 
     call DBSCASE(1)
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_RD_Det_Metric"//CHAR(0))
     else
@@ -318,7 +319,7 @@ contains
             &"FVS_RD_Det"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_RD_Det_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -403,7 +404,7 @@ contains
 
     !     DEFINE DATABASE INSERT STATEMENT
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*) 'INSERT INTO FVS_RD_Det_Metric',&
             &' (CaseID,StandID,Year,RD_Type,RD_Area,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
@@ -566,7 +567,7 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
             &"FVS_RD_Beetle_Metric"//CHAR(0))
     else
@@ -574,7 +575,7 @@ contains
             &"FVS_RD_Beetle"//CHAR(0))
     end if
     if (iRet.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_RD_Beetle_Metric ('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -683,7 +684,7 @@ contains
 
     !     DEFINE DATABASE INSERT STATEMENT
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*) 'INSERT INTO FVS_RD_Beetle_Metric',&
             &' (CaseID,StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'In_Inf_0_127_DBH,In_Inf_127_254_DBH,In_Inf_254_381_DBH,',&

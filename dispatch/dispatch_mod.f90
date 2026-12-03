@@ -3,7 +3,7 @@
 !============================================!
 ! DISPATCH $Id$
 ! Shared support for the per-variant dispatchers in dispatch/. A dispatcher
-! calls the implementation its variant bound at load time; DISPATCH_UNBOUND
+! calls the implementation bound at variant selection; DISPATCH_UNBOUND
 ! stops the run if a dispatched routine is called before any implementation is
 ! bound, which would otherwise be a call through a null procedure pointer.
 module DISPATCH_MOD

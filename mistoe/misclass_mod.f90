@@ -2,6 +2,7 @@
 !   mistoe : misclass_mod   !
 !===========================!
 module MISCLASS_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: MISCLASS
@@ -28,7 +29,7 @@ contains
     ! report gates and BC spatial writers. Accumulate in the original order.
     ! Keep the legacy five-centimetre remainder formula (bug 27).
     ! Correcting these bins would change model reports, not just structure.
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        IVAL = IFIX(DBH(ITREE)*INtoCM)
        IDBH = IVAL / 5 + MOD(IVAL,5)
     else

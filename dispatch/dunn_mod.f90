@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for DUNN, GETDUNN (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant's BINDIMPL routine bound when
-! the program or library was loaded (base/blkinit.c runs BLKINIT, which calls
-! it). Implementations: DUNN_IE (AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS,
+! goes to the implementation that the variant table binds at selection. Implementations: DUNN_IE (AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS,
 ! NE, OP, PN, SN, TT, UT, WC); DUNN_ON (ON); DUNN_SO (SO); DUNN_VBASE (CA, NC,
 ! OC); DUNN_WS (WS). dispatch/dunn_ext.f90 keeps the legacy external symbols
 ! (DUNN, GETDUNN) for callers outside the model.
@@ -15,6 +13,9 @@ module DUNN_MOD
   private
 
   public :: DUNN, DUNN_BIND, GETDUNN, GETDUNN_BIND
+
+  public :: DUNN_IFACE
+  public :: GETDUNN_IFACE
 
   abstract interface
     subroutine DUNN_IFACE(SS)

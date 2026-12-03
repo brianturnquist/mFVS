@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for CFTOPK (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: CFTOPK_IE (AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, LS, NC,
 ! NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS); CFTOPK_KT (KT).
 ! dispatch/cftopk_ext.f90 keeps the legacy external symbols (CFTOPK) for
@@ -15,6 +14,8 @@ module CFTOPK_MOD
   private
 
   public :: CFTOPK, CFTOPK_BIND
+
+  public :: CFTOPK_IFACE
 
   abstract interface
     subroutine CFTOPK_IFACE(ISPC,D,H,TCF,MCF,SCF,VMAX,LCONE,BARK,ITHT)

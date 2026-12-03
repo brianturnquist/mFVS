@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for PVREF4 (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: PVREF4_CI (CI); PVREF4_UT (TT, UT). PVREF4 has
 ! implementations with different argument lists, so its name is a generic
 ! interface with one specific per argument list and no legacy external symbol;
@@ -15,6 +14,9 @@ module PVREF4_MOD
   private
 
   public :: PVREF4, PVREF4_ARGS3_BIND, PVREF4_ARGS4_BIND
+
+  public :: PVREF4_ARGS3_IFACE
+  public :: PVREF4_ARGS4_IFACE
 
   abstract interface
     subroutine PVREF4_ARGS3_IFACE(KARD2,LPVCOD,LPVREF)

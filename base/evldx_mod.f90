@@ -6,6 +6,7 @@
 ! so the compiler checks their arguments; base/evldx.f90 keeps the legacy
 ! external procedure.
 module EVLDX_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: EVLDX
@@ -124,22 +125,22 @@ contains
        goto (1001,11,12,13,14,15,16,17,18,19,1001),(J+1)
        11 continue
        XLDREG(1) = TSTV1(I)
-       if (LMETRICVAR .and. I.ge.1 .and. I.le.40) IUNIT = IUTST1(I)
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.40) IUNIT = IUTST1(I)
        goto 900
        12 continue
        if (IPHASE.lt.2) goto 1001
        XLDREG(1) = TSTV2(I)
-       if (LMETRICVAR .and. I.ge.1 .and. I.le.25) IUNIT = IUTST2(I)
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.25) IUNIT = IUTST2(I)
        goto 900
        13 continue
        if (ICYC.lt.2) goto 1001
        XLDREG(1) = TSTV3(I)
-       if (LMETRICVAR .and. I.ge.1 .and. I.le.20) IUNIT = IUTST3(I)
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.20) IUNIT = IUTST3(I)
        goto 900
        14 continue
        if (.not.LTSTV4(I)) goto 1001
        XLDREG(1) = TSTV4(I)
-       if (LMETRICVAR .and. I.ge.1 .and. I.le.25) IUNIT = IUTST4(I)
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.25) IUNIT = IUTST4(I)
        goto 900
        15 continue ! OPCODE 501 to 599
        if (.not.LTSTV5(I)) goto 1001
@@ -256,7 +257,7 @@ contains
        if (JARGS.ge.5) XHDBH = XLDREG(5)
        if (JARGS.ge.6) XLHT = XLDREG(6)
        if (JARGS.ge.7) XHHT = XLDREG(7)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (JARGS.ge.4) XLDBH = XLDBH * CMtoIN
           if (JARGS.ge.5) XHDBH = XHDBH * CMtoIN
           if (JARGS.ge.6) XLHT = XLHT * MtoFT
@@ -412,7 +413,7 @@ contains
                 119 continue
                 if (DEAD.ne.0.) then
                    XLDREG(1) = XLDREG(1)+(TPA*PMRCFV(I))
-                else if (LMETRICVAR) then
+                else if (CFG_LMETRICVAR) then
 
                    !              THE BC AND ON VOLS ROUTINES STORE THIS VOLUME IN WK1
 
@@ -485,7 +486,7 @@ contains
           else if ((L.ge.1 .and. L.le.4) .or. L.eq.9) then
              XLDREG(1) = XLDREG(1)/GROSPC
           end if
-          if (LMETRICVAR) IUNIT = IUSPMC(L)
+          if (CFG_LMETRICVAR) IUNIT = IUSPMC(L)
        end if
        goto 900
     end if
@@ -550,7 +551,7 @@ contains
        if (I.le.0 .or. I.gt.NDBHDA) goto 1002
        if (I.ge.7 .and. IPHASE.eq.1) goto 1001
        if (J.le.0 .or. J.gt. 7) goto 1002
-       if (LMETRICVAR) IUNIT = 5
+       if (CFG_LMETRICVAR) IUNIT = 5
        goto (201,202,203,204,205,206,207,208,209,210,211,212,213),I
        201 continue
        XLDREG(1) = OACC(J)
@@ -605,7 +606,7 @@ contains
        if (J.le.0 .or. J.gt.NSUMCL) goto 1002
        if (I.gt.ICYC+1) goto 1001
        XLDREG(1) = IOSUM(J,I)
-       if (LMETRICVAR) IUNIT = IUSUMS(J)
+       if (CFG_LMETRICVAR) IUNIT = IUSUMS(J)
        goto 900
     end if
 
@@ -637,7 +638,7 @@ contains
        call FMEVCWD(RVAL, ILO, IHI, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * TItoTM / ACRtoHA
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * TItoTM / ACRtoHA
 
        goto 1000
     end if
@@ -685,7 +686,7 @@ contains
 
        if ((M.eq.1) .and. (IPHASE.lt.2)) goto 1001
 
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XLDBH = XLDBH * CMtoIN
           XHDBH = XHDBH * CMtoIN
           XLHT = XLHT * MtoFT
@@ -695,7 +696,7 @@ contains
        call FMEVSNG(RVAL, L, J, K, XLDBH, XHDBH, XLHT, XHHT, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * FT3pACRtoM3pHA
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * FT3pACRtoM3pHA
 
        goto 1000
     end if
@@ -724,7 +725,7 @@ contains
        call FMEVFLM(RVAL, J, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * FTtoM
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * FTtoM
 
        goto 1000
     end if
@@ -750,7 +751,7 @@ contains
        call FMEVMRT(RVAL, J, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR .and. J.gt.2) XLDREG(1) = RVAL * FT3pACRtoM3pHA
+       if (CFG_LMETRICVAR .and. J.gt.2) XLDREG(1) = RVAL * FT3pACRtoM3pHA
 
        goto 1000
     end if
@@ -806,7 +807,7 @@ contains
 
        XLDBH = XLDREG(2)
        XHDBH = XLDREG(3)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           XLDBH = XLDBH * CMtoIN
           XHDBH = XHDBH * CMtoIN
        end if
@@ -814,7 +815,7 @@ contains
        call FMEVSAL(RVAL, J, XLDBH, XHDBH, I)
        if ((I.eq.1) .or. (IPHASE.lt.2)) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * FT3pACRtoM3pHA
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * FT3pACRtoM3pHA
 
        goto 1000
     end if
@@ -847,7 +848,7 @@ contains
        if (J .lt. 0 .or. J .gt. 1) goto 1002
        if (J.eq.1 .and. IPHASE.lt.2) go to 1001
        XLDREG(1) = OSTRST(L,J+1)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
 
           !          DIAMETER, HEIGHTS AND TREES PER ACRE OF EACH STRATUM
 
@@ -911,7 +912,7 @@ contains
        call FMEVSRT(RVAL, J, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * FTtoM ! FT/MIN TO M/MIN
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * FTtoM ! FT/MIN TO M/MIN
 
        goto 1000
     end if
@@ -940,7 +941,7 @@ contains
 
        !       BTU/FT**2/MIN TO KJ/M**2/MIN
 
-       if (LMETRICVAR) XLDREG(1) = RVAL * BTUtoKJ / FT2toM2
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * BTUtoKJ / FT2toM2
 
        goto 1000
     end if
@@ -1015,7 +1016,7 @@ contains
        if (JARGS.ge.6) XHDBH = XLDREG(6)
        if (JARGS.ge.7) XLHT = XLDREG(7)
        if (JARGS.ge.8) XHHT = XLDREG(8)
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           if (JARGS.ge.5) XLDBH = XLDBH * CMtoIN
           if (JARGS.ge.6) XHDBH = XHDBH * CMtoIN
           if (JARGS.ge.7) XLHT = XLHT * MtoFT
@@ -1025,7 +1026,7 @@ contains
        call FMEVTBM(RVAL,I1,I2,I3,I4,XLDBH,XHDBH,XLHT,XHHT,I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * TItoTM / ACRtoHA
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * TItoTM / ACRtoHA
 
        goto 1000
     end if
@@ -1089,7 +1090,7 @@ contains
           end if
           if (SUMPIN.gt.TPROB*HTPCT .and. XLDREG(1).eq.0.) then
              XLDREG(1) = HT(ISRTI)
-             if (LMETRICVAR) XLDREG(1) = HT(ISRTI) * FTtoM
+             if (CFG_LMETRICVAR) XLDREG(1) = HT(ISRTI) * FTtoM
           end if
           410 continue
        end do
@@ -1115,7 +1116,7 @@ contains
        call FMEVLSF(RVAL, ILO, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR) XLDREG(1) = RVAL * TItoTM / ACRtoHA
+       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * TItoTM / ACRtoHA
 
        goto 1000
     end if
@@ -1153,7 +1154,7 @@ contains
        call FMDWD(RVAL, L, J, K, M, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (LMETRICVAR .and. L.eq.1) XLDREG(1) = RVAL * FT3pACRtoM3pHA
+       if (CFG_LMETRICVAR .and. L.eq.1) XLDREG(1) = RVAL * FT3pACRtoM3pHA
 
        goto 1000
     end if
@@ -1270,7 +1271,7 @@ contains
 
           !       LB/ACRE TO KG/HA
 
-          if (LMETRICVAR) XLDREG(1) = XLDREG(1) * LBtoKG / ACRtoHA
+          if (CFG_LMETRICVAR) XLDREG(1) = XLDREG(1) * LBtoKG / ACRtoHA
        end if
 
        goto 1000

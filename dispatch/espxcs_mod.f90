@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESPXCS (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESPXCS_AK (AK); ESPXCS_EM (EM); ESPXCS_ESTB (CI, IE, KT).
 ! ESPXCS has implementations with different argument lists, so its name is a
 ! generic interface with one specific per argument list and no legacy external
@@ -15,6 +14,9 @@ module ESPXCS_MOD
   private
 
   public :: ESPXCS, ESPXCS_ARGS0_BIND, ESPXCS_ARGS1_BIND
+
+  public :: ESPXCS_ARGS0_IFACE
+  public :: ESPXCS_ARGS1_IFACE
 
   abstract interface
     subroutine ESPXCS_ARGS0_IFACE()

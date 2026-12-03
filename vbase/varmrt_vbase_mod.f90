@@ -7,6 +7,7 @@
 ! dispatch/varmrt_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module VARMRT_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: VARMRT_VBASE
@@ -129,9 +130,9 @@ contains
     do I = 1,ITRN
        JSPC = ISP(I)
 
-       !  VARIANTCD IS CONSTANT FOR THE BUILD; ONLY ITS NATIVE BANK IS READ.
+       !  READ THE COEFFICIENT BANK FOR THE SELECTED VARIANT.
 
-       select case (VARIANTCD)
+       select case (CFG_VARIANTCD)
        case ('CS')
           VARADJ = VARADJCS(JSPC)
        case ('LS')

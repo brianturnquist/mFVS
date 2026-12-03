@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESGENT (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESGENT_AK (AK); ESGENT_ESTB (CI, EM, IE, KT); ESGENT_STRP
 ! (BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
 ! dispatch/esgent_ext.f90 keeps the legacy external symbols (ESGENT) for
@@ -15,6 +14,8 @@ module ESGENT_MOD
   private
 
   public :: ESGENT, ESGENT_BIND
+
+  public :: ESGENT_IFACE
 
   abstract interface
     subroutine ESGENT_IFACE(ITRNIN)

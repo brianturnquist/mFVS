@@ -66,7 +66,6 @@ contains
 
     data none/'NONE'/
 
-    VARACD = 'BM'
     ECOREG = ''
     CFCTYPE = 'F'
     BFCTYPE = 'F'

@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESFIXH (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESFIXH_CI (CI); ESFIXH_IE (IE). dispatch/esfixh_ext.f90
 ! keeps the legacy external symbols (ESFIXH) for callers outside the model.
 module ESFIXH_MOD
@@ -13,6 +12,8 @@ module ESFIXH_MOD
   private
 
   public :: ESFIXH, ESFIXH_BIND
+
+  public :: ESFIXH_IFACE
 
   abstract interface
     subroutine ESFIXH_IFACE(I,PN,HHT)

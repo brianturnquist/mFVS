@@ -31,6 +31,10 @@ subroutine fvsSetCmdLineC(theCmdLine,lenCL,IRTNCD) &
   integer :: i
   character(len=255) :: passCmdLine
 
+  if (lenCL < 0 .or. lenCL > len(passCmdLine)) then
+     IRTNCD = 4
+     return
+  end if
   do i = 1,lenCL
      passCmdLine(i:i) = theCmdLine(i)
   end do

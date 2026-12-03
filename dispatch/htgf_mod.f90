@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for HTGF, HTCONS (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant's BINDIMPL routine bound when
-! the program or library was loaded (base/blkinit.c runs BLKINIT, which calls
-! it). Implementations: HTGF_AK (AK); HTGF_BC (BC); HTGF_BM (BM); HTGF_CA
+! goes to the implementation that the variant table binds at selection. Implementations: HTGF_AK (AK); HTGF_BC (BC); HTGF_BM (BM); HTGF_CA
 ! (CA); HTGF_CI (CI); HTGF_CR (CR); HTGF_EC (EC); HTGF_EM (EM); HTGF_IE (IE);
 ! HTGF_KT (KT); HTGF_LS (CS, LS, NE); HTGF_NC (NC); HTGF_OC (OC); HTGF_ON
 ! (ON); HTGF_OP (OP); HTGF_SN (SN); HTGF_SO (SO); HTGF_TT (TT); HTGF_UT (UT);
@@ -17,6 +15,9 @@ module HTGF_MOD
   private
 
   public :: HTGF, HTGF_BIND, HTCONS, HTCONS_BIND
+
+  public :: HTGF_IFACE
+  public :: HTCONS_IFACE
 
   abstract interface
     subroutine HTGF_IFACE()

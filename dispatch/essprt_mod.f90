@@ -4,9 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESSPRT, ESASID, NSPREC, ASSPTN, SPRTHT (SP09 +
 ! MOD14). Callers import the names from this module, so the compiler checks
-! their arguments. Each call goes to the implementation that the variant's
-! BINDIMPL routine bound when the program or library was loaded (base/blkinit.c
-! runs BLKINIT, which calls it). Implementations: ESSPRT_VESTB (AK, CI, EM, IE,
+! their arguments. Each call goes to the implementation that the variant table binds at selection. Implementations: ESSPRT_VESTB (AK, CI, EM, IE,
 ! KT); ESSPRT_VSTRP (BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN,
 ! SO, TT, UT, WC, WS). ESSPRT has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
@@ -19,6 +17,13 @@ module ESSPRT_MOD
 
   public :: ESSPRT, ESSPRT_ARGS4_BIND, ESSPRT_ARGS5_BIND, ESASID, ESASID_BIND
   public :: NSPREC, NSPREC_BIND, ASSPTN, ASSPTN_BIND, SPRTHT, SPRTHT_BIND
+
+  public :: ESSPRT_ARGS4_IFACE
+  public :: ESSPRT_ARGS5_IFACE
+  public :: ESASID_IFACE
+  public :: NSPREC_IFACE
+  public :: ASSPTN_IFACE
+  public :: SPRTHT_IFACE
 
   abstract interface
     subroutine ESSPRT_ARGS4_IFACE(VAR,ISPC,PREM,DSTMP)

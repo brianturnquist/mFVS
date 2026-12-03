@@ -7,6 +7,7 @@
 ! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCFMD_LS_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: FMCFMD_LS
@@ -640,7 +641,7 @@ contains
       logical, intent(in) :: LWPONLY
 
       LSSPECIES = ISPC
-      if (VARIANTCD.ne.'ON') return
+      if (CFG_VARIANTCD.ne.'ON') return
       if (LWPONLY.and.ISPC.ne.70) return
 
       select case (ISPC)

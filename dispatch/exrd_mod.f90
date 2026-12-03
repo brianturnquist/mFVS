@@ -6,9 +6,7 @@
 ! RDCMPR, RDDAM, RDESCP, RDESIN, RDESTB, RDIN, RDINIT, RDKEY, RDMN1, RDMN2,
 ! RDPPGT, RDPPPT, RDPR, RDPRIN, RDSTR, RDTDEL, RDTREG, RDTRES, RDTRIP and RDTRP
 ! (SP08 + MOD14). Callers import the names from this module, so the compiler
-! checks their arguments. Each call goes to the implementation that the
-! variant's BINDIMPL routine bound when the program or library was loaded
-! (base/blkinit.c runs BLKINIT, which calls it): a variant that links the
+! checks their arguments. Each call goes to the implementation that the variant table binds at selection: a variant that links the
 ! extension binds its real routines, and one that does not binds the stubs that
 ! reproduce the former stub library. Implementations by suffix: _RD (BC, BM,
 ! CI, CR, EC, EM, IE, KT, NC, PN, SO, TT, UT, WC, WS); the stubs (AK, CA, CS,
@@ -27,6 +25,28 @@ module EXRD_MOD
   public :: RDPPPT_BIND, RDPR, RDPR_BIND, RDPRIN, RDPRIN_BIND, RDSTR
   public :: RDSTR_BIND, RDTDEL, RDTDEL_BIND, RDTREG, RDTREG_BIND, RDTRES
   public :: RDTRES_BIND, RDTRIP, RDTRIP_BIND, RDTRP, RDTRP_BIND
+
+  public :: RDATV_IFACE
+  public :: RDCMPR_IFACE
+  public :: RDDAM_IFACE
+  public :: RDESCP_IFACE
+  public :: RDESIN_IFACE
+  public :: RDESTB_IFACE
+  public :: RDIN_IFACE
+  public :: RDINIT_IFACE
+  public :: RDKEY_IFACE
+  public :: RDMN1_IFACE
+  public :: RDMN2_IFACE
+  public :: RDPPGT_IFACE
+  public :: RDPPPT_IFACE
+  public :: RDPR_IFACE
+  public :: RDPRIN_IFACE
+  public :: RDSTR_IFACE
+  public :: RDTDEL_IFACE
+  public :: RDTREG_IFACE
+  public :: RDTRES_IFACE
+  public :: RDTRIP_IFACE
+  public :: RDTRP_IFACE
 
   abstract interface
     subroutine RDATV_IFACE(L,LTREE)

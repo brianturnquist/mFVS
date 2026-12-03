@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESTOCK (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESTOCK_AK (AK); ESTOCK_ESTB (CI, EM, IE, KT). ESTOCK has
 ! implementations with different argument lists, so its name is a generic
 ! interface with one specific per argument list and no legacy external symbol;
@@ -15,6 +14,9 @@ module ESTOCK_MOD
   private
 
   public :: ESTOCK, ESTOCK_ARGS5_BIND, ESTOCK_ARGS6_BIND
+
+  public :: ESTOCK_ARGS5_IFACE
+  public :: ESTOCK_ARGS6_IFACE
 
   abstract interface
     subroutine ESTOCK_ARGS5_IFACE(ELEV,IFO,XBAA,XBAALN,PN)

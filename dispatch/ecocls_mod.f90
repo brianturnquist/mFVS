@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ECOCLS (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ECOCLS_BM (BM); ECOCLS_CA (CA, OC); ECOCLS_EC (EC);
 ! ECOCLS_NC (NC); ECOCLS_PN (OP, PN); ECOCLS_SO (SO); ECOCLS_WC (WC).
 ! dispatch/ecocls_ext.f90 keeps the legacy external symbols (ECOCLS) for
@@ -15,6 +14,8 @@ module ECOCLS_MOD
   private
 
   public :: ECOCLS, ECOCLS_BIND
+
+  public :: ECOCLS_IFACE
 
   abstract interface
     subroutine ECOCLS_IFACE(APASS,ASPEC,RSDI,RSI,ISFLAG,NUM,INDEX,ISEQ)

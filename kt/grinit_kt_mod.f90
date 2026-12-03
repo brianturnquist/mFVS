@@ -45,7 +45,6 @@ contains
     data DBLK/'                          '/
     data none/'NONE'/
 
-    VARACD = 'KT'
     ECOREG = ''
     CFCTYPE = 'F'
     BFCTYPE = 'F'

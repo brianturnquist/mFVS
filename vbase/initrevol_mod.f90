@@ -2,6 +2,7 @@
 !   Volume-equation keyword handlers shared by INITRE   !
 !=======================================================!
 module INITREVOL_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_VARIANTCD
   use VARCFG_MOD, only: CFG_MAXSP
   implicit none
 
@@ -602,7 +603,7 @@ contains
        if (LKECHO)write(JOSTND,4111)
 
     case default
-       if (.not. LMETRICVAR) then
+       if (.not. CFG_LMETRICVAR) then
           if (LKECHO)write(JOSTND,14120)
        else
           if (LKECHO)write(JOSTND,4120)
@@ -655,7 +656,7 @@ contains
        if (LKECHO)write(JOSTND,4210)
 
     case default
-       if (VARIANTCD .eq. 'BC') then
+       if (CFG_VARIANTCD .eq. 'BC') then
           if (LKECHO)write(JOSTND,24220)
        else
           if (LKECHO)write(JOSTND,4220)
@@ -750,10 +751,10 @@ contains
        select case (VARACD)
 
        case ('CS','LS','NE','SN','ON')
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14332) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24332) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -762,10 +763,10 @@ contains
           end if
 
        case default
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14340) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24340) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -796,7 +797,7 @@ contains
        select case (VARACD)
 
        case ('CS','LS','NE','SN')
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14312) KEYWRD,(ARRAY(I),I = 3,7)
           else
              if (LKECHO)write(JOSTND,4312) KEYWRD,(ARRAY(I),I = 3,7)
@@ -806,9 +807,9 @@ contains
           if (LKECHO)write(JOSTND,4313) KEYWRD,(ARRAY(I),I = 3,7)
 
        case default
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14320) KEYWRD,(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24320) KEYWRD,(ARRAY(I),I = 3,7)
           else
              if (LKECHO)write(JOSTND,4320) KEYWRD,(ARRAY(I),I = 3,7)
@@ -834,10 +835,10 @@ contains
 
        case ('CS','LS','NE','SN')
           ILEN = 3
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14332) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24332) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -852,10 +853,10 @@ contains
 
        case default
           ILEN = 3
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14340) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24340) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -1017,10 +1018,10 @@ contains
        select case (VARACD)
 
        case ('CS','LS','NE','SN','ON')
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14432) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24432) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -1029,7 +1030,7 @@ contains
           end if
 
        case default
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14440) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -1060,14 +1061,14 @@ contains
        select case (VARACD)
 
        case ('CS','LS','NE','SN','ON')
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14412) KEYWRD,(ARRAY(I),I = 3,7)
           else
              if (LKECHO)write(JOSTND,4412) KEYWRD,(ARRAY(I),I = 3,7)
           end if
 
        case default
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14420) KEYWRD,(ARRAY(I),I = 3,7)
           else
              if (LKECHO)write(JOSTND,4420) KEYWRD,(ARRAY(I),I = 3,7)
@@ -1093,10 +1094,10 @@ contains
 
        case ('CS','LS','NE','SN','ON')
           ILEN = 3
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14432) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
-          else if (VARIANTCD .eq. 'BC') then
+          else if (CFG_VARIANTCD .eq. 'BC') then
              if (LKECHO)write(JOSTND,24432) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else
@@ -1106,7 +1107,7 @@ contains
 
        case default
           ILEN = 3
-          if (.not. LMETRICVAR) then
+          if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14440) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           else

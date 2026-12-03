@@ -7,6 +7,7 @@
 ! dispatch/bratio_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module BRATIO_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: BRATIO_VBASE
@@ -99,7 +100,7 @@ contains
 
     !  SELECT ONLY THE CURRENT VARIANT'S NATIVE COEFFICIENTS.
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('IE')
        IEQN = IMAPIE(IS)
        BARK1 = BARK1IE(IS)

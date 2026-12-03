@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMSVOL, FMSVL2 (SP11 + MOD14). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! goes to the implementation that the variant table binds at selection.
 ! Implementations: FMSVOL_BASE (AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC,
 ! NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS); FMSVOL_BC (BC).
 ! dispatch/fmsvol_ext.f90 keeps the legacy external symbols (FMSVOL, FMSVL2)
@@ -15,6 +14,9 @@ module FMSVOL_MOD
   private
 
   public :: FMSVOL, FMSVOL_BIND, FMSVL2, FMSVL2_BIND
+
+  public :: FMSVOL_IFACE
+  public :: FMSVL2_IFACE
 
   abstract interface
     subroutine FMSVOL_IFACE(II,XHT,VOL2HT,DEBUG,IOUT)

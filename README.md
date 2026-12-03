@@ -75,19 +75,27 @@ You need the GNU Fortran, C and C++ compilers (`gfortran`, `gcc`, `g++`) and GNU
 git clone --recurse-submodules https://github.com/brianturnquist/mFVS.git
 cd mFVS/bin
 
-make FVSie.exe   # Windows: one variant (FVSie.exe and FVSie.dll)
-make FVSie       # Linux/macOS: one variant (FVSie and FVSie.so)
-make US          # all U.S. variants
-make Canada      # BC and ON
-make all         # all 24 variants
-make clean       # remove build directories and programs
+make all         # FVS and FVS.so, or FVS.exe and FVS.dll on Windows
+./FVS --variant=ie --keywordfile=stand.key
+make clean
 ```
 
-Programs are written to `bin/`. Every variant builds `bin/FVS_common_sources.txt` with its own `PRGPRM.f90`, selected by `bin/FVSxx_sourceList.txt`. Compilation reads the original source paths and stages regular copies of selected includes and headers in `bin/FVSxx_buildDir`. Objects, module files, dependencies and completion receipts stay in that build directory. The version string is taken from git, and a build made from a working tree with uncommitted changes is marked `-dirty`.
+The executable and shared library use `bin/FVS_common_sources.txt` and the
+one `common/PRGPRM.f90`. GNU Make stages includes and writes objects and
+dependencies in `bin/FVS_buildDir`. It marks the version string `-dirty`
+when the checkout has uncommitted changes.
+
+Supply a two-letter `--variant=xx` on every executable run, including when
+resuming a restart. The code is case-insensitive. Library clients select
+before making simulation calls with `fvsSelectVariantC(code, &length, &status)`
+from `base/apisubsc.h`, where `length` is 2. Status 0 reports success. A
+selection holds for the lifetime of the library. Selecting the same variant
+again succeeds and preserves the current simulation state. Use a separate
+process to run another variant at the same time.
 
 GNU Make uses Fortran `-O2 -ffp-contract=off`, keeping debug information and
 the existing floating-point traps. For unoptimized debugging, run
-`make FVSie FVS_FOPT=-O0` (substitute your variant). Compiler settings are
+`make all FVS_FOPT=-O0`. Compiler settings are
 tracked, so switching back to the default flags rebuilds the affected objects.
 
 Dependency preparation and compilation reuse are done by `bin/fvsbuild.c`.
@@ -116,18 +124,16 @@ without reuse.
 GNU Make is the primary build path on macOS, Linux and Windows with MinGW-w64.
 The CMake recipe requires CMake 4.3 or later and is undergoing platform
 verification. The default macOS and MinGW builds have compile or link gaps.
-SP07's load-time initialization requires a GCC- or Clang-compatible C compiler.
 [MOD06a in the modernization plan](MODERNIZATION_PLAN.md#phase-3-module-builds-and-the-pilot)
 tracks CMake, Windows and Linux verification, including the first call to a
 loaded shared library. Where CMake builds work, they use the same GNU Fortran
 defaults in empty/Debug configurations and honor `FVS_OPTIMIZE_FORTRAN=OFF`.
 
-On Windows, the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVSie.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.
+On Windows the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVS.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.
 
 Optional release copies can be made with
-`make package FVS_PACKAGE_VARIANTS=FVSie`. The linker writes stripped copies of
-the program and shared library to `bin/release/`, from the variant's objects in
-link order; developer binaries and objects are left intact. `FVS_PACKAGE_DIR`
+`make package`. The linker writes stripped copies of the program and shared
+library to `bin/release/`. `FVS_PACKAGE_DIR`
 selects another directory (not `bin/` itself). `FVS_RELEASE_LDFLAGS` replaces
 the stripping options, `-Wl,-S -Wl,-x` on macOS and `-Wl,--strip-debug`
 elsewhere. Keep the unstripped developer binaries for debugging: separate
@@ -138,18 +144,20 @@ symbol files would need tools the original build never used.
 The regression tests need the `sqlite3` command-line program on the `PATH`.
 
 ```sh
-cd tests
-make US              # all U.S. variants; also: make Canada, make all
-cd FVSie && make     # or a single variant
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --immediate 5d5becbf --program 'FVS --variant={variant}' --cache-dir /private/tmp/mfvs-suite
 ```
 
-Each test runs a variant on the keyword files in its `tests/FVSxx` folder. It then uses `diff` to compare the summary output and database dumps with the `.save` files from upstream FVS. Several tests end with a non-zero stop code (such as `STOP 10` or `STOP 20`) in the reference version too; the makefiles ignore these codes. To check a modernization change, compare against output from a reference build as described in [Contributing.md](Contributing.md).
+The parity runner uses the keyword decks under `tests/FVSxx` and compares
+generated files and exit statuses with the committed references. For the
+per-variant SP14 programs, the comparison revision is `5d5becbf`.
+[Parity guidance](tests/parity/README.md)
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `bin/` | Build recipes, common source list and native `PRGPRM` selections |
+| `bin/` | Build recipes and model source list |
 | `base/`, `common/`, `vbase/` | Core model shared by all variants, and the include files (common blocks) |
 | `ak/` … `ws/`, `canada/` | Variant-specific code; `canada/` holds BC and ON |
 | `metric/` | Metric-unit copies of routines for BC and ON that have not yet been merged |

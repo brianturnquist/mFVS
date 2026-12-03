@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESADVH (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESADVH_AK (AK); ESADVH_CI (CI); ESADVH_EM (EM); ESADVH_IE
 ! (IE); ESADVH_KT (KT). ESADVH has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
@@ -16,6 +15,9 @@ module ESADVH_MOD
   private
 
   public :: ESADVH, ESADVH_ARGS7_BIND, ESADVH_ARGS9_BIND
+
+  public :: ESADVH_ARGS7_IFACE
+  public :: ESADVH_ARGS9_IFACE
 
   abstract interface
     subroutine ESADVH_ARGS7_IFACE(I,HHT,DELAY,GENTIM,TRAGE,JOSTND,DEBUG)

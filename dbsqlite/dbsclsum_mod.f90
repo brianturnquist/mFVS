@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsclsum.f90 keeps
 ! the legacy external procedure.
 module DBSCLSUM_MOD
+  use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
   public :: DBSCLSUM
@@ -44,14 +45,14 @@ contains
 
     call DBSCASE(1)
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        IRCODE = fsql3_tableexists(IoutDBref,&
             &"FVS_Climate_Metric"//CHAR(0))
     else
        IRCODE = fsql3_tableexists(IoutDBref,"FVS_Climate"//CHAR(0))
     end if
     if (IRCODE.eq.0) then
-       if (LMETRICVAR) then
+       if (CFG_LMETRICVAR) then
           SQLStmtStr = 'CREATE TABLE FVS_Climate_Metric('//&
                &'CaseID text not null,'//&
                &'StandID text not null,'//&
@@ -103,7 +104,7 @@ contains
        end if
     end do
 
-    if (LMETRICVAR) then
+    if (CFG_LMETRICVAR) then
        write(SQLStmtStr,*)'INSERT INTO FVS_Climate (CaseID,'//&
             &'StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,'//&
             &'Viability,BA,TPH,ViabMort,'//&

@@ -7,6 +7,7 @@
 ! dispatch/esdlay_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESDLAY_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: ESDLAY_VBASE
@@ -305,7 +306,7 @@ contains
 
     !  VARIANTCD SELECTS THE ORIGINAL NATIVE SCALE/SHAPE PAIR.
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('CI')
        BB = BADVCI(IBAA,ISPE)
        CC = CADVCI(IBAA,ISPE)
@@ -340,7 +341,7 @@ contains
 
     !  VARIANTCD SELECTS THE ORIGINAL NATIVE SCALE/SHAPE PAIR.
 
-    select case (VARIANTCD)
+    select case (CFG_VARIANTCD)
     case ('CI')
        BB = BSUBCI(IT,ISPE)
        CC = CSUBCI(IT,ISPE)

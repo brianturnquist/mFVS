@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for LOGS (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the
-! program or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: LOGS_AK (AK); LOGS_EM (BM, EC, EM, TT); LOGS_KT (KT);
 ! LOGS_NC (CS, LS, NC, SN); LOGS_UT (UT); LOGS_VBASE (CA, CI, CR, IE, NE, OC,
 ! OP, PN, SO, WC); LOGS_WS (WS). LOGS has implementations with different
@@ -17,6 +16,9 @@ module LOGS_MOD
   private
 
   public :: LOGS, LOGS_ARGS7_BIND, LOGS_ARGS10_BIND
+
+  public :: LOGS_ARGS7_IFACE
+  public :: LOGS_ARGS10_IFACE
 
   abstract interface
     subroutine LOGS_ARGS7_IFACE(DBH,HT,IBCD,BDMIN,ISP,STMP,BV)

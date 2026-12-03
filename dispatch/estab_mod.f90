@@ -4,8 +4,7 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for ESTAB (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
-! the implementation that the variant's BINDIMPL routine bound when the program
-! or library was loaded (base/blkinit.c runs BLKINIT, which calls it).
+! the implementation that the variant table binds at selection.
 ! Implementations: ESTAB_AK (AK); ESTAB_ESTB (CI, EM, IE, KT); ESTAB_LS (CS,
 ! LS, NE); ESTAB_STRP (BC, BM, CA, CR, EC, NC, OC, ON, OP, PN, SN, SO, TT, UT,
 ! WC, WS). dispatch/estab_ext.f90 keeps the legacy external symbols (ESTAB) for
@@ -15,6 +14,8 @@ module ESTAB_MOD
   private
 
   public :: ESTAB, ESTAB_BIND
+
+  public :: ESTAB_IFACE
 
   abstract interface
     subroutine ESTAB_IFACE(KDT)

@@ -8,6 +8,7 @@
 ! them to the dispatcher in dispatch/morts_mod.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module MORTS_VBASE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
   public :: MORTS_VBASE, MORCON_VBASE
@@ -25,7 +26,7 @@ contains
     !  CONSTANTS.
 
     !  SHARED BY 23 BUILT VARIANTS (AK RETAINS ITS NATIVE MORTS).
-    !  VARIANTCD SELECTS ONE FAMILY KERNEL AT COMPILE TIME:
+    !  THE SELECTED VARIANT USES ONE OF THESE FAMILY KERNELS:
     !    MORSDI -- SDI-BASED MORTALITY (GARY DIXON): BM, CA, CR, CS, EC, EM,
     !              LS, NC, NE, OC, SN, SO, TT, UT AND WS.  EM AND TT USE THE
     !              PROGNOSIS EQUATION (PRGTRE) FOR SOME SPECIES.
@@ -75,17 +76,17 @@ contains
 
     LCON = .true.
     1 continue
-    if (VARIANTCD.eq.'BC') call MORBC(LCON)
-    if (VARIANTCD.eq.'ON') call MORON(LCON)
-    if (VARIANTCD.eq.'CI'.or.VARIANTCD.eq.'IE'.or.VARIANTCD.eq.'KT')&
+    if (CFG_VARIANTCD.eq.'BC') call MORBC(LCON)
+    if (CFG_VARIANTCD.eq.'ON') call MORON(LCON)
+    if (CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'KT')&
          &call MORPRG(LCON)
-    if (VARIANTCD.eq.'OP'.or.VARIANTCD.eq.'PN'.or.VARIANTCD.eq.'WC')&
+    if (CFG_VARIANTCD.eq.'OP'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'WC')&
          &call MORPAC(LCON)
-    if (VARIANTCD.eq.'BM'.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'CR'.or.&
-         &VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'EM'.or.&
-         &VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'NE'.or.&
-         &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'SO'.or.&
-         &VARIANTCD.eq.'TT'.or.VARIANTCD.eq.'UT'.or.VARIANTCD.eq.'WS')&
+    if (CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'CR'.or.&
+         &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'EM'.or.&
+         &CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'NE'.or.&
+         &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'SO'.or.&
+         &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'WS')&
          &call MORSDI(LCON)
     if (.not.LCON) call FIXMRT
     return
@@ -151,17 +152,17 @@ contains
       real    :: DR10N,D10N,SDQ0,SMORMT,DGPER,XMLT
 
       if (LCON) then
-         if (VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'TT') call PRGCON
+         if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'TT') call PRGCON
          CEPMRT = 0.
          SLPMRT = 0.
          TPAMRT = 0.
          return
       end if
 
-      LVLS = VARIANTCD.eq.'CS'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'NE'
-      LDBHSD = LVLS.or.VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'OC'
+      LVLS = CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'NE'
+      LDBHSD = LVLS.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'OC'
       DGPER = 10.0
-      if (VARIANTCD.eq.'NC'.or.VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'SN')&
+      if (CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'SN')&
            &DGPER = 5.0
 
       ! Check whether debugging is enabled
@@ -176,9 +177,9 @@ contains
 
       !  PROCESS MORTMULT KEYWORD.
 
-      call MMULT(VARIANTCD.eq.'EM'.or.VARIANTCD.eq.'TT')
+      call MMULT(CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'TT')
       if (DEBUG) then
-         if (VARIANTCD.eq.'SN') then
+         if (CFG_VARIANTCD.eq.'SN') then
             write(JOSTND,9011)ICYC,RMSQD
          else if (LVLS) then
             write(JOSTND,9012)ICYC,RMSQD
@@ -250,7 +251,7 @@ contains
          20 continue
       end do
       if (DEBUG) then
-         if (VARIANTCD.eq.'SN') then
+         if (CFG_VARIANTCD.eq.'SN') then
             write(JOSTND,*)'SDQ0,SD2SQ,SUMDR0,SUMDR10,T= ',&
                  &SDQ0,SD2SQ,SUMDR0,SUMDR10,T
          else
@@ -275,7 +276,7 @@ contains
       if (T .lt.1.0) go to 45
       DQ0 = SQRT(SDQ0/T)
       DQ10 = SQRT(SD2SQ/T)
-      if (VARIANTCD.eq.'TT') then
+      if (CFG_VARIANTCD.eq.'TT') then
          if (DEBUG)write(JOSTND,*)'TESTMORTS,249,T,ISISP',T,ISISP
       end if
       if (LZEIDE) then
@@ -297,7 +298,7 @@ contains
       if (DEBUG) then
          if (LVLS) then
             write(JOSTND,9021) DQ0,DQ10,T,SD2SQ,DR0,DR10
-         else if (VARIANTCD.eq.'TT') then
+         else if (CFG_VARIANTCD.eq.'TT') then
             write(JOSTND,9022) DQ0,DQ10,T,SD2SQ,DR0,DR10
          else
             write(JOSTND,9020) DQ0,DQ10,T,SD2SQ,DR0,DR10
@@ -312,7 +313,7 @@ contains
 
       ! TT PREPARES ITS PROGNOSIS TERMS HERE, BEFORE THE DIA0 RESET; EM AFTER IT.
 
-      if (VARIANTCD.eq.'TT') call PRGAVE(D10)
+      if (CFG_VARIANTCD.eq.'TT') call PRGAVE(D10)
 
       !  IF D IS TOO LOW, NUMERICAL PROBLEMS OCCUR. RESET IF NECESSARY.
 
@@ -375,9 +376,9 @@ contains
       ! WILL BE RESET TO BE CONSISTENT WITH THE SDI MAXIMUM. THIS IS NEEDED
       ! FOR MODELING CLIMATE CHANGE.
 
-      if (VARIANTCD.eq.'EM') call PRGAVE(D10)
+      if (CFG_VARIANTCD.eq.'EM') call PRGAVE(D10)
       call SDICAL(0,SDIMAX)
-      if (VARIANTCD.eq.'EC') then
+      if (CFG_VARIANTCD.eq.'EC') then
          if (DEBUG)write(JOSTND,*)'SDIMAX,BAMAX= ',&
               &SDIMAX,BAMAX
       end if
@@ -415,7 +416,7 @@ contains
       if (DEBUG)write(JOSTND,*)'TMD10,PMSDIU,PMSDIL,T85D10,T55D10= ',&
            &TMD10,PMSDIU,PMSDIL,T85D10,T55D10
       if (DEBUG) then
-         if (VARIANTCD.eq.'BM') then
+         if (CFG_VARIANTCD.eq.'BM') then
             write(JOSTND,9041)ICYC,SDIMAX,BAMAX
          else
             write(JOSTND,9040)ICYC,SDIMAX
@@ -529,7 +530,7 @@ contains
       !  OC: SEE IF ORGANON MORTALITY HAS BEEN ESTIMATED. IF YES, USE ORGANON
       !  RATES FOR ALL TREE RECORDS. IF NO, THEN ESTIMATE FVS MORTALITY.
 
-      if (VARIANTCD.eq.'OC') then
+      if (CFG_VARIANTCD.eq.'OC') then
          SMORMT = 0.0
          do I = 1,ITRN
             SMORMT = SMORMT + MORTEXP(I)
@@ -560,12 +561,12 @@ contains
             WKI = 0.0
             WK2(I) = 0.0
             D = DBH(I)
-            if (VARIANTCD.eq.'EM') BARK = BRATIO(ISPC,D,HT(I))
+            if (CFG_VARIANTCD.eq.'EM') BARK = BRATIO(ISPC,D,HT(I))
             if (P.le.0.0) go to 40
 
             !  OC: IF ORGANON MORTALITY HAS BEEN ESTIMATED, USE IT
 
-            if (VARIANTCD.eq.'OC') then
+            if (CFG_VARIANTCD.eq.'OC') then
                if (LORGANON .and. (SMORMT .gt.0.)) then
                   WK2(I) = MORTEXP(I)*(FINT/5.)
                   WKI = MORTEXP(I)*(FINT/5.)
@@ -582,11 +583,11 @@ contains
             !  PRINTS ITS OWN DIAGNOSTIC.
 
             LPRG = .false.
-            if (VARIANTCD.eq.'EM') LPRG = .not.(ISPC.le.3.or.&
+            if (CFG_VARIANTCD.eq.'EM') LPRG = .not.(ISPC.le.3.or.&
                  &(ISPC.ge.7.and. ISPC.le.10) .or. ISPC.eq.18)
-            if (VARIANTCD.eq.'TT') LPRG = ISPC.eq.10
+            if (CFG_VARIANTCD.eq.'TT') LPRG = ISPC.eq.10
             if (LPRG) then
-               if (VARIANTCD.eq.'EM') then
+               if (CFG_VARIANTCD.eq.'EM') then
                   call PRGTRE(B0,70.0)
                   XMLT = 0.6
                   if (ISPC.eq.5) XMLT = 1.0
@@ -618,7 +619,7 @@ contains
 
             !  COMPUTE BACKGROUND MORTALITY RATE RI
 
-            if (VARIANTCD.eq.'EM') then
+            if (CFG_VARIANTCD.eq.'EM') then
                RI = (1.0/(1.0+EXP(B0+B1*D+B2*D*D)))
             else
                RI = (1.0/(1.0+EXP(B0+B1*D)))
@@ -626,14 +627,14 @@ contains
 
             ! CONSTRAIN RW AND GS MORTALITY IF NEEDED
 
-            if (((VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'OC').and.&
+            if (((CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'OC').and.&
                  &(ISPC.eq.23.or. ISPC.eq.50)) .or.&
-                 &(VARIANTCD.eq.'WS'.and.(ISPC.eq.4.or. ISPC.eq.23))) then
+                 &(CFG_VARIANTCD.eq.'WS'.and.(ISPC.eq.4.or. ISPC.eq.23))) then
                if (RI .lt.0.0001) RI = 0.0001
                if (DEBUG)write(JOSTND,*)' IN MORTS - RW/GS DEBUG', ' ISPC=',&
                     &ISPC,' D=',D, ' RI=',RI
             end if
-            if (VARIANTCD.eq.'NC'.and. ISPC.eq.12) then
+            if (CFG_VARIANTCD.eq.'NC'.and. ISPC.eq.12) then
                if (RI .lt.0.0001) RI = 0.0001
                if (DEBUG)write(JOSTND,*)' IN MORTS - RW DEBUG', ' ISPC=',&
                     &ISPC,' D=',D, ' RI=',RI
@@ -642,7 +643,7 @@ contains
             ! TEST RUNS SHOW BACKGROUND MORTALITY RATE IS HIGH, CUT IT IN HALF
             ! (EXCEPT IN SN).
 
-            if (VARIANTCD.ne.'SN') RI = 0.5 * RI
+            if (CFG_VARIANTCD.ne.'SN') RI = 0.5 * RI
 
             !  MERGE ESTIMATES OF RI AND RN.
 
@@ -676,7 +677,7 @@ contains
             if (DEBUG) then
                PRES = P-WKI
                VLOS = WKI*CFV(I)/FINT
-               if (VARIANTCD.eq.'EM') then
+               if (CFG_VARIANTCD.eq.'EM') then
                   write(JOSTND,9081) I,ISPC,D,G,RELDBH,BA,P,WKI,PRES,VLOS
                else
                   write(JOSTND,9080) I,ISPC,D,P,WKI,PRES,VLOS
@@ -710,22 +711,22 @@ contains
       !  OC: IF USING ORGANON MORTALITY, SKIP THIS SECTION.  EM HAS NO VARIANT
       !  SPECIFIC DISTRIBUTION.
 
-      if (VARIANTCD.eq.'OC') then
+      if (CFG_VARIANTCD.eq.'OC') then
          if (LORGANON .and. (SMORMT .gt.0.))go to 353
       end if
-      if (VARIANTCD.ne.'EM') then
+      if (CFG_VARIANTCD.ne.'EM') then
          SUMTRE = 0.0
          if (RIP .eq. RN)SUMTRE = T-TN10
          if (SUMTRE .lt.0.0)SUMTRE = 0.0
          if (TN10.ge.0.1) then
-            if (VARIANTCD.eq.'BM') call BMTMRT(SUMTRE,DEBUG,SUMKIL)
-            if (VARIANTCD.eq.'NC') call NWCMRT(SUMTRE,DEBUG,SUMKIL)
-            if (VARIANTCD.eq.'SO') call SCOMRT(SUMTRE,DEBUG,SUMKIL)
-            if (VARIANTCD.eq.'TT') call TTMRT(SUMTRE,DEBUG,SUMKIL)
-            if (VARIANTCD.eq.'UT') call UTMRT(SUMTRE,DEBUG,SUMKIL)
-            if (VARIANTCD.eq.'CA'.or.VARIANTCD.eq.'CR'.or.VARIANTCD.eq.'CS'.or.&
-                 &VARIANTCD.eq.'EC'.or.VARIANTCD.eq.'LS'.or.VARIANTCD.eq.'NE'.or.&
-                 &VARIANTCD.eq.'OC'.or.VARIANTCD.eq.'SN'.or.VARIANTCD.eq.'WS')&
+            if (CFG_VARIANTCD.eq.'BM') call BMTMRT(SUMTRE,DEBUG,SUMKIL)
+            if (CFG_VARIANTCD.eq.'NC') call NWCMRT(SUMTRE,DEBUG,SUMKIL)
+            if (CFG_VARIANTCD.eq.'SO') call SCOMRT(SUMTRE,DEBUG,SUMKIL)
+            if (CFG_VARIANTCD.eq.'TT') call TTMRT(SUMTRE,DEBUG,SUMKIL)
+            if (CFG_VARIANTCD.eq.'UT') call UTMRT(SUMTRE,DEBUG,SUMKIL)
+            if (CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'CR'.or.CFG_VARIANTCD.eq.'CS'.or.&
+                 &CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'NE'.or.&
+                 &CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'SN'.or.CFG_VARIANTCD.eq.'WS')&
                  &call VARMRT(SUMTRE,DEBUG,SUMKIL)
          end if
       end if
@@ -887,10 +888,10 @@ contains
          D = DBH(I)
          BARK = BRATIO(ISP(I),D,HT(I))
          G = (DG(I)/BARK) * (FINT/DGPER)
-         if (VARIANTCD.eq.'SN') then
+         if (CFG_VARIANTCD.eq.'SN') then
             if (DEBUG)write(JOSTND,*)'I,DG,BARK,FINT,G= ',I,DG(I),BARK,FINT,G
          end if
-         if (VARIANTCD.eq.'TT') then
+         if (CFG_VARIANTCD.eq.'TT') then
             if (DEBUG)write(JOSTND,*)'I,D,DG,BARK,PROB,WK2,P= ',&
                  &I,D,DG(I),BARK,PROB(I),WK2(I),P
          end if
@@ -911,7 +912,7 @@ contains
            &ICYC,BANEW,BAMAX,TNEW,QMDNEW,KNT2
       !  OC: IF USING ORGANON MORTALITY, SKIP THIS SECTION
 
-      if (VARIANTCD.eq.'OC') then
+      if (CFG_VARIANTCD.eq.'OC') then
          if (SMORMT .gt.0.)go to 45
       end if
       if ((BANEW-BAMAX) .gt.1.) then
@@ -941,7 +942,7 @@ contains
             if (.not.DEBUG) go to 1500
             PRES = P-WKI
             VLOS = WKI*CFV(I)/FINT
-            if (VARIANTCD.eq.'EM') then
+            if (CFG_VARIANTCD.eq.'EM') then
                write(JOSTND,9081) I,ISPC,D,P,WKI,PRES,VLOS
             else
                write(JOSTND,9080) I,ISPC,D,P,WKI,PRES,VLOS
@@ -966,8 +967,8 @@ contains
 
       !  COMPUTE THE CLIMATE-PREDICTED MORTALITY RATES BY SPECIES
 
-      if (VARIANTCD.ne.'SN'.and.VARIANTCD.ne.'CS'.and.VARIANTCD.ne.'LS'.and.&
-           &VARIANTCD.ne.'NE') call CLMORTS
+      if (CFG_VARIANTCD.ne.'SN'.and.CFG_VARIANTCD.ne.'CS'.and.CFG_VARIANTCD.ne.'LS'.and.&
+           &CFG_VARIANTCD.ne.'NE') call CLMORTS
 
     end subroutine MORSDI
 
@@ -997,7 +998,7 @@ contains
       end if
 
       call DBCHK (DEBUG,'MORTS',5,ICYC)
-      if (VARIANTCD.eq.'CI') then
+      if (CFG_VARIANTCD.eq.'CI') then
          if (DEBUG)write(JOSTND,9002)ICYC
          9002 format('ENTERING SUBROUTINE MORTS  CYCLE =',I4)
       end if
@@ -1075,7 +1076,7 @@ contains
             BARK = BRATIO(ISPC,D,HT(I))
             if (P.le.0.0) go to 40
             CLAMP = 70.0
-            if (VARIANTCD.eq.'CI') then
+            if (CFG_VARIANTCD.eq.'CI') then
                select case (ISPC)
                case (11:17,19)
                case default
@@ -1088,7 +1089,7 @@ contains
             !  APPLY 20 PERCENT OF NI RATE FOR PI,JU.
 
             XMLT = 1.0
-            if (VARIANTCD.eq.'IE') then
+            if (CFG_VARIANTCD.eq.'IE') then
                if (ISPC.le.12.or. ISPC.eq.14.or. ISPC.eq.23) then
                   XMLT = 1.0
                else if (ISPC.eq.15.or. ISPC.eq.16) then
@@ -1096,7 +1097,7 @@ contains
                else
                   XMLT = 0.6
                end if
-            else if (VARIANTCD.eq.'CI') then
+            else if (CFG_VARIANTCD.eq.'CI') then
                select case (ISPC)
                case (11:13,15:17,19)
                   XMLT = 0.6
@@ -1130,7 +1131,7 @@ contains
             if (.not.DEBUG) go to 40
             PRES = P-WKI
             VLOS = WKI*CFV(I)/FINT
-            if (VARIANTCD.eq.'CI') then
+            if (CFG_VARIANTCD.eq.'CI') then
                write(JOSTND,9003) I,ISPC,D,G,RELDBH,BA,P,WKI,PRES,VLOS
             else
                write(JOSTND,9000) I,ISPC,D,G,RELDBH,BA,P,WKI,PRES,VLOS
@@ -1270,7 +1271,7 @@ contains
 
       if (LCON) return
       DGPER = 10.0
-      if (VARIANTCD.eq.'OP') DGPER = 5.0
+      if (CFG_VARIANTCD.eq.'OP') DGPER = 5.0
 
       WKIT2 = 0.0
 
@@ -1348,7 +1349,7 @@ contains
       !  OP: SEE IF ORGANON MORTALITY HAS BEEN ESTIMATED. IF YES, USE ORGANON
       !  RATES FOR ALL TREE RECORDS. IF NO, THEN ESTIMATE FVS MORTALITY.
 
-      if (VARIANTCD.eq.'OP') then
+      if (CFG_VARIANTCD.eq.'OP') then
          SMORMT = 0.0
          do I = 1,ITRN
             SMORMT = SMORMT + MORTEXP(I)
@@ -1388,7 +1389,7 @@ contains
 
             !  OP: IF ORGANON MORTALITY HAS BEEN ESTIMATED, USE IT
 
-            if (VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OP') then
                if (LORGANON .and. (SMORMT .gt.0.)) then
                   WK2(I) = MORTEXP(I)*(FINT/5.)
                   WKI = MORTEXP(I)*(FINT/5.)
@@ -1428,7 +1429,7 @@ contains
             if (CR .le.0.17) CRADJ = 1.0-EXP(-(25.0*CR)**2)
             XSITE2 = SITEAR(19)
             XSITE1 = SITEAR(16)
-            if (VARIANTCD.eq.'WC') XSITE1 = 5.21486+0.66486*SITEAR(16)
+            if (CFG_VARIANTCD.eq.'WC') XSITE1 = 5.21486+0.66486*SITEAR(16)
 
             ! OP: IF SMC MODEL TYPE USE MORTMAP(26)=4 INSTEAD OF 1
 
@@ -1439,7 +1440,7 @@ contains
             RBM3 = BM3(ISPC)
             RBM4 = BM4(ISPC)
             RBM5 = BM5(ISPC)
-            if (VARIANTCD.eq.'OP'.and. IMODTY .eq.3.and. ISPC .eq.16) then
+            if (CFG_VARIANTCD.eq.'OP'.and. IMODTY .eq.3.and. ISPC .eq.16) then
                IMRTMP = 4
                RBM0 = -3.12161659
                RBM1 = -0.44724396
@@ -1509,7 +1510,7 @@ contains
                     &DBHA,PTBAL,ACLASS,AVALUE,ALPHA(1),ALPHA(2),ALPHA(3)
             end if
 
-            if (VARIANTCD.eq.'OP') then
+            if (CFG_VARIANTCD.eq.'OP') then
                IF(DEBUG)WRITE(JOSTND,*)'IN MORTS EQNS IMRTMP,I,ISPC,RIP,D,CR,    &
                     &XSITE1,XSITE2,BAL,CRDJ=',IMRTMP,I,ISPC,RIP,D,CR,XSITE1,&
                     &XSITE2,BAL,CRADJ
@@ -1541,7 +1542,7 @@ contains
             !     ONLY INFLUENCE NON-VALID ORGANON TREE RECORDS.
             !      IF (RIP.LT.0.00001) RIP=0.00001
             if (RIP.lt.0.001) RIP = 0.001
-            if (VARIANTCD.ne.'OP') then
+            if (CFG_VARIANTCD.ne.'OP') then
                if ( (1.0-RIP) .lt.0.001 ) RIP = 0.001
             end if
             WKI = P*(1.0-(1.0-RIP)**FINT)*X
@@ -3663,7 +3664,7 @@ contains
            &0.0,      0.0,      0.0,      0.0,      0.0,&
            &0.0,      0.0,      0.0,      0.0/
 
-      select case (VARIANTCD)
+      select case (CFG_VARIANTCD)
       case ('BM')
          B0 = PMSCBM(ISPC)
          B1 = PMDBM(ISPC)
@@ -3676,9 +3677,9 @@ contains
          B0 = PMSCCR(KSPC)
          B1 = PMDCR(KSPC)
       case ('CS','LS','NE')
-         if (VARIANTCD.eq.'CS') KSPC = IMAPCS(ISPC)
-         if (VARIANTCD.eq.'LS') KSPC = IMAPLS(ISPC)
-         if (VARIANTCD.eq.'NE') KSPC = IMAPNE(ISPC)
+         if (CFG_VARIANTCD.eq.'CS') KSPC = IMAPCS(ISPC)
+         if (CFG_VARIANTCD.eq.'LS') KSPC = IMAPLS(ISPC)
+         if (CFG_VARIANTCD.eq.'NE') KSPC = IMAPNE(ISPC)
          B0 = PMSCLS(KSPC)
          B1 = PMDLS(KSPC)
       case ('EC')
@@ -3866,7 +3867,7 @@ contains
            &31,29,30,31,29,30,29,33,31,30,29,34,34,35,34,34,35,33,33,27,23,&
            &26,26,27,26,31,26,19,23,31/
 
-      select case (VARIANTCD)
+      select case (CFG_VARIANTCD)
       case ('IE','KT')
          IPT = IPDGIE(ITYPE,IFOR)
          IPT2 = IPDG2IE(ITYPE,IFOR)
@@ -3908,7 +3909,7 @@ contains
 
       BL = ' '
       LBL = 0
-      if (VARIANTCD.eq.'BC'.or.VARIANTCD.eq.'ON') LBL = 1
+      if (CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') LBL = 1
 
       !  COMPUTE THE FIXMORT OPTION.  LOOP OVER ALL SCHEDULED FIXMORTS
       !  LINCL IS USED TO INDICATE WHETHER A TREE GETS AFFECTED OR NOT
@@ -3916,7 +3917,7 @@ contains
       call OPFIND (1,MYACTS(2),NTODO)
       if (NTODO.gt.0) then
          if (DEBUG) then
-            if (VARIANTCD.eq.'CR') then
+            if (CFG_VARIANTCD.eq.'CR') then
                write(JOSTND,*)'FIXMORT PROCESSING, NTODO= ',NTODO
             else
                write(JOSTND,*)BL(1:LBL)//'FIXMORT PROCESSING, ITODO= ',ITODO
@@ -3932,7 +3933,7 @@ contains
             end if
             if (PRM(3).lt.0.0)PRM(3) = 0.0
             if (PRM(4).le.0.0) then
-               if (VARIANTCD.eq.'BC') then
+               if (CFG_VARIANTCD.eq.'BC') then
                   PRM(4) = 999.*INTOCM
                else
                   PRM(4) = 999.
