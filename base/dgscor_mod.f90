@@ -15,6 +15,7 @@ contains
   subroutine DGSCOR (SSIG,FRM,RHO,RHOCP,IT)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use ARRAYS_MOD, only: OLDRN, WK2
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE ERROR IN DIAMETER GROWTH PREDICTION
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

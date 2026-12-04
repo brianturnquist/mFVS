@@ -13,6 +13,7 @@ module BASDAM_MOD
 contains
 
   subroutine BASDAM(ITREE,ICODES)
+    use ARRAYS_MOD, only: DEFECT, ISPECL
     implicit none
 
     !  SUBROUTINE TO PROCESS THE SPECIAL TREE STATUS CODES, AND
@@ -34,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     integer :: ICODES(6),ITREE,J,ITEMP

@@ -598,6 +598,7 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use RANN_MOD, only: RANN, RANNGET, RANNPUT
     use FMPOFL_MOD, only: FMPOFL_NPROB
+    use ARRAYS_MOD, only: HT, ICR
     implicit none
 
     !  **FMPTRH FIRE-BASE-DATE OF LAST REVISION:  05/18/2004
@@ -611,7 +612,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !     SET THE MAXIMUM NUMBER OF REPLICATIONS.

@@ -18,6 +18,7 @@ contains
     use RDCOM_MOD, only: IDITYP, IRHAB, IRRSP, IRTSPC, NNINF, HABFAC, PAREA, PNINF, RRPSWT, &
          &XMINKL, XXINF, YTKILL, YYINF
     use RDADD_MOD, only: IDPLOT, MINRR, MAXRR
+    use ARRAYS_MOD, only: DBH, ISP, PROB
     implicit none
 
     !  Purpose :
@@ -66,7 +67,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !.... Argument variable declarations.
 

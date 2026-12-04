@@ -78,7 +78,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !.... Local variable declarations.

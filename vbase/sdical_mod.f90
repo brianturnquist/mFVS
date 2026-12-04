@@ -18,6 +18,7 @@ contains
     use EXCLIM_MOD, only: CLMAXDEN
     use DBCHK_MOD, only: DBCHK
     use VARCOM_MOD, only: LBAMAX, ISILFT, XMAXPT
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, IMC, IND1, ISP, ITRE, PROB, WK4
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE MAXIMUM SDI IN EFFECT FOR A STAND.
@@ -39,7 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

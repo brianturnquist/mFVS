@@ -14,6 +14,7 @@ contains
 
   subroutine DAMCDS (II,ICODES)
     use BASDAM_MOD, only: BASDAM
+    use ARRAYS_MOD, only: DAMSEV
     implicit none
 
     !     II    = TREE POINTER FOR LIVE TREES
@@ -21,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     ! Variables
     integer :: I,II
     integer :: ICODES(6)

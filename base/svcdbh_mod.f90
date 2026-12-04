@@ -15,6 +15,7 @@ contains
   subroutine SVCDBH (REMOV,IST)
     use VARCFG_MOD, only: CFG_MAXPLT
     use SVS_STATE_MOD, only: ISVINV, NSVOBJ, IOBJTP, IS2F
+    use ARRAYS_MOD, only: DBH, ITRE, PROB
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -33,7 +34,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

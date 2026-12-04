@@ -24,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     logical :: LCVATV

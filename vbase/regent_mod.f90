@@ -31,6 +31,8 @@ contains
     use KOTCOM_MOD, only: KKTYPE, KOTFOR
     use BCPLOT_MOD, only: BEC, STG, CRLNCCF, LV2ATV, LLTDGOK, SEISHT, V2SEICOR
     use ORGANON_MOD, only: LORGANON, IORG, PN
+    use ARRAYS_MOD, only: ABIRTH, DBH, DG, HT, HTG, ICR, IND1, ISP, ITRE, PCT, PROB, WK3, WK4, &
+         &WK5, ZRAND
     implicit none
 
     !  REGENT COMPUTES SMALL-TREE HEIGHT AND DIAMETER INCREMENTS; REGCON
@@ -47,7 +49,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

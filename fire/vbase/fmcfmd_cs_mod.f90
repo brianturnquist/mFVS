@@ -20,6 +20,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, MOIS
     use FMCOM_MOD, only: FMKOD, FMPROB, HARVYR, LDYNFM, PERCOV
+    use ARRAYS_MOD, only: HT, ISP
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -42,7 +43,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90' ! since using FIA algorithm info
 
     !     LOCAL VARIABLE DECLARATIONS

@@ -21,6 +21,7 @@ contains
     use METRIC_MOD, only: MTOFT, INTOCM
     use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
          &CWTDBH
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, PROB
     implicit none
 
     !  THIS SUBROUTINE COMPUTES A CROWN WIDTH FOR EACH TREE RECORD USING
@@ -31,7 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !  DEFINITIONS:

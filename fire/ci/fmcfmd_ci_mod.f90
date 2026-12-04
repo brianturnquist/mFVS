@@ -20,6 +20,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, PERCOV
+    use ARRAYS_MOD, only: CRWDTH, DBH, ICR, IND1
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -48,7 +49,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

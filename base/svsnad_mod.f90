@@ -22,6 +22,7 @@ contains
          &CRNRTO, FALLDIR, HRATE, ODIA, OLEN, SNGCNWT, SNGDIA, SNGLEN, SPROBS, YHFHTH, YHFHTS, &
          &MXSVOB, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC
     use FMCOM_MOD, only: CROWNW
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, IDTREE, IMC, ISP
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -45,7 +46,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
 

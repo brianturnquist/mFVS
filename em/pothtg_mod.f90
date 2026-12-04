@@ -13,6 +13,7 @@ module POTHTG_MOD
 contains
 
   subroutine POTHTG (I,ISPEC,H,SI50,SI100,PHTG,DEBUG)
+    use ARRAYS_MOD, only: ABIRTH, PROB
     implicit none
 
     ! THIS ROUTINE CALCULATES POTENTIAL HTG USING A VARIETY OF
@@ -21,7 +22,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     logical :: DEBUG

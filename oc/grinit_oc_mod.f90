@@ -33,16 +33,15 @@ contains
          &PTNO, SPECIES, TREENO, TWARNING, USER, BABT, CFSH, CFTD, CFTDHW, LOGLL, LOGML, LOGSH, &
          &LOGTA, LOGTD, MSDI_1, MSDI_2, OAHT, OCC, SITE_1, SITE_2, ACALIB, BART, CR1, DBH1, &
          &EXPAN1, HT1OR, MGEXP, PN, RVARS, SCR1B, STOR, YSF, YST
+    use WORKCM_MOD, only: IWORK1
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'OPCOM.f90'
-    include 'WORKCM.f90'
     include 'PLOT.f90'
 
     ! Variables

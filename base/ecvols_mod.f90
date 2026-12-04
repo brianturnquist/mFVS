@@ -16,6 +16,7 @@ contains
     use REVISE_MOD, only: REVISE
     use VARCFG_MOD, only: CFG_MAXSP
     use ECON_MOD, only: LECBUG, LECON, JOSUME
+    use ARRAYS_MOD, only: BFV, CFV, DBH, IND, ISP, PROB, WK3, MCFV
     implicit none
 
     !  THIS SUBROUTINE IS CALLED TWICE PER CYCLE.
@@ -26,7 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

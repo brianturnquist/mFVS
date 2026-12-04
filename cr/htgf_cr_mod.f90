@@ -29,6 +29,7 @@ contains
     use PDEN_MOD, only: PCCF
     use VARCOM_MOD, only: ISTAGF
     use GGCOM_MOD, only: AGERNG, DSTAG, BAU
+    use ARRAYS_MOD, only: ABIRTH, DBH, DG, HT, HTG, IND1, IND2, ITRE, PCT, PROB
     implicit none
 
     !   THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -37,7 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

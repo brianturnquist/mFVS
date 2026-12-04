@@ -14,6 +14,7 @@ contains
 
   subroutine REASS
     use VARCFG_MOD, only: CFG_MAXSP
+    use ARRAYS_MOD, only: IND, IND1, IND2
     implicit none
 
     !  **REASS** REALLIGNS THE POINTERS VECTORS IND1 AND IND, AND
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

@@ -29,6 +29,7 @@ contains
          &AESNTREES, AESTOCK, ATTRS, MXDENMLT, POTESTAB, SPGMULT, SPMORT1, SPMORT2, SPSITGM, &
          &SPVIAB
     use METRIC_MOD, only: ACRTOHA, FT2PACRTOM2PHA
+    use ARRAYS_MOD, only: DBH, ISP, PROB
     implicit none
 
     !     CLIMATE EXTENSION--AUTOMATIC ESTABLISHMENT ROUTINE
@@ -36,7 +37,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

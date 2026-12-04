@@ -17,6 +17,7 @@ contains
     use DMNAC_MOD, only: DMNAC
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use DMCOM_MOD, only: DMCLMP, DMALPH, DMBETA
+    use ARRAYS_MOD, only: ITRE, PROB
     implicit none
 
     ! **DMOPTS -- NISI  Date of last revision: April 10 1994
@@ -89,7 +90,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Local variables.
 

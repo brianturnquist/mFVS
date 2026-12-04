@@ -24,12 +24,12 @@ contains
     use COMP_MOD, only: COMP
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     use ESHAP_MOD, only: JOREGT
+    use ARRAYS_MOD, only: ABIRTH, DBH, HT, IMC, IND, ISP, PROB, WK3
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     logical :: DEBUG

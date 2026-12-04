@@ -33,7 +33,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     integer :: I,ITFN,JJ

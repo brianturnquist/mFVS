@@ -140,17 +140,17 @@ class ModuleInventoryChecks(unittest.TestCase):
                    if site["name"] == "VARACD" and site["use"] == "runtime assignment"}
         self.assertEqual(writers, {"base/varcfg_mod.f90"})
         self.assertEqual(native_values(ROOT / "common/PRGPRM.f90"), STORAGE | ESTABLISHMENT_STORAGE)
-        # SP06 moved every tree and plot active extent to CFG_MAXTRE,
-        # CFG_MAXTP1 and CFG_MAXPLT. Only the reviewed storage uses remain:
-        # the SSTAGE helpers' dimension dummies (in SSTAGE_MOD since MOD13e,
-        # and in their legacy wrappers) and the STATS EQUIVALENCE (in
-        # STATS_MOD since MOD11c).
+        # SP06 moved active bounds to CFG_MAXTRE, CFG_MAXTP1 and CFG_MAXPLT.
+        # The SSTAGE calls still pass storage dimensions to their helpers.
+        # MOD22 moved the STATS storage offsets and RDTREE to ARRAYS_MOD.
         remaining = {(s["source"], s["name"]) for s in self.configuration["sites"]
                      if s["name"] in ("MAXTRE", "MAXTP1", "MAXPLT") and s["kind"] == "active extent"}
-        self.assertEqual(remaining, {("base/sstage_mod.f90", "MAXTRE"),
-                                     ("base/stats_mod.f90", "MAXPLT")})
+        self.assertEqual(remaining, {("base/sstage_mod.f90", "MAXTRE")})
+        offsets = {(s["source"], s["name"]) for s in self.configuration["sites"]
+                   if s["use"] == "equivalence offset"}
+        self.assertEqual(offsets, {("base/arrays_mod.f90", "MAXPLT"), ("base/arrays_mod.f90", "MAXSP")})
         flagged = {key for key in self.configuration["flagged"] if key.startswith(("MAXTRE", "MAXPLT"))}
-        self.assertEqual(flagged, {"MAXTRE restart"})  # RDTREE's storage declaration in PUTSTD/GETSTD
+        self.assertEqual(flagged, set())
 
     def test_block_data_initializers_run_from_blkinit(self) -> None:
         # SP07: only the shared BLOCK DATA units remain, each a single copy.

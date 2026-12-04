@@ -15,6 +15,7 @@ contains
 
   subroutine AVHT40
     use METRIC_MOD, only: HATOACR
+    use ARRAYS_MOD, only: HT, IND, PROB
     implicit none
 
     !  THIS SUBROUTINE IS USED TO CALCULATE THE AVERAGE HEIGHT
@@ -23,7 +24,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

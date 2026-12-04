@@ -29,6 +29,7 @@ contains
     use COEFFS_MOD, only: BKRAT, RHCON
     use HTCAL_MOD, only: IFINTH
     use MULTCM_MOD, only: XRDMLT, XRHMLT
+    use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ISP, PCT, PROB, WK3
     implicit none
 
     !  THIS SUBROUTINE PREDICTS DIAMETER AND HT GROWTH FOR SOFTWOODS THAT
@@ -56,7 +57,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

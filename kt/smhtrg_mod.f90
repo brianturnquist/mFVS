@@ -14,6 +14,7 @@ contains
 
   subroutine SMHTRG(ISPFL,DEBUG,HTKEEP)
     use VARCFG_MOD, only: CFG_MAXSP
+    use ARRAYS_MOD, only: DBH, HT, IND1, IND2, NORMHT
     implicit none
 
     !  THIS SUBROUTINE IS CALLED FROM CRATET.  IF ALL OF THE TREES IN A
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
 

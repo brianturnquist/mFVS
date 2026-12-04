@@ -21,6 +21,7 @@ contains
          &MININF, FRINGE, OFRATE, ORATE, PAREA, RROBNK, SAREA, STCUT
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI, ROOTL, RRKILL
     use RDADD_MOD, only: MAXRR, BBKILL, FFPROB, OAKL
+    use ARRAYS_MOD, only: DBH, ISP
     implicit none
 
     !  Purpose :
@@ -79,7 +80,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !.... Local variable declarations.

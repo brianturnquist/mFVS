@@ -19,6 +19,7 @@ contains
          &SAREA, XDBH, XHT, YDBH, YHT
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI
     use RDADD_MOD, only: MINRR, MAXRR
+    use ARRAYS_MOD, only: DG, HTG, ISP
     implicit none
 
     !  SUBROUTINE FOR CALCULATING GROWTH INCREMENT REDUCTION
@@ -39,7 +40,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

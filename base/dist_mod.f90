@@ -13,6 +13,7 @@ module DIST_MOD
 contains
 
   subroutine DIST(N,ATTR,PCTWK)
+    use ARRAYS_MOD, only: DBH, IND
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE DIAMETERS CORRESPONDING TO THE
@@ -26,7 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.

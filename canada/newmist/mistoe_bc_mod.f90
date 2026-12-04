@@ -23,6 +23,7 @@ contains
     use MISCOM_MOD, only: DMFLAG, MISFLG, USEMRT, IMIST, MISFIT, DMTALL, SPPDMI, SPPTPA, &
          &YNGMLT, YPLMLT
     use DMCOM_MOD, only: NEWMOD, DMRATE
+    use ARRAYS_MOD, only: HT, HTG, IMC, IND1, ITRE, PROB
     implicit none
 
     !  **MISTOE--MS  Date of last revision:  03/10/05
@@ -170,7 +171,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

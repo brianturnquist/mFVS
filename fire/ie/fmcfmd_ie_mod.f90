@@ -47,7 +47,6 @@ contains
     !.... COMMON INCLUDE FILES.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

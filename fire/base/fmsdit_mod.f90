@@ -20,6 +20,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: BURNYR, FIRKIL, FMICR, FMKOD, FMPROB, FMSLOP, IFMYR1, LFMON, LFMON2, &
          &OLDCRL, OLDHT, OLDCRW, SCCF, TONRMC, TONRMS, TONRMH
+    use ARRAYS_MOD, only: HT, ICR, PROB
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION. THIS ROUTINE IS ENTERED
@@ -37,7 +38,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

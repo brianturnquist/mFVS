@@ -29,17 +29,16 @@ contains
          &MAXSDI, CEPMRT, CEPMSB, DHIMSB, DLOMSB, EFFMSB, QMDMSB, SLPMRT, SLPMSB
     use VOLSTD_MOD, only: LSTATS, VEQNNB, VEQNNC, ALPHA, BFMIND, BFSTMP, BFTOPD, LOGDIA, &
          &LOGVOL
+    use WORKCM_MOD, only: IWORK1
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'OPCOM.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
 
     ! Variables
     character(len=2) :: ANINDEX

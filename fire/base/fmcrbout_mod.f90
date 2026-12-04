@@ -22,6 +22,7 @@ contains
     use FMCOM_MOD, only: FMPROB, LVWEST, NYRS, V2T
     use FMFCOM_MOD, only: IDCRPT, ICRPTB, ICRPTE, ICRPAS, ICMETH, ICMETRC, CRDCAY, BIOCON, &
          &BIOLIVE, BIOREM, BIOSNAG, BIODDW, BIOFLR, BIOSHRB, BIOROOT, CARBVAL
+    use ARRAYS_MOD, only: DBH, HT, ICR, ISP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -43,7 +44,6 @@ contains
 
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     !      INCLUDE 'FMCLCOM.F77'
 
     !     VARIABLE DECLARATIONS

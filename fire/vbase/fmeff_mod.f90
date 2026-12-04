@@ -26,6 +26,7 @@ contains
     use FMCOM_MOD, only: CRBURN, CROWNW, CURKIL, CWD, CWD2B, CWD2B2, FIRKIL, FMICR, FMORTMLT, &
          &FMPROB, GROW, OLDCRW, TCWD2
     use FMFCOM_MOD, only: BURNSEAS, BURNCR, FIRTYPE, PBRNCR, SCH
+    use ARRAYS_MOD, only: CFV, DBH, HT, ISP, MCFV
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -84,7 +85,6 @@ contains
     !.... COMMON INCLUDE FILES.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... VARIABLE DECLARATIONS.
 

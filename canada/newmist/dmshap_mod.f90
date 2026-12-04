@@ -14,6 +14,7 @@ contains
 
   subroutine DMSHAP(DMTRCW, IDMSHP)
     use DBCHK_MOD, only: DBCHK
+    use ARRAYS_MOD, only: DBH, HT, ICR, ISP
     implicit none
 
     ! **DMSHAP -- NISI Date of last revision: 08/05/94
@@ -80,7 +81,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Argument list variables.

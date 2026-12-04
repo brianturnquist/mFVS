@@ -147,7 +147,7 @@ each block batch must resolve member-level resets before moving declarations.
 
 | Proposed owner | Complete COMMON membership |
 |---|---|
-| MOD22 tree/work | ARRAYS, WORKCM |
+| MOD22 tree/work (migrated) | ARRAYS, WORKCM |
 | MOD23 stand/cycle/input | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
 | MOD19 reports (migrated) | OUTCOM, OUTCHR, SUMTAB, FVSSTDCM, GENRCM |
 | MOD18 screen (migrated) | SCREEN |
@@ -301,8 +301,8 @@ Resume with the same selected variant as the writer.
 | Source view | Contract for a later move |
 |---|---|
 | `OUTCOM_MOD` (`OUTCOM.f90` before MOD19), IOSUM through ROSUM | IOSUM is `INTEGER*4(22,MAXCY1)`. Its real view is `ROSUM(20,MAXCY1)`. Each pair of GETSTD/PUTSTD transfers moves 20 words at `ROSUM(1,I)` for `I=1..ICYC+1`. This is the first `20*(ICYC+1)` consecutive words of IOSUM. Word 21 is IOSUM(21,1), and word 23 is IOSUM(1,2). Keep that prefix and leave the unsaved tail untouched on read. MOD19 moved the view unchanged into OUTCOM_MOD, beside IOSUM. |
-| `ARRAYS.f90`, IDTREE through RDTREE | IDTREE is the integer tree ID array. Both serializers transfer its first `ITRN` elements as integers and later repeat those bits through the real alias. Preserve both transfers and their order. |
-| `ARRAYS.f90`, WK6 through INTS, LOGICS and REALS | The 120, 40 and 137 elements reuse the start of the same tree-capacity workspace, in successive phases. WK3 is the separate stream buffer. Keep the current workspace owners and audit the last access to each view before changing its use. |
+| `ARRAYS_MOD` (MOD22), IDTREE through RDTREE | IDTREE is the integer tree ID array. Both serializers transfer its first `ITRN` elements as integers and later repeat those bits through the real alias. Preserve both transfers and their order. |
+| `ARRAYS_MOD` (MOD22), WK6 through INTS, LOGICS and REALS | The 120, 40 and 137 elements reuse the start of the same tree-capacity workspace, in successive phases. WK3 is the separate stream buffer. Keep the current workspace owners and audit the last access to each view before changing its use. |
 | RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. MOD19 moved SVRCOM and its SVSED views into SVS_STATE_MOD. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN`, which MOD20 split from `rd/RDADD.f90` into `rd/RRANN.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
 | Active slices | Keep the existing counts for `ITRN`, `IPTINV`, `ICYC+1` and the `CFG_*` limits where used. PUTGETSP moves the active species rows of each storage-sized column. PUTGETTR moves the legacy word stream using the active tree count as the column span and the storage tree count as the in-memory stride. |
 
@@ -322,10 +322,11 @@ order before the final character. Audit both members of each pair.
 | CLPUT/CLGET | GETSTD restores logical slot 38 through CLSETACTV before the climate pair. The active implementation uses the climate-active guard and the recorded year and species counts. Preserve which variants bind the stubs. |
 
 Keep the existing overlays together until their owning batch has a
-checked equivalent. Retain the OUTCOM_MOD prefix view and the mixed tree-work
-views in STATS, compression, establishment and SVS. Preserve the capacity
-offsets `MAXPLT+1` and `MAXSP+1` in STATS. MOD21 resolved BC's TAPER views
-in LOG_MOD. Keep SITEFPRM's differently typed ORGANON views together
+checked equivalent. OUTCOM_MOD owns the IOSUM prefix view, and MOD22
+moved the STATS, compression, establishment and SVS views beside their
+backing arrays. STATS still splits its work arrays at `MAXPLT+1` and
+`MAXSP+1`. MOD21 resolved BC's TAPER views in LOG_MOD. Keep SITEFPRM's
+differently typed ORGANON views together
 pending bug 90 and defer the remaining local equivalences to their owners.
 Keep current stream gaps, including RDPR's omitted LYAREA (bug 60),
 the IE/BC/ON differences from continuous
@@ -552,6 +553,37 @@ The library's INFO stays at the ORGANON boundary. SITEFPRM stays shared
 with its integer and real views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients).
 AK's active CRNMULT settings remain outside the restart payload, as
 documented in [bug 91](FOUND_BUGS.md#91-an-ak-restart-loses-active-crown-ratio-multipliers).
+
+#### MOD22 tree arrays and shared workspaces
+
+`WORKCM_MOD` owns IWORK1 and WORK1–WORK3 for calibration, mortality,
+cover and stand visualization. SVCMP1 clears WORK1's integer view before
+SVCMP2 records moves and SVCMP3 updates the objects. SVTDEL uses the same
+view to flag deleted records. GRINIT, DGDRIV and the other callers keep
+their existing initialization and scratch-array writes.
+
+`ARRAYS_MOD` owns the 60 former COMMON members, with the same kinds and
+dimensions, including `DAMSEV(6,MAXTRE)` and `HT2TD(MAXTRE,2)`. Tree
+input, sorting, compression, tripling and deletion keep the existing
+record order and use the active `CFG_MAXTRE` and `CFG_MAXTP1` bounds.
+The procedure scopes that need a second view import it by its former
+local name.
+
+| Consumer | Shared storage |
+|---|---|
+| GETSTD, PUTSTD | IDTREE and RDTREE share the full tree array. Both transfers use `ITRN`. The integer, logical and real scalar groups use the first 120, 40 and 137 words of WK6. WK3 stays separate and uses the 1,024-word record size. |
+| COMPRS | Five double-precision observations occupy the first ten words of WK6. The observations are consumed before WK6 is reused for distances. |
+| ESFLTR, BMSTAGE | Integer sort views of WK5 and, for ESFLTR, WK6. |
+| PTBAL | Integer indices in the first `MAXPLT` words of WK6. |
+| HTGSTP | OPGET writes WK6 and the TOPKILL and HTGSTOP handling reads words 2 through 6 as scalar parameters. |
+| STATS | Each of WK3 and WK4 holds two `MAXPLT` sections, and each of WK5 and WK6 holds two `MAXSP` sections. The active plot and species counts still bound the calculation. |
+
+The alias probe checked addresses, offsets, and integer, real, logical
+and double-precision views. The five-dimension poison run covers the
+same 364 arrays, including 59 ARRAYS and four WORKCM members. It writes
+each backing array once. LBIRTH is logical and retains its previous
+exclusion. MOD22 removed the two COMMON data symbols. The executable
+and documented shared-library entry points use the new owners.
 
 ## Variant configuration and name collisions (SP01, SP02)
 

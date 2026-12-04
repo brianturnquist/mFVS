@@ -48,6 +48,7 @@ contains
     use PDEN_MOD, only: OLDFNT
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use VARCOM_MOD, only: LBAMAX, MAXSDI
+    use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HTG, ISP, WK1, WK3, WK4, MCFV, SCFV
     implicit none
 
     !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.
@@ -57,7 +58,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'OPCOM.f90'
 

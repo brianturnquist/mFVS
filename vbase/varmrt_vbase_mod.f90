@@ -15,6 +15,7 @@ module VARMRT_VBASE_MOD
 contains
 
   subroutine VARMRT_VBASE(TOKILL,DEBUG,SUMKIL)
+    use ARRAYS_MOD, only: HT, ISP, PROB, WK2
     implicit none
 
     ! SUBROUTINE TO DISTRIBUTE MORTALITY ACCORDING TO PERCENTILE AND
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

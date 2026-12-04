@@ -18,6 +18,7 @@ contains
     use ESTUMP_MOD, only: ESTUMP
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: BURNYR, FIRKIL, FMICR, LFMON, LFMON2, PBURNYR
+    use ARRAYS_MOD, only: DBH, HT, ICR, ISP, ITRE, PROB, WK2
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -41,7 +42,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

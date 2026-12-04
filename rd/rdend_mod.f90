@@ -21,6 +21,7 @@ contains
          &WK22
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, ROOTL, RRKILL
     use RDADD_MOD, only: MINRR, MAXRR, BBKILL, DPROB, OAKL
+    use ARRAYS_MOD, only: DBH, ISP, PROB, WK2
     implicit none
 
     !  Purpose :
@@ -61,7 +62,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declarations
 

@@ -14,6 +14,7 @@ contains
 
   subroutine FMOLDC
     use FMCOM_MOD, only: CROWNW, FMICR, OLDCRL, OLDHT, OLDCRW
+    use ARRAYS_MOD, only: HT
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -45,7 +46,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !.... Variable declarations.

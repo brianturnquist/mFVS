@@ -14,11 +14,11 @@ contains
 
   subroutine BADIST_NE(DEBUG)
     use TWIGCOM_MOD, only: EBAU
+    use ARRAYS_MOD, only: DBH, PROB
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

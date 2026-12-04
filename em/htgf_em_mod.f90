@@ -24,6 +24,7 @@ contains
     use COEFFS_MOD, only: H2COF, HDGCOF, HTCON
     use MULTCM_MOD, only: XHMULT
     use HTCAL_MOD, only: LHCOR2, HCOR2
+    use ARRAYS_MOD, only: ABIRTH, DBH, DG, HT, HTG, ICR, IND1, PCT, PROB, WK1
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -35,7 +36,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

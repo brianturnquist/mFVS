@@ -46,6 +46,9 @@ contains
     use OUTCOM_MOD, only: ITITLE, IOSPCT, OBFCUR, OCVCUR, OMCCUR, ONTCUR, OSCCUR, OAGBIOCUR, &
          &OMERBIOCUR, OCSAWBIOCUR, OFOLIBIO, OFOLICARB, OAGCARBCUR, OMERCARBCUR, OCSAWCARBCUR, &
          &OSPCT
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, DBH, DG, HT, IMC, IND, ISP, OLDPCT, PCT, PROB, WK2, &
+         &WK3, MCFV, SCFV, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, &
+         &CUBSAW_CARB, FOLI_BIO, FOLI_CARB
     implicit none
 
     !     UPDATES TREE DESCRIPTIONS, COMPUTES END-OF-CYCLE SHRUB AND
@@ -56,7 +59,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'OPCOM.f90'

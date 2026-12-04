@@ -30,14 +30,14 @@ contains
     use DB_STATE_MOD, only: ICUTLIST, IOUTDBREF, CASEID
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3, FT2PACRTOM2PHA
     use VARCOM_MOD, only: PTBALT
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HT2TD, HTG, ICR, IDTREE, &
+         &IMC, IND1, ISP, ISPECL, ITRE, ITRUNC, LBIRTH, NORMHT, PCT, WK1, WK3, MCFV, SCFV
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
     include 'wdbkwtdata.inc'
 
     ! Variables

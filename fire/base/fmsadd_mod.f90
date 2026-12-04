@@ -21,6 +21,7 @@ contains
     use FMCOM_MOD, only: DBHS, DENIH, DENIS, DEND, DSPDBH, FIRKIL, HARD, HTDEAD, HTIH, HTIS, &
          &LFMON, MAXHT, MINHT, NSNAG, PSOFT, SNGNEW, SPS, YRDEAD
     use FMFCOM_MOD, only: CRDCAY, BIOROOT
+    use ARRAYS_MOD, only: DBH, HT, ISP, ITRUNC, NORMHT
     implicit none
 
     ! PURPOSE:
@@ -72,7 +73,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     real    :: DENJ,MIDHT(MAXSP,19),MINDEN,TOTDEN,UNFIRE

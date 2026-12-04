@@ -17,6 +17,7 @@ contains
     use RDSTP_MOD, only: RDSTP
     use RDCOM_MOD, only: IRTSPC, ISPS, STCUT
     use RDARRY_MOD, only: PROBIT, ROOTL
+    use ARRAYS_MOD, only: DBH, ISP
     implicit none
 
     !  ADD TO THE STUMP LIST.
@@ -54,7 +55,6 @@ contains
     !.... COMMON INCLUDE FILES
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variables
 

@@ -90,6 +90,7 @@ contains
     use VOLSTD_MOD, only: LSTATS, ALPHA, BFMIND, BFSTMP, BFTOPD
     use VARCOM_MOD, only: PCOM, LBAMAX, LFLAGV, MFLMSB, ISTAGF, MAXSDI, CEPMSB, DHIMSB, DLOMSB, &
          &EFFMSB, QMDMSB, SLPMSB
+    use ARRAYS_MOD, only: DEFECT, WK6
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -101,7 +102,6 @@ contains
     ! Common blocks
     include  'PRGPRM.f90'
 
-    include  'ARRAYS.f90'
 
 
     include  'CONTRL.f90'
@@ -119,7 +119,6 @@ contains
 
 
 
-    include  'WORKCM.f90'
 
     ! Variables
     integer :: IDUM1,IDUM2,IDUM3,IHAB,NEWYR,ISPEC,IFOREST,INTDIST,IFORST

@@ -14,6 +14,7 @@ contains
 
   subroutine SVTDEL(INDEX,IVACT)
     use SVS_STATE_MOD, only: JSVOUT, NSVOBJ, IOBJTP, IS2F
+    use WORKCM_MOD, only: IWKCM1 => WORK1_INT
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -27,13 +28,10 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'WORKCM.f90'
 
     ! Variables
     integer :: IVACT,I,II,ISVOBJ,IPT
     integer :: INDEX(MAXTRE)
-    integer :: IWKCM1(MAXTRE)
-    equivalence (IWKCM1,WORK1)
 
     if (JSVOUT.eq.0) return
     if (IVACT.eq.0) return

@@ -30,6 +30,11 @@ contains
     use TREDEL_MOD, only: TREDEL
     use ESTREE_MOD, only: IESTAT
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use ARRAYS_MOD, only: BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HT2TD, HTG, ICR, IDTREE, IMC, &
+         &IND, IND1, IND2, ISP, ISPECL, ITRE, ITRUNC, KUTKOD, NORMHT, OLDPCT, PCT, PROB, WK1, &
+         &WK2, WK3, WK4, WK5, WK6, ZRAND, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, &
+         &MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, &
+         &FOLI_CARB, OBSERV => WK6_OBSERV
     implicit none
 
     !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS
@@ -83,7 +88,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
@@ -103,13 +107,12 @@ contains
     real    :: ABVGRD_BIOI,MERCH_BIOI,CUBSAW_BIOI,FOLI_BIOI,ABVGRD_CARBI,MERCH_CARBI,CUBSAW_CARBI, &
          & FOLI_CARBI,CARB_FRACI
 
-    parameter (NRANK = 5, NRANK1 = NRANK+1, LEN1 = NRANK1*(NRANK1+1)/2, &
+    parameter (NRANK = size(OBSERV), NRANK1 = NRANK+1, LEN1 = NRANK1*(NRANK1+1)/2, &
          & LEN2 = NRANK*NRANK1/2,   LEN3 = NRANK*NRANK)
 
     double precision :: XTX(LEN2),EIVECT(LEN3),DTRN,XSUM(NRANK)
-    double precision :: RMEANS(NRANK),STDDEV(NRANK),VARS(NRANK),OBSERV(NRANK)
+    double precision :: RMEANS(NRANK),STDDEV(NRANK),VARS(NRANK)
     logical :: LDEBG,LTRNK,L2,LTWO
-    equivalence (OBSERV,WK6)
     integer*4 :: IDCMP2
     data RNGMIN/0.00001/,ALGTOL/0.066/
     data IDCMP2/20000000/

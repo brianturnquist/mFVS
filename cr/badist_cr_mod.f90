@@ -16,11 +16,11 @@ contains
   subroutine BADIST_CR(DEBUG)
     use VARCFG_MOD, only: CFG_MAXSP
     use GGCOM_MOD, only: SEEDS, TPAT, BAU, BCLAS, TBA, TCLAS
+    use ARRAYS_MOD, only: DBH, HT, ISP, PROB, WK3
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

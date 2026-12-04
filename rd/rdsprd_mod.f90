@@ -24,6 +24,7 @@ contains
          &RRSRAD, SAREA, SDRATE, SPRQMD, XMINKL, XRRS, XXINF, YRRS, YYINF
     use RDARRY_MOD, only: PROBI, PROBIT, PROBIU, ROOTL
     use RDADD_MOD, only: LONECT, PINT, FFPROB, SPPROP, SPYTK
+    use ARRAYS_MOD, only: DBH, IND1, ISP
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE RATE OF SPREAD OF DISEASE CENTER
@@ -139,7 +140,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     logical :: DEBUG

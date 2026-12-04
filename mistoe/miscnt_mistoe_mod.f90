@@ -43,6 +43,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use MISCOM_MOD, only: IMIST
+    use ARRAYS_MOD, only: ISP
     implicit none
 
     !.... Parameter statements.
@@ -54,7 +55,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !.... Variable declarations.

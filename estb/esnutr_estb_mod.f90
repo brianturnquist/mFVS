@@ -29,6 +29,7 @@ contains
     use OUTCOM_MOD, only: OCVCUR, OCVREM, ONTCUR, ONTREM
     use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IDSDAT, IPINFO, ITRNRM, IYRLRM, NTALLY, &
          &STOADJ, THRES1, THRES2, XTES, HTADJ, XESMLT
+    use ARRAYS_MOD, only: DBH, IND
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.
@@ -37,7 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

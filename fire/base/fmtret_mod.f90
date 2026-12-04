@@ -21,6 +21,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use FMCOM_MOD, only: CURKIL, CWD, FIRKIL, FMPROB, PBURNYR
     use FMFCOM_MOD, only: LFLBRN, MOIS
+    use ARRAYS_MOD, only: DBH, HT, ISP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -53,7 +54,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !.... Variable declarations.

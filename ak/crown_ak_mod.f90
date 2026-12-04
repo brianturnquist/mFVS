@@ -23,6 +23,7 @@ contains
     use PDEN_MOD, only: PTPA
     use VARCOM_MOD, only: PTBAA, XMAXPT
     use CRCOEF_MOD, only: CRINT, CRHDR, CRRD, CRDQMD, CRNMLT, DHI, DLOW, ICFLG
+    use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT
     implicit none
 
     !  THIS ROUTINE IS CALLED FROM **CRATET** TO DUB
@@ -34,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

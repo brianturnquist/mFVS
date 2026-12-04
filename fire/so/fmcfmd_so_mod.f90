@@ -22,6 +22,7 @@ contains
     use FMCOM_MOD, only: BURNYR, DBHS, DENIH, DENIS, FMICR, FMKOD, FMPROB, HARVYR, LDYNFM, &
          &NSNAG, PERCOV
     use SSTGMC_MOD, only: CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, TPAMIN
+    use ARRAYS_MOD, only: DBH, ISP, WK2
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -54,7 +55,6 @@ contains
     !.... COMMON INCLUDE FILES.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS

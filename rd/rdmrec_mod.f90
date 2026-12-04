@@ -18,6 +18,7 @@ contains
     use RDCOM_MOD, only: IRTSPC, ISPS, STCUT
     use RDARRY_MOD, only: ROOTL, RRKILL
     use RDADD_MOD, only: BBKILL, OAKL
+    use ARRAYS_MOD, only: DBH
     implicit none
 
     !  Purpose :
@@ -55,7 +56,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declaraions.
 

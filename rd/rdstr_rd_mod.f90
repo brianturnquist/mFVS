@@ -24,6 +24,7 @@ contains
          &PROOT, RROOTT, RSLOP, STCUT, WK22
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, ROOTL
     use RDADD_MOD, only: MINRR, MAXRR, SPINF
+    use ARRAYS_MOD, only: DBH, HT, ISP
     implicit none
 
     !  SUBROUTINE FOR DECREASING INFESTED TREES WHEN CUTTING OR
@@ -61,7 +62,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

@@ -36,6 +36,7 @@ contains
     use DMCOM_MOD, only: RADIUS, VOLUME, FST, LST, CRTHRD, BPCNT, ACTIVE, KNT, INDX, MESH, &
          &MXHT, MXTHRX, DSTLEN, TWOPIE, NTDN, DCDN, DMDMR, DMRATE, DMRDMX, DMOPQM, DMOPAQ, &
          &DMOPQ2, DMKTUN, DMDETH, DMSURV, NEWSPR, NEWINT, DMINF, SHADE, BRKPNT, PBRKPT
+    use ARRAYS_MOD, only: IND1, PROB
     implicit none
 
     ! **DMTREG -- NISI  Date of last revision: 12/20/03
@@ -210,7 +211,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Local variables.
 

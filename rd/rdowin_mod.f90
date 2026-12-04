@@ -20,6 +20,7 @@ contains
          &ROWIBP, ROWIND, SAREA, STEMSI, STEMSL, TSTEMS, WINDN, WINDSP
     use RDARRY_MOD, only: ISTEML, ISTEMI, FPROB, PROBI, PROBIU, PROPI, RRKILL, WINDWL, WINDWI
     use RDADD_MOD, only: MAXRR, FFPROB, OAKL
+    use ARRAYS_MOD, only: ICR, IND1, ISP, PCT
     implicit none
 
     !  Purpose :
@@ -70,7 +71,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declarations.
 

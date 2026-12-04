@@ -28,6 +28,7 @@ contains
          &OMERCARBCUR, OMERCARBREM, OCSAWCARBCUR, OCSAWCARBREM
     use SUMTAB_MOD, only: MAIFLG, NEWSTD, IBTCCF, IOLDBA, AGELST, TOTREM, BCYMAI
     use VARCOM_MOD, only: ISILFT
+    use ARRAYS_MOD, only: DBH, HT, PROB
     implicit none
 
     !     CALLED FROM EVMON, LOADS AND MAINTAINS THE TEST VARIABLE TABLES.
@@ -49,7 +50,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'OPCOM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'

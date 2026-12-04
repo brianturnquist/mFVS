@@ -21,6 +21,7 @@ contains
          &MINDBH, MININF, FRINGE, OFRATE, OOAREA, ORATE, PAREA, PCENTS, PCOLO, PRANKL, RRJINC
     use RDARRY_MOD, only: PROBI, PROPI
     use RDADD_MOD, only: MAXRR, PROAKL
+    use ARRAYS_MOD, only: DBH, IND1
     implicit none
 
     !  Purpose :
@@ -84,7 +85,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

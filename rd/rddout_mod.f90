@@ -23,6 +23,7 @@ contains
     use RDARRY_MOD, only: PROBI, PROBIU
     use RDADD_MOD, only: MINRR
     use METRIC_MOD, only: LMTRIC, INTOCM, ACRTOHA
+    use ARRAYS_MOD, only: DBH, IND1
     implicit none
 
     !  Purpose :
@@ -151,7 +152,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !.... Dimension statements for local variables.
 

@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CROWNW, CWD, CWD2B, CWD2B2, CWDNEW, DKRCLS, FMPROB, LEAFLF, LIMBRK, &
          &NYRS, OLDCRW
+    use ARRAYS_MOD, only: ISP
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -55,7 +56,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... Variable declarations.
 

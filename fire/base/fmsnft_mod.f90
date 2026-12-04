@@ -15,6 +15,7 @@ contains
   subroutine FMSNFT(IFFEFT)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use FMCOM_MOD, only: FMPROB
+    use ARRAYS_MOD, only: DBH, ISP
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -30,7 +31,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90' ! since using FIA algorithm info
 
     !     LOCAL VARIABLE DECLARATIONS

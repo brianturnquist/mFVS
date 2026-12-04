@@ -13,11 +13,11 @@ module LNKCHN_MOD
 contains
 
   subroutine LNKCHN (ITREE)
+    use ARRAYS_MOD, only: IND2, ISP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

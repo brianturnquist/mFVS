@@ -30,6 +30,7 @@ contains
     use KOTCOM_MOD, only: KKTYPE, KOTFOR
     use BCPLOT_MOD, only: BEC_DESCRIPTION, BEC, DGLD1, DGBAL1, DGCR1, DGDBAL1, DGDBAL2, DGCCF1, &
          &DGDSQ1, LV2ATV, V2SEICOR
+    use ARRAYS_MOD, only: ABIRTH, DBH, DG, HT, ICR, IMC, IND1, ISP, ITRE, PCT, PROB, WK2
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE VALUE OF DDS (CHANGE IN SQUARED
@@ -56,7 +57,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

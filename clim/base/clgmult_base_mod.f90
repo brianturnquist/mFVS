@@ -21,13 +21,13 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use CLIMATE_MOD, only: LCLIMATE, INDXSPECIES, IXD100, IXDD0, IXDD5, IXGSP, IXMAT, IXMMIN, &
          &IXMTCM, IXPSITE, NYEARS, YEARS, ATTRS, CLGROWMULT, SPGMULT, SPSITGM, SPVIAB
+    use ARRAYS_MOD, only: ABIRTH, DBH, ISP, PROB
     implicit none
 
     !     CLIMATE EXTENSION -- COMUTES TREE-LEVEL GROWTH MULTIPLIER
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -30,6 +30,7 @@ contains
     use COEFFS_MOD, only: CRCON
     use BCPLOT_MOD, only: MRT_ICH, MRT_IDF, BEC, CRHTDBH, CRHT, CRDBH2, CRBAL, CRLNCCF, CRSD, &
          &LV2ATV
+    use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ISP, ITRUNC, NORMHT, OLDPCT, PCT
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -51,7 +52,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

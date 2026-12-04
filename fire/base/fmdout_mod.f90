@@ -26,6 +26,7 @@ contains
     use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, IFLALB, IFLALE, IDFLAL, IFAPAS, IDWPAS, &
          &IDCPAS, IDDWRP, IDDWCV, IDWRPB, IDWRPE, IDWCVB, IDWCVE, BIOCON, BIOLIVE, BIOREM, &
          &BIOSNAG, BIODDW, BIOFLR, BIOSHRB
+    use ARRAYS_MOD, only: DBH, HT, ICR, ISP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -59,7 +60,6 @@ contains
     !.... COMMON INCLUDE FILES.
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... VARIABLE DECLARATIONS.
     ! Variables

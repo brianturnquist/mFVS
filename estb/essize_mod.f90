@@ -15,10 +15,10 @@ contains
     use ESSPRT_MOD, only: SPRTHT
     use COEFFS_MOD, only: HT1, HT2
     use VARCOM_MOD, only: IABFLG, AA
+    use ARRAYS_MOD, only: DBH, HT, ICR, PROB
     implicit none
 
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

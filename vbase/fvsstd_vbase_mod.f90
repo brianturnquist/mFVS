@@ -30,6 +30,9 @@ contains
     use HTCAL_MOD, only: IHTG
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use VARCOM_MOD, only: PTBALT
+    use WORKCM_MOD, only: WORK1
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
+         &IND1, ISP, ISPECL, ITRE, ITRUNC, NORMHT, PCT, PROB, WK2, WK3, YRDLOS, MCFV, SCFV
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.
@@ -38,10 +41,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
     include 'OPCOM.f90'
 
     ! Variables

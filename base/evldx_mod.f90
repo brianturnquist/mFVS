@@ -32,6 +32,9 @@ contains
          &TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA, BTUTOKJ
     use STDSTK_MOD, only: PMRBFV, PMRCFV, PTOCFV, PSCFV
     use SSTGMC_MOD, only: LCALC, OSTRST
+    use WORKCM_MOD, only: WORK1
+    use ARRAYS_MOD, only: BFV, CFV, CRWDTH, DBH, DG, HT, IMC, ISP, ITRE, PROB, WK1, WK2, WK4, &
+         &MCFV, SCFV
     implicit none
 
     !     CALLED FROM ALGEVL
@@ -49,10 +52,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'OPCOM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
 
     ! Variables
     integer :: M,I1,I2,I3,I4,INDEX(MAXTRE),ISRTI

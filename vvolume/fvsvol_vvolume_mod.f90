@@ -39,6 +39,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD, LOGDIA, LOGVOL, CFLDIA, &
          &CFLVOL, BFLDIA, BFLVOL
+    use ARRAYS_MOD, only: HT2TD, IMC
     implicit none
 
     !  THIS SUBROUTINE CALLS THE VOLINIT ROUTINE TO ACCESS THE
@@ -49,7 +50,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

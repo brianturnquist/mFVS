@@ -22,6 +22,7 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKRCLS, FLIVE, FMPROB, FMTBA, OLDCOVTYP, PERCOV
+    use ARRAYS_MOD, only: CRWDTH, DBH, ISP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -60,7 +61,6 @@ contains
 
     !.... Common include files.
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !.... Variable declarations.

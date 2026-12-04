@@ -16,6 +16,7 @@ contains
     use CVMAPSP_MOD, only: CVMAPSP
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: COVOPT, TRFBMS
+    use ARRAYS_MOD, only: DBH, DG, HT, ICR, ISP, ITRE
     implicit none
 
     !  **CVCBMS** COMPUTES FOLIAGE BIOMASS FOR INDIVIDUAL TREES.
@@ -55,7 +56,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

@@ -15,6 +15,7 @@ contains
   subroutine CVCW (LTHIN)
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: CRAREA, TRECW
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, PROB
     implicit none
 
     !  COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.
@@ -42,7 +43,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

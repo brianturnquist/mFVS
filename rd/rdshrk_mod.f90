@@ -19,6 +19,7 @@ contains
          &PROBD, ROOTD, ROTSIT, RRATES, SHCENT, XMINLF
     use RDARRY_MOD, only: PROBIT, PROBIU
     use RDADD_MOD, only: DECFN, RSITFN, YRSITF
+    use ARRAYS_MOD, only: IND1
     implicit none
 
     !  Purpose :
@@ -60,7 +61,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

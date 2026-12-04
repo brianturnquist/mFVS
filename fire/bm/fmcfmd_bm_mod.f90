@@ -19,6 +19,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, PERCOV
+    use ARRAYS_MOD, only: DBH
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -47,7 +48,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 
@@ -351,21 +351,18 @@ contains
     use COVOLP_MOD, only: COVOLP
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXTRE
+    use ARRAYS_MOD, only: CRWDTH, HT, PROB, WK6, INDEX => WK5_INT
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !     INDEX: HT-ORDERED LIST OF TREE INDEX
     !     LA:    INDEX OF MEMBERS IN LAYER "A"
 
     ! Variables
-    integer :: INDEX(MAXTRE)
     logical :: LA(MAXTRE)
-
-    equivalence (WK5,INDEX)
 
     real    :: CCA,CCB
 

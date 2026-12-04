@@ -15,6 +15,7 @@ contains
   subroutine PTBAL
     use DBCHK_MOD, only: DBCHK
     use VARCOM_MOD, only: PTBAA, PTBALT
+    use ARRAYS_MOD, only: DBH, IND, IND2, ITRE, PROB, WK5, IPNDX => WK6_POINT_INDEX
     implicit none
 
     !     COMPUTES THE POINT BASAL AREA IN LARGER TREES.  THIS IS A
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
@@ -33,11 +33,7 @@ contains
 
     integer :: I,II,IP,N,NP
 
-    integer :: IPNDX(MAXPLT)
-
     real    :: XBALT
-
-    equivalence (WK6,IPNDX)
 
     !     CHECK FOR DEBUG.
 

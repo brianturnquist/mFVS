@@ -14,6 +14,7 @@ contains
 
   subroutine MSBMRT(EFFMRT,T2KILL,DLO,DHI,MFLAG,DEBUG)
     use BRATIO_MOD, only: BRATIO
+    use ARRAYS_MOD, only: DBH, DG, HT, IND, ISP, PROB, WK2
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SIMULATE BREAKUP OF OVERMATURE STANDS
@@ -37,7 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

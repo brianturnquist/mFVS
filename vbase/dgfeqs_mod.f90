@@ -19,6 +19,7 @@ contains
   subroutine DGFRWGS(I,ISPC,D,CR,BAL,PRD,CONSPP,DEBUG,PBAL,DDS)
     use COEFFS_MOD, only: COR, COR2
     use VARCOM_MOD, only: PTBAA
+    use ARRAYS_MOD, only: HT, ITRE, PCT
     implicit none
 
     !  GIANT SEQUOIA AND COASTAL REDWOOD (EQUATIONS FIT BY MARK CASTLE IN
@@ -27,7 +28,6 @@ contains
     !  FOR THESE SPECIES.  PBAL IS RETURNED FOR THE CALLER'S DIAGNOSTICS.
 
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

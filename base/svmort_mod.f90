@@ -15,6 +15,7 @@ contains
   subroutine SVMORT (ICALLER, CUMMORT, ICURYEAR)
     use SVRMOV_MOD, only: SVRMOV
     use SVS_STATE_MOD, only: IMORTCNT, SVMSAVE
+    use ARRAYS_MOD, only: WK2
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -44,7 +45,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !     SUM= TOTAL CHANGE IN MORT THIS CALL

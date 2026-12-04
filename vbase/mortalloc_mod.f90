@@ -12,13 +12,13 @@ module MORTALLOC_MOD
 contains
 
   subroutine MORTALLOC(TOKILL,DEBUG,SUMKIL,PASS1,TEMKIL,JPASS,EFFTR,TEMWK2)
+    use ARRAYS_MOD, only: PROB, WK2
     implicit none
 
     ! Distribute mortality using efficiencies prepared by the variant caller.
     ! The caller retains background mortality and initialization in their
     ! original order. Preserve the allocation arithmetic and stopping rules.
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     real    :: TOKILL,SUMKIL,PASS1,TEMKIL,EFFTR(MAXTRE),TEMWK2(MAXTRE)

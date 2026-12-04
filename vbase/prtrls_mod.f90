@@ -26,6 +26,9 @@ contains
     use GROHED_MOD, only: GROHED
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3, FT2PACRTOM2PHA
     use VARCOM_MOD, only: PTBALT
+    use WORKCM_MOD, only: WORK1
+    use ARRAYS_MOD, only: BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, IND1, &
+         &ISP, ISPECL, ITRE, ITRUNC, PCT, PROB, WK1, WK2, WK3, MCFV, SCFV
     implicit none
 
     !     PRINT THE TREE LIST.
@@ -34,10 +37,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
 
     ! Variables
     logical :: LFORMT,LHD,LOK,LRC,LTREE

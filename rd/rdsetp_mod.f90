@@ -26,6 +26,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROPI
     use RDADD_MOD, only: LPLINF, RRTINV, IANPLT, IDPLOT, IPRFL, IRDPLT, LONECT, MINRR, MAXRR, &
          &PLPROP, SDISLP, SDNORM, SPPROP, YINCPT
+    use ARRAYS_MOD, only: IND1, ISP, PROB
     implicit none
 
     !  SUBROUTINE FOR CALCULATING VALUES OF ROOT DISEASE VARIABLES
@@ -115,7 +116,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declarations
 

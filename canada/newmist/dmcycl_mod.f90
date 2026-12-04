@@ -20,6 +20,7 @@ contains
     use DMCOM_MOD, only: VOLUME, CRTHRD, BPCNT, IMMAT, LATENT, SUPRSD, ACTIVE, DEAD_BC, MESH, &
          &MXHT, DMTINY, MAXBC, ZPDN, DMRDMX, DMLTRX, DMLTNP, DMFLWR, DMCAP, DMSURV, NEWSPR, &
          &NEWINT, DMINF, DMINF_BC, SHADE, BRKPNT, BC
+    use ARRAYS_MOD, only: IND1
     implicit none
 
     ! **DMCYCL -- NISI  Date of last revision April 7 1994
@@ -145,7 +146,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Local variables.

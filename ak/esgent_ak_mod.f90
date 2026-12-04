@@ -17,6 +17,7 @@ contains
     use SPESRT_MOD, only: SPESRT
     use REGENT_MOD, only: REGENT
     use ESCOMN_MOD, only: HHTMAX, SUMPI, SUMPX
+    use ARRAYS_MOD, only: DBH, DG, HT, HTG, IMC, ISP, PROB, WK4
     implicit none
 
     ! ESTB $Id: esgent.f 2448 2018-07-10 17:04:02Z gedixon $
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

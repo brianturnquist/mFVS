@@ -25,6 +25,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
+    use ARRAYS_MOD, only: DBH, DG, HT, HTG, IND1, PCT
     implicit none
 
     !  THIS SUBROUTINE COMPUTES A RATIO OF THE FERTILIZATION TREATMENT
@@ -38,7 +39,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

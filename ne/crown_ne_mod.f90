@@ -18,6 +18,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND1, ISP, ITRUNC, NORMHT
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -34,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
 

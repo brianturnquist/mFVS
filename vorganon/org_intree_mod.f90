@@ -30,6 +30,8 @@ contains
     use HTCAL_MOD, only: IHTG
     use STDSTK_MOD, only: PDBH, PHT
     use ORGANON_MOD, only: INDS, ACALIB
+    use ARRAYS_MOD, only: ABIRTH, DAMSEV, DBH, DG, HT, HTG, ICR, IDTREE, IMC, ISP, ISPECL, ITRE, &
+         &ITRUNC, KUTKOD, NORMHT, PROB, ZRAND
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -46,7 +48,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

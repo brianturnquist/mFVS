@@ -17,6 +17,7 @@ contains
     use RDCOM_MOD, only: IDITYP, IRTSPC, PAREA, PRANKL, REINEK, SAREA
     use RDARRY_MOD, only: FPROB, PROBIT, PROBIU, PROBL
     use RDADD_MOD, only: MINRR, MAXRR, PROAKL
+    use ARRAYS_MOD, only: DBH, IND1, ISP
     implicit none
 
     !  Purpose :
@@ -86,7 +87,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

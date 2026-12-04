@@ -20,6 +20,7 @@ contains
     use FMCROWE_MOD, only: FMCROWE
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CROWNW, GROW, V2T
+    use ARRAYS_MOD, only: DBH, HT, ICR, ISP, ITRUNC, PROB
     implicit none
 
     !     CALLED FROM: FMSDIT, FMPRUN
@@ -53,7 +54,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !  VARIABLE DECLARATIONS
 

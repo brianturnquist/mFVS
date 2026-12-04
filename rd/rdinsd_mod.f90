@@ -22,6 +22,7 @@ contains
          &PNINF, PROBD, PTRE, ROOTD, RRGEN, RRIARE, RRIDIM, RRIMEN, RRIRAD, XRRI, YRRI
     use RDARRY_MOD, only: PROBI, PROBIT, PROBIU, PROPI, ROOTL
     use RDADD_MOD, only: INFISD, MAXRR, PINT, ANUINF, OAKL, SPPROP, SPTRAN
+    use ARRAYS_MOD, only: IND1, ISP
     implicit none
 
     !  Purpose :
@@ -78,7 +79,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declarations.
 

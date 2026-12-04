@@ -21,14 +21,14 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use ERRGRO_MOD, only: ERRGRO
     use DB_STATE_MOD, only: IOUTDBREF, IVBCCUTLST, CASEID
+    use ARRAYS_MOD, only: CFV, IDTREE, IND1, ISP, ITRE, ITRUNC, WK3, MCFV, SCFV, ABVGRD_BIO, &
+         &MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_BIO, FOLI_CARB
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
     include 'wdbkwtdata.inc'
 
     ! Variables

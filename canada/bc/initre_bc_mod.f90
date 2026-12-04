@@ -89,6 +89,7 @@ contains
     use VARCOM_MOD, only: PCOM, LBAMAX, LFLAGV, MFLMSB, ISTAGF, MAXSDI, CEPMSB, DHIMSB, DLOMSB, &
          &EFFMSB, QMDMSB, SLPMSB
     use BCPLOT_MOD, only: BEC
+    use ARRAYS_MOD, only: DEFECT, WK6
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -100,7 +101,6 @@ contains
     ! Common blocks
     include  'PRGPRM.f90'
 
-    include  'ARRAYS.f90'
 
 
     include  'CONTRL.f90'
@@ -118,7 +118,6 @@ contains
 
 
 
-    include  'WORKCM.f90'
 
 
 

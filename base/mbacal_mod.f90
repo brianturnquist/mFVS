@@ -14,6 +14,7 @@ contains
 
   subroutine MBACAL
     use VARCFG_MOD, only: CFG_MAXSP
+    use ARRAYS_MOD, only: DBH, IND1, PROB
     implicit none
 
     !   THIS SUBROUTINE IDENTIFIES THE SITE SPECIES (IE SPECIES OF
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

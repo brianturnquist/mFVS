@@ -20,6 +20,7 @@ contains
          &RRJINC, SAREA, TNJUMP
     use RDARRY_MOD, only: FPROB, ROOTL
     use RDADD_MOD, only: ICENSP, SPPROP
+    use ARRAYS_MOD, only: IND1
     implicit none
 
     !  Purpose :
@@ -56,7 +57,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declarations
 

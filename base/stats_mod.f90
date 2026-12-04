@@ -20,6 +20,9 @@ contains
     use TVALUE_MOD, only: TVALUE
     use METRIC_MOD, only: ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     use VOLSTD_MOD, only: LSTATS, ALPHA
+    use ARRAYS_MOD, only: BFV, CFV, DBH, ISP, ITRE, PROB, ABVGRD_BIO, ABVGRD_CARB, &
+         &SUMT => STATS_SUMT, SUMBA => STATS_SUMBA, SUMCF => STATS_SUMCF, SUMBF => STATS_SUMBF, &
+         &TOTTR => STATS_TOTTR, TOTBA => STATS_TOTBA, TOTCF => STATS_TOTCF, TOTBF => STATS_TOTBF
     implicit none
 
     !  THIS ROUTINE COMPUTES STATISTICS THAT DESCRIBE THE INPUT
@@ -39,7 +42,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
@@ -48,18 +50,13 @@ contains
     character(len=19) :: LABELS(6),LABIMP(6),LABMET(4)
     character(len=4) :: SP(MAXSP)
     character(len=4) :: SPECCD(MAXSP)
-    real    :: TOTCF(MAXSP),SIGLEVEL,TOTTR(MAXSP),TOTBA(MAXSP),TOTBF(MAXSP),SUMT(MAXPLT),SUMBA(MAXPLT), &
-         & SUMCF(MAXPLT),SUMBF(MAXPLT),ITPA(MAXSP),IBA(MAXSP),IBF(MAXSP),ICF(MAXSP),TPA(MAXSP),BAREA(MAXSP), &
+    real    :: SIGLEVEL,ITPA(MAXSP),IBA(MAXSP),IBF(MAXSP),ICF(MAXSP),TPA(MAXSP),BAREA(MAXSP), &
          & BFVOL(MAXSP),CFVOL(MAXSP),TOTBIO(MAXSP),SUMBIO(MAXPLT),IBIO(MAXSP),AGBIO(MAXSP),TOTCARB(MAXSP), &
          & SUMCARB(MAXPLT),ICARB(MAXSP),AGCARB(MAXSP)
     integer :: IFLG(MAXSP),I,ISPC,J,IALP,IERR,NDF,ROWS,CNT,IYEAR
     real    :: P,TBA,TBF,TCF,T,TBIOMASS,TCARB
     real    :: IDIST(8,6)
     logical :: LPOS
-    equivalence (WK3,SUMT),(WK3(MAXPLT+1),SUMBA), &
-         & (WK4,SUMCF),(WK4(MAXPLT+1),SUMBF), &
-         & (WK5,TOTTR),(WK5(MAXSP+1),TOTBA), &
-         & (WK6,TOTCF),(WK6(MAXSP+1),TOTBF)
     data LABIMP/ &
          & 'TREES/ACRE         ', &
          & 'BASAL AREA/ACRE    ', &

@@ -21,6 +21,8 @@ contains
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
     use OUTCOM_MOD, only: IOSPMO, OMORT, OSPMO
+    use ARRAYS_MOD, only: CFV, DBH, DG, HT, HTG, IMC, IND, IND1, ISP, NORMHT, PROB, WK2, WK3, &
+         &WK6
     implicit none
 
     !  UPDATE:
@@ -31,7 +33,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -51,6 +51,10 @@ contains
     use COEFFS_MOD, only: IORDER
     use PDEN_MOD, only: PCCF, PTPA
     use VARCOM_MOD, only: ISILFT, PTBAA
+    use ARRAYS_MOD, only: BFV, CFV, CRWDTH, DBH, HT, ICR, IMC, IND, IND2, ISP, ISPECL, ITRE, &
+         &KUTKOD, PCT, PROB, WK2, WK3, WK4, WK5, WK6, YRDLOS, MCFV, SCFV, WK7, ABVGRD_BIO, &
+         &MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_BIO, FOLI_CARB, WK8, &
+         &WK9, WK10, WK11, WK12, WK13, WK14, WK15
     implicit none
 
     !  THIS SUBROUTINE IS CALLED ONCE PER CYCLE.  IT INITIALIZES THE
@@ -62,7 +66,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -26,6 +26,7 @@ contains
          &PREMCR, ISPCC, DBHC, HTC, CROWNWC, ICYCRM, ITRNL
     use FMFCOM_MOD, only: FMOD, FWT, LSW, PFLAM, POTTYP, POTKIL, POTVOL, POTFSR, POTRINT, &
          &CARBVAL
+    use ARRAYS_MOD, only: DBH, HT, ISP, PROB, WK3
     implicit none
 
     !     CALLED FROM: EVLDX
@@ -44,7 +45,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !.... Variable declarations.

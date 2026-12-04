@@ -31,16 +31,15 @@ contains
     use VARCOM_MOD, only: PCOMX, LBAMAX, LFIXSD, LFLAGV, IBASP, ISILFT, MFLMSB, IABFLG, MAXSDI, &
          &CEPMRT, CEPMSB, DHIMSB, DLOMSB, EFFMSB, QMDMSB, SLPMRT, SLPMSB
     use BCPLOT_MOD, only: BEC, LV2ATV, LV2HDR
+    use WORKCM_MOD, only: IWORK1
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'OPCOM.f90'
-    include 'WORKCM.f90'
     include 'PLOT.f90'
 
     ! Variables

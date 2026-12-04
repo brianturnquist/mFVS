@@ -19,6 +19,7 @@ contains
     use RDCOM_MOD, only: HOST, IIEND, ILEND, NUMBB, IURATE, IIRATE, MINDBH, MININF, OFRATE, &
          &ORATE, SAREA, WINDSP
     use RDARRY_MOD, only: ISTEML, ISTEMI, PROBL, WINDWL, WINDWI
+    use ARRAYS_MOD, only: DBH, IND1, ISP
     implicit none
 
     !  Purpose :
@@ -69,7 +70,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !.... Local variable declarations.
 

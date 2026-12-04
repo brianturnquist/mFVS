@@ -74,6 +74,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use MISCOM_MOD, only: IMIST, MISFIT, DMMMLT, DMMTPA, PMCSP
+    use ARRAYS_MOD, only: CFV, DBH, IND1, PROB, WK2
     implicit none
 
     !.... Parameter statements.
@@ -85,7 +86,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -16,6 +16,7 @@ contains
     use SVRMOV_MOD, only: SVRMOV
     use SVOUT_MOD, only: SVOUT
     use SVS_STATE_MOD, only: NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC
+    use ARRAYS_MOD, only: IND2, WK3
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -32,7 +33,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !     SSNG  = SNAGS/ACRE CREATED BY CUTTING, BUT LEFT STANDING

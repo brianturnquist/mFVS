@@ -44,7 +44,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
 
     !     THE NEXT SET OF LOCAL VARIABLES ARE USED FOR CALCULATING HEIGHT AND

@@ -20,6 +20,7 @@ contains
     use EXMPB_MOD, only: MPBDAM
     use EXDFB_MOD, only: DFBDAM
     use EXBRUS_MOD, only: BRDAM
+    use ARRAYS_MOD, only: DAMSEV, ISPECL
     implicit none
 
     !  THIS SUBROUTINE CONTROLS THE PROCESSING DAMAGE AND SEVERITY CODES
@@ -30,7 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

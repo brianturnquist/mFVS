@@ -72,6 +72,11 @@ contains
          &CEPMRT, CEPMSB, DHIMSB, DLOMSB, EFFMSB, QMDMSB, SLPMRT, SLPMSB, TPAMRT, AA, B0ACCF, &
          &B0ASTD, B0BCCF, B1ACCF, B1BCCF, B1BSTD, BB, HTT1, HTT2, PTBAA, PTBALT
     use GGCOM_MOD, only: IGFOR
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
+         &IND, IND1, IND2, ISP, ISPECL, ITRE, ITRUNC, KUTKOD, NORMHT, OLDPCT, OLDRN, PCT, PLTSIZ, &
+         &PROB, WK1, WK2, WK3, ZRAND, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, &
+         &CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB, &
+         &RDTREE, INTS => RESTART_INTS, LOGICS => RESTART_LOGICS, REALS => RESTART_REALS
     implicit none
 
     !     STASH A STAND TO THE MASS STORAGE
@@ -83,7 +88,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'OPCOM.f90'
     include 'PLOT.f90'
@@ -99,14 +103,12 @@ contains
 
     ! Variables
     integer :: MXL,MXR,MXI,IRECLN
-    parameter (MXR = 137,MXL = 40,MXI = 120,IRECLN = 1024)
+    parameter (MXR = size(REALS),MXL = size(LOGICS),MXI = size(INTS),IRECLN = 1024)
     integer :: ILIMIT,IPNT,K,I,II
-    integer :: INTS(MXI)
     !      LOGICAL LBWE,LRR1,LRR2
-    logical :: LOGICS(MXL),LCVGO,LMORED,LFM,LCLM,LWRD,LZ
-    real    :: REALS(MXR),RSEED(2),ESSEED(2),RDTREE(MAXTRE)
-    equivalence (RSEED,S0),(ESSEED,ESS0),(WK6,REALS),&
-         &(WK6,LOGICS),(WK6,INTS),(IDTREE,RDTREE)
+    logical :: LCVGO,LMORED,LFM,LCLM,LWRD,LZ
+    real    :: RSEED(2),ESSEED(2)
+    equivalence (RSEED,S0),(ESSEED,ESS0)
 
     if (itable(2) .eq.0) then
        itable(2) = 1

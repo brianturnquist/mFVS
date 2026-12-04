@@ -14,6 +14,8 @@ contains
 
   subroutine INTRDEAD (I,ITH)
     use STDSTK_MOD, only: PDBH, PHT
+    use ARRAYS_MOD, only: ABIRTH, DAMSEV, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, ISP, &
+         &ISPECL, ITRE, ITRUNC, KUTKOD, NORMHT, PROB, ZRAND
     implicit none
 
     !  CALLED FROM **INTREE** AND **ORG_INTREE** WHEN THE TREE RECORD JUST
@@ -29,7 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

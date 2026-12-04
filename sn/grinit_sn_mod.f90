@@ -30,16 +30,15 @@ contains
     use VOLSTD_MOD, only: LSTATS, VEQNNB, VEQNNC, ALPHA, BFMIND, BFSTMP, BFTOPD, LOGDIA, &
          &LOGVOL
     use SNCOM_MOD, only: ISEFOR, KODIST
+    use WORKCM_MOD, only: IWORK1
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'OPCOM.f90'
-    include 'WORKCM.f90'
     include 'PLOT.f90'
 
     ! Variables

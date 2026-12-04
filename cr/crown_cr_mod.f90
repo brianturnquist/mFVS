@@ -21,6 +21,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use GGCOM_MOD, only: BAU
+    use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ISP, ITRUNC, NORMHT, PCT
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -34,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include  'ARRAYS.f90'
 
 
     include  'CONTRL.f90'

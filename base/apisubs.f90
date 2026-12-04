@@ -253,6 +253,10 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
   use ESTREE_MOD, only: IESTAT
   use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV
   use VARCOM_MOD, only: PTBALT
+  use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
+       &IND, ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND, &
+       &MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, &
+       &MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
   implicit none
 
   !     rtnCode = 0 when all is OK
@@ -261,7 +265,6 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "ARRAYS.f90"
   include "CONTRL.f90"
   include "PLOT.f90"
 
@@ -471,7 +474,6 @@ subroutine fvsCutTrees(pToCut,ntrees,rtnCode)
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "ARRAYS.f90"
   include "CONTRL.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSCUTTREES'::FVSCUTTREES

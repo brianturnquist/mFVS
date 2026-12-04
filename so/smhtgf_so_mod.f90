@@ -13,6 +13,7 @@ module SMHTGF_SO_MOD
 contains
 
   subroutine SMHTGF_SO (MODE,ICYC,I,H,CR1,DTIME,HHT,JOSTND,DEBUG)
+    use ARRAYS_MOD, only: PCT
     implicit none
 
     !  THIS ROUTINE CALCULATES THE HEIGHT GROWTH OF SMALL TREES (D<3.0 IN).
@@ -36,7 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

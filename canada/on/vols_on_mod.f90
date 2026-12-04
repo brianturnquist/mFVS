@@ -33,6 +33,8 @@ contains
     use METRIC_MOD, only: FT3TOM3
     use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
     use VOLSTD_MOD, only: BFMIND, BFTOPD
+    use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HT2TD, IMC, IND, ISP, ITRUNC, NORMHT, &
+         &PROB, WK1, WK3, WK5
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES AND COMPUTES
@@ -43,7 +45,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -17,6 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CANMHT, CBHCUT, CROWNW, FMICR, FMPROB, ICANSP
     use FMFCOM_MOD, only: ACTCBH, CBD, ICFPB, LSW, TCLOAD
+    use ARRAYS_MOD, only: DBH, HT, ISP
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -44,7 +45,6 @@ contains
     !     COMMON INCLUDE FILES.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !     VARIABLE DECLARATIONS.

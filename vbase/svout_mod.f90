@@ -29,6 +29,7 @@ contains
          &CWDLEN, FALLDIR, ODIA, OLEN, PBFALL, SNGCNWT, SNGDIA, SNGLEN, SPROBS
     use METRIC_MOD, only: INTOCM, FTTOM
     use FMCOM_MOD, only: DENIH, DENIS, LFMON, NSNAG
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, WK3
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -75,7 +76,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

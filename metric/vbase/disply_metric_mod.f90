@@ -35,6 +35,7 @@ contains
          &QSDBT
     use ECON_MOD, only: LECON
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
+    use ARRAYS_MOD, only: ABIRTH, DBH, ISP, PROB
     implicit none
 
     !  **DISPLY** PRINTS STAND AND TREE STATISTICS AT THE BEGINNING
@@ -43,7 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

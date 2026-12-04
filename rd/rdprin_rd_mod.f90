@@ -21,6 +21,7 @@ contains
     use RDCOM_MOD, only: IDITYP, IRTSPC, ISPS, ISTFLG, JRAGED, PROOT, RSLOP, SAREA, STCUT
     use RDARRY_MOD, only: FPROB, PROBI, PROBIU
     use RDADD_MOD, only: RRTINV, DEDAGE, IPRFL, MAXRR
+    use ARRAYS_MOD, only: DBH, ISP, PROB
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE NUMBER OF TREES PER ACRE THAT EACH
@@ -58,7 +59,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

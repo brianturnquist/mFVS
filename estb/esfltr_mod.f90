@@ -21,6 +21,7 @@ contains
     use ESHAP_MOD, only: IDSDAT
     use PDEN_MOD, only: REGNBK
     use CALDEN_MOD, only: TPACRE, BAAINV, TPAAINV
+    use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4, IDENWK => WK5_INT, IPLOT => WK6_INT
     implicit none
 
     !      CALLED AFTER CRATET TO COLLECT INVENTORY INFORMATION FOR
@@ -28,18 +29,16 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
     ! Variables
-    integer :: IDENWK(MAXTRE),NOTE(30),ICHOIS(30),NULL(MAXSP),ITALL(MAXSP),IPLOT(MAXTRE)
+    integer :: NOTE(30),ICHOIS(30),NULL(MAXSP),ITALL(MAXSP)
     real    :: TALL(MAXSP)
     integer :: I,N,KODE,NPS,IDT,IFLAG,IBGIN,NNN,III,NUM,J,IDENT,IS,KT
     integer :: IHOLD
     real    :: PIX,D,ZPROB,CHEK,HEIGHT
     logical :: LTPAINV
-    equivalence (WK5,IDENWK),(WK6,IPLOT)
 
     !     ONLY THE FORMER ESTB VERSION OF THIS ROUTINE (AK, CI, EM, IE, KT)
     !     TALLIED TPAAINV. THE FORMER STRP VERSION LEFT IT UNTOUCHED, AND IT

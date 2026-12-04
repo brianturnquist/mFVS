@@ -15,6 +15,7 @@ contains
 
   subroutine SCOMRT(TOKILL,DEBUG,SUMKIL)
     use MORTALLOC_MOD, only: MORTALLOC
+    use ARRAYS_MOD, only: ISP, PCT, PROB, WK2
     implicit none
 
     ! SUBROUTINE TO DISTRIBUTE MORTALITY ACCORDING TO PERCENTILE AND
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

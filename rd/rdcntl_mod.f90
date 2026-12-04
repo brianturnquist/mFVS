@@ -37,6 +37,7 @@ contains
     use RDCRY_MOD, only: CRNSTO, PROBIN
     use RDADD_MOD, only: LSPFLG, ICENSP, JCENSP, LONECT, MINRR, MAXRR, SPDBH, SPINF, SPPROP, &
          &SPTRAN, SPYTK
+    use ARRAYS_MOD, only: DBH, IND1, ISP
     implicit none
 
     !  MAIN ROOT DISEASE SUBROUTINE.  CONTROLS SPREAD OF DISEASE
@@ -92,7 +93,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     !   NEW CODE ADDED FOR ROOT ROT MODEL (11/6/89). THIS CODE IS USED
     !   SO THAT THE CARRYOVER MODEL CAN BE ADDED TO THE OPTIONS

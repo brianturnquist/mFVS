@@ -33,6 +33,7 @@ contains
     use RDADD_MOD, only: RRTINV, LBORAX, LSPFLG, MINRR, MAXRR, BODBH, BOTRT
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, ROOTL
     use RDCRY_MOD, only: CRNSTO
+    use ARRAYS_MOD, only: DBH, HT, ISP, PROB
     implicit none
 
     !  Purpose :
@@ -86,7 +87,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !.... Local variable declarations.

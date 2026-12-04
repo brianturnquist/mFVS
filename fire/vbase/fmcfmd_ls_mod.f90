@@ -21,6 +21,7 @@ contains
     use FMFCOM_MOD, only: BURNSEAS, FWIND, IDRYB, IDRYE, LARGE, SMALL, LUSRFM, LATFUEL, MOIS, &
          &SLCHNG, SLCRIT
     use FMCOM_MOD, only: CWD, FMKOD, FMPROB, HARVYR, LDYNFM, OLDICT, PERCOV
+    use ARRAYS_MOD, only: CRWDTH, DBH, ISP
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -43,7 +44,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS

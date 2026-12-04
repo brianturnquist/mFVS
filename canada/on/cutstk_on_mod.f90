@@ -15,6 +15,7 @@ module CUTSTK_ON_MOD
 contains
 
   subroutine CUTSTK_ON
+    use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
     implicit none
 
     !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
@@ -23,7 +24,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

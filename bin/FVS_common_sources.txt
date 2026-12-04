@@ -98,7 +98,7 @@
 ../dispatch/voleqdef_mod.f90
 ../dispatch/vols_mod.f90
 ../base/escomn_mod.f90
-../common/ARRAYS.f90
+../base/arrays_mod.f90
 ../base/calcom_mod.f90
 ../base/cicom_mod.f90
 ../base/emcom_mod.f90
@@ -142,7 +142,7 @@
 ../base/svs_state_mod.f90
 ../base/varcom_mod.f90
 ../base/volstd_mod.f90
-../common/WORKCM.f90
+../base/workcm_mod.f90
 ../ak/blkdat_ak.f90
 ../ak/bratio_ak_mod.f90
 ../ak/ccfcal_ak_mod.f90

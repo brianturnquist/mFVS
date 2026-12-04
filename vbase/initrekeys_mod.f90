@@ -782,11 +782,11 @@ contains
   subroutine INKCYCLEAT(NEWYR,ARRAY,KEYWRD,KARD,I,J,K,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
+    use WORKCM_MOD, only: IWORK1
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'WORKCM.f90'
 
     integer :: NEWYR
     real :: ARRAY(12)

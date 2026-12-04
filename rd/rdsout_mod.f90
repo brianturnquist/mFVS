@@ -17,6 +17,7 @@ contains
          &PAREA, SDRATE, SPRQMD
     use RDADD_MOD, only: MINRR, MAXRR, FFPROB
     use METRIC_MOD, only: LMTRIC, INTOCM, FTTOM, ACRTOHA
+    use ARRAYS_MOD, only: ISP
     implicit none
 
     !  PRODUCES OPTIONAL OUTPUT (IN A SEPARATE FILE) OF THE RESULTS
@@ -57,7 +58,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

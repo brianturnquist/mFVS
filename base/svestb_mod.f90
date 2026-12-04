@@ -25,6 +25,7 @@ contains
          &X1R1S, X2R2S, XSLOC, Y1A1S, Y2A2S, YSLOC, MXDEAD, MXCWD, NCWD, NDEAD, ISTATUS, &
          &CWDDIA
     use METRIC_MOD, only: INTOM, ACRTOHA
+    use ARRAYS_MOD, only: DBH, IDTREE, ITRE, PROB
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -40,10 +41,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
 
     !     PPP     - SUM OF PROB PER PLOT
     !     IPLCNT  - SUM OF OBJECT TREES PER PLOT

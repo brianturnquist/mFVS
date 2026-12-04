@@ -16,6 +16,7 @@ contains
        &DEBUG)
     use VARCFG_MOD, only: CFG_MAXSP
     use POTHTG_MOD, only: POTHTG
+    use ARRAYS_MOD, only: ABIRTH, DBH
     implicit none
 
     !  THIS ROUTINE SETS EFFECTIVE TREE AGE BASED ON INPUT VARIABLE(S)
@@ -28,7 +29,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     ! Variables

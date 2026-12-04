@@ -13,13 +13,13 @@ contains
 
   subroutine DBS_FIAVBC_BINDTREE(I,ITRNK,ColNumber,iRet)
     use DB_STATE_MOD, only: IOUTDBREF
+    use ARRAYS_MOD, only: DBH, HT, ICR, NORMHT, CULL, DECAYCD, WDLDSTEM, CARB_FRAC
     implicit none
 
     ! Bind the shared DBH-through-carbon-fraction fields in FIA column order.
     ! The writer retains row selection, IDs, probabilities and volume fields.
     ! Keep default REAL calculations before assignment to the REAL*8 bindings.
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
 
     integer :: I,ITRNK,ColNumber,iRet
     integer :: fsql3_bind_double,fsql3_bind_int

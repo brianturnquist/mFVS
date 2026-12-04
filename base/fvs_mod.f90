@@ -59,6 +59,9 @@ contains
     use TREGRO_MOD, only: TREGRO
     use OUTCOM_MOD, only: ITITLE, OBFCUR, OCVCUR, OMCCUR, ONTREM, OSCCUR, OAGBIOCUR, &
          &OMERBIOCUR, OCSAWBIOCUR, OFOLIBIO, OFOLICARB, OAGCARBCUR, OMERCARBCUR, OCSAWCARBCUR
+    use WORKCM_MOD, only: IWORK1
+    use ARRAYS_MOD, only: BFV, CFV, IND, PROB, WK3, MCFV, SCFV, ABVGRD_BIO, MERCH_BIO, &
+         &CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_BIO, FOLI_CARB
     implicit none
 
     !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT
@@ -76,10 +79,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'WORKCM.f90'
     include 'OPCOM.f90'
 
 

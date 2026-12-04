@@ -16,6 +16,7 @@ contains
     use FMSNGDK_MOD, only: FMSNGDK
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CROWNW, CWD2B, CWD2B2, DKRCLS, FMICR, OLDCRL, OLDHT, OLDCRW, TFALL
+    use ARRAYS_MOD, only: DBH, HT
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -66,7 +67,6 @@ contains
 
     !.... Common include files.
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !.... Variable declarations.

@@ -25,7 +25,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     integer :: I

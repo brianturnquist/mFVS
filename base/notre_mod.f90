@@ -16,6 +16,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXTP1, CFG_MAXTRE
     use EXRD_MOD, only: RDPRIN
     use ERRGRO_MOD, only: ERRGRO
+    use ARRAYS_MOD, only: DBH, IDTREE, ISP, PROB
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE NUMBER OF TREES PER ACRE EACH
@@ -27,7 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

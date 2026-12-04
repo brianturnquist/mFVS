@@ -42,6 +42,9 @@ contains
          &SWARNING, TERROR, TREENO, TWARNING, USER, BABT, OAHT, OCC, ACALIB, BART, CR1, CR2, &
          &CRCHNG, DBH1, DBH2, DGRO, EXPAN1, EXPAN2, HGRO, HT1OR, HT2OR, MGEXP, MORTEXP, PN, &
          &PRCR, PRDBH, PREXP, PRHT, PRLH, RVARS, SCR1B, SCR2B, SCRCHNG, STOR, YSF, YST
+    use WORKCM_MOD, only: WORK1, WORK2
+    use ARRAYS_MOD, only: DBH, DG, HT, ICR, IND1, ISP, ISPECL, ITRE, OLDRN, PROB, WK1, WK2, WK3, &
+         &WK4
     implicit none
 
     !  THIS SUBROUTINE SERVES TWO PURPOSES:
@@ -65,10 +68,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
 
     !  DIMENSIONS AND DATA STATEMENTS FOR INTERNAL VARIABLES.
 

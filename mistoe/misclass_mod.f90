@@ -13,10 +13,10 @@ contains
        &DCINF,DCSUM,SDINF,SDSUM,SDIN12,SDIN34,SDIN56,SDIN0)
     use METRIC_MOD, only: INTOCM
     use MISCOM_MOD, only: IMIST, DMRMIN, DMMTPA
+    use ARRAYS_MOD, only: DBH, PROB
     implicit none
 
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
 
     integer, intent(in) :: ITREE,ISPC
     real, intent(out) :: P

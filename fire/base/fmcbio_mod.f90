@@ -42,7 +42,6 @@ contains
 
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     !     VARIABLE DECLARATIONS
 

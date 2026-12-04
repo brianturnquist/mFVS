@@ -24,6 +24,7 @@ contains
          &OLEN, SNGDIA, SNGLEN
     use FMCOM_MOD, only: CWD, FMPROB, LFMON, V2T
     use FMSVCM_MOD, only: IOBJTPTMP, IS2FTMP
+    use ARRAYS_MOD, only: DBH, ISP
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -66,7 +67,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables

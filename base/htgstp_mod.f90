@@ -18,21 +18,21 @@ contains
     use RANN_MOD, only: RANN
     use BRATIO_MOD, only: BRATIO
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use ARRAYS_MOD, only: ABIRTH, CFV, DBH, HT, HTG, ICR, IMC, IND1, ITRUNC, NORMHT, WK6, &
+         &HT1 => WK6_TOPKILL_HT1, HT2 => WK6_TOPKILL_HT2, PRB => WK6_TOPKILL_PRB, &
+         &AVEPRB => WK6_TOPKILL_AVEPRB, STDPBR => WK6_TOPKILL_STDPBR
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     ! Variables
     integer :: MYACT(2)
     integer :: NEW,IOD,ITRC1,ITRC2,I,K,IG,IULIM,IGRP,I1,I2,IS,IS1,IS2
     integer :: ISPC,IDT,IACT,NP,ITODO,NTODO
-    real    :: STDPBR,AVEPRB,PRB,HT1,HT2,H,BRK,X,PKIL
+    real    :: H,BRK,X,PKIL
     real    :: TOPK,TOPH,D,AF,DTK,CN
-    equivalence (WK6(2),HT1),(WK6(3),HT2),(WK6(4),PRB), &
-         & (WK6(5),AVEPRB),(WK6(6),STDPBR)
     data MYACT/110,111/
 
     !     FIND OPTIONS

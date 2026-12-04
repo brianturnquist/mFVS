@@ -201,6 +201,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use MISCOM_MOD, only: DMFLAG, FSTMIS, FSTTBL, LSORT4, PRTMIS, PRTTBL, MISTBL, CSPARR, &
          &IMOUT1, IMOUT2, IMOUT3, IMOUT4, IDMSOUT, IMIST, ISVSP4, MISFIT, DMRMIN, DMMTPA
+    use ARRAYS_MOD, only: CFV, DBH, IND1, ISP, PROB
     implicit none
 
     !     Parameter statements.
@@ -212,7 +213,6 @@ contains
 
     !     Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

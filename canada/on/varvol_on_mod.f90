@@ -25,6 +25,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD, LOGDIA, LOGVOL
+    use ARRAYS_MOD, only: HT2TD, IMC
     implicit none
 
     !  THIS SUBROUTINE CALLS THE APPROPRIATE VOLUME CALCULATION ROUTINE
@@ -53,7 +54,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     real    :: VOL(15),BOLTHT(21),LOGLEN(7,21),BBFV1,UPSHT1

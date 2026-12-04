@@ -630,6 +630,8 @@ def config_use(code: str, name: str) -> tuple[str, str]:
         return "initializer", "declaration initializer"
     if DECL.match(code) or re.match(r"(dimension|common)\b", low):
         return ("storage dimension", "declaration") if size else ("identity test", "declaration")
+    if size and re.match(r"equivalence\b", low):
+        return "storage dimension", "equivalence offset"
     if re.match(r"import\b", low):
         # An interface body's IMPORT (SP08's dispatchers) brings in the size
         # its dummy declarations use.

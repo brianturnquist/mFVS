@@ -15,6 +15,7 @@ contains
   subroutine STKVAL(S)
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
+    use ARRAYS_MOD, only: DBH, IMC, IND1, PROB
     implicit none
 
     !     THIS ROUTINE CALCULATES THE STOCKING VALUES FOR EACH
@@ -58,7 +59,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
     include 'PLOT.f90'
 
     !  DECLARATIONS

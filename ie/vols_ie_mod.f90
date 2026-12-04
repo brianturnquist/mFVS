@@ -32,6 +32,9 @@ contains
          &OSPMC, OSPSC
     use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
     use VOLSTD_MOD, only: VEQNNC, BFMIND, BFTOPD, CFLDIA, CFLVOL, BFLDIA, BFLVOL
+    use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HT2TD, ICR, IMC, IND, ISP, ITRUNC, &
+         &NORMHT, PROB, WK3, WK5, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, &
+         &CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY
@@ -48,7 +51,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'wdbkwtdata.inc'

@@ -24,6 +24,7 @@ contains
     use METRIC_MOD, only: INTOCM, FTTOM
     use SSTGMC_MOD, only: LCALC, LPRNT, IRREF, ISTRCL, CCMIN, DBHDOM, GAPPCT, PCTSMX, SAWDBH, &
          &SSDBH, TPAMIN, OSTRST
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, PROB, WK6
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE STAND STRUCTURAL STAGE CLASSES, AS
@@ -39,7 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

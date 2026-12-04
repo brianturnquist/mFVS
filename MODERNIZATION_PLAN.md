@@ -3243,7 +3243,7 @@ prerequisite batch without introducing a module dependency cycle.
   AK's fresh resume loses previously applied CRNMULT settings in both
   versions ([bug 91](FOUND_BUGS.md#91-an-ak-restart-loses-active-crown-ratio-multipliers)).
 
-- [ ] **MOD22 — Migrate tree arrays and shared workspaces.**
+- [x] **MOD22 — Migrate tree arrays and shared workspaces.**
   Depends on MOD17–MOD18 and the required preceding state batches. Treat
   ARRAYS and workspace blocks as separate high-coupling migrations. Preserve
   the active tree limit from SP06, tree ordering, compression/tripling
@@ -3251,6 +3251,31 @@ prerequisite batch without introducing a module dependency cycle.
   aliases and serializers use the same storage; boundary tree counts and
   relevant compression/restart paths match. Do not introduce allocatable tree
   storage in this step.
+
+  Result, 4 December 2026. Migrated WORKCM first and checked all 24
+  defaults before moving ARRAYS. The [MOD22 inventory](MODULE_INVENTORY.md#mod22-tree-arrays-and-shared-workspaces)
+  lists the new owners and each shared view. The tree records keep their
+  fixed capacities, and the active limits and record order follow the
+  existing variant logic. GETSTD and PUTSTD still transfer IDTREE twice,
+  using its integer and real views. The workspace views share their
+  original offsets, including the mixed-type views of WK6 and WORK1.
+
+  GNU Make, CMake and the five-dimension poisoned Make build each matched
+  SP17 and immediate `7d8ba7e6` for all 24 defaults on macOS arm64 with GNU
+  Fortran 15.2. All 29 UUID-normalized restart files matched. The IE, BC
+  and ON near-limit decks also resumed in both directions between
+  `7d8ba7e6` and each of the new Make and CMake builds. The poison run
+  still covers 364 arrays. The focused IE deck produced matching SVS
+  files across two stands and exercised thinning, compression and HTGSTOP.
+
+  The API filled IE, BC and ON to 3,000, 4,000 and 6,000 tree records,
+  respectively. It preserved the IDs and attributes and rejected one more
+  record. The 68 documented symbols, first-call data for all 24 defaults,
+  IE/BC/ON API checks, normalized R transcript and both memory-table
+  clients passed. The inventory, poison, screen, RNG and database
+  transaction fixtures passed. Incremental Make rebuilt compression,
+  both serializers and the SVS consumers after interface edits to their
+  owners and after restoring those interfaces.
 
 - [ ] **MOD23 — Migrate stand and cycle control state.**
   Depends on the supporting MOD19–MOD22 batches. Split CONTRL, PLOT, operation

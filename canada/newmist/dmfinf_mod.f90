@@ -16,6 +16,7 @@ contains
     use OPSORT_MOD, only: OPSORT
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use DMCOM_MOD, only: FST, LST, DMRATE
+    use ARRAYS_MOD, only: ISP
     implicit none
 
     ! **DMFINF --  DATE OF LAST REVISION: 02/16/96
@@ -79,7 +80,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Subroutine arguments.
 

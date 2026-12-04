@@ -20,6 +20,7 @@ contains
          &OFRATE, ORATE, PAREA
     use RDARRY_MOD, only: PROBI, PROPI
     use RDADD_MOD, only: MAXRR
+    use ARRAYS_MOD, only: DBH, IND1
     implicit none
 
     !  Purpose :
@@ -70,7 +71,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
     !.... Local variable declarations.

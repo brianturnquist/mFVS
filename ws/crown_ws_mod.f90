@@ -23,6 +23,7 @@ contains
     use SDICAL_MOD, only: SDICAL, SDICLS
     use PDEN_MOD, only: PCCF, PTPA
     use VARCOM_MOD, only: PTBAA, XMAXPT
+    use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT, PCT
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -37,7 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -35,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     real    :: WINEMA(MAXSP,3),FREMNT(MAXSP,3),DESCHT(MAXSP,3)

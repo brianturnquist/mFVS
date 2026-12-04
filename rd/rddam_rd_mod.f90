@@ -18,6 +18,7 @@ contains
     use RDCOM_MOD, only: IDITYP, IRRSP, IRTSPC, PAREA
     use RDADD_MOD, only: LPLINF, IANPLT, IDPLOT, IPRFL, IRDPLT, LONECT, MAXRR, RINNF, RINUF, &
          &RISTU
+    use ARRAYS_MOD, only: DBH, HT, IDTREE, IMC, ISP, ITRE, ITRUNC, PROB
     implicit none
 
     !  Purpose :
@@ -94,7 +95,6 @@ contains
 
     !.... Common include files.
 
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

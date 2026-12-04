@@ -19,6 +19,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use FMCOM_MOD, only: CROWNW
     use VARCOM_MOD, only: PTBALT
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
+         &ISP, ISPECL, ITRE, KUTKOD, PCT, PLTSIZ, PROB, WK2, WK6, MCFV, SCFV
     implicit none
 
     !     set and/or gets the named tree attributes
@@ -35,7 +37,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "FMPARM.f90"
-    include "ARRAYS.f90"
     include "CONTRL.f90"
 
 
@@ -310,7 +311,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "FMPARM.f90"
-    include "ARRAYS.f90"
     include "OPCOM.f90"
 
 

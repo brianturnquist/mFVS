@@ -14,6 +14,7 @@ contains
 
   subroutine SVGTPL
     use SVS_STATE_MOD, only: IMETRIC, IPLGEM, ISVINV, X1R1S, X2R2S, Y1A1S, Y2A2S
+    use ARRAYS_MOD, only: ITRE
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -36,7 +37,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     integer :: NPLPRG(105)

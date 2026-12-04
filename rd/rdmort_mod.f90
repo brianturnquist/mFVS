@@ -23,6 +23,7 @@ contains
          &PKILLS, RDKILL, RRGEN, RRPSWT, STCUT, XMINKL, XXINF, YTKILL, YYINF
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI, ROOTL, RRKILL
     use RDADD_MOD, only: MINRR, MAXRR, SPPROP, SPYTK
+    use ARRAYS_MOD, only: DBH, IND1, PROB
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE INFECTION OF THE ROOT SYSTEMS OF
@@ -54,7 +55,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     logical :: DEBUG

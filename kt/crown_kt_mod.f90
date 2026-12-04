@@ -25,6 +25,7 @@ contains
     use OUTCOM_MOD, only: ONTREM
     use CALCOM_MOD, only: ICRHAB
     use COEFFS_MOD, only: CRCON
+    use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ISP, ITRUNC, NORMHT, OLDPCT, PCT
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -46,7 +47,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

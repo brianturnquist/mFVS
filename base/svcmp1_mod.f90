@@ -14,6 +14,7 @@ contains
 
   subroutine SVCMP1
     use SVS_STATE_MOD, only: JSVOUT, NSVOBJ
+    use WORKCM_MOD, only: IWKCM1 => WORK1_INT
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -27,11 +28,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'WORKCM.f90'
 
     ! Variables
-    integer :: IWKCM1(MAXTRE)
-    equivalence (IWKCM1,WORK1)
     integer :: I
 
     if (JSVOUT.eq.0) return

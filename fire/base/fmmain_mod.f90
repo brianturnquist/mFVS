@@ -37,6 +37,7 @@ contains
     use FMCOM_MOD, only: BURNYR, CRBURN, CWD2B, CWD2B2, FIRKIL, FMICR, FMORTMLT, FMPROB, &
          &IFMYR1, IFMYR2, LFMON, NYRS
     use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, PBRNCR, SMOKE
+    use ARRAYS_MOD, only: DBH, ICR, ISP, PROB
     implicit none
 
     !     THIS ROUTINE IS THE 'MAIN' FIRE ROUTINE. IT LOOPS OVER
@@ -61,7 +62,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'ARRAYS.f90'
 
     ! Variables
     logical :: DEBUG

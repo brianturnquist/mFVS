@@ -22,6 +22,7 @@ contains
     use MISCOM_MOD, only: MISFIT
     use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MESH, MAXBC, DMRATE, NEWSPR, NEWINT, &
          &DMINF, DMINF_BC, BRKPNT
+    use ARRAYS_MOD, only: CRWDTH, DBH, HT, IDTREE, IND1, ISP, PROB
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DM DATA TO THE DATABASE
@@ -35,10 +36,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'WORKCM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE
