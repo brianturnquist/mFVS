@@ -11,6 +11,8 @@ and the programs are compiled with the makefile's optimization and trap flags.
 * A planted integer read of an inactive slot changes the output.
 * Logical and derived-extent arrays are reported as not poisoned.
 * PRGPRM keeps exactly one rewritten size per name.
+* The same single-program fixture traps with padded storage and runs when
+  the runtime configuration uses the full capacity.
 """
 
 from __future__ import annotations
@@ -46,15 +48,30 @@ real    :: Q(MAXSP+1)
 common /MINI/ X,Z,T,I,C,L,Q
 """
 
-PROGRAM = """program FIXTURE
+PROGRAM = """#ifdef RUNTIME
+module VARCFG_MOD
+  implicit none
+  integer :: CFG_MAXSP, CFG_MAXTRE = 40, CFG_MAXPLT = 3
+end module VARCFG_MOD
+#endif
+
+program FIXTURE
+#ifdef RUNTIME
+  use VARCFG_MOD, only: CFG_MAXSP
+#endif
   implicit none
   include 'PRGPRM.f90'
   include 'MINICOM.f90'
-  integer :: K, LAST
+  integer :: K, LAST, ACTIVE
   real :: TOTAL
   integer :: ITOTAL
+  ACTIVE = NACTIVE
+#ifdef RUNTIME
+  if (command_argument_count() > 0) ACTIVE = MAXSP
+  CFG_MAXSP = ACTIVE
+#endif
   ! What GRINIT would do for the default's own species and trees.
-  do K = 1, NACTIVE
+  do K = 1, ACTIVE
     X(K) = real(K)
     Z(K,:) = 0.5*real(K)
     I(K) = K
@@ -102,7 +119,7 @@ def main() -> int:
         # Native build: the default as it is today, no poisoning.
         # One module directory per build; named apart from the program, which
         # has no .exe suffix outside Windows.
-        for sub in ("native", "clean", "real", "int"):
+        for sub in ("native", "clean", "real", "int", "runtime"):
             (work / (sub + "_mod")).mkdir()
         baseline = build_and_run(work, "native", ["-DNACTIVE=5", "-DREADTO=5"], poison=False)
         storage = {"MAXSP": 12, "MAXTRE": 60, "MAXPLT": 3}
@@ -127,6 +144,14 @@ def main() -> int:
         integer = build_and_run(work, "int", ["-DPOISON", "-DINTREAD", "-DNACTIVE=5", "-DREADTO=5"], poison=True)
         results.append(("planted integer read of an inactive slot changes output",
                          integer.returncode == 0 and integer.stdout != baseline.stdout and "-2147483647" in integer.stdout))
+        source, _ = poison_routine([(str(work / "MINICOM.f90"), ["PRGPRM.f90", "MINICOM.f90"])], None, storage)
+        (work / "poison_inactive.f90").write_text(source)
+        padded = build_and_run(work, "runtime", ["-DPOISON", "-DRUNTIME", "-DNACTIVE=5", "-DREADTO=MAXSP"], poison=True)
+        executable = work / ("runtime.exe" if WINDOWS else "runtime")
+        full = subprocess.run([str(executable), "full"], cwd=work, capture_output=True, text=True)
+        results.append(("the single program uses the runtime extent",
+                        padded.returncode != 0 and signal in padded.stderr and
+                        full.returncode == 0 and "117.000" in full.stdout))
     for label, ok in results:
         print(("PASS " if ok else "FAIL ") + label)
     failed = [label for label, ok in results if not ok]

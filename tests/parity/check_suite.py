@@ -386,8 +386,8 @@ def main() -> int:
                         help="Run the working tree's tests/FVSxx decks on the references too "
                              "(for decks that the reference commits do not have yet)")
     parser.add_argument("--poison-storage", nargs="*", metavar="SIZE", choices=sorted(poison_storage.POISONABLE_STORAGE),
-                        help="Raise working-tree storage sizes and poison inactive COMMON slots (SP03); "
-                             "name sizes to raise only those (e.g. MAXSP for SP05), none for all; "
+                        help="Poison inactive COMMON slots (SP03/SP17); name sizes to select them "
+                             "(e.g. MAXSP for SP05), or omit names for MAXSP, MAXTRE and MAXPLT; "
                              "see poison_storage.py")
     parser.add_argument("--keep-trees", action="store_true",
                         help="Keep each snapshot and the programs built in it under CACHE_DIR/trees, "
@@ -451,10 +451,15 @@ def main() -> int:
                 mode.update(build_system="cmake", cmake_args=args.cmake_arg,
                             cmake=subprocess.check_output(["cmake", "--version"], text=True).splitlines()[0])
             if poison:
-                targets = sorted({program_target(args.program, v)[1][3:5] for v in args.variants})
-                skipped = poison_storage.apply(tree, targets, {s: poison_storage.POISONABLE_STORAGE[s] for s in poison})
-                print(f"  poisoned storage in {len(targets)} variants; not poisoned: "
-                      f"{sum(len(s) for s in skipped.values())} logical or derived-extent arrays", flush=True)
+                targets = sorted({program_target(args.program, v)[1] for v in args.variants})
+                sizes = {s: poison_storage.POISONABLE_STORAGE[s] for s in poison}
+                if targets == ["FVS"]:
+                    skipped = len(poison_storage.apply_combined(tree, sizes))
+                else:
+                    report = poison_storage.apply(tree, [target[3:5] for target in targets], sizes)
+                    skipped = sum(len(arrays) for arrays in report.values())
+                print(f"  prepared {', '.join(targets)} with poisoned storage. "
+                      f"Excluded {skipped} logical or derived-extent arrays", flush=True)
         pending = []
         for variant in args.variants:
             key, tests = run_key(tree, variant, toolchain, mode)

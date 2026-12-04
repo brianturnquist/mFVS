@@ -68,7 +68,7 @@ Options:
 | `--program TEMPLATE` | Run each variant's decks with the chosen working-tree command. Use `FVS --variant={variant}` for the single program. The runner builds `FVS` once and runs the decks in separate processes. The default `FVS{variant}` is for historical per-variant builds. |
 | `--build-system cmake` | Build the working tree's single program with `bin/CMakeLists.txt` (in the snapshot's `cmake-build` folder) instead of GNU Make; requires `--program 'FVS --variant={variant}'`. References are still built with Make. Pass configure settings with `--cmake-arg=`, once per argument, for example `--cmake-arg=-DCMAKE_C_COMPILER=gcc-15`. The run key includes these arguments, the CMake version and `bin/CMakeLists.txt`, but not the compilers CMake chooses by default. |
 | `--keep-trees` | Keep each snapshot, with the programs and libraries built in it, under the cache's `trees` folder instead of deleting it, for checks against those builds (for example `check_variant_defaults.py --reference-bin` with the immediate per-variant libraries). A snapshot whose runs were all cached has no builds. The next run replaces the folders. |
-| `--poison-storage [SIZE ...]` | Raise the working tree's storage sizes and poison inactive COMMON slots (see below). Naming sizes raises only those: `--poison-storage MAXSP` is SP05's species check. With no size, all three are raised (SP06's check). |
+| `--poison-storage [SIZE ...]` | Poison inactive COMMON slots (see below). The single program uses its existing capacities and the active variant's limits. The historical per-variant mode raises the selected sizes. With no names, check `MAXSP`, `MAXTRE` and `MAXPLT`. |
 
 Results are cached in `--cache-dir` by each variant's source list, selected
 files, test folder, tool versions and the result format. Run the original and
@@ -454,18 +454,17 @@ from `LEFT_EXTERNAL`'s callers.
 For the current external call sites and GNU interface diagnostics, see the
 [MOD15 inventory](../../MODULE_INVENTORY.md#mod15-procedure-interface-closure-and-sp18a-handoff).
 
-## Poisoned storage (SP03)
+## Poisoned storage (SP03 and SP17)
 
 ```sh
 python3 -B tests/parity/check_poison_storage.py
 ```
 
 `poison_storage.py` prepares a disposable tree for
-`check_suite.py --poison-storage`: it raises each variant's `PRGPRM` storage
-sizes to the largest in the union (MAXSP 108, MAXTRE 6000, MAXPLT 500),
-generates a per-variant POISON_INACTIVE routine from the inventory's COMMON
-layouts, and calls it after GRINIT in INITRE. The routine fills every array's
-tail beyond the variant's own size with signalling NaNs (reals), `-HUGE`
+`check_suite.py --poison-storage`. It generates POISON_INACTIVE from the
+inventory's COMMON layouts and calls it after GRINIT in INITRE. The routine
+fills each covered array's tail beyond the active size with signalling
+NaNs (reals), `-HUGE`
 (integers) or `ACHAR(127)` (characters); logical arrays and derived extents
 are listed as not poisoned. It works at run time, because `-finit-*` flags
 skip locals of procedures with ENTRY (bug 63) and crash on `vbase/morts.f90`
@@ -478,8 +477,25 @@ unpoisoned output, a real read of an inactive species slot stops with a
 floating-point exception (reported as SIGILL on Apple silicon) and an
 integer read changes the output. Its module directories are named apart
 from its programs, so it also runs where programs have no `.exe` suffix.
+The runtime fixture uses the same executable at two active species counts
+and traps only when the read reaches the padded tail.
 
-Since SP05 the species check runs on real variants:
+To check the single program against both SP17 references, use:
+
+```sh
+python3 -B tests/parity/check_suite.py --reference corrected --immediate 5d5becbf \
+  --with-new-decks --program 'FVS --variant={variant}' \
+  --poison-storage MAXSP MAXTRE MAXPLT NSPSPE MXFRCDS --cache-dir /private/tmp/mfvs-suite
+```
+
+The combined build uses the capacities already in the common PRGPRM and
+generates one routine that reads the selected default's `CFG_*` bounds.
+Omit the size names to limit the check to species, tree-record and plot
+storage. Both reference executables run with their usual initialization.
+
+Before SP15, the per-variant mode raised the sizes to the union capacities
+and generated a routine for each variant's native bounds. SP05 first ran
+the species check on real variants:
 
 ```sh
 python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks --poison-storage MAXSP --cache-dir /private/tmp/mfvs-suite

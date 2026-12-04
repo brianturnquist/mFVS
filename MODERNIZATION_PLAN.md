@@ -28,7 +28,7 @@ for SP18a. SP13 measured the per-variant programs before the common link
 and identified the volume dispatch paths for the SP17 recheck. SP14a and
 SP14 converged the manifests, SP15 made one program that selects its
 variant at run time, and SP16 qualified its Make and CMake builds and
-converted the API clients. SP17 is next.
+converted the API clients. SP17 verified the single program. SP18 is next.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -2894,12 +2894,82 @@ several native implementations against the same configuration.
   briefly held a freshly written run directory and stopped the first
   CMake suite.
 
-- [ ] **SP17 — Verify the single program.**
+- [x] **SP17 — Verify the single program.**
   Run the full suite for each default, as `FVS --variant=xx` through the
   harness template, against original F77, the corrected reference and the
-  SP14 per-variant programs, including the SP19 Canadian decks. Also run poisoned storage, multi-stand decks, stop/restart (byte-identical `.stop` files), API clients
-  (`fvsDimSizes`, species attributes, tree add/cut), timing and memory.
+  SP14 per-variant programs, including the SP19 Canadian decks. Also run
+  poisoned storage, multi-stand decks, stop/restart (byte-identical `.stop`
+  files), API clients (`fvsDimSizes`, species attributes, tree add/cut),
+  timing and memory.
   Acceptance: bit-identical results; coverage limits recorded honestly.
+
+  Result, 4 December 2026 (macOS arm64, GNU Make 3.81, GNU Fortran 15.2).
+  `check_suite.py --with-new-decks --program 'FVS --variant={variant}'`
+  matched 24/24 against corrected `513a51c5` with the frozen bug 73 patch
+  and 24/24 against SP14 `5d5becbf`. The SP14 build inputs matched the
+  recorded fingerprint. The comparison covered 355 output and status
+  files from 138 model invocations. All 29 `.stop` files matched byte for
+  byte after run-ID normalization. The decks include IE `DBReportTest`
+  (nine stands), BC `YSM-SkyRanch` (15 stands), ON `ONFocused` (two stands),
+  and the IE, BC and ON near-limit restarts. The comparison pairs restarts
+  with restarts, preserving the known differences from continuous runs
+  (bugs 60 and 70). Original F77 `c2105365` with the recorded R04 and link
+  accommodations matched 22/24 under its historical comparison rules.
+  BC and ON still stop during original keyword input (bug 5).
+
+  The poisoned `FVS` build also matched 24/24 against each corrected and
+  SP14 reference, including all 29 normalized restart files. The harness
+  uses the selected default's runtime limits for `MAXSP`, `MAXTRE`,
+  `MAXPLT`, `NSPSPE` and `MXFRCDS` in one disposable build. A planted
+  inactive real read traps in the runtime fixture. It passes at full
+  capacity with the same executable. Poisoning covers supported arrays
+  declared in COMMON includes after GRINIT. The generator skipped 11
+  logical arrays and nine derived extents. Module state, local storage and
+  re-poisoning on resume are outside this check.
+
+  All 24 defaults matched SP14's first-call dimensions, species codes
+  and `baimult`, and all 4,066 procedure bindings matched. The selection
+  checks covered absent, invalid, repeated and conflicting selections and
+  the BC and ON metric banners. The guarded API checks exercised species
+  get/set in IE, BC and ON, and tree addition, the existing cut stub and
+  the stop/restart entries in IE. `Rapi.R` matched SP14 after accounting for
+  the client's initialization lines and generated case IDs. The R and
+  Python memory-table clients each verified file and in-memory SQLite
+  results across nine IE stands.
+
+  Timing and peak resident memory compare the nine SP13 workloads against
+  SP14 on the same macOS host. Both Make builds used `-O2 -ffp-contract=off`.
+  Each deck had one warmup per build and eight pairs with balanced, shuffled
+  order and fresh case directories. All 72 timed pairs matched the exact
+  output comparisons and exit statuses. Measurements cover the model
+  processes, excluding input copies and comparisons. For stop/restart,
+  wall and CPU times sum both processes and RSS is the larger of the two
+  process peaks. The wall-change column is the median within-pair change.
+
+  | Workload | Median wall s, SP14 → FVS | Median CPU s, SP14 → FVS | Median peak RSS MiB, SP14 → FVS | Paired wall change |
+  |---|---:|---:|---:|---:|
+  | IE `ie` | 0.344 → 0.348 | 0.342 → 0.345 | 16.29 → 18.59 | +0.73% |
+  | IE `DBReportTest` (nine stands) | 3.824 → 3.794 | 3.812 → 3.788 | 33.49 → 35.98 | −0.75% |
+  | IE `iet02` stop/restart | 0.243 → 0.244 | 0.240 → 0.241 | 16.32 → 18.59 | +0.43% |
+  | PN `pnt01` | 0.117 → 0.117 | 0.115 → 0.116 | 15.20 → 17.39 | +0.37% |
+  | CA `cat01` | 0.131 → 0.131 | 0.130 → 0.130 | 13.81 → 15.99 | +0.41% |
+  | SN `sn` | 0.141 → 0.141 | 0.140 → 0.139 | 14.30 → 16.49 | −0.02% |
+  | OC `oct01` | 0.083 → 0.084 | 0.082 → 0.083 | 14.25 → 16.25 | +1.30% |
+  | BC `BCVolume` | 0.030 → 0.030 | 0.029 → 0.029 | 14.41 → 15.95 | +0.73% |
+  | ON `ONRestart` stop/restart | 0.031 → 0.031 | 0.029 → 0.029 | 11.09 → 11.45 | +0.78% |
+
+  Peak RSS medians increased by 0.35–2.48 MiB. Individual short runs varied
+  more than the paired medians, with `BCVolume` pairs ranging from −20.27%
+  to +5.26%. A separate GNU `-finstrument-functions` probe of NATCRS,
+  FMSVL2 and VOLS matched unprofiled outputs for IE `DBReportTest`, PN
+  `pnt01`, SN `sn` and OC `oct01`. The three entry counts agreed in both
+  builds across all four decks. In IE they were 309,099, 226,026 and 108,
+  with inclusive times of 3.337 → 3.331 s, 2.481 → 2.476 s and
+  0.581 → 0.580 s. These inclusive times overlap on nested calls.
+
+  SP17's runs and measurements cover native macOS GNU Make. SP16 records
+  the other platform and generator checks. Bugs 24 and 25 still suppress
+  the all-fuels and metric burn-conditions reports in the Canadian suite.
 
 - [ ] **SP18 — Retire the per-variant builds and names.**
   Depends on SP17. Remove the remaining per-variant source lists,
