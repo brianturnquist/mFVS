@@ -27,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 
@@ -256,7 +257,15 @@ def build_and_run(tree: Path, variant: str, tests: dict[str, str], store: Path,
             shutil.copy2(directory / name, destination)
             outputs.append(name)
     (scratch / "outputs.json").write_text(json.dumps(sorted(outputs), indent=1) + "\n")
-    scratch.rename(store)
+    # On Windows a scanner or indexer can briefly hold the files just written.
+    for attempt in range(10):
+        try:
+            scratch.rename(store)
+            break
+        except PermissionError:
+            if sys.platform != "win32" or attempt == 9:
+                raise
+            time.sleep(1 + attempt)
 
 
 def restart_bytes(path: Path) -> bytes:
@@ -380,6 +389,9 @@ def main() -> int:
                         help="Raise working-tree storage sizes and poison inactive COMMON slots (SP03); "
                              "name sizes to raise only those (e.g. MAXSP for SP05), none for all; "
                              "see poison_storage.py")
+    parser.add_argument("--keep-trees", action="store_true",
+                        help="Keep each snapshot and the programs built in it under CACHE_DIR/trees, "
+                             "for checks against those builds; the next run replaces them")
     args = parser.parse_args()
     if args.immediate and args.reference != "corrected":
         parser.error("--immediate requires --reference corrected")
@@ -475,7 +487,8 @@ def main() -> int:
             print(message)
         if failures:
             return 1
-        shutil.rmtree(tree)
+        if not args.keep_trees:
+            shutil.rmtree(tree)
 
     any_failed = False
     for state, revision in references:

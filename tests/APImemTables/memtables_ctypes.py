@@ -38,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from contextlib import closing
 from ctypes import byref, c_double, c_int, create_string_buffer
 from pathlib import Path
 
@@ -72,38 +73,39 @@ def check_tables_match(file_db: Path, mem_db: Path) -> list[str]:
     Returns:
         One message per difference; empty if the tables match.
     """
-    fcon, mcon = sqlite3.connect(file_db), sqlite3.connect(mem_db)
-    fnames, mnames = _table_names(fcon), _table_names(mcon)
-    errors: list[str] = []
-    if fnames != mnames:
-        errors.append(
-            f"tables differ: only file {sorted(fnames - mnames)}, "
-            f"only mem {sorted(mnames - fnames)}"
-        )
-    for name in sorted(fnames & mnames):
-        fcols, mcols = _column_types(fcon, name), _column_types(mcon, name)
-        if fcols.keys() != mcols.keys():
+    # Close both, so Windows can remove the temporary directory.
+    with closing(sqlite3.connect(file_db)) as fcon, closing(sqlite3.connect(mem_db)) as mcon:
+        fnames, mnames = _table_names(fcon), _table_names(mcon)
+        errors: list[str] = []
+        if fnames != mnames:
             errors.append(
-                f"{name}: columns differ {sorted(fcols.keys() ^ mcols.keys())}"
+                f"tables differ: only file {sorted(fnames - mnames)}, "
+                f"only mem {sorted(mnames - fnames)}"
             )
-            continue
-        if fcols != mcols:
-            errors.append(
-                f"{name}: declared types differ "
-                f"{sorted(set(fcols.items()) ^ set(mcols.items()))}"
-            )
-            continue
-        keep = [c for c in fcols if c not in IGNORE_COLS]
-        frows, mrows = _rows(fcon, name, keep), _rows(mcon, name, keep)
-        if frows != mrows:
-            errors.append(
-                f"{name}: rows differ ({sum(frows.values())} file, "
-                f"{sum(mrows.values())} mem, "
-                f"{sum((frows - mrows).values())} only in file)"
-            )
-        else:
-            log.info(f"ok  {name}: {sum(frows.values())} rows")
-    return errors
+        for name in sorted(fnames & mnames):
+            fcols, mcols = _column_types(fcon, name), _column_types(mcon, name)
+            if fcols.keys() != mcols.keys():
+                errors.append(
+                    f"{name}: columns differ {sorted(fcols.keys() ^ mcols.keys())}"
+                )
+                continue
+            if fcols != mcols:
+                errors.append(
+                    f"{name}: declared types differ "
+                    f"{sorted(set(fcols.items()) ^ set(mcols.items()))}"
+                )
+                continue
+            keep = [c for c in fcols if c not in IGNORE_COLS]
+            frows, mrows = _rows(fcon, name, keep), _rows(mcon, name, keep)
+            if frows != mrows:
+                errors.append(
+                    f"{name}: rows differ ({sum(frows.values())} file, "
+                    f"{sum(mrows.values())} mem, "
+                    f"{sum((frows - mrows).values())} only in file)"
+                )
+            else:
+                log.info(f"ok  {name}: {sum(frows.values())} rows")
+        return errors
 
 
 def check_one_case_per_stand(mem_db: Path) -> list[str]:
@@ -119,8 +121,8 @@ def check_one_case_per_stand(mem_db: Path) -> list[str]:
         A message if the number of distinct CaseIDs in FVS_Cases differs from
         the number of stands in the keyword file; otherwise empty.
     """
-    con = sqlite3.connect(mem_db)
-    ncases = con.execute('SELECT count(DISTINCT CaseID) FROM "FVS_Cases"').fetchone()[0]
+    with closing(sqlite3.connect(mem_db)) as con:
+        ncases = con.execute('SELECT count(DISTINCT CaseID) FROM "FVS_Cases"').fetchone()[0]
     nstands = sum(1 for line in open(KEYDIR / KEY) if line.strip().upper() == "PROCESS")
     return (
         [] if ncases == nstands else [f"FVS_Cases: {ncases} cases for {nstands} stands"]

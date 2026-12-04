@@ -7,8 +7,8 @@ are in Git at `28fb3ad9` as `MODULE_MODERNIZATION_PLAN.md` and
 from the module plan and `SPnn` tasks from the single-program plan, so
 references in [FOUND_BUGS.md](FOUND_BUGS.md), the inventory and commit messages
 still resolve. Where the two plans covered the same code, the tasks are now one
-combined task. The original tasks in Phases 1 and 3–5 are complete. MOD06a
-tracks remaining build qualification. In Phase 6, MOD08 completed the ENTRY
+combined task. The original tasks in Phases 1 and 3–5 are complete. MOD06a's
+build qualification closed with SP16. In Phase 6, MOD08 completed the ENTRY
 review and callback migration, MOD09 established the checked API
 boundaries, and MOD10 and MOD11 moved the leaf helpers and the input,
 expression, report and database procedures into modules. MOD12 + SP10
@@ -25,7 +25,10 @@ entry), leaving only BLKINIT, each variant's load-time root, to SP15.
 MOD13 moved core orchestration and restart into checked modules. MOD15
 closed the procedure-interface inventory and recorded the remaining calls
 for SP18a. SP13 measured the per-variant programs before the common link
-and identified the volume dispatch paths for the SP17 recheck. SP14a is next.
+and identified the volume dispatch paths for the SP17 recheck. SP14a and
+SP14 converged the manifests, SP15 made one program that selects its
+variant at run time, and SP16 qualified its Make and CMake builds and
+converted the API clients. SP17 is next.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -262,6 +265,7 @@ reaches them.
 | Extension stubs (SP08) | 81 | Repaired by SP08 + MOD14: each stub ENTRY now declares its arguments as the real routine does. Declarations only; the stub variants' results are unchanged. |
 | IEDiag deck (MOD11) | 76 | After the fatal FVS39, ALGEXP reads the closed keyword file; IEDiag's `fort.15` and `fort.16` record that. Fixing it changes those outputs, so make it a separate change. |
 | MOD11 (EVTACT), MOD14 (EXBM) | 74, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. ON's VARVOL (bug 75) was the third; SP12a repaired it and SP12c moved the group. |
+| R clients on Windows (SP17, SP18) | 85 | The statically linked MinGW libgfortran can end an R process after formatted I/O, on the first simulation call, unless R uses the C locale. Run R API clients with `Sys.setlocale("LC_ALL", "C")`, and include it in SP18's note for outside clients. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
 | MOD19 | 66 | Settle transaction failure behavior before migrating database resource state. |
 | SP19 (repaired 19 November 2026) | 22, 28, 44, 47 | Repaired before Phase 5: 44 and 47 were undefined, layout-dependent reads (44 also wrote out of bounds); 28's biocontrol handlers read an unassigned flag and stopped on a type mismatch; 22 was introduced by the free-form conversion. Their decks are now part of the BC/ON suites. |
@@ -494,7 +498,7 @@ reaches them.
   tolerates DLLs that ctypes still holds. The seven comparator controls and
   the seven inventory tests pass on Windows.
 
-- [ ] **MOD06a — Qualify the supported build and load paths.**
+- [x] **MOD06a — Qualify the supported build and load paths.**
   GNU Make with GNU Fortran, C and C++ is the primary build path on
   macOS, Linux and Windows (MinGW-w64/Rtools). The 30 November macOS
   Make comparisons covered all 24 variants. The first-call library
@@ -526,6 +530,19 @@ reaches them.
   the single-program recipe, and the CMake recipe no longer has the
   `__declspec` and `FVSsql` gaps above. The MinGW link was checked only by
   cross-compilation; the Windows Make acceptance above is still open.
+
+  Result, 4 December 2026. The Windows Make acceptance is met on the
+  single-program recipe (SP16 records the details). Clean, no-op and
+  incremental builds behaved as on macOS and Linux, and the `FVS.dll`
+  first-call check passed for IE, BC (with its CFIM C++ code linked in) and
+  ON, as did `check_variant_defaults.py` for all 24 defaults against the
+  SP14 libraries. The MinGW split-library gap is gone with the per-variant
+  library structure, since one library now holds the SQLite, FOFEM, CFIM and
+  API sources. Visual Studio/MSVC with Intel Fortran is not supported: the
+  CMake recipe keeps that generator's `FVSsql`/`FVSfofem` split, but it has
+  not been built or qualified, and support is not claimed until it is.
+  Supported paths are GNU Make and GNU CMake (with the `Unix Makefiles` or
+  `MSYS Makefiles` generators) on macOS, Linux and Windows.
 
 - [x] **MOD07 — Migrate and verify the procedure pilot.**
   Depends on MOD06. Move ISTFNB into `base/istfnb_mod.f90` (ISTFNB_MOD) and
@@ -2725,7 +2742,7 @@ several native implementations against the same configuration.
   (`513a51c5` with bug 73 corrected) and 24/24 against SP14 (`5d5becbf`),
   including the SP19 Canadian decks and restart files.
 
-- [ ] **SP16 — Build the single program and convert the API clients.**
+- [x] **SP16 — Build the single program and convert the API clients.**
   Depends on MOD06a's Windows Make qualification.
   Qualify the GNU Make targets introduced by SP15 and add canonical CMake
   targets that compile and link the `FVS` executable and library once.
@@ -2748,9 +2765,12 @@ several native implementations against the same configuration.
   configuration-dependent API call before selection, and a conflicting
   second selection, return errors without altering state.
 
-  Progress, 3 December 2026: done on macOS and Linux. Windows has not been
-  run and MOD06a's Windows Make qualification is still open, so the task
-  stays open.
+  Result, 4 December 2026: done on macOS and Linux (3 December) and on
+  Windows (4 December), which also closes MOD06a. The supported build paths
+  are GNU Make and GNU CMake. Visual Studio with Intel Fortran is not
+  supported for now: its generator branch is kept but has not been built
+  (MOD06a). The Linux suite with `--build-system cmake` was not run (see
+  the Linux paragraph).
 
   `bin/CMakeLists.txt` is now one project, configured outside `bin/`
   (`cmake -S bin -B build`). It reads Make's two source lists and defines
@@ -2819,20 +2839,60 @@ several native implementations against the same configuration.
   `Rapi.R` transcripts matched as on macOS. With the Make build, the suite
   passed 24/24 against `513a51c5` + bug 73 and 24/24 against `5d5becbf`,
   both built there. The suite with `--build-system cmake` was stopped
-  before it finished and still has to be run on Linux.
+  before it finished and was not rerun. The CMake recipe passed the suite
+  on macOS and Windows, and the Linux CMake library passed the same client
+  checks as the Make library.
 
-  Windows was not run. Cross-compiled with MinGW-w64 GCC 14.2 on Linux and
-  linked only, HEAD's recipe stops at `libFVSsql.dll` on the eight Fortran
-  C-binding API functions that `apisubsc.c` calls (the MOD06 gap). The
-  SP16 CMake and Make recipes both link an `FVS.exe` and `FVS.dll` that
-  import only `KERNEL32.dll` and `msvcrt.dll` and export the same 5,301
-  symbols, including `fvsSelectVariantC` and `CfvsSelectVariant`.
+  Before the native Windows run, a cross-compile with MinGW-w64 GCC 14.2 on
+  Linux (link only) showed that HEAD's recipe stopped at `libFVSsql.dll` on
+  the eight Fortran C-binding API functions that `apisubsc.c` calls (the
+  MOD06 gap). The SP16 CMake and Make recipes both linked an `FVS.exe` and
+  `FVS.dll` that import only `KERNEL32.dll` and `msvcrt.dll` and export the
+  same 5,301 symbols, including `fvsSelectVariantC` and `CfvsSelectVariant`.
 
-  Remaining: MOD06a's Windows Make qualification; on Windows, CMake with
-  `MinGW Makefiles` (fresh, incremental and parallel builds, and the suite
-  with `--build-system cmake`) and the converted clients on both builds;
-  and the decision whether Visual Studio with Intel Fortran is to be
-  supported.
+  Windows 11 x64, 16 logical processors (Rtools45: GCC 14.3.0
+  `x86_64-w64-mingw32.static.posix`, GNU Make 4.4.1; CMake 4.5.1 from pip,
+  because Rtools' CMake 3.31 is older than the recipe requires; Python
+  3.14, R 4.6.1). Make: a fresh `make all -j16` took 591 s and, after
+  `make clean`, a fresh `-j1` 1,782 s. A no-op compiled and linked nothing,
+  although MSYS make took 137 s to decide that. The implementation-only
+  edit to ISTFNB_MOD recompiled that object, and the interface edit also
+  recompiled SUMHED_MOD and the ISTFNB wrapper. Both outputs relinked each
+  time. After the edit was reverted, the rebuilt executable differed from
+  the fresh one only in its PE time stamps and checksum. Incremental runs
+  print Make's harmless "Circular dbstables_mod.mod <- dbstables.o
+  dependency dropped" notes. `make package` wrote both release copies.
+  CMake chooses its Visual Studio generator when Visual Studio is
+  installed, so Windows builds pass `-G "MSYS Makefiles"`. A fresh
+  `--parallel 8` build took 1,025 s, and a serial build without compilation
+  reuse (`-DFVS_SHARED_GROUPS=`) 3,247 s. A no-op compiled and linked
+  nothing in 15 s. The two ISTFNB edits recompiled the same one and three
+  objects as Make, in 31 s and 35 s, and relinked both outputs; the
+  reverted rebuild again differed only in time stamps and checksum.
+  Configuring in `bin/` stopped with `bin/makefile` unchanged. Every Make
+  and CMake executable and library imports only `KERNEL32.dll` and the
+  Universal C Runtime's `api-ms-win-crt-*` DLLs.
+
+  The Make and CMake builds each passed the suite 24/24 against
+  `513a51c5` + bug 73 and 24/24 against `5d5becbf`, both references built
+  there with Make. Each library passed `check_variant_defaults.py` (24/24
+  first-call images against the SP14 libraries, rejected and conflicting
+  selections, metric banners), the boundary check (IE; BC and ON species)
+  and both memory-table clients. The two builds' `Rapi.R` transcripts were
+  identical, and matched the SP14 `FVSie.dll`'s except for the converted
+  lines and run UUIDs. Three test changes were needed on Windows. The
+  Python clients close their SQLite connections before removing temporary
+  directories. The boundary check tolerates deck files that the loaded
+  library still holds open. The R clients set the C locale before loading
+  the library, because the MinGW GNU Fortran runtime otherwise ended
+  about one R process in three on the first simulation call
+  ([bug 85](FOUND_BUGS.md#85-the-mingw-libgfortran-can-abort-an-r-process-after-formatted-io),
+  also present with the SP14 library). `check_suite.py` gained
+  `--keep-trees`, which keeps the built snapshots for checks such as
+  `check_variant_defaults.py --reference-bin`. It also now retries, on
+  Windows, the rename that stores a finished run, because a process
+  briefly held a freshly written run directory and stopped the first
+  CMake suite.
 
 - [ ] **SP17 — Verify the single program.**
   Run the full suite for each default, as `FVS --variant=xx` through the

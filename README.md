@@ -93,6 +93,11 @@ selection holds for the lifetime of the library. Selecting the same variant
 again succeeds and preserves the current simulation state. Use a separate
 process to run another variant at the same time.
 
+On Windows, call `Sys.setlocale("LC_ALL", "C")` in R before loading the
+library. Under R's default locale, the GNU Fortran runtime linked into
+`FVS.dll` can end the R process on the first simulation call
+([bug 85](FOUND_BUGS.md#85-the-mingw-libgfortran-can-abort-an-r-process-after-formatted-io)).
+
 GNU Make uses Fortran `-O2 -ffp-contract=off`, keeping debug information and
 the existing floating-point traps. For unoptimized debugging, run
 `make all FVS_FOPT=-O0`. Compiler settings are
@@ -138,11 +143,12 @@ platform's default C and C++ compilers (Apple Clang on macOS). Add
 `-DCMAKE_C_COMPILER=gcc-15 -DCMAKE_CXX_COMPILER=g++-15`, or your GNU
 version, to use the GNU compilers, which compilation reuse requires.
 Empty and Debug configurations use the GNU Make Fortran optimization unless
-`FVS_OPTIMIZE_FORTRAN=OFF`. The CMake build is qualified on macOS and
-builds and passes the API checks on Linux;
-[SP16 in the modernization plan](MODERNIZATION_PLAN.md#phase-7-one-program)
-records what remains to be checked on Windows, including Visual Studio with
-Intel Fortran.
+`FVS_OPTIMIZE_FORTRAN=OFF`. On Windows, use the Rtools compilers with a
+current CMake (Rtools' own CMake is too old) and add `-G "MSYS Makefiles"`
+when configuring, because CMake otherwise chooses Visual Studio where it
+is installed. The CMake build is qualified on macOS, Linux and Windows
+([SP16 in the modernization plan](MODERNIZATION_PLAN.md#phase-7-one-program)).
+Visual Studio with Intel Fortran is not supported.
 
 On Windows the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVS.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.
 

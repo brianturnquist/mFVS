@@ -141,6 +141,9 @@ checkOutUnchanged <- function(fileOut, memOut) {
 #' In "mem" mode, read and clear every table at each stop, then write the
 #' rows to mem_tables.db with the declared types from fvsTableColumns.
 .run <- function(lib, mode) {
+  # On Windows, R's default locale lets the MinGW libgfortran restore a freed
+  # locale name after formatted I/O and abort (FOUND_BUGS.md, bug 85).
+  invisible(Sys.setlocale("LC_ALL", "C"))
   dyn.load(lib)
   # The library serves every variant; select one before any other call.
   stopifnot(.C("CfvsSelectVariant", variant, nchar(variant), 0L)[[3]] == 0)

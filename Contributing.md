@@ -70,7 +70,8 @@ opening a keyword or restart file. CMake (`bin/CMakeLists.txt`) reads the
 same lists and `bin/fortran_includes.txt`, so a source added to them is
 built by both. Its `FVS_program` and `FVS_library` targets both produce
 files named `FVS`; with any generator except Visual Studio they link one
-set of objects, as Make does.
+set of objects, as Make does. The Visual Studio branch, for Intel Fortran,
+is kept but not built or supported.
 
 - Every file selected for a build needs a unique basename in that build. The build helper rejects duplicates.
 - Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.

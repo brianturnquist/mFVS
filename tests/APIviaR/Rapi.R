@@ -2,6 +2,9 @@
 
 library(rFVS)
 
+# use the C locale: on Windows, the MinGW libgfortran can otherwise abort
+# after formatted I/O (FOUND_BUGS.md, bug 85)
+invisible(Sys.setlocale("LC_ALL", "C"))
 # load the FVS library and select the IE variant before any other call
 fvsLoad("FVS","../../bin")
 stopifnot(.C("CfvsSelectVariant","ie",2L,0L)[[3]] == 0)

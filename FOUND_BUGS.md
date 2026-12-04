@@ -2732,3 +2732,37 @@ apart from the compilation cache `bin/.shared_build/` that Make also uses.
 Configuring it with `bin/` as the build directory stops with an error before
 any makefile is generated; `bin/makefile` is unchanged, and the message asks
 for the cache files CMake has already written to be removed.
+
+## 85. The MinGW libgfortran can abort an R process after formatted I/O
+
+**Variants:** all; the shared library loaded into R on Windows. Reproduced
+with Rtools45 (GCC 14.3.0, `x86_64-w64-mingw32.static.posix`, UCRT) and R
+4.6.1.
+
+**Location:** the statically linked GNU Fortran runtime, not FVS source.
+The first failing statement is the internal `READ (KARD(I),'(G10.0)')` in
+KEYRDR (`base/keyrdr_mod.f90`), on the first simulation call.
+
+**Status:** found 3 December 2026 during SP16. A toolchain defect, present
+in every build with this runtime; not introduced by modernization: the
+unmodified SP14 `tests/APIviaR/Rapi.R` ended this way on its first `fvsRun`
+in one of ten runs against the SP14 `FVSie.dll` (`5d5becbf`). The R test
+clients avoid it; FVS is unchanged. No model output can change.
+
+In about one R process in three, the first `fvs` call ended the process with
+status `0xC0000409` and no message. In a failing run, a C runtime
+invalid-parameter handler showed the call: `setlocale` called from
+libgfortran's `finalize_transfer`, under `st_read_done`, under KEYRDR. On a
+target without `uselocale`, libgfortran saves the pointer returned by
+`setlocale(LC_NUMERIC, NULL)` before formatted I/O, sets `"C"`, and passes the
+saved pointer back to `setlocale` afterwards. The UCRT frees that string when
+the category is set again, so the restore can read freed memory, and the UCRT
+ends the process when the name is invalid. R's default locale (UTF-8
+categories with `LC_NUMERIC=C`) exposed it; Python's ctypes clients and
+`FVS.exe` did not fail in any run, including Python with R's locale.
+
+**Workaround:** with `Sys.setlocale("LC_ALL", "C")` before loading the
+library, R failed in none of 10 runs, and the `Rapi.R` transcript from the SP14
+library was otherwise unchanged. `tests/APImemTables/memtables_r.R` and
+`tests/APIviaR/Rapi.R` now set it. Other R clients, including rFVS users
+on Windows, should do the same until the toolchain's libgfortran is fixed.

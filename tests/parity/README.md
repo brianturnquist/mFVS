@@ -21,6 +21,11 @@ create temporary files, and the makefile chooses its Windows settings from
 as command-line variables, which reach every recipe; do the same for a manual
 build, for example `make OS=Windows_NT TMP=%TMP% TEMP=%TMP% FVSie.setup -j8`.
 Use a cache directory under your temporary folder rather than `/private/tmp`.
+For `--build-system cmake`, Rtools' CMake (3.31) is older than the 4.3 the
+recipe needs; install a current CMake, for example with `pip install cmake`.
+Pass `--cmake-arg=-GMSYS Makefiles` (one argument, quoted for the shell): with
+Visual Studio installed, CMake otherwise chooses its Visual Studio generator,
+which is not supported.
 
 ## Check a change: the whole regression suite
 
@@ -62,6 +67,7 @@ Options:
 | `--with-new-decks` | Run the working tree's `tests/FVSxx` folders on the references too. Use it when a change adds or edits decks the reference commits do not have; otherwise their outputs appear only in the working tree. |
 | `--program TEMPLATE` | Run each variant's decks with the chosen working-tree command. Use `FVS --variant={variant}` for the single program. The runner builds `FVS` once and runs the decks in separate processes. The default `FVS{variant}` is for historical per-variant builds. |
 | `--build-system cmake` | Build the working tree's single program with `bin/CMakeLists.txt` (in the snapshot's `cmake-build` folder) instead of GNU Make; requires `--program 'FVS --variant={variant}'`. References are still built with Make. Pass configure settings with `--cmake-arg=`, once per argument, for example `--cmake-arg=-DCMAKE_C_COMPILER=gcc-15`. The run key includes these arguments, the CMake version and `bin/CMakeLists.txt`, but not the compilers CMake chooses by default. |
+| `--keep-trees` | Keep each snapshot, with the programs and libraries built in it, under the cache's `trees` folder instead of deleting it, for checks against those builds (for example `check_variant_defaults.py --reference-bin` with the immediate per-variant libraries). A snapshot whose runs were all cached has no builds. The next run replaces the folders. |
 | `--poison-storage [SIZE ...]` | Raise the working tree's storage sizes and poison inactive COMMON slots (see below). Naming sizes raises only those: `--poison-storage MAXSP` is SP05's species check. With no size, all three are raised (SP06's check). |
 
 Results are cached in `--cache-dir` by each variant's source list, selected
@@ -263,7 +269,12 @@ invocation runs in a temporary directory. The memory-table clients (Python
 and R) separately compare the in-memory API's typed rows with the SQLite file
 output. `tests/APIviaR` runs the same API through the outside rFVS package;
 compare its `Rapi.out` with a reference build's rather than with
-`Rapi.out.save`, which is from an upstream release.
+`Rapi.out.save`, which is from an upstream release. Both R clients set the
+C locale before loading the library. On Windows, a reference script without
+that line can end R on its first simulation call
+([bug 85](../../FOUND_BUGS.md#85-the-mingw-libgfortran-can-abort-an-r-process-after-formatted-io)),
+so add it to the reference build's `Rapi.R` as well; it changes no other
+transcript line.
 
 ## Module moves (MOD10, MOD11)
 

@@ -7,6 +7,7 @@ from contextlib import chdir
 import ctypes as C
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 
 from check_variant_defaults import active_limits
@@ -152,7 +153,9 @@ def main() -> None:
     if args.variant != "ie" and not args.species_only:
         parser.error("the tree and restart deck uses IE")
     library = args.library.resolve(strict=True)
-    with tempfile.TemporaryDirectory(prefix="mfvs-api-boundary-") as temporary, chdir(temporary):
+    # The loaded library keeps the deck's files open; Windows cannot remove them.
+    with (tempfile.TemporaryDirectory(prefix="mfvs-api-boundary-", ignore_cleanup_errors=sys.platform == "win32")
+          as temporary, chdir(temporary)):
         if not args.species_only:
             for name in ("base.key", "base.tre"):
                 shutil.copy2(ROOT / "tests/APIviaR" / name, temporary)
