@@ -17,6 +17,7 @@ contains
     use ISTLNB_MOD, only: ISTLNB
     use REVISE_MOD, only: REVISE
     use ISTFNB_MOD, only: ISTFNB
+    use SCREEN_MOD, only: JOSCRN, LSCRN
     implicit none
 
     !  THIS SUBROUTINE WRITES A HEADER FOR THE SUMMARY OUTPUT ON THE
@@ -27,7 +28,6 @@ contains
     include 'CONTRL.f90'
     include 'OUTCOM.f90'
     include 'PLOT.f90'
-    include 'SCREEN.f90'
 
     ! Variables
     character(len=7) :: FMT

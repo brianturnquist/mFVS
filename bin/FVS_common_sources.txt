@@ -2,6 +2,7 @@
 ../fiavbc/nvb_region_check_mod.f90
 ../ak/common/CRCOEF.f90
 ../base/varcfg_mod.f90
+../base/screen_mod.f90
 ../dispatch/dispatch_mod.f90
 ../dispatch/badist_mod.f90
 ../dispatch/balmod_mod.f90
@@ -134,7 +135,6 @@
 ../common/PDEN.f90
 ../common/PLOT.f90
 ../common/RANCOM.f90
-../common/SCREEN.f90
 ../common/SNCOM.f90
 ../common/SSTGMC.f90
 ../common/STDSTK.f90

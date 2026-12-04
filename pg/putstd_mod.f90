@@ -27,6 +27,7 @@ contains
     use VARPUT_MOD, only: VARPUT
     use FMPPPUT_MOD, only: FMPPPUT
     use CHPUT_MOD, only: CHPUT
+    use SCREEN_MOD, only: LSCRN
     implicit none
 
     !     STASH A STAND TO THE MASS STORAGE
@@ -70,7 +71,6 @@ contains
     include 'CWDCOM.f90'
     include 'FVSSTDCM.f90'
     include 'GGCOM.f90'
-    include 'SCREEN.f90'
 
     !     WRITE ALL INTEGER VARIABLES WITH IFWRIT, LOGICAL VARIABLES
     !     WITH LFWRIT, AND REAL VARIABLES WITH BFWRIT.  ONE EXCEPTION

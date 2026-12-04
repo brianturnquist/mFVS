@@ -133,10 +133,10 @@ below for the current wrapper list.
 
 ## Shared-state ownership and lifetime
 
-The index finds 99 named COMMON blocks in 103 source/scope layouts, assembled
-from 116 COMMON statements. In particular DMMIST's fourteen statements append
-one layout. Native dimensions stay tied to their selected PRGPRM, and TAPER
-and SITEFPRM keep their separate declaration/alias views.
+The Phase 1 index found 99 named COMMON blocks in 103 source/scope layouts,
+assembled from 116 COMMON statements. DMMIST's fourteen statements append
+one layout. Native dimensions stay tied to their selected PRGPRM, and
+TAPER and SITEFPRM keep their separate declaration/alias views.
 
 The owners below are proposed declaration/storage owners. They do not move
 initialization into a module declaration. Preserve the existing linked process
@@ -149,7 +149,8 @@ each block batch must resolve member-level resets before moving declarations.
 |---|---|
 | MOD22 tree/work | ARRAYS, WORKCM |
 | MOD23 stand/cycle/input | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
-| MOD19 reports | OUTCOM, OUTCHR, SUMTAB, SCREEN, FVSSTDCM, GENRCM |
+| MOD19 reports | OUTCOM, OUTCHR, SUMTAB, FVSSTDCM, GENRCM |
+| MOD18 screen (migrated) | SCREEN |
 | MOD19 visualization | SVDATA, SVDEAD, SVRCOM |
 | MOD19 database | DBSCOM, DBSCHR, DBSTK, DBCHR |
 | MOD21 growth/calibration | COEFFS, CALCOM, CALDEN, CICOM, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK |
@@ -329,29 +330,26 @@ references.
 
 #### MOD18 pilot design
 
-Use `/SCREEN/` from `common/SCREEN.f90`. It has two default-kind scalars,
-`INTEGER JOSCRN` and `LOGICAL LSCRN`, one layout, and no EQUIVALENCE.
-The live index finds 34 consumers. The 24 BLKDAT routines each assign
-unit 6 and false as part of the selected variant's initialization.
-The U.S., BC and ON INITRE paths implement SCREEN and NOSCREEN. SCREEN
+`SCREEN_MOD` in `base/screen_mod.f90` owns the two saved, default-kind
+scalars from `/SCREEN/`, `INTEGER JOSCRN` and `LOGICAL LSCRN`. All 32
+scopes that use either member import it from the module. The two DB
+stand-input scopes had unused includes, which were removed. The new
+source is in the canonical Make and CMake selection. The ISTFNB
+screen-output fixture imports the module for the current run and takes
+the COMMON declaration from the frozen revision for the reference run.
+
+The selected BLKDAT still assigns unit 6 and false at startup. The
+U.S., BC and ON INITRE paths implement SCREEN and NOSCREEN. SCREEN
 enables output and changes the unit only when a unit is provided.
 NOSCREEN disables output while retaining the unit. SUMHED and the two
-DISPLY implementations consume the settings. The two DB stand-input
-scopes include the declarations and have no member references.
+DISPLY implementations read the settings. PUTSTD and GETSTD keep LSCRN
+in logical slot 40. A fresh resume uses the default unit 6 and restores
+the screen flag from that slot.
 
-Proposed owner `SCREEN_MOD` in `base/screen_mod.f90` should keep the two
-saved scalars in one module with public member access and the existing
-BLKDAT assignments.
-Convert the live consumers in one batch, dropping the two unused
-DB includes. Update the canonical source/include lists and the current
-side of the ISTFNB screen-output fixture. The frozen side of that
-fixture can keep the original declaration from its snapshot. The GNU
-Phase 7 library exports `screen_` as data. The documented API has no
-SCREEN entry. If an external consumer requires that COMMON symbol,
-give the module the same named COMMON while the consumer needs it.
-Preserve LSCRN in logical slot 40 of PUTSTD/GETSTD. JOSCRN has no restart
-slot. A cold resume uses the selected BLKDAT default unit 6 and the
-restored screen flag.
+The GNU Phase 7 library exported `screen_` as COMMON data. The documented
+API and the in-tree clients have no dependency on that symbol.
+The module owns both values directly, and this migration removes the
+old data symbol.
 
 For the pilot checkpoint, capture screen output in addition to the
 regular deck files. Run IE, BC and ON first, then all 24 defaults against
@@ -379,8 +377,7 @@ and both same-build controls. The continuous screen fixture passed on
 both builds. A disposable compiler probe reproduced the single-store
 SCREEN bridge, detected a planted second store, and checked all 41
 IOSUM prefix lengths and the untouched tail when restoring a shorter
-prefix. The planted row-stride change failed the control. These checks used the
-existing model and disposable probes. MOD18 implements the pilot.
+prefix. The planted row-stride change failed the control.
 
 ## Variant configuration and name collisions (SP01, SP02)
 

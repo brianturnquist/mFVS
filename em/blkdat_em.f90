@@ -5,6 +5,7 @@
 subroutine BLKDAT_EM
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM, &
        &NSPSPE_TABLE => NSPSPE_EM, MXFRCDS_TABLE => MXFRCDS_EM
+  use SCREEN_MOD, only: JOSCRN, LSCRN
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   implicit none
@@ -25,7 +26,6 @@ subroutine BLKDAT_EM
   include 'CONTRL.f90'
   include 'OPCOM.f90'
   include 'RANCOM.f90'
-  include 'SCREEN.f90'
   include 'VARCOM.f90'
   include 'FVSSTDCM.f90'
 

@@ -27,6 +27,7 @@ contains
     use GROHED_MOD, only: GROHED
     use PRTEXM_MOD, only: PRTEXM
     use ECVOLS_MOD, only: ECEND, ECLBL
+    use SCREEN_MOD, only: JOSCRN, LSCRN
     implicit none
 
     !  **DISPLY** PRINTS STAND AND TREE STATISTICS AT THE BEGINNING
@@ -40,7 +41,6 @@ contains
     include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'ECON.f90'
-    include 'SCREEN.f90'
     include 'SUMTAB.f90'
     include 'VARCOM.f90'
 

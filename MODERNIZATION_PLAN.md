@@ -3045,16 +3045,15 @@ several native implementations against the same configuration.
 
 ## Phase 8. State ownership in the single source set
 
-MOD17–MOD26 repeat the verified MOD18 method. They are families to expand
-into block-by-block tasks, not permission for bulk conversion. Because they
-follow SP17, each COMMON block is migrated once, with storage already sized
-to the maxima and native counts held as active extents. Refresh the state
-inventory as dependencies become clearer, and audit initialization and
-serializer changes in every batch. If a family needs another family's state
-first, migrate the prerequisite batch without introducing a module dependency
-cycle.
+MOD17 defines the storage and restart method, and MOD18 applies it to the
+pilot. Expand MOD19–MOD26 into block-by-block tasks. Each COMMON block is
+migrated once, with storage already sized to the maxima and native counts
+held as active extents. Refresh the state inventory as dependencies
+become clearer, and audit initialization and serializer changes in every
+batch. If a family needs another family's state first, migrate the
+prerequisite batch without introducing a module dependency cycle.
 
-- [ ] **MOD17 — Define the storage and restart migration method.**
+- [x] **MOD17 — Define the storage and restart migration method.**
   Depends on MOD04, SP05 and SP06. Resolve each affected EQUIVALENCE and
   COMMON alias before moving its declarations. Inspect GETSTD/PUTSTD and
   extension serializers, including seed packing, workspace overlays, record
@@ -3065,13 +3064,42 @@ cycle.
   explicitly; restart format changes and new serialization frameworks are
   outside scope.
 
-- [ ] **MOD18 — Migrate a small state-block pilot.**
+  Result, 4 December 2026. The [MOD17 method](MODULE_INVENTORY.md#mod17-storage-and-restart-migration)
+  records one backing store per block, the numeric and character restart
+  sequence, the legacy word views and the deferred associations. MOD18's
+  pilot is `/SCREEN/`, with the existing BLKDAT assignments, SCREEN and
+  NOSCREEN behavior, and LSCRN at logical slot 40. A fresh resume keeps
+  the default output unit from variant initialization.
+
+  On macOS arm64 with GNU Fortran 15.2, all 24 defaults matched SP17 and
+  immediate `cbbd63f6`, including 29 UUID-normalized `.stop` files. Both
+  mixed-build directions passed on the screen, IE tree-file and climate
+  decks and the IE, BC and ON near-limit restarts. Disposable controls
+  checked shared SCREEN storage and the 20-word IOSUM prefix mapping.
+
+- [x] **MOD18 — Migrate a small state-block pilot.**
   Depends on MOD17. Select a low-coupling block from MOD04, with understood
   initialization and no unresolved overlay. Move its declarations into one
   owner module and update all consumers and initializers. Preserve types,
   dimensions, visibility, initialization timing and lifetime. Acceptance: no
   duplicate storage/declarations remain for that block, two successive stands
   preserve reset behavior, and relevant restarts and outputs match.
+
+  Result, 4 December 2026. [SCREEN_MOD](MODULE_INVENTORY.md#mod18-pilot-design)
+  owns JOSCRN and LSCRN. The 32 scopes that use the state import it from
+  the module. All 24 BLKDAT assignments and the logical restart slot
+  are preserved. The unused includes and the legacy `screen_` data
+  symbol were removed.
+
+  GNU Make and CMake each matched SP17 and immediate `0d01370d` for all
+  24 defaults on macOS arm64 with GNU Fortran 15.2, including 29
+  UUID-normalized restart files per build. The six focused restart
+  cases passed in both directions with each reference. In the
+  three-stand screen test, the first and third stands used unit 76 and
+  a fresh resume routed their screen output to unit 6. The frozen
+  SUMHED fixture, 68 API symbols, first-call data for all defaults,
+  IE/BC/ON API checks, normalized R API transcript and both
+  memory-table clients passed.
 
 - [ ] **MOD19 — Migrate reporting and database state.**
   Depends on MOD18; bug 66 first. Cover output controls, summaries and

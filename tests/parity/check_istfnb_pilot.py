@@ -38,7 +38,8 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD07; its ISTFNB and SUMHED are the pre-pilot oracle.
 PRE_PILOT = "0cf347e4f58659de3b8f277fcb72d970d0a332f4"
 FROZEN_SOURCES = ("base/istfnb.f90", "vbase/sumhed.f90", "base/istlnb.f90")
-CURRENT_SOURCES = ("base/varcfg_mod.f90", "base/istfnb_mod.f90", "base/istlnb_mod.f90", "vbase/sumhed_mod.f90")
+CURRENT_SOURCES = ("base/varcfg_mod.f90", "base/istfnb_mod.f90", "base/istlnb_mod.f90",
+                   "base/screen_mod.f90", "vbase/sumhed_mod.f90")
 
 REVISE = """subroutine REVISE(VAR, REV)
   implicit none
@@ -60,6 +61,7 @@ DRIVER = """program PILOT
 #ifdef CURRENT
   use ISTFNB_MOD, only: ISTFNB
   use SUMHED_MOD, only: SUMHED
+  use SCREEN_MOD, only: JOSCRN, LSCRN
   use VARCFG_MOD, only: SET_VARIANT_CONFIG
 #endif
   implicit none
@@ -67,8 +69,8 @@ DRIVER = """program PILOT
   include 'CONTRL.f90'
   include 'OUTCOM.f90'
   include 'PLOT.f90'
-  include 'SCREEN.f90'
 #ifndef CURRENT
+  include 'SCREEN.f90'
   integer, external :: ISTFNB
 #endif
   character(len=72) :: TITLES(7)
@@ -187,6 +189,8 @@ def check_variant(variant: str, frozen: str, work: Path, env: dict[str, str]) ->
     manifest = git(ROOT, "show", f"{frozen}:bin/FVS{variant}_sourceList.txt")
     prgprm, = [name[3:] for name in manifest.splitlines() if name.upper().endswith("/PRGPRM.F90")]
     (frozen_dir / "PRGPRM.f90").write_text(git(ROOT, "show", f"{frozen}:{prgprm}") + "\n")
+    # SCREEN moved to a module in MOD18. The frozen run still uses COMMON.
+    (frozen_dir / "SCREEN.f90").write_text(git(ROOT, "show", f"{frozen}:common/SCREEN.f90") + "\n")
     frozen_sources = []
     for name in FROZEN_SOURCES:
         path = frozen_dir / Path(name).name

@@ -41,7 +41,6 @@ common/PDEN.f90
 common/PLOT.f90
 common/PRGPRM.f90
 common/RANCOM.f90
-common/SCREEN.f90
 common/SNCOM.f90
 common/SSTGMC.f90
 common/STDSTK.f90

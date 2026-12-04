@@ -29,6 +29,7 @@ contains
     use VARGET_MOD, only: VARGET
     use FMPPGET_MOD, only: FMPPGET
     use CHGET_MOD, only: CHGET
+    use SCREEN_MOD, only: LSCRN
     implicit none
 
     !     READS A STAND FROM MASS STORAGE, AND THE ALL
@@ -68,7 +69,6 @@ contains
     include 'CWDCOM.f90'
     include 'FVSSTDCM.f90'
     include 'GGCOM.f90'
-    include 'SCREEN.f90'
 
     !     READ ALL INTEGER VARIABLES WITH IFREAD, ALL REAL VARIABLES WITH
     !     BFREAD, AND ALL LOGICAL VARIABLES WITH LFREAD.  ONE EXCEPTION IS

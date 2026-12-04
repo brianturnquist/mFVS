@@ -55,8 +55,6 @@ contains
 
     include  'VOLSTD.f90'
 
-    include  'SCREEN.f90'
-
     include  'VARCOM.f90'
 
     include  'DBSCOM.f90'

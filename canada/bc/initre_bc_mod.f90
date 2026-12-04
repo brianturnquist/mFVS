@@ -76,6 +76,7 @@ contains
     use ISSTAG_MOD, only: ISSTAG
     use TRESOR_MOD, only: TRESOR
     use KSSTAG_MOD, only: KSSTAG
+    use SCREEN_MOD, only: JOSCRN, LSCRN
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -106,8 +107,6 @@ contains
     include  'MULTCM.f90'
 
     include  'VOLSTD.f90'
-
-    include  'SCREEN.f90'
 
     include  'SNCOM.f90' !?
 
