@@ -19,6 +19,7 @@ contains
        &REMOVED,KODE)
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_STATE_MOD, only: IFUELS, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -48,7 +49,6 @@ contains
     !             20: KODE FOR WHETHER REPORT ALSO DUMPS TO FILE
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: IYEAR,BIOMASS,CONSUMED,REMOVED,iRet,KODE,STANDGT3,STANDTOTAL,ColNumber

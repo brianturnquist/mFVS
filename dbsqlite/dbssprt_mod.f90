@@ -17,6 +17,7 @@ contains
        &WTHTAVE,TOT,IYEAR)
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IOUTDBREF, IREG1, CASEID
     implicit none
 
     !----------C
@@ -27,7 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
     include 'PLOT.f90'
     include 'METRIC.f90'
 

@@ -27,6 +27,7 @@ contains
     use COMPRS_MOD, only: COMPRS
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
+    use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     implicit none
 
     !  THIS SUBROUTINE IS CALLED FROM PROGNOSIS MAIN AND INITIALIZES THE
@@ -81,7 +82,6 @@ contains
     include 'CONTRL.f90'
     include 'RDCOM.f90'
     include 'ARRAYS.f90'
-    include 'OUTCOM.f90'
 
     ! Variables
     logical :: LGO,LTEE,DEBUG

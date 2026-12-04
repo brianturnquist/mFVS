@@ -22,6 +22,7 @@ contains
        &IMORT, YMAI, IFORTP, ISZCL, ISTCL)
     use DBSCASE_MOD, only: DBSCASE
     use DBSSUMRYBIND_MOD, only: DBSSUMRYBIND
+    use DB_STATE_MOD, only: ISUMARY, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE PROGNOSIS MODEL
@@ -30,7 +31,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: IYEAR,IAGE,IPRDLEN,IACC,IMORT,ITPA,IBA,ISDI,ICCF,ITOPHT,ITCUFT,IMCUFT,ISCUFT,IBDFT,IRTPA,&
@@ -212,6 +212,10 @@ contains
 
   subroutine DBSSUMRY2_VDBSQLITE
     use DBSCASE_MOD, only: DBSCASE
+    use OUTCOM_MOD, only: IOSUM, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, OMCREM, OMORT, &
+         &ONTREM, OSCCUR, OSCREM, TRTPA, TRTCUFT, TRMCUFT, TRBDFT, TRSCUFT
+    use SUMTAB_MOD, only: IBTAVH, IBTCCF, ISDI, ISDIAT, BCYMAI
+    use DB_STATE_MOD, only: ISUMARY, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH SUMMARY STATISTICS
@@ -219,11 +223,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
     include 'OPCOM.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
-    include 'SUMTAB.f90'
 
     ! Variables
     integer :: IYEAR,ICCF,ITOPHT,IOSDI,IPRDLEN,IHRVC,IAGEOUT,IFRTP,SDIX,IZSDI,IRSDI

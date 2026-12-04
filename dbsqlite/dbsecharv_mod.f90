@@ -8,21 +8,25 @@
 ! procedures.
 module DBSECHARV_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
+  use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_ROLLBACK
   implicit none
   private
   public :: DBSECHARV_OPEN, DBSECHARV_INSERT, DBSECHARV_CLOSE
+
+  ! When the open prepares the insert, keep its transaction ownership until close.
+  logical, save :: OWNS_TRANSACTION = .false.
 
 contains
 
   subroutine DBSECHARV_open()
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_STATE_MOD, only: IDBSECON, IOUTDBREF, CASEID
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: fsql3_tableexists,fsql3_exec,fsql3_prepare
@@ -104,10 +108,12 @@ contains
             &'Board_Ft_Value,Total_Value) VALUES (''' // CASEID //&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);' // CHAR(0)
     end if
-    iRet = fsql3_exec(IoutDBref,"Begin;"//CHAR(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_prepare(IoutDBref,SQLStmtStr)
     if (iRet .ne.0) then
        IDBSECON = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
+       OWNS_TRANSACTION = .false.
        return
     end if
 
@@ -117,12 +123,12 @@ contains
        &maxDia, minDbh, maxDbh, tpaCut, tpaValue, tonsPerAcre,&
        &ft3Volume, ft3Value, bfVolume, bfValue, totalValue)
 
+    use DB_STATE_MOD, only: IDBSECON, IOUTDBREF
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90' !Contains MAXSP
     include 'PLOT.f90' !Contains JSPIN(speciesId,speciesSymboltype), JSP, FIAJSP, & PLNJSP
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: fsql3_bind_int,fsql3_bind_text,fsql3_bind_double,fsql3_step,fsql3_errmsg,fsql3_reset,iRet
@@ -187,25 +193,29 @@ contains
     end subroutine DBSECHARV_insert
 
   subroutine DBSECHARV_close()
+    use DB_STATE_MOD, only: IDBSECON, IOUTDBREF
     implicit none
     include 'PRGPRM.f90'
 
     ! Common blocks
-    include 'DBSCOM.f90'
     ! Variables
     integer :: iRet,fsql3_finalize,fsql3_errmsg,fsql3_exec
     character(len=101) :: msg
 
     if (IDBSECON < 2) return !ECON harvest table was not requested
 
-    iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
-    if (iRet>0) then
-       iRet = fsql3_errmsg(IoutDBref, msg, 100)
-       if (CFG_LMETRICVAR) then
-          print *,"FVS_EconHarvestValue_Metric commit error: ",trim(msg)
-       else
-          print *,"FVS_EconHarvestValue commit error: ",trim(msg)
+    if (OWNS_TRANSACTION) then
+       iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
+       if (iRet>0) then
+          iRet = fsql3_errmsg(IoutDBref, msg, 100)
+          if (CFG_LMETRICVAR) then
+             print *,"FVS_EconHarvestValue_Metric commit error: ",trim(msg)
+          else
+             print *,"FVS_EconHarvestValue commit error: ",trim(msg)
+          end if
+          call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
        end if
+       OWNS_TRANSACTION = .false.
     end if
     iRet = fsql3_finalize (IoutDBref)
     if (iRet>0) then

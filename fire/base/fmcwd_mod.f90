@@ -16,6 +16,7 @@ contains
     use DEBUG_MOD, only: ANY_DEBUG,NVEL_DEBUG => DEBUG
     use FMSVOL_MOD, only: FMSVL2
     use DBCHK_MOD, only: DBCHK
+    use DB_STACK_MOD, only: ITOP
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -46,7 +47,6 @@ contains
     include 'FMCOM.f90'
     include 'FMFCOM.f90'
     include 'CONTRL.f90'
-    include 'DBSTK.f90'
     include 'VOLSTD.f90'
 
     !.... Variable declarations.

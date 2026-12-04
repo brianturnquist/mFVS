@@ -315,28 +315,37 @@ python3 -B tests/parity/check_db_transactions.py
 ```
 
 The decks only reach DBSREFERENCE with no transaction open and every
-statement succeeding. This check builds the common includes with the
-repository's SQLite and wrapper under the Makefile's SQLite settings. It then
-runs the batched routine and the frozen pre-batching routine through five
-cases:
+statement succeeding. This check builds the common includes and the
+database state and transaction modules with the repository's SQLite and
+wrapper, under the Makefile's SQLite settings. It runs the batched routine
+and the frozen pre-batching routine through nine cases:
 
 - two stands written to one database;
 - inside a transaction opened by the caller, then rolled back;
-- after a failed DBSFMCANPR left its transaction open (bug 66);
 - a species code whose INSERT fails to prepare part-way through the loop;
-- a commit refused because another connection holds a read lock.
+- a commit refused because another connection holds a read lock;
+- DBSFMCANPR failing after its BEGIN at the INSERT's prepare (a quoted
+  stand ID) and, separately, at CREATE TABLE (a query-only connection),
+  then reference rows (bug 66);
+- that INSERT failure and then a successful DBSFMCANPR inside a caller's
+  transaction, which the caller rolls back;
+- DBSFMCANPR's COMMIT refused by a reader, then reference rows;
+- DBSECHARV_open failing at its prepare, then its close and reference rows.
 
 For each case, the autocommit state, outstanding statements (bug 65), rows
 each connection sees, close codes and final typed rows must match exactly.
 Expected facts are also asserted, so each case is known to reach its path:
 the caller's rollback removes the stand's rows, rows written before the
-failure persist, and a refused commit leaves no transaction open. DBSCASE is a
-stub because the cases preset CASEID; since MOD11 it is also built as the
-DBSCASE_MOD that the moved DBSREFERENCE and DBSFMCANPR import, while the frozen
-routine still calls the external stub. The lock case removes the wrapper's
-busy handler, so each refusal is immediate rather than after its 20-second
-retry limit. The full suite and the IE file/memory API runs cover integrated
-output.
+failure persist, and a refused commit leaves no transaction open. A failed
+writer leaves no transaction or canopy-profile table, and a caller's
+transaction survives a writer's failure. DBSCASE is a stub because the
+cases preset CASEID. Since MOD11 it is also built as the DBSCASE_MOD that
+the moved DBSREFERENCE, DBSFMCANPR and DBSECHARV import, while the frozen
+routine still calls the external stub. Since MOD19 the frozen routine
+imports the connection index and CASEID from DB_STATE_MOD, as the current
+routines do. The lock cases remove the wrapper's busy handler, so each
+refusal is immediate rather than after its 20-second retry limit. The full
+suite and the IE file/memory API runs cover integrated output.
 
 ## Single decks
 

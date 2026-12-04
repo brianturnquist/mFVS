@@ -16,13 +16,13 @@ contains
        &HT,HTTOPK,HTG,CRWNR,DMG1,SVR1,DMG2,SVR2,DMG3,SVR3,TREEVAL,&
        &PRESCRIPT,SLOPE,ASPECT,HABITAT,TOPOCODE,SITEPREP,KODE,DEBUG,&
        &JOSTND,LKECHO,ABIRTH,LBIRTH,RCULL,IDECAY,IWDLDSTMS)
+    use DB_STATE_MOD, only: ITREEIN, IINDBREF
     implicit none
 
     !     NOTE: ALL OF THE VARIABLES IN THIS ROUTINE ARE VOLITILE. THEY GET RESET
     !           AT EVERY CALL. BE CAREFUL.
 
     ! Common blocks
-    include  'DBSCOM.f90'
 
     ! Variables
     integer,parameter :: MxCname = 50,MxMsg = 500

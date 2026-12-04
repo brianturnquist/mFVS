@@ -14,10 +14,10 @@ contains
 
   subroutine DBSCAN (LDEBG,SUBIN,NC,ICYC)
     use CH2NUM_MOD, only: CH2NUM
+    use DB_STACK_MOD, only: SUBNAM, ITOP, MAXLEN
     implicit none
 
     ! Common blocks
-    include 'DBSTK.f90'
 
     ! Variables
     integer :: ICYC,NC,IB1,IS,IE,IP,IQ

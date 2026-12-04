@@ -11,13 +11,13 @@ contains
 
   subroutine FVSSTDREC(I,TID,P,DP,DGI,CW,IDMR,IPTBAL,ICDF,IBDF,&
        &PDBHI,PHTI,RTCUFV,RMCUFV,RPTOCFV,RMRCFV)
+    use FVSSTD_STATE_MOD, only: KOLIST
     implicit none
 
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'STDSTK.f90'
-    include 'FVSSTDCM.f90'
     include 'METRIC.f90'
 
     integer, intent(in) :: I,IDMR,IPTBAL,ICDF,IBDF

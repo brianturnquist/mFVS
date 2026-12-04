@@ -18,6 +18,7 @@ contains
        &STDIST9,LABEL,TBL,IYEAR)
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IOUTDBREF, ISTATS1, ISTATS2, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE PROGNOSIS MODEL
@@ -32,7 +33,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

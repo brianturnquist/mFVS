@@ -20,6 +20,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
 
     use DBSFMPFBIND_MOD, only: DBSFMPFBIND
+    use DB_STATE_MOD, only: IPOTFIRE, IOUTDBREF, IINDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE FIRE MODELS POTENTIAL FIRE
@@ -54,7 +55,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

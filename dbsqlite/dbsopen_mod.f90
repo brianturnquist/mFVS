@@ -14,6 +14,7 @@ contains
 
   subroutine DBSOPEN(LCOUT,LCIN,KODE)
     use DBSCLOSE_MOD, only: DBSCLOSE
+    use DB_STATE_MOD, only: IOUTDBREF, IINDBREF, IMEMDB, DSNOUT, DSNIN
     implicit none
 
     !     PURPOSE: TO OPEN BOTH THE INPUT AND OUTPUT DATABASE CONNECTIONS
@@ -23,7 +24,6 @@ contains
     !                                   1: OPEN NOT SUCCESSFUL
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

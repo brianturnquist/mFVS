@@ -712,6 +712,9 @@ contains
   end subroutine fvsCloseFile
 
   subroutine fvsSVSObjData(name,nch,action,nobjs,attr,rtnCode)
+    use SVS_STATE_MOD, only: MXSVOB, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC, MXDEAD, MXCWD, NCWD, &
+         &NDEAD, ISNSP, ISTATUS, IYRCOD, CWDDIA, CWDDIR, CWDLEN, CWDPIL, CWDWT, FALLDIR, &
+         &SNGCNWT, SNGDIA, SNGLEN
     implicit none
 
     !     set and/or gets the named SVS object attributes
@@ -730,8 +733,6 @@ contains
     include "PRGPRM.f90"
     include "CONTRL.f90"
     include "PLOT.f90"
-    include "SVDATA.f90"
-    include "SVDEAD.f90"
 
 
     ! Variables

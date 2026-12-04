@@ -17,6 +17,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use EXMIST_MOD, only: MISGET
+    use DB_STATE_MOD, only: ITREELIST, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DATA TO THE DATABASE
@@ -35,7 +36,6 @@ contains
     include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'DBSCOM.f90'
     include 'METRIC.f90'
 
     ! Variables

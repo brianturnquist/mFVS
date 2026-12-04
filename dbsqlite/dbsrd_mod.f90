@@ -18,6 +18,7 @@ contains
        &MRCUFT,DABA,NEWIN,NEWEXP,NEWTOT)
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_STATE_MOD, only: IRD1, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -48,7 +49,6 @@ contains
     !     19: NEWTOT  -- NEWLY INFECTED PROPORTION OF TOTAL STAND
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !     ARGUMENT LIST
 
@@ -252,6 +252,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IRD2, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE 2ND ROOT DISEASE MODEL REPORT,
@@ -275,7 +276,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     !     ARGUMENT LIST
 
@@ -507,6 +507,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IRD3, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE 2ND ROOT DISEASE MODEL REPORT,
@@ -530,7 +531,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     !     ARGUMENT LIST
 

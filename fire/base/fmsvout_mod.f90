@@ -19,6 +19,8 @@ contains
     use FMSVOL_MOD, only: FMSVL2
     use DBCHK_MOD, only: DBCHK
     use SVOUT_MOD, only: SVOUT
+    use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, JSVOUT, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC, &
+         &ISNSP, ODIA, OLEN
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -41,8 +43,6 @@ contains
     include 'ARRAYS.f90'
     include 'FMCOM.f90'
     include 'FMFCOM.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
     include 'FMSVCM.f90'
     include 'METRIC.f90'
 

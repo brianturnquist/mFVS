@@ -107,7 +107,7 @@
 ../common/CONTRL.f90
 ../common/CVCOM.f90
 ../common/CWDCOM.f90
-../common/DBSTK.f90
+../dbsqlite/db_stack_mod.f90
 ../common/ECNCOM.f90
 ../common/ECNCOMSAVES.f90
 ../common/ECON.f90
@@ -119,7 +119,7 @@
 ../common/ESTCOR.f90
 ../common/ESTREE.f90
 ../common/ESWSBW.f90
-../common/FVSSTDCM.f90
+../base/fvsstd_state_mod.f90
 ../common/GGCOM.f90
 ../canada/bc/BCPLOT.f90
 ../common/KOTCOM.f90
@@ -131,17 +131,15 @@
 ../common/MISCOM.f90
 ../common/MULTCM.f90
 ../common/OPCOM.f90
-../common/OUTCOM.f90
+../base/outcom_mod.f90
 ../common/PDEN.f90
 ../common/PLOT.f90
 ../common/RANCOM.f90
 ../common/SNCOM.f90
 ../common/SSTGMC.f90
 ../common/STDSTK.f90
-../common/SUMTAB.f90
-../common/SVDATA.f90
-../common/SVDEAD.f90
-../common/SVRCOM.f90
+../base/sumtab_mod.f90
+../base/svs_state_mod.f90
 ../common/VARCOM.f90
 ../common/VOLSTD.f90
 ../common/WORKCM.f90
@@ -366,7 +364,6 @@
 ../base/spesrt_mod.f90
 ../base/sstage_mod.f90
 ../base/stats_mod.f90
-../base/svblkd.f90
 ../base/svcdbh_mod.f90
 ../base/svcmp1_mod.f90
 ../base/svcmp2_mod.f90
@@ -409,7 +406,8 @@
 ../base/update_mod.f90
 ../base/upkey_mod.f90
 ../base/volkey_mod.f90
-../dbsqlite/DBSCOM.f90
+../dbsqlite/db_state_mod.f90
+../dbsqlite/db_transaction_mod.f90
 ../vdbsqlite/dbsfmpf_vdbsqlite_mod.f90
 ../vdbsqlite/dbsfmpfbind_mod.f90
 ../vdbsqlite/dbsfmpfc_mod.f90
@@ -424,7 +422,6 @@
 ../dbsqlite/dbs_fiavbc_trls_mod.f90
 ../dbsqlite/dbs_fiavbc_bindtree_mod.f90
 ../dbsqlite/dbsatrtls_mod.f90
-../dbsqlite/dbsblkd.f90
 ../dbsqlite/dbscalib_mod.f90
 ../dbsqlite/dbscase_mod.f90
 ../dbsqlite/dbsclose_mod.f90

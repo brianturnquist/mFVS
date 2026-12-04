@@ -28,6 +28,7 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPNEW_MOD, only: OPNEW
     use FORTYP_MOD, only: FORTYP
+    use DB_STATE_MOD, only: IINDBREF
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE
@@ -45,7 +46,6 @@ contains
 
     include  'PLOT.f90'
 
-    include  'OUTCOM.f90'
 
     include  'HTCAL.f90'
 
@@ -59,7 +59,6 @@ contains
 
     include  'VARCOM.f90'
 
-    include  'DBSCOM.f90'
 
     ! Variables
     integer,parameter :: MxCname = 50,MxMsg = 500

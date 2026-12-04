@@ -15,6 +15,7 @@ contains
   subroutine DBSSITEPREP(NOYEAR,MECHYEAR,BURNYEAR,PCTNONE,&
        &PCTMECH,PCTBURN)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_STATE_MOD, only: IOUTDBREF, IREG2, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE PROGNOSIS MODEL
@@ -24,7 +25,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
     include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT

@@ -8,6 +8,7 @@ subroutine BLKDAT_AK
   use SCREEN_MOD, only: JOSCRN, LSCRN
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+  use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   implicit none
 
   ! Common blocks
@@ -16,7 +17,6 @@ subroutine BLKDAT_AK
   include 'CONTRL.f90'
   include 'ECON.f90'
   include 'ESCOMN.f90'
-  include 'FVSSTDCM.f90'
   include 'HTCAL.f90'
   include 'KEYCOM.f90'
   include 'PDEN.f90'

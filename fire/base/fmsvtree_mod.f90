@@ -15,6 +15,7 @@ contains
   subroutine FMSVTREE (NOUT,ISVOBJ)
     use BACHLO_MOD, only: BACHLO
     use SVRANN_MOD, only: SVRANN
+    use SVS_STATE_MOD, only: MXSVOB, IMETRIC, NSVOBJ, IS2F, XSLOC, YSLOC, CRNDIA, CRNRTO, OLEN
     implicit none
 
     !     FIRE MODEL STAND VISUALIZATION GENERATION
@@ -32,8 +33,6 @@ contains
     include 'FMPARM.f90'
     include 'FMCOM.f90'
     include 'FMFCOM.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
     include 'FMSVCM.f90'
     include 'METRIC.f90'
 

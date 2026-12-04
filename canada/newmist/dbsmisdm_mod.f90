@@ -17,6 +17,7 @@ contains
   subroutine DBSMIS5(IYEAR,KODE)
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IDM5, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DM DATA TO THE DATABASE
@@ -38,7 +39,6 @@ contains
     include 'WORKCM.f90'
     include 'MISCOM.f90'
     include 'DMCOM.f90'
-    include 'DBSCOM.f90'
     include 'METRIC.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
@@ -346,10 +346,10 @@ contains
   end subroutine DBSMIS5
 
   subroutine DBSMIS6(IYEAR,KODE)
+    use DB_STATE_MOD, only: IDM6
     implicit none
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: IYEAR,KODE

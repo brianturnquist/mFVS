@@ -20,6 +20,8 @@ contains
     use FMSNGDK_MOD, only: FMSNGDK
     use DBCHK_MOD, only: DBCHK
     use SVHABT_MOD, only: SVHABT
+    use SVS_STATE_MOD, only: ILYEAR, NDEAD, ISNSP, ISTATUS, IYRCOD, OIDTRE, CRNDIA, CRNRTO, &
+         &FALLDIR, ODIA, OLEN, PBFALL, SNGDIA, SNGLEN, SPROBS, NSVOBJ
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -47,8 +49,6 @@ contains
     include 'FMPARM.f90'
     include 'FMCOM.f90'
     include 'PLOT.f90'
-    include 'SVDEAD.f90'
-    include 'SVDATA.f90'
 
     ! Variables
     integer :: IDEAD,ISTMLT,ITIDIF,ITSTYR,ICURYR,IYEAR,J,KSP,NFALLD

@@ -17,6 +17,7 @@ contains
   subroutine CVOUT_COVR
     use CVNOHD_MOD, only: CVNOHD
     use GROHED_MOD, only: GROHED
+    use OUTCOM_MOD, only: ITITLE, IOSUM
     implicit none
 
     !  PRINTS (PRE- AND POST-THIN) **COVER** STATISTICS BY CYCLE.
@@ -27,7 +28,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'OUTCOM.f90'
     include 'CVCOM.f90'
 
     ! Variables

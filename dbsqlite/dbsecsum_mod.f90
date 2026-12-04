@@ -21,11 +21,11 @@ contains
        &ft3Volume, bfVolume,discountRate, sevInput, sevInputUsed)
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_STATE_MOD, only: IDBSECON, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     character(len=26)   :: STDID

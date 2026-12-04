@@ -11,6 +11,9 @@ module GENRPT_MOD
   private
   public :: GENRPT, GETID, GETLUN, GENPRT, GETNRPTS, SETNRPTS
 
+  ! Shared across the report entries, reset by GENRPT and GENPRT.
+  integer, save :: JOSCRT, NRPTS, IFOPN
+
 contains
 
   subroutine GENRPT
@@ -26,11 +29,8 @@ contains
     include "PRGPRM.f90"
     include "CONTRL.f90"
 
-    common /GENRCM/ JOSCRT,NRPTS,IFOPN
-
-
     ! Variables
-    integer :: IFOPN,NRPTS,JOSCRT,IFID,JROUT,ID,IR
+    integer :: IFID,JROUT,ID,IR
     logical :: LOPEN
     character(len=140) :: RECORD
 

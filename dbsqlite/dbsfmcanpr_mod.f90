@@ -14,6 +14,8 @@ contains
 
   subroutine DBSFMCANPR(IYEAR,CRFILL,NPLT)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: ICANPR, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH CANOPY PROFILE
@@ -28,7 +30,6 @@ contains
     !     TEXT FILE TABLE.
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE
@@ -83,6 +84,7 @@ contains
     character(len=2000) :: SQLStmtStr
     character(len=26) :: NPLT
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize,fsql3_step,fsql3_reset
 
@@ -98,7 +100,7 @@ contains
     if (iRet.eq.0) return
 
     call DBSCASE(1)
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_tableexists(IoutDBref,&
          &"FVS_CanProfile"//CHAR(0))
     if (iRet.eq.0) then
@@ -113,6 +115,7 @@ contains
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet .ne.0) then
           ICANPR = 0
+          call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     end if
@@ -124,6 +127,7 @@ contains
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        ICANPR = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -155,7 +159,7 @@ contains
     if (iRet.ne.0) then
        ICANPR = 0
     end if
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBSFMCANPR
 

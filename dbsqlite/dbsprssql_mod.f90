@@ -18,6 +18,7 @@ contains
     use EVLDX_MOD, only: EVLDX
     use ALGKEY_MOD, only: ALGKEY
     use UPCASE_MOD, only: UPCASE
+    use DB_STATE_MOD, only: CASEID
     implicit none
 
     !     PURPOSE: TO PARSE OUT AND REPLACE EVENT MONITOR VARIABLES AND OTHER
@@ -34,7 +35,6 @@ contains
     include 'CONTRL.f90'
     include 'KEYCOM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     character(len=1) :: DELIMSTR

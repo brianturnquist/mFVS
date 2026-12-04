@@ -13,6 +13,7 @@ module SVCMP1_MOD
 contains
 
   subroutine SVCMP1
+    use SVS_STATE_MOD, only: JSVOUT, NSVOBJ
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SVDATA.f90'
     include 'CONTRL.f90'
     include 'WORKCM.f90'
 

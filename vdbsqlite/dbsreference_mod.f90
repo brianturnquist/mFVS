@@ -14,13 +14,13 @@ contains
   subroutine DBSREFERENCE
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IOUTDBREF, CASEID
     implicit none
 
     !  ROUTINE TO OUTPUT INVENTORY REFERENCE INFORMATION
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DBSCOM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'VOLSTD.f90'

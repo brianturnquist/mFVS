@@ -18,6 +18,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use SVHABT_MOD, only: SVHABT
     use SVSNAGE_MOD, only: SVSNAGE
+    use SVS_STATE_MOD, only: MXDEAD, ILYEAR, NDEAD, ISNSP, ISTATUS, IYRCOD, OIDTRE, CRNDIA, &
+         &CRNRTO, FALLDIR, HRATE, ODIA, OLEN, SNGCNWT, SNGDIA, SNGLEN, SPROBS, YHFHTH, YHFHTS, &
+         &MXSVOB, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -42,10 +45,8 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'FMCOM.f90'
-    include 'SVDEAD.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'SVDATA.f90'
     include 'CONTRL.f90'
 
     !     ISNADD - VECTOR OF SNAGS THAT NEED TO BE ADDED

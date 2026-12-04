@@ -41,8 +41,9 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD08a; its RANN, ESRANN, SVRANN and BACHLO are the oracle.
 PRE_MOD08 = "ae45f35a48b38d8c447901e5638485a40426141f"
 LEGACY = ("base/rann.f90", "estb/esrann.f90", "base/svrann.f90", "base/bachlo.f90")
-CURRENT = ("base/rann_mod.f90", "estb/esrann_mod.f90", "base/svrann_mod.f90", "base/bachlo_mod.f90")
-INCLUDES = ("common/RANCOM.f90", "common/ESRNCM.f90", "common/SVRCOM.f90")
+CURRENT = ("base/svs_state_mod.f90", "base/rann_mod.f90", "estb/esrann_mod.f90",
+           "base/svrann_mod.f90", "base/bachlo_mod.f90")
+INCLUDES = ("common/RANCOM.f90", "common/ESRNCM.f90")
 
 # Both builds use the same sequence. SEQMOD imports the current procedures;
 # SEQEXT calls the original externals in the frozen build.
@@ -50,7 +51,9 @@ SEQUENCE = """subroutine {name}(TAG)
 {uses}  implicit none
   include 'RANCOM.f90'
   include 'ESRNCM.f90'
+#ifndef CURRENT
   include 'SVRCOM.f90'
+#endif
   character(len=*), intent(in) :: TAG
 {decls}  real :: X, Y, Z, SEED, XBAR(5), SD(5)
   double precision :: SAVED, NOW
@@ -156,6 +159,7 @@ MODULE_USES = """  use BACHLO_MOD, only: BACHLO
   use ESRANN_MOD, only: ESRANN, ESRNSD
   use RANN_MOD, only: RANN, RANSED, RANNGET, RANNPUT
   use SVRANN_MOD, only: SVRANN, SVRSED, SVRANNGET, SVRANNPUT
+  use SVS_STATE_MOD, only: SVS0, SVS1, SVSS
 """
 EXTERNAL_DECLS = """  external RANN, RANSED, RANNGET, RANNPUT, ESRANN, ESRNSD
   external SVRANN, SVRSED, SVRANNGET, SVRANNPUT
@@ -238,10 +242,13 @@ def main() -> int:
                                      dir="/private/tmp" if sys.platform == "darwin" else None) as name:
         work = Path(name)
         includes = work / "include"
-        stage(includes, root, None, INCLUDES)
+        stage(includes, root, None, (*INCLUDES, "common/PRGPRM.f90"))
+        # The frozen SVRANN exposes its seeds through the original COMMON.
+        frozen_includes = work / "frozen-include"
+        stage(frozen_includes, root, frozen, (*INCLUDES, "common/SVRCOM.f90"))
         old_dir, new_dir = work / "frozen", work / "current"
         try:
-            before = build_and_run(old_dir, stage(old_dir / "src", root, frozen, LEGACY), includes, False, env)
+            before = build_and_run(old_dir, stage(old_dir / "src", root, frozen, LEGACY), frozen_includes, False, env)
             after = build_and_run(new_dir, stage(new_dir / "src", root, None, CURRENT), includes, True, env)
         except subprocess.CalledProcessError as error:
             print(f"FAIL build or run: {' '.join(map(str, error.cmd[:1]))} exited {error.returncode}\n"

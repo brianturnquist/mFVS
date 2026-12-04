@@ -15,11 +15,11 @@ contains
   subroutine DBALL (ICYC)
     use DBINIT_MOD, only: DBINIT
     use DBADD_MOD, only: DBADD
+    use DB_STACK_MOD, only: ALLSUB
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DBSTK.f90'
 
     ! Variables
     integer :: ICYC,IRC

@@ -23,6 +23,10 @@ contains
     use SVCWD_MOD, only: SVCWD
     use SVSNAGE_MOD, only: SVSNAGE
     use SVCDBH_MOD, only: SVCDBH
+    use SVS_STATE_MOD, only: IDPLOTS, IGRID, IMETRIC, IPLGEM, IRPOLES, ISVINV, JSVOUT, JSVPIC, &
+         &NIMAGE, NSVOBJ, IOBJTP, IS2F, X1R1S, X2R2S, XSLOC, Y1A1S, Y2A2S, YSLOC, MXDEAD, &
+         &ILYEAR, NDEAD, ISNSP, ISTATUS, IYRCOD, OIDTRE, CRNDIA, CRNRTO, CWDDIA, CWDDIR, &
+         &CWDLEN, FALLDIR, ODIA, OLEN, PBFALL, SNGCNWT, SNGDIA, SNGLEN, SPROBS
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -73,8 +77,6 @@ contains
     include 'CONTRL.f90'
     include 'FMCOM.f90'
     include 'PLOT.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
     include 'METRIC.f90'
 
     ! Variables

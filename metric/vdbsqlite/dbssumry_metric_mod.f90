@@ -19,6 +19,7 @@ contains
        &IFORTP,ISZCL,ISTCL)
     use DBSCASE_MOD, only: DBSCASE
     use DBSSUMRYBIND_MOD, only: DBSSUMRYBIND
+    use DB_STATE_MOD, only: ISUMARY, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE PROGNOSIS MODEL
@@ -27,7 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE
@@ -302,6 +302,10 @@ contains
 
   subroutine DBSSUMRY2_METRIC
     use DBSCASE_MOD, only: DBSCASE
+    use OUTCOM_MOD, only: IOSUM, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, OMCREM, OMORT, &
+         &ONTREM, TRTPA, TRTCUFT, TRMCUFT, TRBDFT
+    use SUMTAB_MOD, only: IBTAVH, IBTCCF, ISDI, ISDIAT, BCYMAI
+    use DB_STATE_MOD, only: ISUMARY, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH SUMMARY STATISTICS
@@ -309,11 +313,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
     include 'OPCOM.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
-    include 'SUMTAB.f90'
     include 'METRIC.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT

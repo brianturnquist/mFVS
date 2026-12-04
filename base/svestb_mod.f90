@@ -21,6 +21,9 @@ contains
     use SVGTPT_MOD, only: SVGTPT
     use SVOBOL_MOD, only: SVOBOL
     use SVSNAD_MOD, only: SVSNAD
+    use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, ISVINV, JSVOUT, NSVOBJ, IOBJTP, IS2F, &
+         &X1R1S, X2R2S, XSLOC, Y1A1S, Y2A2S, YSLOC, MXDEAD, MXCWD, NCWD, NDEAD, ISTATUS, &
+         &CWDDIA
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -38,8 +41,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
     include 'PLOT.f90'
     include 'WORKCM.f90'
     include 'METRIC.f90'

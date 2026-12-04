@@ -57,6 +57,8 @@ contains
     use SSTAGE_MOD, only: SSTAGE
     use CRATET_MOD, only: CRATET
     use TREGRO_MOD, only: TREGRO
+    use OUTCOM_MOD, only: ITITLE, OBFCUR, OCVCUR, OMCCUR, ONTREM, OSCCUR, OAGBIOCUR, &
+         &OMERBIOCUR, OCSAWBIOCUR, OFOLIBIO, OFOLICARB, OAGCARBCUR, OMERCARBCUR, OCSAWCARBCUR
     implicit none
 
     !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT
@@ -77,7 +79,6 @@ contains
     include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PDEN.f90'
     include 'ECON.f90'
     include 'WORKCM.f90'

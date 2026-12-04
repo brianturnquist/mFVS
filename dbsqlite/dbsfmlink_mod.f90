@@ -13,6 +13,7 @@ module DBSFMLINK_MOD
 contains
 
   subroutine DBSFMLINK(I)
+    use DB_STATE_MOD, only: ICANPR
     implicit none
 
     !     PURPOSE: TO PASS SOME INFORMATION FROM FFE TO THE DATABASE
@@ -21,7 +22,6 @@ contains
     !     AUTH: S. REBAIN -- FMSC -- JUNE 2006
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: I

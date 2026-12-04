@@ -27,7 +27,6 @@ contains
     include 'PLOT.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'HTCAL.f90'
 
     !  INTERNAL VARIABLES:

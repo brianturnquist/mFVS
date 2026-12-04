@@ -17,6 +17,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use ERRGRO_MOD, only: ERRGRO
+    use DB_STATE_MOD, only: IOUTDBREF, IVBCTRELST, CASEID
     implicit none
 
     !     PURPOSE: TO OUTPUT THE FVS_FIAVBCTRELST TABLE TO THE DATABASE
@@ -29,7 +30,6 @@ contains
     include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     character(len=8) :: TID

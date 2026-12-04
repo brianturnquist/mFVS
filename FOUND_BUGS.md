@@ -2132,7 +2132,27 @@ DBSATRTLS, DBSTRLS and the three FIA writers commit before such returns.
 for O29–O32. The same returns are in pinned original F77, for example
 `dbsfmcanpr.f:108`, `dbscmpu.f:125` and `dbscuts.f:128,243`. DBSFMCANPR's
 prepare failure is reproduced with `tests/parity/check_db_transactions.py`;
-the other locations are from inspection. Unfixed.
+the other locations are from inspection. **Repaired on 4 December 2026,
+before MOD19 moved the database state:** `DB_TRANSACTION_MOD`
+(`dbsqlite/db_transaction_mod.f90`) records whether the writer's BEGIN
+succeeded. At each return listed above, the 12 writers now roll back only a
+transaction they began. At the end they commit only their own transaction,
+and they roll back a refused COMMIT, as DBSREFERENCE does. A caller's
+transaction is left for the caller. DBSECHARV keeps that ownership from its
+open to its close, which ECCALC calls in the same block. The check now makes
+DBSFMCANPR fail at its INSERT, at CREATE TABLE and at a refused COMMIT. It
+also fails inside a caller's transaction, and DBSECHARV_open fails at its
+prepare. Each failure leaves autocommit on and no outstanding statement.
+DBSREFERENCE's 22 later rows are visible to another connection and remain
+in the database after exit. The caller's rollback removes its rows, and no
+failed batch leaves a table. With only this repair, all 24 defaults matched
+SP17 and immediate `e8edf359` on macOS arm64.
+
+The writers that commit before such returns are unchanged. They are
+DBSATRTLS, DBSTRLS, the three FIA writers and BC's DBSMISDM. DBSMIS2's metric
+COMMIT, which has no matching BEGIN, is also unchanged. These writers still
+commit a caller's open transaction. Stand IDs are still copied into SQL
+text unescaped.
 
 The output connection then stays inside the failed writer's transaction.
 Rows from later single-row writers join it. The next batched writer's BEGIN
@@ -2784,3 +2804,28 @@ the SP18a suite preserve the observed results on the BC decks.
 **Proposed repair:** give the eight BC-only dummy arrays their native
 extent and check both call paths with a BC `BECINFO` deck before removing
 the wrapper.
+
+## 87. A resumed run writes FVSSTAND records to `fort.27`
+
+**Variants:** all 24; the FVSSTAND writers in `vbase/fvsstd_vbase_mod.f90`
+and `metric/vbase/fvsstd_metric_mod.f90` share the restart logic.
+
+**Status:** found in MOD19, 4 December 2026, with a two-stand IE deck that
+requests `FVSSTAND`, stops in 2010 and resumes in a new process. Present
+in immediate `e8edf359` and the MOD19 build, which agree byte for byte.
+The same logic is in pinned original F77: `pg/putstd.f:415` saves FSTOPEN
+in logical slot 37, `pg/getstd.f:410` restores it, and `vbase/fvsstd.f:117`
+opens the file only when FSTOPEN is false. No regression deck requests
+FVSSTAND. Unfixed.
+
+The first process opens `<keyword file>.fst` on unit KOLIST (27) and sets
+FSTOPEN. GETSTD restores FSTOPEN as true in the new process, where unit 27
+is not connected, so FVSSTD does not reopen the file. GNU Fortran then
+writes the remaining records to `fort.27`. In the fixture, `reports.fst`
+holds each stand's records through 2010, and `fort.27` holds the 2020 and
+2030 records.
+
+**Suggested fix:** reopen the file when FSTOPEN is restored but KOLIST is
+not connected, and append to the existing file. Alternatively, leave
+FSTOPEN out of the restored state. Either change alters a resumed run's
+files, so compare it with a restarted reference run.

@@ -13,6 +13,7 @@ module SVCMP3_MOD
 contains
 
   subroutine SVCMP3
+    use SVS_STATE_MOD, only: JSVOUT, NSVOBJ, IOBJTP, IS2F
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SVDATA.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'WORKCM.f90'

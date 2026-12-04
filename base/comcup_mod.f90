@@ -25,6 +25,7 @@ contains
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
     use DENSE_MOD, only: DENSE
+    use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE COMPRESSION ROUTINE TO
@@ -39,7 +40,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
 
     ! Variables
     logical :: LDEBU,LCMPRS

@@ -14,6 +14,8 @@ contains
 
   subroutine DBSCMPU
     use DBSCASE_MOD, only: DBSCASE
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: ICOMPUTE, I_CMPU, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE COMPUTE TABLE
@@ -24,7 +26,6 @@ contains
     include 'OPCOM.f90'
     include 'CONTRL.f90'
     include 'KEYCOM.f90'
-    include 'DBSCOM.f90'
     include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
@@ -81,6 +82,7 @@ contains
     logical :: LDUPKW
     integer :: I,II,IX,I3,iRet,THISYR,ICY,NSRTNUM
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_addcolifabsent
 
     !     IF COMPUTE IS NOT TURNED ON OR THE NUMBER OF VARIABLES IS 0
@@ -106,7 +108,7 @@ contains
     !     CHECK TO SEE IF THE COMPUTE TABLE EXISTS IN DATBASE
     !     IF IT DOES NOT THEN WE NEED TO CREATE IT
 
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_tableexists(IoutDBref,"FVS_Compute"//CHAR(0))
     if (iRet.eq.0) then
        SQLStmt = 'CREATE TABLE FVS_Compute('//&
@@ -122,6 +124,7 @@ contains
        iRet = fsql3_exec(IoutDBref,TRIM(SQLStmt)//');'//CHAR(0))
        if (iRet .ne.0) then
           ICOMPUTE = 0
+          call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     else
@@ -196,7 +199,7 @@ contains
             &call INSERTCMPU(IoutDBref,KWINSRT,CURVAL,THISYR,NPLT,CASEID,&
             &NSRTNUM)
     end do
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBSCMPU
 

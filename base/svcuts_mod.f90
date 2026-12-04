@@ -15,6 +15,7 @@ contains
   subroutine SVCUTS (IVAC,SSNG,DSNG,CTCRWN)
     use SVRMOV_MOD, only: SVRMOV
     use SVOUT_MOD, only: SVOUT
+    use SVS_STATE_MOD, only: NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -33,7 +34,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'SVDATA.f90'
 
     !     SSNG  = SNAGS/ACRE CREATED BY CUTTING, BUT LEFT STANDING
     !     DSNG  = SNAGS/ACRE CREATED BY CUTTING, DOWN LEFT IN STAND

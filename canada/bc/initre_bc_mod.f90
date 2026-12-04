@@ -77,6 +77,7 @@ contains
     use TRESOR_MOD, only: TRESOR
     use KSSTAG_MOD, only: KSSTAG
     use SCREEN_MOD, only: JOSCRN, LSCRN
+    use OUTCOM_MOD, only: ITITLE
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -96,7 +97,6 @@ contains
 
     include  'PLOT.f90'
 
-    include  'OUTCOM.f90'
 
     include  'HTCAL.f90'
 

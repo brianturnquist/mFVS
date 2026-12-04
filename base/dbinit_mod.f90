@@ -13,10 +13,10 @@ module DBINIT_MOD
 contains
 
   subroutine DBINIT
+    use DB_STACK_MOD, only: ALLSUB, ITOP, MAXLEN, MAXTOP
     implicit none
 
     ! Common blocks
-    include 'DBSTK.f90'
 
     ALLSUB = '$**SUB'
     MAXTOP = 255

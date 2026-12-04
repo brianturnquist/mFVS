@@ -16,12 +16,12 @@ contains
     use DBSEXECSQL_MOD, only: DBSEXECSQL
     use DBSOPEN_MOD, only: DBSOPEN
     use OPFIND_MOD, only: OPGETC, OPDONE
+    use DB_STATE_MOD, only: IOUTDBREF, IINDBREF, DSNOUT, DSNIN
     implicit none
 
     !     PURPOSE: TO RUN SCHEDULED DBS COMMANDS
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     character(len=2000) :: SQLCMD

@@ -14,6 +14,7 @@ contains
 
   subroutine SVMORT (ICALLER, CUMMORT, ICURYEAR)
     use SVRMOV_MOD, only: SVRMOV
+    use SVS_STATE_MOD, only: IMORTCNT, SVMSAVE
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -45,7 +46,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'SVDATA.f90'
 
     !     SUM= TOTAL CHANGE IN MORT THIS CALL
     !     CREATE DUMMY VERSIONS OF SSNG,DSNG,CTCRWN

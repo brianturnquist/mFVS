@@ -16,6 +16,8 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use SVRANN_MOD, only: SVRANN
     use DBCHK_MOD, only: DBCHK
+    use SVS_STATE_MOD, only: NSVOBJ, IOBJTP, IS2F, MXDEAD, NDEAD, ISNSP, ISTATUS, IYRCOD, &
+         &FALLDIR, OLEN, SNGDIA
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -59,8 +61,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'FMCOM.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
 
     ! Variables
     integer :: B4SNAGS,B4SVSNG,EL_SNAGS,I,IG,IGRP,ISALFG(MXDEAD),ISREF(MXDEAD),IT,IULIM,IYR,J,NOTFELD, &

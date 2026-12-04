@@ -26,6 +26,7 @@ contains
     use OPSTUS_MOD, only: OPSTUS
     use OPADD_MOD, only: OPADD
     use SPESRT_MOD, only: SPESRT
+    use OUTCOM_MOD, only: ONTREM
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.
@@ -34,7 +35,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'ESHAP.f90'
 

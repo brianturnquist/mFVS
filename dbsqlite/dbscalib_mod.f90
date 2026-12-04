@@ -16,6 +16,8 @@ contains
     use DBSCASE_MOD, only: DBSCASE
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: IOUTDBREF, ICALIB, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE CALIBRATION STATS
@@ -26,7 +28,6 @@ contains
     include 'CONTRL.f90'
     include 'CALCOM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE
@@ -79,6 +80,7 @@ contains
     real    :: STDRAT(MAXSP),CORTEM(MAXSP)
     integer :: NUMCAL(MAXSP)
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize,fsql3_step,fsql3_reset,fsql3_bind_text
 
@@ -134,10 +136,11 @@ contains
          &'StdErrRatio,WeightToInput,ReadCorMult) ',&
          &" VALUES ('",CASEID,"','",TRIM(NPLT),"','",TSZ,&
          &"',?,?,?,?,?,?,?,?,?);"
-    iRet = fsql3_exec(IoutDBref,"Begin;"//CHAR(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_prepare(IoutDBref, TRIM(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        ICALIB = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -209,7 +212,7 @@ contains
        end if
     end do
 
-    iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     iRet = fsql3_finalize(IoutDBref)
     if (iRet.ne.0) then
        ICALIB = 0

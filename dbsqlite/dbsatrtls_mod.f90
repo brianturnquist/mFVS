@@ -26,6 +26,7 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use EXMIST_MOD, only: MISGET
+    use DB_STATE_MOD, only: IATRTLIST, IOUTDBREF, CASEID
     implicit none
 
     ! Common blocks
@@ -36,7 +37,6 @@ contains
     include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'DBSCOM.f90'
     include 'wdbkwtdata.inc'
     include 'METRIC.f90'
 

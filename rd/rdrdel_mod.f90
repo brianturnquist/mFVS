@@ -21,6 +21,7 @@ contains
     use TREDEL_MOD, only: TREDEL
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
+    use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     implicit none
 
     !  THIS SUBROUTINE LOOPS THRU THE TREELIST TO DETERMINE IF
@@ -59,7 +60,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'
-    include 'OUTCOM.f90'
     include 'RDCOM.f90'
     include 'RDARRY.f90'
     include 'RDADD.f90'

@@ -13,6 +13,7 @@ contains
 
   subroutine DBSERROR(NPLT,CMSG)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_STATE_MOD, only: IOUTDBREF, CASEID
     implicit none
 
     ! DBSQLITE
@@ -23,7 +24,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: iRet

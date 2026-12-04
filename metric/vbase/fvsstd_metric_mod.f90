@@ -25,6 +25,7 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICLS
+    use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.
@@ -41,11 +42,8 @@ contains
     include 'VARCOM.f90'
     include 'WORKCM.f90'
     include 'STDSTK.f90'
-    include 'SUMTAB.f90'
-    include 'OUTCOM.f90'
     include 'ECON.f90'
     include 'OPCOM.f90'
-    include 'FVSSTDCM.f90'
     include 'METRIC.f90'
 
     ! Variables

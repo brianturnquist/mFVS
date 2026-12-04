@@ -19,6 +19,7 @@ contains
     use GEMDG_MOD, only: GEMDG
     use VARCFG_MOD, only: CFG_VARIANTCD
     use VARCFG_MOD, only: CFG_MAXSP
+    use OUTCOM_MOD, only: IOSUM, ONTREM
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE VALUE OF DDS (CHANGE IN SQUARED
@@ -49,7 +50,6 @@ contains
     include 'ARRAYS.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'PDEN.f90'
     include 'GGCOM.f90'

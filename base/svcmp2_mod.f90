@@ -13,6 +13,7 @@ module SVCMP2_MOD
 contains
 
   subroutine SVCMP2(ITARG,ISOUR)
+    use SVS_STATE_MOD, only: JSVOUT
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SVDATA.f90'
     include 'CONTRL.f90'
     include 'WORKCM.f90'
 

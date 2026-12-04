@@ -28,6 +28,19 @@ contains
     use FMPPPUT_MOD, only: FMPPPUT
     use CHPUT_MOD, only: CHPUT
     use SCREEN_MOD, only: LSCRN
+    use OUTCOM_MOD, only: IOICR, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, OMCREM, OMORT, &
+         &ONTCUR, ONTREM, ONTRES, OSCCUR, OSCREM, OSPAC, OSPBR, OSPBV, OSPCT, OSPCV, OSPMC, &
+         &OSPMO, OSPMR, OSPRT, OSPTT, OSPTV, OSPSC, OSPSR, DBHIO, DGIO, HTIO, PCTIO, PRBIO, &
+         &TRTPA, TRTCUFT, TRMCUFT, TRBDFT, TRSCUFT, ROSUM
+    use SUMTAB_MOD, only: MAIFLG, NEWSTD, IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, AGELST, TOTREM, &
+         &BCYMAI, QDBHAT, QSDBT
+    use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
+    use SVS_STATE_MOD, only: ICOLIDX, IDPLOTS, IGRID, IMETRIC, IMORTCNT, IPLGEM, IRPOLES, &
+         &ISVINV, JSVOUT, JSVPIC, NSVOBJ, IOBJTP, IS2F, X1R1S, X2R2S, XSLOC, Y1A1S, Y2A2S, &
+         &YSLOC, ILYEAR, NCWD, NDEAD, ISNSP, ISTATUS, IYRCOD, OIDTRE, CRNDIA, CRNRTO, CWDDIA, &
+         &CWDDIR, CWDLEN, CWDPIL, CWDWT, FALLDIR, HRATE, ODIA, OLEN, PBFALL, SNGCNWT, SNGDIA, &
+         &SNGLEN, SPROBS, YHFHTH, YHFHTS, SVSS, SVSED0, SVSED1
+    use DB_STACK_MOD, only: ITOP, MAXLEN, MAXTOP
     implicit none
 
     !     STASH A STAND TO THE MASS STORAGE
@@ -54,22 +67,15 @@ contains
     include 'HTCAL.f90'
     include 'MULTCM.f90'
     include 'OPCOM.f90'
-    include 'OUTCOM.f90'
     include 'PDEN.f90'
     include 'PLOT.f90'
     include 'VOLSTD.f90'
     include 'ESRNCM.f90'
     include 'RANCOM.f90'
-    include 'DBSTK.f90'
     include 'VARCOM.f90'
-    include 'SUMTAB.f90'
     include 'SSTGMC.f90'
     include 'STDSTK.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
-    include 'SVRCOM.f90'
     include 'CWDCOM.f90'
-    include 'FVSSTDCM.f90'
     include 'GGCOM.f90'
 
     !     WRITE ALL INTEGER VARIABLES WITH IFWRIT, LOGICAL VARIABLES
@@ -86,10 +92,9 @@ contains
     integer :: INTS(MXI)
     !      LOGICAL LBWE,LRR1,LRR2
     logical :: LOGICS(MXL),LCVGO,LMORED,LFM,LCLM,LWRD,LZ
-    real    :: REALS(MXR),ROSUM(20,MAXCY1),RSEED(2),ESSEED(2),RDTREE(MAXTRE),SVSED0(2),SVSED1(2)
-    equivalence (ROSUM,IOSUM),(RSEED,S0),(ESSEED,ESS0),(WK6,REALS),&
-         &(WK6,LOGICS),(WK6,INTS),(IDTREE,RDTREE),&
-         &(SVSED0,SVS0),(SVSED1,SVS1)
+    real    :: REALS(MXR),RSEED(2),ESSEED(2),RDTREE(MAXTRE)
+    equivalence (RSEED,S0),(ESSEED,ESS0),(WK6,REALS),&
+         &(WK6,LOGICS),(WK6,INTS),(IDTREE,RDTREE)
 
     if (itable(2) .eq.0) then
        itable(2) = 1

@@ -5,8 +5,8 @@
 ! the frozen pre-batching routine renamed BASE_DBSREFERENCE (with bug 65's
 ! repair applied) or that routine unrepaired (UNREPAIRED_DBSREFERENCE), through
 ! the repository's SQLite wrapper in states that the regression decks do
-! not reach. The cases are an outer transaction opened by the caller or
-! left open by a failed batched writer, a prepare failure part-way
+! not reach. The cases include caller-owned transactions, failed batched
+! writers, a prepare failure part-way
 ! through the species loop, and a commit refused because another
 ! connection holds a read lock. Each case prints what both connections
 ! observe. The script compares those lines and the final database rows
@@ -17,20 +17,19 @@
 program DB_TRANSACTION_CASES
   use DBSREFERENCE_MOD, only: DBSREFERENCE
   use DBSFMCANPR_MOD, only: DBSFMCANPR
+  use DBSECHARV_MOD, only: DBSECHARV_OPEN, DBSECHARV_CLOSE
+  use DB_STATE_MOD, only: IoutDBref, CASEID, ICANPR, IDBSECON
   use NATIVE_EXTENTS_MOD, only: MAXSP_IE, NSPSPE_IE, MXFRCDS_IE
   use VARCFG_MOD, only: SET_VARIANT_CONFIG
   implicit none
   include 'PRGPRM.f90'
-  include 'DBSCOM.f90'
   include 'CONTRL.f90'
   include 'PLOT.f90'
   include 'VOLSTD.f90'
 
   character(len=16) :: CASENAME,ROUTINE
-  character(len=26) :: QUOTEDSTAND
   integer :: I,IRET,IREADER
   integer(kind=8) :: MEMORY
-  real :: CRFILL(400)
   integer :: fsql3_open,fsql3_exec,fsql3_prepare,fsql3_step,fsql3_finalize,fsql3_close
   integer :: fx_autocommit,fx_statements,fx_count,fx_nobusy
   integer(kind=8) :: fx_memory
@@ -113,15 +112,57 @@ program DB_TRANSACTION_CASES
      IRET = fsql3_finalize(IREADER)
      call REPORT('after the read ends')
 
-  case ('leaked')
-     !     A stand ID containing a quote makes DBSFMCANPR's INSERT fail to
-     !     prepare after its BEGIN; it returns without COMMIT.
-     ICANPR = 1
-     CRFILL = 0.0
-     CRFILL(1:3) = (/ 1.5,2.5,3.5 /)
-     QUOTEDSTAND = "STAND'1"
-     call DBSFMCANPR(2000,CRFILL,QUOTEDSTAND)
-     call REPORT('after failed canopy-profile writer')
+  case ('writer_prepare','writer_create','econ_prepare')
+     ! A quoted stand/case makes the INSERT invalid. Query-only mode instead
+     ! forces the canopy writer's CREATE TABLE to fail after BEGIN succeeds.
+     select case (trim(CASENAME))
+     case ('writer_prepare')
+        call RUN_CANOPY("STAND'1")
+        if (ICANPR.ne.0) error stop 'canopy INSERT failure not reached'
+     case ('writer_create')
+        IRET = fsql3_exec(IoutDBref,'PRAGMA query_only = ON;'//char(0))
+        call RUN_CANOPY('STAND 1')
+        if (ICANPR.ne.0) error stop 'canopy CREATE failure not reached'
+        IRET = fsql3_exec(IoutDBref,'PRAGMA query_only = OFF;'//char(0))
+     case ('econ_prepare')
+        CASEID = "STAND'1"
+        IDBSECON = 2
+        call DBSECHARV_OPEN()
+        if (IDBSECON.ne.0) error stop 'economic INSERT failure not reached'
+        call DBSECHARV_CLOSE()
+        CASEID = '6f1c2a3e-0000-4000-8000-000000000001'
+     end select
+     call REPORT('after failed writer')
+     call RUN_REFERENCE('STAND 1')
+     call REPORT('after reference rows')
+     write (*,'(A,I0)') 'close: ',fsql3_close(IoutDBref)
+
+  case ('writer_outer')
+     ! Both a failure and a subsequent success must leave the caller's
+     ! pending reference rows for the caller to commit or roll back.
+     IRET = fsql3_exec(IoutDBref,'Begin;'//char(0))
+     call RUN_REFERENCE('STAND 1')
+     call RUN_CANOPY("STAND'1")
+     if (ICANPR.ne.0) error stop 'canopy INSERT failure not reached'
+     call REPORT('after failed writer')
+     call RUN_CANOPY('STAND 1')
+     if (ICANPR.ne.1) error stop 'good canopy report was disabled'
+     call REPORT('after successful writer')
+     IRET = fsql3_exec(IoutDBref,'Rollback;'//char(0))
+     if (IRET.ne.0) error stop 'caller lost its transaction'
+     call REPORT('after caller rollback')
+     write (*,'(A,I0)') 'close: ',fsql3_close(IoutDBref)
+
+  case ('writer_busy')
+     ! A read lock allows the writer to prepare and step, then refuses the
+     ! commit. Remove the busy handler to reach that path without retries.
+     IRET = fsql3_prepare(IREADER,'SELECT CaseID FROM FVS_Cases;'//char(0))
+     if (fsql3_step(IREADER).ne.1) error stop 'missing reader row'
+     IRET = fx_nobusy(IoutDBref)
+     call RUN_CANOPY('STAND 1')
+     if (ICANPR.ne.1) error stop 'canopy writer did not reach the commit'
+     call REPORT('after failed commit')
+     IRET = fsql3_finalize(IREADER)
      call RUN_REFERENCE('STAND 1')
      call REPORT('after reference rows')
      write (*,'(A,I0)') 'close: ',fsql3_close(IoutDBref)
@@ -131,6 +172,18 @@ program DB_TRANSACTION_CASES
   end select
 
 contains
+
+  subroutine RUN_CANOPY(STANDID)
+    character(len=*), intent(in) :: STANDID
+    character(len=26) :: PADDED_STAND
+    real :: CRFILL(400)
+
+    ICANPR = 1
+    CRFILL = 0.0
+    CRFILL(1:3) = (/ 1.5,2.5,3.5 /)
+    PADDED_STAND = STANDID
+    call DBSFMCANPR(2000,CRFILL,PADDED_STAND)
+  end subroutine RUN_CANOPY
 
   subroutine RUN_REFERENCE(STAND)
     character(len=*),intent(in) :: STAND

@@ -10,7 +10,6 @@ common/COEFFS.f90
 common/CONTRL.f90
 common/CVCOM.f90
 common/CWDCOM.f90
-common/DBSTK.f90
 common/ECNCOM.f90
 common/ECNCOMSAVES.f90
 common/ECON.f90
@@ -24,7 +23,6 @@ common/ESRNCM.f90
 common/ESTCOR.f90
 common/ESTREE.f90
 common/ESWSBW.f90
-common/FVSSTDCM.f90
 common/GGCOM.f90
 common/GLBLCNTL.f90
 common/HTCAL.f90
@@ -36,7 +34,6 @@ common/MISCOM.f90
 common/MULTCM.f90
 common/OPCOM.f90
 common/ORGANON.f90
-common/OUTCOM.f90
 common/PDEN.f90
 common/PLOT.f90
 common/PRGPRM.f90
@@ -44,15 +41,10 @@ common/RANCOM.f90
 common/SNCOM.f90
 common/SSTGMC.f90
 common/STDSTK.f90
-common/SUMTAB.f90
-common/SVDATA.f90
-common/SVDEAD.f90
-common/SVRCOM.f90
 common/TWIGCOM.f90
 common/VARCOM.f90
 common/VOLSTD.f90
 common/WORKCM.f90
-dbsqlite/DBSCOM.f90
 fire/base/common/FMCOM.f90
 fire/base/common/FMFCOM.f90
 fire/base/common/FMOPCM.f90

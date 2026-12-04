@@ -31,7 +31,6 @@ contains
 
     include  'CONTRL.f90'
 
-    include  'OUTCOM.f90'
 
     include  'HTCAL.f90'
 

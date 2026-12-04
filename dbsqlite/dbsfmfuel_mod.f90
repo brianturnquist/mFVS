@@ -17,6 +17,7 @@ contains
        &C3TO6,C6TO12,CGT12,HERB,CROWN,CTOTAL,PERCDUFF,PERCGT3,&
        &PERTRCR,SM25,SM10,KODE)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_STATE_MOD, only: IFUELC, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -44,7 +45,6 @@ contains
     !             17: KODE FOR WHETHER THE REPORT ALSO DUMPS TO FILE
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: IYEAR,iRet,KODE,PERTRCR,ColNumber

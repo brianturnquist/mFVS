@@ -10,10 +10,10 @@ module SUMOUTREC_MOD
 contains
 
   subroutine SUMOUTREC(JOUT,IOSUM,I20,LENG,I)
+    use SUMTAB_MOD, only: IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, BCYMAI, QDBHAT, QSDBT
     implicit none
 
     include 'PRGPRM.f90'
-    include 'SUMTAB.f90'
     include 'METRIC.f90'
 
     integer, intent(in) :: JOUT,I20,LENG,I

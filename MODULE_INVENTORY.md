@@ -149,10 +149,10 @@ each block batch must resolve member-level resets before moving declarations.
 |---|---|
 | MOD22 tree/work | ARRAYS, WORKCM |
 | MOD23 stand/cycle/input | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
-| MOD19 reports | OUTCOM, OUTCHR, SUMTAB, FVSSTDCM, GENRCM |
+| MOD19 reports (migrated) | OUTCOM, OUTCHR, SUMTAB, FVSSTDCM, GENRCM |
 | MOD18 screen (migrated) | SCREEN |
-| MOD19 visualization | SVDATA, SVDEAD, SVRCOM |
-| MOD19 database | DBSCOM, DBSCHR, DBSTK, DBCHR |
+| MOD19 visualization (migrated) | SVDATA, SVDEAD, SVRCOM |
+| MOD19 database (migrated) | DBSCOM, DBSCHR, DBSTK, DBCHR |
 | MOD21 growth/calibration | COEFFS, CALCOM, CALDEN, CICOM, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK |
 | MOD21 regional/volume | BCPLT1, BCPLT2, BECREF, CRCOEFFS, CRCOM, DGCOEFFS, VARCOM, VARCHR, KOTCOM, V23DUB, V2PLOT, SECOM, TAPER, VOLMET, VOLSTD, VOLCHR, FVSVOLCOM |
 | MOD20 fire/fuels | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMOPCM, FMSVCM, FMBLK2, CWDCOM |
@@ -198,8 +198,9 @@ preserve separate seed/reset contracts. Do not replace an initialization
 owner with a DATA/default initializer merely because both produce zero in
 one test.
 
-Database/file state requires both Fortran and foreign owners. DBSCOM/DBSTK,
-CONTRL and GLBLCNTL carry handles, units, case/stand controls and filenames;
+Database/file state requires both Fortran and foreign owners. DB_STATE_MOD
+and DB_STACK_MOD (formerly DBSCOM/DBSTK, MOD19), CONTRL and GLBLCNTL carry
+handles, units, case/stand controls and filenames;
 `dbsqlite/fvsqlite3.c` owns the process connection/statement arrays dbset and
 stmtset. DBSTABLES getters share that statement slot with writers. Preserve
 DBSOPEN/DBSCLOSE, stand/case creation, API stop-point access and error cleanup.
@@ -224,8 +225,9 @@ No migration may create a second backing store and synchronize copies.
 The corrected reference retains known defects. These are bounded exclusions
 or prerequisites for their affected batches, not prerequisites for ISTFNB:
 
-- Bug 66: transaction failure/ownership behavior before database resource-state
-  migration or a batch that changes those error paths.
+- Bug 66: transaction failure/ownership behavior. Repaired before MOD19
+  moved the database state; each batched writer now ends only the
+  transaction it began.
 - Bugs 52/53 and the remaining R9DIB issue in bug 6: undefined/error inputs in
   the NVEL boundary. Preserve the documented direct-test controls and limits.
 - Bug 13 and the remaining undefined/debug paths in bugs 8, 17–19, 36–39,
@@ -295,10 +297,10 @@ Resume with the same selected variant as the writer.
 
 | Source view | Contract for a later move |
 |---|---|
-| `OUTCOM.f90`, IOSUM through ROSUM | IOSUM is `INTEGER*4(22,MAXCY1)`. Its real view is `ROSUM(20,MAXCY1)`. Each pair of GETSTD/PUTSTD transfers moves 20 words at `ROSUM(1,I)` for `I=1..ICYC+1`. This is the first `20*(ICYC+1)` consecutive words of IOSUM. Word 21 is IOSUM(21,1), and word 23 is IOSUM(1,2). Keep that prefix and leave the unsaved tail untouched on read. Preserve the current view until its replacement reproduces those bits and offsets. |
+| `OUTCOM_MOD` (`OUTCOM.f90` before MOD19), IOSUM through ROSUM | IOSUM is `INTEGER*4(22,MAXCY1)`. Its real view is `ROSUM(20,MAXCY1)`. Each pair of GETSTD/PUTSTD transfers moves 20 words at `ROSUM(1,I)` for `I=1..ICYC+1`. This is the first `20*(ICYC+1)` consecutive words of IOSUM. Word 21 is IOSUM(21,1), and word 23 is IOSUM(1,2). Keep that prefix and leave the unsaved tail untouched on read. MOD19 moved the view unchanged into OUTCOM_MOD, beside IOSUM. |
 | `ARRAYS.f90`, IDTREE through RDTREE | IDTREE is the integer tree ID array. Both serializers transfer its first `ITRN` elements as integers and later repeat those bits through the real alias. Preserve both transfers and their order. |
 | `ARRAYS.f90`, WK6 through INTS, LOGICS and REALS | The 120, 40 and 137 elements reuse the start of the same tree-capacity workspace, in successive phases. WK3 is the separate stream buffer. Keep the current workspace owners and audit the last access to each view before changing its use. |
-| RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN` in `rd/RDADD.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
+| RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. MOD19 moved SVRCOM and its SVSED views into SVS_STATE_MOD. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN` in `rd/RDADD.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
 | Active slices | Keep the existing counts for `ITRN`, `IPTINV`, `ICYC+1` and the `CFG_*` limits where used. PUTGETSP moves the active species rows of each storage-sized column. PUTGETTR moves the legacy word stream using the active tree count as the column span and the storage tree count as the in-memory stride. |
 
 The numeric extension sequence is VARPUT/VARGET, cover, mistletoe,
@@ -317,7 +319,7 @@ order before the final character. Audit both members of each pair.
 | CLPUT/CLGET | GETSTD restores logical slot 38 through CLSETACTV before the climate pair. The active implementation uses the climate-active guard and the recorded year and species counts. Preserve which variants bind the stubs. |
 
 Keep the existing overlays together until their owning batch has a
-checked equivalent. Retain the OUTCOM prefix view and the mixed tree-work
+checked equivalent. Retain the OUTCOM_MOD prefix view and the mixed tree-work
 views in STATS, compression, establishment and SVS. Preserve the capacity
 offsets `MAXPLT+1` and `MAXSP+1` in STATS. Defer TAPER's differently named BC views,
 SITEFPRM's differently typed ORGANON views, and the remaining local
@@ -378,6 +380,66 @@ both builds. A disposable compiler probe reproduced the single-store
 SCREEN bridge, detected a planted second store, and checked all 41
 IOSUM prefix lengths and the untouched tail when restoring a shorter
 prefix. The planted row-stride change failed the control.
+
+#### MOD19 report, visualization and database state
+
+Bug 66 was repaired first, as its own step. `DB_TRANSACTION_MOD`
+(`dbsqlite/db_transaction_mod.f90`) gives the 12 batched writers
+DB_BEGIN, DB_COMMIT and DB_ROLLBACK, through a checked `BIND(C)` interface to
+`fsql3_exec`. A writer commits or rolls back only a transaction its own BEGIN
+opened. Each writer still prepares and finalizes its own statements.
+
+The state then moved in three groups by the MOD17 method. Each owner module
+declares the members of the blocks it replaces, in their original order,
+with the same names, types, kinds and dimensions. No named COMMON remains
+for these blocks. The modules replace the include files in the canonical
+Make and CMake selections.
+
+| Group | Former blocks | Owner | Notes |
+|---|---|---|---|
+| Reports | OUTCOM, OUTCHR | `OUTCOM_MOD` (`base/outcom_mod.f90`) | Also owns ROSUM, the real view of IOSUM's first 20 rows that GETSTD and PUTSTD declared locally. |
+| Reports | SUMTAB | `SUMTAB_MOD` (`base/sumtab_mod.f90`) | Summary history and accumulators. |
+| Reports | FVSSTDCM | `FVSSTD_STATE_MOD` (`base/fvsstd_state_mod.f90`) | KOLIST and FSTOPEN. The selected BLKDAT still assigns 27 and false. |
+| Reports | GENRCM (inline) | `GENRPT_MOD` | JOSCRT, NRPTS and IFOPN are saved module variables. Only the GENRPT entries use them. |
+| Visualization | SVDATA, SVDEAD, SVRCOM | `SVS_STATE_MOD` (`base/svs_state_mod.f90`) | Also owns SVSED0 and SVSED1, the two-real views of the SVS seeds. `DATA NIMAGE/0/` replaces SVBLKD. |
+| Database | DBSCOM, DBSCHR | `DB_STATE_MOD` (`dbsqlite/db_state_mod.f90`) | Connection indices, report switches, filenames, string lengths, tree-input buffer and CASEID. DBSBLKD's five DATA values moved with them. |
+| Database | DBSTK, DBCHR | `DB_STACK_MOD` (`dbsqlite/db_stack_mod.f90`) | Subfile names and traversal limits for database stand input. |
+
+Each scope imports only the members it references, including references from
+its contained procedures. 226 scopes import the new modules: 42 OUTCOM_MOD,
+31 SUMTAB_MOD, 30 FVSSTD_STATE_MOD, 34 SVS_STATE_MOD, 78 DB_STATE_MOD and
+11 DB_STACK_MOD. The other 87 includes were in scopes that used no member
+and were removed: 82 of OUTCOM, two of SUMTAB, two of the SVS files and one
+of DBSCOM. DBSBLKD and SVBLKD were removed, leaving DMBLKD, KEYWDS and
+SETGLBLCNTL as the shared BLOCK DATA units.
+
+The module DATA statements give the values the BLOCK DATA units gave at
+load time. Nothing resets them on variant selection, as before. GETSTD and
+PUTSTD transfer the same members in the same order. They use ROSUM and the
+SVSED views through the owner modules. DBSPPPUT/DBSPPGET and
+DBSCHPUT/DBSCHGET keep their order and reopen behavior. Connections and
+prepared statements stay in `dbsqlite/fvsqlite3.c`. The integer indices in
+DB_STATE_MOD are the Fortran handles. The writers' other `fsql3_*` calls
+remain implicit foreign calls; giving them checked interfaces is a separate
+change.
+
+The Phase 7 library exported these blocks as COMMON data symbols
+(`outcom_`, `dbscom_` and the others). The documented API and the in-tree
+clients do not use them, and this migration removes them.
+`fvsSummary`, `fvsStandIDC` and `fvsSVSDimSizes` import the module members
+they read.
+
+The poisoned-storage mode covers only COMMON storage. The eight SVS arrays
+sized by a poisoned dimension are no longer covered: HRATE, YHFHTH and
+YHFHTS by MAXSP, SVMSAVE by MAXTRE, and X1R1S, X2R2S, Y1A1S and Y2A2S by
+MAXPLT. OUTCOM, SUMTAB and the database blocks had no such arrays.
+
+No regression deck writes FVSSTAND output. A two-stand IE fixture was
+therefore built from `IECoreOptions.key`. It adds FVSSTAND output, SVS
+files, ECHOSUM and database output for the first stand, and rewinds the
+tree file for the second stand. Its resumed runs showed bug 87:
+FVSSTAND output after a fresh resume goes to `fort.27`. That behavior is
+the same in the previous build and in original F77.
 
 ## Variant configuration and name collisions (SP01, SP02)
 
@@ -688,7 +750,8 @@ Deliberately not moved:
 The seven modules that already existed in the MOD11 family (FVSSTDREC_MOD,
 INITREKEYS_MOD, INITREVOL_MOD, SUMOUTREC_MOD, DBSFMPFBIND_MOD,
 DBSSTANDDESIGN_MOD and DBSSUMRYBIND_MOD) needed no change. SQLite's
-`fsql3_*` C functions stay implicit-interface foreign calls (MOD19).
+`fsql3_*` C functions stay implicit-interface foreign calls (MOD19 kept
+them so).
 
 ### MOD12 + SP10: per-variant dispatchers
 
@@ -1084,7 +1147,7 @@ deferred with their groups under the plan's separate-correction rule.
 | Boundary | Interfaces identified in the selected model sources |
 |---|---|
 | C shims and load root | `base/apisubsc.h` declares `fvsSetCmdLineC`, `fvsTreeAttrC`, `fvsSpeciesAttrC`, `fvsEvmonAttrC`, `fvsSpeciesCodeC`, `fvsStandIDC`, `fvsUnitConversionC`, `fvsCloseFileC`, `fvsSVSObjDataC` and `fvsFFEAttrsC` for the C wrappers. `base/blkinit.c` declares `fvsBlockDataInit`. MOD09 owns the public boundary. |
-| SQLite (`dbsqlite/fvsqlite3.c`) | The implicit calls use `FSQL3_ADDCOLIFABSENT`, `FSQL3_BIND_DOUBLE`, `FSQL3_BIND_INT`, `FSQL3_BIND_TEXT`, `FSQL3_CLOSE`, `FSQL3_COLCNT`, `FSQL3_COLINT`, `FSQL3_COLISNULL`, `FSQL3_COLNAME`, `FSQL3_COLREAL`, `FSQL3_COLTEXT`, `FSQL3_ERRMSG`, `FSQL3_EXEC`, `FSQL3_FINALIZE`, `FSQL3_OPEN`, `FSQL3_PREPARE`, `FSQL3_RESET`, `FSQL3_STEP` and `FSQL3_TABLEEXISTS`. MOD19 owns the legacy resource and binding contracts. `dbsqlite/dbstables.f90` already supplies `BIND(C)` interfaces for its memory-table path, including `FSQL3_COLDOUBLE`. |
+| SQLite (`dbsqlite/fvsqlite3.c`) | The implicit calls use `FSQL3_ADDCOLIFABSENT`, `FSQL3_BIND_DOUBLE`, `FSQL3_BIND_INT`, `FSQL3_BIND_TEXT`, `FSQL3_CLOSE`, `FSQL3_COLCNT`, `FSQL3_COLINT`, `FSQL3_COLISNULL`, `FSQL3_COLNAME`, `FSQL3_COLREAL`, `FSQL3_COLTEXT`, `FSQL3_ERRMSG`, `FSQL3_EXEC`, `FSQL3_FINALIZE`, `FSQL3_OPEN`, `FSQL3_PREPARE`, `FSQL3_RESET`, `FSQL3_STEP` and `FSQL3_TABLEEXISTS`. MOD19 kept these calls implicit and left connections and statements with the C wrapper; its transaction helpers bind `FSQL3_EXEC` through `DB_TRANSACTION_MOD`. `dbsqlite/dbstables.f90` already supplies `BIND(C)` interfaces for its memory-table path, including `FSQL3_COLDOUBLE`. |
 | FOFEM and CFIM | `FM_FOFEM` in `fire/vbase/fmsoilheat_mod.f90:238` and `CFIM_DRIVER` in `canada/fire/bc/fmcfim_bc_mod.f90:174` use the existing C and C++ library adapters, including the selected DEC aliases. |
 | ORGANON | `ORGSPC` in `vbase/cratet_mod.f90:654` and `vbase/dgdriv_mod.f90:392`, `PREPARE` in `vbase/cratet_mod.f90:682`, and `EXECUTE` in `vbase/dgdriv_mod.f90:525` retain the native library calling contracts. |
 | NVEL | `R9VOL` in `ls/gvrvol_mod.f90:132,152,161,187,195` and `VOLINITNVB` in `vvolume/fvsvol_vvolume_mod.f90:330,486` retain the native external contracts. `R9CLARK` in `canada/on/varvol_on_mod.f90:168,193,216,263,280` and `VOLEQDEF` in `volume/voleqdef_nvel_mod.f90:43` already have explicit local interfaces. |

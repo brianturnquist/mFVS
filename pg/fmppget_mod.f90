@@ -17,6 +17,7 @@ contains
     use PUTGETSP_MOD, only: BFRDSP
     use PUTGETTR_MOD, only: BFRDTR
     use PUTGETSUBS_MOD, only: IFREAD, LFREAD, BFREAD
+    use SVS_STATE_MOD, only: MXSVOB, NSVOBJ
     implicit none
 
     !  Purpose:
@@ -43,7 +44,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'SVDATA.f90'
     include 'FMPARM.f90'
     include 'FMCOM.f90'
     include 'FMFCOM.f90'

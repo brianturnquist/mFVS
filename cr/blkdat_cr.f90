@@ -8,6 +8,7 @@ subroutine BLKDAT_CR
   use SCREEN_MOD, only: JOSCRN, LSCRN
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+  use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -25,7 +26,6 @@ subroutine BLKDAT_CR
   include 'KEYCOM.f90'
   include 'RANCOM.f90'
   include 'VARCOM.f90'
-  include 'FVSSTDCM.f90'
 
   !  SPECIES ORDER:
   !   1=AF,  2=CB,  3=DF,  4=GF,  5=WF,  6=MH,  7=RC,  8=WL,  9=BC, 10=LM,

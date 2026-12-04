@@ -23,6 +23,7 @@ contains
     use UNBLNK_MOD, only: UNBLNK
     use CMDLINE_MOD, only: fvsGetKeywordFileName, fvsGetRestartCode, fvsSetRtnCode, fvsGetRtnCode
     use RCDSET_MOD, only: RCDSET
+    use FVSSTD_STATE_MOD, only: KOLIST
     implicit none
 
     ! BASE
@@ -37,8 +38,6 @@ contains
     include 'FMPARM.f90'
     include 'FMFCOM.f90'
     include 'ECON.f90'
-    include 'SVDATA.f90'
-    include 'FVSSTDCM.f90'
 
     ! Variables
     integer :: LENKEY,KODE,I,LENNAM,IRTNCD

@@ -14,6 +14,8 @@ contains
 
   subroutine SVINIT
     use VARCFG_MOD, only: CFG_MAXSP
+    use SVS_STATE_MOD, only: ICOLIDX, IDPLOTS, IGRID, IMETRIC, IMORTCNT, IPLGEM, IRPOLES, &
+         &JSVOUT, JSVPIC, HRATE, YHFHTH, YHFHTS
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -24,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
 
     ! Variables
     integer :: I

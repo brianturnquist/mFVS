@@ -16,10 +16,10 @@ contains
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
     use DBADD_MOD, only: DBADD
+    use DB_STACK_MOD, only: MAXLEN
     implicit none
 
     ! Common blocks
-    include 'DBSTK.f90'
 
     ! Variables
     integer :: IRC,ICYC,JOUT,IREAD,IS,IE,IP,LP,NC,IQ,II

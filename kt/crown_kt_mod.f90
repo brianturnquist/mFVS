@@ -22,6 +22,7 @@ contains
     use DUBSCR_MOD, only: DUBSCR
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use OUTCOM_MOD, only: ONTREM
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -47,7 +48,6 @@ contains
     include 'ARRAYS.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
 
     !  DECLARATIONS AND DIMENSIONS FOR INTERNAL VARIABLES:

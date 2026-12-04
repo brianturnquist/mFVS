@@ -19,6 +19,8 @@ contains
     use DBSCASE_MOD, only: DBSCASE
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: IDM1, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE 1ST MISTLETOE REPORT INFORMATION
@@ -38,7 +40,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     !     ARGUMENT LIST
 
@@ -48,6 +49,7 @@ contains
     real    :: SPPIN4(4),SPPMR4(4),SPPOC4(4)
     integer :: KODE,iRet
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize,fsql3_step,fsql3_reset,fsql3_bind_text
 
@@ -133,10 +135,11 @@ contains
             &' VALUES (''',CASEID,''',''',TRIM(CNPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?);'
     end if
-    iRet = fsql3_exec(IoutDBref,"Begin;"//CHAR(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_prepare(IoutDBref, TRIM(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        IDM1 = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -217,7 +220,7 @@ contains
        iRet = fsql3_finalize(IoutDBref)
     end if
 
-    iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     if (.not. CFG_LMETRICVAR) then
        iRet = fsql3_finalize(IoutDBref)
     end if
@@ -234,6 +237,7 @@ contains
        &ISTVOLM,ISTPIT,ISTPIV,ISTPMT,ISTPMV,STDMR,STDMI,KODE)
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_STATE_MOD, only: IDM2, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -259,7 +263,6 @@ contains
     !     17:    Mean DMI - STDMI
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !     ARGUMENT LIST
 
@@ -448,6 +451,8 @@ contains
        &DCTPA,DCINF,DCMRT,DCDMR,DCDMI,KODE)
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: IDM3, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -473,7 +478,6 @@ contains
     !     17:    Mean DMI - STDMI
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !     ARGUMENT LIST
 
@@ -486,6 +490,7 @@ contains
 
     !     LOCAL VARIABLES
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize,fsql3_step,fsql3_reset,fsql3_bind_text
 
@@ -583,10 +588,11 @@ contains
             &'(''',CASEID,''',''',TRIM(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
-    iRet = fsql3_exec(IoutDBref,"Begin;"//CHAR(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_prepare(IoutDBref, TRIM(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        IDM3 = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -644,7 +650,7 @@ contains
        iRet = fsql3_finalize(IoutDBref)
     end if
 
-    iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     if (.not. CFG_LMETRICVAR) then
        iRet = fsql3_finalize(IoutDBref)
     end if

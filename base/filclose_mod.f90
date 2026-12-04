@@ -11,6 +11,7 @@ contains
 
   subroutine FILClose
     use DBSCLOSE_MOD, only: DBSCLOSE
+    use SVS_STATE_MOD, only: JSVOUT
     implicit none
 
     ! Use the same units as the former FILOPN entry, including the SQLite
@@ -18,7 +19,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ECON.f90'
-    include 'SVDATA.f90'
 
     logical :: LOPEN
 

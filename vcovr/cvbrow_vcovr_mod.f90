@@ -22,6 +22,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use OUTCOM_MOD, only: OCVCUR, OCVREM
     implicit none
 
     !   COMPUTES TOTAL SHRUB COVER, AND PROBABILITY OF OCCURRENCE, HEIGHT,
@@ -248,7 +249,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'OUTCOM.f90'
     include 'CVCOM.f90'
 
     ! Variables

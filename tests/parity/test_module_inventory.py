@@ -41,9 +41,9 @@ class ModuleInventoryChecks(unittest.TestCase):
 
     def test_common_blocks_have_one_layout_in_the_union(self) -> None:
         # SP12: one program links every variant's sources, so each named
-        # COMMON must have one storage layout across the union. The 11 blocks
-        # written inline in source files (not in an include) each belong to
-        # one file set; TAPER (BC's LOG and VLM) and SITEFPRM (ORGANON) are
+        # COMMON must have one storage layout across the union. The inline blocks
+        # each belong to one file set.
+        # TAPER (BC's LOG and VLM) and SITEFPRM (ORGANON) are
         # declared more than once, with other member names (and SITEFPRM's H1
         # INTEGER*4 where WHPHG has REAL*4) but the same storage.
         size = {"real": 4, "integer": 4, "logical": 4, "real*8": 8, "doubleprecision": 8}
@@ -69,7 +69,7 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(common=name):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
-        self.assertEqual(inline, {"QFACOM", "FFCOM", "GENRCM", "INTREECOM", "CKEYFN", "BECREF", "TAPER",
+        self.assertEqual(inline, {"QFACOM", "FFCOM", "INTREECOM", "CKEYFN", "BECREF", "TAPER",
                                   "VOLMET", "INFO", "SITEFPRM", "FVSVOLCOM"})
         self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"TAPER", "SITEFPRM"})
 
@@ -155,7 +155,14 @@ class ModuleInventoryChecks(unittest.TestCase):
         # SP07: only the shared BLOCK DATA units remain, each a single copy.
         # Each native initializer still runs one routine per active family.
         block_data = self.configuration["block_data"]
-        self.assertEqual(set(block_data), {"DBSBLKD", "DMBLKD", "KEYWDS", "SETGLBLCNTL", "SVBLKD"})
+        self.assertEqual(set(block_data), {"DMBLKD", "KEYWDS", "SETGLBLCNTL"})
+        # MOD19 moved the database and SVS load-time DATA with their state.
+        db = self.unit("dbsqlite/db_state_mod.f90", "DB_STATE_MOD")
+        svs = self.unit("base/svs_state_mod.f90", "SVS_STATE_MOD")
+        self.assertEqual({re.sub(r"\s+", "", d["code"].upper()) for d in db["data"]},
+                         {'DATADSNOUT/"FVSOUT.DB"/', 'DATADSNIN/"FVS_DATA.DB"/',
+                          "DATAIOUTDBREF/-1/", "DATAIINDBREF/-1/", "DATAIMEMDB/0/"})
+        self.assertEqual([d["code"].upper() for d in svs["data"]], ["DATA NIMAGE/0/"])
         self.assertTrue(all(len(sources) == 1 for sources in block_data.values()))
         # SP11 + MOD14: BC, IE and KT also run FMBIOGRP_XX, their biomass
         # groups, which FMCBLK_BASE used to take from an include.

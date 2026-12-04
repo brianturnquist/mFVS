@@ -15,6 +15,8 @@ contains
 
   subroutine DBSFMDWVOL(IYEAR,NPLT,VAR,VARDIM,KODE)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: IDWDVOL, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -46,7 +48,6 @@ contains
     !       KODE   - RETURN CODE
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: IYEAR,KODE,VARDIM
@@ -58,6 +59,7 @@ contains
     integer :: iRet,I,ColNumber
     character(len=2000) :: SQLStmtStr
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_step,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize
 
@@ -65,7 +67,7 @@ contains
     if (IDWDVOL.eq.2) KODE = 0
 
     call DBSCASE(1)
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     !     INSURE THE DOWN WOOD VOLUME TABLE EXISTS IN DATBASE
     if (CFG_LMETRICVAR) then
        iRet = fsql3_tableexists(IoutDBref,&
@@ -121,6 +123,7 @@ contains
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet .ne.0) then
           IDWDVOL = 0
+          call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     end if
@@ -154,6 +157,11 @@ contains
     end if
 
     iRet = fsql3_prepare(IoutDBref, SQLStmtStr)
+    if (iRet.ne.0) then
+       IDWDVOL = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
+       return
+    end if
 
     !     BIND SQL STATEMENT PARAMETERS TO FORTRAN VARIABLES
 
@@ -170,7 +178,7 @@ contains
     if (iRet.ne.0) then
        IDWDVOL = 0
     end if
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBSFMDWVOL
 

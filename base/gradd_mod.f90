@@ -43,6 +43,9 @@ contains
     use CWIDTH_MOD, only: CWIDTH
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
+    use OUTCOM_MOD, only: ITITLE, IOSPCT, OBFCUR, OCVCUR, OMCCUR, ONTCUR, OSCCUR, OAGBIOCUR, &
+         &OMERBIOCUR, OCSAWBIOCUR, OFOLIBIO, OFOLICARB, OAGCARBCUR, OMERCARBCUR, OCSAWCARBCUR, &
+         &OSPCT
     implicit none
 
     !     UPDATES TREE DESCRIPTIONS, COMPUTES END-OF-CYCLE SHRUB AND
@@ -56,7 +59,6 @@ contains
     include 'ARRAYS.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'OPCOM.f90'
 

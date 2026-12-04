@@ -52,7 +52,6 @@ contains
     include 'COEFFS.f90'
     include 'ESTREE.f90'
     include 'MULTCM.f90'
-    include 'OUTCOM.f90'
     include 'PDEN.f90'
     include 'PLOT.f90'
     include 'VARCOM.f90'

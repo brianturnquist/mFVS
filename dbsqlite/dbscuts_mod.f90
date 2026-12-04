@@ -26,6 +26,8 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use EXMIST_MOD, only: MISGET
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: ICUTLIST, IOUTDBREF, CASEID
     implicit none
 
     ! Common blocks
@@ -36,7 +38,6 @@ contains
     include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'DBSCOM.f90'
     include 'wdbkwtdata.inc'
     include 'METRIC.f90'
 
@@ -59,6 +60,7 @@ contains
     data IDCMP1,IDCMP2/10000000,20000000/
     real    :: CW,P,DGI,DP,ESTHT,TREAGE
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_addcolifabsent
 
     !     IF CUTSOUT IS NOT TURNED ON OR THE IWHO VARIABLE IS NOT 2
@@ -104,8 +106,8 @@ contains
     !     CHECK TO SEE IF THE TREELIST TABLE EXISTS IN DATBASE
     !     IF IT DOESNT THEN WE NEED TO CREATE IT
 
-    IRCODE = fsql3_exec (IoutDBref,"Begin;"//Char(0))
-    if (IRCODE .ne.0) then
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
+    if (.not. OWNS_TRANSACTION) then
        ICUTLIST = 0
        return
     end if
@@ -188,6 +190,7 @@ contains
        IRCODE = fsql3_exec(IoutDBref,SQLStmtStr)
        if (IRCODE .ne.0) then
           ICUTLIST = 0
+          call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     end if
@@ -330,12 +333,13 @@ contains
              IRCODE = fsql3_exec(IoutDBref,trim(SQLStmtStr)//CHAR(0))
              if (IRCODE .ne.0) then
                 ICUTLIST = 0
+                call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
                 return
              end if
           end do
        end if
     end do
-    IRCODE = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    IRCODE = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBSCUTS
 

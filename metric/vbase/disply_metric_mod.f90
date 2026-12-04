@@ -26,6 +26,13 @@ contains
     use PRTEXM_MOD, only: PRTEXM
     use ECVOLS_MOD, only: ECEND, ECLBL
     use SCREEN_MOD, only: JOSCRN, LSCRN
+    use OUTCOM_MOD, only: ITITLE, IONSP, IOSPAC, IOSPBV, IOSPCT, IOSPCV, IOSPMC, IOSPMO, &
+         &IOSPRT, IOSPTT, IOSPTV, IOICR, IOSUM, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, &
+         &OMCREM, OMORT, ONTCUR, ONTREM, ONTRES, OSPAC, OSPBV, OSPCT, OSPCV, OSPMC, OSPMO, &
+         &OSPMR, OSPRT, OSPTT, OSPTV, DBHIO, DGIO, HTIO, PCTIO, PRBIO, TRTPA, TRTCUFT, TRMCUFT, &
+         &TRBDFT
+    use SUMTAB_MOD, only: MAIFLG, IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, TOTREM, BCYMAI, QDBHAT, &
+         &QSDBT
     implicit none
 
     !  **DISPLY** PRINTS STAND AND TREE STATISTICS AT THE BEGINNING
@@ -36,10 +43,8 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'ECON.f90'
-    include 'SUMTAB.f90'
     include 'VARCOM.f90'
     include 'METRIC.f90'
 

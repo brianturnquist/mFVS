@@ -18,6 +18,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1
     use DBINIT_MOD, only: DBINIT
     use LNKINT_MOD, only: LNKINT
+    use SUMTAB_MOD, only: MAIFLG, NEWSTD, AGELST, TOTREM, BCYMAI
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
@@ -37,7 +38,6 @@ contains
     include 'HTCAL.f90'
     include 'ECON.f90'
     include 'MULTCM.f90'
-    include 'SUMTAB.f90'
     include 'VOLSTD.f90'
     include 'VARCOM.f90'
     include 'CWDCOM.f90'

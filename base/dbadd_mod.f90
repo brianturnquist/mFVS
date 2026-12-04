@@ -14,10 +14,10 @@ contains
 
   subroutine DBADD (SUBIN,NC,ICYC,IRC)
     use CH2NUM_MOD, only: CH2NUM
+    use DB_STACK_MOD, only: SUBNAM, ITOP, MAXTOP
     implicit none
 
     ! Common blocks
-    include 'DBSTK.f90'
 
     ! Variables
     integer :: IRC,ICYC,NC,IPLEN,I,IS,IE

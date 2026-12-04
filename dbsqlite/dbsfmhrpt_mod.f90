@@ -14,6 +14,8 @@ contains
 
   subroutine DBSFMHRPT(IYEAR,NPLT,VAR,VARDIM,KODE)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
+    use DB_STATE_MOD, only: ICHRPT, IOUTDBREF, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE CARBON HARVEST
@@ -32,7 +34,6 @@ contains
     !         6 = MERCH CARBON REMOVED
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE
@@ -89,6 +90,7 @@ contains
     integer :: I,ColNumber
     character(len=2000) :: SQLStmtStr
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_step,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize
 
@@ -98,7 +100,7 @@ contains
     !     CALL DBSCASE TO MAKE SURE WE HAVE AN UP TO DATE CASEID
 
     call DBSCASE(1)
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_tableexists(IoutDBref,&
          &"FVS_Hrv_Carbon"//CHAR(0))
     if (iRet.eq.0) then
@@ -115,6 +117,7 @@ contains
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet .ne.0) then
           ICHRPT = 0
+          call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     end if
@@ -128,6 +131,7 @@ contains
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        ICHRPT = 0
+       call DB_ROLLBACK(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -143,7 +147,7 @@ contains
     if (iRet.ne.0) then
        ICHRPT = 0
     end if
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBSFMHRPT
 

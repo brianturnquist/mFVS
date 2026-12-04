@@ -22,6 +22,7 @@ contains
     use COMPRS_MOD, only: COMPRS
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
+    use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     implicit none
 
     ! Common blocks
@@ -29,7 +30,6 @@ contains
     include 'CONTRL.f90'
     include 'ESHAP.f90'
     include 'ARRAYS.f90'
-    include 'OUTCOM.f90'
 
     ! Variables
     logical :: DEBUG

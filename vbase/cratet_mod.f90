@@ -39,6 +39,7 @@ contains
     use COMP_MOD, only: COMP
     use DGDRIV_MOD, only: DGDRIV
     use REGENT_MOD, only: REGENT
+    use OUTCOM_MOD, only: IOSPCT, ONTCUR, ONTREM, OSPCT
     implicit none
 
     !  THIS SUBROUTINE IS CALLED PRIOR TO PROJECTION.  IT HAS THE
@@ -70,7 +71,6 @@ contains
     include 'PLOT.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'HTCAL.f90'
     include 'VARCOM.f90'
     include 'GGCOM.f90'

@@ -259,7 +259,7 @@ reaches them.
 | R clients on Windows (SP17, SP18) | 85 | The statically linked MinGW libgfortran can end an R process after formatted I/O, on the first simulation call, unless R uses the C locale. Run R API clients with `Sys.setlocale("LC_ALL", "C")`, and include it in SP18's note for outside clients. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
 | BC SEILTDG (SP18a) | 86 | DGF passes native 15-element output arrays. The checked callee declares 108 elements. Both calls stay on the legacy external pending a separate contract repair. |
-| MOD19 | 66 | Settle transaction failure behavior before migrating database resource state. |
+| MOD19 (repaired 4 December 2026) | 66 | Repaired before the database state moved: each batched writer ends only the transaction it began. Stand IDs are still copied into SQL unescaped. |
 | SP19 (repaired 19 November 2026) | 22, 28, 44, 47 | Repaired before Phase 5: 44 and 47 were undefined, layout-dependent reads (44 also wrote out of bounds); 28's biocontrol handlers read an unassigned flag and stopped on a type mismatch; 22 was introduced by the free-form conversion. Their decks are now part of the BC/ON suites. |
 | SP04–SP17 (frozen) | 2 (decay code), 17, 21, 23–27, 32, 34, 43, 48 | Deterministic Canadian defects. Keep them through rename-and-dispatch; fix later as separate model changes. 24 and 25 suppress two fire reports, so those paths stay coverage gaps until fixed. |
 
@@ -3045,8 +3045,9 @@ several native implementations against the same configuration.
 
 ## Phase 8. State ownership in the single source set
 
-MOD17 defines the storage and restart method, and MOD18 applies it to the
-pilot. Expand MOD19–MOD26 into block-by-block tasks. Each COMMON block is
+MOD17 defines the storage and restart method. MOD18 applies it to the
+pilot, and MOD19 to the report, visualization and database blocks. Expand
+MOD20–MOD26 into block-by-block tasks. Each COMMON block is
 migrated once, with storage already sized to the maxima and native counts
 held as active extents. Refresh the state inventory as dependencies
 become clearer, and audit initialization and serializer changes in every
@@ -3101,13 +3102,57 @@ prerequisite batch without introducing a module dependency cycle.
   IE/BC/ON API checks, normalized R API transcript and both
   memory-table clients passed.
 
-- [ ] **MOD19 — Migrate reporting and database state.**
+- [x] **MOD19 — Migrate reporting and database state.**
   Depends on MOD18; bug 66 first. Cover output controls, summaries and
   database state in separate groups. Preserve handle ownership,
   prepared-statement lifetime, output-unit sharing and summary accumulation
   order. Acceptance: report and database content, cleanup/error paths and
   multi-stand resets match; no connection or statement acquires a different
   lifetime incidentally.
+
+  Result, 4 December 2026. [Bug 66](FOUND_BUGS.md#66-batched-database-writers-leave-their-transaction-open-after-a-failure)
+  was repaired first. Each of the 12 batched writers now ends only a
+  transaction that its own BEGIN opened. The state then moved in three
+  groups to the owners in the [MOD19 design](MODULE_INVENTORY.md#mod19-report-visualization-and-database-state).
+  The report group covers OUTCOM/OUTCHR, SUMTAB, FVSSTDCM and GENRCM. The
+  visualization group covers SVDATA, SVDEAD and SVRCOM. The database group
+  covers DBSCOM/DBSCHR and DBSTK/DBCHR. Each module declares the original
+  members with the same types and dimensions. 226 scopes import them, and
+  87 unused includes were removed. The IOSUM and SVS seed views moved with
+  their storage, and the DBSBLKD and SVBLKD values became module DATA. The
+  restart transfers, connection indices and C-owned statements are
+  unchanged. The exported COMMON data symbols were removed; no documented
+  API or in-tree client uses them.
+
+  The bug 66 repair alone matched SP17 and immediate `e8edf359` for all 24
+  defaults. With the full migration, GNU Make and CMake each matched both
+  references, including the 29 UUID-normalized restart files. These runs
+  used macOS arm64 with GNU Fortran 15.2. The transaction check passed
+  nine cases, which cover failures inside and outside a caller's
+  transaction and a refused COMMIT.
+
+  No regression deck writes FVSSTAND output, so a two-stand IE fixture added
+  FVSSTAND, SVS files, ECHOSUM and first-stand database output. Its
+  continuous run matched across the `e8edf359`, bug 66, Make and CMake
+  builds. Both stands wrote FVSSTAND records, and only the first wrote
+  its requested database reports. That fixture and the IE tree-file,
+  climate and IE/BC/ON near-limit restarts each passed three same-build
+  controls. Mixed-build resumes between `e8edf359` and both new builds
+  passed in both directions. Beyond the suite comparator's rules, these comparisons
+  masked only the FVSSTAND run date and time. They also ignored the
+  denormal warning that only the Make build prints on stderr.
+
+  A disposable probe checked all 41 IOSUM prefix lengths, both SVS seed
+  views and the load-time defaults; its planted row-stride change failed.
+  The screen and RNG fixtures, inventory tests, first-call data for every
+  default, 68 API symbols and IE/BC/ON API checks passed. The normalized R
+  API transcript and both memory-table clients also passed with each
+  build.
+
+  Bug 87 is pre-existing: after a fresh resume, FVSSTAND output goes to
+  `fort.27`. The poisoned-storage mode was not run. Eight SVS arrays sized
+  by MAXSP, MAXTRE or MAXPLT are now module variables, which that mode does
+  not cover.
 
 - [ ] **MOD20 — Migrate extension state.**
   Depends on MOD18 and needed core/configuration modules. Work separately

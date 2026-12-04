@@ -17,6 +17,7 @@ contains
        &LIVEW,LIVEH,MFWIND,SLOPE,FLAME,SCORCH,FTYPE,FM,WT,KODE)
     use DBSCASE_MOD, only: DBSCASE
 
+    use DB_STATE_MOD, only: IBURN, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -42,7 +43,6 @@ contains
     !             15: KODE FOR WHETHER THE REPORT ALSO DUMPS TO FILE
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

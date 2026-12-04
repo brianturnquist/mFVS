@@ -41,7 +41,6 @@ contains
     include 'CONTRL.f90'
     include 'HTCAL.f90'
     include 'MULTCM.f90'
-    include 'OUTCOM.f90'
     include 'PDEN.f90'
     include 'PLOT.f90'
 

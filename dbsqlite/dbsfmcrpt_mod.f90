@@ -15,6 +15,7 @@ contains
 
   subroutine DBSFMCRPT(IYEAR,NPLT,VAR,VARDIM,KODE)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_STATE_MOD, only: ICMRPT, IOUTDBREF, CASEID
     implicit none
     include 'PRGPRM.f90'
 
@@ -41,7 +42,6 @@ contains
     !       KODE   - RETURN CODE
 
     ! Common blocks
-    include 'DBSCOM.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

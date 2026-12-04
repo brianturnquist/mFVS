@@ -13,13 +13,16 @@ contains
 
   subroutine DBSCARBBIOSUMRY
     use ERRGRO_MOD, only: ERRGRO
+    use OUTCOM_MOD, only: OCVCUR, OCVREM, OMCCUR, OMCREM, OSCCUR, OSCREM, OAGBIOCUR, OAGBIOREM, &
+         &OMERBIOCUR, OMERBIOREM, OCSAWBIOCUR, OCSAWBIOREM, OFOLIBIO, OFOLICARB, OFOLIBIOREM, &
+         &OFOLICARBREM, OAGCARBCUR, OAGCARBREM, OMERCARBCUR, OMERCARBREM, OCSAWCARBCUR, &
+         &OCSAWCARBREM
+    use DB_STATE_MOD, only: IOUTDBREF, IVBCSUM, CASEID
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
-    include 'OUTCOM.f90'
     include 'OPCOM.f90'
     include 'PLOT.f90'
 

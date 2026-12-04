@@ -42,6 +42,10 @@ contains
     use PRTRLS_MOD, only: PRTRLS
     use COMP_MOD, only: COMP
     use DIST_MOD, only: DIST
+    use OUTCOM_MOD, only: IOSPBR, IOSPMR, IOSPRT, IOSPTT, IOSPTV, IOSPSR, OBFREM, OCVREM, &
+         &OMCREM, ONTCUR, ONTREM, ONTRES, OSCREM, OAGBIOREM, OMERBIOREM, OCSAWBIOREM, &
+         &OFOLIBIOREM, OFOLICARBREM, OAGCARBREM, OMERCARBREM, OCSAWCARBREM, OSPBR, OSPMR, &
+         &OSPRT, OSPTT, OSPTV, OSPSR
     implicit none
 
     !  THIS SUBROUTINE IS CALLED ONCE PER CYCLE.  IT INITIALIZES THE
@@ -56,7 +60,6 @@ contains
     include 'ARRAYS.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PDEN.f90'
     include 'PLOT.f90'
     include 'VARCOM.f90'

@@ -19,6 +19,9 @@ contains
     use FMSVOL_MOD, only: FMSVL2
     use DBCHK_MOD, only: DBCHK
     use SVGTPT_MOD, only: SVGTPT
+    use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC, &
+         &MXCWD, NCWD, ISNSP, ISTATUS, CWDDIA, CWDDIR, CWDLEN, CWDPIL, CWDWT, FALLDIR, ODIA, &
+         &OLEN, SNGDIA, SNGLEN
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -64,8 +67,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'FMCOM.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
     include 'FMSVCM.f90'
 
     ! Variables

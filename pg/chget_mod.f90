@@ -18,6 +18,9 @@ contains
     use EXMIST_MOD, only: MSCHGET
     use PUTGETSUBS_MOD, only: CHREAD
     use VARGET_MOD, only: VARCHGET
+    use OUTCOM_MOD, only: ITITLE, IONSP, IOSPAC, IOSPBR, IOSPBV, IOSPCT, IOSPCV, IOSPMC, &
+         &IOSPMO, IOSPMR, IOSPRT, IOSPTT, IOSPTV, IOSPSC, IOSPSR
+    use DB_STACK_MOD, only: ALLSUB, SUBNAM, ITOP
     implicit none
 
     !     READ THE ALL-DATA CHARACTER DATA FROM THE DA FILE.
@@ -30,9 +33,7 @@ contains
     include 'CONTRL.f90'
     include 'CALDEN.f90'
     include 'OPCOM.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
-    include 'DBSTK.f90'
     include 'GGCOM.f90'
     include 'VOLSTD.f90'
 

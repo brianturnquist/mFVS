@@ -38,7 +38,6 @@ contains
     include 'PLOT.f90'
     include 'MULTCM.f90'
     include 'HTCAL.f90'
-    include 'OUTCOM.f90'
     include 'PDEN.f90'
 
     !   MODEL COEFFICIENTS AND CONSTANTS:

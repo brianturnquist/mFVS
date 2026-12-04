@@ -18,6 +18,7 @@ contains
        &TOTTTPAB,TOTTTPA3)
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: IOUTDBREF, IREG4, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE REGENERATION TALLY
@@ -30,7 +31,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

@@ -8,6 +8,7 @@ subroutine BLKDAT_CS
   use SCREEN_MOD, only: JOSCRN, LSCRN
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+  use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -26,7 +27,6 @@ subroutine BLKDAT_CS
   include 'PLOT.f90'
   include 'RANCOM.f90'
   include 'VARCOM.f90'
-  include 'FVSSTDCM.f90'
 
   BKRAT(1:MAXSP_TABLE) = [real :: spread(.95,1,2),spread(.93,1,3),spread(.91,1,4),spread(.95,1,4),spread(.93,1,11),&
        &spread(.95,1,3),.91,spread(.95,1,4),spread(.93,1,8),&

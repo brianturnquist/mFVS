@@ -41,7 +41,6 @@ contains
 
     include  'GGCOM.f90'
 
-    include  'OUTCOM.f90'
 
     include  'PLOT.f90'
 

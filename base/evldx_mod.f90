@@ -26,6 +26,8 @@ contains
     use EXMIST_MOD, only: MISGET
     use DBCHK_MOD, only: DBCHK
     use SDICAL_MOD, only: SDICLS, RDCLS, RDSLTR
+    use OUTCOM_MOD, only: IOSUM, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, OMCREM, OMORT, &
+         &ONTCUR, ONTREM, ONTRES, OSCCUR, OSCREM
     implicit none
 
     !     CALLED FROM ALGEVL
@@ -44,7 +46,6 @@ contains
     include 'PRGPRM.f90'
     include 'OPCOM.f90'
     include 'ARRAYS.f90'
-    include 'OUTCOM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'STDSTK.f90'

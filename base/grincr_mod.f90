@@ -43,6 +43,7 @@ contains
     use CUTS_MOD, only: CUTS
     use DGDRIV_MOD, only: DGDRIV
     use REGENT_MOD, only: REGENT
+    use OUTCOM_MOD, only: ONTREM
     implicit none
 
     !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.
@@ -55,7 +56,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PDEN.f90'
-    include 'OUTCOM.f90'
     include 'STDSTK.f90'
     include 'ESHAP.f90'
     include 'VARCOM.f90'

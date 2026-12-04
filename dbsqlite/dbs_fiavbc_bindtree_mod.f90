@@ -12,6 +12,7 @@ module DBS_FIAVBC_BINDTREE_MOD
 contains
 
   subroutine DBS_FIAVBC_BINDTREE(I,ITRNK,ColNumber,iRet)
+    use DB_STATE_MOD, only: IOUTDBREF
     implicit none
 
     ! Bind the shared DBH-through-carbon-fraction fields in FIA column order.
@@ -19,7 +20,6 @@ contains
     ! Keep default REAL calculations before assignment to the REAL*8 bindings.
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'DBSCOM.f90'
 
     integer :: I,ITRNK,ColNumber,iRet
     integer :: fsql3_bind_double,fsql3_bind_int

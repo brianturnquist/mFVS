@@ -58,12 +58,12 @@ end subroutine fvsDimSizes
 subroutine fvsSummary(summary,icycle,ncycles,maxrow,maxcol, &
      & rtnCode)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
+  use OUTCOM_MOD, only: IOSUM
   implicit none
 
   ! Common blocks
   include "PRGPRM.f90"
   include "CONTRL.f90"
-  include "OUTCOM.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSSUMMARY'::FVSSUMMARY
 !DEC$ ATTRIBUTES REFERENCE :: SUMMARY, ICYCLE, NCYCLES, MAXROW
@@ -260,7 +260,6 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
   include "PRGPRM.f90"
   include "ARRAYS.f90"
   include "CONTRL.f90"
-  include "OUTCOM.f90"
   include "PLOT.f90"
   include "VARCOM.f90"
   include "ESTREE.f90"
@@ -502,12 +501,12 @@ subroutine fvsStandIDC(sID,sCN,mID,mCase) &
      & bind(c, name = "fvsStandIDC")
   use VARCFG_MOD, only: VARIANT_SELECTED
   use iso_c_binding
+  use DB_STATE_MOD, only: CASEID
   implicit none
 
   ! Common blocks
   include "PRGPRM.f90"
   include "PLOT.f90"
-  include "DBSCOM.f90"
 
   ! Variables
   integer :: i,ncsID,ncCN,ncmID,ncCase
@@ -684,11 +683,10 @@ end subroutine fvsAddActivity
 subroutine fvsSVSDimSizes(nsvsobjs,ndeadobjs,ncwdobjs, &
      & mxsvsobjs,mxdeadobjs,mxcwdobjs)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
+  use SVS_STATE_MOD, only: MXSVOB, NSVOBJ, MXDEAD, MXCWD, NCWD, NDEAD
   implicit none
   ! Common blocks
   include "PRGPRM.f90"
-  include "SVDATA.f90"
-  include "SVDEAD.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE :: FVSSVSDIMSIZES
 !DEC$ ATTRIBUTES ALIAS:'FVSSVSDIMSIZES':: FVSSVSDIMSIZES

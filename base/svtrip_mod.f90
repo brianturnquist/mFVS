@@ -13,6 +13,7 @@ module SVTRIP_MOD
 contains
 
   subroutine SVTRIP (IBASE,IT1)
+    use SVS_STATE_MOD, only: NSVOBJ, IOBJTP, IS2F
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -27,7 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'SVDATA.f90'
 
     ! Variables
     integer :: NRT(3),ITR(3)

@@ -14,6 +14,7 @@ contains
 
   subroutine DBCHK (LDEBG,SUBIN,NC,ICYC)
     use DBSCAN_MOD, only: DBSCAN
+    use DB_STACK_MOD, only: ALLSUB, ITOP
     implicit none
 
     !     CALLED TO FIND OUT IF 'SUBIN' IS BEING DEBUGED DURING CYCLE
@@ -21,7 +22,6 @@ contains
     !     IS THE NUMBER OF CHARACTER IN STRING SUBIN.
 
     ! Common blocks
-    include 'DBSTK.f90'
 
     ! Variables
     character(len=*) :: SUBIN

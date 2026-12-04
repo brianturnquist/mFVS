@@ -15,6 +15,7 @@ module SVRANN_MOD
 contains
 
   subroutine SVRANN(SEL)
+    use SVS_STATE_MOD, only: SVS0, SVS1, SVSS
     implicit none
 
     !     THIS RANDOM NUMBER GENERATED WAS MODIFIED FROM THE ALGORTHM
@@ -40,7 +41,6 @@ contains
     !     AND THE GENERATOR 'GGUBS' IN THE 1981 EDITION OF IMSL.
 
     ! Common blocks
-    include 'SVRCOM.f90'
 
     ! SVRANNGET writes PASSS0 and SVRANNPUT reads it, so it has no single intent.
     double precision :: PASSS0

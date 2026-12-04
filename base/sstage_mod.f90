@@ -20,6 +20,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETID, GETLUN
+    use OUTCOM_MOD, only: ONTREM
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE STAND STRUCTURAL STAGE CLASSES, AS
@@ -37,7 +38,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'SSTGMC.f90'
     include 'METRIC.f90'

@@ -23,7 +23,6 @@ contains
     include 'CONTRL.f90'
     include 'CVCOM.f90'
     include 'PLOT.f90'
-    include 'OUTCOM.f90'
 
     ! Variables
     integer :: I,ITHN,ISUM1,ISUM2,ISUM31,ISUM32,ISUM33,ISUM3,ISUM4,ISUM7

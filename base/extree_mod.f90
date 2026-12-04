@@ -13,6 +13,7 @@ module EXTREE_MOD
 contains
 
   subroutine EXTREE
+    use OUTCOM_MOD, only: IONSP, IOICR, DBHIO, DGIO, HTIO, PCTIO, PRBIO
     implicit none
 
     !     ASSIGNS THE EXAMPLE TREES TO THE OUTPUT ARRAYS.
@@ -21,7 +22,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

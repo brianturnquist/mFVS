@@ -18,6 +18,7 @@ contains
        &SPSITGM,MXDENMLT,POTESTAB)
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
+    use DB_STATE_MOD, only: ICLIM, IOUTDBREF, CASEID
     implicit none
 
     !     POPULATE A DATABASE WITH THE CLIMATE SUMMARY
@@ -25,7 +26,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     integer :: I,IYR,IRCODE

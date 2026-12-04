@@ -14,6 +14,7 @@ contains
   subroutine FMSVFL (NOUT)
     use BACHLO_MOD, only: BACHLO
     use SVRANN_MOD, only: SVRANN
+    use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, NSVOBJ
     implicit none
 
     !     FIRE MODEL STAND VISUALIZATION GENERATION
@@ -27,7 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'SVDATA.f90'
     include 'FMSVCM.f90'
     include 'FMCOM.f90'
     include 'FMFCOM.f90'
@@ -231,8 +231,8 @@ contains
     !     FLINE  =THE ARRAY TO BE FILLED WITH THE FIRE LINE INFO
 
     ! Common blocks
+    use SVS_STATE_MOD, only: MXSVOB
     include 'PRGPRM.f90'
-    include 'SVDATA.f90'
     include 'FMSVCM.f90'
 
     ! Variables

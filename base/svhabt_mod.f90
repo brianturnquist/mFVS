@@ -22,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SVDEAD.f90'
 
     ! Variables
     real    :: XMOD

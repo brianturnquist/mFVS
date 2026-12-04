@@ -148,7 +148,7 @@ function fsql3_coltext(dbnum, col, txt, mxlen, ifnull)&
   ! Variables
 logical function mem_on()
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IMEMDB
   mem_on = IMEMDB == 1
   end function mem_on
 
@@ -157,7 +157,7 @@ logical function mem_on()
   !     are accepted, so the name is safe to quote in SQL.
 subroutine tbl_check(name, nch, tname, rtncode)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   character(len=1),intent(in) :: name(*)
   integer,intent(in) :: nch
@@ -187,7 +187,7 @@ subroutine tbl_check(name, nch, tname, rtncode)
   !     Names of the tables in the in-memory output database, sorted.
 subroutine tbl_names(tnames)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   character(len=NAMELEN),allocatable,intent(out) :: tnames(:)
   integer(c_int) :: irc
@@ -207,7 +207,7 @@ subroutine tbl_names(tnames)
   !     case (e.g. "INT", "REAL", "TEXT"; empty if none was declared).
 subroutine tbl_columns(tname, colnm, istxt, coltype)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   character(len=*),intent(in) :: tname
   character(len=NAMELEN),allocatable,intent(out) :: colnm(:)
@@ -235,7 +235,7 @@ subroutine tbl_columns(tname, colnm, istxt, coltype)
   ! Variables
 integer function tbl_nrow(tname)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   character(len=*),intent(in) :: tname
   integer(c_int) :: irc
 
@@ -251,7 +251,7 @@ integer function tbl_nrow(tname)
   !     table tname. Read them with tbl_step, then call tbl_finalize.
 subroutine tbl_select(tname, row0, nrows)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   character(len=*),intent(in) :: tname
   integer,intent(in) :: row0,nrows
@@ -268,14 +268,14 @@ subroutine tbl_select(tname, row0, nrows)
   ! Variables
 logical function tbl_step()
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   tbl_step = fsql3_step(IoutDBref) == 1
   end function tbl_step
 
   !     Finalizes the prepared statement.
 subroutine tbl_finalize()
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   integer(c_int) :: irc
   irc = fsql3_finalize(IoutDBref)
@@ -286,7 +286,7 @@ subroutine tbl_finalize()
   ! Variables
 real(real64) function tbl_double(icol, ifnull)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   integer,intent(in) :: icol
   real(real64),intent(in) :: ifnull
   tbl_double = fsql3_coldouble(IoutDBref, int(icol, c_int),&
@@ -297,7 +297,7 @@ real(real64) function tbl_double(icol, ifnull)
   !     values give an empty string.
 function tbl_text(icol) result(str)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   integer,intent(in) :: icol
   character(len=:),allocatable :: str
@@ -337,7 +337,7 @@ subroutine tbl_put(buf, mxch, nch, str, rtncode)
   !     Drops table tname.
 subroutine tbl_drop(tname)
   ! Common blocks
-  include 'DBSCOM.f90'
+  use DB_STATE_MOD, only: IOUTDBREF
   ! Variables
   character(len=*),intent(in) :: tname
   integer(c_int) :: irc
@@ -355,9 +355,9 @@ subroutine tbl_drop(tname)
 subroutine fvsSetMemoryTables(on, rtnCode)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use DBSCLOSE_MOD, only: DBSCLOSE
+  use DB_STATE_MOD, only: IMEMDB, CASEID
   implicit none
   ! Common blocks
-  include 'DBSCOM.f90'
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSSETMEMORYTABLES'::FVSSETMEMORYTABLES
 !DEC$ ATTRIBUTES REFERENCE :: ON, RTNCODE

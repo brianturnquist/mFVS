@@ -20,6 +20,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
+    use OUTCOM_MOD, only: IOSPMO, OMORT, OSPMO
     implicit none
 
     !  UPDATE:
@@ -33,7 +34,6 @@ contains
     include 'ARRAYS.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

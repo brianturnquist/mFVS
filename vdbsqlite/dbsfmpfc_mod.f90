@@ -16,6 +16,7 @@ contains
   subroutine DBSFMPFC(NPLT,WINDSP,TEMP,MOIST1,MOIST2,MOIST3,MOIST4,&
        &MOIST5,MOIST6,MOIST7,KODE)
     use DBSCASE_MOD, only: DBSCASE
+    use DB_STATE_MOD, only: IOUTDBREF, IINDBREF, IPOTFIREC, CASEID
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE FIRE MODELS POTENTIAL FIRE
@@ -25,7 +26,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DBSCOM.f90'
 
     ! Variables
     integer,parameter :: MxMsg = 500

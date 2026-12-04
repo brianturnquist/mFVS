@@ -13,6 +13,7 @@ module FMSVTOBJ_MOD
 contains
 
   subroutine FMSVTOBJ(IFTYP)
+    use SVS_STATE_MOD, only: MXSVOB, NSVOBJ, IOBJTP, IS2F, ISTATUS, FALLDIR
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -26,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SVDATA.f90'
-    include 'SVDEAD.f90'
     include 'FMSVCM.f90'
 
     ! Variables

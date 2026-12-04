@@ -28,6 +28,8 @@ contains
     use BFTOPK_MOD, only: BFTOPK
     use COMP_MOD, only: COMP
     use DIST_MOD, only: DIST
+    use OUTCOM_MOD, only: IOSPAC, IOSPBV, IOSPCV, IOSPMC, OACC, OBFCUR, OMCCUR, OSPAC, OSPBV, &
+         &OSPCV, OSPMC
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES AND COMPUTES
@@ -41,7 +43,6 @@ contains
     include 'ARRAYS.f90'
     include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'OUTCOM.f90'
     include 'PLOT.f90'
     include 'VOLSTD.f90'
     include 'METRIC.f90'
