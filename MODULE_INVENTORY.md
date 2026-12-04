@@ -22,11 +22,11 @@ The `vorganon`/volume/database/fire adapters on the mFVS side remain in scope.
 Standalone NVEL SDK/Visual Studio targets and unselected sources are outside
 this migration; a live-manifest exclusion does not authorize their removal.
 
-The Make executable and per-variant shared library use the same manifests;
-CMake additionally groups SQLite/FOFEM into libraries. The clients in
-`tests/APImemTables`, `tests/APIviaR` and `tests/AllCycleActivities`, and the
-C shims in `base/apisubsc.c`, are external API consumers. Packaging must retain
-the executable, library and public calling contracts.
+Make and CMake use one source selection for the executable and shared library.
+The clients in `tests/APImemTables` and `tests/APIviaR`, and the C shims in
+`base/apisubsc.c`, exercise the public API. `tests/AllCycleActivities` exercises
+the executable. Packaging preserves the executable, library and public calling
+contracts.
 
 Regenerate or inspect the inventory without retaining a generated archive:
 
@@ -38,9 +38,9 @@ python3 -B tests/parity/module_inventory.py --json
 python3 -B tests/parity/test_module_inventory.py
 ```
 
-The [indexer](tests/parity/module_inventory.py) reads every live manifest and
-its include lookup view. Each definition has a source/line/scope identity,
-native variants and a migration family. It records signatures, ENTRY groups,
+The [indexer](tests/parity/module_inventory.py) reads the canonical source lists
+and their include lookup view. Each definition has a source/line/scope identity
+and a migration family. It records signatures, ENTRY groups,
 interfaces, module USE/visibility, DEC ABI annotations, direct calls, known
 function references and passed procedures. Each COMMON source layout retains
 ordered members, declarations, native include sources, consumers, reference
@@ -49,8 +49,8 @@ SAVE/DATA/declaration-initialized locals, derived types, module objects and
 EQUIVALENCE sites are also indexed. Repeated COMMON fragments are joined in
 source order; differently named fields in another scope remain separate layouts.
 
-This is a conservative lexical index. CPP alternatives remain visible, and
-native PRGPRM declarations give the variant-dependent dimensions. A possible
+This is a conservative lexical index. CPP alternatives remain visible. PRGPRM
+gives storage capacities and the configuration table gives active limits. A possible
 mutation is an audit site, not proof of INTENT(OUT). It does not prove alias
 safety, branch reachability or readonly DATA tables. The named migration batch
 must check those contracts with source inspection and the compiler before it
@@ -208,9 +208,8 @@ CFIM/FOFEM/SQLite private state remains in its named library boundary.
 
 GETSTD/PUTSTD alias IOSUM through ROSUM, seeds through two-real buffers,
 IDTREE through RDTREE, and WK6 through real/logical/integer work arrays.
-IOSUM is 22 rows while the legacy ROSUM view is 20; preserve the existing
-packing and transfer counts until MOD17 has an explicit compatibility design.
-An alias view is not permission to change a restart format or array stride.
+The [MOD17 method](#mod17-storage-and-restart-migration) specifies how these
+views constrain state moves and how to verify the existing restart stream.
 
 The serializer map also includes `pg/putgetsubs`, cover/economics/fire
 GET/PUT pairs, `clim/base/clputget`, `dbsqlite/dbsppget`/`dbsppput`, mistletoe
@@ -242,6 +241,146 @@ or prerequisites for their affected batches, not prerequisites for ISTFNB:
 Deterministic equation/unit/report defects can remain frozen during an
 independent structural batch. Its affected paths still need defined,
 repeatable comparisons. Record any newly established defect separately.
+
+### MOD17 storage and restart migration
+
+#### One backing store per block
+
+1. Name the block and its declaration owner. Use the current source index to
+   find every declaration, alternate view, initializer, writer, reader and
+   serializer. Check the actual statements and compiler-selected paths.
+   Record the ordered members, kinds, character lengths, dimensions and
+   lower bounds. For each view, record which storage elements overlap and
+   when they are live. Check documented API consumers, foreign code and
+   exported COMMON symbols before changing a link name.
+2. Identify the existing initialization and reset points for each member.
+   Carry process state through variant selection, stand state through its
+   current initialization and restart paths, and scratch storage through
+   its current callers. Preserve the storage capacities and the distinct
+   active limits from SP05 and SP06. Move assignments with their existing
+   initialization owner.
+3. Move all consumers together when their views agree. Module-only users
+   share one saved declaration. If legacy COMMON users must coexist, the
+   module can declare the same named COMMON in the same member order and
+   representation. Module and legacy callers then resolve to one linked
+   block. Treat a differently named field as a possible alias and trace
+   the offsets before moving it. A compiler-rejected overlay stays on the
+   original backing store until its entire access path can be converted.
+   GNU Fortran rejects EQUIVALENCE with a USE-associated object.
+4. Audit both sides of each restart transfer before moving its declaration.
+   Record the primitive transfer routine, element count, traversal order,
+   guard, and the values consumed by the reader to calculate later counts.
+   A temporary serializer buffer can hold the existing bit representation
+   for one transfer. The simulation state still has one owner. Preserve the
+   reader's write footprint, including on early errors, and the cursor and
+   flush behavior. For a signed integer, logical, or seed viewed as real,
+   validate the bit representation as well as the resumed result.
+
+#### Restart stream and overlays
+
+`FVS_CONTROL_MOD` writes a native unformatted stream header once, with
+the stop code, year, keyword filename length and exactly that many chars.
+Each saved stand follows in order. PUTSTD starts its numeric buffer with
+120 integer scalars, then the integer arrays, 40 logical scalars and their
+arrays, 137 real scalars and the remaining real data. GETSTD restores the
+counts before using them for variable-length reads. Preserve the 1024-word
+`WK3` buffer, its cursor and the first, continuation and final-transfer
+flags at the existing calls. STASH writes whole numeric buffers. DSTASH
+uses the saved stream position for the first buffered read when a stand
+is reread, then continues in order. After the final numeric flush,
+CHPUT/CHGET use a 4096-character buffer. CHWRIT blank-pads the final
+character buffer. These records use the build's native representations.
+Resume with the same selected variant as the writer.
+
+| Source view | Contract for a later move |
+|---|---|
+| `OUTCOM.f90`, IOSUM through ROSUM | IOSUM is `INTEGER*4(22,MAXCY1)`. Its real view is `ROSUM(20,MAXCY1)`. Each pair of GETSTD/PUTSTD transfers moves 20 words at `ROSUM(1,I)` for `I=1..ICYC+1`. This is the first `20*(ICYC+1)` consecutive words of IOSUM. Word 21 is IOSUM(21,1), and word 23 is IOSUM(1,2). Keep that prefix and leave the unsaved tail untouched on read. Preserve the current view until its replacement reproduces those bits and offsets. |
+| `ARRAYS.f90`, IDTREE through RDTREE | IDTREE is the integer tree ID array. Both serializers transfer its first `ITRN` elements as integers and later repeat those bits through the real alias. Preserve both transfers and their order. |
+| `ARRAYS.f90`, WK6 through INTS, LOGICS and REALS | The 120, 40 and 137 elements reuse the start of the same tree-capacity workspace, in successive phases. WK3 is the separate stream buffer. Keep the current workspace owners and audit the last access to each view before changing its use. |
+| RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN` in `rd/RDADD.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
+| Active slices | Keep the existing counts for `ITRN`, `IPTINV`, `ICYC+1` and the `CFG_*` limits where used. PUTGETSP moves the active species rows of each storage-sized column. PUTGETTR moves the legacy word stream using the active tree count as the column span and the storage tree count as the in-memory stride. |
+
+The numeric extension sequence is VARPUT/VARGET, cover, mistletoe,
+root disease, fire, economics, database and climate. XSTORE at
+`CFG_MAXPLT` closes the numeric stream. The character pair handles the
+base fields and calls database, variant and mistletoe helpers in that
+order before the final character. Audit both members of each pair.
+
+| Serializer pair | Branch and layout checks |
+|---|---|
+| VARPUT/VARGET and VARCHPUT/VARCHGET | Keep their runtime variant dispatch. Preserve the BC character branch and the order of BC plot/coefficient fields. |
+| CVPUT/CVGET and MSPPPT/MSPPGT | Cover's logical slot 6 gates the cover pair. Both sides call MISACT before the mistletoe numeric data. Preserve the selected mistletoe character implementation as well. |
+| RDPPPT/RDPPGT and FMPPPUT/FMPPGET | Root disease uses logical slot 39 and includes the RRANN words. Fire uses slot 36. GETSTD calls FMSATV with the restored fire flag before reading the fire data. Preserve the fire tree/species extents and snag/SVS object counts. |
+| ECNPUT/ECNGET | Preserve the active-species harvest counts and the `ITRN*MAX_LOGS` word prefix of each of the four log arrays. Bug 72 changes that layout if repaired. |
+| DBSPPPUT/DBSPPGET and DBSCHPUT/DBSCHGET | Keep the report flags, string lengths and filenames in order. DBSPPGET closes existing connections and restores the reopen signals. DBSCHGET uses the restored strings to reopen resources. Preserve the connection and statement owners. |
+| CLPUT/CLGET | GETSTD restores logical slot 38 through CLSETACTV before the climate pair. The active implementation uses the climate-active guard and the recorded year and species counts. Preserve which variants bind the stubs. |
+
+Keep the existing overlays together until their owning batch has a
+checked equivalent. Retain the OUTCOM prefix view and the mixed tree-work
+views in STATS, compression, establishment and SVS. Preserve the capacity
+offsets `MAXPLT+1` and `MAXSP+1` in STATS. Defer TAPER's differently named BC views,
+SITEFPRM's differently typed ORGANON views, and the remaining local
+equivalences to their owners. Keep current stream gaps, including RDPR's
+omitted LYAREA (bug 60), the IE/BC/ON differences from continuous
+projections, and the economics prefix (bug 72). Compare resumed runs
+with resumed runs. Follow the existing restart comparator's UUID
+normalization and use exact comparisons with the corrected and immediate
+references.
+
+#### MOD18 pilot design
+
+Use `/SCREEN/` from `common/SCREEN.f90`. It has two default-kind scalars,
+`INTEGER JOSCRN` and `LOGICAL LSCRN`, one layout, and no EQUIVALENCE.
+The live index finds 34 consumers. The 24 BLKDAT routines each assign
+unit 6 and false as part of the selected variant's initialization.
+The U.S., BC and ON INITRE paths implement SCREEN and NOSCREEN. SCREEN
+enables output and changes the unit only when a unit is provided.
+NOSCREEN disables output while retaining the unit. SUMHED and the two
+DISPLY implementations consume the settings. The two DB stand-input
+scopes include the declarations and have no member references.
+
+Proposed owner `SCREEN_MOD` in `base/screen_mod.f90` should keep the two
+saved scalars in one module with public member access and the existing
+BLKDAT assignments.
+Convert the live consumers in one batch, dropping the two unused
+DB includes. Update the canonical source/include lists and the current
+side of the ISTFNB screen-output fixture. The frozen side of that
+fixture can keep the original declaration from its snapshot. The GNU
+Phase 7 library exports `screen_` as data. The documented API has no
+SCREEN entry. If an external consumer requires that COMMON symbol,
+give the module the same named COMMON while the consumer needs it.
+Preserve LSCRN in logical slot 40 of PUTSTD/GETSTD. JOSCRN has no restart
+slot. A cold resume uses the selected BLKDAT default unit 6 and the
+restored screen flag.
+
+For the pilot checkpoint, capture screen output in addition to the
+regular deck files. Run IE, BC and ON first, then all 24 defaults against
+SP17 and the immediate pre-pilot revision. Save and resume each restart
+deck with the two binaries in both directions and use the same-build
+resumes as controls. Compare the normalized `.stop` files, generated
+reports, typed SQLite results and model exit codes. Include IE `iet01`
+with its `iet02` stop, IE `climate`, and the IE/BC/ON near-limit decks.
+
+For a focused screen case, run three otherwise identical IE stands with
+`NOTREES`, `NOAUTOES`, inventory year 2000 and two cycles. Begin the stands with
+`SCREEN` on unit 76, `NOSCREEN`, and `SCREEN` with no unit, respectively.
+Use distinct stand IDs. The continuous run writes only the first and
+third headings to unit 76. Stop at point 2 in 2010 and resume in a new
+process. The resumed screen rows for the first and third stands go
+to unit 6. Compare each mode to its corresponding reference run.
+Require the live pilot selection to have one module declaration and
+no independent duplicate storage. Rerun the public library checks.
+
+MOD17 evidence on macOS arm64 with GNU Fortran 15.2. The unchanged
+Phase 7 model matched SP17 and immediate `cbbd63f6` for all 24 defaults,
+including the 29 normalized restart files. The six focused restart
+cases above, including the screen case, passed both mixed-build resumes
+and both same-build controls. The continuous screen fixture passed on
+both builds. A disposable compiler probe reproduced the single-store
+SCREEN bridge, detected a planted second store, and checked all 41
+IOSUM prefix lengths and the untouched tail when restoring a shorter
+prefix. The planted row-stride change failed the control. These checks used the
+existing model and disposable probes. MOD18 implements the pilot.
 
 ## Variant configuration and name collisions (SP01, SP02)
 
