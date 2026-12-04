@@ -19,7 +19,8 @@ contains
     use STATS_MOD, only: STATS
     use EVTSTV_MOD, only: EVTSTV
     use PCTILE_MOD, only: PCTILE
-    use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetCmdLine, fvsRestart, fvsStopPoint, getAmStopping, ClearRestartCode
+    use CMDLINE_MOD, only: fvsGetRtnCode, ClearRestartCode
+    use FVS_CONTROL_MOD, only: fvsSetCmdLine, fvsRestart, fvsStopPoint, getAmStopping
     use VARCFG_MOD, only: CFG_MAXTP1, VARIANT_SELECTED, FVS_NO_VARIANT
     use FVSSTD_MOD, only: FVSSTD
     use DISPLY_MOD, only: DISPLY

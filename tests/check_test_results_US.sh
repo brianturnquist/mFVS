@@ -2,13 +2,15 @@
 #
 # check_test_results_US.sh
 #
-# This script goes through the US varients tests and compares
+# Run make -C tests US with the combined FVS program to refresh the results.
+# The FVSxx names below are deck directories. This script compares
 # the .save files with the latest run. It still requires a
 # manual inspection of the output.
 #
 # James I. Garrett, Jr.
 # 20260206
 #
+cd -- "$(dirname -- "$0")" || exit 1
 echo "check_test_results_US.sh"
 pwd
 date

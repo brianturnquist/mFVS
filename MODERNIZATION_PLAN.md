@@ -28,7 +28,8 @@ for SP18a. SP13 measured the per-variant programs before the common link
 and identified the volume dispatch paths for the SP17 recheck. SP14a and
 SP14 converged the manifests, SP15 made one program that selects its
 variant at run time, and SP16 qualified its Make and CMake builds and
-converted the API clients. SP17 verified the single program. SP18 is next.
+converted the API clients. SP17 verified the single program. SP18 retired
+the separate builds, and SP18a removed unused internal wrappers.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -113,29 +114,20 @@ MOD06, MOD07, MOD10, MOD11 and MOD13 are unchanged in substance.
 
 ## Current starting points
 
-These examples were inspected when preparing the plans; confirm their current
-implementations and consumers before using them.
-
-- `vbase/initdesign_mod.f90`, `estb/essize_mod.f90` and other existing modules
-  provide examples of module procedures. They still include COMMON data, so
-  checked calls and state migration can be separate changes.
-- `base/fvs.f90` uses core includes such as `ARRAYS`, `CONTRL` and `PLOT` and
-  exposes an external entry point. Its internal restructuring must preserve
-  the existing library interface.
-- `pg/putstd.f90` and `pg/getstd.f90` connect simulation state to restart
-  files, write explicit `MAXSP`/`MAXPLT`/`MAXTRE` extents and use EQUIVALENCE
-  for packing and storage reuse.
-- `vbase/dgf.f90`, `vbase/varput.f90`, `vbase/dgdriv.f90` and others already
-  select per-family code on `VARIANTCD` or `VARACD`, with every family compiled
-  into every variant. This is the existing dispatch pattern.
-- `bin/FVSxx_sourceList.txt` selects each variant's actual sources. Make
-  compiles original paths, stages selected includes and uses `fvsbuild.c` for
-  compiler dependencies, actual module names and USE ordering. Each variant
-  builds in its own `bin/FVSxx_buildDir`; NVEL, SQLite and FOFEM objects are
-  shared through `bin/.shared_build`.
-- The parity suite defaults to pinned original F77. `--reference corrected`
-  checks the fixed corrected source and an immediate commit separately.
-  `--baseline` still controls only new-source discovery.
+- `vbase/initdesign_mod.f90` and `estb/essize_mod.f90` are examples of
+  module procedures that still use COMMON state.
+- `base/fvs_mod.f90` owns the simulation driver. The external adapter in
+  `base/fvs.f90` preserves the library entry point.
+- `pg/putstd_mod.f90` and `pg/getstd_mod.f90` connect simulation state to
+  the restart files and pack storage using EQUIVALENCE.
+- `base/variant_defaults_mod.f90` records the active extents, initialization
+  and procedure bindings of the 24 runtime defaults.
+- GNU Make and CMake use `bin/FVS_sourceList.txt` and
+  `bin/FVS_common_sources.txt`. GNU Make uses `fvsbuild.c` for staged
+  includes, dependency tracking and USE ordering in `bin/FVS_buildDir`.
+- The parity suite defaults to the pinned SP17 program (`3ecc8af7`) and
+  the immediate committed version. Use `--reference original`,
+  `--reference sp14` or `--reference sp19` for the earlier comparisons.
 
 ## Rules for every task
 
@@ -147,13 +139,13 @@ implementations and consumers before using them.
    Preserve the documented original-F77 differences and BC/ON limits. Keep
    the existing comparison masks and exact numerical comparisons.
 2. **Work in bounded batches.** Expand a family task into named routine or
-   COMMON-block batches before editing. For a mechanical move, verify source
-   lists, run the applicable structural checks, and compare representative
+   COMMON-block batches before editing. For a mechanical move, build the
+   selected sources, run the applicable structural checks, and compare representative
    variants against the corrected reference and the preceding batch before
    starting the next. If a migration fails, correct or undo only that migration.
-3. **Convert while the 24 separate builds still exist.** SP04–SP14 keep the 24
-   programs. The single program is linked only once every variant compiles
-   the same sources. After SP18, use the single program to check each default.
+3. **Historical sequencing for SP04–SP14.** The 24 programs remained until
+   their source sets converged. Current checks use the single program to
+   exercise each default.
 4. **Keep model corrections separate.** If a checked interface or a layout
    change exposes an invalid legacy call or undefined state, record it in
    `FOUND_BUGS.md` and defer that migration until a separate correctness change
@@ -162,18 +154,17 @@ implementations and consumers before using them.
 5. **A rename-and-dispatch batch keeps implementations as they are.** Merging
    implementations is not part of any batch before SP18; it is the
    conditional follow-on C (MRG01–MRG04).
-6. **Preserve external symbols,** calling conventions and executable/
-   shared-library behavior. Inspect external callers, callbacks and exported
-   COMMON symbols before moving or renaming their definitions. From SP18a
-   the preserved boundary is the documented API in MOD09's inventory,
-   not every symbol a library happened to export.
+6. **Preserve the documented MOD09 API.** Keep its `fvs*` entry points,
+   C bindings, calling conventions and executable/shared-library behavior.
+   Inspect external callers, callbacks and exported COMMON symbols before
+   moving or renaming their definitions.
 7. **Preserve the existing commentary and formatting.** Use the repository's
    free-form style, `implicit none`, two-space indentation and banner comments.
    Explain dependencies, initialization, aliases and compatibility adapters
    where those details will help future debugging. Avoid unrelated
    reformatting.
 8. **Exercise what changed.** Choose representative variants from the
-   affected source lists and cover the relevant implementations, unit systems
+   affected runtime defaults and cover the relevant implementations, unit systems
    and entry paths. Broaden parity to every affected variant in a batch that
    changes calculations, shared state layout, restart data or dispatch. Use
    the full suite for that batch if the affected scope cannot be bounded.
@@ -184,8 +175,7 @@ implementations and consumers before using them.
    miss a behavior the change could alter, including initialization, multiple
    stands, callbacks, error paths and stop/restart.
 9. **Keep the build honest.** The build may use nothing the original F77 build
-   did not; Python remains allowed for test tools only. Check source-list
-   membership (until SP18 removes the source lists) and run `git diff --check`.
+   did not; Python remains allowed for test tools only. Run `git diff --check`.
    When module dependencies change, use a build that exercises the affected
    dependencies to verify clean and incremental compilation.
 10. **Keep evidence out of the repository.** Builds and raw outputs go in
@@ -216,7 +206,8 @@ Run the original-F77 comparison at the milestones that require it and when
 a change affects a documented difference from original F77.
 
 ```sh
-python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --reference original --with-new-decks \
+  --cache-dir /private/tmp/mfvs-suite
 ```
 
 The original-F77 command returns status 1 for the documented BC and ON
@@ -267,6 +258,7 @@ reaches them.
 | MOD11 (EVTACT), MOD14 (EXBM) | 74, 13 | ENTRY groups that name a dummy their entry does not receive (MOD08). Each group stays blocked until its bug is fixed as a separate change. ON's VARVOL (bug 75) was the third; SP12a repaired it and SP12c moved the group. |
 | R clients on Windows (SP17, SP18) | 85 | The statically linked MinGW libgfortran can end an R process after formatted I/O, on the first simulation call, unless R uses the C locale. Run R API clients with `Sys.setlocale("LC_ALL", "C")`, and include it in SP18's note for outside clients. |
 | NVEL boundary | 6 (R9DIB), 52, 53 | Preserve the documented direct-test controls and limits. |
+| BC SEILTDG (SP18a) | 86 | DGF passes native 15-element output arrays. The checked callee declares 108 elements. Both calls stay on the legacy external pending a separate contract repair. |
 | MOD19 | 66 | Settle transaction failure behavior before migrating database resource state. |
 | SP19 (repaired 19 November 2026) | 22, 28, 44, 47 | Repaired before Phase 5: 44 and 47 were undefined, layout-dependent reads (44 also wrote out of bounds); 28's biocontrol handlers read an unassigned flag and stopped on a type mismatch; 22 was introduced by the free-form conversion. Their decks are now part of the BC/ON suites. |
 | SP04–SP17 (frozen) | 2 (decay code), 17, 21, 23–27, 32, 34, 43, 48 | Deterministic Canadian defects. Keep them through rename-and-dispatch; fix later as separate model changes. 24 and 25 suppress two fire reports, so those paths stay coverage gaps until fixed. |
@@ -2971,7 +2963,7 @@ several native implementations against the same configuration.
   the other platform and generator checks. Bugs 24 and 25 still suppress
   the all-fuels and metric burn-conditions reports in the Canadian suite.
 
-- [ ] **SP18 — Retire the per-variant builds and names.**
+- [x] **SP18 — Retire the per-variant builds and names.**
   Depends on SP17. Remove the remaining per-variant source lists,
   build recipes and `FVSxx` targets. Convert the test makefiles,
   `tests/check_test_results_US.sh` and the harness default
@@ -2999,7 +2991,21 @@ several native implementations against the same configuration.
   run through the same build and pass the suite against the re-pinned
   reference.
 
-- [ ] **SP18a — Retire the internal legacy external wrappers.**
+  Result, 4 December 2026. GNU Make uses one explicit `FVS.setup` and one
+  package recipe. The 24 transitional source lists and the legacy build
+  targets are retired. The deck makefiles select their variant on the FVS
+  command line, and the U.S. result script reads the resulting deck outputs.
+  The suite defaults to the SP17 program (`3ecc8af7`, NVEL `2503c0de`).
+  The SP14, SP19 and original F77 recipes remain accessible in their
+  corresponding reference modes. The old per-variant and whole-file audits
+  are available at their archived checkpoints.
+
+  All 24 defaults matched SP17 on macOS arm64 before the wrapper retirement.
+  The final Make package wrote only `FVS` and `FVS.so`, the old
+  `FVSie.setup` target was rejected, and a no-op build compiled and linked
+  nothing. The README gives the command-line and library migration paths.
+
+- [x] **SP18a — Retire the internal legacy external wrappers.**
   Depends on SP18 and MOD15. Use the
   [MOD15 call-site inventory](MODULE_INVENTORY.md#mod15-procedure-interface-closure-and-sp18a-handoff)
   for the wrappers in `dispatch/` and the old files MOD10–MOD14 kept for
@@ -3014,6 +3020,28 @@ several native implementations against the same configuration.
   with a check of that boundary.
   Acceptance: every remaining wrapper is listed with its reason; the
   documented API boundary is unchanged; all 24 defaults pass the suite.
+
+  Result, 4 December 2026. Moved 52 guarded call sites to their checked
+  modules and closed the eight CMDLINE and OPLIST cycle calls. The command
+  and restart operations now import checked I/O and serializers. FILCLOSE
+  owns file cleanup independently of FILOPN, and OPLIST and MCNVRT share
+  the same OPKEY translation tables. Removed 884 forwarding wrappers.
+  The [current wrapper inventory](MODULE_INVENTORY.md#sp18a-retained-external-wrappers)
+  records the public API adapters and all seven wrappers retained for 12
+  deferred sites, including the two BC SEILTDG calls (bug 86).
+
+  Make, CMake and the five-dimension poisoned Make build each matched
+  SP17 for all 24 defaults, including the 29 UUID-normalized restart
+  files. The GNU library checks covered the 68 pinned API symbols,
+  first-call data for every default, selection guards, guarded species
+  operations and IE tree/restart calls. The R API transcript and both
+  memory-table clients passed with each build. Focused IE, BC and ON
+  comparisons matched SP14 and SP19. Original F77 matched IE and
+  reproduced the two Canadian keyword-input failures. Platform
+  verification for this task used macOS arm64. SP16 records the earlier
+  platform qualification. A disposable interface edit verified recompilation
+  of FILCLOSE and its checked command and file dependents. The current source
+  inventory, screen-output, RNG, database and Canadian repair checks passed.
 
 ## Phase 8. State ownership in the single source set
 
@@ -3121,7 +3149,7 @@ cycle.
 - [ ] **MOD27 — Complete the module and shared-data acceptance review.**
   Depends on MOD15, MOD26, SP18 and SP18a. Reconcile both inventories, run the full
   corrected-reference suite for every default configuration and report the
-  separate original-F77 result. Exercise the supported build paths, public
+  separate SP19 and original-F77 results. Exercise the supported build paths, public
   library calls, relevant extensions, multi-stand execution and stop/restart.
   Refresh focused cases where standard decks do not reach a migrated path.
   Acceptance: checked internal interfaces, authoritative state declarations,

@@ -7,7 +7,7 @@ StandStructure :
 	rm -f FVS-BC.Stand.Structure.Out.db
 	rm -f StandStructure.out
 	rm -f StandStructure.sng
-	-../../bin/FVSbc --keywordfile=StandStructure.key
+	-../../bin/FVS --variant=bc --keywordfile=StandStructure.key
 	grep -v "\-999" StandStructure.sum      > StandStructure.tmp
 	grep -v "\-999" StandStructure.sum.save > StandStructure.tmp.save
 	-diff -w StandStructure.tmp StandStructure.tmp.save
@@ -94,7 +94,7 @@ YSM-SkyRanch :
 	@echo "Test YSM-SkyRanch (15 stands)"
 	rm -f FVS-BC.YSM-SkyRanch.Out.db
 	rm -f YSM-SkyRanch.out YSM-SkyRanch.sum
-	-../../bin/FVSbc --keywordfile=YSM-SkyRanch.key
+	-../../bin/FVS --variant=bc --keywordfile=YSM-SkyRanch.key
 	grep -v "\-999" YSM-SkyRanch.sum      > YSM-SkyRanch.tmp
 	grep -v "\-999" YSM-SkyRanch.sum.save > YSM-SkyRanch.tmp.save
 	-diff -w YSM-SkyRanch.tmp YSM-SkyRanch.tmp.save
@@ -136,52 +136,52 @@ YSM-SkyRanch :
 BCRestart :
 	@echo "Test BCRestart (straight run, then stop in 2034 and restart)"
 	rm -f BCRestart.db BCRestart_full.db BCRestart.out BCRestart_full.out BCRestart.sum BCRestart_full.sum BCRestart.stop
-	-../../bin/FVSbc --keywordfile=BCRestart.key
+	-../../bin/FVS --variant=bc --keywordfile=BCRestart.key
 	-mv BCRestart.sum BCRestart_full.sum
 	-mv BCRestart.out BCRestart_full.out
 	-mv BCRestart.db BCRestart_full.db
-	-../../bin/FVSbc --keywordfile=BCRestart.key --stoppoint=2,2034,BCRestart.stop
-	-../../bin/FVSbc --restart=BCRestart.stop
+	-../../bin/FVS --variant=bc --keywordfile=BCRestart.key --stoppoint=2,2034,BCRestart.stop
+	-../../bin/FVS --variant=bc --restart=BCRestart.stop
 	-diff -w BCRestart_full.sum BCRestart.sum
 	@echo "Test BCRestart ended"
 
 BCVolume :
 	@echo "Test BCVolume (valid VOLEQNUM, MCDEFECT)"
 	rm -f BCVolume.db BCVolume.out BCVolume.sum
-	-../../bin/FVSbc --keywordfile=BCVolume.key
+	-../../bin/FVS --variant=bc --keywordfile=BCVolume.key
 	@echo "Test BCVolume ended"
 
 BCVoleqnumInvalid :
 	@echo "Test BCVoleqnumInvalid (bug 47)"
 	rm -f BCVoleqnumInvalid.out BCVoleqnumInvalid.sum
-	-../../bin/FVSbc --keywordfile=BCVoleqnumInvalid.key
+	-../../bin/FVS --variant=bc --keywordfile=BCVoleqnumInvalid.key
 	@echo "Test BCVoleqnumInvalid ended"
 
 BCBiocontrol :
 	@echo "Test BCBiocontrol (bug 28)"
 	rm -f BCBiocontrol.db BCBiocontrol.out BCBiocontrol.sum
-	-../../bin/FVSbc --keywordfile=BCBiocontrol.key
+	-../../bin/FVS --variant=bc --keywordfile=BCBiocontrol.key
 	@echo "Test BCBiocontrol ended"
 
 BCLimit :
 	@echo "Test BCLimit (3920 and 1680 tree records; BCLIM1 stopped in 2028 and restarted)"
 	rm -f BCLimit.db BCLimitOut.db BCLimit.out BCLimit.sum BCLimitRestart.db BCLimitRestart.out BCLimitRestart.sum BCLimitRestart.stop
 	sqlite3 BCLimit.db "ATTACH 'FVS-BC.YSM-SkyRanch.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-246' UNION ALL SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-246'; UPDATE FVS_StandInit SET Stand_ID = 'BCLIM' || rowid, Stand_CN = 'BCLIM' || rowid; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE 0; INSERT INTO FVS_TreeInit SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<70) SELECT k FROM r) WHERE t.Stand_ID = 'YSM029-246' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'BCLIM1', Stand_CN = 'BCLIM1', Tree_ID = rowid, Tree_Count = Tree_Count/70.0 WHERE Stand_ID = 'YSM029-246'; INSERT INTO FVS_TreeInit SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<30) SELECT k FROM r) WHERE t.Stand_ID = 'YSM029-246' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'BCLIM2', Stand_CN = 'BCLIM2', Tree_ID = rowid - 3920, Tree_Count = Tree_Count/30.0 WHERE Stand_ID = 'YSM029-246';"
-	-../../bin/FVSbc --keywordfile=BCLimit.key
-	-../../bin/FVSbc --keywordfile=BCLimitRestart.key --stoppoint=2,2028,BCLimitRestart.stop
-	-../../bin/FVSbc --restart=BCLimitRestart.stop
+	-../../bin/FVS --variant=bc --keywordfile=BCLimit.key
+	-../../bin/FVS --variant=bc --keywordfile=BCLimitRestart.key --stoppoint=2,2028,BCLimitRestart.stop
+	-../../bin/FVS --variant=bc --restart=BCLimitRestart.stop
 	@echo "Test BCLimit ended"
 
 BCExtStubs :
 	@echo "Test BCExtStubs (SP08 + MOD14 stubs: cover, economics, fertilization, ORGANON)"
 	rm -f BCExtStubs.db BCExtStubs.out BCExtStubs.sum
-	-../../bin/FVSbc --keywordfile=BCExtStubs.key
+	-../../bin/FVS --variant=bc --keywordfile=BCExtStubs.key
 	@echo "Test BCExtStubs ended"
 
 BCStubOnly :
 	@echo "Test BCStubOnly (MOD14 stub-only extensions: MPB, DFTM, WSBW, BRUST, DFB)"
 	rm -f BCStubOnly.out BCStubOnly.sum BCStubOnly.db
-	-../../bin/FVSbc --keywordfile=BCStubOnly.key
+	-../../bin/FVS --variant=bc --keywordfile=BCStubOnly.key
 	@echo "Test BCStubOnly ended"
 
 clean:

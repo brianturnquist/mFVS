@@ -119,22 +119,17 @@ names before ENTRY names; that is not a claim that each is a documented API.
 | File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
 | Exported data and supporting libraries | Retain the current COMMON symbols, the version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. Migrate their simulator adapters with the corresponding database, fire and volume families. |
 
-`CMDLINE_MOD` owns command-line and stop/restart procedure implementations.
-`fvsGetRestartCode` / `clearrestartcode` and `fvsStopPoint` /
-`getAmStopping` keep their original ENTRY groups in the module. External
-wrappers in `cmdline.f90` preserve both entry names from each group, and
-the block data for `GLBLCNTL` stays in that file at its existing linkage.
-The FVS and growth-control callers of these groups import the module.
+`CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
+setup, restart and stop-point operations and imports the checked file and
+serializer routines. The restart-code and stop-point ENTRY groups retain
+their external Fortran adapters in `cmdline.f90`. The GLBLCNTL block data
+stays in the same file.
 
-`APISUBS_MOD` contains the seven implementations shared by the Fortran and
-C attribute/file adapters. Their Fortran wrappers retain the DEC attributes
-and the original dummy argument declarations. C bindings retain their
-names and pass-by-reference signatures. `FVS_API_LINKS_MOD` declared the
-existing external model routines used by the checked API path, and each
-declaration gave way to its module when its family moved. Since MOD13 it
-keeps only FILOPN, FILCLOSE, GENRPT, GETSTD and PUTSTD for CMDLINE_MOD,
-whose callees import CMDLINE_MOD themselves, so importing them back would
-make a module cycle.
+`APISUBS_MOD` contains the implementations shared by the Fortran and C
+attribute and file adapters. The external adapters preserve their dummy
+arguments, character handling and DEC attributes. The C bindings retain
+their names and pass-by-reference signatures. See the retained boundary
+below for the current wrapper list.
 
 ## Shared-state ownership and lifetime
 
@@ -884,7 +879,7 @@ OPCYCL's legacy external, listed as deferred.
 
 ### MOD15: procedure-interface closure and SP18a handoff
 
-The MOD03 index regenerated from the 24 current manifests contains 2,274
+The MOD03 index at the MOD15 checkpoint, regenerated from the 24 manifests contains 2,274
 selected paths and 2,091 Fortran compilation sources with 4,845 scoped units
 (3,389 subroutines, 137 functions, 1,313 modules, five BLOCK DATA units and
 one program). The 366 ENTRY declarations include the deferred groups and
@@ -901,8 +896,8 @@ adapters retain their MOD09 symbols and ABI directives.
 
 #### Internal calls through legacy wrappers
 
-This is the SP18a retirement list. Line numbers identify call statements in
-the MOD15 source. A guarded call remains on its legacy wrapper when a
+This is the historical SP18a handoff. Line numbers identify calls in the
+MOD15 source. A guarded call remains on its legacy wrapper when a
 shared caller is in variants that lack the callee's module. Import the
 checked procedure when SP14 converges the source lists and the module is
 available in each build. For a cycle, resolve module ordering before
@@ -1037,3 +1032,30 @@ wrapper's renamed import. Later batches should not read a second listed
 definition as a second implementation without checking the caller's USE.
 Since MOD08 the index resolves a renamed import used in a CALL statement
 (`call RANN_CHECKED(SEL)` in a wrapper) to the module procedure alone.
+
+### SP18a retained external wrappers
+
+The table lists the forwarding procedures that remain in the canonical
+source set after SP18a. The GNU ABI check in `check_api_boundary.py` requires
+the SP17 names for the MOD09 boundary, including the Fortran module version
+entries, the C bindings, the R adapters and the legacy stop/restart names.
+
+| File | Kept entries | Reason |
+|---|---|---|
+| `base/fvs.f90`, `base/errgro.f90` | FVS, fvsGetICCode | Simulation driver and return-code API. |
+| `base/cmdline.f90` | fvsSetCmdLine, fvsGetStoppointCodes, fvsSetStoppointCodes, fvsGetRestartCode, clearrestartcode, fvsRestart, fvsRestartLastStand, fvsGetKeywordFileName, fvsSetRtnCode, fvsGetRtnCode, fvsStopPoint, getAmStopping, fvsSetCmdLineC | Command, status and restart API, including both original ENTRY pairs. |
+| `base/apisubs.f90`, `base/apisubsc.c` | fvsTreeAttr, fvsSpeciesAttr, fvsEvmonAttr, fvsCloseFile, fvsSVSObjData, fvsFFEAttrs and fvsUnitConversion, plus their C bindings and the other `Cfvs*` adapters in `base/apisubsc.h` | Fortran, C and R attribute and file API. |
+| `base/variant_selection_mod.f90` and `base/apisubsc.c` | fvsSelectVariantC and CfvsSelectVariant | Runtime default selection for library clients. |
+| `dispatch/fvsstd_ext.f90`, `vvolume/fvsvol.f90` and the six `volume/fvs*.f90` wrappers | FVSSTD, FVSVOL, FVSBRUCEDEMARS, FVSHANNBARE, FVSOLDFST, FVSOLDGRO, FVSOLDSEC, FVSSIERRALOG | Preserve the SP17 `fvs*` symbol family for report and volume callers. |
+| `dbsqlite/dbssprt.f90` | DBSSPRT | Four ESUCKR label calls, bug 77. |
+| `dispatch/cutstk_ext.f90` | CLSSTK | Two CUTQFA lower-height arguments, bug 78. |
+| `base/rxdibs.f90` | RXDIBS | IE BFVOL log-count declaration, bug 79. |
+| `dispatch/execon_ext.f90` | ECVOL | BC VOLS's five-argument call, bug 80. |
+| `dispatch/natcrs_ext.f90` | NATCRS | FMCROWW live/dead argument, bug 82. |
+| `base/opcycl.f90` | OPCYCL | OPINCR cycle-year dummy shape, bug 83. |
+| `canada/bc/becset.f90` | SEILTDG | Two BC diameter-growth calls using native-size outputs, bug 86. |
+
+The API also includes the ordinary external implementations in
+`base/apisubs.f90`, the file/memory-table entries in
+`dbsqlite/dbstables.f90` and the version routines in `base/version.f90`.
+EXBM and EVTACT remain original external ENTRY groups for bugs 13 and 74.

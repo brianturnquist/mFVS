@@ -14,6 +14,9 @@ module CRATET_MOD
 contains
 
   subroutine CRATET
+    use SMHTRG_MOD, only: SMHTRG
+    use HTONT_MOD, only: HTONT
+    use AVHT40_MOD, only: AVHT40
     use PCTILE_MOD, only: PCTILE
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE

@@ -3,7 +3,7 @@ all : ect01 ect02 ECRegen
 
 ect01 : 
 	@echo Test ect01, basic functionality 
-	../../bin/FVSec --keywordfile=ect01.key
+	../../bin/FVS --variant=ec --keywordfile=ect01.key
 	grep -v "\-999" ect01.sum      > ect01.tmp
 	grep -v "\-999" ect01.sum.save > ect01.tmp.save
 	-diff -w ect01.tmp ect01.tmp.save
@@ -12,8 +12,8 @@ ect01 :
 	
 ect02 : 
 	@echo Test ect02, stop/restart, output should match ect01
-	../../bin/FVSec --keywordfile=ect01.key --stoppoint=2,2040,ect.stop
-	../../bin/FVSec --restart=ect.stop
+	../../bin/FVS --variant=ec --keywordfile=ect01.key --stoppoint=2,2040,ect.stop
+	../../bin/FVS --variant=ec --restart=ect.stop
 	grep -v "\-999" ect01.sum      > ect01.tmp
 	grep -v "\-999" ect01.sum.save > ect01.tmp.save
 	-diff -w ect01.tmp ect01.tmp.save
@@ -23,7 +23,7 @@ ect02 :
 ECRegen :
 	@echo "Test ECRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
 	rm -f ECRegen.out ECRegen.sum
-	-../../bin/FVSec --keywordfile=ECRegen.key
+	-../../bin/FVS --variant=ec --keywordfile=ECRegen.key
 	@echo "Test ECRegen ended"
 
 clean : 

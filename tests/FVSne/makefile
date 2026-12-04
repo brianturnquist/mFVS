@@ -3,7 +3,7 @@ all : net01 net02 NERegen
 
 net01 : 
 	@echo Test net01, basic functionality 
-	../../bin/FVSne --keywordfile=net01.key 
+	../../bin/FVS --variant=ne --keywordfile=net01.key
 	grep -v "\-999" net01.sum      > net01.tmp
 	grep -v "\-999" net01.sum.save > net01.tmp.save
 	-diff -w net01.tmp net01.tmp.save
@@ -12,8 +12,8 @@ net01 :
 	
 net02 : 
 	@echo Test net02, stop/restart, output should match net01
-	../../bin/FVSne --keywordfile=net01.key --stoppoint=2,2040,net.stop
-	../../bin/FVSne --restart=net.stop
+	../../bin/FVS --variant=ne --keywordfile=net01.key --stoppoint=2,2040,net.stop
+	../../bin/FVS --variant=ne --restart=net.stop
 	grep -v "\-999" net01.sum      > net01.tmp
 	grep -v "\-999" net01.sum.save > net01.tmp.save
 	-diff -w net01.tmp net01.tmp.save
@@ -23,7 +23,7 @@ net02 :
 NERegen :
 	@echo "Test NERegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
 	rm -f NERegen.out NERegen.sum
-	-../../bin/FVSne --keywordfile=NERegen.key
+	-../../bin/FVS --variant=ne --keywordfile=NERegen.key
 	@echo "Test NERegen ended"
 
 clean : 

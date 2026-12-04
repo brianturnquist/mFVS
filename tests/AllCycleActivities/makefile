@@ -3,7 +3,7 @@ all : acb01 acb02
 
 acb01 : 
 	@echo Test acb01, many all-cycle activities over 20 cycles
-	../../bin/FVSca --keywordfile=allcycle_budget.key
+	../../bin/FVS --variant=ca --keywordfile=allcycle_budget.key
 	grep -v "\-999" allcycle_budget.sum      > allcycle_budget.tmp
 	grep -v "\-999" allcycle_budget.sum.save > allcycle_budget.tmp.save
 	-diff -w allcycle_budget.tmp allcycle_budget.tmp.save
@@ -15,8 +15,8 @@ acb01 :
 	
 acb02 : 
 	@echo Test acb02, many all-cycle activities, stop/restart
-	../../bin/FVSca --keywordfile=allcycle_budget.key --stoppoint=2,2090,acb.stop
-	../../bin/FVSca --restart=acb.stop
+	../../bin/FVS --variant=ca --keywordfile=allcycle_budget.key --stoppoint=2,2090,acb.stop
+	../../bin/FVS --variant=ca --restart=acb.stop
 	grep -v "\-999" allcycle_budget.sum      > allcycle_budget.tmp
 	grep -v "\-999" allcycle_budget.sum.save > allcycle_budget.tmp.save
 	-diff -w allcycle_budget.tmp allcycle_budget.tmp.save

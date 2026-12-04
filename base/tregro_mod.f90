@@ -13,7 +13,8 @@ module TREGRO_MOD
 contains
 
   subroutine TREGRO
-    use CMDLINE_MOD, only: fvsGetRestartCode, getAmStopping, fvsGetRtnCode
+    use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode
+    use FVS_CONTROL_MOD, only: getAmStopping
     use DBCHK_MOD, only: DBCHK
     use GRINCR_MOD, only: GRINCR
     use GRADD_MOD, only: GRADD

@@ -194,7 +194,9 @@ def check_binaries(build: Path, reference: Path, rows: dict[str, dict[str, str]]
                     raise RuntimeError(f"{code}, {path}: {result.stderr}")
                 return json.loads(result.stdout)
 
-            original = probe(reference / f"FVS{code.lower()}{suffix}", "native")
+            reference_library = reference / f"FVS{suffix}"
+            original = (probe(reference_library, "combined") if reference_library.is_file()
+                        else probe(reference / f"FVS{code.lower()}{suffix}", "native"))
             selected = probe(build / f"FVS{suffix}", "combined")
             assert selected == original, code
         print(f"PASS {len(rows)}/24 first-call library images and selection guards")

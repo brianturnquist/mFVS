@@ -16,7 +16,8 @@ contains
        & LBWEGO,LCVATV)
     use PCTILE_MOD, only: PCTILE
     use RDPSRT_MOD, only: RDPSRT
-    use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode, fvsStopPoint
+    use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode
+    use FVS_CONTROL_MOD, only: fvsStopPoint
     use VARCFG_MOD, only: CFG_MAXSP
     use BRATIO_MOD, only: BRATIO
     use CROWN_MOD, only: CROWN

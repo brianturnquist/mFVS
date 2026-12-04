@@ -3,7 +3,7 @@ all : cst01 cst02 CSExtStubs CSRegen
 
 cst01 : 
 	@echo Test cst01, basic functionality 
-	../../bin/FVScs --keywordfile=cst01.key
+	../../bin/FVS --variant=cs --keywordfile=cst01.key
 	grep -v "\-999" cst01.sum      > cst01.tmp
 	grep -v "\-999" cst01.sum.save > cst01.tmp.save
 	-diff -w cst01.tmp cst01.tmp.save
@@ -12,8 +12,8 @@ cst01 :
 
 cst02 :
 	@echo Test cst02, stop/restart, output should match cst01
-	../../bin/FVScs --keywordfile=cst01.key --stoppoint=2,2040,cst.stop
-	../../bin/FVScs --restart=cst.stop
+	../../bin/FVS --variant=cs --keywordfile=cst01.key --stoppoint=2,2040,cst.stop
+	../../bin/FVS --variant=cs --restart=cst.stop
 	grep -v "\-999" cst01.sum      > cst01.tmp
 	grep -v "\-999" cst01.sum.save > cst01.tmp.save
 	-diff -w cst01.tmp cst01.tmp.save
@@ -23,13 +23,13 @@ cst02 :
 CSExtStubs :
 	@echo "Test CSExtStubs (SP08 + MOD14 stubs: climate, cover, mistletoe, root disease, ORGANON)"
 	rm -f CSExtStubs.db CSExtStubs.out CSExtStubs.sum
-	-../../bin/FVScs --keywordfile=CSExtStubs.key
+	-../../bin/FVS --variant=cs --keywordfile=CSExtStubs.key
 	@echo "Test CSExtStubs ended"
 
 CSRegen :
 	@echo "Test CSRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
 	rm -f CSRegen.out CSRegen.sum
-	-../../bin/FVScs --keywordfile=CSRegen.key
+	-../../bin/FVS --variant=cs --keywordfile=CSRegen.key
 	@echo "Test CSRegen ended"
 
 clean : 

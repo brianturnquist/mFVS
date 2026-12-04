@@ -3,7 +3,7 @@ all : crt01 crt02 CalibStats climdb CR_FFE_Reg_db
 
 crt01 : 
 	@echo Test crt01, basic functionality 
-	../../bin/FVScr --keywordfile=crt01.key
+	../../bin/FVS --variant=cr --keywordfile=crt01.key
 	grep -v "\-999" crt01.sum      > crt01.tmp
 	grep -v "\-999" crt01.sum.save > crt01.tmp.save
 	-diff -w crt01.tmp crt01.tmp.save
@@ -12,8 +12,8 @@ crt01 :
 
 crt02 : 
 	@echo Test crt02, stop/restart, output should match crt01
-	../../bin/FVScr --keywordfile=crt01.key --stoppoint=2,2040,crt.stop
-	../../bin/FVScr --restart=crt.stop
+	../../bin/FVS --variant=cr --keywordfile=crt01.key --stoppoint=2,2040,crt.stop
+	../../bin/FVS --variant=cr --restart=crt.stop
 	grep -v "\-999" crt01.sum      > crt01.tmp
 	grep -v "\-999" crt01.sum.save > crt01.tmp.save
 	-diff -w crt01.tmp crt01.tmp.save
@@ -23,7 +23,7 @@ crt02 :
 CalibStats :
 	@echo Test FVS_CalibStats read and write
 	rm -f CalibStats.db
-	../../bin/FVScr --keywordfile=CalibStats.key 
+	../../bin/FVS --variant=cr --keywordfile=CalibStats.key
 	@echo FVS_CalibStats/ > CalibStats_dump.txt
 	-sqlite3 CalibStats.db ".header on" "select StandID,TreeSize,SpeciesFVS,NumTrees,round(ScaleFactor,3),round(StdErrRatio,2) from FVS_CalibStats" >> CalibStats_dump.txt
 	@echo FVS_Stats_Species/ >> CalibStats_dump.txt
@@ -36,7 +36,7 @@ CalibStats :
 climdb : 
 	@echo climate database read and write
 	rm -f ClimOut.db
-	../../bin/FVScr --keywordfile=Clim.key  
+	../../bin/FVS --variant=cr --keywordfile=Clim.key
 	-sqlite3 ClimOut.db "Select SpeciesFVS,Count(SpeciesFVS) from FVS_Climate group by SpeciesFVS;" > ClimOut.db.txt 
 	-diff -w ClimOut.db.txt ClimOut.db.txt.save
 	@echo Test climdb ended
@@ -44,7 +44,7 @@ climdb :
 CR_FFE_Reg_db : 
 	@echo FFE Regen Output database write
 	rm -f CR_FFE_Reg_db_Out.db
-	../../bin/FVScr --keywordfile=CR_FFE_Reg_db.key  
+	../../bin/FVS --variant=cr --keywordfile=CR_FFE_Reg_db.key
 	-echo Record counts in tables...  > CR_FFE_Reg_db_Out.txt
 	@echo FVS_ATRTList/ >> CR_FFE_Reg_db_Out.txt
 	@sqlite3 CR_FFE_Reg_db_Out.db "Select Count(*) from FVS_ATRTList ;" >> CR_FFE_Reg_db_Out.txt

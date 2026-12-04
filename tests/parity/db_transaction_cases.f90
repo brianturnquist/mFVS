@@ -15,6 +15,10 @@
 ! usage: check <case> <base|unrepaired|current>; the database is out.db.
 
 program DB_TRANSACTION_CASES
+  use DBSREFERENCE_MOD, only: DBSREFERENCE
+  use DBSFMCANPR_MOD, only: DBSFMCANPR
+  use NATIVE_EXTENTS_MOD, only: MAXSP_IE, NSPSPE_IE, MXFRCDS_IE
+  use VARCFG_MOD, only: SET_VARIANT_CONFIG
   implicit none
   include 'PRGPRM.f90'
   include 'DBSCOM.f90'
@@ -33,10 +37,11 @@ program DB_TRANSACTION_CASES
 
   call get_command_argument(1,CASENAME)
   call get_command_argument(2,ROUTINE)
+  call SET_VARIANT_CONFIG('IE',.false.,MAXSP_IE,MAXTRE,MAXPLT,NSPSPE_IE,MXFRCDS_IE)
 
   !     Species data with distinct values in every column. Species 5 is
   !     blank, which DBSREFERENCE skips.
-  do I = 1,MAXSP
+  do I = 1,MAXSP_IE
      write (JSP(I),'(A,I2.2)') 'S',I
      write (PLNJSP(I),'(A,I2.2)') 'PLN',I
      write (FIAJSP(I),'(I3.3)') 100+I

@@ -16,13 +16,3 @@ subroutine FVSOLDGRO(ISPC,VN,D,H,BBFV)
   call FVSOLDGRO_CHECKED(ISPC,VN,D,H,BBFV)
   return
 end subroutine FVSOLDGRO
-function PROF1(R,D,H)
-  use FVSOLDGRO_MOD, only: PROF1_CHECKED => PROF1
-  implicit none
-  real :: R
-  real :: D
-  real :: H
-  real :: PROF1
-  PROF1 = PROF1_CHECKED(R,D,H)
-  return
-end function PROF1

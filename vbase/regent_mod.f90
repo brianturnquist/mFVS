@@ -14,6 +14,10 @@ module REGENT_MOD
 contains
 
   subroutine REGENT(LESTB,ITRNIN)
+    use SMHGDG_MOD, only: SMHGDG
+    use BECSET_MOD, only: SEISTHG
+    use HTGR5_MOD, only: HTGR5
+    use SITERANGE_MOD, only: SITERANGE
     use VARCFG_MOD, only: CFG_MAXSP
     implicit none
 

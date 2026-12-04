@@ -6,7 +6,7 @@ all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
 iet01 :
 	@echo Test iet01, basic functionality
 	rm -f iet01_Out.db
-	-../../bin/FVSie --keywordfile=iet01.key
+	-../../bin/FVS --variant=ie --keywordfile=iet01.key
 	-grep -v "\-999" iet01.sum      > iet01.tmp
 	-grep -v "\-999" iet01.sum.save > iet01.tmp.save
 	-diff -w iet01.tmp iet01.tmp.save
@@ -18,8 +18,8 @@ iet01 :
 iet02 :
 	@echo Test iet02, test use of stop/restart, same as iet01.
 	rm -f iet01_Out.db
-	-../../bin/FVSie --keywordfile=iet01.key --stoppoint=2,2040,iet02.stop
-	-../../bin/FVSie --restart=iet02.stop
+	-../../bin/FVS --variant=ie --keywordfile=iet01.key --stoppoint=2,2040,iet02.stop
+	-../../bin/FVS --variant=ie --restart=iet02.stop
 	grep -v "\-999" iet01.sum      > iet01.tmp
 	grep -v "\-999" iet01.sum.save > iet01.tmp.save
 	-diff -w iet01.tmp iet01.tmp.save
@@ -30,8 +30,8 @@ iet02 :
 
 iet03 :
 	@echo Test iet03, simple test of ffe with stop/restart
-	-../../bin/FVSie --keywordfile=iet03.key --stoppoint=1,2003,iet03.stop
-	-../../bin/FVSie --restart=iet03.stop
+	-../../bin/FVS --variant=ie --keywordfile=iet03.key --stoppoint=1,2003,iet03.stop
+	-../../bin/FVS --variant=ie --restart=iet03.stop
 	grep -v "\-999" iet03.sum      > iet03.tmp
 	grep -v "\-999" iet03.sum.save > iet03.tmp.save
 	-diff -w iet03.tmp iet03.tmp.save
@@ -41,21 +41,21 @@ iet03 :
 iedb :
 	@echo Test ie database read and write
 	rm -f FVSieOut.db
-	-../../bin/FVSie --keywordfile=ie.key
+	-../../bin/FVS --variant=ie --keywordfile=ie.key
 	-sqlite3 FVSieOut.db < FVSieOut.sql > ie_db_dump.txt
 	-diff -w ie_db_dump.txt ie_db_dump.txt.save
 	@echo Test ie database ended
 
 compress :
 	@echo Test ie compress
-	-../../bin/FVSie --keywordfile=compress.key
+	-../../bin/FVS --variant=ie --keywordfile=compress.key
 	-diff -w compress.out compress.out.save
 	@echo Test ie compress ended
 
 calibStats :
 	@echo Test FVS_CalibStats read and write
 	rm -f calibStats.db
-	-../../bin/FVSie --keywordfile=calibStats.key
+	-../../bin/FVS --variant=ie --keywordfile=calibStats.key
 	-sqlite3 calibStats.db ".header on" "select StandID,TreeSize,SpeciesFVSnum,\
         SpeciesFVS,NumTrees,round(ScaleFactor,3),round(StdErrRatio,2) \
         from FVS_CalibStats" > calibStats_dump.txt
@@ -65,7 +65,7 @@ calibStats :
 DBReportTest :
 	@echo Test Database Extension output read and write
 	rm -f DBReportTest.db
-	-../../bin/FVSie --keywordfile=DBReportTest.key
+	-../../bin/FVS --variant=ie --keywordfile=DBReportTest.key
 	@echo Testing database returns... 
 	-sqlite3 DBReportTest.db < DBReportTest.sql > DBReportTest_dump.txt
 	-diff -w DBReportTest_dump.txt DBReportTest_dump.txt.save
@@ -74,7 +74,7 @@ DBReportTest :
 econdb :
 	@echo Test econ database read and write
 	rm -f EconDB_Out.db
-	-../../bin/FVSie --keywordfile=EconDB.key
+	-../../bin/FVS --variant=ie --keywordfile=EconDB.key
 	-sqlite3 EconDB_Out.db "select Year,SpeciesPLANTS,Total_Value \
    from FVS_EconHarvestValue;" > EconDB_Out.dump
 	-sqlite3 EconDB_Out.db "select round(PNV,1),Mrch_BoardFoot_Volume \
@@ -85,7 +85,7 @@ econdb :
 firedb :
 	@echo Test fire database read and write
 	rm -f FVSieFireOutput.db
-	-../../bin/FVSie --keywordfile=fireTest.key
+	-../../bin/FVS --variant=ie --keywordfile=fireTest.key
 	-sqlite3 FVSieFireOutput.db < Fire_db_Out.sql > fireTest_db_dump.txt
 	-diff -w fireTest_db_dump.txt fireTest_db_dump.txt.save
 	@echo Test fire database ended
@@ -93,7 +93,7 @@ firedb :
 climdb :
 	@echo Test climate database read and write
 	rm -f ClimOut.db
-	-../../bin/FVSie --keywordfile=Clim.key
+	-../../bin/FVS --variant=ie --keywordfile=Clim.key
 	-sqlite3 ClimOut.db "Select SpeciesFVS,Count(SpeciesFVS) \
    from FVS_Climate group by SpeciesFVS;" > Clim.db.txt
 	-diff -w Clim.db.txt Clim.db.txt.save
@@ -101,7 +101,7 @@ climdb :
 
 climate :
 	@echo Test Climate-FVS
-	-../../bin/FVSie --keywordfile=climate.key
+	-../../bin/FVS --variant=ie --keywordfile=climate.key
 	-grep -v "\-999" climate.sum      > climate.tmp
 	-grep -v "\-999" climate.sum.save > climate.tmp.save
 	-diff -w climate.tmp climate.tmp.save
@@ -110,8 +110,8 @@ climate :
 
 climatePutGet :
 	@echo Test Climate-FVS with PutGet
-	-../../bin/FVSie --keywordfile=climate.key --stoppoint=1,2040,climate.stop
-	-../../bin/FVSie --restart=climate.stop
+	-../../bin/FVS --variant=ie --keywordfile=climate.key --stoppoint=1,2040,climate.stop
+	-../../bin/FVS --variant=ie --restart=climate.stop
 	-grep -v "\-999" climate.sum      > climate.tmp
 	-grep -v "\-999" climate.sum.save > climate.tmp.save
 	-diff -w climate.tmp climate.tmp.save
@@ -120,7 +120,7 @@ climatePutGet :
 
 maxActs :
 	@echo Test having many compute statements
-	-../../bin/FVSie --keywordfile=maxActs.key
+	-../../bin/FVS --variant=ie --keywordfile=maxActs.key
 	@echo This grep command should not find the string
 	-grep "OPTION/ACTIVITY STORAGE AREA IS FULL" maxActs.out
 	rm -f maxActs.out
@@ -128,7 +128,7 @@ maxActs :
 
 ccadj :
 	@echo Test THINcc with a CCADJ keyword
-	-../../bin/FVSie --keywordfile=ccadj.key
+	-../../bin/FVS --variant=ie --keywordfile=ccadj.key
 	-grep -v "\-999" ccadj.sum      > ccadj.tmp
 	-grep -v "\-999" ccadj.sum.save > ccadj.tmp.save
 	-diff -w ccadj.tmp ccadj.tmp.save
@@ -137,7 +137,7 @@ ccadj :
 
 nested :
 	@echo Test Nested Addfile keyword
-	-../../bin/FVSie --keywordfile=NestedAddFile.key
+	-../../bin/FVS --variant=ie --keywordfile=NestedAddFile.key
 	-grep -v "\-999" NestedAddFile.sum      > NestedAddFile.tmp
 	-grep -v "\-999" NestedAddFile.sum.save > NestedAddFile.tmp.save
 	-diff -w NestedAddFile.tmp NestedAddFile.tmp.save
@@ -149,27 +149,27 @@ IELimit :
 	@echo "Test IELimit (2945 and 1235 tree records; IELIM1 stopped in 2034 and restarted)"
 	rm -f IELimit.db IELimitOut.db IELimit.out IELimit.sum IELimitRestart.db IELimitRestart.out IELimitRestart.sum IELimitRestart.stop
 	sqlite3 IELimit.db "ATTACH 'FVS_Data.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = '01160805050028' UNION ALL SELECT * FROM s.FVS_StandInit WHERE Stand_ID = '01160805050028'; UPDATE FVS_StandInit SET Stand_ID = 'IELIM' || rowid, Stand_CN = 'IELIM' || rowid; CREATE TABLE FVS_TreeInit AS SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<31) SELECT k FROM r) WHERE t.Stand_ID = '01160805050028' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'IELIM1', Stand_CN = 'IELIM1', Tree_ID = rowid, Tree_Count = Tree_Count/31.0; INSERT INTO FVS_TreeInit SELECT t.* FROM s.FVS_TreeInit t, (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<13) SELECT k FROM r) WHERE t.Stand_ID = '01160805050028' ORDER BY k, t.Tree_ID; UPDATE FVS_TreeInit SET Stand_ID = 'IELIM2', Stand_CN = 'IELIM2', Tree_ID = rowid - 2945, Tree_Count = Tree_Count/13.0 WHERE Stand_ID = '01160805050028';"
-	-../../bin/FVSie --keywordfile=IELimit.key
-	-../../bin/FVSie --keywordfile=IELimitRestart.key --stoppoint=2,2034,IELimitRestart.stop
-	-../../bin/FVSie --restart=IELimitRestart.stop
+	-../../bin/FVS --variant=ie --keywordfile=IELimit.key
+	-../../bin/FVS --variant=ie --keywordfile=IELimitRestart.key --stoppoint=2,2034,IELimitRestart.stop
+	-../../bin/FVS --variant=ie --restart=IELimitRestart.stop
 	@echo "Test IELimit ended"
 
 IEDiag :
 	@echo Test IEDiag, keyword, expression and database diagnostics
 	rm -f IEDiag.db IEDiag.out IEDiag.trl IEDiag_RegenRpt.txt fort.15 fort.16
-	-../../bin/FVSie --keywordfile=IEDiag.key
+	-../../bin/FVS --variant=ie --keywordfile=IEDiag.key
 	@echo Test IEDiag ended
 
 IEStubOnly :
 	@echo "Test IEStubOnly (MOD14 stub-only extensions: MPB, DFTM, WSBW, BRUST, DFB)"
 	rm -f IEStubOnly.out IEStubOnly.sum
-	-../../bin/FVSie --keywordfile=IEStubOnly.key
+	-../../bin/FVS --variant=ie --keywordfile=IEStubOnly.key
 	@echo "Test IEStubOnly ended"
 
 IECoreOptions :
 	@echo "Test IECoreOptions (MOD13 core options: DEBUG, SVS, CHEAPO, labels, THINQFA)"
 	rm -f IECoreOptions.out IECoreOptions.sum fort.13
-	-../../bin/FVSie --keywordfile=IECoreOptions.key
+	-../../bin/FVS --variant=ie --keywordfile=IECoreOptions.key
 	@echo "Test IECoreOptions ended"
 
 clean : 

@@ -20,7 +20,7 @@
 #ifdef CMPgcc
 subroutine fvsSetCmdLineC(theCmdLine,lenCL,IRTNCD) &
      & bind(c, name = "fvsSetCmdLineC")
-  use CMDLINE_MOD, only: fvsSetCmdLine
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
   use iso_c_binding
   implicit none
 
@@ -44,7 +44,7 @@ end subroutine fvsSetCmdLineC
 #endif
 
 subroutine fvsSetCmdLine(theCmdLine,lenCL,IRTNCD)
-  use CMDLINE_MOD, only: fvsSetCmdLine_CHECKED => fvsSetCmdLine
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine_CHECKED => fvsSetCmdLine
   implicit none
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE :: FVSSETCMDLINE
@@ -114,7 +114,7 @@ subroutine clearrestartcode()
 end subroutine clearrestartcode
 
 subroutine fvsRestart (restrtcd)
-  use CMDLINE_MOD, only: fvsRestart_CHECKED => fvsRestart
+  use FVS_CONTROL_MOD, only: fvsRestart_CHECKED => fvsRestart
   implicit none
 
   ! Variables
@@ -124,7 +124,7 @@ subroutine fvsRestart (restrtcd)
 end subroutine fvsRestart
 
 subroutine fvsRestartLastStand(restrtcd)
-  use CMDLINE_MOD, only: fvsRestartLastStand_CHECKED => fvsRestartLastStand
+  use FVS_CONTROL_MOD, only: fvsRestartLastStand_CHECKED => fvsRestartLastStand
   implicit none
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE :: FVSRESTARTLASTSTAND
@@ -181,7 +181,7 @@ subroutine fvsGetRtnCode (rtnCode)
 end subroutine fvsGetRtnCode
 
 subroutine fvsStopPoint (LOCODE,ISTOPDONE)
-  use CMDLINE_MOD, only: fvsStopPoint_CHECKED => fvsStopPoint
+  use FVS_CONTROL_MOD, only: fvsStopPoint_CHECKED => fvsStopPoint
   implicit none
 
   ! Variables
@@ -191,7 +191,7 @@ subroutine fvsStopPoint (LOCODE,ISTOPDONE)
 end subroutine fvsStopPoint
 
 subroutine getAmStopping(ISTOPDONE)
-  use CMDLINE_MOD, only: getAmStopping_CHECKED => getAmStopping
+  use FVS_CONTROL_MOD, only: getAmStopping_CHECKED => getAmStopping
   implicit none
 
   ! Variables

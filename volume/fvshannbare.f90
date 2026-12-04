@@ -18,15 +18,3 @@ subroutine FVSHANNBARE(VN,VM,VMAX,ISPC,D,H,CTKFLG)
   call FVSHANNBARE_CHECKED(VN,VM,VMAX,ISPC,D,H,CTKFLG)
   return
 end subroutine FVSHANNBARE
-subroutine HANNBAREBF(BBFV,ISPC,D,H,VMAX,BTKFLG)
-  use FVSHANNBARE_MOD, only: HANNBAREBF_CHECKED => HANNBAREBF
-  implicit none
-  real :: BBFV
-  integer :: ISPC
-  real :: D
-  real :: H
-  real :: VMAX
-  logical :: BTKFLG
-  call HANNBAREBF_CHECKED(BBFV,ISPC,D,H,VMAX,BTKFLG)
-  return
-end subroutine HANNBAREBF

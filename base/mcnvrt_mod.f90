@@ -13,6 +13,7 @@ module MCNVRT_MOD
 contains
 
   subroutine MCNVRT(IKEY,JD,P,X)
+    use OPKEY_MOD, only: OPKEY
     implicit none
 
     !     PURPOSE: RETURNS A VECTOR 'X(NP)' OF CONVERSION FACTORS TO BE USED
@@ -38,14 +39,6 @@ contains
     integer :: I,IARY,LOC
     real    :: P(*)
     real    :: X(N_METRIC_PRMS)
-
-    ! OPLIST calls MCNVRT. Check its OPKEY entry through the external
-    ! wrapper so that the two modules do not depend on each other.
-    interface
-      subroutine OPKEY(IKEY)
-        integer :: IKEY
-      end subroutine OPKEY
-    end interface
 
     KEY = IKEY
 

@@ -1,16 +1,12 @@
-"""Check a change against original F77 or the fixed corrected reference.
+"""Compare the single FVS program with pinned historical builds.
 
-For every requested variant this builds the original F77 reference (with the
-documented R04 square rewrites and BC/ON link accommodations) and the
-working tree, runs that variant's whole `tests/FVSxx` makefile in each, and
-requires every generated file to match, restart (`.stop`) files included.
-With --reference corrected, compare against the pinned corrected sources
-(with the frozen bug 73 source correction) and the immediate pre-change
-commit instead, without original-defect masks.
+The corrected reference is the verified SP17 program. Use --reference sp14
+for the last per-variant builds, sp19 for the pre-module corrected reference
+with the frozen bug 73 patch, or original for F77 with the documented build
+accommodations and comparison rules. The suite compares all generated files,
+including restart files, and records every model invocation's exit code.
 
-Results are cached by the content of each variant's build and test inputs, so
-the reference is built once, and a variant the change does not touch is not
-rebuilt. Nothing is written inside the repository.
+Builds and cached results stay in the specified temporary directory.
 """
 
 from __future__ import annotations
@@ -33,13 +29,12 @@ sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 
 from compare_outputs import UUID, compare_directories
 import poison_storage
-from prepare_builds import (COMMON_SOURCE_LIST, CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
-                            REFERENCE, REFERENCE_NVEL, ROOT, archive,
+from prepare_builds import (CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
+                            REFERENCE, REFERENCE_NVEL, ROOT, SP14_REFERENCE, SP19_REFERENCE, archive,
                             copy_working_tree, git, reference_accommodations,
-                            selected_inputs, sha256, source_entries)
+                            selected_inputs, sha256)
 from run_fvs import STATUS_PREFIX, crashed
 
-SOURCE_SUFFIXES = (".f90", ".f", ".f77", ".for", ".inc", ".c", ".cpp", ".h")
 STATUS_LINE = re.compile(r"^(make.*Error \d+|STOP\b.*|Test .* ended)")
 PROCESS_STATUS = re.compile(re.escape(STATUS_PREFIX) + r"(-?\d+)")
 # Earlier stores have no per-invocation status and must be rebuilt.
@@ -63,41 +58,7 @@ def make_command(*arguments: str) -> list[str]:
 
 
 def variants_in(root: Path) -> list[str]:
-    return sorted(path.name[3:5] for path in (root / "bin").glob("FVS??_sourceList.txt"))
-
-
-def static_check(baseline: str) -> list[str]:
-    """Catch source-list mistakes before any compiler runs."""
-    problems = []
-    listed = set()
-    common_sources = (ROOT / "bin" / COMMON_SOURCE_LIST).is_file()
-    for variant in variants_in(ROOT):
-        manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
-        if common_sources:
-            native = manifest.read_text().split()
-            if len(native) != 1 or Path(native[0]).name != "PRGPRM.f90":
-                problems.append(f"{manifest.name}: expected only its native PRGPRM.f90")
-        names = source_entries(manifest)
-        for name in names:
-            path = (manifest.parent / name).resolve()
-            listed.add(path)
-            if not path.is_file():
-                problems.append(f"{manifest.name}: missing file {name}")
-        basenames = [Path(name).name for name in names]
-        for name in sorted({n for n in basenames if basenames.count(n) > 1}):
-            problems.append(f"{manifest.name}: two files named {name}")
-    for name in (ROOT / "bin/fortran_includes.txt").read_text().split():
-        if not (ROOT / name).is_file():
-            problems.append(f"fortran_includes.txt: missing file {name}")
-    added = git(ROOT, "diff", "--name-only", "--diff-filter=A", baseline).splitlines()
-    added += git(ROOT, "ls-files", "--others", "--exclude-standard").splitlines()
-    for name in sorted(set(added)):
-        path = (ROOT / name).resolve()
-        # bin/ holds build tooling (bin/fvsbuild.c), not model source.
-        if (name.lower().endswith(SOURCE_SUFFIXES) and not name.startswith(("tests/", "bin/"))
-                and path.is_file() and path not in listed):
-            problems.append(f"new source file is in no source list: {name}")
-    return problems
+    return sorted(path.parent.name[3:5] for path in (root / "tests").glob("FVS??/makefile"))
 
 
 def snapshot(state: str, revision: str | None, target: Path) -> None:
@@ -111,13 +72,13 @@ def snapshot(state: str, revision: str | None, target: Path) -> None:
     nvel = git(ROOT, "ls-tree", revision, "volume/NVEL").split()[2]
     if state == "original" and nvel != REFERENCE_NVEL:
         raise RuntimeError("Original NVEL identity differs from the recorded reference")
-    if state == "corrected" and nvel != CORRECTED_REFERENCE_NVEL:
+    if state in ("corrected", "sp19") and nvel != CORRECTED_REFERENCE_NVEL:
         raise RuntimeError("Corrected NVEL identity differs from the recorded reference")
     archive(ROOT, revision, target, target.with_suffix(".tar"))
     archive(ROOT / "volume/NVEL", nvel, target / "volume/NVEL", target.with_suffix(".nvel.tar"))
     if state == "original":
         reference_accommodations(target)
-    elif state == "corrected":
+    elif state == "sp19":
         # Apply the science correction to the pre-module implementation, so
         # SP14 is compared against an independent model with the same fix.
         patch = Path(__file__).with_name("corrected-bug73.patch")
@@ -147,15 +108,22 @@ def inventory(directory: Path) -> dict[str, str]:
             for path in sorted(directory.rglob("*")) if path.is_file()}
 
 
-DEFAULT_PROGRAM = "FVS{variant}"
+DEFAULT_PROGRAM = "FVS --variant={variant}"
+LEGACY_PROGRAM = "FVS{variant}"
+REFERENCES = {"corrected": CORRECTED_REFERENCE, "original": REFERENCE,
+              "sp14": SP14_REFERENCE, "sp19": SP19_REFERENCE}
+
+
+def snapshot_program(tree: Path) -> str:
+    """Archival per-variant snapshots have no canonical FVS source list."""
+    return DEFAULT_PROGRAM if (tree / "bin/FVS_sourceList.txt").is_file() else LEGACY_PROGRAM
 
 
 def program_target(template: str, variant: str) -> tuple[str, str]:
     """The command a variant's decks run, and the make target that builds it.
 
-    The default runs each variant's own program. The working tree can use
-    "FVS --variant={variant}" while the pinned SP14 and older references
-    continue to run their per-variant programs.
+    The pinned SP14 and older references use distinct Make targets. The
+    combined build's variant switch is an argument to its one target.
     """
     command = template.format(variant=variant)
     target = command.split()[0]
@@ -168,7 +136,7 @@ def run_key(tree: Path, variant: str, toolchain: str,
             mode: dict | None = None) -> tuple[str, dict[str, str]]:
     """Identify a run by everything that can change its outputs."""
     tests = inventory(tree / "tests" / f"FVS{variant}")
-    target = program_target((mode or {}).get("program") or DEFAULT_PROGRAM, variant)[1]
+    target = program_target((mode or {}).get("program") or snapshot_program(tree), variant)[1]
     identity = {"result_version": RUN_RESULT_VERSION, "toolchain": toolchain,
                 "build": selected_inputs(tree, target[3:5]), "tests": tests}
     if mode:
@@ -190,10 +158,12 @@ def run_decks(directory: Path, variant: str, command: str, program: Path,
     # Preserve each recipe's Make prefixes and deck arguments. A chosen
     # program can insert configuration arguments before the deck arguments.
     option_suffix = command[len(command.split()[0]):]
-    recipe = rf"(?m)^(\t[-@+ \t]*)\.\./\.\./bin/FVS{variant}(?=\s|$)"
+    # Deck recipes may come from either side of SP18. Replace the entire
+    # selection so copying current decks to a legacy snapshot works too.
+    recipe = rf"(?m)^(\t[-@+ \t]*)\.\./\.\./bin/FVS(?:{variant}|[ \t]+--variant={variant})(?=\s|$)"
     rewritten, invocations = re.subn(recipe, lambda m: m[1] + launcher + option_suffix, makefile.read_text())
     if not invocations:
-        raise RuntimeError(f"{makefile} does not run ../../bin/FVS{variant}")
+        raise RuntimeError(f"{makefile} has no FVS recipe for {variant}")
     makefile.write_text(rewritten)
 
     with log_path.open("wb") as log:
@@ -361,21 +331,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cache-dir", type=Path, required=True,
                         help="Temporary directory outside the repository; reuse it between runs")
-    parser.add_argument("--baseline", default="HEAD",
-                        help="Commit before the change, used only to find new source files "
-                             "(default HEAD, for uncommitted work)")
-    parser.add_argument("--reference", choices=("original", "corrected"), default="original",
-                        help="Simulation reference; corrected also checks the immediate version")
+    parser.add_argument("--reference", choices=tuple(REFERENCES), default="corrected",
+                        help="Simulation reference (default corrected SP17)")
     parser.add_argument("--immediate", metavar="REV",
                         help="Immediate pre-change commit for corrected comparisons (default HEAD); "
                              "this does not change the fixed corrected reference")
     parser.add_argument("--variants", nargs="+", choices=variants_in(ROOT), default=variants_in(ROOT))
     parser.add_argument("--workers", type=int, default=4, help="Variants built and tested at once")
     parser.add_argument("--jobs", type=int, default=4, help="Compiler processes per build")
-    parser.add_argument("--static-only", action="store_true", help="Check the source lists and stop")
     parser.add_argument("--program", default=DEFAULT_PROGRAM, metavar="TEMPLATE",
                         help="Working-tree command each variant's decks run, {variant} substituted "
-                             "(default FVS{variant}: each variant's own program)")
+                             "(default FVS --variant={variant})")
     parser.add_argument("--build-system", choices=("make", "cmake"), default="make",
                         help="Build the working-tree single program with GNU Make (default) or with "
                              "bin/CMakeLists.txt's FVS targets; references always use Make")
@@ -403,20 +369,11 @@ def main() -> int:
     cache = args.cache_dir.resolve()
     if cache.is_relative_to(ROOT):
         parser.error("Use a cache directory outside the repository")
-    baseline = git(ROOT, "rev-parse", args.baseline)
-    references = [("original", REFERENCE)]
+    references = [(args.reference, git(ROOT, "rev-parse", REFERENCES[args.reference]))]
     if args.reference == "corrected":
-        references = [("corrected", CORRECTED_REFERENCE),
-                      ("immediate", git(ROOT, "rev-parse", args.immediate or "HEAD"))]
-
-    problems = static_check(baseline)
-    for problem in problems:
-        print(f"FAIL source lists: {problem}")
-    if problems:
-        return 1
-    print("PASS source lists: every entry exists and every new source file is listed")
-    if args.static_only:
-        return 0
+        immediate = git(ROOT, "rev-parse", args.immediate or "HEAD")
+        if immediate != references[0][1]:
+            references.append(("immediate", immediate))
 
     for tool in ("gfortran", "gcc", "make", "sqlite3") + (("cmake",) if cmake else ()):
         if not shutil.which(tool):
@@ -433,33 +390,27 @@ def main() -> int:
     for state, revision in references + [("candidate", None)]:
         tree = cache / "trees" / state
         print(f"Preparing {state}" + (f" {revision[:8]}" if revision else " (working tree)")
-              + (" + bug 73" if state == "corrected" else ""), flush=True)
+              + (" + bug 73" if state == "sp19" else ""), flush=True)
         snapshot(state, revision, tree)
         if revision is not None and args.with_new_decks:
             use_working_decks(tree, args.variants)
-        # Only the working tree runs a chosen configuration or poisoned storage;
-        # every reference runs its own per-variant programs.
-        mode = None
-        poison = None if args.poison_storage is None else (args.poison_storage or sorted(poison_storage.STORAGE))
-        if state == "candidate" and (args.program != DEFAULT_PROGRAM or poison or cmake):
-            # The default (all sizes) keeps the SP03 run key; a size subset is part of the key.
-            mode = {"program": args.program,
-                    "poison": (bool(poison) if not poison or poison == sorted(poison_storage.STORAGE)
-                               else poison)}
-            if cmake:
-                # CMake picks its own C/C++ compilers unless the arguments name them.
-                mode.update(build_system="cmake", cmake_args=args.cmake_arg,
-                            cmake=subprocess.check_output(["cmake", "--version"], text=True).splitlines()[0])
-            if poison:
-                targets = sorted({program_target(args.program, v)[1] for v in args.variants})
-                sizes = {s: poison_storage.POISONABLE_STORAGE[s] for s in poison}
-                if targets == ["FVS"]:
-                    skipped = len(poison_storage.apply_combined(tree, sizes))
-                else:
-                    report = poison_storage.apply(tree, [target[3:5] for target in targets], sizes)
-                    skipped = sum(len(arrays) for arrays in report.values())
-                print(f"  prepared {', '.join(targets)} with poisoned storage. "
-                      f"Excluded {skipped} logical or derived-extent arrays", flush=True)
+        template = args.program if state == "candidate" else snapshot_program(tree)
+        combined = program_target(template, args.variants[0])[1] == "FVS"
+        mode = {"program": template} if combined else None
+        candidate_cmake = state == "candidate" and cmake
+        if candidate_cmake:
+            # CMake picks its own C/C++ compilers unless the arguments name them.
+            mode.update(build_system="cmake", cmake_args=args.cmake_arg,
+                        cmake=subprocess.check_output(["cmake", "--version"], text=True).splitlines()[0])
+        if state == "candidate" and args.poison_storage is not None:
+            if not combined:
+                parser.error("--poison-storage uses the single FVS build")
+            poison = args.poison_storage or sorted(poison_storage.STORAGE)
+            sizes = {s: poison_storage.POISONABLE_STORAGE[s] for s in sorted(set(poison))}
+            mode["poison"] = list(sizes)
+            skipped = len(poison_storage.apply_combined(tree, sizes))
+            print(f"  prepared FVS with poisoned storage. "
+                  f"Excluded {skipped} logical or derived-extent arrays", flush=True)
         pending = []
         for variant in args.variants:
             key, tests = run_key(tree, variant, toolchain, mode)
@@ -471,17 +422,17 @@ def main() -> int:
                   f"the rest are cached", flush=True)
 
         program = None
-        if pending and state == "candidate" and program_target(args.program, pending[0][0])[1] == "FVS":
+        if pending and combined:
             # One executable, separate processes and case directories. Never
             # ask parallel workers to make changes in the same build directory.
             program = build_program(tree, "FVS", args.jobs, env,
-                                    cache / f"build-FVS{'-cmake' if cmake else ''}.log",
-                                    args.cmake_arg if cmake else None)
+                                    cache / f"build-{state}-FVS{'-cmake' if candidate_cmake else ''}.log",
+                                    args.cmake_arg if candidate_cmake else None)
 
         def work(item: tuple[str, dict[str, str]]) -> str | None:
             try:
                 build_and_run(tree, item[0], item[1], stores[state, item[0]], args.jobs, env,
-                              args.program if mode else DEFAULT_PROGRAM, program)
+                              template, program)
             except (RuntimeError, subprocess.TimeoutExpired) as error:
                 return f"FAIL {item[0]} ({state}): {error}"
             return None
@@ -500,7 +451,7 @@ def main() -> int:
         failed = []
         label = (f"original F77 {revision[:8]} with R04 squares" if state == "original"
                  else f"{state} {revision[:8]}")
-        if state == "corrected":
+        if state == "sp19":
             label += " + bug 73"
         for variant in args.variants:
             reference, candidate = stores[state, variant], stores["candidate", variant]

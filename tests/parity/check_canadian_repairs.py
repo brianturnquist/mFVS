@@ -8,9 +8,8 @@ adjacent text items without a comma), and the two sequences must be equal.
 No such split may remain in any selected source.
 
 `decks` (bugs 28, 44 and 47) runs the BCBiocontrol, BCVoleqnumInvalid and
-ONCrnmult decks with the FVSbc and FVSon programs of an already built tree
-(--build-tree, e.g. a copy of the working tree after `make FVSbc.setup
-FVSon.setup`) and checks the repaired behavior directly:
+ONCrnmult decks with the single FVS program from --build-tree and checks
+the repaired behavior directly:
 
 * bug 47: the listing's volume equation table holds only printable text, and
   species reset by an invalid VOLEQNUM show BC's default `---`;
@@ -147,22 +146,22 @@ def check_formats() -> list[str]:
         results.append(f"{'PASS' if ok else 'FAIL'} {source} FORMAT {label} prints as {original} {original_label}")
     # No quote-joined split may remain in any selected source.
     remaining = []
-    for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
-        for name in source_entries(manifest):
-            path = (manifest.parent / name).resolve()
-            if path.suffix.lower() != ".f90":
-                continue
-            lines = path.read_text(encoding="latin1").splitlines()
-            remaining += [f"{path.relative_to(ROOT).as_posix()}:{i + 1}" for i in range(len(lines) - 1)
-                          if re.search(r"'&\s*$", lines[i]) and re.match(r"\s*&'", lines[i + 1])]
+    manifest = ROOT / "bin/FVS_sourceList.txt"
+    for name in source_entries(manifest):
+        path = (manifest.parent / name).resolve()
+        if path.suffix.lower() != ".f90":
+            continue
+        lines = path.read_text(encoding="latin1").splitlines()
+        remaining += [f"{path.relative_to(ROOT).as_posix()}:{i + 1}" for i in range(len(lines) - 1)
+                      if re.search(r"'&\s*$", lines[i]) and re.match(r"\s*&'", lines[i + 1])]
     remaining = sorted(set(remaining))
     results.append(("FAIL " if remaining else "PASS ") + "no quote-joined FORMAT text remains"
                    + (": " + ", ".join(remaining) if remaining else ""))
     return results
 
 
-def run_deck(program: Path, folder: Path, deck: str) -> None:
-    subprocess.run([str(program), f"--keywordfile={deck}.key"], cwd=folder, capture_output=True,
+def run_deck(program: Path, variant: str, folder: Path, deck: str) -> None:
+    subprocess.run([str(program), f"--variant={variant}", f"--keywordfile={deck}.key"], cwd=folder, capture_output=True,
                    timeout=900, env=dict(os.environ))
 
 
@@ -174,9 +173,9 @@ def check_decks(tree: Path) -> list[str]:
         bc, on = work / "FVSbc", work / "FVSon"
         shutil.copytree(ROOT / "tests/FVSbc", bc)
         shutil.copytree(ROOT / "tests/FVSon", on)
-        bc_program, on_program = tree / "bin" / f"FVSbc{suffix}", tree / "bin" / f"FVSon{suffix}"
+        program = tree / "bin" / f"FVS{suffix}"
 
-        run_deck(bc_program, bc, "BCVoleqnumInvalid")
+        run_deck(program, "bc", bc, "BCVoleqnumInvalid")
         listing = (bc / "BCVoleqnumInvalid.out").read_bytes()
         start = listing.find(b"NATIONAL VOLUME ESTIMATOR LIBRARY EQUATION NUMBERS")
         dashes = listing.find(b"-------", start)
@@ -186,18 +185,18 @@ def check_decks(tree: Path) -> list[str]:
         results.append(("PASS" if printable and b"---" in table else "FAIL")
                        + " bug 47: equation table is printable text with BC's default ---")
 
-        run_deck(bc_program, bc, "BCBiocontrol")
+        run_deck(program, "bc", bc, "BCBiocontrol")
         listing = (bc / "BCBiocontrol.out").read_text(encoding="latin1")
         echoed = re.search(r"Host species: PL\s+\(CODE=\s*\d+\)", listing)
         applied = re.search(r"\*UNKNOWN\s+2024\s+DONE IN 2024", listing)
         results.append(("PASS" if echoed else "FAIL") + " bug 28: DMBCI echoes the host species code")
         results.append(("PASS" if applied else "FAIL") + " bug 28: DMBCA's activity 2010 is applied by DMCYCL")
 
-        run_deck(on_program, on, "ONCrnmult")
+        run_deck(program, "on", on, "ONCrnmult")
         (on / "ONCrnmultBase.key").write_text(
             "".join(line for line in (on / "ONCrnmult.key").read_text().splitlines(keepends=True)
                     if not line.startswith("CRNMULT")).replace("ONCrnmult.db", "ONCrnmultBase.db"))
-        run_deck(on_program, on, "ONCrnmultBase")
+        run_deck(program, "on", on, "ONCrnmultBase")
         with sqlite3.connect(on / "ONCrnmult.db") as connection:
             connection.execute(f"ATTACH '{(on / 'ONCrnmultBase.db').as_posix()}' AS b")
             changed = dict(connection.execute(
@@ -214,7 +213,7 @@ def check_decks(tree: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--component", choices=("formats", "decks", "all"), default="formats")
-    parser.add_argument("--build-tree", type=Path, help="Built tree holding bin/FVSbc and bin/FVSon (decks)")
+    parser.add_argument("--build-tree", type=Path, help="Built tree holding the FVS program (decks)")
     args = parser.parse_args()
     if args.component in ("decks", "all") and not args.build_tree:
         parser.error("--component decks needs --build-tree")

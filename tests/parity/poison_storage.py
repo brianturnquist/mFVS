@@ -42,8 +42,7 @@ from __future__ import annotations
 from pathlib import Path
 import re
 
-from module_inventory import ROOT, build_index, common_blocks, declarations, manifest_views, split_fields, statements
-from prepare_builds import source_entries
+from module_inventory import build_index, common_blocks, declarations, manifest_views, split_fields, statements
 
 STORAGE = {"MAXSP": 108, "MAXTRE": 6000, "MAXPLT": 500}
 ESTABLISHMENT_STORAGE = {"NSPSPE": 87, "MXFRCDS": 23}
@@ -178,13 +177,13 @@ def poison_routine(includes: list[tuple[str, list[str]]], native: dict[str, int]
     return source, skipped
 
 
-def variant_includes(index: dict, view: dict[str, str], variant: str | None = None) -> list[tuple[str, list[str]]]:
+def selected_includes(index: dict, view: dict[str, str]) -> list[tuple[str, list[str]]]:
     """Each selected COMMON include, with the include prefix of a selected consumer."""
     result = []
     selected = set(view.values())
     sources = sorted({b["source"] for b in index["common_layouts"] if b["scope"] is None} & selected)
     consumers = [u for u in index["units"]
-                 if u["source"] in selected and (variant is None or variant in u["variants"])]
+                 if u["source"] in selected]
     for source in sources:
         name = Path(source).name.upper()
         for unit in consumers:
@@ -196,13 +195,12 @@ def variant_includes(index: dict, view: dict[str, str], variant: str | None = No
     return result
 
 
-def write_poison(tree: Path, target: str, source: str) -> None:
-    directory = target.removeprefix("FVS") or target
-    relative = f"tests/poison/{directory}/poison_inactive.f90"
+def write_poison(tree: Path, source: str) -> None:
+    relative = "tests/poison/FVS/poison_inactive.f90"
     path = tree / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(source)
-    manifest = tree / "bin" / f"{target}_sourceList.txt"
+    manifest = tree / "bin/FVS_sourceList.txt"
     manifest.write_text(manifest.read_text().rstrip("\n") + f"\n../{relative}\n")
 
 
@@ -218,30 +216,9 @@ def hook_initialization(tree: Path) -> None:
 
 def apply_combined(tree: Path, storage: dict[str, int]) -> list[str]:
     """Use the single program's capacities and runtime bounds in one build."""
-    manifest = ROOT / "bin" / "FVS_sourceList.txt"
-    paths = [(manifest.parent / name).resolve().relative_to(ROOT) for name in source_entries(manifest)]
-    view = {path.name.upper(): path.as_posix() for path in paths}
-    includes = [(str(tree / source), prefix) for source, prefix in variant_includes(build_index(), view)]
+    view = manifest_views()["fvs"]
+    includes = [(str(tree / source), prefix) for source, prefix in selected_includes(build_index(), view)]
     source, skipped = poison_routine(includes, None, storage)
-    write_poison(tree, "FVS", source)
+    write_poison(tree, source)
     hook_initialization(tree)
     return skipped
-
-
-def apply(tree: Path, variants: list[str], storage: dict[str, int] = STORAGE) -> dict[str, list[str]]:
-    """Poison a candidate snapshot in place; return the unpoisoned arrays per variant."""
-    index, views = build_index(), manifest_views()
-    report = {}
-    for variant in variants:
-        view = views[variant]
-        prgprm = tree / view["PRGPRM.F90"]
-        native = native_values(prgprm)
-        includes = [(str(tree / source), prefix) for source, prefix in variant_includes(index, view, variant)]
-        source, skipped = poison_routine(includes, native, storage)
-        write_poison(tree, f"FVS{variant}", source)
-        report[variant] = skipped
-    # PRGPRM files and INITRE hooks are shared by name across variants; rewrite once.
-    for prgprm in {tree / views[v]["PRGPRM.F90"] for v in variants}:
-        raise_storage(prgprm, storage)
-    hook_initialization(tree)
-    return report

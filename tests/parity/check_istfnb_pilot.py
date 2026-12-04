@@ -1,20 +1,17 @@
 """Check the MOD07 ISTFNB pilot: SUMHED screen output and the checked interface.
 
 The regression suite does not compare screen output, and SUMHED is ISTFNB's only
-internal caller. For each variant this builds one driver twice with that
-variant's own include files: once with the frozen pre-pilot ISTFNB and SUMHED
-(from --frozen, default PRE_PILOT), once with the working tree's ISTFNB_MOD, external
-wrapper and SUMHED. Both runs must print the same bytes for
+internal caller. For each variant the driver runs with the frozen pre-pilot
+ISTFNB and SUMHED and with the current checked modules. Both runs must print
+the same bytes for
 
 * SUMHED's header for several titles, including blank, leading-blank, full
   72-character, tab and NUL titles, with screen output on and off; and
 * ISTFNB on all 87,381 strings of length 0-8 over blank, 'a', tab and NUL,
   each also checked against VERIFY(STRING,' ').
 
-The working-tree run also requires the module function and the external
-wrapper to agree on every string. Finally, a call passing an INTEGER to the
-module's ISTFNB must be rejected by the compiler, while the same call to the
-legacy external is not: that difference is what the pilot adds.
+A call passing an INTEGER to the module's ISTFNB must be rejected by the
+compiler. The frozen external call control still compiles.
 
 REVISE is the only stub (a fixed revision string), so no Git metadata enters
 the output; the current build gets it as REVISE_MOD, which SUMHED imports
@@ -30,7 +27,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from prepare_builds import source_entries
+from check_suite import variants_in
+from prepare_builds import git, source_entries
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,10 +38,7 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD07; its ISTFNB and SUMHED are the pre-pilot oracle.
 PRE_PILOT = "0cf347e4f58659de3b8f277fcb72d970d0a332f4"
 FROZEN_SOURCES = ("base/istfnb.f90", "vbase/sumhed.f90", "base/istlnb.f90")
-# MOD10a moved ISTLNB and REVISE into modules that SUMHED imports; MOD11c moved
-# SUMHED into SUMHED_MOD, whose wrapper the driver calls.
-CURRENT_SOURCES = ("base/istfnb_mod.f90", "base/istfnb.f90", "base/istlnb_mod.f90", "base/istlnb.f90",
-                   "vbase/sumhed_mod.f90", "vbase/sumhed.f90")
+CURRENT_SOURCES = ("base/varcfg_mod.f90", "base/istfnb_mod.f90", "base/istlnb_mod.f90", "vbase/sumhed_mod.f90")
 
 REVISE = """subroutine REVISE(VAR, REV)
   implicit none
@@ -63,7 +58,9 @@ contains
 
 DRIVER = """program PILOT
 #ifdef CURRENT
-  use ISTFNB_MOD, only: ISTFNB_CHECKED => ISTFNB
+  use ISTFNB_MOD, only: ISTFNB
+  use SUMHED_MOD, only: SUMHED
+  use VARCFG_MOD, only: SET_VARIANT_CONFIG
 #endif
   implicit none
   include 'PRGPRM.f90'
@@ -71,15 +68,21 @@ DRIVER = """program PILOT
   include 'OUTCOM.f90'
   include 'PLOT.f90'
   include 'SCREEN.f90'
+#ifndef CURRENT
   integer, external :: ISTFNB
+#endif
   character(len=72) :: TITLES(7)
   character(len=8) :: S
   character(len=1), parameter :: ALPHABET(0:3) = [' ', 'a', achar(9), achar(0)]
-  integer :: I, K, N, CODE, LENGTH, TOTAL, BAD, DIFFER, SUMS
+  integer :: I, K, N, CODE, LENGTH, TOTAL, BAD, SUMS
   integer(kind=8) :: WEIGHTED
 
   JOSCRN = 6
+#ifdef CURRENT
+  call SET_VARIANT_CONFIG(VARCODE, TEST_METRIC, MAXSP, MAXTRE, MAXPLT, NSPSPE, MXFRCDS)
+#else
   VARACD = VARCODE
+#endif
   IMODTY = 1
   NPLT = 'STAND-0001'
   MGMID = 'MGMT'
@@ -102,7 +105,6 @@ DRIVER = """program PILOT
 
   TOTAL = 0
   BAD = 0
-  DIFFER = 0
   SUMS = 0
   WEIGHTED = 0
   do LENGTH = 0, 8
@@ -116,21 +118,12 @@ DRIVER = """program PILOT
       I = ISTFNB(S(1:LENGTH))
       TOTAL = TOTAL + 1
       if (I .ne. verify(S(1:LENGTH), ' ')) BAD = BAD + 1
-#ifdef CURRENT
-      if (I .ne. ISTFNB_CHECKED(S(1:LENGTH))) DIFFER = DIFFER + 1
-#endif
       SUMS = SUMS + I
       WEIGHTED = WEIGHTED + int(I, 8) * int(TOTAL, 8)
     end do
   end do
   write (*,'(A,I0,A,I0,A,I0,A,I0)') '--- strings ', TOTAL, ' verify-mismatches ', BAD, &
        ' sum ', SUMS, ' weighted ', WEIGHTED
-#ifdef CURRENT
-  if (DIFFER .ne. 0) then
-    write (0,'(A,I0)') 'module and external ISTFNB differ on strings: ', DIFFER
-    stop 3
-  end if
-#endif
 end program PILOT
 """
 
@@ -151,13 +144,13 @@ end subroutine BADLEGACY
 
 
 def variants() -> list[str]:
-    return sorted(path.name[3:5] for path in (ROOT / "bin").glob("FVS??_sourceList.txt"))
+    return variants_in(ROOT)
 
 
-def stage_includes(variant: str, target: Path) -> None:
-    """Copy the variant's selected include files, as the build stages them."""
+def stage_includes(target: Path) -> None:
+    """Copy the common selected include files, as the build stages them."""
     listed = {(ROOT / name).resolve() for name in (ROOT / "bin/fortran_includes.txt").read_text().split()}
-    manifest = ROOT / "bin" / f"FVS{variant}_sourceList.txt"
+    manifest = ROOT / "bin/FVS_sourceList.txt"
     target.mkdir(parents=True)
     for name in source_entries(manifest):
         path = (manifest.parent / name).resolve()
@@ -173,7 +166,8 @@ def compile_and_run(directory: Path, variant: str, sources: list[Path], includes
     (directory / "revise.f90").write_text(REVISE_MOD if current else REVISE)
     program = directory / ("pilot.exe" if WINDOWS else "pilot")
     # SUMHED selects its header by the variant code (CR, eastern, western).
-    command = ["gfortran", *FLAGS, *(["-DCURRENT"] if current else []),
+    metric = ".true." if variant in ("bc", "on") else ".false."
+    command = ["gfortran", *FLAGS, *(["-DCURRENT", f"-DTEST_METRIC={metric}"] if current else []),
                f"-DVARCODE='{variant.upper()}'", f"-I{includes}",
                f"-J{directory}", str(directory / "revise.f90"), *map(str, sources), str(driver),
                *(["-static"] if WINDOWS else []), "-o", str(program)]
@@ -185,15 +179,23 @@ def compile_and_run(directory: Path, variant: str, sources: list[Path], includes
 def check_variant(variant: str, frozen: str, work: Path, env: dict[str, str]) -> str:
     root = work / variant
     includes = root / "include"
-    stage_includes(variant, includes)
+    stage_includes(includes)
     frozen_dir = root / "frozen-src"
     frozen_dir.mkdir()
+    # The frozen header uses LMETRICVAR from its native PRGPRM. Give each
+    # executable its own storage declarations while comparing its text.
+    manifest = git(ROOT, "show", f"{frozen}:bin/FVS{variant}_sourceList.txt")
+    prgprm, = [name[3:] for name in manifest.splitlines() if name.upper().endswith("/PRGPRM.F90")]
+    (frozen_dir / "PRGPRM.f90").write_text(git(ROOT, "show", f"{frozen}:{prgprm}") + "\n")
     frozen_sources = []
     for name in FROZEN_SOURCES:
         path = frozen_dir / Path(name).name
         path.write_bytes(subprocess.check_output(["git", "-C", str(ROOT), "show", f"{frozen}:{name}"]))
         frozen_sources.append(path)
-    before = compile_and_run(root / "frozen", variant, frozen_sources, includes, False, env)
+    for path in includes.iterdir():
+        if path.name.upper() != "PRGPRM.F90":
+            shutil.copy2(path, frozen_dir / path.name)
+    before = compile_and_run(root / "frozen", variant, frozen_sources, frozen_dir, False, env)
     after = compile_and_run(root / "current", variant, [ROOT / name for name in CURRENT_SOURCES],
                             includes, True, env)
     if before != after:

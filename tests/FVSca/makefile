@@ -3,7 +3,7 @@ all : cat01 cat02 CAExtStubs CARegen
 
 cat01 : 
 	@echo Test cat01, basic functionality 
-	../../bin/FVSca --keywordfile=cat01.key
+	../../bin/FVS --variant=ca --keywordfile=cat01.key
 	grep -v "\-999" cat01.sum      > cat01.tmp
 	grep -v "\-999" cat01.sum.save > cat01.tmp.save
 	-diff -w cat01.tmp cat01.tmp.save
@@ -12,8 +12,8 @@ cat01 :
 	
 cat02 : 
 	@echo Test cat02, stop/restart
-	../../bin/FVSca --keywordfile=cat01.key --stoppoint=2,2040,cat.stop
-	../../bin/FVSca --restart=cat.stop
+	../../bin/FVS --variant=ca --keywordfile=cat01.key --stoppoint=2,2040,cat.stop
+	../../bin/FVS --variant=ca --restart=cat.stop
 	grep -v "\-999" cat01.sum      > cat01.tmp
 	grep -v "\-999" cat01.sum.save > cat01.tmp.save
 	-diff -w cat01.tmp cat01.tmp.save
@@ -23,13 +23,13 @@ cat02 :
 CAExtStubs :
 	@echo "Test CAExtStubs (SP08 + MOD14 stubs: root disease, ORGANON)"
 	rm -f CAExtStubs.db CAExtStubs.out CAExtStubs.sum
-	-../../bin/FVSca --keywordfile=CAExtStubs.key
+	-../../bin/FVS --variant=ca --keywordfile=CAExtStubs.key
 	@echo "Test CAExtStubs ended"
 
 CARegen :
 	@echo "Test CARegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
 	rm -f CARegen.out CARegen.sum
-	-../../bin/FVSca --keywordfile=CARegen.key
+	-../../bin/FVS --variant=ca --keywordfile=CARegen.key
 	@echo "Test CARegen ended"
 
 clean : 

@@ -1,4 +1,4 @@
-"""Regenerate the MOD03/MOD04 source index from every live variant manifest.
+"""Regenerate the MOD03/MOD04 source index from the common FVS selection.
 
 This is a conservative source index, not a Fortran semantic analyser. Function
 references are resolved against known definitions; array/function ambiguities,
@@ -34,8 +34,8 @@ LEAVES = {stem + suffix for stem in (
     "istfnb", "istlnb", "upcase", "upkey", "unblnk", "ch2num", "lb1mem", "fndkey", "grdtim", "myopen",
     "revise", "algslp", "pctile", "meansd", "cmrang", "covolp", "rdpsrt", "iapsrt", "iqrsrt", "opsort",
     "opbisr", "ch4srt", "ch4bsr") for suffix in ("", "_mod")}
-API = {"main", "apisubs", "apisubs_mod", "apisubsc", "cmdline", "cmdline_mod",
-       "dbstables", "fvs_api_links_mod", "version"}
+API = {"main", "apisubs", "apisubs_mod", "apisubsc", "cmdline", "cmdline_mod", "fvs_control_mod",
+       "dbstables", "version"}
 RUNTIME = {"SLEEP", "GET_COMMAND_ARGUMENT", "DATE_AND_TIME", "RANDOM_SEED",
            "RANDOM_NUMBER", "FLUSH", "SYSTEM_CLOCK", "SYSTEM", "GETPID"}
 FOREIGN = {"CFIM_DRIVER": "boundary:CFIM", "FM_FOFEM": "boundary:FOFEM"}
@@ -270,12 +270,11 @@ def scan(path: str) -> tuple[list[dict], list[dict], list[dict]]:
 
 
 def manifest_views() -> dict[str, dict[str, str]]:
-    """Each variant's selected files by upper-case basename (its include view)."""
-    views = {}
-    for manifest in sorted((ROOT / "bin").glob("FVS??_sourceList.txt")):
-        paths = [(manifest.parent / name).resolve().relative_to(ROOT).as_posix() for name in source_entries(manifest)]
-        views[manifest.name[3:5]] = {Path(path).name.upper(): path for path in paths}
-    return views
+    """The common link selection keyed by the upper-case include basename."""
+    manifest = ROOT / "bin/FVS_sourceList.txt"
+    paths = [(manifest.parent / name).resolve().relative_to(ROOT).as_posix()
+             for name in source_entries(manifest)]
+    return {"fvs": {Path(path).name.upper(): path for path in paths}}
 
 
 def build_index() -> dict:
@@ -629,28 +628,10 @@ def config_use(code: str, name: str) -> tuple[str, str]:
     return "active extent", "other expression"
 
 
-def configuration_inventory(index: dict, collisions: dict | None = None) -> dict:
+def configuration_inventory(index: dict) -> dict:
     """Every compile-time variant input in the live sources, classified for SP01."""
     views = manifest_views()
     files = index["files"]
-    values = {}
-    for variant, view in views.items():
-        found = {}
-        for _, code in statements(view["PRGPRM.F90"]):
-            if re.match(r"parameter\b", code, re.I):
-                inner = re.sub(r"^parameter\s*\((.*)\)\s*$", r"\1", code, flags=re.I)
-                for item in split_fields(inner):
-                    name, _, value = item.partition("=")
-                    found[name.strip().upper()] = value.strip()
-        values[variant] = found
-    names = sorted({name for found in values.values() for name in found})
-    varying = {name: {variant: values[variant].get(name) for variant in sorted(values)}
-               for name in names if len({found.get(name) for found in values.values()}) > 1}
-    per_variant_includes = {}
-    for name in sorted({name for view in views.values() for name in view}):
-        paths = sorted({view[name] for view in views.values() if name in view})
-        if len(paths) > 1 and files[paths[0]]["include"]:
-            per_variant_includes[name] = {path: files[path]["variants"] for path in paths}
     block_data = defaultdict(dict)
     for unit in index["units"]:
         if unit["kind"] == "block data":
@@ -669,26 +650,6 @@ def configuration_inventory(index: dict, collisions: dict | None = None) -> dict
                                                  ("API", record["family"].startswith("MOD09"))) if test]
                 sites.append({"name": name, "kind": kind, "use": use, "flags": flags,
                               "source": path, "line": line, "code": code})
-    # Link-time selection: files that not every variant links.
-    colliding_sources = ({impl["source"] for family in collisions["families"] for impl in family["implementations"]}
-                         if collisions else set())
-    selection = defaultdict(list)
-    for path, record in sorted(files.items()):
-        if len(record["variants"]) == len(views) or record["include"]:
-            continue
-        if path in prgprm:
-            continue
-        if path.startswith("volume/NVEL/"):
-            group = "NVEL (every variant but BC)"
-        elif re.match(r"(base|fire/base)/ex\w+\.f90$", path):
-            group = "extension stub"
-        elif path in colliding_sources:
-            group = "alternate implementation"
-        elif Path(path).suffix.lower() in (".c", ".cpp", ".h"):
-            group = "foreign source"
-        else:
-            group = "variant-only source (no name conflict)"
-        selection[group].append(path)
     # Line counts comparable with the plan's audit (code lines, comments removed).
     lines, line_files = Counter(), defaultdict(set)
     patterns = {"do ...,MAXSP": r"\bdo\b.*=.*,\s*MAXSP\b", "do ...,MAXTRE": r"\bdo\b.*=.*,\s*MAXTRE\b"}
@@ -706,10 +667,7 @@ def configuration_inventory(index: dict, collisions: dict | None = None) -> dict
                     line_files[label].add(path)
     totals = Counter((site["name"], site["kind"], site["use"]) for site in sites)
     return {
-        "parameters": varying,
-        "per_variant_includes": per_variant_includes,
         "block_data": {name: dict(sources) for name, sources in sorted(block_data.items())},
-        "link_selection": {group: paths for group, paths in sorted(selection.items())},
         "sites": sites,
         "totals": [{"name": n, "kind": k, "use": u, "statements": c} for (n, k, u), c in sorted(totals.items())],
         "kind_totals": dict(sorted(Counter(site["kind"] for site in sites).items())),
@@ -718,205 +676,7 @@ def configuration_inventory(index: dict, collisions: dict | None = None) -> dict
     }
 
 
-# ---------------------------------------------------------------------------
-# SP02: external names defined more than once across the 24 manifests.
-
-def argument_type(unit: dict, name: str) -> str:
-    """Normalized type and rank of a dummy argument, e.g. real, integer[1]."""
-    declaration = unit["declarations"].get(name)
-    if not declaration:
-        return ("integer" if name[0] in "IJKLMN" else "real") if not unit["implicit"] else "undeclared"
-    if "::" in declaration:
-        head, body = declaration.split("::", 1)
-    else:
-        match = re.match(r"^\s*(\w+(?:\s+precision)?(?:\s*\*\s*\d+|\s*\([^)]*\))?)(.*)$", declaration, re.I)
-        head, body = match[1], match[2]
-    base = re.sub(r",\s*intent\s*\([^)]*\)", "", head.lower()).replace(" ", "")
-    dimension = re.search(r"dimension\s*\(([^)]*)\)", head, re.I)
-    base = re.sub(r",?dimension\([^)]*\)", "", base)
-    item = next((f for f in split_fields(body) if re.match(name + r"\b", f, re.I)), "")
-    shape = re.match(name + r"\s*\((.*)\)", item, re.I)
-    rank = len(split_fields((shape or dimension)[1])) if (shape or dimension) else 0
-    base = {"real*4": "real", "integer*4": "integer", "doubleprecision": "real*8",
-            "real(kind=8)": "real*8", "real(8)": "real*8"}.get(base, base)
-    return f"{base}[{rank}]" if rank else base
-
-
-def collision_kind(name: str, sources: list[str]) -> tuple[str, str]:
-    """Return (kind, plan task) for a colliding name.
-
-    Precedence follows the plan's task split: extension stubs (SP08); fire,
-    including metric fire twins (SP11); establishment, including metric
-    sprouting (SP09); the named remaining collisions (SP12); other metric twins
-    and the variant equation families (SP10). BLKINIT, each variant's
-    load-time root that binds the dispatchers, is SP15's: MOD12 + SP10 left it
-    per variant until SP15 selects the initialization per default, and SP12
-    kept that decision.
-    """
-    if name == "BLKINIT":
-        return "load-time root", "SP15"
-    if any(re.match(r"(base|fire/base)/ex\w+\.f90$", s) for s in sources):
-        return "extension stub/real", "SP08"
-    if any("/fire/" in "/" + s for s in sources):
-        return "fire per-variant", "SP11"
-    if (any(part in ("estb", "strp", "vestb", "vstrp") for s in sources for part in s.split("/")[:-1])
-            or name.startswith("ES")):
-        return "establishment", "SP09"
-    if any(s.endswith("DGCONS_ENTRY.f90") for s in sources) or name in ("RDBLK1", "VOLS"):
-        return "remaining", "SP12"
-    if any(s.startswith("metric/") for s in sources):
-        return "metric twin", "SP10"
-    return "variant equation family", "SP10"
-
-
-def implementation_tag(source: str, variants: list[str], name: str) -> str:
-    """Suffix for an implementation's proposed name: its variant or family."""
-    parts = source.split("/")
-    stem = Path(source).stem.lower()
-    if len(variants) == 1:
-        return variants[0].upper()
-    # A stem that adds a variant or region code to the name (misintca.f90,
-    # htgf_ls.f90). Other remainders are part of the file's own name
-    # (clputget.f90 holds CLPUT and CLGET; misputz.f90 MISPUT and MISPUTZ),
-    # so they fall through to the directory rules (SP08 + MOD14).
-    if stem.startswith(name.lower()) and stem[len(name):].strip("_") in REGIONS:
-        return stem[len(name):].strip("_").upper()
-    if "_" in stem:
-        return stem.rsplit("_", 1)[1].upper()
-    if re.match(r"(base|fire/base)/ex\w+\.f90$", source):
-        return "STUB"
-    if parts[0] == "metric":
-        return "METRIC"
-    for part in parts[:-1]:
-        if part in REGIONS:
-            return part.upper()
-    return parts[-2].upper() if len(parts) > 1 else "BASE"
-
-
-def collision_inventory(index: dict) -> dict:
-    """SP02 family table: implementations, signatures, callers and batch order."""
-    units = index["units"]
-    by_id = {u["id"]: u for u in units}
-    children = defaultdict(list)
-    for unit in units:
-        if unit["parent"]:
-            children[unit["parent"]].append(unit["id"])
-
-    def subtree(uid: str) -> list[dict]:
-        found, pending = [], [uid]
-        while pending:
-            current = pending.pop()
-            found.append(by_id[current])
-            pending.extend(children[current])
-        return found
-
-    definitions = defaultdict(list)
-    for unit in units:
-        # Module procedures are namespaced by their module; only external
-        # procedures, ENTRY points and named BLOCK DATA meet at link time.
-        if unit["parent"] is not None or unit["kind"] in ("module", "program"):
-            continue
-        definitions[unit["name"]].append({"unit": unit["id"], "source": unit["source"], "entry": False,
-                                          "variants": unit["variants"], "arguments": unit["arguments"]})
-        for entry in unit["entries"]:
-            definitions[entry["name"]].append({"unit": unit["id"], "source": entry.get("source") or unit["source"],
-                                               "entry": True, "variants": entry.get("variants") or unit["variants"],
-                                               "arguments": entry["arguments"]})
-    colliding = {name: impls for name, impls in definitions.items() if len({i["source"] for i in impls}) > 1}
-    existing = set(definitions)
-    families = []
-    for name, impls in sorted(colliding.items()):
-        kind, task = collision_kind(name, [i["source"] for i in impls])
-        rows, signatures = [], []
-        for impl in impls:
-            unit = by_id[impl["unit"]]
-            scope = subtree(impl["unit"])
-            types = [argument_type(unit, argument) for argument in impl["arguments"]]
-            signatures.append(tuple(types))
-            tag = implementation_tag(impl["source"], impl["variants"], name)
-            # NVEL already uses NAME_XX for some of its own routines (FORMCL_BM
-            # and others), so fall back to NAME_FVS_XX where NAME_XX is taken.
-            proposed = f"{name}_{tag}" if f"{name}_{tag}" not in existing else f"{name}_FVS_{tag}"
-            rows.append({"proposed": proposed, "source": impl["source"], "unit": impl["unit"],
-                         "entry": impl["entry"], "variants": impl["variants"], "arguments": impl["arguments"],
-                         "types": types, "entries": [e["name"] for e in unit["entries"]],
-                         "persistent_locals": sorted({n for u in scope for n in u["persistent_locals"]}),
-                         "data_statements": sum(len(u["data"]) for u in scope)})
-        if len({len(s) for s in signatures}) > 1:
-            status = "argument count"
-        elif len(set(signatures)) == 1:
-            status = "same"
-        elif len({tuple(re.sub(r"\[\d+\]$", "", t) for t in s) for s in signatures}) == 1:
-            status = "rank"
-        else:
-            status = "types"
-        callers = sorted({(u["id"], tuple(u["variants"])) for u in units for c in u["calls"] if c["name"] == name})
-        depends = sorted({c["name"] for impl in impls for u in subtree(impl["unit"]) for c in u["calls"]
-                          if c["name"] in colliding and c["name"] != name})
-        families.append({"name": name, "kind": kind, "task": task, "signature": status,
-                         "implementations": rows, "depends_on": depends,
-                         "callers": [{"unit": uid, "variants": list(v)} for uid, v in callers]})
-    # Leaf-first levels over the collision call graph; a cycle shares a level.
-    by_name = {f["name"]: f for f in families}
-    order, low, stack, on_stack, components = {}, {}, [], set(), []
-
-    def strongconnect(node: str) -> None:
-        order[node] = low[node] = len(order)
-        stack.append(node)
-        on_stack.add(node)
-        for target in by_name[node]["depends_on"]:
-            if target not in order:
-                strongconnect(target)
-                low[node] = min(low[node], low[target])
-            elif target in on_stack:
-                low[node] = min(low[node], order[target])
-        if low[node] == order[node]:
-            component = []
-            while True:
-                member = stack.pop()
-                on_stack.discard(member)
-                component.append(member)
-                if member == node:
-                    break
-            components.append(component)
-
-    sys.setrecursionlimit(max(sys.getrecursionlimit(), 10000))
-    for name in sorted(by_name):
-        if name not in order:
-            strongconnect(name)
-    level = {}
-    for component in components:  # Tarjan emits components callee-first
-        members = set(component)
-        deps = {d for m in component for d in by_name[m]["depends_on"]} - members
-        value = 1 + max((level[d] for d in deps), default=-1)
-        for member in component:
-            level[member] = value
-            by_name[member]["level"] = value
-            by_name[member]["cycle"] = sorted(members) if len(members) > 1 else []
-    batches = []
-    for task in ("SP10", "SP11", "SP08", "SP09", "SP12", "SP15"):
-        for value in sorted({f["level"] for f in families if f["task"] == task}):
-            batches.append({"task": task, "level": value,
-                            "names": [f["name"] for f in families if f["task"] == task and f["level"] == value]})
-    # A proposed name must be unique within its family and must not already
-    # be an external name somewhere in the union.
-    clashes = sorted({r["proposed"] for f in families for r in f["implementations"]
-                      if len({x["source"] for x in f["implementations"] if x["proposed"] == r["proposed"]}) > 1
-                      or r["proposed"] in existing})
-    same_variant = sorted(f["name"] for f in families
-                          if max(Counter(v for r in f["implementations"] for v in r["variants"]).values()) > 1)
-    return {"families": families, "batches": batches, "name_clashes": clashes,
-            "same_variant_duplicates": same_variant,
-            "summary": {"names": len(families),
-                        "extra_definitions": sum(len({r["source"] for r in f["implementations"]}) - 1 for f in families),
-                        "by_kind": dict(sorted(Counter(f["kind"] for f in families).items())),
-                        "by_signature": dict(sorted(Counter(f["signature"] for f in families).items())),
-                        "levels": max((f["level"] for f in families), default=-1) + 1}}
-
-
-# MOD08: each ENTRY group's migration owner. Collisions go to their SP02 task;
-# equation and fire groups move with their family batch; these sources are the
-# remaining special cases.
+# MOD08: special migration owners for ENTRY groups in the single program.
 CALLBACK_GROUPS = {"base/rann.f90", "base/rann_mod.f90", "estb/esrann.f90", "estb/esrann_mod.f90",
                    "base/svrann.f90", "base/svrann_mod.f90"}
 STUB_ONLY = {"base/exbgc.f90", "base/exbm.f90", "base/exbrus.f90", "base/exbudl.f90",
@@ -1044,7 +804,7 @@ def entry_reach(segments: list[dict]) -> list[set[tuple[int, int]]]:
     return reach
 
 
-def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
+def entry_inventory(index: dict) -> dict:
     """MOD08: every ENTRY group with its owner, coupling and treatment, and every passed procedure.
 
     The coupling analysis is lexical. A segment is reached from an entry by
@@ -1054,9 +814,6 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
     names another entry's dummy argument needs review, because that dummy is
     not associated on that path.
     """
-    collisions = collisions or collision_inventory(index)
-    task_of = {r["unit"]: f["task"] for f in collisions["families"] for r in f["implementations"]}
-    by_name = {f["name"]: f for f in collisions["families"]}
     called = Counter(c["name"] for u in index["units"] for c in u["calls"])
     called.update(p["procedure"] for u in index["units"] for p in u["procedure_arguments"]
                   if not p["callee"].endswith("_BIND"))
@@ -1084,13 +841,9 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
         if not unit["entries"]:
             continue
         names = [unit["name"]] + [e["name"] for e in unit["entries"]]
-        tasks = sorted({by_name[n]["task"] for n in names if n in by_name and unit["id"] in
-                        {r["unit"] for r in by_name[n]["implementations"]}} | ({task_of[unit["id"]]} if unit["id"] in task_of else set()))
         parent = next((u for u in index["units"] if u["id"] == unit["parent"]), None)
         if unit["source"] in CALLBACK_GROUPS:
             owner = "MOD08a (callbacks)"
-        elif tasks:
-            owner = " + ".join(tasks)
         elif unit["source"] in STUB_ONLY:
             owner = "MOD14 (stub-only extensions)"
         elif SP08_STUB_MODULE.match(unit["source"]):
@@ -1164,17 +917,8 @@ def entry_inventory(index: dict, collisions: dict | None = None) -> dict:
 
 
 def print_configuration(report: dict) -> None:
-    print("PRGPRM values that differ by variant:")
-    for name, values in report["parameters"].items():
-        print(f"  {name}: " + ", ".join(sorted(set(values.values()))))
-    print("Per-variant includes: " + ", ".join(f"{name} ({len(paths)} versions)"
-                                                for name, paths in report["per_variant_includes"].items()))
-    print(f"BLOCK DATA: {sum(len(s) for s in report['block_data'].values())} units under "
-          f"{len(report['block_data'])} names; per-variant names: " +
-          ", ".join(f"{name} x{len(s)}" for name, s in report["block_data"].items() if len(s) > 1))
-    print("Link-time selection (files not linked by every variant):")
-    for group, paths in report["link_selection"].items():
-        print(f"  {group}: {len(paths)}")
+    print(f"BLOCK DATA: {sum(len(s) for s in report['block_data'].values())} units "
+          f"under {len(report['block_data'])} names")
     print(f"Sites: {len(report['sites'])} statements; by kind: " +
           ", ".join(f"{k} {v}" for k, v in report["kind_totals"].items()))
     for row in report["totals"]:
@@ -1182,25 +926,6 @@ def print_configuration(report: dict) -> None:
     print("Flagged: " + ", ".join(f"{k} {v}" for k, v in report["flagged"].items()))
     print("Code lines (comments removed): " + ", ".join(
         f"{k} {v['lines']}/{v['files']} files" for k, v in report["code_lines"].items()))
-
-
-def print_collisions(report: dict) -> None:
-    summary = report["summary"]
-    print(f"{summary['names']} colliding names, {summary['extra_definitions']} extra definitions; "
-          f"same-variant duplicates: {report['same_variant_duplicates'] or 'none'}; "
-          f"proposed-name clashes: {report['name_clashes'] or 'none'}")
-    print("By kind: " + ", ".join(f"{k} {v}" for k, v in summary["by_kind"].items()))
-    print("Signatures: " + ", ".join(f"{k} {v}" for k, v in summary["by_signature"].items()))
-    print("Batch order (leaf first):")
-    for batch in report["batches"]:
-        print(f"  {batch['task']} level {batch['level']}: " + " ".join(batch["names"]))
-    print("Signature mismatches:")
-    for family in report["families"]:
-        if family["signature"] != "same":
-            shapes = Counter(f"{len(r['types'])}:" + ",".join(r["types"]) for r in family["implementations"])
-            print(f"  {family['name']} ({family['signature']}): " + " | ".join(
-                f"{'/'.join(sorted(r['proposed'].rsplit('_', 1)[1] for r in family['implementations'] if f'{len(r['types'])}:' + ','.join(r['types']) == shape))} "
-                f"({shape.split(':', 1)[0]} args)" for shape in shapes))
 
 
 def print_entries(report: dict) -> None:
@@ -1229,12 +954,10 @@ def main() -> None:
     parser.add_argument("--common", help="Show native layouts and their consumers/access sites")
     parser.add_argument("--configuration", action="store_true",
                         help="SP01: classify every compile-time variant input (summary; --detail for all sites)")
-    parser.add_argument("--collisions", action="store_true",
-                        help="SP02: family table of names defined more than once (summary; --detail for JSON)")
     parser.add_argument("--entries", action="store_true",
                         help="MOD08: ENTRY groups and passed procedures with owners and treatments")
     parser.add_argument("--detail", action="store_true",
-                        help="With --configuration/--collisions/--entries, print full JSON")
+                        help="With --configuration/--entries, print full JSON")
     args = parser.parse_args()
     index = build_index()
     if args.entries:
@@ -1243,15 +966,12 @@ def main() -> None:
             print(json.dumps(report, indent=1))
         else:
             print_entries(report)
-    elif args.configuration or args.collisions:
-        collisions = collision_inventory(index)
-        report = configuration_inventory(index, collisions) if args.configuration else collisions
+    elif args.configuration:
+        report = configuration_inventory(index)
         if args.detail:
             print(json.dumps(report, indent=1))
-        elif args.configuration:
-            print_configuration(report)
         else:
-            print_collisions(report)
+            print_configuration(report)
     elif args.json:
         print(json.dumps(index, indent=1))
     elif args.procedure:

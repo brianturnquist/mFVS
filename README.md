@@ -93,6 +93,16 @@ selection holds for the lifetime of the library. Selecting the same variant
 again succeeds and preserves the current simulation state. Use a separate
 process to run another variant at the same time.
 
+### Migrating existing clients
+
+Replace a per-variant command such as `FVSie --keywordfile=stand.key` with
+`FVS --variant=ie --keywordfile=stand.key`. Apply the same variant argument
+when resuming a `.stop` file. Load `FVS.so` on Unix or `FVS.dll` on Windows
+and select the legacy filename's two-letter code before using the library.
+R clients use `fvsLoad("FVS", bin = "path/to/bin")` followed by
+`.C("CfvsSelectVariant", "ie", 2L, 0L)` and check that the third value is zero.
+C clients call `fvsSelectVariantC` as shown above.
+
 On Windows, call `Sys.setlocale("LC_ALL", "C")` in R before loading the
 library. Under R's default locale, the GNU Fortran runtime linked into
 `FVS.dll` can end the R process on the first simulation call
@@ -165,13 +175,12 @@ symbol files would need tools the original build never used.
 The regression tests need the `sqlite3` command-line program on the `PATH`.
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
-  --immediate 5d5becbf --program 'FVS --variant={variant}' --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
 ```
 
 The parity runner uses the keyword decks under `tests/FVSxx` and compares
-generated files and exit statuses with the committed references. For the
-per-variant SP14 programs, the comparison revision is `5d5becbf`.
+outputs and exit statuses against the pinned SP17 program and the immediate
+baseline. Use `--reference sp14` to compare the older per-variant builds.
 [Parity guidance](tests/parity/README.md)
 
 ## Repository layout

@@ -4,17 +4,15 @@ RANN, ESRANN and SVRANN each keep a seed in COMMON and expose ENTRY points that
 reseed, save or restore it; BACHLO draws normal deviates from whichever of the
 three it is passed. MOD08a moved the three groups intact into RANN_MOD,
 ESRANN_MOD and SVRANN_MOD, gave BACHLO_MOD's RANGEN dummy the explicit
-interface UNIFORM_DRAW, and kept the legacy files as external wrappers.
+interface UNIFORM_DRAW, and originally preserved the legacy wrappers.
 
 One driver runs a fixed invocation order against each stream: reseeding with
 odd and even seeds, restarting from the stored seed, saving and restoring the
 state mid-stream, interleaving the three streams, and BACHLO with every
 generator (including the zero and negative standard deviations that consume no
 draws). Every value and every saved state is printed as its bit pattern. The
-driver is built twice: with the frozen pre-MOD08 sources (--frozen, default
-PRE_MOD08), and with the working tree's modules and wrappers. In the current
-build the order runs once through the module procedures and once through the
-legacy external names, so both paths are compared with the original bytes.
+driver runs the same sequence with the frozen pre-MOD08 sources and the
+working tree's checked modules. Their output bytes must match.
 
 Compiler controls then require the module interfaces to reject calls that the
 legacy externals accept: an INTEGER draw, a REAL seed passed to RANNGET, a
@@ -43,12 +41,11 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD08a; its RANN, ESRANN, SVRANN and BACHLO are the oracle.
 PRE_MOD08 = "ae45f35a48b38d8c447901e5638485a40426141f"
 LEGACY = ("base/rann.f90", "estb/esrann.f90", "base/svrann.f90", "base/bachlo.f90")
-CURRENT = ("base/rann_mod.f90", "estb/esrann_mod.f90", "base/svrann_mod.f90", "base/bachlo_mod.f90",
-           *LEGACY)
+CURRENT = ("base/rann_mod.f90", "estb/esrann_mod.f90", "base/svrann_mod.f90", "base/bachlo_mod.f90")
 INCLUDES = ("common/RANCOM.f90", "common/ESRNCM.f90", "common/SVRCOM.f90")
 
-# The order is written once and instantiated twice: SEQMOD imports the module
-# procedures (current build only), SEQEXT names the legacy externals.
+# Both builds use the same sequence. SEQMOD imports the current procedures;
+# SEQEXT calls the original externals in the frozen build.
 SEQUENCE = """subroutine {name}(TAG)
 {uses}  implicit none
   include 'RANCOM.f90'
@@ -144,7 +141,6 @@ DRIVER = """program RNGCHECK
 #else
   call SEQEXT('module')
 #endif
-  call SEQEXT('external')
 end program RNGCHECK
 
 subroutine SHOW(WHAT, VALUE, STATE)
@@ -194,9 +190,9 @@ def stage(directory: Path, root: Path, revision: str | None, names: tuple[str, .
 
 def build_and_run(directory: Path, sources: list[Path], includes: Path, current: bool,
                   env: dict[str, str]) -> bytes:
-    (directory / "sequences.f90").write_text(
-        SEQUENCE.format(name="SEQEXT", uses="", decls=EXTERNAL_DECLS)
-        + ("\n" + SEQUENCE.format(name="SEQMOD", uses=MODULE_USES, decls="") if current else ""))
+    sequence = (SEQUENCE.format(name="SEQMOD", uses=MODULE_USES, decls="") if current
+                else SEQUENCE.format(name="SEQEXT", uses="", decls=EXTERNAL_DECLS))
+    (directory / "sequences.f90").write_text(sequence)
     (directory / "driver.f90").write_text(DRIVER)
     program = directory / ("rngcheck.exe" if WINDOWS else "rngcheck")
     command = ["gfortran", *FLAGS, *(["-DCURRENT"] if current else []), f"-I{includes}", f"-J{directory}",
@@ -259,12 +255,7 @@ def main() -> int:
             results.append(f"FAIL sequence: output differs from {frozen[:8]} "
                            f"({len(before)} and {len(after)} bytes; first differing line {first + 1})")
         else:
-            module, external = before.split(b"=== sequence external\n")
-            if module.split(b"\n", 1)[1] != external:
-                results.append("FAIL sequence: the frozen module and external passes disagree")
-            else:
-                results.append(f"PASS sequence: {len(before)} bytes, {lines} lines identical to {frozen[:8]}; "
-                               "module and external paths agree")
+            results.append(f"PASS sequence: {len(before)} bytes, {lines} lines identical to {frozen[:8]}")
         results += check_controls(work, new_dir, includes, env)
     for line in results:
         print(line)

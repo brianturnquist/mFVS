@@ -3,7 +3,7 @@ all : wct01 wct02 WCRegen
 
 wct01 : 
 	@echo Test wct01, basic functionality 
-	../../bin/FVSwc --keywordfile=wct01.key
+	../../bin/FVS --variant=wc --keywordfile=wct01.key
 	grep -v "\-999" wct01.sum      > wct01.tmp
 	grep -v "\-999" wct01.sum.save > wct01.tmp.save
 	-diff -w wct01.tmp wct01.tmp.save
@@ -12,8 +12,8 @@ wct01 :
 
 wct02 : 
 	@echo Test wct02, stop/restart, output should match wct01
-	../../bin/FVSwc --keywordfile=wct01.key --stoppoint=2,2040,wct.stop
-	../../bin/FVSwc --restart=wct.stop
+	../../bin/FVS --variant=wc --keywordfile=wct01.key --stoppoint=2,2040,wct.stop
+	../../bin/FVS --variant=wc --restart=wct.stop
 	grep -v "\-999" wct01.sum      > wct01.tmp
 	grep -v "\-999" wct01.sum.save > wct01.tmp.save
 	-diff -w wct01.tmp wct01.tmp.save
@@ -23,7 +23,7 @@ wct02 :
 WCRegen :
 	@echo "Test WCRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
 	rm -f WCRegen.out WCRegen.sum
-	-../../bin/FVSwc --keywordfile=WCRegen.key
+	-../../bin/FVS --variant=wc --keywordfile=WCRegen.key
 	@echo "Test WCRegen ended"
 
 clean:

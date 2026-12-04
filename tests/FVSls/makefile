@@ -3,7 +3,7 @@ all : lst01 lst02 LSRegen
 
 lst01 : 
 	@echo Test lst01, basic functionality 
-	../../bin/FVSls --keywordfile=lst01.key
+	../../bin/FVS --variant=ls --keywordfile=lst01.key
 	grep -v "\-999" lst01.sum      > lst01.tmp
 	grep -v "\-999" lst01.sum.save > lst01.tmp.save
 	-diff -w lst01.tmp lst01.tmp.save
@@ -13,8 +13,8 @@ lst01 :
  
 lst02 : 
 	@echo Test lst02, stop/restart, output should match lst01
-	../../bin/FVSls --keywordfile=lst01.key --stoppoint=2,2040,lst.stop
-	../../bin/FVSls --restart=lst.stop
+	../../bin/FVS --variant=ls --keywordfile=lst01.key --stoppoint=2,2040,lst.stop
+	../../bin/FVS --variant=ls --restart=lst.stop
 	grep -v "\-999" lst01.sum      > lst01.tmp
 	grep -v "\-999" lst01.sum.save > lst01.tmp.save
 	-diff -w lst01.tmp lst01.tmp.save
@@ -24,7 +24,7 @@ lst02 :
 LSRegen :
 	@echo "Test LSRegen (SP09 + MOD14: partial establishment model, planting and sprouting)"
 	rm -f LSRegen.out LSRegen.sum
-	-../../bin/FVSls --keywordfile=LSRegen.key
+	-../../bin/FVS --variant=ls --keywordfile=LSRegen.key
 	@echo "Test LSRegen ended"
 
 clean : 

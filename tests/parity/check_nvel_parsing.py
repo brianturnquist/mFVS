@@ -364,12 +364,12 @@ def compile_nvel(source: Path, names: list[str], build: Path, jobs: int) -> Path
 
 
 def listed_nvel() -> list[str]:
-    """NVEL Fortran sources compiled by at least one variant."""
+    """NVEL Fortran sources in the common build."""
     names = set()
-    for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
-        for entry in source_entries(manifest):
-            if entry.startswith("../volume/NVEL/") and entry.endswith(".f90"):
-                names.add(entry.removeprefix("../volume/NVEL/"))
+    manifest = ROOT / "bin/FVS_sourceList.txt"
+    for entry in source_entries(manifest):
+        if entry.startswith("../volume/NVEL/") and entry.endswith(".f90"):
+            names.add(entry.removeprefix("../volume/NVEL/"))
     return sorted(names)
 
 
@@ -487,12 +487,12 @@ def block_data_codes(name: str) -> list[str]:
     """
     values = set()
     statement = re.compile(rf"^\s*{name}\s*(?:\([^)]*\))?\s*=\s*\[[^\]]*?::(.*?)\]", re.I | re.M | re.S)
-    for manifest in (ROOT / "bin").glob("FVS??_sourceList.txt"):
-        for entry in source_entries(manifest):
-            if re.search(r"/blkdat_[a-z]{2}\.f90$", entry):
-                text = (manifest.parent / entry).read_text()
-                for block in statement.findall(text):
-                    values.update(v.ljust(4)[:4] for v in re.findall(r"'([^']*)'", block))
+    manifest = ROOT / "bin/FVS_sourceList.txt"
+    for entry in source_entries(manifest):
+        if re.search(r"/blkdat_[a-z]{2}\.f90$", entry):
+            text = (manifest.parent / entry).read_text()
+            for block in statement.findall(text):
+                values.update(v.ljust(4)[:4] for v in re.findall(r"'([^']*)'", block))
     return sorted(values)
 
 

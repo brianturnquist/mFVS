@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! base/filopn.f90 keeps the legacy external procedures.
 module FILOPN_MOD
+  use FILCLOSE_MOD, only: FILClose
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -15,7 +16,6 @@ contains
 
   subroutine FILOPN
     use DBSCASE_MOD, only: DBSVKFN
-    use DBSCLOSE_MOD, only: DBSCLOSE
     use KEYRDR_MOD, only: KEYFN
     use ISTLNB_MOD, only: ISTLNB
     use MYOPEN_MOD, only: MYOPEN
@@ -275,30 +275,6 @@ contains
 
     return
 
-    entry FILClose
-    call DBSCLOSE(.true.,.true.)
-    inquire(unit = iread,opened = LOPEN)
-    if (LOPEN) close(unit = iread)
-    if (JOSTND.ne.6) then
-       inquire(unit = JOSTND,opened = LOPEN)
-       if (LOPEN) close(unit = JOSTND)
-    end if
-    inquire(unit = ISTDAT,opened = LOPEN)
-    if (LOPEN) close(unit = ISTDAT)
-    inquire(unit = JOTREE,opened = LOPEN)
-    if (LOPEN) close(unit = JOTREE)
-    inquire(unit = JOSUM,opened = LOPEN)
-    if (LOPEN) close(unit = JOSUM)
-    inquire(unit = JOLIST,opened = LOPEN)
-    if (LOPEN) close(unit = JOLIST)
-    inquire(unit = JOSUME,opened = LOPEN)
-    if (LOPEN) close(unit = JOSUME)
-    if (JSVOUT.gt.0) then
-       inquire(unit = JSVOUT,opened = LOPEN)
-       if (LOPEN) close(unit = JSVOUT)
-    end if
-
-    return
   end subroutine FILOPN
 
   subroutine openIfClosed (ifileref,sufx,lok)

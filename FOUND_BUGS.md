@@ -2766,3 +2766,21 @@ library, R failed in none of 10 runs, and the `Rapi.R` transcript from the SP14
 library was otherwise unchanged. `tests/APImemTables/memtables_r.R` and
 `tests/APIviaR/Rapi.R` now set it. Other R clients, including rFVS users
 on Windows, should do the same until the toolchain's libgfortran is fixed.
+
+## 86. BC's SEILTDG declares padded outputs for native-size DGF buffers
+
+**Variant:** BC, on both `LV2ATV` paths in `vbase/dgf_mod.f90`.
+
+**Status:** found in SP18a, 4 December 2026. The two calls still use the
+external wrapper in `canada/bc/becset.f90`.
+
+Each call passes seven real arrays and one logical array with `MAXSP_BC`
+(15) elements. `BECSET_MOD` declares the corresponding SEILTDG dummies
+with the shared capacity `MAXSP` (108). GNU Fortran 15.2 rejects both
+calls through the checked interface. The entry writes only `CFG_MAXSP`
+elements, which is 15 in BC. The standard and poisoned SP17 suites and
+the SP18a suite preserve the observed results on the BC decks.
+
+**Proposed repair:** give the eight BC-only dummy arrays their native
+extent and check both call paths with a BC `BECINFO` deck before removing
+the wrapper.

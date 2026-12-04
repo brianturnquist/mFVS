@@ -6,7 +6,7 @@ Hardwood :
 	@echo "Test Hardwood (1 stands)"
 	rm -f FVSOutHardwood.db
 	rm -f Hardwood.out Hardwood.sng Hardwood.trl
-	-../../bin/FVSon --keywordfile=Hardwood.key
+	-../../bin/FVS --variant=on --keywordfile=Hardwood.key
 	grep -v "\-999" Hardwood.sum      > Hardwood.tmp
 	grep -v "\-999" Hardwood.sum.save > Hardwood.tmp.save
 	-diff -w Hardwood.tmp Hardwood.tmp.save
@@ -50,18 +50,18 @@ Hardwood :
 ONFocused :
 	@echo "Test ONFocused (2 stands, fire and volume options)"
 	rm -f ONFocused.db ONFocused.out ONFocused.sum ONFocused.sng ONFocused.trl
-	-../../bin/FVSon --keywordfile=ONFocused.key
+	-../../bin/FVS --variant=on --keywordfile=ONFocused.key
 	@echo "Test ONFocused ended"
 
 ONRestart :
 	@echo "Test ONRestart (straight run, then stop in 2019 and restart)"
 	rm -f ONRestart.db ONRestart_full.db ONRestart.out ONRestart_full.out ONRestart.sum ONRestart_full.sum ONRestart.stop
-	-../../bin/FVSon --keywordfile=ONRestart.key
+	-../../bin/FVS --variant=on --keywordfile=ONRestart.key
 	-mv ONRestart.sum ONRestart_full.sum
 	-mv ONRestart.out ONRestart_full.out
 	-mv ONRestart.db ONRestart_full.db
-	-../../bin/FVSon --keywordfile=ONRestart.key --stoppoint=2,2019,ONRestart.stop
-	-../../bin/FVSon --restart=ONRestart.stop
+	-../../bin/FVS --variant=on --keywordfile=ONRestart.key --stoppoint=2,2019,ONRestart.stop
+	-../../bin/FVS --variant=on --restart=ONRestart.stop
 	-diff -w ONRestart_full.sum ONRestart.sum
 	@echo "Test ONRestart ended"
 
@@ -69,38 +69,38 @@ ONLimit :
 	@echo "Test ONLimit (5828 tree records; then stopped in 2019 and restarted)"
 	rm -f ONLimit.db ONLimitOut.db ONLimit.out ONLimit.sum
 	sqlite3 ONLimit.db "ATTACH 'FVSDataHardwood.db' AS s;   CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit;   CREATE TABLE FVS_TreeInit AS SELECT t.* FROM s.FVS_TreeInit t,   (WITH RECURSIVE r(k) AS (SELECT 1 UNION ALL SELECT k+1 FROM r WHERE k<62) SELECT k FROM r)   ORDER BY k, t.Tree_ID;   UPDATE FVS_TreeInit SET Tree_ID = rowid, Tree_Count = Tree_Count/62.0;"
-	-../../bin/FVSon --keywordfile=ONLimit.key
+	-../../bin/FVS --variant=on --keywordfile=ONLimit.key
 	rm -f ONLimitRestartOut.db ONLimitRestart.out ONLimitRestart.sum ONLimitRestart.stop
-	-../../bin/FVSon --keywordfile=ONLimitRestart.key --stoppoint=2,2019,ONLimitRestart.stop
-	-../../bin/FVSon --restart=ONLimitRestart.stop
+	-../../bin/FVS --variant=on --keywordfile=ONLimitRestart.key --stoppoint=2,2019,ONLimitRestart.stop
+	-../../bin/FVS --variant=on --restart=ONLimitRestart.stop
 	@echo "Test ONLimit ended"
 
 ONCrnmult :
 	@echo "Test ONCrnmult (bug 44)"
 	rm -f ONCrnmult.db ONCrnmult.out ONCrnmult.sum
-	-../../bin/FVSon --keywordfile=ONCrnmult.key
+	-../../bin/FVS --variant=on --keywordfile=ONCrnmult.key
 	@echo "Test ONCrnmult ended"
 
 ONExtStubs :
 	@echo "Test ONExtStubs (SP08 + MOD14 stubs: climate, cover, mistletoe, root disease, economics, fertilization, ORGANON)"
 	rm -f ONExtStubs.db ONExtStubs.out ONExtStubs.sum
-	-../../bin/FVSon --keywordfile=ONExtStubs.key
+	-../../bin/FVS --variant=on --keywordfile=ONExtStubs.key
 	@echo "Test ONExtStubs ended"
 
 ONStubOnly :
 	@echo "Test ONStubOnly (MOD14 stub-only extensions: MPB, DFTM, WSBW, BRUST, DFB)"
 	rm -f ONStubOnly.db ONStubOnly.out ONStubOnly.sum
-	-../../bin/FVSon --keywordfile=ONStubOnly.key
+	-../../bin/FVS --variant=on --keywordfile=ONStubOnly.key
 	@echo "Test ONStubOnly ended"
 
 ONGevorkiantz :
 	@echo "Test ONGevorkiantz (SP12 / bug 75: volume method 5 through OCFVOL and OBFVOL)"
 	rm -f ONGevorkiantz.db ONGevorkiantz.out ONGevorkiantz.sum ONGevorkiantz.sng
-	-../../bin/FVSon --keywordfile=ONGevorkiantz.key
+	-../../bin/FVS --variant=on --keywordfile=ONGevorkiantz.key
 	@echo "Test ONGevorkiantz ended"
 
 ONNatcrs :
 	@echo "Test ONNatcrs (SP12: volume method 6 through NATCRS_ARGS13 and the FMSVOL adapter)"
 	rm -f ONNatcrs.db ONNatcrs.out ONNatcrs.sum ONNatcrs.sng
-	-../../bin/FVSon --keywordfile=ONNatcrs.key
+	-../../bin/FVS --variant=on --keywordfile=ONNatcrs.key
 	@echo "Test ONNatcrs ended"

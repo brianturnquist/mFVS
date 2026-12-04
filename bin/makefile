@@ -59,7 +59,7 @@ $(info mingw64: $(mingw64); FCprf: $(FCprf); CCprf: $(CCprf))
 export CC = gcc
 export FC = gfortran 
 # Keep power rounding fixed by R04; disable optimization with FVS_FOPT=-O0.
-# Per-variant settings track this override and invalidate affected receipts.
+# Build settings track this override and invalidate affected receipts.
 export FVS_FOPT ?= -O2 -ffp-contract=off
 export FFLAGS = $(PIC) $(FVS_FOPT) -g -cpp -DCMP${CC} -Wall -Wno-integer-division -ffpe-trap=invalid,zero,underflow,overflow,denormal -fbacktrace $(if $(filter 1,$(FVS_NATIVE_SOURCES)),-I.)
 # C optimization is scoped at the individual object rules below.
@@ -125,54 +125,25 @@ VERSION_FLAGS = \
 export FFLAGS += $(VERSION_FLAGS)
 # --------------------------------------------------------------------------
 
-# Lists are: FVSprgs (all varaints), CANprgs (Canada variants), USprgs (US variants)
-
-ifndef sourceFileList
-export FVSprgs := $(subst _sourceList.txt,,$(shell ls FVS*_sourceList.txt))
-$(info FVSprgs: $(FVSprgs))
+# The child make sees the one canonical source selection. Keep the source
+# read simply expanded so MSYS does not run a shell for every recipe (bug 69).
+ifdef FVS_BUILD_CHILD
+ sourceFileList := ../FVS_sourceList.txt
+ sourceList := $(shell cat $(sourceFileList) ../FVS_common_sources.txt)
+ include_names := $(notdir $(shell cat $(FVS_ROOT)/bin/fortran_includes.txt))
+ includes := $(notdir $(filter %.F77 %.INC %.inc %.h,$(sourceList))) $(filter $(include_names),$(notdir $(sourceList)))
+ source := $(filter-out $(includes),$(notdir $(filter %.c %.f %.f90 %.F90 %.F %.for %.cpp,$(sourceList))))
+ object := $(addsuffix .o,$(basename $(source)))
 endif
 
-CANprgs := FVSbc FVSon
-$(info CANprgs: $(CANprgs))
+all: FVS$(SLIBSUFX) FVS$(PRGSUFX)
 
-USprgs := FVSak FVSbm FVSca FVSci FVScr FVScs FVSec FVSem FVSie FVSkt FVSls FVSnc FVSne FVSoc FVSop FVSpn FVSsn FVSso FVStt FVSut FVSwc FVSws
-$(info USprgs: $(USprgs))
+.PHONY: clean
+clean:
+	rm -frv FVS_buildDir .shared_build .build_tool FVS$(SLIBSUFX) FVS$(PRGSUFX)
 
-# the following variables are not processed until sourceFileList is defined...and that happens
-# when the first rule fires (the %.setup rule).
-ifdef sourceFileList
- ifndef sourceList
-  export sourceFileList
-  # Simply expanded: Make re-expands an exported recursive variable for every
-  # recipe it starts, so a $(shell) here ran once per compile and, where process
-  # creation is slow (Windows/MSYS), left a -j build effectively serial (bug 69).
-  # Keep the full manifest inside Make. PRGPRM comes first, followed by
-  # the common sources in link order.
-  sourceList := $(shell cat $(sourceFileList) $(wildcard $(dir $(sourceFileList))FVS_common_sources.txt))
-  # Converted includes retain .f90 names but are never compiled alone.
-  include_names := $(notdir $(shell cat $(FVS_ROOT)/bin/fortran_includes.txt))
-  includes := $(notdir $(filter %.F77 %.INC %.inc %.h,$(sourceList))) $(filter $(include_names),$(notdir $(sourceList)))
-  source := $(filter-out $(includes),$(notdir $(filter %.c %.f %.f90 %.F90 %.F %.for %.cpp, $(sourceList))))
-  object := $(addsuffix .o,$(basename $(source)))
- endif
-endif
-
-# all builds the single program and library. Canada and US keep the
-# transitional per-variant targets until SP18.
-#              clean (removes build directories containing copies of source files and objects)
-
-all : FVS$(SLIBSUFX) FVS$(PRGSUFX)
-
-Canada : $(addsuffix $(SLIBSUFX),$(CANprgs)) $(addsuffix $(PRGSUFX),$(CANprgs))
-
-US : $(addsuffix $(SLIBSUFX),$(USprgs)) $(addsuffix $(PRGSUFX),$(USprgs))
-
-clean :
-	rm -frv *_buildDir .shared_build .build_tool $(addsuffix $(SLIBSUFX),$(FVSprgs)) $(addsuffix $(PRGSUFX),$(FVSprgs))
-
-# Packaging is opt-in. The linker writes stripped release copies from each
-# variant's objects, in link order; developer binaries are never changed.
-FVS_PACKAGE_VARIANTS ?= FVS
+# Packaging is opt-in. The linker writes stripped release copies from the
+# model objects, in link order; developer binaries are never changed.
 FVS_PACKAGE_DIR ?= $(FVS_ROOT)/bin/release
 ifeq ($(OSARCH),osx)
 FVS_RELEASE_LDFLAGS ?= -Wl,-S -Wl,-x
@@ -181,9 +152,10 @@ FVS_RELEASE_LDFLAGS ?= -Wl,--strip-debug
 endif
 export FVS_PACKAGE_DIR FVS_RELEASE_LDFLAGS
 .PHONY: package
-package: $(addsuffix .package,$(FVS_PACKAGE_VARIANTS))
+package: FVS.setup
+	$(MAKE) --file=../makefile --directory=FVS_buildDir FVS_BUILD_CHILD=1 FVS.release
 
-ifndef sourceFileList
+ifndef FVS_BUILD_CHILD
 
 ifneq ($(FVS_PACKAGE_SYMBOLS),)
 $(error FVS_PACKAGE_SYMBOLS was removed: separate symbols need tools the original build never used; keep the developer binaries instead)
@@ -201,23 +173,12 @@ $(FVS_TOOL_NAME): fvsbuild.c
 	$(FVS_HOST_CC) -O2 -o $(FVS_TOOL_TEMP) fvsbuild.c && $(FVS_TOOL_TEMP) install-self $@
 
 # Both artifacts share one setup; the child tracks selected inputs/settings.
-define variantRules
-$(1).setup: FORCE $$(FVS_TOOL_NAME)
-$(1)$$(SLIBSUFX) $(1)$$(PRGSUFX) : $(1).setup
-$(1).package: $(1).setup
-	$$(MAKE) --file=../makefile --directory=$(1)_buildDir buildDir=$(1)_buildDir \
-	         sourceFileList=../$(1)_sourceList.txt $(1).release
-endef
-$(foreach prg,$(FVSprgs),$(eval $(call variantRules,$(prg))))
+.PHONY: FVS.setup
+FVS$(SLIBSUFX) FVS$(PRGSUFX): FVS.setup
 
-.PHONY: FORCE $(addsuffix .package,$(FVSprgs))
-FORCE:
-
-%.setup : 
-	mkdir -pv $(basename $@)_buildDir
-	$(MAKE) --file=../makefile --directory=$(basename $@)_buildDir \
-	               buildDir=$(basename $@)_buildDir \
-                 sourceFileList=../$(basename $@)_sourceList.txt $(basename $@).prg
+FVS.setup: $(FVS_TOOL_NAME)
+	mkdir -pv FVS_buildDir
+	$(MAKE) --file=../makefile --directory=FVS_buildDir FVS_BUILD_CHILD=1 FVS.prg
 endif
 
 .SUFFIXES :
@@ -225,15 +186,14 @@ endif
 # Object receipts own compilation; .mod files are compiler side effects.
 .PRECIOUS : $(object)
 
-ifdef sourceFileList
-variant_name := $(patsubst %_sourceList.txt,%,$(notdir $(sourceFileList)))
+ifdef FVS_BUILD_CHILD
 fortran_objects := $(addsuffix .o,$(basename $(filter %.f %.f90 %.F90 %.F %.for,$(source))))
 c_objects := $(addsuffix .o,$(basename $(filter %.c %.cpp,$(source))))
 $(object) $(addsuffix .stamp,$(object)): FVS_SHARED_KIND =
 $(object) $(addsuffix .stamp,$(object)): FVS_COMPILE_PREFIX =
 FVS_DEPFLAGS = -MMD -MP -MF $(basename $(1)).d -MT $(1).stamp
 
-# Stage and inspect only this variant. The compiler's .d files then track active
+# Stage and inspect the canonical source list. The compiler's .d files then track active
 # direct/transitive includes, and the bootstrap graph orders every USE producer.
 # $(shell) can inherit a parent's target-specific environment on older Make.
 # Quote and pass this parse's settings explicitly, including recursive restores.
@@ -243,19 +203,19 @@ ifneq ($(FVS_PREPARED),ready)
 $(error Cannot prepare selected source dependencies)
 endif
 
-.PHONY: $(variant_name).prg
-$(variant_name).prg: ../$(variant_name)$(PRGSUFX) ../$(variant_name)$(SLIBSUFX)
+.PHONY: FVS.prg
+FVS.prg: ../FVS$(PRGSUFX) ../FVS$(SLIBSUFX)
 
 # Independent link targets converge on the same objects in a parallel build.
 # Local receipts also detect immutable shared objects restored from an older cache.
-../$(variant_name)$(PRGSUFX): $(object) $(addsuffix .stamp,$(object)) .link-inputs .link.flags
+../FVS$(PRGSUFX): $(object) $(addsuffix .stamp,$(object)) .link-inputs .link.flags
 ifeq (${OSARCH},w64)
 	$(FCprf)$(LD) -static -o $@ $(object)
 else
 	$(LD) -o $@ $(object) $(DBLINK)
 endif
 
-../$(variant_name)$(SLIBSUFX): $(filter-out main.o,$(object)) $(addsuffix .stamp,$(object)) .link-inputs .link.flags
+../FVS$(SLIBSUFX): $(filter-out main.o,$(object)) $(addsuffix .stamp,$(object)) .link-inputs .link.flags
 ifeq (${OSARCH},w64)
 	$(FCprf)$(LD) -static -shared -Wl,--export-all-symbols -o $@ $(filter-out main.o,$(object))
 else
@@ -264,10 +224,10 @@ endif
 
 # Release copies: the developer link commands plus FVS_RELEASE_LDFLAGS, which
 # omit debug information (and, on macOS, local symbols) as strip did in O28.
-release_program = "$(FVS_PACKAGE_DIR)/$(variant_name)$(strip $(PRGSUFX))"
-release_library = "$(FVS_PACKAGE_DIR)/$(variant_name)$(strip $(SLIBSUFX))"
-.PHONY: $(variant_name).release
-$(variant_name).release: $(object) $(addsuffix .stamp,$(object))
+release_program = "$(FVS_PACKAGE_DIR)/FVS$(strip $(PRGSUFX))"
+release_library = "$(FVS_PACKAGE_DIR)/FVS$(strip $(SLIBSUFX))"
+.PHONY: FVS.release
+FVS.release: $(object) $(addsuffix .stamp,$(object))
 	mkdir -pv "$(FVS_PACKAGE_DIR)"
 ifeq (${OSARCH},w64)
 	$(FCprf)$(LD) -static $(FVS_RELEASE_LDFLAGS) -o $(release_program) $(object)
@@ -301,7 +261,7 @@ sqlite3.o fvsqlite3.o sqlite3.o.stamp fvsqlite3.o.stamp: FVS_SHARED_KIND = sqlit
 sqlite3.o fvsqlite3.o sqlite3.o.stamp fvsqlite3.o.stamp: FVS_COMPILE_PREFIX = $(FVS_SHARED_COMPILE)
 
 # Only the audited C implementation is shared; Canadian CFIM C++ stays local.
-ifdef sourceFileList
+ifdef FVS_BUILD_CHILD
 fofem_objects := $(addsuffix .o,$(basename $(notdir $(filter ../fire/fofem/%.c,$(sourceList)))))
 $(fofem_objects) $(addsuffix .stamp,$(fofem_objects)): FVS_SHARED_KIND = fofem
 $(fofem_objects) $(addsuffix .stamp,$(fofem_objects)): FVS_COMPILE_PREFIX = $(FVS_SHARED_COMPILE)

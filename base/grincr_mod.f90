@@ -15,7 +15,8 @@ contains
   subroutine GRINCR (DEBUG,IPMODI,LTMGO,LMPBGO,LDFBGO, &
        & LBWEGO,LCVATV)
     use EVMON_MOD, only: EVMON
-    use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode, fvsStopPoint
+    use CMDLINE_MOD, only: fvsGetRestartCode, fvsGetRtnCode
+    use FVS_CONTROL_MOD, only: fvsStopPoint
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
     use HABTYP_MOD, only: HABTYP
     use MORTS_MOD, only: MORTS

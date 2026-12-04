@@ -14,6 +14,7 @@ module DGDRIV_MOD
 contains
 
   subroutine DGDRIV
+    use BECSET_MOD, only: SEIMORT
     use DBSCALIB_MOD, only: DBSCALIB
     use GRDTIM_MOD, only: GRDTIM
     use REVISE_MOD, only: REVISE

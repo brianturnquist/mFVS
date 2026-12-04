@@ -48,20 +48,21 @@ class SuiteStatusChecks(unittest.TestCase):
         source.write_text(MODEL)
         subprocess.run(["gcc", str(source), "-o", str(cls.program)], check=True)
 
-    def run_fixture(self, case: str) -> list[str]:
-        deck = self.root / case / "FVSie"
+    def run_fixture(self, case: str, recipe: str = "FVSie") -> list[str]:
+        deck = self.root / f"{case}-{recipe}" / "FVSie"
         deck.mkdir(parents=True)
-        (deck / "makefile").write_text("all:\n\t-../../bin/FVSie\n\t@echo Test fixture ended\n")
+        (deck / "makefile").write_text(f"all:\n\t-../../bin/{recipe}\n\t@echo Test fixture ended\n")
         return run_decks(deck, "ie", f"FVSkt {case}", self.program, deck / "suite.log", os.environ)
 
     def test_success_and_normal_nonzero_stop(self) -> None:
         self.assertIn("FVS process status 0", self.run_fixture("pass"))
         self.assertIn("FVS process status 20", self.run_fixture("stop"))
+        self.assertIn("FVS process status 0", self.run_fixture("pass", "FVS --variant=ie"))
 
     def test_crash_after_writing_expected_output(self) -> None:
         with self.assertRaisesRegex(RuntimeError, r"FVS invocation 1 crashed"):
             self.run_fixture("crash")
-        self.assertEqual((self.root / "crash" / "FVSie" / "model.out").read_bytes(),
+        self.assertEqual((self.root / "crash-FVSie" / "FVSie" / "model.out").read_bytes(),
                          b"the same model output\n")
 
     def test_missing_status(self) -> None:

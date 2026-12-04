@@ -16,7 +16,7 @@ import DBSCASE_MOD, so the stub is also built as that module; the frozen
 routines still call the driver's external stub.
 
 R06 repaired bug 65's orphaned statements. The frozen routine therefore gets
-the same per-row finalize, a corrected reference as in check_stkval.py, and
+the same per-row finalize, and
 the current routine must leave no statement outstanding. An unrepaired copy
 runs the two-stand case to show that the check still sees the leak.
 """
@@ -104,20 +104,25 @@ def build(directory: Path) -> Path:
     original = subprocess.check_output(
         ["git", "-C", str(ROOT), "show", f"{BASELINE}:vdbsqlite/dbsreference.f90"], text=True)
     if (original.count("subroutine DBSREFERENCE") != 1 or "Begin;" in original
-            or original.count(LEAK) != 1):
+            or original.count(LEAK) != 1 or original.count("do I = 1,MAXSP") != 1):
         raise SystemExit("unexpected baseline DBSREFERENCE")
+    # Keep the shared COMMON layout and run the frozen loop over IE's active
+    # species. Its original PRGPRM used that same count as the capacity.
+    original = original.replace("subroutine DBSREFERENCE\n", "subroutine DBSREFERENCE\n"
+                                "  use NATIVE_EXTENTS_MOD, only: MAXSP_IE\n", 1)
+    original = original.replace("do I = 1,MAXSP", "do I = 1,MAXSP_IE", 1)
     (directory / "original.f90").write_text(original.replace(LEAK, REPAIR).replace(
         "subroutine DBSREFERENCE", "subroutine BASE_DBSREFERENCE"))
     (directory / "unrepaired.f90").write_text(
         original.replace("subroutine DBSREFERENCE", "subroutine UNREPAIRED_DBSREFERENCE"))
     (directory / "probes.c").write_text(PROBES)
-    manifest = ROOT / "bin" / "FVSie_sourceList.txt"
+    manifest = ROOT / "bin" / "FVS_sourceList.txt"
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in source_entries(manifest)}
-    # MOD11d/MOD11e moved both routines into modules; their legacy files are wrappers.
-    modules = [name for name in ("dbsreference_mod.f90", "dbsfmcanpr_mod.f90") if name in selected]
+    # The checked module routines are the same ones used in the combined build.
+    modules = ("dbsreference_mod.f90", "dbsfmcanpr_mod.f90")
     for name in ("PRGPRM.f90", "DBSCOM.f90", "CONTRL.f90", "PLOT.f90", "VOLSTD.f90",
-                 "varcfg_mod.f90", "dbsreference.f90", "dbsfmcanpr.f90", "sqlite3.c", "fvsqlite3.c",
+                 "native_extents_mod.f90", "varcfg_mod.f90", "sqlite3.c", "fvsqlite3.c",
                  *modules):
         shutil.copy2(selected[name], directory / name)
     (directory / "dbscase_stub_mod.f90").write_text(DBSCASE_STUB_MOD)
@@ -128,9 +133,9 @@ def build(directory: Path) -> Path:
                     "-DSQLITE_OMIT_LOAD_EXTENSION", "sqlite3.c", "fvsqlite3.c", "probes.c"],
                    cwd=directory, check=True)
     subprocess.run(["gfortran", "-cpp", "-DCMPgcc", "-g", "-fcheck=all", "-fbacktrace",
-                    "-ffpe-trap=invalid,zero,overflow", "varcfg_mod.f90", "dbscase_stub_mod.f90",
+                    "-ffpe-trap=invalid,zero,overflow", "native_extents_mod.f90", "varcfg_mod.f90", "dbscase_stub_mod.f90",
                     "original.f90", "unrepaired.f90", *modules,
-                    "dbsreference.f90", "dbsfmcanpr.f90", "driver.f90", "sqlite3.o", "fvsqlite3.o", "probes.o",
+                    "driver.f90", "sqlite3.o", "fvsqlite3.o", "probes.o",
                     "-o", "check"], cwd=directory, check=True)
     return directory / "check"
 

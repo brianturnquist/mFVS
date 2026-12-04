@@ -11,12 +11,37 @@ import sys
 import tempfile
 
 from check_variant_defaults import active_limits
-from module_inventory import ROOT, manifest_views
+from check_suite import variants_in
+from module_inventory import ROOT
 
 INT = C.POINTER(C.c_int)
 DOUBLE = C.POINTER(C.c_double)
 STRING = C.POINTER(C.c_char_p)
 REF = C.byref
+
+
+# GNU ABI names from the SP17 library. Exercise signatures below, and keep
+# the remaining entry points resolvable for existing callers.
+API_SYMBOLS = """
+__fvsversion_MOD_fvsgetbuildinfo __fvsversion_MOD_fvsgetversion
+CfvsCloseFile CfvsEvmonAttr CfvsFFEAttrs CfvsSVSObjData
+CfvsSelectVariant CfvsSetCmdLine CfvsSpeciesAttr CfvsSpeciesCode
+CfvsStandID CfvsTreeAttr CfvsUnitConversion clearrestartcode_
+fvsCloseFileC fvsEvmonAttrC fvsFFEAttrsC fvsSVSObjDataC
+fvsSelectVariantC fvsSetCmdLineC fvsSpeciesAttrC fvsSpeciesCodeC
+fvsStandIDC fvsTreeAttrC fvsUnitConversionC fvs_
+fvsaddactivity_ fvsaddtrees_ fvsbrucedemars_ fvscleartable_
+fvsclosefile_ fvscuttrees_ fvsdimsizes_ fvsevmonattr_
+fvsffeattrs_ fvsgeticcode_ fvsgetkeywordfilename_ fvsgetrestartcode_
+fvsgetrtncode_ fvsgetstoppointcodes_ fvshannbare_ fvsoldfst_
+fvsoldgro_ fvsoldsec_ fvsrestart_ fvsrestartlaststand_
+fvssetcmdline_ fvssetmemorytables_ fvssetrtncode_ fvssetstoppointcodes_
+fvssierralog_ fvsspeciesattr_ fvsspeciescode_ fvsstandid_
+fvsstd_ fvsstoppoint_ fvssummary_ fvssvsdimsizes_
+fvssvsobjdata_ fvstablecolumns_ fvstabledims_ fvstablelist_
+fvstablenum_ fvstabletxt_ fvstreeattr_ fvsunitconversion_
+fvsvol_ getamstopping_
+""".split()
 
 
 def bind(library: C.CDLL, name: str, *arguments):
@@ -28,6 +53,8 @@ def bind(library: C.CDLL, name: str, *arguments):
 
 def check_library(path: Path, variant: str, species_only: bool) -> None:
     library = C.CDLL(str(path))
+    missing = [name for name in API_SYMBOLS if not hasattr(library, name)]
+    assert not missing, f"missing FVS API symbols: {', '.join(missing)}"
     select = bind(library, "fvsSelectVariantC", C.c_char_p, INT, INT)
     dim_sizes = bind(library, "fvsdimsizes_", *([INT] * 7))
     species_attr = bind(library, "fvsSpeciesAttrC", C.c_char_p, INT, C.c_char_p, DOUBLE, INT)
@@ -147,7 +174,7 @@ def check_library(path: Path, variant: str, species_only: bool) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("library", type=Path)
-    parser.add_argument("--variant", choices=sorted(manifest_views()), default="ie")
+    parser.add_argument("--variant", choices=variants_in(ROOT), default="ie")
     parser.add_argument("--species-only", action="store_true", help="skip the IE tree and restart deck")
     args = parser.parse_args()
     if args.variant != "ie" and not args.species_only:

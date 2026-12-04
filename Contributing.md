@@ -24,19 +24,17 @@ not authorize other arithmetic changes; see the [parity guidance](tests/parity/R
 The `.save` files in `tests/` contain results from upstream FVS releases, and some tests differ from them or stop with a non-zero code even in unmodified code. They therefore cannot show whether *your* change altered results. For module/procedure/state restructuring, compare with the fixed post-repair source and the immediate pre-change commit:
 
 ```sh
-python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
-  --immediate 5d5becbf --program 'FVS --variant={variant}' --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
 ```
 
-The suite checks source membership, runs the current decks on all three
-builds, and compares FVS exit statuses and generated files, including restart
-bytes. `--immediate REV` selects a committed pre-change version (default HEAD).
-`--baseline` controls new-source discovery. The fixed corrected reference is
-`513a51c5` with NVEL `2503c0de`. Quote both final comparison lines in the commit
-or pull request. See [the parity guidance](tests/parity/README.md) for exact
-identities, comparison rules and compiler-cache limits.
+The suite runs the current decks and compares exit statuses and generated
+files, including restart bytes. `--immediate REV` selects a committed
+pre-change version (default HEAD). The pinned corrected reference is SP17
+`3ecc8af7` with NVEL `2503c0de`. Include the final comparison lines in the
+commit or pull request. [Parity guidance](tests/parity/README.md)
 
-Also run the existing command without `--reference corrected` to retain the separate original-F77 comparison. Its manual equivalent is:
+At the original-F77 milestones, add `--reference original`. The manual
+equivalent uses the archived sources:
 
 1. **Build the reference.** Check out upstream commit `c2105365` in a separate directory, initialize its submodule and build it:
    ```sh
@@ -53,8 +51,9 @@ Also run the existing command without `--reference corrected` to retain the sepa
    BC also needs `../volume/NVEL/wdbkwtdata.inc`.
    For the R04 comparison, also apply the real-square rewrite performed by
    `reference_accommodations` in `tests/parity/prepare_builds.py`.
-2. **Run the tests in both trees.** Use the working tree's decks and test
-   makefiles on both builds. Run all 24 variants for a shared change.
+2. **Run the tests in both trees.** Use the same deck inputs on both builds.
+   Invoke the archived `FVSxx` executable in the reference and use
+   `FVS --variant=xx` in the working tree. Run all 24 defaults for a shared change.
 3. **Compare every generated file:** listing (`.out`), summary (`.sum`), tree lists, and database dumps. Ignore only lines that differ in run identifiers (UUIDs), dates, times and version strings. Anything else must match exactly.
 
 The original BC/ON test decks stop while reading keywords. Both variants now have separately verified keyword, volume, expression and summary repairs, so their pristine-reference comparisons differ. BC StandStructure now completes without its expression-related STOP 20 (see [FOUND_BUGS.md](FOUND_BUGS.md)). Compare restructuring against a reproducible corrected reference and its immediate baseline, while keeping the original-F77 comparison separate. Using a deliberately repaired baseline does not establish pristine-original Canadian simulation parity.

@@ -16,6 +16,12 @@ module MORTS_VBASE_MOD
 contains
 
   subroutine MORTS_VBASE
+    use BMTMRT_MOD, only: BMTMRT
+    use NWCMRT_MOD, only: NWCMRT
+    use SCOMRT_MOD, only: SCOMRT
+    use TTMRT_MOD, only: TTMRT
+    use UTMRT_MOD, only: UTMRT
+    use MSBMRT_MOD, only: MSBMRT
     use VARCFG_MOD, only: CFG_MAXSP
     implicit none
 
