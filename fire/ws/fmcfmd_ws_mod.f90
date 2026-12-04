@@ -21,6 +21,8 @@ contains
     use FMSHRUB_MOD, only: FMSHRUB
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
+    use FMFCOM_MOD, only: IDRYB, IDRYE, LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
+    use FMCOM_MOD, only: FMICR, FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, PERCOV
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -47,8 +49,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'

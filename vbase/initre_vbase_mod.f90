@@ -83,6 +83,8 @@ contains
     use KSSTAG_MOD, only: KSSTAG
     use SCREEN_MOD, only: JOSCRN, LSCRN
     use OUTCOM_MOD, only: ITITLE
+    use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
+         &CWTDBH
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -105,7 +107,6 @@ contains
 
     include  'HTCAL.f90'
 
-    include  'ECON.f90'
 
     include  'KEYCOM.f90'
 
@@ -117,7 +118,6 @@ contains
 
     include  'VARCOM.f90'
 
-    include  'CWDCOM.f90'
 
     include  'CALCOM.f90'
 

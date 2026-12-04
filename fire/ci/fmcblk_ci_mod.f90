@@ -16,11 +16,11 @@ contains
   subroutine FMCBLK_CI
     !  FORMERLY BLOCK DATA FMCBLK (SP07): ITS DATA STATEMENTS ARE NOW
     !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+    use FMPROP_MOD, only: FAPROP, BIOGRP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'FMPROP.f90'
 
     !     SPECIES LIST FOR CENTRAL IDAHO VARIANT.
 

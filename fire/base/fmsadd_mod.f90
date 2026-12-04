@@ -18,6 +18,9 @@ contains
     use FMCBIO_MOD, only: FMCBIO
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPGET
+    use FMCOM_MOD, only: DBHS, DENIH, DENIS, DEND, DSPDBH, FIRKIL, HARD, HTDEAD, HTIH, HTIS, &
+         &LFMON, MAXHT, MINHT, NSNAG, PSOFT, SNGNEW, SPS, YRDEAD
+    use FMFCOM_MOD, only: CRDCAY, BIOROOT
     implicit none
 
     ! PURPOSE:
@@ -70,8 +73,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     real    :: DENJ,MIDHT(MAXSP,19),MINDEN,TOTDEN,UNFIRE

@@ -68,7 +68,7 @@ contains
 
       !  AK
 
-      include 'ESCOMN.f90'
+      use ESCOMN_MOD, only: IFT0, OCURFT
       include 'PLOT.f90'
       include 'VARCOM.f90'
       integer :: MXL,MXI,MXR
@@ -105,8 +105,8 @@ contains
 
       !  BC
 
+      use ESHAP_MOD, only: ZBRSH
       include 'BCPLOT.f90'
-      include 'ESHAP.f90'
       integer :: MXL,MXR,MXI,IRECLN
       parameter (MXR = 2,MXL = 3,MXI = 1,IRECLN = 1024)
       integer :: I,J,K
@@ -310,7 +310,7 @@ contains
 
       !  EM
 
-      include 'EMCOM.f90'
+      use EMCOM_MOD, only: IEMTYP
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 1,MXR = 1)
 

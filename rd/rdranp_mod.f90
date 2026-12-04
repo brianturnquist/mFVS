@@ -15,6 +15,7 @@ contains
 
   real function RDRANP(PROP)
     use RDRANN_MOD, only: RDRANN
+    use RDCOM_MOD, only: OLDPRP, CDF
     implicit none
 
     !  THIS FUNCTION WILL RETURN A PROPORTION BASED ON A RANDOM DRAW GIVEN
@@ -70,7 +71,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'RDCOM.f90'
 
     logical :: LREV
     integer :: INTNUM,K,L

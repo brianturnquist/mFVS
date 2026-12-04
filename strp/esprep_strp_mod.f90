@@ -21,7 +21,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
     include 'PLOT.f90'
 
     ! Variables

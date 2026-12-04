@@ -13,6 +13,7 @@ module FMTRIP_MOD
 contains
 
   subroutine FMTRIP (ITFN,I,WEIGHT)
+    use FMCOM_MOD, only: CROWNW, FMICR, FMPROB, GROW, LFMON, OLDCRL, OLDHT, OLDCRW
     implicit none
 
     !  THIS FIRE/SNAGE MODEL SUBROUTINE IS USED
@@ -33,7 +34,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     integer :: I,ITFN,JJ

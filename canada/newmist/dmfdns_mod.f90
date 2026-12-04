@@ -13,6 +13,7 @@ module DMFDNS_MOD
 contains
 
   subroutine DMFDNS (Sp, Ptr, Index, P, D)
+    use DMCOM_MOD, only: FST, LST
     implicit none
 
     ! **DMFDNS -- NISI  Date of last revision April 7 1994
@@ -66,7 +67,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

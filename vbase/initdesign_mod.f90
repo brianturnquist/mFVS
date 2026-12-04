@@ -10,12 +10,12 @@ module INITDESIGN_MOD
 contains
 
   subroutine INITDESIGN(ARRAY,LNOTBK,KEYWRD,LKECHO)
+    use METRIC_MOD, only: CMTOIN, INTOCM, HATOACR, ACRTOHA, M2PHATOFT2PACR, FT2PACRTOM2PHA
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     real, intent(inout) :: ARRAY(12)
     logical, intent(in) :: LNOTBK(12),LKECHO

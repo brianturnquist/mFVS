@@ -16,6 +16,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXPLT
     use DMNAC_MOD, only: DMNAC
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use DMCOM_MOD, only: DMCLMP, DMALPH, DMBETA
     implicit none
 
     ! **DMOPTS -- NISI  Date of last revision: April 10 1994
@@ -89,7 +90,6 @@ contains
     include 'PLOT.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
 
     ! Local variables.
 

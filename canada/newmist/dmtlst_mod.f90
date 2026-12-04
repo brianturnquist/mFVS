@@ -13,6 +13,7 @@ module DMTLST_MOD
 contains
 
   subroutine DMTLST (Sp, tDMR, Ptr, Index, P, TLst)
+    use DMCOM_MOD, only: FST, LST
     implicit none
 
     !  **DMTLST -- NISI  Date of last revision April 16 1994
@@ -76,7 +77,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

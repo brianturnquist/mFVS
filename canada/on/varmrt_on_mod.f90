@@ -14,6 +14,7 @@ module VARMRT_ON_MOD
 contains
 
   subroutine VARMRT_ON(TOKILL,DEBUG,SUMKIL,DQ10)
+    use METRIC_MOD, only: INTOCM, FTTOM, FT2PACRTOM2PHA
     implicit none
 
     ! SUBROUTINE TO DISTRIBUTE MORTALITY ACCORDING TO PERCENTILE AND
@@ -29,10 +30,8 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'COEFFS.f90'
-    include 'ESTREE.f90'
     include 'MULTCM.f90'
     include 'PDEN.f90'
-    include 'METRIC.f90'
 
     ! Variables
     logical :: DEBUG

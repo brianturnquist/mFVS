@@ -154,6 +154,8 @@ contains
     use EXMIST_MOD, only: MISINF, MISMRT
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use MISCOM_MOD, only: DMFLAG, USEMRT, IMIST, MISFIT, DMTALL, SPPDMI, SPPTPA, YNGMLT, &
+         &YPLMLT
     implicit none
 
     !.... Parameter statements.
@@ -167,7 +169,6 @@ contains
 
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
     include 'PLOT.f90'
 
     !.... Variable declarations.

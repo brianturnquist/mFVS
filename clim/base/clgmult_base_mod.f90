@@ -19,6 +19,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use CLIMATE_MOD, only: LCLIMATE, INDXSPECIES, IXD100, IXDD0, IXDD5, IXGSP, IXMAT, IXMMIN, &
+         &IXMTCM, IXPSITE, NYEARS, YEARS, ATTRS, CLGROWMULT, SPGMULT, SPSITGM, SPVIAB
     implicit none
 
     !     CLIMATE EXTENSION -- COMUTES TREE-LEVEL GROWTH MULTIPLIER
@@ -28,7 +30,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CLIMATE.f90'
 
     ! Variables
     integer :: I,I1,I2

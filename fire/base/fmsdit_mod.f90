@@ -18,6 +18,8 @@ contains
     use FMCROW_MOD, only: FMCROW
     use FMSADD_MOD, only: FMSADD
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: BURNYR, FIRKIL, FMICR, FMKOD, FMPROB, FMSLOP, IFMYR1, LFMON, LFMON2, &
+         &OLDCRL, OLDHT, OLDCRW, SCCF, TONRMC, TONRMS, TONRMH
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION. THIS ROUTINE IS ENTERED
@@ -37,8 +39,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     integer :: I,J

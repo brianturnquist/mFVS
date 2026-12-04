@@ -27,6 +27,8 @@ contains
          &NIMAGE, NSVOBJ, IOBJTP, IS2F, X1R1S, X2R2S, XSLOC, Y1A1S, Y2A2S, YSLOC, MXDEAD, &
          &ILYEAR, NDEAD, ISNSP, ISTATUS, IYRCOD, OIDTRE, CRNDIA, CRNRTO, CWDDIA, CWDDIR, &
          &CWDLEN, FALLDIR, ODIA, OLEN, PBFALL, SNGCNWT, SNGDIA, SNGLEN, SPROBS
+    use METRIC_MOD, only: INTOCM, FTTOM
+    use FMCOM_MOD, only: DENIH, DENIS, LFMON, NSNAG
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -75,9 +77,7 @@ contains
     include 'FMPARM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     ! Variables
     character(*),parameter :: SUFFIX = '_index.svs'

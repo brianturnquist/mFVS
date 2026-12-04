@@ -15,6 +15,7 @@ contains
   subroutine FMPRUN(CTCRWN)
     use FMCROW_MOD, only: FMCROW
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CROWNW, CWD, DKRCLS, LFMON
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION.
@@ -27,8 +28,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     dimension CTCRWN(MAXTRE)
     ! Variables

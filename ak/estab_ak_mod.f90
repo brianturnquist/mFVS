@@ -44,6 +44,16 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPDEL1, OPGET, OPDONE
     use GROHED_MOD, only: GROHED
+    use ESCOM2_MOD, only: PADV, PSUB, PXCS
+    use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, IFT0, BAA, BAALN, BAASQ, BWAF, BWB4, ELEVSQ, &
+         &REGT, SLO, SQBWAF, SQREGT, TIME, XCOS, XCOSAS, XSIN, XSINAS, HHTMAX, SUMPI, SUMPX, &
+         &XMIN, OCURFT
+    use ESHAP_MOD, only: IDSDAT, INADV, IPINFO, IPRINT, JOREGT, KDTOLD, LOAD, METH, MINREP, &
+         &MODE, NPTIDS, NTALLY, IALN, IHABT, IPHAB, IPHYS, IPPREP, IPTIDS, CONFID, ESA, ESB, &
+         &ESDRAW, PBURN, PMECH, STOADJ, THRES1, XTES, ZBURN, ZMECH, HTADJ, PASP, PSLO, SUMPRE, &
+         &XESMLT
+    use ESHAP2_MOD, only: NSTORE, ESB1, PLPROB, PNN, PROB1, SUMPRB, XSTORE
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     ! AK estab.f
@@ -53,11 +63,6 @@ contains
     include 'ARRAYS.f90'
     include 'CALDEN.f90'
     include 'CONTRL.f90'
-    include 'ESCOM2.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
-    include 'ESTREE.f90'
     include 'PDEN.f90'
     include 'PLOT.f90'
     include 'STDSTK.f90'

@@ -15,6 +15,9 @@ contains
   subroutine RDIPRP(PROPN,NOPLOT,PRAN)
     use VARCFG_MOD, only: CFG_MAXSP
     use RDSLP_MOD, only: RDSLP
+    use RDCOM_MOD, only: IDITYP, IRHAB, IRRSP, IRTSPC, NNINF, HABFAC, PAREA, PNINF, RRPSWT, &
+         &XMINKL, XXINF, YTKILL, YYINF
+    use RDADD_MOD, only: IDPLOT, MINRR, MAXRR
     implicit none
 
     !  Purpose :
@@ -63,10 +66,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     !.... Argument variable declarations.
 

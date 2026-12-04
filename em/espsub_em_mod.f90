@@ -13,6 +13,10 @@ module ESPSUB_EM_MOD
 contains
 
   subroutine ESPSUB_EM
+    use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, BAA, BAALN, ELEVSQ, SLO, SQBWAF, SQREGT, &
+         &TIME, XCOS, XSIN, OCURHT, OCURNF
+    use ESCOM2_MOD, only: DHAB, DPRE, PSUB
+    use ESHAP_MOD, only: IFO, XESMLT
     implicit none
 
     !     PREDICT THE PROBABILITY OF SUBSEQUENT SPECIES.
@@ -20,12 +24,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
     include 'PLOT.f90'
     include 'PDEN.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
 
     ! Variables
     real    :: PN

@@ -14,6 +14,7 @@ module RDATV_RD_MOD
 contains
 
   subroutine RDATV_RD (L,LTREE)
+    use RDADD_MOD, only: RRMAN, RRTINV
     implicit none
 
     !  RETURNS L=TRUE, TO INDICATE THAT ROOT DISEASE MODEL IS AVAILABLE
@@ -39,7 +40,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: L,LTREE

@@ -15,14 +15,13 @@ contains
 
   subroutine ESADVH_EM (EMSQR,I,HHT,DELAY,ELEV,DILATE,IHTSER,&
        &GENTIM,TRAGE)
+    use ESCOMN_MOD, only: IPHY, IPREP, BAA, BWAF, BWB4, SLO, TIME, XCOS, XSIN, BNORML
     implicit none
 
     !     CALCULATES HEIGHTS OF ADVANCED TREES FOR REGENERATION MODEL
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     ! Variables
     real    :: THAB(5,MAXSP),TPRE(4,MAXSP),TPHY(5,MAXSP)

@@ -21,6 +21,10 @@ contains
     use SVOUT_MOD, only: SVOUT
     use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, JSVOUT, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC, &
          &ISNSP, ODIA, OLEN
+    use METRIC_MOD, only: FTTOM
+    use FMCOM_MOD, only: NFMSVPX, TCWD, TCWD2, V2T
+    use FMSVCM_MOD, only: NFLPTS, FMY1, FMY2, OFFSET, CATCHUP, FLAMEHT, IFMTYP, IOBJTPTMP, &
+         &IS2FTMP
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -41,10 +45,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'FMSVCM.f90'
-    include 'METRIC.f90'
 
 
     !     THE NEXT SET OF LOCAL VARIABLES ARE USED FOR CALCULATING HEIGHT AND

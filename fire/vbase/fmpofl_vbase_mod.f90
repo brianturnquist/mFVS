@@ -30,6 +30,11 @@ contains
     use FMEFF_MOD, only: FMEFF
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
+    use FMCOM_MOD, only: CRBURN, FMKOD, FMPROB, PERCOV
+    use FMFCOM_MOD, only: ACTCBH, BURNSEAS, CANCLS, CORFAC, CBD, FMOD, FWIND, FWT, IFLOGIC, &
+         &IDPFLM, IPFPAS, IPFLMB, IPFLME, LARGE, SMALL, MOIS, NFMODS, PFLAM, POTSEAS, POTTYP, &
+         &POTPAB, POTEMP, POTKIL, POTVOL, POTFSR, POTRINT, PRESVL, PREWND, RFINAL, SCH, SFRATE, &
+         &SXIR, TCLOAD
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -61,8 +66,6 @@ contains
     include 'FMPARM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !  VARIABLE DECLARATIONS.
 
@@ -459,8 +462,6 @@ contains
     include 'FMPARM.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !     SET THE MAXIMUM NUMBER OF REPLICATIONS.
 

@@ -14,6 +14,7 @@ contains
 
   subroutine FMHIDE (ISTD, IYR)
     use FMSVOL_MOD, only: FMSVOL
+    use FMCOM_MOD, only: CWDNEW, DBHS, DENIH, DENIS, HTIH, HTIS, JCOUT, NSNAG
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -41,7 +42,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMCOM.f90'
 
     !.... VARIABLE DECLARATIONS.
     ! Variables

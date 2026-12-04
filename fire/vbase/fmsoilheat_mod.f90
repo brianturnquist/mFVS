@@ -18,6 +18,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETID, GETLUN
     use RCDSET_MOD, only: RCDSET
+    use FMCOM_MOD, only: CRBURN, CWD, FLIVE
+    use FMFCOM_MOD, only: BURNSEAS, IDSHEAT, ISHEATB, ISHEATE, MOIS, SOILTP, TCLOAD
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -35,8 +37,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

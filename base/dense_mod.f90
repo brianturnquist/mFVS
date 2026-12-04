@@ -21,6 +21,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use MBACAL_MOD, only: MBACAL
     use PTBAL_MOD, only: PTBAL
+    use METRIC_MOD, only: HATOACR
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE AVERAGE HEIGHT OF THE STAND,
@@ -38,7 +39,6 @@ contains
     include 'HTCAL.f90'
     include 'PDEN.f90'
     include 'VARCOM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: I,IS,IP,ISPC,I1,I2,I3,II

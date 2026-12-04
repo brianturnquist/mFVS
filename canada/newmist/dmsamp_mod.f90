@@ -14,6 +14,7 @@ contains
 
   subroutine DMSAMP (TotD, D, CNB, Prop, S)
     use DMRANN_MOD, only: DMRANN
+    use DMCOM_MOD, only: DSTLEN
     implicit none
 
     ! **DMSAMP -- NISI  Date of last revision: April 12 1994
@@ -70,7 +71,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Argument list variables.
 

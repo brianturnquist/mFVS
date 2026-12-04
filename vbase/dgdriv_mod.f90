@@ -31,6 +31,7 @@ contains
     use MULTS_MOD, only: MULTS
     use DGSCOR_MOD, only: DGSCOR
     use DGF_MOD, only: DGF
+    use ESTCOR_MOD, only: HCOR
     implicit none
 
     !  THIS SUBROUTINE SERVES TWO PURPOSES:
@@ -60,12 +61,10 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'MULTCM.f90'
-    include 'ESTCOR.f90'
     include 'WORKCM.f90'
     include 'GGCOM.f90'
     include 'ORGANON.f90'
     include 'BCPLOT.f90'
-    include 'METRIC.f90'
 
     !  DIMENSIONS AND DATA STATEMENTS FOR INTERNAL VARIABLES.
 

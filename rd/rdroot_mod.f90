@@ -13,6 +13,7 @@ module RDROOT_MOD
 contains
 
   subroutine RDROOT(I,A,ANS,F1,F2,HEI)
+    use RDADD_MOD, only: SDISLP, YINCPT
     implicit none
 
     !  FUNCTION FOR CALCULATING THE ROOT RADIUS OF LIVE TREES
@@ -45,7 +46,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
     include 'PLOT.f90'
-    include 'RDADD.f90'
 
     ! Variables
     integer :: I

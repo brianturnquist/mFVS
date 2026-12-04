@@ -16,6 +16,9 @@ contains
     use DBSFMHRPT_MOD, only: DBSFMHRPT
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
+    use METRIC_MOD, only: ACRTOHA, TITOTM
+    use FMFCOM_MOD, only: IDCHRV, ICHRVB, ICHRVE, ICHPAS, ICMETRC, ICHABT, FATE, CARBVAL
+    use FMPROP_MOD, only: FAPROP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -37,10 +40,6 @@ contains
     include 'PLOT.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'FMPROP.f90'
-    include 'METRIC.f90'
 
     !     VARIABLE DECLARATIONS
 

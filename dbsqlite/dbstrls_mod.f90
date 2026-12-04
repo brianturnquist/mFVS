@@ -18,6 +18,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use EXMIST_MOD, only: MISGET
     use DB_STATE_MOD, only: ITREELIST, IOUTDBREF, CASEID
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DATA TO THE DATABASE
@@ -33,10 +34,8 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     character(len=8) :: TID

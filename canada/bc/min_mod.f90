@@ -50,9 +50,9 @@ contains
     !C    *** AGE is the age of the tree passed as an argument
 
     ! Common blocks
+    use METRIC_MOD, only: INTOCM, FTTOM, M3TOFT3
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer*2 :: IS,IM,IFZ

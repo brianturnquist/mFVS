@@ -15,6 +15,10 @@ contains
   subroutine CVSUM (LTHIN)
     use RDPSRT_MOD, only: RDPSRT
     use DBCHK_MOD, only: DBCHK
+    use CVCOM_MOD, only: LBROW, LCNOP, LSHOW, NSHOW, ICVAGE, INDSP, ISHAPE, ISHOW, ISSP, HTMAX, &
+         &HTMIN, SAGE, TALLSH, ASHT, CFBXHT, CIND, CLOW, CMED, CRXHT, CTALL, HIND, PB, PBCV, &
+         &PCXHT, PIND, PROXHT, SCOV, SCV, SD2XHT, SDIAM, SH, SHT, SPB, STDHT, TCVOL, TOTBMS, &
+         &TPCTCV, TPROAR, TRECW, TRETOT, TRFBMS, TRSH, TXHT, VOLXHT
     implicit none
 
     !  COMPUTES CROWN PROJECTION AREA, NUMBER OF TREES, AND SUMS OF
@@ -113,7 +117,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     real    :: LOWLIM

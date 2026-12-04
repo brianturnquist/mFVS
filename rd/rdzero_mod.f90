@@ -14,6 +14,8 @@ contains
 
   subroutine RDZERO
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IRRSP, NCENTS, NSCEN, PCENTS, RRATES, SHCENT
+    use RDADD_MOD, only: ICENSP
     implicit none
 
     !  THIS SUBROUTINE TAKES THE CENTERS, CHECKS IF THE RADIUS OF ANY IS ZERO
@@ -44,10 +46,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: DEBUG

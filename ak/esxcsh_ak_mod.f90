@@ -14,14 +14,13 @@ contains
 
   subroutine ESXCSH_AK (TIME2,II,HHT,JOSTND,DEBUG)
     use HTCALC_MOD, only: HTCALC
+    use ESCOMN_MOD, only: XMIN
     implicit none
 
     !     SUBROUTINE TO ASSIGN HEIGHTS TO EXCESS TREES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
 
     !  VARIABLE DEFINITIONS:
 

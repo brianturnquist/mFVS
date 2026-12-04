@@ -14,6 +14,7 @@ module RDESIN_RD_MOD
 contains
 
   subroutine RDESIN_RD
+    use ESHAP_MOD, only: MINREP
     implicit none
 
     !  THIS SUBROUTINE HAS ONE FUNCTION: TO CHANGE THE VALUE OF
@@ -41,7 +42,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'ESHAP.f90'
 
     MINREP = 30
 

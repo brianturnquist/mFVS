@@ -22,6 +22,7 @@ contains
     use SVHABT_MOD, only: SVHABT
     use SVS_STATE_MOD, only: ILYEAR, NDEAD, ISNSP, ISTATUS, IYRCOD, OIDTRE, CRNDIA, CRNRTO, &
          &FALLDIR, ODIA, OLEN, PBFALL, SNGDIA, SNGLEN, SPROBS, NSVOBJ
+    use FMCOM_MOD, only: BURNYR, PBSIZE, PBTIME
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -47,7 +48,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

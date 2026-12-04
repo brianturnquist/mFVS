@@ -17,6 +17,7 @@ contains
     use BRATIO_MOD, only: BRATIO
     use CFTOPK_MOD, only: CFTOPK
     use CFVOL_MOD, only: CFVOL
+    use FMCOM_MOD, only: DBHS, HTDEAD, SPS
     implicit none
 
     !     CALLED FROM: FMSOUT
@@ -54,7 +55,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.

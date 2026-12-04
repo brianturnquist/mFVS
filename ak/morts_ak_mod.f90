@@ -22,6 +22,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICAL
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     ! VWC $Id$
@@ -68,7 +69,6 @@ contains
     include 'CALCOM.f90'
     include 'CONTRL.f90'
     include 'COEFFS.f90'
-    include 'ESTREE.f90'
     include 'MULTCM.f90'
     include 'PDEN.f90'
     include 'WORKCM.f90'

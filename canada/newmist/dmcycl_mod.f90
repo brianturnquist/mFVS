@@ -17,6 +17,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
+    use DMCOM_MOD, only: VOLUME, CRTHRD, BPCNT, IMMAT, LATENT, SUPRSD, ACTIVE, DEAD_BC, MESH, &
+         &MXHT, DMTINY, MAXBC, ZPDN, DMRDMX, DMLTRX, DMLTNP, DMFLWR, DMCAP, DMSURV, NEWSPR, &
+         &NEWINT, DMINF, DMINF_BC, SHADE, BRKPNT, BC
     implicit none
 
     ! **DMCYCL -- NISI  Date of last revision April 7 1994
@@ -143,7 +146,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
     include 'PLOT.f90'
 
     ! Local variables.

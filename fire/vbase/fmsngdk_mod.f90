@@ -15,6 +15,7 @@ contains
   subroutine FMSNGDK(VAR,KSP,D,DKTIME)
     use FMR6SDCY_MOD, only: FMR6SDCY
     use SVHABT_MOD, only: SVHABT
+    use FMCOM_MOD, only: DECAYX
     implicit none
 
     !     SNAG DECAY PREDICTION
@@ -40,7 +41,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

@@ -16,10 +16,12 @@ mode exposes such sites in a disposable build tree:
    -ffpe-trap flags, and an integer or character read changes output.
 
 The tail is filled at run time, not with -finit-* flags, which skip locals of
-procedures with ENTRY (bug 63) and crash on vbase/morts.f90 (bug 58). Only
-COMMON storage declared in include files is covered: module variables, SAVE
-locals and COMMON declared inside a procedure are not. Restarted runs read
-their storage from the restart file and are not re-poisoned.
+procedures with ENTRY (bug 63) and crash on vbase/morts.f90 (bug 58). COMMON
+storage declared in include files is covered, and so are public module
+arrays: since MOD18 the state blocks move into modules with the same sizes.
+Private module variables, parameters, SAVE locals and COMMON declared inside
+a procedure are not. Restarted runs read their storage from the restart file
+and are not re-poisoned.
 
 SP05 moved the species loops, checks, restart transfers and DATA statements
 to the active count (CFG_MAXSP) and the native count (MAXSP_NATIVE), so real
@@ -113,6 +115,80 @@ def array_shapes(include: Path) -> list[tuple[str, str, list[str]]]:
     return shapes
 
 
+MODULE_START = re.compile(r"module\s+(?!procedure\b)(\w+)$", re.I)
+INCLUDE = re.compile(r"include\s+['\"]([^'\"]+)['\"]$", re.I)
+
+
+def module_array_shapes(path: Path) -> list[tuple[str, list[str], list[tuple[str, str, list[str]]], list[str]]]:
+    """For each module in a source file: (name, its includes, public variable
+    arrays, private or parameter arrays left out). Only the specification
+    part is read; module procedures' locals are not module storage."""
+    result = []
+    name, includes, declared, parameters, public, private, default_private = None, [], {}, set(), set(), set(), False
+    nested = 0
+    for _, code in statements(str(path)):
+        if name is None:
+            if match := MODULE_START.match(code):
+                name, includes, declared, parameters = match[1].upper(), [], {}, set()
+                public, private, default_private, nested = set(), set(), False, 0
+                views, dimensioned = set(), {}
+            continue
+        # Interface bodies declare dummy arguments, and type definitions
+        # declare components; neither is module storage.
+        if re.match(r"(abstract\s+)?interface\b|type\s*(,[^:]*)?(::\s*)?\w+$", code, re.I):
+            nested += 1
+            continue
+        if re.match(r"end\s*(interface|type)\b", code, re.I):
+            nested -= 1
+            continue
+        if nested:
+            continue
+        if re.match(r"(contains|end\s*module)\b", code, re.I) or code.lower() == "end":
+            shapes, left_out = [], []
+            for member, declaration in declared.items():
+                head, body = declaration.split("::", 1) if "::" in declaration else (declaration, declaration)
+                item = next((f for f in split_fields(body) if re.match(member + r"\b", f, re.I)), "")
+                dims = re.match(member + r"\s*\((.*)\)\s*(=.*)?$", item, re.I)
+                attribute = re.search(r"dimension\s*\(([^)]*)\)", head, re.I)
+                if not (dims or attribute or member in dimensioned):
+                    continue
+                kind = re.sub(r",\s*(save|target|volatile|dimension\s*\([^)]*\))\b", "", head.strip(), flags=re.I).lower()
+                hidden = member in private or (default_private and member not in public)
+                if member in parameters or member in views or re.search(r"\bparameter\b", head, re.I) or hidden:
+                    left_out.append(member)
+                    continue
+                shapes.append((member, kind, split_fields((dims or attribute)[1]) if dims or attribute
+                               else dimensioned[member]))
+            result.append((name, includes, shapes, left_out))
+            name = None
+            continue
+        if match := INCLUDE.match(code):
+            includes.append(match[1])
+        elif match := re.match(r"(public|private)\s*(::)?\s*(.*)$", code, re.I):
+            names = {n.upper() for n in split_fields(match[3])}
+            if not names:
+                default_private = match[1].lower() == "private"
+            (public if match[1].lower() == "public" else private).update(names)
+        elif match := re.match(r"dimension\b\s*(::)?(.*)$", code, re.I):
+            # A separate DIMENSION statement gives the bounds of a typed name.
+            for item in split_fields(match[2]):
+                if bounds := re.fullmatch(r"\s*(\w+)\s*\((.*)\)\s*", item):
+                    dimensioned[bounds[1].upper()] = split_fields(bounds[2])
+        elif match := re.match(r"equivalence\s*(\(.*\))$", code, re.I):
+            # Poison storage once, through its first-declared name: a view of
+            # another type would overwrite the signalling NaN.
+            order = list(declared)
+            for group in split_fields(match[1]):
+                group_names = [re.match(r"\s*(\w+)", item)[1].upper() for item in split_fields(group.strip()[1:-1])]
+                first = min(group_names, key=lambda n: order.index(n) if n in order else len(order))
+                views.update(n for n in group_names if n != first)
+        elif match := re.match(r"parameter\s*\((.*)\)$", code, re.I):
+            parameters.update(item.partition("=")[0].strip().upper() for item in split_fields(match[1]))
+        else:
+            declared.update(declarations(code))
+    return result
+
+
 def poison_statements(shapes: list[tuple[str, str, list[str]]], native: dict[str, int] | None,
                       storage: dict[str, int]) -> tuple[list[str], list[str]]:
     """Assignments filling each array's inactive tail, and arrays left unpoisoned."""
@@ -148,10 +224,14 @@ def poison_statements(shapes: list[tuple[str, str, list[str]]], native: dict[str
 
 
 def poison_routine(includes: list[tuple[str, list[str]]], native: dict[str, int] | None,
-                   storage: dict[str, int] = STORAGE) -> tuple[str, list[str]]:
+                   storage: dict[str, int] = STORAGE,
+                   modules: list[tuple[str, str, list[str], list[tuple[str, str, list[str]]]]] = ()
+                   ) -> tuple[str, list[str]]:
     """Fortran for POISON_INACTIVE. Each include gets its own contained routine
     that repeats a real consumer's include order, so names resolve as they do
-    in compiled code and no two includes are forced into one scope. With no
+    in compiled code and no two includes are forced into one scope. Each
+    module (source, name, its includes, public arrays) gets one that imports
+    only those arrays and includes the files its declarations use. With no
     compile-time native sizes, use the selected configuration's bounds. A
     section with an active bound equal to capacity has zero elements."""
     # Share the runtime bounds with each contained routine through its host.
@@ -168,6 +248,22 @@ def poison_routine(includes: list[tuple[str, list[str]]], native: dict[str, int]
                                 "    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_signaling_nan",
                                 "    implicit none",
                                 *(f"    include '{name}'" for name in prefix),
+                                *bounds,
+                                *lines,
+                                f"  end subroutine POISON_{number}"]))
+    for number, (path, name, module_includes, shapes) in enumerate(modules, len(includes) + 1):
+        lines, missed = poison_statements(shapes, native, storage)
+        skipped.extend(f"{Path(path).name}: {item}" for item in missed)
+        if not lines:
+            continue
+        arrays = sorted({re.match(r"\s*(\w+)\(", line)[1] for line in lines})
+        calls.append(f"  call POISON_{number}")
+        bounds = [f"    integer, parameter :: NATIVE_{s} = {native[s]}" for s in storage] if native is not None else []
+        parts.append("\n".join([f"  subroutine POISON_{number}",
+                                "    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_signaling_nan",
+                                f"    use {name}, only: {', '.join(arrays)}",
+                                "    implicit none",
+                                *(f"    include '{include}'" for include in module_includes),
                                 *bounds,
                                 *lines,
                                 f"  end subroutine POISON_{number}"]))
@@ -195,6 +291,19 @@ def selected_includes(index: dict, view: dict[str, str]) -> list[tuple[str, list
     return result
 
 
+def selected_modules(tree: Path, view: dict[str, str]) -> list[tuple[str, str, list[str], list[tuple[str, str, list[str]]]]]:
+    """Each selected module with public arrays: (source, name, includes, arrays).
+    Since MOD18 the state blocks move from COMMON into modules; their arrays
+    keep the same storage sizes and active extents."""
+    result = []
+    for source in sorted(set(view.values())):
+        if source.lower().endswith(".f90"):
+            for name, includes, shapes, _ in module_array_shapes(tree / source):
+                if shapes:
+                    result.append((str(tree / source), name, includes, shapes))
+    return result
+
+
 def write_poison(tree: Path, source: str) -> None:
     relative = "tests/poison/FVS/poison_inactive.f90"
     path = tree / relative
@@ -218,7 +327,7 @@ def apply_combined(tree: Path, storage: dict[str, int]) -> list[str]:
     """Use the single program's capacities and runtime bounds in one build."""
     view = manifest_views()["fvs"]
     includes = [(str(tree / source), prefix) for source, prefix in selected_includes(build_index(), view)]
-    source, skipped = poison_routine(includes, None, storage)
+    source, skipped = poison_routine(includes, None, storage, selected_modules(tree, view))
     write_poison(tree, source)
     hook_initialization(tree)
     return skipped

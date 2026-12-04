@@ -15,6 +15,9 @@ module CVINIT_COVR_MOD
 contains
 
   subroutine CVINIT_COVR
+    use CVCOM_MOD, only: LBROW, LCAL1, LCAL2, LCALIB, LCNOP, LCOV, LCOVER, LCVNOH, LCVSUM, &
+         &LSHOW, LSHRUB, LTHIND, ICVBGN, JCVNOH, JOSHRB, AVGBHT, AVGBPC, BHTCF, BPCCF, SHRBHT, &
+         &SHRBPC
     implicit none
 
     !  INITIALIZES COVER VARIABLES FOR THE CURRENT STAND.
@@ -24,7 +27,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     integer :: I,J

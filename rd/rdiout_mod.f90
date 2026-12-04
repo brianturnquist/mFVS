@@ -13,6 +13,8 @@ module RDIOUT_MOD
 contains
 
   subroutine RDIOUT
+    use RDCOM_MOD, only: IROOT, IRRSP, ISTEP, NINSIM, CORINF, PAREA
+    use RDADD_MOD, only: INFISD, ISDOUT, MINRR, MAXRR, ANUINF
     implicit none
 
     !  PRODUCES OPTIONAL OUTPUT (IN A SEPARATE FILE) OF THE RESULTS
@@ -52,10 +54,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDARRY.f90'
-    include 'RDCOM.f90'
-    include 'RDCRY.f90'
-    include 'RDADD.f90'
 
     ! Variables
     character(len=1) :: CHTYPE(ITOTRR)

@@ -18,6 +18,10 @@ contains
     use FMCBIO_MOD, only: FMCBIO
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
+    use METRIC_MOD, only: ACRTOHA, TITOTM
+    use FMCOM_MOD, only: FMPROB, LVWEST, NYRS, V2T
+    use FMFCOM_MOD, only: IDCRPT, ICRPTB, ICRPTE, ICRPAS, ICMETH, ICMETRC, CRDCAY, BIOCON, &
+         &BIOLIVE, BIOREM, BIOSNAG, BIODDW, BIOFLR, BIOSHRB, BIOROOT, CARBVAL
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -40,10 +44,7 @@ contains
     include 'PLOT.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     !      INCLUDE 'FMCLCOM.F77'
-    include 'METRIC.f90'
 
     !     VARIABLE DECLARATIONS
 

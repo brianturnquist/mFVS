@@ -32,6 +32,10 @@ contains
     use DMOTHR_MOD, only: DMOTHR
     use DMCYCL_MOD, only: DMCYCL
     use DMNDMR_MOD, only: DMNDMR
+    use MISCOM_MOD, only: MISFIT
+    use DMCOM_MOD, only: RADIUS, VOLUME, FST, LST, CRTHRD, BPCNT, ACTIVE, KNT, INDX, MESH, &
+         &MXHT, MXTHRX, DSTLEN, TWOPIE, NTDN, DCDN, DMDMR, DMRATE, DMRDMX, DMOPQM, DMOPAQ, &
+         &DMOPQ2, DMKTUN, DMDETH, DMSURV, NEWSPR, NEWINT, DMINF, SHADE, BRKPNT, PBRKPT
     implicit none
 
     ! **DMTREG -- NISI  Date of last revision: 12/20/03
@@ -207,8 +211,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'MISCOM.f90'
-    include 'DMCOM.f90'
 
     ! Local variables.
 
@@ -574,8 +576,8 @@ contains
   real function DMHtWt(v,r,s,UHt,LHt)
 
     ! Common blocks
+    use DMCOM_MOD, only: BPCNT, BRKPNT
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     integer :: v,r,s
     integer :: UHt,LHt

@@ -20,6 +20,10 @@ contains
     use RDSADD_MOD, only: RDSADD
     use RDSUM_MOD, only: RDSUM
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, INFLAG, IRGEN, IROOT, IRTSPC, ISPS, ISTEP, AGECUR, PAREA, &
+         &PROOT, RROOTT, RSLOP, STCUT, WK22
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, ROOTL
+    use RDADD_MOD, only: MINRR, MAXRR, SPINF
     implicit none
 
     !  SUBROUTINE FOR DECREASING INFESTED TREES WHEN CUTTING OR
@@ -57,11 +61,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: DEBUG

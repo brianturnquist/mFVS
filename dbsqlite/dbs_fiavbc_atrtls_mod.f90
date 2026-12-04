@@ -28,7 +28,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
 

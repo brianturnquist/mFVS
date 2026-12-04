@@ -15,6 +15,7 @@ contains
   subroutine FMSCRO (I,SP,DEADYR,DSNAGS,ICALL)
     use FMSNGDK_MOD, only: FMSNGDK
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CROWNW, CWD2B, CWD2B2, DKRCLS, FMICR, OLDCRL, OLDHT, OLDCRW, TFALL
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -64,7 +65,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'

@@ -14,6 +14,7 @@ module BALMOD_NE_MOD
 contains
 
   subroutine BALMOD_NE(ISPC,D,GMOD)
+    use TWIGCOM_MOD, only: EBAU
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE VALUE OF A GROWTH MODIFIER BASED
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'TWIGCOM.f90'
 
     ! Variables
     real    :: B3(MAXSP)

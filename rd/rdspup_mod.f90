@@ -15,6 +15,10 @@ contains
   subroutine RDSPUP (I,ISL,IISP,TP,DIAM,RTD)
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPDEL1, OPGET, OPDONE
+    use RDCOM_MOD, only: IDITYP, IRTSPC, ISPS, PAREA, SAREA
+    use RDARRY_MOD, only: FPROB, PROBIU
+    use RDADD_MOD, only: LBORAX, LSPFLG, ISDATE, MAXRR, BODBH, BOTRT, DBHOUT, DBHUIN, RTOUT, &
+         &RTUIN, SPDBH, SPINF, STOUT, STUIN
     implicit none
 
     !  Purpose :
@@ -62,9 +66,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declarations.
 

@@ -82,6 +82,9 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use PUTGETSP_MOD, only: BFWRSP
     use PUTGETSUBS_MOD, only: LFWRIT, BFWRIT, IFWRIT
+    use MISCOM_MOD, only: DMFLAG, FSTMIS, FSTTBL, LSORT4, MISFLG, PRTMIS, PRTTBL, USEMRT, &
+         &MISCYC, MISTBL, IMOUT1, IMOUT2, IMOUT3, IMOUT4, JRAN, DMPLT, IDMSOUT, IMIST, ISVSP4, &
+         &MISFIT, DMRMIN, DGPDMR, DMMMLT, DMMTPA, HGPDMR, PMCSP, PRFMST, YNGMLT, YPLMLT
     implicit none
 
     !.... Parameter statements for numeric variable processing.
@@ -97,7 +100,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 
@@ -162,6 +164,7 @@ contains
   subroutine MSCHPUT_MISTOE (CBUFF, IPNT, LNCBUF)
     use VARCFG_MOD, only: CFG_MAXSP
     use PUTGETSUBS_MOD, only: CHWRIT
+    use MISCOM_MOD, only: CSPARR
     implicit none
 
     !  **MSCHPUT--MS  DATE OF LAST REVISION:  07/10/15
@@ -177,7 +180,6 @@ contains
 
     !.... Common include files.
 
-    include 'MISCOM.f90'
 
     !.... Parameter statements for character variable processing.
     ! Variables

@@ -22,6 +22,8 @@ contains
     use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC, &
          &MXCWD, NCWD, ISNSP, ISTATUS, CWDDIA, CWDDIR, CWDLEN, CWDPIL, CWDWT, FALLDIR, ODIA, &
          &OLEN, SNGDIA, SNGLEN
+    use FMCOM_MOD, only: CWD, FMPROB, LFMON, V2T
+    use FMSVCM_MOD, only: IOBJTPTMP, IS2FTMP
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -66,8 +68,6 @@ contains
     include 'FMPARM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
-    include 'FMSVCM.f90'
 
     ! Variables
     integer :: CWDDL1,CWDDL2,I,IBP,ICWD,ID,IH,IP,IPC,IPCNT,IPS,IPUT,IOBJ,ISVOBJ,ISZCLS,IYEAR,J,JBP,KSP, &

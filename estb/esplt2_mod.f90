@@ -14,6 +14,9 @@ contains
 
   subroutine ESPLT2 (IPTKNT)
     use DBCHK_MOD, only: DBCHK
+    use ESHAP_MOD, only: IHTYPE, IPINFO, LOAD, NPTIDS, IPHAB, IPHYS, IPPREP, IPTIDS, PASP, &
+         &PSLO
+    use ESHAP2_MOD, only: NEW => PROB1_INT, NON => PNN_INT, NSID => ESB1_INT, NSTK => SUMPRB_INT
     implicit none
 
     !     CALLED BY INITRE TO TRANSLATE PLOT SPECIFIC VARIABLES FOR ESTAB
@@ -22,8 +25,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
 
     ! Variables
     logical :: DEBUG
@@ -31,10 +32,9 @@ contains
     !     WARNING: ESB1 AND SUMPRB ARE BOTH MEMBERS OF /ESHAP2/ ... THEY
     !              ARE BEING USED TO PASS DATA FROM ESPLT1 TO ESPLT2.
 
-    integer :: IEND(33),MYGRUP(33),NEW(MAXPLT),NON(MAXPLT),NSID(MAXPLT)
-    integer :: IPTKNT,NSTK,I,NM,N,J,ME,J1,ITEMP
+    integer :: IEND(33),MYGRUP(33)
+    integer :: IPTKNT,I,NM,N,J,ME,J1,ITEMP
     real    :: XXSLP,XXASP
-    equivalence (NEW,PROB1),(NON,PNN),(NSID,ESB1),(NSTK,SUMPRB)
     data IEND/269,299,319,335,385,394,399,499,509,515,519,522,&
          &523,524,529,564,579,584,589,599,634,637,644,649,659,669,689,&
          &699,709,719,739,744,799/, MYGRUP/3,1,4,2,4,3,4,3,8,6,8,7,&

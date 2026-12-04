@@ -11,12 +11,11 @@ contains
 
   subroutine FMDWDREQ(ICALL,KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
+    use FMFCOM_MOD, only: IDDWRP, IDWRPB, IDWRPE
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
 
     integer, intent(in) :: ICALL

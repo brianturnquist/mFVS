@@ -41,6 +41,19 @@ contains
          &CWDDIR, CWDLEN, CWDPIL, CWDWT, FALLDIR, HRATE, ODIA, OLEN, PBFALL, SNGCNWT, SNGDIA, &
          &SNGLEN, SPROBS, YHFHTH, YHFHTS, SVSS, SVSED0, SVSED1
     use DB_STACK_MOD, only: ITOP, MAXLEN, MAXTOP
+    use ECON_MOD, only: LECBUG, LECON
+    use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IBLK, IDSDAT, IFO, IHTYPE, INADV, IPINFO, &
+         &IPRINT, ITRNRM, IYRLRM, KDTOLD, LOAD, METH, MINREP, MODE, NPTIDS, NTALLY, IALN, &
+         &IPHAB, IPHYS, IPPREP, IPTIDS, CONFID, ESA, ESB, ESDRAW, OLDTIM, PBURN, PMECH, STOADJ, &
+         &THRES1, THRES2, XTES, ZBURN, ZMECH, HTADJ, PASP, PSLO, SUMPRE, XESMLT
+    use ESHAP2_MOD, only: NSTORE, ESB1, PLPROB, PNN, PROB1, SUMPRB, XSTORE
+    use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, BAA, BAALN, BAASQ, BWAF, BWB4, ELEVSQ, REGT, &
+         &SLO, SQBWAF, SQREGT, TIME, XCOS, XCOSAS, XSIN, XSINAS, SUMPI, SUMPX
+    use ESCOM2_MOD, only: PADV, PSUB, PXCS
+    use ESTCOR_MOD, only: HCOR
+    use ESTREE_MOD, only: IESTAT
+    use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
+         &CWTDBH
     implicit none
 
     !     STASH A STAND TO THE MASS STORAGE
@@ -57,13 +70,6 @@ contains
     include 'CONTRL.f90'
     include 'CALCOM.f90'
     include 'CALDEN.f90'
-    include 'ECON.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
-    include 'ESTCOR.f90'
-    include 'ESTREE.f90'
     include 'HTCAL.f90'
     include 'MULTCM.f90'
     include 'OPCOM.f90'
@@ -75,7 +81,6 @@ contains
     include 'VARCOM.f90'
     include 'SSTGMC.f90'
     include 'STDSTK.f90'
-    include 'CWDCOM.f90'
     include 'GGCOM.f90'
 
     !     WRITE ALL INTEGER VARIABLES WITH IFWRIT, LOGICAL VARIABLES

@@ -17,6 +17,10 @@ contains
     use RDSTP_MOD, only: RDSTP
     use RDSUM_MOD, only: RDSUM
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: HOST, IDITYP, IRTSPC, ISPS, ISTEP, NUMBB, IURATE, IIRATE, MINDBH, &
+         &MININF, FRINGE, OFRATE, ORATE, PAREA, RROBNK, SAREA, STCUT
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI, ROOTL, RRKILL
+    use RDADD_MOD, only: MAXRR, BBKILL, FFPROB, OAKL
     implicit none
 
     !  Purpose :
@@ -75,11 +79,8 @@ contains
 
     !.... Common include files.
 
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declarations.
 

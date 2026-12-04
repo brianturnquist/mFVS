@@ -15,6 +15,9 @@ contains
   subroutine RDMREC (ITYP,I,KSP,OAMOVE)
     use RDSSIZ_MOD, only: RDSSIZ
     use RDSTP_MOD, only: RDSTP
+    use RDCOM_MOD, only: IRTSPC, ISPS, STCUT
+    use RDARRY_MOD, only: ROOTL, RRKILL
+    use RDADD_MOD, only: BBKILL, OAKL
     implicit none
 
     !  Purpose :
@@ -52,10 +55,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declaraions.
 

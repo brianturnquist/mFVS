@@ -16,6 +16,10 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use RDAREA_MOD, only: RDAREA
     use RDINF_MOD, only: RDINF
+    use RDCOM_MOD, only: IDITYP, INFLAG, IRRSP, IRTSPC, NCENTS, AREANU, OOAREA, PAREA, PCENTS, &
+         &RRJINC, SAREA, TNJUMP
+    use RDARRY_MOD, only: FPROB, ROOTL
+    use RDADD_MOD, only: ICENSP, SPPROP
     implicit none
 
     !  Purpose :
@@ -52,10 +56,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declarations
 

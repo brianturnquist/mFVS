@@ -14,6 +14,8 @@ contains
 
   subroutine RDSPL1(RCROSS,STNEW,IDI,DIAM,RTD)
     use RDRANN_MOD, only: RDRANN
+    use RDCOM_MOD, only: NCENTS, DIMEN, PCENTS, SAREA
+    use RDADD_MOD, only: ICENSP, SPDBH
     implicit none
 
     !  SUBROUTINE TO CREATE NEW STUMPS AND DISEASE CENTERS FROM
@@ -41,8 +43,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
 
     ! Variables
     integer :: II,IDI,JJ,NCROSS

@@ -22,6 +22,8 @@ contains
     use FMSNGDK_MOD, only: FMSNGDK
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMCOM_MOD, only: BURNYR, DBHS, DENIH, DENIS, DEND, HARD, HTDEAD, HTIH, HTIS, NSNAG, &
+         &NZERO, PBFRIH, PBFRIS, PBSIZE, PBTIME, SPS, YRDEAD
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -72,7 +74,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
 
     !.... Variable declarations.

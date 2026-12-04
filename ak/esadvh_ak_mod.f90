@@ -14,6 +14,7 @@ contains
 
   subroutine ESADVH_AK (I,HHT,DELAY,GENTIM,TRAGE,JOSTND,DEBUG)
     use HTCALC_MOD, only: HTCALC
+    use ESCOMN_MOD, only: TIME, XMIN
     implicit none
 
     !     CALCULATES HEIGHTS OF ADVANCE TREES CREATED BY THE
@@ -25,9 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOM2.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
 
     !  VARIABLE DEFINITIONS:
 

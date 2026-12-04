@@ -9,14 +9,15 @@ subroutine BLKDAT_AK
   !  FORMERLY BLOCK DATA BLKDAT (SP07): ITS DATA STATEMENTS ARE NOW
   !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
   use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
+  use ECON_MOD, only: JOSUME
+  use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN, &
+       &OCURFT
   implicit none
 
   ! Common blocks
   include 'PRGPRM.f90'
   include 'COEFFS.f90'
   include 'CONTRL.f90'
-  include 'ECON.f90'
-  include 'ESCOMN.f90'
   include 'HTCAL.f90'
   include 'KEYCOM.f90'
   include 'PDEN.f90'

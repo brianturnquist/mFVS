@@ -16,6 +16,7 @@ contains
   subroutine OPRDAT (JEXOPT,KODE)
     use MCNVRT_MOD, only: MCNVRT
     use OPADD_MOD, only: OPADD, OPINCR
+    use METRIC_MOD, only: N_METRIC_PRMS
     implicit none
 
     !     READS A FILE OF "MORE ACTIVITIES" AND SCHEDULES THEM FOR
@@ -33,7 +34,6 @@ contains
     include 'CONTRL.f90'
     include 'OPCOM.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: MXADDP,IPASS,NADD,I,NPRMS,IACTK,IDT,KODE,JEXOPT,NFAIL

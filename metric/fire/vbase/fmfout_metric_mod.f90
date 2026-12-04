@@ -20,6 +20,10 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
+    use METRIC_MOD, only: INTOCM, ACRTOHA, TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA
+    use FMCOM_MOD, only: CRBURN, CURKIL, CWD, FMPROB
+    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, IFMFLE, IFMMRB, IFMMRE, IDBRN, IDFUL, &
+         &IDMRT, IFLPAS, IMRPAS, IFMBRB, IFMBRE, IFMFLB, LOWDBH, SMOKE
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -60,9 +64,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'METRIC.f90'
 
     !.... VARIABLE DECLARATIONS.
     !        note: if change MAXCL,must also change the formats 335,345!

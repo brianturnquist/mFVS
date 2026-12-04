@@ -83,6 +83,7 @@ contains
     use EXMIST_MOD, only: MISRAN
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use MISCOM_MOD, only: DMFLAG, IMIST, MISFIT
     implicit none
 
     !.... Parameter statements.
@@ -96,7 +97,6 @@ contains
 
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

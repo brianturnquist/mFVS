@@ -19,6 +19,7 @@ contains
     use FMCROWW_MOD, only: FMCROWW
     use FMCROWE_MOD, only: FMCROWE
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CROWNW, GROW, V2T
     implicit none
 
     !     CALLED FROM: FMSDIT, FMPRUN
@@ -54,7 +55,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'

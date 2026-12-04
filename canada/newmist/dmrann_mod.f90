@@ -57,7 +57,7 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
+    include 'DMRNCM.f90'
 
     ! Argument list (including ENTRY point) variables.
 

@@ -13,6 +13,9 @@ module CVNOHD_MOD
 contains
 
   subroutine CVNOHD
+    use CVCOM_MOD, only: LCOV, LCVNOH, LTHIND, ICVBGN, JCVNOH, ICVAGE, ISTAGE, ASHT, CLOW, &
+         &CMED, CTALL, PGT0, PROXHT, SBMASS, SDIAM, STDHT, TIMESD, TOTBMS, TOTLCV, TPCTCV, &
+         &TPROAR, TRETOT, TWIGS
     implicit none
 
     !     WRITES THE COVER STATISTICS TO A FLAT FILE (NOHEADINGS).
@@ -21,7 +24,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'CVCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

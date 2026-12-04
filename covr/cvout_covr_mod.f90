@@ -18,6 +18,12 @@ contains
     use CVNOHD_MOD, only: CVNOHD
     use GROHED_MOD, only: GROHED
     use OUTCOM_MOD, only: ITITLE, IOSUM
+    use CVCOM_MOD, only: LBROW, LCAL1, LCAL2, LCNOP, LCOVER, LCVSUM, LSHRUB, LTHIND, ICVBGN, &
+         &JOSHRB, NKLASS, NSHOW, ICVAGE, ILAYR, INDSP, ISSP, ISTAGE, ASHT, AVGBHT, AVGBPC, &
+         &BHTCF, BPCCF, CFBXHT, CIND, CLOW, CMED, CTALL, CVAVG, CVFRAC, HIND, HTAVG, HTFRAC, &
+         &PCXHT, PGT0, PIND, PROXHT, SBMASS, SCOV, SCV, SDIAM, SHRBHT, SHRBPC, SHT, SPB, STDHT, &
+         &TCVOL, TIMESD, TOTBMS, TOTLCV, TPCTCV, TPROAR, TRETOT, TRSH, TWIGS, TXHT, VOLXHT, &
+         &XCV, XSH
     implicit none
 
     !  PRINTS (PRE- AND POST-THIN) **COVER** STATISTICS BY CYCLE.
@@ -28,7 +34,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     integer :: NCYCP1,I,ITHN,J,K,KODE

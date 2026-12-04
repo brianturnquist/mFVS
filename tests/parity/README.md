@@ -194,20 +194,26 @@ python3 -B tests/parity/check_poison_storage.py
 
 `poison_storage.py` prepares a disposable tree for
 `check_suite.py --poison-storage`. It generates POISON_INACTIVE from the
-inventory's COMMON layouts and calls it after GRINIT in INITRE. The routine
+inventory's COMMON layouts and the selected modules' public arrays, and
+calls it after GRINIT in INITRE. The routine
 fills each covered array's tail beyond the active size with signalling
 NaNs (reals), `-HUGE`
 (integers) or `ACHAR(127)` (characters); logical arrays and derived extents
 are listed as not poisoned. It works at run time, because `-finit-*` flags
 skip locals of procedures with ENTRY (bug 63) and crash on `vbase/morts.f90`
-(bug 58). Module variables, SAVE locals and procedure-local COMMON are not
-covered, and restarted runs are not re-poisoned.
+(bug 58). Since MOD18 the state blocks move into modules with the same
+storage sizes, so public module arrays are covered as COMMON arrays are.
+Private module variables, parameters, SAVE locals and procedure-local COMMON
+are not covered, and restarted runs are not re-poisoned.
 
 `check_poison_storage.py` proves the mechanism on a planted fixture compiled
 with the makefile's trap flags: code within the active extent gives the
 unpoisoned output, a real read of an inactive species slot stops with a
 floating-point exception (reported as SIGILL on Apple silicon) and an
-integer read changes the output. Its module directories are named apart
+integer read changes the output. The same holds for a public module array,
+including one dimensioned by a separate DIMENSION statement. The module's
+private and parameter arrays, its interface dummies and a second
+EQUIVALENCE view of the same storage are left alone. Its module directories are named apart
 from its programs, so it also runs where programs have no `.exe` suffix.
 The runtime fixture uses the same executable at two active species counts
 and traps only when the read reaches the padded tail.

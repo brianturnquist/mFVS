@@ -21,6 +21,7 @@ contains
     use SVOUT_MOD, only: SVOUT
     use SVCDBH_MOD, only: SVCDBH
     use SVS_STATE_MOD, only: MXSVOB, JSVOUT, NSVOBJ, IOBJTP, SVS0
+    use FMCOM_MOD, only: CWD, FIRKIL, FMICR, FMPROB, LFMON
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -33,7 +34,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     logical :: DEBUG

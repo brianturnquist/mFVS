@@ -17,6 +17,8 @@ contains
     use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXPLT
     use VARCFG_MOD, only: CFG_MAXSP
     use OPGET2_MOD, only: OPGET2
+    use ESTREE_MOD, only: IESTAT
+    use ESHAP_MOD, only: IDSDAT
     implicit none
 
     !      CALLED AFTER CRATET TO COLLECT INVENTORY INFORMATION FOR
@@ -27,8 +29,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
-    include 'ESHAP.f90'
     include 'PDEN.f90'
     include 'CALDEN.f90'
     include 'VARCOM.f90'

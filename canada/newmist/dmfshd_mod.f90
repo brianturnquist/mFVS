@@ -14,6 +14,7 @@ contains
 
   subroutine DMFSHD
     use DMRANN_MOD, only: DMRANN
+    use DMCOM_MOD, only: RADIUS, MESH, MXHT, SQM2AC, DMRDMX, DMOPAQ, SHADE, LIGHT
     implicit none
 
     ! **DMFSHD --  DATE OF LAST REVISION: 02/16/96
@@ -103,7 +104,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
 
     ! Local variables and Parameters.
 

@@ -26,6 +26,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICLS
     use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3, FT2PACRTOM2PHA
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.
@@ -38,13 +39,10 @@ contains
     include 'CONTRL.f90'
     include 'HTCAL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
     include 'STDSTK.f90'
-    include 'ECON.f90'
     include 'OPCOM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: IWHO,MYACT(1),KSDI,IOPEN,I,NTODO,ITODO,NPRMS,IACTK,IDT

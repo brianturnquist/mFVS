@@ -14,6 +14,8 @@ contains
 
   subroutine RDPUSH
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use RDCOM_MOD, only: ISTEP, JRAGED, DBHDA, PROBDA, ROOTDA
+    use RDADD_MOD, only: MINRR, MAXRR
     implicit none
 
     !  PROCESSES THE PSTUMP KEYWORD.
@@ -48,8 +50,6 @@ contains
     !.... COMMON INCLUDE FILES
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
 
     !.... DATA statements
 

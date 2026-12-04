@@ -39,7 +39,6 @@ contains
     include 'MULTCM.f90'
     include 'PDEN.f90'
     include 'HTCAL.f90'
-    include 'METRIC.f90'
 
     ! Variables
     logical :: DEBUG

@@ -18,11 +18,11 @@ module FMBIOGRP_IE_MOD
 contains
 
   subroutine FMBIOGRP_IE
+    use FMPROP_MOD, only: BIOGRP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'FMPROP.f90'
 
     BIOGRP(1:MAXSP_TABLE) = [integer :: &
          &4, 1, 2, 3, 3,&

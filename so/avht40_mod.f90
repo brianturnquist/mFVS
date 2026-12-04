@@ -14,6 +14,7 @@ module AVHT40_MOD
 contains
 
   subroutine AVHT40
+    use METRIC_MOD, only: HATOACR
     implicit none
 
     !  THIS SUBROUTINE IS USED TO CALCULATE THE AVERAGE HEIGHT
@@ -24,7 +25,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: I,II

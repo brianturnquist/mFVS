@@ -13,6 +13,7 @@ module DMAUTO_MOD
 contains
 
   subroutine DMAUTO (TrgDMR, RQ, D, S)
+    use DMCOM_MOD, only: DMRDFF, SF
     implicit none
 
     ! **DMAUTO -- NISI  Date of last revision: April 7 1994
@@ -99,7 +100,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

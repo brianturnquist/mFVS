@@ -40,7 +40,6 @@ contains
     include 'CONTRL.f90'
     include 'PDEN.f90'
     include 'VARCOM.f90'
-    include 'TWIGCOM.f90'
 
     ! Variables
     logical :: DEBUG

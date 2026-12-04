@@ -14,15 +14,15 @@ contains
        &TOTVLH,TOTVLS,TOTDH,TOTDS)
     use DBSFMDSNAG_MOD, only: DBSFMDSNAG
     use FILOPN_MOD, only: openIfClosed
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3
+    use FMCOM_MOD, only: LSHEAD
+    use FMFCOM_MOD, only: JSNOUT
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'METRIC.f90'
 
     integer, intent(in) :: IYR,YRLAST
     real, intent(inout) :: TOTDBH(MAXSP,100,6),TOTHTH(MAXSP,100,6)

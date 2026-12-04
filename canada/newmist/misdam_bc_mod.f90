@@ -14,6 +14,8 @@ contains
 
   subroutine MISDAM_BC(ITREE,ICODES)
     use DBCHK_MOD, only: DBCHK
+    use MISCOM_MOD, only: MISFLG, IMIST
+    use DMCOM_MOD, only: DMRATE
     implicit none
 
     !  **MISDAM--MS  Date of last revision:  07/15/94
@@ -54,8 +56,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
-    include 'DMCOM.f90'
 
     !.... Variable declarations.
 

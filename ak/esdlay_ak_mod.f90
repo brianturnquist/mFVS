@@ -14,6 +14,7 @@ module ESDLAY_AK_MOD
 contains
 
   subroutine ESDLAY_AK (ISPE,IAS,DRAW,DELAY)
+    use ESCOMN_MOD, only: BAA, TIME
     implicit none
 
     !     CONTAINS WEIBULL MAXIMUM LIKLIHOOD FUNCTIONS FOR DETERMINING
@@ -22,8 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOM2.f90'
-    include 'ESCOMN.f90'
 
     ! Variables
     integer :: IAS,ISPE,IT,IBAA

@@ -29,7 +29,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: ColNumber,I,iret,TOT,IYEAR,TPASUM1,IYEAR1

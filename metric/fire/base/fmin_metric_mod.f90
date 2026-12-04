@@ -34,6 +34,12 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
+    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2TOM2, ACRTOHA, TMTOTI, &
+         &LBTOKG, TITOTM, MITOKM, KMTOMI, FTOC1, FTOC2, CTOF1, CTOF2
+    use FMCOM_MOD, only: CANMHT, CBHCUT, FOLMC, NFMSVPX, ICANSP, ICBHMT, ISNGSM, JCOUT, JLOUT, &
+         &LANHED, LFMON, LDYNFM, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, SNPRCL
+    use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, IFMBRB, IFMBRE, LOWDBH, MOISEX, PLSIZ, POTSEAS, &
+         &POTPAB, SURFVL, CFIM_ON, CFIM_BD, CFIM_DC, CFIM_INPUT
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -54,10 +60,7 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: KWCNT

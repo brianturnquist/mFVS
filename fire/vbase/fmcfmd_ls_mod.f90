@@ -18,6 +18,9 @@ contains
     use FINDMOD_MOD, only: FINDMOD
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
+    use FMFCOM_MOD, only: BURNSEAS, FWIND, IDRYB, IDRYE, LARGE, SMALL, LUSRFM, LATFUEL, MOIS, &
+         &SLCHNG, SLCRIT
+    use FMCOM_MOD, only: CWD, FMKOD, FMPROB, HARVYR, LDYNFM, OLDICT, PERCOV
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -39,8 +42,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'

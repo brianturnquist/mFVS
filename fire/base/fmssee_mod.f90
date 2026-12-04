@@ -13,6 +13,7 @@ module FMSSEE_MOD
 contains
 
   subroutine FMSSEE (IT,JSP,D,H,SNUM,ITYP,DEBUG,IOUT)
+    use FMCOM_MOD, only: DSPDBH, LFMON, MAXHT, MINHT, SNGNEW
     implicit none
 
     ! PURPOSE:
@@ -40,7 +41,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     integer :: DBHCL

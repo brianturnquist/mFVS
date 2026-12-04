@@ -15,6 +15,7 @@ contains
   subroutine DMFINF (Ptr, Index)
     use OPSORT_MOD, only: OPSORT
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+    use DMCOM_MOD, only: FST, LST, DMRATE
     implicit none
 
     ! **DMFINF --  DATE OF LAST REVISION: 02/16/96
@@ -79,7 +80,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

@@ -14,6 +14,7 @@ contains
 
   subroutine DMSUM(DMTRCW, IDMSHP)
     use DBCHK_MOD, only: DBCHK
+    use DMCOM_MOD, only: RADIUS, VOLUME, MESH, MXHT, FPM, PIE, HLFPIE, DMRDMX
     implicit none
 
     ! **DMSUM --     DATE OF LAST REVISION:  02/23/96
@@ -80,7 +81,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'DMCOM.f90'
 
     ! Argument list variables.
 

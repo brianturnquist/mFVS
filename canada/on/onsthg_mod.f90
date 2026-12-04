@@ -14,6 +14,7 @@ module ONSTHG_MOD
 contains
 
   subroutine ONSTHG(HTG, ISPC, D, HT, SI, BAL)
+    use METRIC_MOD, only: MTOFT, FTTOM, FT2PACRTOM2PHA
     implicit none
 
     !  THIS SUBROUTINE COMPUTES ANNUAL HEIGHT INCREMENTS FOR
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'METRIC.f90'
 
     !     OUTPUT:
     !     HTG  = REAL annual height growth (ft)

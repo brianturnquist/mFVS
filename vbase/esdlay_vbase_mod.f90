@@ -15,12 +15,11 @@ module ESDLAY_VBASE_MOD
 contains
 
   subroutine ESDLAY_VBASE (ISPE,IAS,DRAW,DELAY)
+    use ESCOMN_MOD, only: BAA, BWAF, BWB4, TIME
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     !     CONTAINS WEIBULL MAXIMUM LIKLIHOOD FUNCTIONS FOR DETERMINING
     !     THE NUMBER OF YEARS BETWEEN LAST PLOT DISTURBANCE AND

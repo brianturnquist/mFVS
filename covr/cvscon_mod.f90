@@ -14,6 +14,7 @@ contains
 
   subroutine CVSCON
     use DBCHK_MOD, only: DBCHK
+    use CVCOM_MOD, only: IDIST, INF, IOV, IPHYS, ITUN, IUN, CCON, HCON, PCON, TCON
     implicit none
 
     !  CONTAINS COEFFICIENT VALUES FOR COMPUTING TOTAL SHRUB COVER,
@@ -35,7 +36,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     logical :: DEBUG

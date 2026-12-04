@@ -23,6 +23,9 @@ contains
     use RDBBDO_MOD, only: RDBBDO
     use RDBOUT_MOD, only: RDBOUT
     use RDSUM_MOD, only: RDSUM
+    use RDCOM_MOD, only: IBBOUT, IRRSP, ISTEP, NUMBB, FRINGE, PRANKL, RDKILL, RROBNK, WINDSP
+    use RDADD_MOD, only: MINRR, MAXRR, BBKILL, FFPROB, OAKL, PROAKL
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT
     implicit none
 
     !  Purpose :
@@ -78,9 +81,6 @@ contains
 
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
-    include 'RDARRY.f90'
 
     ! Variables
     integer :: I,J

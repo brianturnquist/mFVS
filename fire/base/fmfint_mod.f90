@@ -16,6 +16,9 @@ contains
     use CMDLINE_MOD, only: fvsGetRtnCode
     use FMGFMV_MOD, only: FMGFMV
     use DBCHK_MOD, only: DBCHK
+    use FMFCOM_MOD, only: DEPTH, FLAG, FMOD, FWG, FWIND, FWT, IFLOGIC, MEXT, MOIS, MPS, ND, NL, &
+         &SCBE, SFRATE, SIRXI, SPHIS, SRHOBQ, SSIGMA, SXIR, ULHV
+    use FMCOM_MOD, only: FMSLOP
     implicit none
 
     !     CALLED FROM FMBURN
@@ -57,8 +60,6 @@ contains
     include 'FMPARM.f90'
 
     !.... COMMON INCLUDE FILES.
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.

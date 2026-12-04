@@ -15,6 +15,10 @@ contains
 
   subroutine RDCMPR_RD (NCLAS,PROB,IND,IND1)
     use EXRD_MOD, only: RDATV
+    use RDCOM_MOD, only: PAREA, RDKILL, ROOT4, ROOTH, RROOTT, TXP12, WK22, XMTH
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROP1, PROPI, ROOTL, RRKILL, &
+         &TXP8
+    use RDADD_MOD, only: MINRR, MAXRR, FFPROB, OAKL
     implicit none
 
     !  THIS SUBROUTINE IS USED TO COMPRESS THE TREE RECORDS ARRAYS FOR
@@ -44,10 +48,7 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
     include 'CONTRL.f90'
-    include 'RDARRY.f90'
-    include 'RDADD.f90'
 
     ! Variables
     integer :: I,I1,I2,ICL,IDI,IENDYR,IND(MAXTRE),IND1(MAXTRE),IP,IREC,J,JJ,K,NCLAS

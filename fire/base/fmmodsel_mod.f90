@@ -14,6 +14,7 @@ contains
 
   subroutine FMMODSEL (LDYN,FMD)
     use RCDSET_MOD, only: RCDSET
+    use FMFCOM_MOD, only: FMOD, FWT, NFMODS
     implicit none
 
     !     CALLED FROM: FMDYN, FMSHRUB
@@ -32,7 +33,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     integer :: FMD

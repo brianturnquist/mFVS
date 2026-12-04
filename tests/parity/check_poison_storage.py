@@ -13,6 +13,10 @@ and the programs are compiled with the makefile's optimization and trap flags.
 * PRGPRM keeps exactly one rewritten size per name.
 * The same single-program fixture traps with padded storage and runs when
   the runtime configuration uses the full capacity.
+* Module storage (MOD18 on): a planted real or integer read of a public
+  module array's inactive slot traps or changes the output. Private and
+  parameter arrays, interface dummies and a second view of the same storage
+  are left out.
 """
 
 from __future__ import annotations
@@ -27,7 +31,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from poison_storage import native_values, poison_routine, raise_storage  # noqa: E402
+from poison_storage import module_array_shapes, native_values, poison_routine, raise_storage  # noqa: E402
 
 WINDOWS = sys.platform == "win32"
 APPLE_SILICON = sys.platform == "darwin" and platform.machine() == "arm64"
@@ -48,6 +52,25 @@ real    :: Q(MAXSP+1)
 common /MINI/ X,Z,T,I,C,L,Q
 """
 
+MODULE = """module MINI_MOD
+  implicit none
+  include 'PRGPRM.f90'
+  private :: HIDDEN, MAXSP, MAXTRE, MAXPLT
+  real :: MX(MAXSP), HIDDEN(MAXSP)
+  real, parameter :: MP(MAXSP) = 0.0
+  integer :: MXBITS(MAXSP)
+  equivalence (MX,MXBITS)
+  integer :: MI
+  dimension MI(MAXSP)
+  interface
+     subroutine EXT_USER(A)
+       import :: MAXSP
+       real :: A(MAXSP)
+     end subroutine EXT_USER
+  end interface
+end module MINI_MOD
+"""
+
 PROGRAM = """#ifdef RUNTIME
 module VARCFG_MOD
   implicit none
@@ -56,6 +79,7 @@ end module VARCFG_MOD
 #endif
 
 program FIXTURE
+  use MINI_MOD, only: MX, MI
 #ifdef RUNTIME
   use VARCFG_MOD, only: CFG_MAXSP
 #endif
@@ -76,6 +100,8 @@ program FIXTURE
     Z(K,:) = 0.5*real(K)
     I(K) = K
     C(K) = 'SP  '
+    MX(K) = real(K)
+    MI(K) = K
   end do
   T(1:40) = 1.0
 #ifdef POISON
@@ -90,6 +116,12 @@ program FIXTURE
 #ifdef INTREAD
   ITOTAL = I(NACTIVE+1)
 #endif
+#ifdef MODREAD
+  TOTAL = TOTAL + MX(NACTIVE+1)
+#endif
+#ifdef MODINT
+  ITOTAL = MI(NACTIVE+1)
+#endif
   write (*,'(A,F10.3,A,I0)') 'TOTAL=', TOTAL, ' ITOTAL=', ITOTAL
 end program FIXTURE
 """
@@ -97,7 +129,8 @@ end program FIXTURE
 
 def build_and_run(work: Path, name: str, defines: list[str], poison: bool) -> subprocess.CompletedProcess:
     program = work / (name + (".exe" if WINDOWS else ""))
-    sources = [str(work / "fixture.f90")] + ([str(work / "poison_inactive.f90")] if poison else [])
+    sources = [str(work / "mini_mod.f90"), str(work / "fixture.f90")] + \
+        ([str(work / "poison_inactive.f90")] if poison else [])
     subprocess.run(["gfortran", *FLAGS, *defines, f"-I{work}", f"-J{work / (name + '_mod')}", *sources,
                     *(["-static"] if WINDOWS else []), "-o", str(program)],
                    cwd=work, check=True, capture_output=True, env=dict(os.environ))
@@ -114,12 +147,13 @@ def main() -> int:
         (work / "PRGPRM.f90").write_text(PRGPRM)
         (work / "MINICOM.f90").write_text(COMMONS)
         (work / "fixture.f90").write_text(PROGRAM)
+        (work / "mini_mod.f90").write_text(MODULE)
         native = native_values(work / "PRGPRM.f90")
         assert native == {"MAXSP": 5, "MAXTRE": 40, "MAXPLT": 3}, native
         # Native build: the default as it is today, no poisoning.
         # One module directory per build; named apart from the program, which
         # has no .exe suffix outside Windows.
-        for sub in ("native", "clean", "real", "int", "runtime"):
+        for sub in ("native", "clean", "real", "int", "modreal", "modint", "runtime"):
             (work / (sub + "_mod")).mkdir()
         baseline = build_and_run(work, "native", ["-DNACTIVE=5", "-DREADTO=5"], poison=False)
         storage = {"MAXSP": 12, "MAXTRE": 60, "MAXPLT": 3}
@@ -127,8 +161,13 @@ def main() -> int:
         text = (work / "PRGPRM.f90").read_text()
         results.append(("storage raised once per size",
                         text.count("MAXSP = 12") == 1 and text.count("MAXTRE = 60") == 1))
+        (module, module_includes, shapes, left_out), = module_array_shapes(work / "mini_mod.f90")
+        results.append(("module scan keeps public arrays only",
+                        module == "MINI_MOD" and module_includes == ["PRGPRM.f90"] and
+                        {name for name, _, _ in shapes} == {"MX", "MI"} and set(left_out) == {"HIDDEN", "MP", "MXBITS"}))
+        modules = [(str(work / "mini_mod.f90"), module, module_includes, shapes)]
         source, skipped = poison_routine([(str(work / "MINICOM.f90"), ["PRGPRM.f90", "MINICOM.f90"])],
-                                         native, storage)
+                                         native, storage, modules)
         (work / "poison_inactive.f90").write_text(source)
         results.append(("logical and derived-extent arrays reported",
                         any("L: logical" in s for s in skipped) and any(s.startswith("MINICOM.f90: Q(") for s in skipped)))
@@ -144,7 +183,14 @@ def main() -> int:
         integer = build_and_run(work, "int", ["-DPOISON", "-DINTREAD", "-DNACTIVE=5", "-DREADTO=5"], poison=True)
         results.append(("planted integer read of an inactive slot changes output",
                          integer.returncode == 0 and integer.stdout != baseline.stdout and "-2147483647" in integer.stdout))
-        source, _ = poison_routine([(str(work / "MINICOM.f90"), ["PRGPRM.f90", "MINICOM.f90"])], None, storage)
+        module_real = build_and_run(work, "modreal", ["-DPOISON", "-DMODREAD", "-DNACTIVE=5", "-DREADTO=5"], poison=True)
+        results.append(("planted real read of an inactive module slot traps",
+                        module_real.returncode != 0 and signal in module_real.stderr))
+        module_int = build_and_run(work, "modint", ["-DPOISON", "-DMODINT", "-DNACTIVE=5", "-DREADTO=5"], poison=True)
+        results.append(("planted integer read of an inactive module slot changes output",
+                        module_int.returncode == 0 and module_int.stdout != baseline.stdout
+                        and "-2147483647" in module_int.stdout))
+        source, _ = poison_routine([(str(work / "MINICOM.f90"), ["PRGPRM.f90", "MINICOM.f90"])], None, storage, modules)
         (work / "poison_inactive.f90").write_text(source)
         padded = build_and_run(work, "runtime", ["-DPOISON", "-DRUNTIME", "-DNACTIVE=5", "-DREADTO=MAXSP"], poison=True)
         executable = work / ("runtime.exe" if WINDOWS else "runtime")

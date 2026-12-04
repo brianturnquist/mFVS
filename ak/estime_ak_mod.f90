@@ -13,6 +13,7 @@ module ESTIME_AK_MOD
 contains
 
   subroutine ESTIME_AK
+    use ESCOMN_MOD, only: BWAF, BWB4, REGT, SQBWAF, SQREGT, TIME
     implicit none
 
     ! ESTB $Id: estime.f 2448 2018-07-10 17:04:02Z gedixon $
@@ -21,9 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
-    include 'ESWSBW.f90'
 
     !     DEFINE TIME AND WSBW VARIABLES FOR REGENERATION MODEL.
     !     WSBW NOT INCLUDED IN AK VARIANT. BWB4, BWAF, SQBWAF SET TO 0.

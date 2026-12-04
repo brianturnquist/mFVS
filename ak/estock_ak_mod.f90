@@ -13,6 +13,7 @@ module ESTOCK_AK_MOD
 contains
 
   subroutine ESTOCK_AK (ELEV,IFT,XBA,XTPA,PN,DEBUG)
+    use ESCOMN_MOD, only: ELEVSQ, SLO, XCOS
     implicit none
 
     !     CALCULATES PROBABILITY OF STOCKING FOR REGENERATION MODEL.
@@ -20,8 +21,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
     include 'CONTRL.f90'
 
     !  VARIABLE DEFINITIONS:

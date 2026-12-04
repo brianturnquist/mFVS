@@ -10,10 +10,10 @@ module DISPTREES_MOD
 contains
 
   subroutine DISPTREES(JOSTND,AT,ONT,OSP,IOSP)
+    use METRIC_MOD, only: INTOCM, ACRTOHA
     implicit none
 
     include 'PRGPRM.f90'
-    include 'METRIC.f90'
 
     integer, intent(in) :: JOSTND
     character(len=9), intent(in) :: AT

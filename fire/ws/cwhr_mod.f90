@@ -15,12 +15,12 @@ contains
        &CWXPTS,CCBP,DBHBP,SZDN,CWHR_MOD,CWHR_WT)
     use RDPSRT_MOD, only: RDPSRT
     use FMDYN_MOD, only: FMDYN
+    use FMFCOM_MOD, only: FMOD, FWT
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
 
     !      Public Function CWHRSizeDensity(rst As DAO.Recordset) As String

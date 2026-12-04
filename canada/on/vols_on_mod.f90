@@ -30,6 +30,7 @@ contains
     use DIST_MOD, only: DIST
     use OUTCOM_MOD, only: IOSPAC, IOSPBV, IOSPCV, IOSPMC, OACC, OBFCUR, OMCCUR, OSPAC, OSPBV, &
          &OSPCV, OSPMC
+    use METRIC_MOD, only: FT3TOM3
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES AND COMPUTES
@@ -45,7 +46,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'VOLSTD.f90'
-    include 'METRIC.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.
 

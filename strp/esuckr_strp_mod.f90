@@ -24,6 +24,10 @@ contains
     use ESCPRS_MOD, only: ESCPRS
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use ESHOOT_MOD, only: ISHOOT, JSHAGE, ASBAR, ASTPAR, DSTUMP, PRBREM
+    use ESCOMN_MOD, only: ISPSPE
+    use ESHAP_MOD, only: IPRINT, ITRNRM, JOREGT
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.
@@ -36,10 +40,6 @@ contains
     include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESHOOT.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
-    include 'ESTREE.f90'
     include 'STDSTK.f90'
     include 'VARCOM.f90'
 

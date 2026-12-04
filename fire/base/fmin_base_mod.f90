@@ -35,6 +35,10 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
+    use FMCOM_MOD, only: CANMHT, CBHCUT, FOLMC, NFMSVPX, ICANSP, ICBHMT, ISNGSM, JCOUT, JLOUT, &
+         &LANHED, LFMON, LDYNFM, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, SNPRCL
+    use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, IFMBRB, IFMBRE, LOWDBH, MOISEX, PLSIZ, POTSEAS, &
+         &POTPAB, SURFVL
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -55,8 +59,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
 
     ! Variables

@@ -14,6 +14,8 @@ contains
 
   subroutine RDSPL2(RCEN,IDI,DIAM,RTD)
     use RDRANN_MOD, only: RDRANN
+    use RDCOM_MOD, only: IYEAR, NCENTS, DIMEN, PCENTS, SAREA
+    use RDADD_MOD, only: ICENSP, JCENSP, SPDBH
     implicit none
 
     !  CREATES NEW DISEASE CENTERS FOR SPORE INFECTED
@@ -41,8 +43,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
 
     ! Variables
     integer :: IDI,II,JJ,NCEN,NTRY

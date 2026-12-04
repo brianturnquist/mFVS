@@ -14,14 +14,13 @@ module ESPREP_ESTB_MOD
 contains
 
   subroutine ESPREP_ESTB (ISER,PNONE,PMECH,PBURN)
+    use ESCOM2_MOD, only: XPREP
     implicit none
 
     !     PREDICT DEFAULT SITE PREP PROBABILITIES.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
     include 'PLOT.f90'
 
     ! Variables

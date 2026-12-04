@@ -16,6 +16,9 @@ contains
     use BACHLO_MOD, only: BACHLO
     use SVRANN_MOD, only: SVRANN
     use SVS_STATE_MOD, only: MXSVOB, IMETRIC, NSVOBJ, IS2F, XSLOC, YSLOC, CRNDIA, CRNRTO, OLEN
+    use METRIC_MOD, only: FTTOM
+    use FMFCOM_MOD, only: FWIND
+    use FMSVCM_MOD, only: FMY2, FLPART, FLAMEHT, IFMTYP
     implicit none
 
     !     FIRE MODEL STAND VISUALIZATION GENERATION
@@ -31,10 +34,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'FMSVCM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: ISVOBJ,NOUT,II,NFLMS,IFLR0T,IMAXFLAMES

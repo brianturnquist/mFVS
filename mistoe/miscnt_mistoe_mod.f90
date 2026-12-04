@@ -42,6 +42,7 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
+    use MISCOM_MOD, only: IMIST
     implicit none
 
     !.... Parameter statements.
@@ -55,7 +56,6 @@ contains
 
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

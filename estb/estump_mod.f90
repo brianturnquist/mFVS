@@ -15,6 +15,9 @@ contains
   subroutine ESTUMP (JSSP,DBH,PREM,JPLOT,ISHAG)
     use VARCFG_MOD, only: CFG_MAXTRE, CFG_NSPSPE
     use ESSPRT_MOD, only: ESASID
+    use ESHOOT_MOD, only: ISHOOT, JSHAGE, ASBAR, ASTPAR, DSTUMP, PRBREM
+    use ESHAP_MOD, only: ITRNRM
+    use ESCOMN_MOD, only: ISPSPE, DBHMID
     implicit none
 
     !  STORE INFORMATION FOR STUMP SPROUT SUBROUTINE.
@@ -25,9 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ESHOOT.f90'
-    include 'ESHAP.f90'
-    include 'ESCOMN.f90'
 
     ! Variables
     integer :: JPLOT,JSSP,ISSP,IDBH,ISHAG,INDXAS

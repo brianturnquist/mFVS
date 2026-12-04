@@ -18,6 +18,9 @@ contains
     use CWCALC_MOD, only: CWCALC
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use METRIC_MOD, only: MTOFT, INTOCM
+    use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
+         &CWTDBH
     implicit none
 
     !  THIS SUBROUTINE COMPUTES A CROWN WIDTH FOR EACH TREE RECORD USING
@@ -30,8 +33,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'CWDCOM.f90'
-    include 'METRIC.f90'
 
     !  DEFINITIONS:
 

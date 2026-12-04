@@ -14,6 +14,7 @@ module KSSTAG_MOD
 contains
 
   subroutine KSSTAG (IPRINT,KEYWRD,LNOTBK,ARRAY,LKECHO)
+    use METRIC_MOD, only: CMTOIN, INTOCM, HATOACR, ACRTOHA
     implicit none
 
     !   THIS SUBROUTINE PROCESSES THE KEYWORD FOR THE STAND STRUCTURAL
@@ -25,7 +26,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'SSTGMC.f90'
-    include 'METRIC.f90'
 
     ! Variables
     character(len=8) :: KEYWRD

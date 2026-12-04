@@ -23,12 +23,12 @@ contains
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
+    use ESHAP_MOD, only: JOREGT
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ESHAP.f90'
     include 'ARRAYS.f90'
 
     ! Variables

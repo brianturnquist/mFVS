@@ -20,6 +20,12 @@ contains
     use FMSVOL_MOD, only: FMSVOL, FMSVL2
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
+    use METRIC_MOD, only: ACRTOHA, TITOTM, FT3PACRTOM3PHA
+    use FMCOM_MOD, only: CROWNW, CWD, CWD2B, CWD2B2, CWDVOL, CWDCOV, DBHS, DENIH, DENIS, FLIVE, &
+         &FMPROB, FUAREA, HTIH, HTIS, JLOUT, NSNAG, OLDCRW, SPS, TONRMC, TONRMS, TONRMH, V2T
+    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, IFLALB, IFLALE, IDFLAL, IFAPAS, IDWPAS, &
+         &IDCPAS, IDDWRP, IDDWCV, IDWRPB, IDWRPE, IDWCVB, IDWCVE, BIOCON, BIOLIVE, BIOREM, &
+         &BIOSNAG, BIODDW, BIOFLR, BIOSHRB
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -54,9 +60,6 @@ contains
     include 'PLOT.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'METRIC.f90'
 
     !.... VARIABLE DECLARATIONS.
     ! Variables

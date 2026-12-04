@@ -14,6 +14,7 @@ contains
 
   subroutine DMSLST (DMRCls, n, SInd, SCD, SPtr, SLst)
     use DMRANN_MOD, only: DMRANN
+    use DMCOM_MOD, only: KNT, INDX, DSTLEN
     implicit none
 
     ! **DMSLST -- NISI  Date of last revision: April 14 1994
@@ -93,7 +94,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

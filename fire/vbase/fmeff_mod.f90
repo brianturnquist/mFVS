@@ -23,6 +23,9 @@ contains
     use FMSADD_MOD, only: FMSADD
     use DBCHK_MOD, only: DBCHK
     use SVMORT_MOD, only: SVMORT
+    use FMCOM_MOD, only: CRBURN, CROWNW, CURKIL, CWD, CWD2B, CWD2B2, FIRKIL, FMICR, FMORTMLT, &
+         &FMPROB, GROW, OLDCRW, TCWD2
+    use FMFCOM_MOD, only: BURNSEAS, BURNCR, FIRTYPE, PBRNCR, SCH
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -82,8 +85,6 @@ contains
 
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !.... VARIABLE DECLARATIONS.
 

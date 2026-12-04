@@ -15,6 +15,8 @@ contains
   subroutine RDSADD(I,TP)
     use RDSSIZ_MOD, only: RDSSIZ
     use RDSTP_MOD, only: RDSTP
+    use RDCOM_MOD, only: IRTSPC, ISPS, STCUT
+    use RDARRY_MOD, only: PROBIT, ROOTL
     implicit none
 
     !  ADD TO THE STUMP LIST.
@@ -52,9 +54,6 @@ contains
     !.... COMMON INCLUDE FILES
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
-    include 'RDADD.f90'
     include 'ARRAYS.f90'
 
     !.... Local variables

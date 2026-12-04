@@ -18,6 +18,9 @@ contains
     use EVTSTV_MOD, only: EVSET4
     use DBCHK_MOD, only: DBCHK
     use OPADD_MOD, only: OPADD, OPINCR
+    use ESHAP_MOD, only: LAUTAL
+    use FMCOM_MOD, only: CWD, FLIVE, HARVYR, TCWD
+    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, MOIS, PBRNCR, SMOKE
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -50,9 +53,6 @@ contains
     !.... COMMON INCLUDE FILES.
 
     include 'CONTRL.f90'
-    include 'ESHAP.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !.... VARIABLE DECLARATIONS.
 

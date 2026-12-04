@@ -15,6 +15,9 @@ contains
 
   subroutine MISPUTZ_BC(ITREE,IDMR)
     use DBCHK_MOD, only: DBCHK
+    use MISCOM_MOD, only: IMIST
+    use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MAXBC, DMRATE, DMINF, DMINF_BC, &
+         &BRKPNT, PBRKPT, DMKLDG
     implicit none
 
     !  **MISPUTZ--MS  Date of last revision:  03/06/01
@@ -55,8 +58,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
-    include 'DMCOM.f90'
 
     !.... Variable declarations.
 

@@ -14,6 +14,9 @@ contains
 
   subroutine RDSTP (ISL,IISP,DEN,DIAM,RTD)
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRRSP, IRTSPC, ISPS, ISTEP, ISTFLG, DBHDA, PCOLO, PROBDA, &
+         &ROOTDA
+    use RDADD_MOD, only: MAXRR
     implicit none
 
     !  ADD INSIDE INFECTED STUMPS TO STUMP ARRAYS. ONLY ADD THE INFECTED PORTION
@@ -54,8 +57,6 @@ contains
     !.... COMMON INCLUDE FILES
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
 
     !.... Local variables
 

@@ -13,6 +13,7 @@ module ECOPLS_MOD
 contains
 
   subroutine ECOPLS (KEYWRD,IDISP,PARMS,J1,J2)
+    use ECON_MOD, only: LECON, JOSUME
     implicit none
 
     !  THIS SUBROUTINE IS CALLED ONCE PER PROJECTION.
@@ -31,7 +32,6 @@ contains
     !     J2     = THE LOCATION OF THE LAST PARAMETER FOR THE ACTIVITY.
 
     ! Common blocks
-    include 'ECON.f90'
 
     ! Variables
     integer :: J1,J2,IDISP,ITBSZ,I,JTWO,J

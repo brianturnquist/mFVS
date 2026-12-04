@@ -21,6 +21,9 @@ contains
     use FMCBA_MOD, only: PNFGS, PNWET
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
+    use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
+    use FMCOM_MOD, only: FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, OLDICT, OLDICT2, OLDICTWT, &
+         &PERCOV
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -47,8 +50,6 @@ contains
 
     !     COMMON INCLUDE FILES.
 
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'

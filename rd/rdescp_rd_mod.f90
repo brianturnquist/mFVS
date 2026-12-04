@@ -14,6 +14,7 @@ module RDESCP_RD_MOD
 contains
 
   subroutine RDESCP_RD (LMAXTR,MXRR)
+    use RDCOM_MOD, only: IROOT, PAREA
     implicit none
 
     !  THIS ROOT DISEASE MODEL SUBROUTINE INSURES THAT THERE IS ROOM
@@ -37,7 +38,6 @@ contains
     ! Common blocks
     include  'PRGPRM.f90'
     include  'RDPARM.f90'
-    include  'RDCOM.f90'
 
     ! Variables
     integer :: IDI,LMAXTR,MXRR

@@ -19,6 +19,8 @@ contains
     use HTGR5_MOD, only: HTGR5
     use SITERANGE_MOD, only: SITERANGE
     use VARCFG_MOD, only: CFG_MAXSP
+    use METRIC_MOD, only: CMTOIN, CMTOFT, MTOFT, FTTOM, FT2PACRTOM2PHA
+    use ESTCOR_MOD, only: HCOR
     implicit none
 
     !  REGENT COMPUTES SMALL-TREE HEIGHT AND DIAMETER INCREMENTS; REGCON
@@ -42,14 +44,12 @@ contains
     include 'PLOT.f90'
     include 'HTCAL.f90'
     include 'MULTCM.f90'
-    include 'ESTCOR.f90'
     include 'PDEN.f90'
     include 'VARCOM.f90'
     include 'ORGANON.f90'
     include 'GGCOM.f90'
     include 'KOTCOM.f90'
     include 'BCPLOT.f90'
-    include 'METRIC.f90'
 
     logical :: LESTB,LCON
     integer :: ITRNIN

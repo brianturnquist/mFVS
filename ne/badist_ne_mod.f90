@@ -13,13 +13,13 @@ module BADIST_NE_MOD
 contains
 
   subroutine BADIST_NE(DEBUG)
+    use TWIGCOM_MOD, only: EBAU
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'TWIGCOM.f90'
 
     ! Variables
     logical :: DEBUG

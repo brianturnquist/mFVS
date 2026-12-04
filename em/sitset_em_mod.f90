@@ -19,6 +19,7 @@ contains
     use VOLEQDEF_MOD, only: VOLEQDEF
     use DBCHK_MOD, only: DBCHK
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
+    use EMCOM_MOD, only: IEMTYP
     implicit none
 
     ! THIS SUBROUTINE LOADS THE SITEAR ARRAY WITH A SITE INDEX FOR EACH
@@ -30,7 +31,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'EMCOM.f90'
     include 'VOLSTD.f90'
 
     ! Variables

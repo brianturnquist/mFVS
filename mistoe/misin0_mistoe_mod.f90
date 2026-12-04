@@ -67,6 +67,8 @@ contains
     !                Added dimension of MISCYC array.
 
     use VARCFG_MOD, only: CFG_MAXSP
+    use MISCOM_MOD, only: FSTMIS, FSTTBL, MISFLG, PRTMIS, USEMRT, MISCYC, IMOUT1, IMOUT2, &
+         &IMOUT3, IMOUT4, JRAN, IDMSOUT, IMIST, DMRMIN, DMMMLT, DMMTPA, PRFMST, YNGMLT, YPLMLT
     implicit none
 
     !.... Parameter statements.
@@ -79,7 +81,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

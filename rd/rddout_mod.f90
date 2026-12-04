@@ -19,6 +19,10 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use RDDST_MOD, only: RDDST
     use GENRPT_MOD, only: GETLUN, GETID
+    use RDCOM_MOD, only: IDITYP, IOUNIT, IRRSP, IRTSPC, ISTEP, IDRDOUT, PAREA, PRINF, RDKILL
+    use RDARRY_MOD, only: PROBI, PROBIU
+    use RDADD_MOD, only: MINRR
+    use METRIC_MOD, only: LMTRIC, INTOCM, ACRTOHA
     implicit none
 
     !  Purpose :
@@ -147,11 +151,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
-    include 'METRIC.f90'
 
     !.... Dimension statements for local variables.
 

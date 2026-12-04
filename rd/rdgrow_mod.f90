@@ -15,6 +15,10 @@ contains
   subroutine RDGROW
     use RDSUM_MOD, only: RDSUM
     use RDSLP_MOD, only: RDSLP
+    use RDCOM_MOD, only: IDITYP, IRTSPC, ISTEP, DBIFAC, DGTOT, HTIFAC, HTIMP, HTTOT, PAREA, &
+         &SAREA, XDBH, XHT, YDBH, YHT
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI
+    use RDADD_MOD, only: MINRR, MAXRR
     implicit none
 
     !  SUBROUTINE FOR CALCULATING GROWTH INCREMENT REDUCTION
@@ -35,11 +39,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
 
     ! Variables
     integer :: I,IDI,IP,IS,J

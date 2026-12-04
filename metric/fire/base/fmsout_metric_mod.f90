@@ -18,6 +18,9 @@ contains
     use FMSVOL_MOD, only: FMSVOL
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMCOM_MOD, only: DBHS, DENIH, DENIS, HARD, HTIH, HTIS, LSHEAD, NSNAG, SNPRCL, SPS, &
+         &YRDEAD
+    use FMFCOM_MOD, only: ISNAGB, ISNAGE, JSNOUT
     implicit none
 
     ! METRIC-FIRE-BASE
@@ -51,7 +54,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'METRIC.f90'
 
     !.... COMMON INCLUDE FILES.
 
@@ -59,8 +61,6 @@ contains
     !sng  INCLUDE 'PLOT.F77'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !.... VARIABLE DECLARATIONS.
     ! Variables

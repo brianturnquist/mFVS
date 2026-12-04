@@ -28,6 +28,9 @@ contains
     use EXCFIM_MOD, only: FMCFIM, FMCANC
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
+    use FMCOM_MOD, only: BURNYR, COVTYP, CRBURN, PBSCOR, PERCOV
+    use FMFCOM_MOD, only: ATEMP, BURNSEAS, CANCLS, CORFAC, FIRTYPE, FLAG, FMDEP, FMLOAD, FWIND, &
+         &IFLOGIC, IDRYB, IDRYE, LFLBRN, MOIS, MOISEX, RFINAL, SCH, SURFVL, TCLOAD, CFIM_ON
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -66,8 +69,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
 

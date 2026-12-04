@@ -14,6 +14,7 @@ contains
 
   subroutine TREMOV (IREC1,IREC2)
     use EXMIST_MOD, only: MISGET, MISPUT
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     !      SWITCH THE TREES FROM POSITION IREC1 AND POSITION IREC2.
@@ -21,7 +22,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'ESTREE.f90'
     include 'STDSTK.f90'
 
     ! Variables

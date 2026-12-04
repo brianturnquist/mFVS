@@ -13,18 +13,18 @@ module ESPADV_CI_MOD
 contains
 
   subroutine ESPADV_CI
+    use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, BAA, BAALN, BAASQ, BWAF, BWB4, ELEVSQ, REGT, &
+         &SLO, TIME, XCOS, XSIN, OCURHT, OCURNF
+    use ESCOM2_MOD, only: CHAB, CPRE, PADV
+    use ESHAP_MOD, only: IFO, XESMLT
     implicit none
 
     !   PREDICT PROBS OF ADVANCE SPECIES.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
     include 'PLOT.f90'
     include 'PDEN.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
 
     ! Variables
     real    :: PN

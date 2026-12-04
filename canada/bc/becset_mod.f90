@@ -17,6 +17,7 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
     use ERRGRO_MOD, only: ERRGRO
+    use METRIC_MOD, only: MTOFT, INTOCM, FTTOM
     implicit none
 
     !     THE PRINCIPAL TASK IS TO RESOLVE SITE AND BEC INFORMATION
@@ -63,7 +64,6 @@ contains
     include  'PLOT.f90'
     include  'COEFFS.f90'
     include  'CONTRL.f90'
-    include  'METRIC.f90'
     include  'BCPLOT.f90'
 
     ! Variables

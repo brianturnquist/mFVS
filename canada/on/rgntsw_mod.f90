@@ -24,6 +24,8 @@ contains
     use ONSTHG_MOD, only: ONSTHG
     use DBCHK_MOD, only: DBCHK
     use MULTS_MOD, only: MULTS
+    use METRIC_MOD, only: FTTOM
+    use ESTCOR_MOD, only: HCOR
     implicit none
 
     !  THIS SUBROUTINE PREDICTS DIAMETER AND HT GROWTH FOR SOFTWOODS THAT
@@ -58,9 +60,7 @@ contains
     include 'PLOT.f90'
     include 'HTCAL.f90'
     include 'MULTCM.f90'
-    include 'ESTCOR.f90'
     include 'VARCOM.f90'
-    include 'METRIC.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES:
 

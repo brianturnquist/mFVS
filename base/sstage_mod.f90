@@ -21,6 +21,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETID, GETLUN
     use OUTCOM_MOD, only: ONTREM
+    use METRIC_MOD, only: INTOCM, FTTOM
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE STAND STRUCTURAL STAGE CLASSES, AS
@@ -40,7 +41,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'SSTGMC.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: IOUT,ICD,MSP1,MSP2,IS3OK,IS2OK,I2,IS1OK,IS3I2,IS3I1

@@ -44,6 +44,7 @@ contains
     use DGDRIV_MOD, only: DGDRIV
     use REGENT_MOD, only: REGENT
     use OUTCOM_MOD, only: ONTREM
+    use ESHAP_MOD, only: IPHAB
     implicit none
 
     !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.
@@ -57,7 +58,6 @@ contains
     include 'CONTRL.f90'
     include 'PDEN.f90'
     include 'STDSTK.f90'
-    include 'ESHAP.f90'
     include 'VARCOM.f90'
     include 'OPCOM.f90'
 

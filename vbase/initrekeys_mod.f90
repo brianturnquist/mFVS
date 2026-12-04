@@ -426,11 +426,11 @@ contains
 
   subroutine INKCHEAPO(LNOTBK,ARRAY,LKECHO,KEYWRD)
     use ECVOLS_MOD, only: ECAVAL
+    use ECON_MOD, only: LECBUG, LECON, JOSUME
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ECON.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)
@@ -482,11 +482,11 @@ contains
   end subroutine INKCOMPRESS
 
   subroutine INKCALBSTAT(LNOTBK,ARRAY,LKECHO,KEYWRD)
+    use ECON_MOD, only: JOSUME
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ECON.f90'
     include 'CALCOM.f90'
 
     logical :: LNOTBK(12)

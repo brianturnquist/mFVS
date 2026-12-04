@@ -13,6 +13,9 @@ module RDTOUT_MOD
 contains
 
   subroutine RDTOUT
+    use RDCOM_MOD, only: PROBDA, STCUT
+    use RDADD_MOD, only: RRTINV, MINRR, MAXRR, RINNF, RINUF, RISTU
+    use METRIC_MOD, only: LMTRIC, INTOCM
     implicit none
 
     !  PRINTS A SUMMARY OF THE DISEASE INFORMATION WHICH WAS READ IN
@@ -48,10 +51,6 @@ contains
     !.... COMMON INCLUDE FILES
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
-    include 'RDADD.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: IDI,J

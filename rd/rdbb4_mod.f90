@@ -17,6 +17,10 @@ contains
     use RDAREA_MOD, only: RDAREA
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OPADD_MOD, only: OPCOPY, OPINCR
+    use RDCOM_MOD, only: HOST, IDITYP, IRRSP, IRTSPC, ISTEP, NCENTS, NUMBB, IURATE, IIRATE, &
+         &MINDBH, MININF, FRINGE, OFRATE, OOAREA, ORATE, PAREA, PCENTS, PCOLO, PRANKL, RRJINC
+    use RDARRY_MOD, only: PROBI, PROPI
+    use RDADD_MOD, only: MAXRR, PROAKL
     implicit none
 
     !  Purpose :
@@ -80,11 +84,8 @@ contains
 
     !.... Common include files.
 
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
     include 'PLOT.f90'
 
     !.... Local variable declarations.

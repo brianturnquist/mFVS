@@ -17,6 +17,7 @@ contains
        &TRAGE)
     use SMHGDG_MOD, only: SMHGDG
     use DBCHK_MOD, only: DBCHK
+    use ESCOMN_MOD, only: TIME
     implicit none
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS
@@ -33,7 +34,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ESCOMN.f90'
     include 'PLOT.f90'
 
     ! Variables

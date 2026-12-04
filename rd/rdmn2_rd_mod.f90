@@ -17,6 +17,10 @@ contains
     use RDSUM_MOD, only: RDSUM
     use RDSHST_MOD, only: RDSHST
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IROOT, ISTEP, IYEAR, PAREA
+    use RDARRY_MOD, only: PROBI, PROBIT, RRKILL
+    use RDCRY_MOD, only: PROBIN
+    use RDADD_MOD, only: MINRR, MAXRR
     implicit none
 
     !  SETS UP INITIAL CONDITIONS FOR THE OTHER AGENTS AND ROOT DISEASE
@@ -46,12 +50,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
-    include 'RDCRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: DEBUG

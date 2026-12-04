@@ -14,6 +14,8 @@ contains
 
   subroutine CVBCAL(HTINDX)
     use DBCHK_MOD, only: DBCHK
+    use CVCOM_MOD, only: LCAL2, NKLASS, ILAYR, SUMCVR, AVGBHT, AVGBPC, BHTCF, BPCCF, CVAVG, &
+         &CVFRAC, HTAVG, HTFRAC, PB, PBCV, SH, SHRBHT, SHRBPC, TOTLCV, XCV, XPB, XSH
     implicit none
 
     !  THIS SUBROUTINE IS CALLED BY **CVBROW** TO COMPUTE CORRECTION
@@ -68,7 +70,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     logical :: DEBUG

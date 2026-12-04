@@ -13,6 +13,7 @@ module DMBSHD_MOD
 contains
 
   subroutine DMBSHD (iCS, iz, ix, ivLen, ivCnt)
+    use DMCOM_MOD, only: XX, ZZ, MXTRAJ, TOP1, SHD1, SHDPTR
     implicit none
 
     !  **DMBSHD -- NISI  Date of last revision: April 7 1994
@@ -86,7 +87,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

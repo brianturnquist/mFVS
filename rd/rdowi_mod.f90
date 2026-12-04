@@ -14,6 +14,7 @@ contains
 
   subroutine RDOWI
     use VARCFG_MOD, only: CFG_MAXSP
+    use RDCOM_MOD, only: IRTSPC, ROWIBP
     implicit none
 
     !  Purpose :
@@ -51,7 +52,6 @@ contains
 
     !.... Common include files.
 
-    include 'RDCOM.f90'
 
     ! Variables
     integer :: ISPI

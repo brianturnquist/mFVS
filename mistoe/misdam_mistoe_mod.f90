@@ -43,6 +43,7 @@ contains
     !     JOSTND: From CONTRL; unit number of stand output.
     !     MISFLG: From MISCOM; logical flag to turn DM effects on or off.
 
+    use MISCOM_MOD, only: MISFLG, IMIST
     implicit none
 
     !.... Parameter statements.
@@ -55,7 +56,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

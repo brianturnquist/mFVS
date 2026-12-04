@@ -34,6 +34,7 @@ contains
     use OPCYCL_MOD, only: OPCYCL
     use MCNVRT_MOD, only: MCNVRT
     use ECOPLS_MOD, only: ECOPLS
+    use METRIC_MOD, only: N_METRIC_PRMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -55,7 +56,6 @@ contains
     include 'CONTRL.f90'
     include 'OPCOM.f90'
     include 'KEYCOM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: I1,I,ICY,I2,II,IACTK,IDT,KEY,LOC,J1,J2,J,ID,K

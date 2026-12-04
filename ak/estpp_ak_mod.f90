@@ -20,8 +20,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOM2.f90'
-    include 'ESCOMN.f90'
 
     !  VARIABLE DEFINITIONS:
 

@@ -14,6 +14,7 @@ contains
 
   subroutine FMCMPR (NCLAS)
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CROWNW, FMICR, FMPROB, GROW, LFMON, OLDCRL, OLDHT, OLDCRW
     implicit none
 
     !  THIS SUBROUTINE IS USED TO COMPRESS THE TREE RECORDS ARRAYS FOR
@@ -32,7 +33,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
 
     ! Variables

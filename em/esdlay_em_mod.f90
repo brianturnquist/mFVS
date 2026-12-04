@@ -14,6 +14,7 @@ module ESDLAY_EM_MOD
 contains
 
   subroutine ESDLAY_EM (ISPE,IAS,DRAW,DELAY)
+    use ESCOMN_MOD, only: BAA, BWAF, BWB4, TIME
     implicit none
 
     !     CONTAINS WEIBULL MAXIMUM LIKLIHOOD FUNCTIONS FOR DETERMINING
@@ -22,8 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     ! Variables
     real    :: BSUB(3,MAXSP),CSUB(3,MAXSP),BBW(3,4),CBW(3,4),BADV(2,MAXSP),CADV(2,MAXSP),BBW1(2,4),&

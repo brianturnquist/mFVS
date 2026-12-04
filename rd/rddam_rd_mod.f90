@@ -15,6 +15,9 @@ contains
 
   subroutine RDDAM_RD (II,ICODES)
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRRSP, IRTSPC, PAREA
+    use RDADD_MOD, only: LPLINF, IANPLT, IDPLOT, IPRFL, IRDPLT, LONECT, MAXRR, RINNF, RINUF, &
+         &RISTU
     implicit none
 
     !  Purpose :
@@ -91,14 +94,10 @@ contains
 
     !.... Common include files.
 
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'HTCAL.f90'
-    include 'ESTREE.f90'
-    include 'RDADD.f90'
 
     !.... Argument variable declarations.
 

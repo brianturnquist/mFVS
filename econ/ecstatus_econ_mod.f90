@@ -34,12 +34,13 @@ contains
     !   IDT        - eventYear, year an Event Monitor activity is scheduled to take place.
     !   IY         - array of actual simulation years, 1=inventory year, 2=end 1st cycle, 3=end 2nd cycle, etc.
 
+    use ECNCOM_MOD, only: PRETEND_ACTIVITY, ECON_START_YEAR, ECONSTARTYEAR, DOSEV, ISECONTOBE, &
+         &DISCOUNTRATE, SEVINPUT
+    use ECNCOMSAVES_MOD, only: ISPRETENDACTIVE, PRETENDSTARTYEAR, PRETENDENDYEAR
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ECNCOM.f90'
-    include 'ECNCOMSAVES.f90'
 
     ! Variables
     integer               :: evntCnt,i,IACTK,IDT,parmsCnt

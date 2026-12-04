@@ -18,6 +18,10 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IDM5, IOUTDBREF, CASEID
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA
+    use MISCOM_MOD, only: MISFIT
+    use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MESH, MAXBC, DMRATE, NEWSPR, NEWINT, &
+         &DMINF, DMINF_BC, BRKPNT
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DM DATA TO THE DATABASE
@@ -34,12 +38,8 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'MISCOM.f90'
-    include 'DMCOM.f90'
-    include 'METRIC.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

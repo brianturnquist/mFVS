@@ -19,6 +19,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use CLIMATE_MOD, only: LCLIMATE, INDXSPECIES, NYEARS, YEARS, ATTRS, CLMXDENMULT, MXDENMLT
     implicit none
 
     !     CLIMATE EXTENSION
@@ -26,7 +27,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'CLIMATE.f90'
 
     ! Variables
     real    :: SDIDEF(MAXSP),XMAX

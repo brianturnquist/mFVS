@@ -16,14 +16,13 @@ contains
   subroutine ESADVH_CI (EMSQR,I,HHT,DELAY,ELEV,DILATE,IHTSER,&
        &GENTIM,TRAGE)
     use ESFIXH_MOD, only: ESFIXH
+    use ESCOMN_MOD, only: IPHY, IPREP, BAA, BWAF, BWB4, SLO, TIME, XCOS, XSIN, BNORML
     implicit none
 
     !     CALCULATES HEIGHTS OF ADVANCE TREES FOR REGENERATION MODEL
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     ! Variables
     integer :: IHTSER,I,N,ITIME

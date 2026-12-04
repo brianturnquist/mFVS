@@ -18,6 +18,9 @@ contains
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
     use SSTAGE_MOD, only: FMSSTAGE
+    use FMFCOM_MOD, only: ACTCBH, LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
+    use FMCOM_MOD, only: BURNYR, DBHS, DENIH, DENIS, FMICR, FMKOD, FMPROB, HARVYR, LDYNFM, &
+         &NSNAG, PERCOV
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -49,8 +52,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'

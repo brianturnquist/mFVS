@@ -20,6 +20,12 @@ contains
     use VARCFG_MOD, only: CFG_MAXTRE
     use FMSVOL_MOD, only: FMSVOL, FMSVL2
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CROWNW, CWD, CWD2B, CWD2B2, CWDVOL, CWDCOV, DBHS, DENIH, DENIS, FLIVE, &
+         &FMPROB, HARD, HTDEAD, HTIH, HTIS, IFMYR1, LFMON, LREMT, NSNAG, SALVSPA, SPS, V2T, &
+         &SPSSALV, NSNAGSALV, DBHSSALV, HTIHSALV, HTISSALV, HTDEADSALV, HARDSALV, PREMST, &
+         &PREMCR, ISPCC, DBHC, HTC, CROWNWC, ICYCRM, ITRNL
+    use FMFCOM_MOD, only: FMOD, FWT, LSW, PFLAM, POTTYP, POTKIL, POTVOL, POTFSR, POTRINT, &
+         &CARBVAL
     implicit none
 
     !     CALLED FROM: EVLDX
@@ -37,8 +43,6 @@ contains
 
     !.... Common include files.
 
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'

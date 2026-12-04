@@ -13,6 +13,7 @@ module DMSRC_MOD
 contains
 
   subroutine DMSRC (Sp, D, Ptr, Index, P, SrcI, SrcCD, SPtr)
+    use DMCOM_MOD, only: FST, LST, DMTINY
     implicit none
 
     !  **DMSRC -- NISI  Date of last revision April 14 1994
@@ -101,7 +102,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

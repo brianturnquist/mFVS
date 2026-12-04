@@ -20,6 +20,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKRCLS, FLIVE, FMPROB, OLDCOVTYP, PERCOV
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -42,8 +43,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'

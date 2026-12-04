@@ -12,6 +12,11 @@ module FFERT_BASE_MOD
   private
   public :: FFERT_BASE
 
+  ! Fertilizer treatment date and parameters (former COMMON /FFCOM/), set in
+  ! the first cycle and by each scheduled fertilizer activity (code 260).
+  integer, save :: IFFDAT
+  real, save :: FFPRMS(4)
+
 contains
 
   subroutine FFERT_BASE
@@ -30,7 +35,6 @@ contains
     !  INCREMENTS OF FERTILIZER TREATMENT TO A CONTROL. THIS SUBROUTINE
     !  IS CALLED BY ** TREGRO **.
 
-    common /FFCOM/ IFFDAT, FFPRMS(4)
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -40,10 +44,10 @@ contains
 
     ! Variables
     logical :: DEBUG
-    integer :: MYACTS(1),IFFDAT
+    integer :: MYACTS(1)
     integer :: I,NTODO,NP,IACTK,IDATE,IFSTRT,IFFIN,IFLEN,ISPC,I1,I2,I3
     real    :: HTGIT,RHT,DDSIT,FEFF,DDS,DIB,RDDS,BAL,BARKS,D
-    real    :: CDFGF,FFPRMS,DDSYR
+    real    :: CDFGF,DDSYR
 
     ! RDDS  - DDSGF RATIO OF FERTILIZER TREATMENT TO CONTROL. USED AS A
     !         MULTIPLICATIVE ADJUSTMENT TO THE PREDICTED VALUES OF DDS.

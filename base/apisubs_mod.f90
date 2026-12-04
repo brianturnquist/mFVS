@@ -17,6 +17,7 @@ contains
 
   subroutine fvsTreeAttr(name,nch,action,ntrees,attr,rtnCode)
     use VARCFG_MOD, only: CFG_MAXTRE
+    use FMCOM_MOD, only: CROWNW
     implicit none
 
     !     set and/or gets the named tree attributes
@@ -33,7 +34,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "FMPARM.f90"
-    include "FMCOM.f90"
     include "ARRAYS.f90"
     include "CONTRL.f90"
     include "VARCOM.f90"
@@ -296,6 +296,7 @@ contains
 
   subroutine fvsEvmonAttr(name,nch,action,attr,rtnCode)
     use UPCASE_MOD, only: UPCASE
+    use FMCOM_MOD, only: FLIVE
     implicit none
 
     !     set and/or gets the named tree attributes
@@ -309,7 +310,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "FMPARM.f90"
-    include "FMCOM.f90"
     include "ARRAYS.f90"
     include "OPCOM.f90"
 
@@ -1039,6 +1039,7 @@ contains
 
   subroutine fvsFFEAttrs(name,nch,action,nobjs,attr,rtnCode)
     use VARCFG_MOD, only: CFG_MAXSP
+    use FMCOM_MOD, only: TFALL
     implicit none
 
     !     set and/or gets the named FFE variables
@@ -1056,7 +1057,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
 
 
     ! Variables
@@ -1145,6 +1145,10 @@ contains
   end subroutine fvsFFEAttrs
 
   subroutine fvsUnitConversion(name,nch,value,rtnCode)
+    use METRIC_MOD, only: CMTOIN, CMTOFT, MTOIN, MTOFT, INTOCM, FTTOCM, INTOM, FTTOM, M2TOFT2, &
+         &HATOACR, FT2TOM2, ACRTOHA, M3TOFT3, FT3TOM3, KGTOLB, TMTOTI, LBTOKG, TITOTM, &
+         &M2PHATOFT2PACR, M3PHATOFT3PACR, FT2PACRTOM2PHA, FT3PACRTOM3PHA, MITOKM, KMTOMI, &
+         &FTOC1, FTOC2, CTOF1, CTOF2, BTUTOKJ
     implicit none
 
     !     get the named unit conversion
@@ -1154,7 +1158,6 @@ contains
 
 
     ! Common blocks
-    include "METRIC.f90"
 
     ! Variables
     integer :: nch,rtnCode

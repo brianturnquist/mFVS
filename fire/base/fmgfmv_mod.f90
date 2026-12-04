@@ -17,6 +17,8 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use FMFCOM_MOD, only: DEPTH, DPMOD, FMDEP, FMLOAD, FWG, MEXT, MOIS, MOISEX, MPS, ND, NL, &
+         &SURFVL
     implicit none
 
     !  PURPOSE:
@@ -39,8 +41,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
 
     !     LOCAL VARIABLE DECLARATIONS

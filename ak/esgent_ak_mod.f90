@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use SPESRT_MOD, only: SPESRT
     use REGENT_MOD, only: REGENT
+    use ESCOMN_MOD, only: HHTMAX, SUMPI, SUMPX
     implicit none
 
     ! ESTB $Id: esgent.f 2448 2018-07-10 17:04:02Z gedixon $
@@ -29,10 +30,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
 
     ! Variables
     integer :: ITRNIN,I,N

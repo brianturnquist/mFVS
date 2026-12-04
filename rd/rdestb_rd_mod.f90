@@ -16,6 +16,10 @@ contains
   subroutine RDESTB_RD(N,ANS)
     use RDROOT_MOD, only: RDROOT
     use RDSUM_MOD, only: RDSUM
+    use RDCOM_MOD, only: IDITYP, IROOT, IRTSPC, ISTEP, PAREA, PROOT, ROOTH, RROOTT, RSLOP, &
+         &WK22, XMTH
+    use RDADD_MOD, only: MINRR, MAXRR, FFPROB
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL
     implicit none
 
     !  SUBROUTINE FOR PUTTING REGENERATION ONTO ROOT DISEASE ROOT DISEASE PATCHES
@@ -41,9 +45,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
 

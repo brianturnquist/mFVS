@@ -13,6 +13,7 @@ module RDINUP_MOD
 contains
 
   subroutine  RDINUP
+    use RDCOM_MOD, only: IRRSP, ISTEP, DBHD, DBHDA, PROBD, PROBDA, ROOTD, ROOTDA
     implicit none
 
     !  THIS SUBROUTINE FORMS A WEIGHTED AVERAGE OF INFECTED ROOT
@@ -33,7 +34,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
     include 'PLOT.f90'
 
     ! Variables

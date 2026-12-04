@@ -28,6 +28,7 @@ contains
     use DIST_MOD, only: DIST
     use COMP_MOD, only: COMP
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
+    use RDCOM_MOD, only: IRCOMP, DSEED, PAREA
     implicit none
 
     !  THIS SUBROUTINE IS CALLED FROM PROGNOSIS MAIN AND INITIALIZES THE
@@ -80,7 +81,6 @@ contains
     !.... COMMON INCLUDE FILES
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
     include 'ARRAYS.f90'
 
     ! Variables

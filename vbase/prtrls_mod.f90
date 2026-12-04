@@ -24,6 +24,7 @@ contains
     use FILOPN_MOD, only: openIfClosed
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use GROHED_MOD, only: GROHED
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3, FT2PACRTOM2PHA
     implicit none
 
     !     PRINT THE TREE LIST.
@@ -35,10 +36,8 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     logical :: LFORMT,LHD,LOK,LRC,LTREE

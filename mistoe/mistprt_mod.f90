@@ -10,12 +10,12 @@ module MISTPRT_MOD
 contains
 
   subroutine MISTPRT(ARRAY,LNOTBK,LKECHO,KEYWRD)
+    use METRIC_MOD, only: CMTOIN, INTOCM
+    use MISCOM_MOD, only: PRTMIS, DMRMIN
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
-    include 'METRIC.f90'
 
     real, intent(in) :: ARRAY(12)
     logical, intent(in) :: LNOTBK(12),LKECHO

@@ -16,6 +16,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use SVS_STATE_MOD, only: JSVOUT, NSVOBJ, IOBJTP, IS2F, ISNSP, FALLDIR, ODIA
+    use FMCOM_MOD, only: DBHS, DENIH, DENIS, NSNAG, SPS
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -31,8 +32,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     real    :: FMTOTAL

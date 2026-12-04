@@ -17,10 +17,11 @@ contains
     !     ON HABITAT ZONE, WHEN ACTUAL CLIMATE DATA ARE NOT FOUND; USED TO
     !     MODIFY CWD DECAY RATES FOR FFE
 
+    use CLIMATE_MOD, only: CLHABINDX
+
     ! Common blocks
     include 'PRGPRM.f90'
     include 'BCPLOT.f90'
-    include 'CLIMATE.f90'
 
     !     Structure and data for default Mean Annual Temperature
     !     Reference = Historical values

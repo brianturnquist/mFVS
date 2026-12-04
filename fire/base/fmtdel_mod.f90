@@ -13,6 +13,7 @@ module FMTDEL_MOD
 contains
 
   subroutine FMTDEL (IVAC,IREC)
+    use FMCOM_MOD, only: CROWNW, FMICR, FMPROB, GROW, LFMON, OLDCRL, OLDHT, OLDCRW
     implicit none
 
     !     THIS SUBROUTINE IS USED TO DELETE TREE RECORDS BY MOVING
@@ -27,7 +28,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     integer :: IREC,IVAC,JJ

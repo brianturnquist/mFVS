@@ -11,9 +11,9 @@
 
 subroutine ECVOL(TREEID,LOGDIA,LOGVOL,ISCUBIC)
   use EXECON_MOD, only: ECVOL_CHECKED => ECVOL
+  use ECNCOM_MOD, only: MAX_LOGS
   implicit none
   include 'PRGPRM.f90'
-  include 'ECNCOM.f90'
   integer, intent(in) :: TREEID
   real, intent(in) :: LOGDIA(MAX_LOGS+1,3)
   real, intent(in) :: LOGVOL(7,MAX_LOGS)

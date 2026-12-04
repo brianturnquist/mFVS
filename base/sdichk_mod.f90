@@ -18,6 +18,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
     use SDICAL_MOD, only: SDICAL
+    use METRIC_MOD, only: ACRTOHA
     implicit none
 
     !  THIS SUBROUTINE CHECKS TO SEE IF THE INITIAL STAND SDI
@@ -31,7 +32,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'VARCOM.f90'
-    include 'METRIC.f90'
 
     !  DEFINITIONS:
 

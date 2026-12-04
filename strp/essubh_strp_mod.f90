@@ -15,11 +15,11 @@ contains
 
   subroutine ESSUBH_STRP (I,HHT,EMSQR,DILATE,DELAY,ELEV,IHTSER,GENTIM,&
        &TRAGE)
+    use ESCOMN_MOD, only: TIME
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS
     !     CREATED BY THE ESTABLISHMENT MODEL.

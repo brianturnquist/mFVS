@@ -13,6 +13,10 @@ module RDSOUT_MOD
 contains
 
   subroutine RDSOUT
+    use RDCOM_MOD, only: IDITYP, IMCOUT, IROOT, IRRSP, IRTSPC, ISTEP, MCTREE, NMONT, MCRATE, &
+         &PAREA, SDRATE, SPRQMD
+    use RDADD_MOD, only: MINRR, MAXRR, FFPROB
+    use METRIC_MOD, only: LMTRIC, INTOCM, FTTOM, ACRTOHA
     implicit none
 
     !  PRODUCES OPTIONAL OUTPUT (IN A SEPARATE FILE) OF THE RESULTS
@@ -56,11 +60,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDARRY.f90'
-    include 'RDCOM.f90'
-    include 'RDCRY.f90'
-    include 'RDADD.f90'
-    include 'METRIC.f90'
 
     ! Variables
     logical :: FIRSTL

@@ -105,6 +105,7 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
+    use MISCOM_MOD, only: MISFLG
     implicit none
 
     !.... Parameter statements.
@@ -118,7 +119,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
     ! Variables

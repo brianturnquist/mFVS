@@ -15,6 +15,7 @@ contains
   subroutine HABTYP_EM (KARD2,ARRAY2)
     use PVREF1_MOD, only: PVREF1
     use ERRGRO_MOD, only: ERRGRO
+    use EMCOM_MOD, only: IEMTYP
     implicit none
 
     !     TRANSLATES HABITAT-TYPE CODE INTO A SUBSCRIPT, IEMTYP, AND IF
@@ -29,7 +30,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'EMCOM.f90'
 
     ! Variables
     real    :: ARRAY2

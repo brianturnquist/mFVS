@@ -24,6 +24,7 @@ contains
     use SVS_STATE_MOD, only: MXSVOB, IMETRIC, IPLGEM, ISVINV, JSVOUT, NSVOBJ, IOBJTP, IS2F, &
          &X1R1S, X2R2S, XSLOC, Y1A1S, Y2A2S, YSLOC, MXDEAD, MXCWD, NCWD, NDEAD, ISTATUS, &
          &CWDDIA
+    use METRIC_MOD, only: INTOM, ACRTOHA
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -43,7 +44,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'WORKCM.f90'
-    include 'METRIC.f90'
 
     !     PPP     - SUM OF PROB PER PLOT
     !     IPLCNT  - SUM OF OBJECT TREES PER PLOT

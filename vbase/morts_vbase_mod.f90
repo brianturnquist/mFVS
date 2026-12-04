@@ -23,6 +23,8 @@ contains
     use UTMRT_MOD, only: UTMRT
     use MSBMRT_MOD, only: MSBMRT
     use VARCFG_MOD, only: CFG_MAXSP
+    use METRIC_MOD, only: INTOCM, HATOACR, ACRTOHA, FT2PACRTOM2PHA
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     !  THIS SUBROUTINE COMPUTES PERIODIC MORTALITY RATES FOR EACH TREE
@@ -50,14 +52,12 @@ contains
     include 'CALCOM.f90'
     include 'CONTRL.f90'
     include 'COEFFS.f90'
-    include 'ESTREE.f90'
     include 'MULTCM.f90'
     include 'PDEN.f90'
     include 'PLOT.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
     include 'ORGANON.f90'
-    include 'METRIC.f90'
     include 'BCPLOT.f90'
 
     ! Variables shared by the kernels and helpers

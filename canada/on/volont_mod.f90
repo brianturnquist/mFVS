@@ -15,6 +15,7 @@ contains
 
   subroutine VOLONT
     use DBCHK_MOD, only: DBCHK
+    use METRIC_MOD, only: MTOFT, INTOCM, FTTOM, M3TOFT3
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE SPECIAL VOLUME EQUATIONS SUBMITTED
@@ -39,7 +40,6 @@ contains
     include 'VOLSTD.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'
-    include 'METRIC.f90'
 
     ! Variables
     logical :: DEBUG,LTOTAL

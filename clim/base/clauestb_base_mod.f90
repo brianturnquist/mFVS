@@ -25,6 +25,10 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OPADD_MOD, only: OPADD, OPINCR
     use SDICAL_MOD, only: SDICAL
+    use CLIMATE_MOD, only: LAESTB, LCLIMATE, INDXSPECIES, JCLREF, NESPECIES, NYEARS, YEARS, &
+         &AESNTREES, AESTOCK, ATTRS, MXDENMLT, POTESTAB, SPGMULT, SPMORT1, SPMORT2, SPSITGM, &
+         &SPVIAB
+    use METRIC_MOD, only: ACRTOHA, FT2PACRTOM2PHA
     implicit none
 
     !     CLIMATE EXTENSION--AUTOMATIC ESTABLISHMENT ROUTINE
@@ -34,8 +38,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'CLIMATE.f90'
-    include 'METRIC.f90'
 
     ! Variables
     real    :: TMAXTRS,XX,XMAX,PRMS(6),THISYR,PTREES,TTOADD,SPBA(MAXSP),SPTPA(MAXSP),SPIMP(MAXSP)
@@ -292,6 +294,7 @@ contains
   subroutine CLSPVIAB_BASE(ISP,VIA,IRC)
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
+    use CLIMATE_MOD, only: INDXSPECIES, NYEARS, YEARS, ATTRS
     implicit none
 
     !     CLIMATE EXTENSION--FETCH THE VIABILITY SCORE FOR SPECIES ISP
@@ -304,7 +307,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'CLIMATE.f90'
     include 'PLOT.f90'
 
     ! Variables

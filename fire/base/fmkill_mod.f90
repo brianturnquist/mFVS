@@ -17,6 +17,7 @@ contains
     use FMSADD_MOD, only: FMSADD
     use ESTUMP_MOD, only: ESTUMP
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: BURNYR, FIRKIL, FMICR, LFMON, LFMON2, PBURNYR
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -42,7 +43,6 @@ contains
     include 'PLOT.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     integer :: I,YEAR,ICALL,ISHAG

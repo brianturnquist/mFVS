@@ -18,6 +18,7 @@ contains
     use OPMERG_MOD, only: OPMERG
     use OPEVAL_MOD, only: OPEVAL
     use MCNVRT_MOD, only: MCNVRT
+    use METRIC_MOD, only: N_METRIC_PRMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -35,7 +36,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'OPCOM.f90'
-    include 'METRIC.f90'
 
     ! Variables
     real    :: PRMS(*)

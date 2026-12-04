@@ -12,15 +12,14 @@ contains
   subroutine FMPOTCOND(IDPL)
     use DBSFMPFC_MOD, only: DBSFMPFC
     use FMMOIS_MOD, only: FMMOIS
+    use METRIC_MOD, only: MITOKM, FTOC1, FTOC2
+    use FMFCOM_MOD, only: MOIS, POTEMP, PRESVL, PREWND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'METRIC.f90'
 
     integer, intent(in) :: IDPL
     integer :: IDPM,M,IPRES

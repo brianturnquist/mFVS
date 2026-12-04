@@ -79,6 +79,10 @@ contains
     use KSSTAG_MOD, only: KSSTAG
     use SCREEN_MOD, only: JOSCRN, LSCRN
     use OUTCOM_MOD, only: ITITLE
+    use METRIC_MOD, only: CMTOIN, CMTOFT, MTOFT, INTOCM, FTTOCM, FTTOM, HATOACR, ACRTOHA, &
+         &KGTOLB, M2PHATOFT2PACR, M3PHATOFT3PACR, FT2PACRTOM2PHA, FT3PACRTOM3PHA
+    use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
+         &CWTDBH
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -101,7 +105,6 @@ contains
 
     include  'HTCAL.f90'
 
-    include  'ECON.f90'
 
     include  'KEYCOM.f90'
 
@@ -113,13 +116,11 @@ contains
 
     include  'VARCOM.f90'
 
-    include  'CWDCOM.f90'
 
     include  'CALCOM.f90'
 
     include  'WORKCM.f90'
 
-    include  'METRIC.f90'
 
     ! Variables
     integer :: IDUM1,IDUM2,IDUM3,IHAB,NEWYR,ISPEC,IFOREST,INTDIST,IFORST

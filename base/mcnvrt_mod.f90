@@ -14,6 +14,9 @@ contains
 
   subroutine MCNVRT(IKEY,JD,P,X)
     use OPKEY_MOD, only: OPKEY
+    use METRIC_MOD, only: N_METRIC_PRMS, MTOFT, INTOCM, FTTOCM, FTTOM, M2TOFT2, HATOACR, &
+         &ACRTOHA, FT3TOM3, KGTOLB, LBTOKG, TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA, MITOKM, &
+         &FTOC1, BTUTOKJ
     implicit none
 
     !     PURPOSE: RETURNS A VECTOR 'X(NP)' OF CONVERSION FACTORS TO BE USED
@@ -30,7 +33,6 @@ contains
     !     JD = DIRECTION OF CONVERSION
 
     ! Common blocks
-    include     'METRIC.f90'
 
     !     CHARACTER*8 KEYWRD
     ! Variables

@@ -559,6 +559,23 @@ def build_index() -> dict:
                              "declarations": {name: module["declarations"].get(name) for name in sorted(members)},
                              "lifetime": "module process storage; existing initialization and reset sites retained",
                              "users": users})
+    # Since MOD18 state moves from COMMON into modules. A module variable passed
+    # as an argument is data, even where a procedure elsewhere has its name
+    # (FMCOM_MOD's GROW in FMPPGET/FMPPPUT, for example).
+    variables = {state["module"]: set(state["declarations"]) for state in module_state}
+    for unit in units:
+        visible = set()
+        for use in (use for uid in unit["host_scopes"] for use in by_id[uid]["uses"]):
+            match = re.match(r"use\s*(?:,.*?::\s*)?(\w+)", use, re.I)
+            members = variables.get(match[1].upper(), set()) if match else set()
+            if "only:" not in use.lower().replace(" ", ""):
+                visible |= members
+                continue
+            for item in split_fields(re.split(r"only\s*:", use, flags=re.I)[1]):
+                local, _, original = item.upper().partition("=>")
+                if (original.strip() or local.strip()) in members:
+                    visible.add(local.strip())
+        unit["procedure_arguments"] = [p for p in unit["procedure_arguments"] if p["procedure"] not in visible]
     for unit in units:
         unit["host_persistent_access"] = []
         for uid in unit["host_scopes"][1:]:

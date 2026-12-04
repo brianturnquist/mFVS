@@ -49,7 +49,6 @@ contains
 
     include  'HTCAL.f90'
 
-    include  'ECON.f90'
 
     include  'KEYCOM.f90'
 

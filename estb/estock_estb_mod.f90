@@ -14,6 +14,7 @@ module ESTOCK_ESTB_MOD
 contains
 
   subroutine ESTOCK_ESTB (ELEV,IFO,XBAA,XBAALN,PN)
+    use ESCOMN_MOD, only: IHAB, IPREP, BWB4, ELEVSQ, SLO, SQBWAF, SQREGT, TIME, XCOSAS, XSINAS
     implicit none
 
     !     CALCULATES PROBABILITY OF STOCKING FOR REGENERATION MODEL.
@@ -21,8 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     ! Variables
     real    :: SHAB(16),SPRE(3,4),FORDF(20),FORGF(20),SSER(5)

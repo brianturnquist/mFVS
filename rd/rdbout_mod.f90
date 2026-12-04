@@ -16,6 +16,10 @@ contains
     use DBSRD_MOD, only: DBSRD3
     use VARCFG_MOD, only: CFG_MAXSP
     use GENRPT_MOD, only: GETLUN, GETID
+    use RDCOM_MOD, only: IBBOUT, IDITYP, IROOT, IRTSPC, ISTEP, IDRDOUT, PAREA, RROBNK, SAREA
+    use RDADD_MOD, only: MINRR, MAXRR, BBKILL
+    use RDARRY_MOD, only: FPROB, PROBIT, PROBIU
+    use METRIC_MOD, only: LMTRIC, ACRTOHA
     implicit none
 
     !  Purpose :
@@ -97,11 +101,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'METRIC.f90'
 
     !.... Local variable declarations.
 

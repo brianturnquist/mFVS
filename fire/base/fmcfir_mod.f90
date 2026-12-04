@@ -16,6 +16,9 @@ contains
     use CMDLINE_MOD, only: fvsGetRtnCode
     use FMFINT_MOD, only: FMFINT
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CRBURN, FOLMC
+    use FMFCOM_MOD, only: ACTCBH, CBD, DEPTH, FIRTYPE, FWG, FWIND, MEXT, MPS, ND, NL, RFINAL, &
+         &SCBE, SFRATE, SIRXI, SPHIS, SRHOBQ, SSIGMA
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -47,8 +50,6 @@ contains
 
     !     COMMON INCLUDE FILES.
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS.

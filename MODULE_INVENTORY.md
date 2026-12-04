@@ -155,14 +155,14 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD19 database (migrated) | DBSCOM, DBSCHR, DBSTK, DBCHR |
 | MOD21 growth/calibration | COEFFS, CALCOM, CALDEN, CICOM, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK |
 | MOD21 regional/volume | BCPLT1, BCPLT2, BECREF, CRCOEFFS, CRCOM, DGCOEFFS, VARCOM, VARCHR, KOTCOM, V23DUB, V2PLOT, SECOM, TAPER, VOLMET, VOLSTD, VOLCHR, FVSVOLCOM |
-| MOD20 fire/fuels | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMOPCM, FMSVCM, FMBLK2, CWDCOM |
-| MOD20 establishment | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW, HVDNCM |
-| MOD20 mistletoe/NISI | MISTL, MISTL2, MISTL3, DMBCCM, DMMIST |
-| MOD20 root disease | PRPDAT, PRPDATD, RDADD, RDARRY, RDCOM, RDCRY, METRIC |
-| MOD20 climate | CLIMATE, CLIMCHR |
-| MOD20 cover | CVCOM |
-| MOD20 economics | ECON, ECON1, ECONSAVE |
-| MOD20 other extensions | EMCOM, FFCOM, TWIGCOM |
+| MOD20 fire/fuels (migrated) | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMOPCM, FMSVCM, FMBLK2, CWDCOM |
+| MOD20 establishment (migrated) | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW, HVDNCM |
+| MOD20 mistletoe/NISI (migrated) | MISTL, MISTL2, MISTL3, DMBCCM, DMMIST |
+| MOD20 root disease (migrated) | PRPDAT, PRPDATD, RDADD, RDARRY, RDCOM, RDCRY, METRIC |
+| MOD20 climate (migrated) | CLIMATE, CLIMCHR |
+| MOD20 cover (migrated) | CVCOM |
+| MOD20 economics (migrated) | ECON, ECON1, ECONSAVE |
+| MOD20 other extensions (migrated) | EMCOM, FFCOM, TWIGCOM |
 | MOD24 separate RNG streams | RANCOM, ESRNCM, DMRNCM, RRANN |
 | ORGANON boundary/shared adapters | ORGANON, GGCOM, INFO, SITEFPRM |
 
@@ -170,8 +170,9 @@ METRIC holds only `LMTRIC`, the root-disease model's metric flag. SP04
 deferred it to SP07 as a configuration value, but RDINIT sets it from
 `VARACD` for every stand and the root-disease restart saves and restores it,
 so it is per-stand root-disease state; its BLOCK DATA value (BC's
-`RDBLK1`) only matters before RDINIT runs. It stays in COMMON with the other
-root-disease blocks.
+`RDBLK1`) only matters before RDINIT runs. MOD20 moved it with the other
+root-disease blocks, into METRIC_MOD, which also holds the include's metric
+conversion parameters.
 
 PRGPRM, FMPARM and declaration-only parameter definitions form the configuration
 layer. Preserve compiled VARIANTCD/LMETRICVAR and every native value/kind/bound;
@@ -190,7 +191,8 @@ Existing mFVS modules can still use COMMON within their procedures, so an
 empty module-global list does not establish a stateless procedure.
 
 Initialization owners include the selected BLKDAT/CUBRDS/FMCBLK/RDBLK1 units,
-KEYWDS, SVBLKD, ESBLKD, DMBLKD, DBSBLKD and SETGLBLCNTL. Preserve their linkage
+KEYWDS, ESBLKD and SETGLBLCNTL, and the module DATA that replaced SVBLKD,
+DBSBLKD (MOD19) and DMBLKD (MOD20). Preserve their linkage
 and startup timing. GRINIT, keyword processing and extension initialization
 own stand setup; cycle drivers and extension routines own later updates.
 RANSED/RANNGET/RANNPUT and the establishment/SVS/root-disease equivalents
@@ -300,7 +302,7 @@ Resume with the same selected variant as the writer.
 | `OUTCOM_MOD` (`OUTCOM.f90` before MOD19), IOSUM through ROSUM | IOSUM is `INTEGER*4(22,MAXCY1)`. Its real view is `ROSUM(20,MAXCY1)`. Each pair of GETSTD/PUTSTD transfers moves 20 words at `ROSUM(1,I)` for `I=1..ICYC+1`. This is the first `20*(ICYC+1)` consecutive words of IOSUM. Word 21 is IOSUM(21,1), and word 23 is IOSUM(1,2). Keep that prefix and leave the unsaved tail untouched on read. MOD19 moved the view unchanged into OUTCOM_MOD, beside IOSUM. |
 | `ARRAYS.f90`, IDTREE through RDTREE | IDTREE is the integer tree ID array. Both serializers transfer its first `ITRN` elements as integers and later repeat those bits through the real alias. Preserve both transfers and their order. |
 | `ARRAYS.f90`, WK6 through INTS, LOGICS and REALS | The 120, 40 and 137 elements reuse the start of the same tree-capacity workspace, in successive phases. WK3 is the separate stream buffer. Keep the current workspace owners and audit the last access to each view before changing its use. |
-| RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. MOD19 moved SVRCOM and its SVSED views into SVS_STATE_MOD. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN` in `rd/RDADD.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
+| RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. MOD19 moved SVRCOM and its SVSED views into SVS_STATE_MOD. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN`, which MOD20 split from `rd/RDADD.f90` into `rd/RRANN.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
 | Active slices | Keep the existing counts for `ITRN`, `IPTINV`, `ICYC+1` and the `CFG_*` limits where used. PUTGETSP moves the active species rows of each storage-sized column. PUTGETTR moves the legacy word stream using the active tree count as the column span and the storage tree count as the in-memory stride. |
 
 The numeric extension sequence is VARPUT/VARGET, cover, mistletoe,
@@ -440,6 +442,84 @@ files, ECHOSUM and database output for the first stand, and rewinds the
 tree file for the second stand. Its resumed runs showed bug 87:
 FVSSTAND output after a fresh resume goes to `fort.27`. That behavior is
 the same in the previous build and in original F77.
+
+#### MOD20 extension state
+
+Before MOD20, `tests/parity/poison_storage.py` was extended to poison the
+inactive tails of public module arrays as well as COMMON arrays. It reads
+each selected module's specification part. It leaves out private and
+parameter arrays, interface dummies and type components. In each
+equivalence group it poisons only the first-declared name, so an integer
+view cannot replace a real array's signalling NaN. Its fixture plants
+module reads as well as COMMON reads. The MOD20 tree poisons the same 364
+arrays as `e04c9d7b`. The 143 extension arrays among them are now in modules.
+
+The extension blocks moved by the MOD17 method in eight groups, one owner
+module per include file. Each scope imports only the members that it or a
+contained procedure references. Members keep their names, types, kinds
+and dimensions.
+
+| Group | Former blocks (include) | Owner |
+|---|---|---|
+| Fire/fuels | FMCOM | `FMCOM_MOD` (`fire/base/fmcom_mod.f90`) |
+| | FMFCOM, CRBCOM, CFIMCOM (`FMFCOM.f90`) | `FMFCOM_MOD` (`fire/base/fmfcom_mod.f90`) |
+| | FMBLK2 (`FMPROP.f90`) | `FMPROP_MOD` (`fire/base/fmprop_mod.f90`) |
+| | FMSVCM | `FMSVCM_MOD` (`fire/base/fmsvcm_mod.f90`); imports MXSVOB from SVS_STATE_MOD |
+| | CWDCOM | `CWDCOM_MOD` (`base/cwdcom_mod.f90`); crown-width coefficients |
+| Establishment | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW | One `<include>_MOD` each, in `base/` |
+| Mistletoe/NISI | MISTL, MISTL2, MISTL3 (`MISCOM.f90`) | `MISCOM_MOD` (`mistoe/miscom_mod.f90`) |
+| | DMMIST, DMBCCM (`DMCOM.f90`) | `DMCOM_MOD` (`canada/newmist/dmcom_mod.f90`) |
+| Root disease | RDADD | `RDADD_MOD` (`rd/rdadd_mod.f90`) |
+| | RDARRY, RDCRY | `RDARRY_MOD`, `RDCRY_MOD` (`rd/`) |
+| | RDCOM, PRPDAT, PRPDATD (`RDCOM.f90`) | `RDCOM_MOD` (`rd/rdcom_mod.f90`) |
+| | METRIC | `METRIC_MOD` (`base/metric_mod.f90`); also the metric conversion parameters |
+| Climate | CLIMATE, CLIMCHR | `CLIMATE_MOD` (`clim/base/climate_mod.f90`) |
+| Cover | CVCOM | `CVCOM_MOD` (`covr/cvcom_mod.f90`) |
+| Economics | ECON, ECON1 (`ECNCOM.f90`), ECONSAVE (`ECNCOMSAVES.f90`) | `ECON_MOD`, `ECNCOM_MOD`, `ECNCOMSAVES_MOD` (`econ/`) |
+| Other | EMCOM, TWIGCOM | `EMCOM_MOD`, `TWIGCOM_MOD` (`base/`) |
+| | FFCOM (inline in FFERT_BASE) | Saved module variables of `FFERT_BASE_MOD` |
+
+958 scopes import the new modules. Another 223 includes were in scopes that
+used no member and were removed. One include sat in an interface body, ECVOL_IFACE
+in `dispatch/execon_mod.f90`, which now imports MAX_LOGS. ECNCOMSAVES_MOD
+imports MAX_KEYWORDS from ECNCOM_MOD.
+
+Some storage needed specific handling:
+
+- DMCOM and RDADD also held MOD24's random-number blocks. DMRNCM and RRANN
+  stay in COMMON, in the new includes `canada/newmist/DMRNCM.f90` and
+  `rd/RRANN.f90`. The seven scopes that use those seeds include them.
+- DMCOM's SEQUENCE type BIOCONTROL_DESCRIPTION is now defined once in
+  DMCOM_MOD and exported by name; its components are not exported. DMBLKD's
+  thirteen Shd1 statements and ShdPtr became module DATA, leaving KEYWDS and
+  SETGLBLCNTL as the shared BLOCK DATA units.
+- CLIMATE.f90 gave array bounds in its COMMON statements. CLIMATE_MOD
+  declares them in the type statements and includes PRGPRM.
+- ESHAP2_MOD owns integer views of ESB1, PNN, PROB1 and SUMPRB, which
+  ESIN_ESTB, ESINIT_CI, ESINIT_ESTB, ESPLT1 and ESPLT2 had declared through
+  local EQUIVALENCE statements. Those scopes import the views under their
+  former local names, for example `NSTK => SUMPRB_INT`, so their code is
+  unchanged. ESIN_STRP and ESINIT_STRP do not include ESHAP2; their
+  equivalences are local and stay.
+- FMOPCM and HVDNCM are declared in include files that no scope includes, so
+  no storage links them. They were left unchanged.
+
+No restart transfer depends on COMMON layout. All 926 transfers of a MOD20
+member go through the IF/BF/LF/CH primitives, and each stays within that
+member's own storage for the counts the model allows. The serializer pairs
+transfer the same values in the same order.
+The module inventory now treats a module variable passed as an argument as
+data. FMPPGET and FMPPPUT pass FMCOM_MOD's GROW, which shares its name with
+a procedure.
+
+No regression deck restarts the cover, root-disease, NISI biocontrol or
+fertilizer state. The MOD20 check used four focused decks: IE
+`DBReportTest`, an IE two-stand deck with COVER, CANOPY and SHRUBS, BC
+`BCBiocontrol`, and `akt01.key` with FERTILIZ in 2000. Each was stopped and
+resumed within and across builds. The fertilizer deck needs its tree file
+under the keyword file's name. Without trees, the treatment shows bug 88.
+FFCOM's treatment date and parameters are not in the restart data, as in
+original F77.
 
 ## Variant configuration and name collisions (SP01, SP02)
 
@@ -978,7 +1058,8 @@ dispatched.
 - EXBM stays as it is: its ENTRY group is blocked by bug 13, so its callers
   keep the legacy externals.
 - Newmist's DMBLKD stays BLOCK DATA, as KEYWDS, DBSBLKD, SETGLBLCNTL and
-  SVBLKD do; its values initialize DMCOM and move with it in MOD20.
+  SVBLKD do; its values initialize DMCOM and move with it in MOD20. (MOD20
+  moved them into DMCOM_MOD.)
 - BGC's keyword slot (114) in the keyword table is blank, so ON's BGCIN
   option is unreachable; the stub's BGCGO, BGCGRO and BGCFVS have no
   callers.

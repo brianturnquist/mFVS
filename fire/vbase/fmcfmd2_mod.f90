@@ -16,6 +16,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMFCOM_MOD, only: FMDEP, FMLOAD, FMOD, FWT, IFMSET, IFUELMON, LUSRFM, NFMODS, SURFVL, &
+         &USAV, UBD
+    use FMCOM_MOD, only: CANMHT, CROWNW, CWD, FLIVE, FMPROB, LDYNFM
     implicit none
 
     !     CALLED FROM: FMBURN, FMPOFL
@@ -67,8 +70,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
 
@@ -515,10 +516,10 @@ contains
 
     !OMMONS: For use if turned into its own file.
     ! Common blocks
+    use FMCOM_MOD, only: BURNYR, CANMHT, CROWNW, CWD, FLIVE, FMPROB
+    use FMFCOM_MOD, only: FMDEP, FMLOAD, IFLOGIC, MOISEX, SURFVL, USAV, UBD
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
 

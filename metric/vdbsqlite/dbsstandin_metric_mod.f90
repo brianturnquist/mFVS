@@ -27,6 +27,8 @@ contains
     use OPNEW_MOD, only: OPNEW
     use FORTYP_MOD, only: FORTYP
     use DB_STATE_MOD, only: IINDBREF
+    use METRIC_MOD, only: MTOFT, FTTOM, HATOACR, ACRTOHA, TMTOTI, TITOTM, M2PHATOFT2PACR, &
+         &FT2PACRTOM2PHA
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE
@@ -47,7 +49,6 @@ contains
 
     include  'HTCAL.f90'
 
-    include  'ECON.f90'
 
     include  'KEYCOM.f90'
 
@@ -60,7 +61,6 @@ contains
 
     include  'BCPLOT.f90'
 
-    include  'METRIC.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

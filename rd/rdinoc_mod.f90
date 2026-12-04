@@ -14,6 +14,9 @@ contains
 
   subroutine RDINOC(LICALL)
     use DBCHK_MOD, only: DBCHK
+    use RDADD_MOD, only: MINRR, MAXRR, DECFN, RSITFN, YRSITF
+    use RDCOM_MOD, only: ISTEP, JRAGED, JRSIT, DBHDA, DECRAT, DSFAC, PROBDA, ROOTDA, ROTSIT, &
+         &XMINLF
     implicit none
 
     !  Purpose :
@@ -63,8 +66,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'RDADD.f90'
-    include 'RDCOM.f90'
     include 'PLOT.f90'
 
     !.... Local variables.

@@ -22,6 +22,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKR, DKRCLS, FLIVE, FMPROB, FMTBA, OLDCOVTYP, &
+         &PERCOV, PRDUFF, SETDECAY, TODUFF
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -62,8 +64,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !     Variable declarations.
 

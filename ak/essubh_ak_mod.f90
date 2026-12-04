@@ -14,6 +14,7 @@ contains
 
   subroutine ESSUBH_AK (I,HHT,DELAY,GENTIM,TRAGE,JOSTND,DEBUG)
     use HTCALC_MOD, only: HTCALC
+    use ESCOMN_MOD, only: TIME, XMIN
     implicit none
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS
@@ -31,9 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOM2.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
 
     !  VARIABLE DEFINITIONS:
 

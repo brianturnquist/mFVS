@@ -38,11 +38,11 @@ contains
     !           Net voluemes computed in echarv.f based on whole tree defect
     !  treeId - FVS internal sequential tree index number, 1 to number of trees in simulation.
 
+    use ECNCOM_MOD, only: MAX_LOGS, ISECONTOBE, LOGBFVOL, LOGDIBBF, LOGFT3VOL, LOGDIBFT3
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ECNCOM.f90'
 
     ! Variables
     integer,parameter  :: MAX_DIA_TYPE = 3,MAX_VOL_TYPE = 7 !These values from constants in VOLSTD

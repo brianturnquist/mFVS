@@ -17,6 +17,8 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use FMCHKFWT_MOD, only: FMCHKFWT
     use FMMODSEL_MOD, only: FMMODSEL
+    use FMFCOM_MOD, only: CCCHNG, CCCRIT, FM89YR, FMOD, FWT, LATSHRB, LPRV89, PRV8, PRV9
+    use FMCOM_MOD, only: LDYNFM
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -53,8 +55,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     logical :: L89,L5,L26,L526

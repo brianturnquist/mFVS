@@ -47,12 +47,12 @@ contains
     !.... Parameter include files.
 
     ! Common blocks
+    use MISCOM_MOD, only: CSPARR, MISFIT, DGPDMR, PMCSP
     include 'PRGPRM.f90'
 
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

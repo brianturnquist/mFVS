@@ -39,11 +39,9 @@ contains
     include 'CONTRL.f90'
     include 'HTCAL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'VARCOM.f90'
     include 'WORKCM.f90'
     include 'STDSTK.f90'
-    include 'ECON.f90'
     include 'OPCOM.f90'
 
     ! Variables

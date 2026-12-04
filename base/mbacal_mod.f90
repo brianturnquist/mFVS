@@ -28,7 +28,6 @@ contains
     include 'PLOT.f90'
     include 'HTCAL.f90'
     include 'PDEN.f90'
-    include 'ESHAP.f90'
 
     ! Variables
     integer :: ISPC,II,I,MDX

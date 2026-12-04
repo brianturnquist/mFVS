@@ -18,6 +18,7 @@ contains
     use FMR6SDCY_MOD, only: FMR6SDCY
     use FMR6FALL_MOD, only: FMR6FALL
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: BURNYR, FALLX, NZERO, PBSOFT, PBSMAL, PBTIME
     implicit none
 
     !     SNAG FALL PREDICTION
@@ -76,7 +77,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     integer :: ISWTCH,IYR,JADJ,JSML,JYRSOFT,KSP

@@ -17,6 +17,8 @@ contains
     use FMSVOL_MOD, only: FMSVL2
     use DBCHK_MOD, only: DBCHK
     use DB_STACK_MOD, only: ITOP
+    use FMCOM_MOD, only: CWD, CWDNEW, DBHS, DKR, DKRCLS, HTDEAD, HTIH, HTIS, NYRS, PRDUFF, SPS, &
+         &V2T
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -44,8 +46,6 @@ contains
 
     !.... Common include files.
 
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
     include 'VOLSTD.f90'
 

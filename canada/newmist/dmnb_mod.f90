@@ -14,6 +14,7 @@ contains
 
   subroutine DMNB (RQ, D, CNB)
     use BNDIST_MOD, only: BNDIST
+    use DMCOM_MOD, only: DSTLEN, DMCLMP, CRAREA
     implicit none
 
     ! **DMNB -- NISI  Date of last revision: 12/19/03
@@ -96,7 +97,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine argument list.
 

@@ -39,7 +39,6 @@ contains
     include 'MULTCM.f90'
     include 'HTCAL.f90'
     include 'BCPLOT.f90'
-    include 'METRIC.f90'
 
     !   MODEL COEFFICIENTS AND CONSTANTS:
 
@@ -2080,12 +2079,12 @@ contains
 
     ! Variables
   real function V3HTG(ISPC,HT,DBH,DG)
+    use METRIC_MOD, only: MTOFT, INTOCM, FTTOM
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'BCPLOT.f90'
-    include 'METRIC.f90'
 
     integer :: ISPC
     real    :: HT,DBH,DG

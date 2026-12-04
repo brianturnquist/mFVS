@@ -14,6 +14,8 @@ contains
 
   subroutine RDCLOC
     use RDRANN_MOD, only: RDRANN
+    use RDCOM_MOD, only: IRRSP, NCENTS, DIMEN, PAREA, PCENTS, SAREA
+    use RDADD_MOD, only: LONECT
     implicit none
 
     !  THIS ROUTINE LOCATES THE ROOT DISEASE CENTERS IN THE STAND
@@ -33,9 +35,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
-    include 'RDADD.f90'
 
     ! Variables
     integer :: II,JJ,NTRY

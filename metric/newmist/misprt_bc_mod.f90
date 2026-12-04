@@ -21,6 +21,10 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETID, GETLUN
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use METRIC_MOD, only: INTOCM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
+    use MISCOM_MOD, only: DMFLAG, FSTMIS, FSTTBL, LSORT4, PRTMIS, PRTTBL, MISTBL, CSPARR, &
+         &IMOUT1, IMOUT2, IMOUT3, IMOUT4, IDMSOUT, IMIST, ISVSP4, MISFIT, DMRMIN, DMMTPA
+    use DMCOM_MOD, only: NEWMOD
     implicit none
 
     !  Purpose:
@@ -211,9 +215,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MISCOM.f90'
-    include 'DMCOM.f90'
-    include 'METRIC.f90'
 
     !     Variable declarations.
 

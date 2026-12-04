@@ -44,11 +44,15 @@ contains
     !  spId       - internal FVS species identifier, ISPC=FVS variable name.
     !  treeId     - index to passed tree in list of all trees.
 
+    use ECNCOM_MOD, only: MAX_LOGS, TPA, BF_1000, FT3_100, BF_1000_LOG, FT3_100_LOG, &
+         &ECONSTARTYEAR, VARHRVCNT, VARPCTCNT, HRVREVCNT, HRVREVDIAINDX, DBHSQ, HARVEST, &
+         &HRVCOSTBF, HRVCOSTFT3, HRVCOSTTPA, PCTBF, PCTFT3, PCTTPA, VARHRVDBHLO, VARHRVDBHHI, &
+         &VARPCTDBHLO, VARPCTDBHHI, HRVREVDIA, REVVOLUME, LOGBFVOL, LOGDIBBF, LOGFT3VOL, &
+         &LOGDIBFT3
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ECNCOM.f90'
 
     ! Variables
     integer :: i,keyWdIdx,logId

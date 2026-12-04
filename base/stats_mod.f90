@@ -18,6 +18,7 @@ contains
     use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_MAXPLT
     use VARCFG_MOD, only: CFG_MAXSP
     use TVALUE_MOD, only: TVALUE
+    use METRIC_MOD, only: ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     implicit none
 
     !  THIS ROUTINE COMPUTES STATISTICS THAT DESCRIBE THE INPUT
@@ -41,7 +42,6 @@ contains
     include 'CONTRL.f90'
     include 'VOLSTD.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: NSTAT

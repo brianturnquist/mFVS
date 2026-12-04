@@ -16,6 +16,9 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPDEL1
+    use FMCOM_MOD, only: FTREAT, HARTYP, IFTYR, LDYNFM
+    use FMFCOM_MOD, only: DPMOD, FMDUSR, FMOD, FWT, FWTUSR, IFLOGIC, IFMSET, LUSRFM, NFMODS, &
+         &USAV, UBD, ULHV
     implicit none
 
     !     PROCESSES THE FUELMODL KEYWORD AND THE FUELTRET KEYWORD.
@@ -23,8 +26,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     integer :: IYR,FMD,MYACT(3),NTODO,ITODO,NPRM,IACTK,JYR,J,I,JDO

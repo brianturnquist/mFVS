@@ -16,12 +16,12 @@ contains
        &TRAGE,SI,LOSTND)
     use HTCALC_MOD, only: HTCALC
     use DBCHK_MOD, only: DBCHK
+    use ESCOMN_MOD, only: TIME
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ESCOMN.f90'
 
     ! Variables
     integer :: MAPCS(96)

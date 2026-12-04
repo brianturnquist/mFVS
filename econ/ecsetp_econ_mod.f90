@@ -30,11 +30,12 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use OPNEW_MOD, only: OPNEW
+    use ECNCOM_MOD, only: MAX_REV_UNITS, ECON_START_YEAR, ECONSTARTYEAR, HRVREVCNT, &
+         &HRVREVDIAINDX, ISECONTOBE, HRVREVDIA
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ECNCOM.f90'
 
     ! Variables
     integer             :: i,j,KODE

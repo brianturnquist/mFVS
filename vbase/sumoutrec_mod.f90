@@ -11,10 +11,10 @@ contains
 
   subroutine SUMOUTREC(JOUT,IOSUM,I20,LENG,I)
     use SUMTAB_MOD, only: IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, BCYMAI, QDBHAT, QSDBT
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     implicit none
 
     include 'PRGPRM.f90'
-    include 'METRIC.f90'
 
     integer, intent(in) :: JOUT,I20,LENG,I
     integer*4, intent(in) :: IOSUM(I20,LENG)

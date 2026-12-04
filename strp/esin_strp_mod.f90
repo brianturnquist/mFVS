@@ -32,18 +32,19 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPCACT_MOD, only: OPCACT
     use SPDECD_MOD, only: SPDECD
+    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, ACRTOHA
+    use ESCOMN_MOD, only: ISPSPE
+    use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IBLK, IDSDAT, INADV, IPINFO, IPRINT, JOREGT, &
+         &MINREP, NPTIDS, IPHAB, IPHYS, IPPREP, IPTIDS, CONFID, STOADJ, PASP, PSLO
+    use ESWSBW_MOD, only: NBWHST, IBWHST
     implicit none
 
     !     OPTION PROCESSOR FOR ESTABLISHMENT MODEL
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESWSBW.f90'
-    include 'METRIC.f90'
 
     !     INTERNAL STORAGE
 

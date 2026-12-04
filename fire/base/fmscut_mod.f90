@@ -19,6 +19,9 @@ contains
     use FMCBIO_MOD, only: FMCBIO
     use FMSADD_MOD, only: FMSADD
     use DBCHK_MOD, only: DBCHK
+    use FMCOM_MOD, only: CROWNW, CWD, DKRCLS, HARVYR, LFMON, LVWEST, TONRMH, V2T
+    use FMFCOM_MOD, only: ICMETH, CDBRK, BIOREM, BIOROOT, FATE
+    use FMPROP_MOD, only: BIOGRP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -41,9 +44,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'FMPROP.f90'
 
     !  Local Variable Definitions:
 

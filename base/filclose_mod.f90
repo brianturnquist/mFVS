@@ -12,13 +12,13 @@ contains
   subroutine FILClose
     use DBSCLOSE_MOD, only: DBSCLOSE
     use SVS_STATE_MOD, only: JSVOUT
+    use ECON_MOD, only: JOSUME
     implicit none
 
     ! Use the same units as the former FILOPN entry, including the SQLite
     ! resources. Keep file cleanup callable from FILOPN's error path.
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ECON.f90'
 
     logical :: LOPEN
 

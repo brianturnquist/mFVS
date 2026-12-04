@@ -36,6 +36,7 @@ contains
          &TRSCUFT
     use SUMTAB_MOD, only: MAIFLG, IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, TOTREM, BCYMAI, QDBHAT, &
          &QSDBT
+    use ECON_MOD, only: LECON
     implicit none
 
     !  **DISPLY** PRINTS STAND AND TREE STATISTICS AT THE BEGINNING
@@ -47,7 +48,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ECON.f90'
     include 'VARCOM.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES (USED AS OUTPUT LABELS):

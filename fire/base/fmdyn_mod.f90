@@ -17,6 +17,7 @@ contains
     use FMCHKFWT_MOD, only: FMCHKFWT
     use FMMODSEL_MOD, only: FMMODSEL
     use DBCHK_MOD, only: DBCHK
+    use FMFCOM_MOD, only: FMOD, FWT
     implicit none
 
     !     CALLED FROM: FMCFMD
@@ -54,8 +55,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     !     LOCAL VARIABLE DEFINITIONS:
 

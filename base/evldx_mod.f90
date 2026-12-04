@@ -28,6 +28,8 @@ contains
     use SDICAL_MOD, only: SDICLS, RDCLS, RDSLTR
     use OUTCOM_MOD, only: IOSUM, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, OMCREM, OMORT, &
          &ONTCUR, ONTREM, ONTRES, OSCCUR, OSCREM
+    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2TOM2, ACRTOHA, LBTOKG, &
+         &TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA, BTUTOKJ
     implicit none
 
     !     CALLED FROM ALGEVL
@@ -51,7 +53,6 @@ contains
     include 'STDSTK.f90'
     include 'WORKCM.f90'
     include 'SSTGMC.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: M,I1,I2,I3,I4,INDEX(MAXTRE),ISRTI

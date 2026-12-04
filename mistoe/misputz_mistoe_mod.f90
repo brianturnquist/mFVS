@@ -30,6 +30,7 @@ contains
     !  Common block variables and parameters:
     !     IMIST:  From MISCOM; array containing tree record DMR's.
 
+    use MISCOM_MOD, only: IMIST
     implicit none
 
     !.... Parameter include files.
@@ -39,7 +40,6 @@ contains
 
     !.... Common include files.
 
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

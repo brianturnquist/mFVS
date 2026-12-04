@@ -19,6 +19,10 @@ contains
     use RDSTP_MOD, only: RDSTP
     use RDSUM_MOD, only: RDSUM
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRHAB, IRTSPC, ISPS, ISTEP, NNINF, CURAGE, HABFAC, PAREA, &
+         &PKILLS, RDKILL, RRGEN, RRPSWT, STCUT, XMINKL, XXINF, YTKILL, YYINF
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI, ROOTL, RRKILL
+    use RDADD_MOD, only: MINRR, MAXRR, SPPROP, SPYTK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE INFECTION OF THE ROOT SYSTEMS OF
@@ -50,10 +54,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: DEBUG

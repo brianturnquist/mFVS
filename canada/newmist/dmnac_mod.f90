@@ -13,6 +13,7 @@ module DMNAC_MOD
 contains
 
   subroutine DMNAC(A,B)
+    use DMCOM_MOD, only: MXTHRX, SF, DSTNCE
     implicit none
 
     ! **DMNAC -- NISI  Date of last revision: January 10, 2002
@@ -52,7 +53,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'DMCOM.f90'
 
     !     LOCAL VARIABLES.
 

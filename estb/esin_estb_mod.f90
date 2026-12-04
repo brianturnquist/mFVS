@@ -30,18 +30,20 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPCACT_MOD, only: OPCACT
     use SPDECD_MOD, only: SPDECD
+    use ESCOMN_MOD, only: ISPSPE
+    use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IBLK, IDSDAT, INADV, IPINFO, IPRINT, JOREGT, &
+         &MINREP, NPTIDS, IPHAB, IPHYS, IPPREP, IPTIDS, CONFID, STOADJ, THRES1, THRES2, PASP, &
+         &PSLO
+    use ESHAP2_MOD, only: IPPR => PNN_INT
+    use ESWSBW_MOD, only: NBWHST, IBWHST
     implicit none
 
     !     OPTION PROCESSOR FOR ESTABLISHMENT MODEL
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESWSBW.f90'
 
     !     INTERNAL STORAGE
 
@@ -52,8 +54,6 @@ contains
     real    :: TH1,TH2,ARRAY(12)
     parameter (IKYSIZ = 29)
     logical :: DEBUG,LNOTBK(12),LTALLY,LMODE,LKECHO
-    integer :: IPPR(MAXPLT)
-    equivalence (PNN,IPPR)
     character(len=1) :: IBK
     character(len=1) :: ISLBK
     character(len=8) :: TABLE(IKYSIZ)

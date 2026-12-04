@@ -16,12 +16,11 @@ contains
   subroutine ESSUBH_IE (I,HHT,EMSQR,DILATE,DELAY,ELEV,IHTSER,&
        &GENTIM,TRAGE)
     use ESFIXH_MOD, only: ESFIXH
+    use ESCOMN_MOD, only: IPHY, IPREP, BAA, BWAF, BWB4, SLO, TIME, XCOS, XSIN, BNORML
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS
     !     CREATED BY THE ESTABLISHMENT MODEL.

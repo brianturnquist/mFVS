@@ -24,6 +24,8 @@ contains
     use CMDLINE_MOD, only: fvsGetKeywordFileName, fvsGetRestartCode, fvsSetRtnCode, fvsGetRtnCode
     use RCDSET_MOD, only: RCDSET
     use FVSSTD_STATE_MOD, only: KOLIST
+    use ECON_MOD, only: JOSUME
+    use FMFCOM_MOD, only: JSNOUT
     implicit none
 
     ! BASE
@@ -36,8 +38,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'FMPARM.f90'
-    include 'FMFCOM.f90'
-    include 'ECON.f90'
 
     ! Variables
     integer :: LENKEY,KODE,I,LENNAM,IRTNCD

@@ -21,6 +21,11 @@ contains
     use RDSUM_MOD, only: RDSUM
     use RDINOC_MOD, only: RDINOC
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IPCFLG, IRRSP, IRTSPC, ISTEP, DIMEN, PAREA, PKILLS, PRINF, &
+         &PRKILL, PRPTOT, PRUN, RRGEN, RRINCS, SAREA
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROPI
+    use RDADD_MOD, only: LPLINF, RRTINV, IANPLT, IDPLOT, IPRFL, IRDPLT, LONECT, MINRR, MAXRR, &
+         &PLPROP, SDISLP, SDNORM, SPPROP, YINCPT
     implicit none
 
     !  SUBROUTINE FOR CALCULATING VALUES OF ROOT DISEASE VARIABLES
@@ -110,10 +115,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declarations
 

@@ -16,6 +16,7 @@ contains
 
   subroutine CVGO_COVR (LCVATV)
     use OPSTUS_MOD, only: OPSTUS, OPEVAC
+    use CVCOM_MOD, only: LCOV
     implicit none
 
     !     FIND OUT IF THE COVER/BROWSE MODELS WILL BE ROUTINELY
@@ -24,7 +25,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     logical :: LCVATV

@@ -14,6 +14,7 @@ contains
 
   subroutine CVCW (LTHIN)
     use DBCHK_MOD, only: DBCHK
+    use CVCOM_MOD, only: CRAREA, TRECW
     implicit none
 
     !  COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.
@@ -43,7 +44,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

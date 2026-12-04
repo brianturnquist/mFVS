@@ -16,6 +16,8 @@ contains
   subroutine RDBLK1_BC
     !  FORMERLY BLOCK DATA RDBLK1 (SP07): ITS DATA STATEMENTS ARE NOW
     !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+    use METRIC_MOD, only: LMTRIC
+    use RDCOM_MOD, only: IOUNIT, IRTSPC, IRUNIT, DICLAS, DSFAC
     implicit none
 
     !  Purpose :
@@ -29,14 +31,9 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'METRIC.f90'
 
     !.... COMMON INCLUDE FILES
 
-    include 'RDCOM.f90'
-    include 'RDCRY.f90'
-    include 'RDARRY.f90'
-    include 'RDADD.f90'
 
     !.... The array IRTSPC is used to index the species dependent arrays
     !.... HABFAC, PNINF, PKILLS, RRJSP, ISPS, DBIFAC, HTIFAC, PROOT,

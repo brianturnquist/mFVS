@@ -15,6 +15,10 @@ contains
   subroutine RDSHRK
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRRSP, IRTSPC, JRSIT, NCENTS, NSCEN, DBHD, DSFAC, PCENTS, &
+         &PROBD, ROOTD, ROTSIT, RRATES, SHCENT, XMINLF
+    use RDARRY_MOD, only: PROBIT, PROBIU
+    use RDADD_MOD, only: DECFN, RSITFN, YRSITF
     implicit none
 
     !  Purpose :
@@ -58,10 +62,7 @@ contains
 
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'PLOT.f90'
-    include 'RDADD.f90'
 
     !.... Local variables.
 

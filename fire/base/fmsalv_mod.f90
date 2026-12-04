@@ -18,6 +18,11 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE, OPCHPR
     use SVSALV_MOD, only: SVSALV
+    use FMCOM_MOD, only: CWD, CWD2B, CWDCUT, CWDNEW, DBHS, DENIH, DENIS, HARD, HTDEAD, HTIH, &
+         &HTIS, ISALVC, ISALVS, LVWEST, NSNAG, SALVSPA, SPS, TONRMS, V2T, YRDEAD, SPSSALV, &
+         &NSNAGSALV, DBHSSALV, HTIHSALV, HTISSALV, HTDEADSALV, HARDSALV
+    use FMFCOM_MOD, only: CDBRK, FATE
+    use FMPROP_MOD, only: BIOGRP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -64,9 +69,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'FMPROP.f90'
     include 'CONTRL.f90'
 
     !.... Variable declarations.

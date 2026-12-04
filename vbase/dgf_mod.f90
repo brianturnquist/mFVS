@@ -20,6 +20,7 @@ contains
     use VARCFG_MOD, only: CFG_VARIANTCD
     use VARCFG_MOD, only: CFG_MAXSP
     use OUTCOM_MOD, only: IOSUM, ONTREM
+    use METRIC_MOD, only: CMTOIN, INTOCM, FTTOM, ACRTOHA, M2PHATOFT2PACR, FT2PACRTOM2PHA
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE VALUE OF DDS (CHANGE IN SQUARED
@@ -56,7 +57,6 @@ contains
     include 'VARCOM.f90'
     include 'CICOM.f90'
     include 'KOTCOM.f90'
-    include 'METRIC.f90'
     include 'BCPLOT.f90'
 
     !     DIAM -- ARRAY LOADED WITH TREE DIAMETERS (PASSED AS AN

@@ -19,6 +19,10 @@ contains
     use DBINIT_MOD, only: DBINIT
     use LNKINT_MOD, only: LNKINT
     use SUMTAB_MOD, only: MAIFLG, NEWSTD, AGELST, TOTREM, BCYMAI
+    use TWIGCOM_MOD, only: EBAU
+    use ECON_MOD, only: LECBUG, LECON
+    use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
+         &CWTDBH
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
@@ -36,13 +40,10 @@ contains
     include 'WORKCM.f90'
     include 'PLOT.f90'
     include 'HTCAL.f90'
-    include 'ECON.f90'
     include 'MULTCM.f90'
     include 'VOLSTD.f90'
     include 'VARCOM.f90'
-    include 'CWDCOM.f90'
     include 'CALCOM.f90'
-    include 'TWIGCOM.f90'
 
     ! Variables
     integer :: I,J,K

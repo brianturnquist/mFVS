@@ -28,6 +28,12 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
+    use CLIMATE_MOD, only: LAESTB, LCLIMATE, ATTR_LABELS, CLIMATE_NAME, MXCLATTRS, MXCLYEARS, &
+         &INDXSPECIES, IXD100, IXDD0, IXDD5, IDEDD0, IDEDD5, IDEMAPDD5, IDEMTCM, IDEMTWM, &
+         &IDESDI, IXGSDD5, IXGSP, IXMAP, IXMAT, IXMMIN, IXMTCM, IXMTWM, IXPSITE, JCLREF, &
+         &NATTRS, NESPECIES, NYEARS, YEARS, AESNTREES, AESTOCK, ATTRS, CLGROWMULT, CLMRTMLT1, &
+         &CLMRTMLT2, CLMXDENMULT
+    use METRIC_MOD, only: ACRTOHA
     implicit none
 
     !     CLIMATE EXTENSION
@@ -36,8 +42,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CLIMATE.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: KWCNT

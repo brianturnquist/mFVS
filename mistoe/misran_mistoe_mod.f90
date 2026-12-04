@@ -46,6 +46,7 @@ contains
     !     JOSTND: From CONTRL; unit number of stand output.
     !     MAXTRE: From PRGPRM; maximum number tree records.
 
+    use MISCOM_MOD, only: JRAN
     implicit none
 
     ! Variables
@@ -69,7 +70,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

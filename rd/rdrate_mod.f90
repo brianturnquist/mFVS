@@ -14,6 +14,8 @@ contains
 
   subroutine RDRATE (NSIM)
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IRRSP, NCENTS, NSCEN, MCRATE, RRATES, RRRATE, SHCENT
+    use RDADD_MOD, only: ICENSP
     implicit none
 
     !  THIS SUBROUTINE CALCULATES SPREAD RATE TO APPLY TO EACH CENTER
@@ -56,10 +58,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: DEBUG,LZERO

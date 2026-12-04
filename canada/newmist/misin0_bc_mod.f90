@@ -15,6 +15,9 @@ contains
   subroutine MISIN0_BC
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use DMINITBC_MOD, only: DMINIT
+    use DMCOM_MOD, only: ACTIVE, MAXBC, NEWMOD, BC
+    use MISCOM_MOD, only: FSTMIS, FSTTBL, MISFLG, PRTMIS, USEMRT, MISCYC, IMOUT1, IMOUT2, &
+         &IMOUT3, IMOUT4, JRAN, IDMSOUT, IMIST, DMMMLT, DMMTPA, PRFMST, YNGMLT, YPLMLT
     implicit none
 
     !  **MISIN0--    Date of last revision:  04/01/11
@@ -79,8 +82,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'DMCOM.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

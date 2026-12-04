@@ -15,12 +15,12 @@ contains
   subroutine ESBLKD_STRP
     !  FORMERLY BLOCK DATA ESBLKD (SP07): ITS DATA STATEMENTS ARE NOW
     !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
+    use ESHAP_MOD, only: JOREGT
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ESRNCM.f90'
-    include 'ESHAP.f90'
 
     JOREGT = 17
     ESS0 = 55329D0

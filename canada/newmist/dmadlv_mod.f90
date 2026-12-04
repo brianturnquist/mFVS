@@ -15,6 +15,7 @@ contains
   subroutine DMADLV(SrcInd, Cnt, SFld, IFld, MshHt, Dist,&
        &Level, Shd, Shd0, II, EB)
     use DMBSHD_MOD, only: DMBSHD
+    use DMCOM_MOD, only: RADIUS, XX, ZZ, MXTRAJ, ORIGIN, MXHT, MXTHRZ, DMRDMX, DMOPQ2
     implicit none
 
     !  **DMADLV --  DATE OF LAST REVISION: 02/26/96
@@ -115,7 +116,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
 
     ! Subroutine arguments.
 

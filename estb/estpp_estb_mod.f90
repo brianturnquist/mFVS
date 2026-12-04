@@ -14,12 +14,11 @@ module ESTPP_ESTB_MOD
 contains
 
   subroutine ESTPP_ESTB (VAL,TPP)
+    use ESCOMN_MOD, only: IHAB, BWAF, REGT, SLO, XCOS, XSIN
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
 
     ! Variables
     real    :: TPP,VAL,BB,CC

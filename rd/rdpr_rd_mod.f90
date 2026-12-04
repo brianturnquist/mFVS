@@ -19,6 +19,12 @@ contains
     use RDDOUT_MOD, only: RDDOUT
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN, GETID
+    use RDARRY_MOD, only: PROBIT, PROBIU
+    use RDCOM_MOD, only: IDITYP, IRDOUT, IRGEN, IROOT, IRRSP, IRTSPC, IRUNIT, ISTEP, NCENTS, &
+         &IDRDOUT, CORINF, DBHDA, EXPINF, PAREA, PRINF, PROBD, PROBDA, RDKILL, RRRATE, LXNOTE
+    use RDCRY_MOD, only: PROBIN
+    use RDADD_MOD, only: MINRR, MAXRR
+    use METRIC_MOD, only: LMTRIC, FTTOM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     implicit none
 
     !  PRODUCES SUMMARY OUTPUT IN TABLE FORM FROM THE ROOT
@@ -69,11 +75,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDARRY.f90'
-    include 'RDCOM.f90'
-    include 'RDCRY.f90'
-    include 'RDADD.f90'
-    include 'METRIC.f90'
 
     ! Variables
     logical :: DEBUG,FIRSTL

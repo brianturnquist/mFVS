@@ -14,6 +14,9 @@ contains
 
   subroutine RDCSD(ISPI,DBHLIM,THRESH,CRIT)
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRTSPC, PAREA, PRANKL, REINEK, SAREA
+    use RDARRY_MOD, only: FPROB, PROBIT, PROBIU, PROBL
+    use RDADD_MOD, only: MINRR, MAXRR, PROAKL
     implicit none
 
     !  Purpose :
@@ -83,11 +86,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
     include 'PLOT.f90'
 
     ! Variables

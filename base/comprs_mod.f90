@@ -28,6 +28,7 @@ contains
     use SVCMP2_MOD, only: SVCMP2
     use SVCMP3_MOD, only: SVCMP3
     use TREDEL_MOD, only: TREDEL
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS
@@ -84,7 +85,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
     include 'STDSTK.f90'
 
     ! Variables

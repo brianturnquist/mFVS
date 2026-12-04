@@ -13,6 +13,7 @@ module FMOLDC_MOD
 contains
 
   subroutine FMOLDC
+    use FMCOM_MOD, only: CROWNW, FMICR, OLDCRL, OLDHT, OLDCRW
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -46,7 +47,6 @@ contains
     !.... Common include files.
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
 
     !.... Variable declarations.
 

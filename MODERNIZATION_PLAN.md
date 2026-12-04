@@ -3046,8 +3046,10 @@ several native implementations against the same configuration.
 ## Phase 8. State ownership in the single source set
 
 MOD17 defines the storage and restart method. MOD18 applies it to the
-pilot, and MOD19 to the report, visualization and database blocks. Expand
-MOD20–MOD26 into block-by-block tasks. Each COMMON block is
+pilot, MOD19 to the report, visualization and database blocks, and MOD20
+to the extension blocks. Expand MOD21–MOD26 into block-by-block tasks.
+The poisoned-storage mode covers public module arrays as well as COMMON
+arrays, so arrays keep their coverage when they move. Each COMMON block is
 migrated once, with storage already sized to the maxima and native counts
 held as active extents. Refresh the state inventory as dependencies
 become clearer, and audit initialization and serializer changes in every
@@ -3154,12 +3156,53 @@ prerequisite batch without introducing a module dependency cycle.
   by MAXSP, MAXTRE or MAXPLT are now module variables, which that mode does
   not cover.
 
-- [ ] **MOD20 — Migrate extension state.**
+- [x] **MOD20 — Migrate extension state.**
   Depends on MOD18 and needed core/configuration modules. Work separately
   through fire/fuels, regeneration, disease, cover, climate, economics and the
   other live extensions identified in MOD04. Acceptance: each selected layout
   and initializer is represented, enabled/disabled extension state remains
   consistent and extension stop/restart data is unchanged.
+
+  Result, 4 December 2026. First, the poisoned-storage mode was extended to
+  public module arrays. Before MOD20, MOD19's eight SVS arrays had dropped
+  out of it. With the extension, the `e04c9d7b` tree passed the
+  five-dimension poisoned suite against SP17 and itself for all 24 defaults.
+
+  The extension blocks then moved in eight groups: fire/fuels,
+  establishment, mistletoe/NISI, root disease, climate, cover, economics
+  and the other extensions. The [MOD20 design](MODULE_INVENTORY.md#mod20-extension-state)
+  lists 27 owner modules, one per include file, and FFERT_BASE_MOD's
+  variables for the inline FFCOM. 958 scopes import their members, and 223
+  unused includes were removed. MOD24's DMRNCM and RRANN stay in COMMON, in
+  two new includes. DMBLKD's values became module DATA. ESHAP2_MOD owns the
+  integer views that five establishment routines declared through local
+  EQUIVALENCE. FMOPCM and HVDNCM have no consumer and were left unchanged.
+  All 926 restart transfers of the moved members stay within each member's
+  own storage. The serializers keep their order.
+
+  GNU Make, CMake and the five-dimension poisoned Make build each matched
+  SP17 and immediate `e04c9d7b` for all 24 defaults, including the 29
+  UUID-normalized restart files. These runs used macOS arm64 with GNU
+  Fortran 15.2. The poisoned build covers the same 364 arrays as before;
+  143 of them are now in MOD20 modules.
+
+  No regression deck restarts cover, root disease, NISI biocontrol or
+  fertilizer. Four focused decks did: IE `DBReportTest` (root disease
+  with fire, mistletoe, economics and carbon reports), a two-stand IE cover
+  deck, BC `BCBiocontrol` and an AK fertilizer deck. The suite's AK, SN, EM,
+  IE tree-file, IE climate, BC and ON restart decks ran as well. Each of
+  these eleven cases passed three same-build controls. Mixed-build
+  resumes between `e04c9d7b` and each new build passed in both directions.
+  Continuous runs of the new cover, biocontrol and fertilizer decks also
+  matched. First-call data for every default, the IE/BC/ON API checks,
+  the normalized R API transcript and both memory-table clients passed
+  with each build. The inventory, transaction, screen and RNG fixtures
+  also passed.
+
+  A first fertilizer deck read no tree records and found bug 88. FERTILIZ
+  on a stand without trees divides zero by zero, and this build traps it,
+  as `e04c9d7b` and original F77 do. FFCOM is not in the restart data,
+  as in original F77.
 
 - [ ] **MOD21 — Migrate variant-specific state and tables.**
   Depends on MOD18 and the relevant extension batches. Cover native layouts,

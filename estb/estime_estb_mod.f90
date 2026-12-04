@@ -15,6 +15,8 @@ module ESTIME_ESTB_MOD
 contains
 
   subroutine ESTIME_ESTB (IEVTYR,KDT)
+    use ESCOMN_MOD, only: BWAF, BWB4, REGT, SQBWAF, SQREGT, TIME
+    use ESWSBW_MOD, only: NBWHST, IBWHST
     implicit none
 
     !     CALLED FROM ESTAB.
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESWSBW.f90'
 
     !     DEFINE TIME AND WSBW VARIABLES FOR REGENERATION MODEL.
 

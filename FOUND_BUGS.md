@@ -2829,3 +2829,23 @@ holds each stand's records through 2010, and `fort.27` holds the 2020 and
 not connected, and append to the existing file. Alternatively, leave
 FSTOPEN out of the restored state. Either change alters a resumed run's
 files, so compare it with a restarted reference run.
+
+## 88. FERTILIZ on a stand without trees divides zero by zero
+
+**Variants:** AK, BM and CA, the defaults that bind FFERT_BASE.
+
+**Location:** `base/ffert_base_mod.f90:141`, `CDFGF = (RELDSP(3) +
+RELDSP(4))/RELDEN`; the same statement is at `base/ffert.f:128` in pinned
+original F77.
+
+**Status:** found in MOD20, 4 December 2026, while preparing a fertilizer
+restart deck. A deck whose stand read no tree records scheduled FERTILIZ.
+In the treatment cycle, RELDEN (stand CCF) and both RELDSP values were zero.
+The division raised an invalid operation, which the Make build's trap flags
+turn into SIGILL on Apple silicon, so the run ended. The same deck stops
+the same way in `e04c9d7b`. With tree records, the decks run. No regression
+deck schedules FERTILIZ in these variants. Unfixed.
+
+**Suggested fix:** skip the species-composition check, or treat the share
+as zero, when RELDEN is zero. Then compare the warnings and growth with an
+empty-stand deck and a stocked one.

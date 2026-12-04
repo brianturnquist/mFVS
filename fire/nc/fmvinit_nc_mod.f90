@@ -14,6 +14,11 @@ contains
 
   subroutine FMVINIT_NC
     use VARCFG_MOD, only: CFG_MAXSP
+    use FMCOM_MOD, only: ALLDWN, DECAYX, DKR, DKRCLS, FALLX, HTR1, HTR2, HTX, HTXSFT, LEAFLF, &
+         &LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, PSOFT, &
+         &SNPRCL, TFALL, TODUFF, V2T
+    use FMFCOM_MOD, only: CANCLS, CORFAC, CCCRIT, IDRYB, IDRYE, LSW, LOWDBH, POTEMP, PREWND, &
+         &SLCRIT
     implicit none
 
     !  Purpose:
@@ -30,8 +35,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     integer :: I,J

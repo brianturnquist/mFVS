@@ -23,6 +23,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
     use OPNEW_MOD, only: OPNEW
+    use CVCOM_MOD, only: LBROW, LCAL1, LCAL2, LCALIB, LCNOP, LCOVER, LCVNOH, LCVSUM, LSHOW, &
+         &LSHRUB, COVOPT, IDIST, IHTYPE, IPHYS, JCVNOH, JOSHRB, NKLASS, NSHOW, ISHOW, SAGE, &
+         &SUMCVR, AVGBHT, AVGBPC, SHRBHT, SHRBPC
     implicit none
 
     !  PROCESSES OPTIONS AND WRITES OPTION TABLE FOR COVER ROUTINES.
@@ -95,7 +98,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     !  INTERNAL STORAGE
 

@@ -105,9 +105,9 @@ module EXECON_MOD
       integer :: ILIMIT
     end subroutine ECNPUT_IFACE
     subroutine ECVOL_IFACE(TREEID,LOGDIA,LOGVOL,ISCUBIC)
+      use ECNCOM_MOD, only: MAX_LOGS
       implicit none
       include 'PRGPRM.f90'
-      include 'ECNCOM.f90'
       integer, intent(in) :: TREEID
       real, intent(in) :: LOGDIA(MAX_LOGS+1,3)
       real, intent(in) :: LOGVOL(7,MAX_LOGS)
@@ -283,8 +283,8 @@ contains
 
   subroutine ECVOL(TREEID,LOGDIA,LOGVOL,ISCUBIC)
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
+    use ECNCOM_MOD, only: MAX_LOGS
     implicit none
-    include 'ECNCOM.f90'
     integer, intent(in) :: TREEID
     real, intent(in) :: LOGDIA(MAX_LOGS+1,3)
     real, intent(in) :: LOGVOL(7,MAX_LOGS)

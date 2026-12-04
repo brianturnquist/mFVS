@@ -15,6 +15,8 @@ contains
   subroutine CVCLAS (LTHIN)
     use RDPSRT_MOD, only: RDPSRT
     use DBCHK_MOD, only: DBCHK
+    use CVCOM_MOD, only: ISTAGE, CRAREA, HTMAX, HTMIN, SAGE, TALLSH, CRXHT, SD2XHT, TOTLCV, &
+         &TXHT
     implicit none
 
     !  THIS SUBROUTINE IS CALLED BY **CVBROW** OR **CVCNOP** TO COMPUTE A
@@ -64,7 +66,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     ! DIMENSION AND TYPE STATEMENTS FOR INTERNAL VARIABLES.
 

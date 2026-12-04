@@ -15,18 +15,17 @@ contains
 
   subroutine ESPXCS_AK (IFT)
     use VARCFG_MOD, only: CFG_MAXSP
+    use ESCOMN_MOD, only: NNID, SLO, OCURFT
+    use ESCOM2_MOD, only: PXCS
+    use ESHAP_MOD, only: XESMLT
     implicit none
 
     !     PREDICTS THE PROBABILITY OF EXCESS SPECIES.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
-    include 'ESCOM2.f90'
     include 'PLOT.f90'
     include 'PDEN.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
 
     !  VARIABLE DEFINITIONS:
 

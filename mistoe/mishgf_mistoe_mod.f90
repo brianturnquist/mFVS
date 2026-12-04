@@ -60,6 +60,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use MISCOM_MOD, only: MISCYC, IMIST, MISFIT, HGPDMR
     implicit none
 
     !.... Parameter statements.
@@ -73,7 +74,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MISCOM.f90'
 
     !.... Variable declarations.
 

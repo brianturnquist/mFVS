@@ -23,6 +23,10 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OUTCOM_MOD, only: OCVCUR, OCVREM
+    use CVCOM_MOD, only: LBROW, LCAL1, LCAL2, LCALIB, LCOV, LSAGE, ICEHAB, ICVBGN, IDIST, &
+         &IGFHAB, IHTYPE, INF, IOV, IPHYS, ITUN, IUN, CRAREA, SAGE, SUMCVR, TCOV, BHTCF, BPCCF, &
+         &CCON, CLOW, CMED, CTALL, HCON, PB, PBCV, PCON, PGT0, SBMASS, SH, SHRBHT, SHRBPC, &
+         &TCON, TIMESD, TOTLCV, TWIGS
     implicit none
 
     !   COMPUTES TOTAL SHRUB COVER, AND PROBABILITY OF OCCURRENCE, HEIGHT,
@@ -249,7 +253,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CVCOM.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

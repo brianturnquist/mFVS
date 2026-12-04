@@ -10,10 +10,10 @@ module DBSSTANDDESIGN_MOD
 contains
 
   subroutine DBSSTANDDESIGN_READ(VALUE,IFIELD,IPRESENT,NullReal)
+    use METRIC_MOD, only: CMTOIN, HATOACR, M2PHATOFT2PACR
     implicit none
 
     include 'PRGPRM.f90'
-    include 'METRIC.f90'
 
     real, intent(inout) :: VALUE
     integer, intent(in) :: IFIELD
@@ -41,10 +41,10 @@ contains
 
   subroutine DBSSTANDDESIGN(VALUES,Basal_LI,PlotArea_LI,BPDBH_LI,&
        &NullInt,JOSTND,LKECHO,BAF,FPA,BRK)
+    use METRIC_MOD, only: INTOCM, ACRTOHA
     implicit none
 
     include 'PRGPRM.f90'
-    include 'METRIC.f90'
 
     real, intent(in) :: VALUES(3)
     integer, intent(in) :: Basal_LI,PlotArea_LI,BPDBH_LI,NullInt,JOSTND

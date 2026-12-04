@@ -28,6 +28,11 @@ contains
     use RDINOC_MOD, only: RDINOC
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use RDCOM_MOD, only: IDITYP, INFLAG, IRGEN, IRHAB, IROOT, IRTSPC, ISTEP, PAREA, PNINF, &
+         &PROBD, PROOT, RSLOP, SAREA, SSSFAC
+    use RDADD_MOD, only: RRTINV, LBORAX, LSPFLG, MINRR, MAXRR, BODBH, BOTRT
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, ROOTL
+    use RDCRY_MOD, only: CRNSTO
     implicit none
 
     !  Purpose :
@@ -81,10 +86,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
-    include 'RDARRY.f90'
-    include 'RDCRY.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
 

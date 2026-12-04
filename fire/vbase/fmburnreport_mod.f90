@@ -11,15 +11,15 @@ contains
 
   subroutine FMBURNREPORT(IYR,FLAME,FMD,IFIRE,CFTMP,JROUT)
     use DBSFMBURN_MOD, only: DBSFMBURN
+    use METRIC_MOD, only: FTTOM, MITOKM
+    use FMCOM_MOD, only: FMSLOP
+    use FMFCOM_MOD, only: FMOD, FWIND, FWT, IDBRN, IBRPAS, IFMBRB, IFMBRE, MOIS, NFMODS, SCH
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
-    include 'METRIC.f90'
 
     integer, intent(in) :: IYR,FMD,IFIRE,JROUT
     real, intent(in) :: FLAME

@@ -19,6 +19,8 @@ contains
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
     use SSTAGE_MOD, only: FMSSTAGE
+    use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
+    use FMCOM_MOD, only: FMICR, FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, OLDICT, PERCOV
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -40,8 +42,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMFCOM.f90'
-    include 'FMCOM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'

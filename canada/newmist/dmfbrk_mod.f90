@@ -13,6 +13,7 @@ module DMFBRK_MOD
 contains
 
   subroutine DMFBRK
+    use DMCOM_MOD, only: CRTHRD, BPCNT, MESH, FPM, BRKPNT
     implicit none
 
     !  **DMFBRK -- NISI  Date of last revision April 7 1994
@@ -60,7 +61,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
 
     ! Local variables.
 

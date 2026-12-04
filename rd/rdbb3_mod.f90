@@ -16,6 +16,10 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OPADD_MOD, only: OPCOPY, OPINCR
+    use RDCOM_MOD, only: HOST, IDITYP, IRTSPC, ISTEP, NUMBB, IURATE, IIRATE, MINDBH, MININF, &
+         &OFRATE, ORATE, PAREA
+    use RDARRY_MOD, only: PROBI, PROPI
+    use RDADD_MOD, only: MAXRR
     implicit none
 
     !  Purpose :
@@ -66,11 +70,8 @@ contains
 
     !.... Common include files.
 
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declarations.
 

@@ -18,6 +18,10 @@ contains
     use RDMREC_MOD, only: RDMREC
     use RDSUM_MOD, only: RDSUM
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRINIT, IRRSP, IRTSPC, ISTEP, NINSIM, NUMTRE, CORINF, PAREA, &
+         &PNINF, PROBD, PTRE, ROOTD, RRGEN, RRIARE, RRIDIM, RRIMEN, RRIRAD, XRRI, YRRI
+    use RDARRY_MOD, only: PROBI, PROBIT, PROBIU, PROPI, ROOTL
+    use RDADD_MOD, only: INFISD, MAXRR, PINT, ANUINF, OAKL, SPPROP, SPTRAN
     implicit none
 
     !  Purpose :
@@ -74,10 +78,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     !.... Local variable declarations.
 

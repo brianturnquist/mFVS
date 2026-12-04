@@ -41,7 +41,7 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RDADD.f90'
+    include 'RRANN.f90'
 
     integer :: J
     integer :: IDANUW

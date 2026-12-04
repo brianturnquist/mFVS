@@ -19,6 +19,8 @@ contains
     use FMSADD_MOD, only: FMSADD
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMCOM_MOD, only: CURKIL, CWD, FIRKIL, FMPROB, PBURNYR
+    use FMFCOM_MOD, only: LFLBRN, MOIS
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -51,8 +53,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
 
@@ -197,10 +197,10 @@ contains
     !     This subroutine implements the FUELMOVE keyword
 
     ! Common blocks
+    use FMCOM_MOD, only: CWD, TONRMC
+    use FMFCOM_MOD, only: LARGE, SMALL, OLARGE, OSMALL, SLCHNG
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
 
     !.... Variable declarations.

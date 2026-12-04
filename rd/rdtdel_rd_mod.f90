@@ -16,6 +16,9 @@ contains
   subroutine RDTDEL_RD(IVAC,IREC)
     use EXRD_MOD, only: RDATV
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: ISTEP, PAREA, ROOTH, RROOTT, WK22, XMTH
+    use RDADD_MOD, only: MINRR, MAXRR, FFPROB
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROPI, ROOTL, RRKILL
     implicit none
 
     !  THIS SUBROUTINE DELETES AND PACKS THE ROOT DISEASE TREE LISTS.
@@ -48,9 +51,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
-    include 'RDARRY.f90'
 
     ! Variables
     logical :: DEBUG,LGO,LTEE

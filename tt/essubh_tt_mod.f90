@@ -14,6 +14,7 @@ contains
 
   subroutine ESSUBH_TT (I,HHT,EMSQR,DILATE,DELAY,ELEV,ISER,GENTIM,&
        &TRAGE)
+    use ESCOMN_MOD, only: IPREP, BAA, TIME, BNORML
     implicit none
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESCOMN.f90'
 
     !  DECLARATIONS
 

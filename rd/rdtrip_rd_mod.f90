@@ -14,6 +14,9 @@ module RDTRIP_RD_MOD
 contains
 
   subroutine RDTRIP_RD (ITFN,I,WEIGHT)
+    use RDCOM_MOD, only: IROOT, ISTEP, PAREA, RDKILL, ROOTH, RROOTT, WK22, XMTH
+    use RDADD_MOD, only: MINRR, MAXRR, FFPROB, OAKL
+    use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROPI, ROOTL, RRKILL
     implicit none
 
     !  THIS ROOT DISEASE MODEL SUBROUTINE IS USED
@@ -44,9 +47,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
     include 'CONTRL.f90'
-    include 'RDCOM.f90'
-    include 'RDADD.f90'
-    include 'RDARRY.f90'
 
     ! Variables
     integer :: I,IDI,ITFN,ITYP,J,JINF

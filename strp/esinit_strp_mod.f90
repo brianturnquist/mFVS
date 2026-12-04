@@ -18,6 +18,10 @@ contains
     use MYOPEN_MOD, only: MYOPEN
     use VARCFG_MOD, only: CFG_MAXSP
     use ESRANN_MOD, only: ESRNSD
+    use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IBLK, IDSDAT, INADV, IPINFO, IPRINT, ITRNRM, &
+         &IYRLRM, JOREGT, KDTOLD, LOAD, MINREP, NPTIDS, NTALLY, CONFID, STOADJ, THRES1, THRES2, &
+         &XTES, HTADJ, XESMLT
+    use ESWSBW_MOD, only: NBWHST
     implicit none
 
     !     CALLED FROM INITRE, ONLY ONCE, TO INITIALIZE REGEN. MODEL.
@@ -25,10 +29,7 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ESCOMN.f90'
-    include 'ESHAP.f90'
     include 'ESRNCM.f90'
-    include 'ESWSBW.f90'
 
     ! Variables
     integer :: NSTK,I,KODE,JSTND,ICOUNT

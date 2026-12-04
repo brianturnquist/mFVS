@@ -69,7 +69,7 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(common=name):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
-        self.assertEqual(inline, {"QFACOM", "FFCOM", "INTREECOM", "CKEYFN", "BECREF", "TAPER",
+        self.assertEqual(inline, {"QFACOM", "INTREECOM", "CKEYFN", "BECREF", "TAPER",
                                   "VOLMET", "INFO", "SITEFPRM", "FVSVOLCOM"})
         self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"TAPER", "SITEFPRM"})
 
@@ -155,7 +155,7 @@ class ModuleInventoryChecks(unittest.TestCase):
         # SP07: only the shared BLOCK DATA units remain, each a single copy.
         # Each native initializer still runs one routine per active family.
         block_data = self.configuration["block_data"]
-        self.assertEqual(set(block_data), {"DMBLKD", "KEYWDS", "SETGLBLCNTL"})
+        self.assertEqual(set(block_data), {"KEYWDS", "SETGLBLCNTL"})
         # MOD19 moved the database and SVS load-time DATA with their state.
         db = self.unit("dbsqlite/db_state_mod.f90", "DB_STATE_MOD")
         svs = self.unit("base/svs_state_mod.f90", "SVS_STATE_MOD")
@@ -163,6 +163,10 @@ class ModuleInventoryChecks(unittest.TestCase):
                          {'DATADSNOUT/"FVSOUT.DB"/', 'DATADSNIN/"FVS_DATA.DB"/',
                           "DATAIOUTDBREF/-1/", "DATAIINDBREF/-1/", "DATAIMEMDB/0/"})
         self.assertEqual([d["code"].upper() for d in svs["data"]], ["DATA NIMAGE/0/"])
+        # MOD20 moved DMBLKD's thirteen Shd1 blocks and ShdPtr into DMCOM_MOD.
+        dm = self.unit("canada/newmist/dmcom_mod.f90", "DMCOM_MOD")
+        targets = [re.match(r"DATA\s*\(?\s*(\w+)", d["code"].upper())[1] for d in dm["data"]]
+        self.assertEqual(targets, ["SHD1"] * 13 + ["SHDPTR"])
         self.assertTrue(all(len(sources) == 1 for sources in block_data.values()))
         # SP11 + MOD14: BC, IE and KT also run FMBIOGRP_XX, their biomass
         # groups, which FMCBLK_BASE used to take from an include.

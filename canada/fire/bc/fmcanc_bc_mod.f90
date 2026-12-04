@@ -15,6 +15,9 @@ contains
 
   subroutine FMCANC_BC (IYR,FMOIS,CFTMP,CANBURN,ROS,INTSTY,FCLS)
     use DBCHK_MOD, only: DBCHK
+    use METRIC_MOD, only: MTOFT, FTTOM, FT3PACRTOM3PHA, MITOKM
+    use FMCOM_MOD, only: CRBURN
+    use FMFCOM_MOD, only: CBD, FIRTYPE, FWIND, LARGE, SMALL, MOIS, RFINAL, TCLOAD, CFIM_INPUT
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -52,10 +55,7 @@ contains
 
     !     COMMON INCLUDE FILES.
     include 'PLOT.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
     include 'CONTRL.f90'
-    include 'METRIC.f90'
 
     !     VARIABLE DECLARATIONS.
 

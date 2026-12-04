@@ -34,6 +34,14 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPDEL1, OPGET, OPDONE
     use GROHED_MOD, only: GROHED
+    use METRIC_MOD, only: FTTOM, ACRTOHA
+    use ESTREE_MOD, only: IESTAT
+    use ESHAP_MOD, only: IDSDAT, IFO, INADV, IPRINT, JOREGT, KDTOLD, LOAD, METH, MINREP, MODE, &
+         &NPTIDS, NTALLY, IALN, IHABT, IPHAB, IPHYS, IPPREP, IPTIDS, ESDRAW, PBURN, PMECH, &
+         &STOADJ, ZBURN, ZMECH, HTADJ, PASP, PSLO, SUMPRE, XESMLT
+    use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, IFORCD, IFORST, BAA, BAALN, BAASQ, BWAF, &
+         &BWB4, ELEVSQ, REGT, SLO, SQBWAF, SQREGT, TIME, XCOS, XCOSAS, XSIN, XSINAS, HHTMAX, &
+         &OCURHT, OCURNF, SUMPI, SUMPX, XMIN
     implicit none
 
     ! Common blocks
@@ -41,14 +49,10 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESTREE.f90'
-    include 'ESHAP.f90'
     include 'PDEN.f90'
     include 'CALDEN.f90'
-    include 'ESCOMN.f90'
     include 'VARCOM.f90'
     include 'STDSTK.f90'
-    include 'METRIC.f90'
 
     !     REGENERATION ESTABLISHMENT MODEL   --   VERSION 2.0
     !     USDA FOREST SERVICE, INTERMOUNTAIN RESEARCH STATION

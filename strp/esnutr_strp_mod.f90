@@ -27,6 +27,7 @@ contains
     use OPADD_MOD, only: OPADD
     use SPESRT_MOD, only: SPESRT
     use OUTCOM_MOD, only: ONTREM
+    use ESHAP_MOD, only: LSPRUT, IDSDAT, IPINFO, ITRNRM, IYRLRM, NTALLY, STOADJ, HTADJ, XESMLT
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.
@@ -36,7 +37,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'ESHAP.f90'
 
     ! Variables
     integer :: NCLAS,MYACT2(5),IESTB(3),NTODO,KDT,I,NP,IACTK,IDT,J,IGRP

@@ -15,6 +15,7 @@ contains
 
   subroutine FMSFALL_LS(IYR,KSP,D,ORIGDEN,DENTTL,ISWTCH,&
        &RSOFT,RSMAL,DFALLN)
+    use FMCOM_MOD, only: ALLDWN, BURNYR, FALLX, NZERO, PBSOFT, PBSMAL, PBTIME
     implicit none
 
     !     SNAG FALL PREDICTION
@@ -74,7 +75,6 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
     include 'CONTRL.f90'
-    include 'FMCOM.f90'
 
     ! Variables
     integer :: ISWTCH,IYR,KSP

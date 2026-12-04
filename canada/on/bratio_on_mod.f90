@@ -13,6 +13,7 @@ module BRATIO_ON_MOD
 contains
 
   function BRATIO_ON(IS,D,H) result(BRATIO)
+    use METRIC_MOD, only: INTOCM, FTTOM
     implicit none
 
     ! FUNCTION TO COMPUTE BARK RATIOS. THIS ROUTINE IS VARIANT SPECIFIC
@@ -21,7 +22,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'COEFFS.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: IS

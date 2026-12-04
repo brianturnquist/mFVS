@@ -18,6 +18,12 @@ contains
     use RDSLP_MOD, only: RDSLP
     use RDRATE_MOD, only: RDRATE
     use DBCHK_MOD, only: DBCHK
+    use RDCOM_MOD, only: IDITYP, IRGEN, IRHAB, IRRSP, IRSNYR, IRSPTY, IRSTYP, IRTSPC, MCTREE, &
+         &NCENTS, NMONT, NNINF, NRSTEP, NSCEN, NTREES, NUMTRE, MCRATE, HABFAC, PAREA, PCOLO, &
+         &PKILLS, PNINF, PTRE, RADINF, RRATES, RRGEN, RRPSWT, RRRATE, RRSARE, RRSDBH, RRSFRN, &
+         &RRSRAD, SAREA, SDRATE, SPRQMD, XMINKL, XRRS, XXINF, YRRS, YYINF
+    use RDARRY_MOD, only: PROBI, PROBIT, PROBIU, ROOTL
+    use RDADD_MOD, only: LONECT, PINT, FFPROB, SPPROP, SPYTK
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE RATE OF SPREAD OF DISEASE CENTER
@@ -133,10 +139,7 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'RDCOM.f90'
-    include 'RDARRY.f90'
     include 'ARRAYS.f90'
-    include 'RDADD.f90'
 
     ! Variables
     logical :: DEBUG

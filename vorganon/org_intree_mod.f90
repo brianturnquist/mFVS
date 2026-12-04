@@ -26,6 +26,7 @@ contains
     use DAMCDS_MOD, only: DAMCDS
     use INTRDEAD_MOD, only: INTRDEAD
     use INTRFIN_MOD, only: INTRFIN
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -46,7 +47,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'HTCAL.f90'
-    include 'ESTREE.f90'
     include 'STDSTK.f90'
     include 'ORGANON.f90'
 

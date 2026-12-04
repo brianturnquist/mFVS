@@ -19,6 +19,7 @@ contains
     use EXMIST_MOD, only: MISGET, MISPUT
     use EXBRUS_MOD, only: BRTRIP
     use SVTRIP_MOD, only: SVTRIP
+    use ESTREE_MOD, only: IESTAT
     implicit none
 
     !  **TRIPLE** PARTITIONS EACH TREE RECORD INTO THREE RECORDS.
@@ -31,7 +32,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'ESTREE.f90'
     include 'STDSTK.f90'
 
     ! Variables

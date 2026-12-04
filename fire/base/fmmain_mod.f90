@@ -34,6 +34,9 @@ contains
     use FMSVSYNC_MOD, only: FMSVSYNC
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use FMCOM_MOD, only: BURNYR, CRBURN, CWD2B, CWD2B2, FIRKIL, FMICR, FMORTMLT, FMPROB, &
+         &IFMYR1, IFMYR2, LFMON, NYRS
+    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, PBRNCR, SMOKE
     implicit none
 
     !     THIS ROUTINE IS THE 'MAIN' FIRE ROUTINE. IT LOOPS OVER
@@ -59,8 +62,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! Variables
     logical :: DEBUG

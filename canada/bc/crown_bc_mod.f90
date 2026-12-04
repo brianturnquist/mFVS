@@ -25,6 +25,7 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OUTCOM_MOD, only: ONTREM
+    use METRIC_MOD, only: INTOCM, FTTOM
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -52,7 +53,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'BCPLOT.f90'
-    include 'METRIC.f90'
 
     !  DECLARATIONS AND DIMENSIONS FOR INTERNAL VARIABLES:
 
@@ -757,13 +757,13 @@ contains
   subroutine CRNMD(IISP, YCON, YD, YH, YBAL, YCR, YSD)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, FT2PACRTOM2PHA
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'VARCOM.f90'
     include 'BCPLOT.f90'
-    include 'METRIC.f90'
 
 
     ! Variables

@@ -21,6 +21,9 @@ contains
     use RCDSET_MOD, only: RCDSET
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SSTAGE_MOD, only: FMSSTAGE
+    use FMCOM_MOD, only: ALLDWN, COVTYP, CURKIL, CWD, DECAYX, DKR, DKRCLS, FALLX, FMICR, FLIVE, &
+         &FMPROB, HTX, LEAFLF, LFMON, PBSOFT, PBSMAL, PERCOV, PRDUFF, TFALL, TODUFF
+    use FMFCOM_MOD, only: LSW, ICHABT
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -82,8 +85,6 @@ contains
     include 'ARRAYS.f90'
     include 'PLOT.f90'
     include 'SSTGMC.f90'
-    include 'FMCOM.f90'
-    include 'FMFCOM.f90'
 
     ! VARIABLE DECLARATIONS.
 

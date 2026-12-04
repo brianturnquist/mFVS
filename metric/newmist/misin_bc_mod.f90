@@ -27,6 +27,9 @@ contains
     use OPNEW_MOD, only: OPNEW
     use OPNEWC_MOD, only: OPNEWC
     use SPDECD_MOD, only: SPDECD
+    use MISCOM_MOD, only: MISFLG
+    use DMCOM_MOD, only: ACTIVE, MESH, MXHT, DMTINY, MAXBC, LDETAIL, NEWMOD, DMDMR, DMOPQM, &
+         &DMOPAQ, DMLTRX, DMLTNP, DMKTUN, DMETUN, DMSTUN, DMITUN, DMFLWR, DMCAP, DMDETH, BC
     implicit none
 
     !  Purpose:
@@ -132,9 +135,6 @@ contains
 
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MISCOM.f90'
-    include 'DMCOM.f90'
-    include 'METRIC.f90'
 
     !.... Variable declarations.
 

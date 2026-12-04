@@ -26,13 +26,13 @@ contains
 
   subroutine EXECON
     use ERRGRO_MOD, only: ERRGRO
+    use ECNCOM_MOD, only: MAX_LOGS, ISECONTOBE
     implicit none
 
     !     EXTRA EXTERNAL REFERENCES FOR THE ECON EXTENSION.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ECNCOM.f90'
 
     ! Variables
     !  SP08 + MOD14: EACH ENTRY DECLARES ITS DUMMY ARGUMENTS AS THE REAL ECON

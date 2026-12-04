@@ -15,6 +15,7 @@ contains
 
   subroutine HTONT(ISPC,D_IN,Q_IN,BA_FT,HT_FT)
     use DBCHK_MOD, only: DBCHK
+    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2PACRTOM2PHA
     implicit none
 
     !  THIS SUBROUTINE DOES THE ACTUAL HEIGHT CALCULATIONS FOR
@@ -27,7 +28,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'METRIC.f90'
 
     ! Variables
     integer :: MAXEQ_P,MAXEQ_SP

@@ -13,6 +13,8 @@ module DMNTRD_MOD
 contains
 
   subroutine DMNTRD
+    use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MAXBC, DMINF, DMINF_BC, BRKPNT, &
+         &PBRKPT
     implicit none
 
     ! **DMNTRD -- NISI  Date of last revision: April 10 1994
@@ -75,7 +77,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'DMCOM.f90'
 
     ! Variables
     integer :: i,j,k,L,u,v

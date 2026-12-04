@@ -16,6 +16,8 @@ contains
     use CMDLINE_MOD, only: fvsGetRtnCode
     use VARCFG_MOD, only: CFG_MAXPLT
     use ERRGRO_MOD, only: ERRGRO
+    use ESHAP_MOD, only: IPINFO, NPTIDS, IPHAB, IPHYS, IPPREP, IPTIDS, PASP, PSLO
+    use ESHAP2_MOD, only: NSID => ESB1_INT, NSTK => SUMPRB_INT
     implicit none
 
     !     CALLED BY INTREE TO PASS PLOT SPECIFIC VARIABLES TO THE
@@ -28,17 +30,14 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESHAP.f90'
-    include 'ESHAP2.f90'
 
     ! Variables
-    integer :: IMC1,ITREI,NPNVRS,IPVARS(NPNVRS),NSID(MAXPLT),NSTK,I
+    integer :: IMC1,ITREI,NPNVRS,IPVARS(NPNVRS),I
     integer :: IRTNCD
 
     !     WARNING: ESB1 AND SUMPRB ARE BOTH MEMBERS OF /ESHAP2/ ... THEY
     !              ARE BEING USED TO PASS DATA FROM ESPLT1 TO ESPLT2.
 
-    equivalence (NSID,ESB1),(NSTK,SUMPRB)
 
     !     IF PLOT DATA ALREADY READ USING PLOTINFO OPTION, THEN:
     !     BRANCH TO CHECK THE STOCKABILITY STATUS OF THIS PLOT.
