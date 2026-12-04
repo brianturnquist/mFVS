@@ -2849,3 +2849,31 @@ deck schedules FERTILIZ in these variants. Unfixed.
 **Suggested fix:** skip the species-composition check, or treat the share
 as zero, when RELDEN is zero. Then compare the warnings and growth with an
 empty-stand deck and a stocked one.
+
+## 89. The Make build keeps copies of includes dropped from the selection
+
+**Variants:** all 24; the GNU Make build of the single program. CMake does
+not stage includes.
+
+**Location:** `bin/fvsbuild.c`, `prepare`. It copies each selected include
+(or, without native sources, every selected file) into `bin/FVS_buildDir`,
+where the compile line's `-I.` finds it.
+
+**Status:** found in MOD20, 4 December 2026. MOD20 removed 27 include files.
+An incremental build in the repository still compiled after an interface
+body kept `include 'ECNCOM.f90'`, because a copy from 10 November remained
+in the build directory. A clean build failed as it should. **Repaired on
+4 December 2026:** `prepare` records the names it stages in
+`.staged-files`. On the next run, it removes each recorded copy that the
+selection no longer names. A build directory from before the record has no
+other source-named files, so its stale copies are found by suffix.
+
+The check was made in a scratch copy of `093eb494`. STDSTK.f90, which 20
+sources include, was removed from both lists and from disk. With the
+previous helper, the incremental build succeeded on the stale copy. With
+the repaired helper, the next build removed the copy, and `prepare`
+stopped at the first source that still includes it. After STDSTK.f90 was
+restored, the build succeeded and a second build compiled nothing.
+`check_build_support.py` checks the same behavior on a fixture, which the
+previous helper fails. With the repaired helper, all 24 defaults matched
+SP17 and `093eb494` on macOS arm64.

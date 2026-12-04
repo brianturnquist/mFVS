@@ -1,4 +1,4 @@
-"""Exercise cache identity, concurrent publication and private linked state.
+"""Exercise cache identity, concurrent publication, private linked state and staging.
 
 These are compiled behavioral cases, not expected hashes of the implementation.
 They call the build's own launcher, bin/fvsbuild.c, compiled here with gcc as
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 import ctypes
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -111,6 +112,67 @@ def check_fortran(root: Path) -> None:
     print("PASS Fortran interface invalidation and missing-module restoration")
 
 
+def check_staging(root: Path) -> None:
+    """Prepare removes the copies it staged that the selection no longer names (bug 89)."""
+    tree = root / "staging"
+    for folder in ("bin", "src", "other", "cache"):
+        (tree / folder).mkdir(parents=True)
+    shutil.copy2(ROOT / "bin/fvsbuild.c", tree / "bin/fvsbuild.c")
+    (tree / "bin/makefile").write_text("# fixture\n")
+    (tree / "src/KEEP.f90").write_text("integer, parameter :: KEPT = 1\n")
+    (tree / "src/OLD.f90").write_text("integer, parameter :: OLDVAL = 2\n")
+    (tree / "src/helper.h").write_text("#define HELPER 1\n")
+    (tree / "src/prog.f90").write_text("program P\n  include 'KEEP.f90'\n  print *, KEPT\nend program P\n")
+    # A source outside the include folder finds includes only through -I. .
+    leftover = tree / "other/leftover.f90"
+    leftover.write_text("subroutine LEFTOVER\n  include 'OLD.f90'\n  print *, OLDVAL\nend subroutine LEFTOVER\n")
+    build = tree / "bin/FVS_buildDir"
+    build.mkdir()
+    env = dict(os.environ, FC="gfortran", CC="gcc", LD="gfortran", FFLAGS="", CFLAGS="",
+               FVS_SHARED_CACHE=str(tree / "cache"))
+
+    def select(*includes: str) -> None:
+        (tree / "bin/fortran_includes.txt").write_text("".join(f"src/{n}\n" for n in includes))
+        (tree / "bin/FVS_sourceList.txt").write_text("../src/KEEP.f90\n")
+        (tree / "bin/FVS_common_sources.txt").write_text(
+            "".join(f"../src/{n}\n" for n in includes if n != "KEEP.f90") + "../src/helper.h\n../src/prog.f90\n")
+
+    def prepare() -> None:
+        result = subprocess.run([str(TOOL), "prepare", "--root", str(tree), "--manifest",
+                                 str(tree / "bin/FVS_sourceList.txt"), "--native-sources"],
+                                cwd=build, env=env, capture_output=True, text=True)
+        assert result.returncode == 0 and result.stdout.strip() == "ready", result.stderr
+
+    def compiles() -> bool:
+        return subprocess.run(["gfortran", "-fsyntax-only", "-I.", str(leftover)], cwd=build,
+                              capture_output=True).returncode == 0
+
+    select("KEEP.f90", "OLD.f90")
+    prepare()
+    assert {"KEEP.f90", "OLD.f90", "helper.h"} <= {p.name for p in build.iterdir()}
+    assert compiles(), "the staged include is not found"
+    # Drop OLD from the selection and from disk, as a migration does.
+    (tree / "src/OLD.f90").unlink()
+    select("KEEP.f90")
+    (build / "notes.txt").write_text("not staged\n")
+    (build / "keep.o").write_bytes(b"object")
+    prepare()
+    names = {p.name for p in build.iterdir()}
+    assert "OLD.f90" not in names, "the copy of a dropped include survived"
+    assert {"KEEP.f90", "helper.h", "notes.txt", "keep.o"} <= names, names
+    assert not compiles(), "a leftover include statement still compiles"
+    # A directory staged before the record existed: stale copies are found by suffix.
+    (build / ".staged-files").unlink()
+    for name in ("STALE.f90", "STALE.inc", "Stale.H"):
+        (build / name).write_text("! stale\n")
+    prepare()
+    names = {p.name for p in build.iterdir()}
+    assert not names & {"STALE.f90", "STALE.inc", "Stale.H"}, names
+    assert {"KEEP.f90", "helper.h", "notes.txt", "keep.o", ".staged-files"} <= names, names
+    assert (build / ".staged-files").read_text() == "KEEP.f90\nhelper.h\n"
+    print("PASS staging: dropped and pre-record stale copies removed; selected and unrelated files kept")
+
+
 def main() -> None:
     global TOOL
     if not shutil.which("gcc") or not shutil.which("gfortran"):
@@ -124,6 +186,7 @@ def main() -> None:
         check_c(root)
         check_parallel(root)
         check_fortran(root)
+        check_staging(root)
 
 
 if __name__ == "__main__":

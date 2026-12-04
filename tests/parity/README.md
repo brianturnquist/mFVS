@@ -95,6 +95,8 @@ python3 -B tests/parity/check_build_support.py
 These compile the build's launcher, `bin/fvsbuild.c`, and call it as Make
 does. They cover cache identity, concurrent publication, immutable object
 reuse, separate library state and Fortran interface restoration/invalidation.
+They also check that `prepare` removes the include copies it staged once the
+selection drops them, including copies from before its record (bug 89).
 Use temporary native builds for dependency/touch, source-list, clean/parallel
 and packaging checks. The helper's source participates in the full-suite
 cache identity, and the source-list check treats `bin/` as build tooling. These

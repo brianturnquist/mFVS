@@ -9,7 +9,8 @@
  *
  *   fvsbuild prepare --root DIR --manifest FILE [--native-sources]
  *       Run in a variant build directory before Make reads dependencies.mk.
- *       Stages selected includes, repairs object receipts, records compiler
+ *       Stages selected includes and removes copies it staged earlier that
+ *       are no longer selected, repairs object receipts, records compiler
  *       settings, and writes the bootstrap dependency graph. Prints "ready".
  *
  *   fvsbuild compile --cache-dir DIR [--groups LIST] [--kind KIND]
@@ -376,6 +377,29 @@ static void remove_file(const char *path)
   _chmod(path, _S_IREAD | _S_IWRITE);
 #endif
   remove(path);
+}
+
+static int suffix_is(const char *path, const char *const *choices);
+
+/* Regular files in the current directory whose names have one of the suffixes. */
+static void list_files_with_suffix(List *out, const char *const *suffixes)
+{
+#ifdef FVS_WINDOWS
+  struct _finddata_t entry;
+  intptr_t handle = _findfirst("*", &entry);
+  if (handle == -1) return;
+  do
+    if (!(entry.attrib & _A_SUBDIR) && suffix_is(entry.name, suffixes)) list_add(out, entry.name);
+  while (_findnext(handle, &entry) == 0);
+  _findclose(handle);
+#else
+  DIR *dir = opendir(".");
+  struct dirent *entry;
+  if (!dir) return;
+  while ((entry = readdir(dir)))
+    if (is_file(entry->d_name) && suffix_is(entry->d_name, suffixes)) list_add(out, entry->d_name);
+  closedir(dir);
+#endif
 }
 
 static char *current_directory(void)
@@ -1400,7 +1424,7 @@ static int prepare(const char *root, const char *manifest_arg, int native)
   char *manifest = resolve(manifest_arg), *manifest_dir = dir_name(manifest), *text, *headers_file;
   char *common_manifest = join(manifest_dir, "FVS_common_sources.txt");
   char *makefile_path, *tool_source, *cache, settings_key[65], helper_tool[65], helper_rules[65];
-  List paths = {0}, headers = {0}, names = {0}, scan_old = {0};
+  List paths = {0}, headers = {0}, names = {0}, scan_old = {0}, staged = {0};
   Unit *units;
   size_t unit_count = 0, i, j, n;
   Buf deps = {0}, scan = {0}, link = {0}, link_inputs = {0}, owned = {0};
@@ -1494,6 +1518,23 @@ static int prepare(const char *root, const char *manifest_arg, int native)
     if (file_times(paths.v[i], &from)) die("missing selected file %s", paths.v[i]);
     if (file_times(destination, &to) || to.mtime != from.mtime || to.size != from.size)
       copy_file(paths.v[i], destination);
+    list_add(&staged, destination);
+  }
+
+  /* Remove the copies an earlier prepare staged that the selection no longer
+     names. A leftover include would otherwise satisfy -I. and hide an include
+     statement that still names it (bug 89). A directory staged before this
+     record existed holds no other source-named files, so find those by suffix. */
+  {
+    List previous = {0};
+    Buf record = {0};
+    if (exists(".staged-files")) read_names(".staged-files", &previous);
+    else list_files_with_suffix(&previous, scanned_suffixes);
+    for (j = 0; j < previous.n; j++)
+      if (list_find(&staged, previous.v[j]) < 0) remove_file(previous.v[j]);
+    list_sort_unique(&staged);
+    for (j = 0; j < staged.n; j++) buf_fmt(&record, "%s\n", staged.v[j]);
+    write_changed(".staged-files", buf_text(&record));
   }
   {
     const char *mode_value = native ? "native\n" : "staged\n";
