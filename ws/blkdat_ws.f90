@@ -14,14 +14,15 @@ subroutine BLKDAT_WS
   use COEFFS_MOD, only: BKRAT, COR2, HT1, HT2, SIGMAR
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
+  use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
+       &RCOR2
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-  include 'PLOT.f90'
   include 'RANCOM.f90'
 
   !     SPECIES LIST FOR WESTERN SIERRAS VARIANT.

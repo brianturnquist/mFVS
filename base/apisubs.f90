@@ -18,11 +18,11 @@ subroutine fvsDimSizes(ntrees,ncycles,nplots,maxtrees,maxspecies, &
      & maxplots,maxcycles)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
+  use PLOT_MOD, only: IPTINV
+  use CONTRL_MOD, only: LSTART, IREC1, ITRN, NCYC
   implicit none
   ! Common blocks
   include "PRGPRM.f90"
-  include "CONTRL.f90"
-  include "PLOT.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSDIMSIZES'::FVSDIMSIZES
 !DEC$ ATTRIBUTES REFERENCE :: NTREES, NCYCLES, NPLOTS, MAXTREES
@@ -59,11 +59,11 @@ subroutine fvsSummary(summary,icycle,ncycles,maxrow,maxcol, &
      & rtnCode)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use OUTCOM_MOD, only: IOSUM
+  use CONTRL_MOD, only: NCYC
   implicit none
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "CONTRL.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSSUMMARY'::FVSSUMMARY
 !DEC$ ATTRIBUTES REFERENCE :: SUMMARY, ICYCLE, NCYCLES, MAXROW
@@ -257,6 +257,7 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
        &IND, ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND, &
        &MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, &
        &MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
+  use CONTRL_MOD, only: ICYC, IFST, IREC1, ITRN, JOSTND
   implicit none
 
   !     rtnCode = 0 when all is OK
@@ -265,8 +266,6 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "CONTRL.f90"
-  include "PLOT.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSADDTREES'::FVSADDTREES
 !DEC$ ATTRIBUTES REFERENCE :: IN_DBH, IN_SPECIES, IN_HT, IN_CRATIO
@@ -368,6 +367,7 @@ subroutine fvsSpeciesCode(fvs_code,fia_code,plant_code, &
      & indx,nchfvs,nchfia,nchplant,rtnCode)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use VARCFG_MOD, only: CFG_MAXSP
+  use PLOT_MOD, only: FIAJSP, JSP, PLNJSP
   implicit none
 
   !     rtnCode = 0 when all is OK
@@ -376,7 +376,6 @@ subroutine fvsSpeciesCode(fvs_code,fia_code,plant_code, &
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "PLOT.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,ALIAS:'FVSSPECIESCODE'::FVSSPECIESCODE
 !DEC$ ATTRIBUTES C,DECORATE :: FVSSPECIESCODE
@@ -420,6 +419,7 @@ subroutine fvsSpeciesCodeC(fvs_code,fia_code,plant_code,indx) &
   use VARCFG_MOD, only: VARIANT_SELECTED
   use iso_c_binding
   use VARCFG_MOD, only: CFG_MAXSP
+  use PLOT_MOD, only: FIAJSP, JSP, PLNJSP
   implicit none
 
   !     rtnCode = 0 when all is OK
@@ -428,7 +428,6 @@ subroutine fvsSpeciesCodeC(fvs_code,fia_code,plant_code,indx) &
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "PLOT.f90"
 
   ! Variables
   integer(c_int),bind(c) :: indx
@@ -474,7 +473,6 @@ subroutine fvsCutTrees(pToCut,ntrees,rtnCode)
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "CONTRL.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSCUTTREES'::FVSCUTTREES
 !DEC$ ATTRIBUTES REFERENCE :: PTOCUT, NTREES, RTNCODE
@@ -504,11 +502,11 @@ subroutine fvsStandIDC(sID,sCN,mID,mCase) &
   use VARCFG_MOD, only: VARIANT_SELECTED
   use iso_c_binding
   use DB_STATE_MOD, only: CASEID
+  use PLOT_MOD, only: MGMID, NPLT, DBCN
   implicit none
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "PLOT.f90"
 
   ! Variables
   integer :: i,ncsID,ncCN,ncmID,ncCase
@@ -553,8 +551,8 @@ subroutine fvsStandID(sID,sCN,mID,ncsID,ncCN,ncmID)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
 
   ! Common blocks
+  use PLOT_MOD, only: MGMID, NPLT, DBCN
   include "PRGPRM.f90"
-  include "PLOT.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSSTANDID'::FVSSTANDID
 !DEC$ ATTRIBUTES REFERENCE :: SID, SCN, MID, NCSID, NCCN, NCMID
@@ -623,6 +621,7 @@ end subroutine fvsCloseFile
 subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use OPADD_MOD, only: OPADD, OPINCR
+  use CONTRL_MOD, only: ICYC, NCYC, IY
   implicit none
 
   !     add an activity to the schedule.
@@ -642,7 +641,6 @@ subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
 
   ! Common blocks
   include "PRGPRM.f90"
-  include "CONTRL.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,ALIAS:'FVSADDACTIVITY'::FVSADDACTIVITY
 !DEC$ ATTRIBUTES C,DECORATE :: FVSADDACTIVITY

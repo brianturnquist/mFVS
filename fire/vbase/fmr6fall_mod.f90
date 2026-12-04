@@ -14,6 +14,8 @@ contains
 
   subroutine FMR6FALL(KSP,SML,JADJ,X)
     use DBCHK_MOD, only: DBCHK
+    use PLOT_MOD, only: ITYPE, KODFOR
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -77,8 +79,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  Variable declarations.
 

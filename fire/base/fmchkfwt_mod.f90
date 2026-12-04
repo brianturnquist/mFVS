@@ -15,6 +15,7 @@ contains
 
   logical function FMCHKFWT(I2)
     use RCDSET_MOD, only: RCDSET
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMDYN, FMCFMD (WS,NC,IC)
@@ -26,7 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
     include 'FMPARM.f90'
 
     integer :: I2

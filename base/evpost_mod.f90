@@ -14,6 +14,7 @@ contains
 
   subroutine EVPOST (JOSTND,IEN,IDTE,NGRPS,IALNK)
     use EVALNK_MOD, only: EVALNK
+    use OPCOM_MOD, only: IEVA, IEVACT, IEVNTS
     implicit none
 
     !     CALLED FROM EVMON, POSTS THE OCCURANCE OF AN EVENT.
@@ -30,7 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IALNK,IDTE,IEN,JOSTND,NEVA,I,NGRPS

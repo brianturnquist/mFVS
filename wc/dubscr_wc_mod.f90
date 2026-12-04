@@ -17,6 +17,8 @@ contains
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
     use DBCHK_MOD, only: DBCHK
+    use PLOT_MOD, only: BA
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES
@@ -34,8 +36,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

@@ -36,6 +36,8 @@ contains
          &DEDAGE, IANPLT, IRDPLT, ISDOUT, LONECT, MINRR, MAXRR, BODBH, BOTRT, DECFN, PLPROP, &
          &RSITFN, SDISLP, SDNORM, SPDBH, SPINF, SPTRAN, SPYTK, YRSITF
     use METRIC_MOD, only: LMTRIC, CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, ACRTOHA
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     !  Purpose :
@@ -156,8 +158,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variable declarations.
 

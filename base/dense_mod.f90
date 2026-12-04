@@ -26,6 +26,9 @@ contains
     use PDEN_MOD, only: REGNBK, BAAA, OVER, PCCF, PTPA, PRDA, PTPAA
     use VARCOM_MOD, only: XMAXPT
     use ARRAYS_MOD, only: DBH, DG, HT, ICR, IMC, IND, IND1, ISP, ITRE, PCT, PROB, WK3, WK5
+    use PLOT_MOD, only: AVH, BA, FINT, GROSPC, OLDBA, PI, RELDEN, RELDM1, RMSQD, TPROB, RELDSP
+    use CONTRL_MOD, only: LBKDEN, LSTART, LZEIDE, ICYC, IDG, IREC1, IREC2, ITRN, JOSTND, ISCT, &
+         &DBHSDI, DR016
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE AVERAGE HEIGHT OF THE STAND,
@@ -36,8 +39,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,IS,IP,ISPC,I1,I2,I3,II

@@ -18,6 +18,7 @@ contains
     use CVCOM_MOD, only: LBROW, LCAL1, LCAL2, LCALIB, LCNOP, LCOV, LCOVER, LCVNOH, LCVSUM, &
          &LSHOW, LSHRUB, LTHIND, ICVBGN, JCVNOH, JOSHRB, AVGBHT, AVGBPC, BHTCF, BPCCF, SHRBHT, &
          &SHRBPC
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  INITIALIZES COVER VARIABLES FOR THE CURRENT STAND.
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,J

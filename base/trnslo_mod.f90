@@ -13,13 +13,13 @@ module TRNSLO_MOD
 contains
 
   subroutine TRNSLO
+    use PLOT_MOD, only: SLOPE
     implicit none
 
     !  TRNSLO DECODES THE INPUT SLOPE VALUE TO A RATIO.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !     CONVERT SLOPE TO A RATIO.
 

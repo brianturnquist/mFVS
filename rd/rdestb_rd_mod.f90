@@ -21,6 +21,7 @@ contains
     use RDADD_MOD, only: MINRR, MAXRR, FFPROB
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL
     use ARRAYS_MOD, only: HT, ISP
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  SUBROUTINE FOR PUTTING REGENERATION ONTO ROOT DISEASE ROOT DISEASE PATCHES
@@ -46,7 +47,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IDI,IT,ISPI,J,N

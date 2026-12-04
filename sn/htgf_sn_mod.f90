@@ -23,6 +23,8 @@ contains
     use MULTCM_MOD, only: XHMULT
     use HTCAL_MOD, only: LHCOR2, HCOR2
     use ARRAYS_MOD, only: ABIRTH, DBH, HT, HTG, ICR, IND1, PROB, WK1
+    use PLOT_MOD, only: AVH, BA, FINT, SITEAR
+    use CONTRL_MOD, only: LTRIP, ICYC, ITRN, JOSTND, ISCT, IY, YR, SIZCAP
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -36,8 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !   SCALE -- TIME FACTOR DERIVED BY DIVIDING FIXED POINT CYCLE
     !            LENGTH  (10 YEARS) BY THE CYCLE LENGTH USED IN THE

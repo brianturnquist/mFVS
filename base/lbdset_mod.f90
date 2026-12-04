@@ -15,6 +15,7 @@ contains
   subroutine LBDSET (JOSTND,LKECHO)
     use RCDSET_MOD, only: RCDSET
     use LBUNIN_MOD, only: LBUNIN
+    use OPCOM_MOD, only: SLSET, WKSTR1, AGLSET, LBSETS, IEVA, LENSLS, LENAGL
     implicit none
 
     !     CREATE DEFAULT A LABEL SET FOR THE STAND AND WRITE IT TO THE
@@ -29,7 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     logical :: LKECHO

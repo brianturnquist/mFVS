@@ -17,6 +17,8 @@ contains
     use NBOLT_MOD, only: NBOLT
     use DBCHK_MOD, only: DBCHK
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
+    use PLOT_MOD, only: KODFOR, SITEAR
+    use CONTRL_MOD, only: ICYC, JOSTND, DBHMIN, TOPD
     implicit none
 
     !  GEVORKIANTZ VOLUME CALCULATION METHOD (METHC AND/OR METHB=5)
@@ -24,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: VOL(15)

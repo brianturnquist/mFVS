@@ -18,6 +18,7 @@ contains
     use RANN_MOD, only: RANN
     use DBCHK_MOD, only: DBCHK
     use CRCOEF_MOD, only: CRINT, CRHDR, CRRD, CRDQMD
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES INSERTED BY
@@ -27,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

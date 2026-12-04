@@ -19,6 +19,7 @@ contains
     use SVS_STATE_MOD, only: NSVOBJ, IOBJTP, IS2F, MXDEAD, NDEAD, ISNSP, ISTATUS, IYRCOD, &
          &FALLDIR, OLEN, SNGDIA
     use FMCOM_MOD, only: ISALVC, ISALVS
+    use CONTRL_MOD, only: ICYC, JOSTND, ISPGRP
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -60,7 +61,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: B4SNAGS,B4SVSNG,EL_SNAGS,I,IG,IGRP,ISALFG(MXDEAD),ISREF(MXDEAD),IT,IULIM,IYR,J,NOTFELD, &

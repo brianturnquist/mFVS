@@ -45,6 +45,10 @@ contains
     use WORKCM_MOD, only: WORK1, WORK2
     use ARRAYS_MOD, only: DBH, DG, HT, ICR, IND1, ISP, ISPECL, ITRE, OLDRN, PROB, WK1, WK2, WK3, &
          &WK4
+    use PLOT_MOD, only: MGMID, NPLT, JSP, NSP, IAGE, IFINT, IFOR, ISISP, KODTYP, MANAGD, ATBA, &
+         &BA, COVMLT, COVYR, FINT, OLDBA, VMLT, VMLTYR, SITEAR
+    use CONTRL_MOD, only: VARACD, LSTART, LTRIP, LDGCAL, ICL6, ICYC, IDG, ITRN, JOCALB, JOSTND, &
+         &NUMSP, IREF, ISCT, IY, DGSD, YR
     implicit none
 
     !  THIS SUBROUTINE SERVES TWO PURPOSES:
@@ -68,8 +72,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DIMENSIONS AND DATA STATEMENTS FOR INTERNAL VARIABLES.
 

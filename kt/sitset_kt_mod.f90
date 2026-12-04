@@ -19,6 +19,8 @@ contains
     use VOLEQDEF_MOD, only: VOLEQDEF
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
+    use PLOT_MOD, only: FIAJSP, NSP, IFOR, ITYPE, KODFOR, PMSDIU, SDIDEF
+    use CONTRL_MOD, only: VARACD, LFIA, LFIANVB, JOSTND, METHB, METHC, BAMAX
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES
@@ -26,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IFIASP,ERRFLAG

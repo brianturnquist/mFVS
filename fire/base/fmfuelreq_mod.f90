@@ -11,11 +11,11 @@ contains
   subroutine FMFUELREQ(ICALL,KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IFLALB, IFLALE, IDFLAL
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer, intent(in) :: ICALL
     character(len=8), intent(in) :: KEYWRD

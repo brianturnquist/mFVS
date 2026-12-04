@@ -13,6 +13,8 @@ module INTRFIN_MOD
 contains
 
   subroutine INTRFIN (IPTKNT,ISCRN,DBSKODE,LKECHO,DEBUG)
+    use PLOT_MOD, only: NSITET, SITETR
+    use CONTRL_MOD, only: IRECRD, JOSTND, LSTKNT
     implicit none
 
     !  CALLED FROM **INTREE** AND **ORG_INTREE** AT THE END OF THE TREE DATA
@@ -25,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IPTKNT,ISCRN,I,J

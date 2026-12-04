@@ -10,6 +10,10 @@ module CUTQFA_MOD
   private
   public :: CUTQFA, CYCQFA
 
+  ! CUTQFA prepares the diameter classes, and CYCQFA walks their residuals.
+  integer, save :: ICOUNT,NDCLS
+  real, save :: CLSTAR(30,2),DCLS(30),TPACLS(30,4)
+
 contains
 
   subroutine CUTQFA(VALMIN,VALMAX,ISPCUT,LZEIDE,ICFLAG, &
@@ -51,14 +55,12 @@ contains
     !                 (..,2)= TARGET BA/SDI FOR DIAMETER CLASS
 
     ! Variables
-    real    :: CLS,REMAIN,CLSTAR(30,2),CSTOCK,TPACLS(30,4),DCLS(30)
+    real    :: CLS,REMAIN,CSTOCK
     real    :: VALMIN,VALMAX,DIACW,QFAC,CBA,CSDI,SDIC,SDIC2,A,B
     real    :: TPA1,DINOM,SUMTAR,CTAR,SUM,EXCESS1,CTPA,SUMINV,CSTOCKTPA
     logical :: LQFA,LZEIDE,DEBUG1,LDELQFA
-    integer :: NDCLS,ICFLAG,ICOUNT,ISPCUT,I,J,JOSTND1,QFATAR
+    integer :: ICFLAG,ISPCUT,I,J,JOSTND1,QFATAR
     integer :: IDANUW
-
-    common /QFACOM/ICOUNT,CLSTAR,DCLS,NDCLS,TPACLS
 
     !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
 

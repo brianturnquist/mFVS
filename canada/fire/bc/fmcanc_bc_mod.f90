@@ -18,6 +18,7 @@ contains
     use METRIC_MOD, only: MTOFT, FTTOM, FT3PACRTOM3PHA, MITOKM
     use FMCOM_MOD, only: CRBURN
     use FMFCOM_MOD, only: CBD, FIRTYPE, FWIND, LARGE, SMALL, MOIS, RFINAL, TCLOAD, CFIM_INPUT
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -54,8 +55,6 @@ contains
     include 'FMPARM.f90'
 
     !     COMMON INCLUDE FILES.
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS.
 

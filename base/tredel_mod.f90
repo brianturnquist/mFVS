@@ -22,6 +22,7 @@ contains
     use SVCMP2_MOD, only: SVCMP2
     use SVCMP3_MOD, only: SVCMP3
     use TREMOV_MOD, only: TREMOV
+    use CONTRL_MOD, only: IREC1, ITRN
     implicit none
 
     !     DELETES TREE RECORDS BY MOVING TREES FROM THE BOTTOM OF THE LIST
@@ -43,7 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: INDEX(MAXTRE),IVACT,IV,IR,IVAC,IREC

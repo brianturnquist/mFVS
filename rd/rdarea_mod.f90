@@ -15,6 +15,7 @@ contains
   subroutine RDAREA
     use DBCHK_MOD, only: DBCHK
     use RDCOM_MOD, only: IRRSP, NCENTS, OOAREA, PAREA, PCENTS, SAREA
+    use CONTRL_MOD, only: LSTART, ICYC, JOSTND
     implicit none
 
     !  Purpose :
@@ -58,7 +59,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LMEM(75,75),DEBUG

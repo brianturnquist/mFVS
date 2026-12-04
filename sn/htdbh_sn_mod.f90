@@ -14,6 +14,7 @@ contains
 
   subroutine HTDBH_SN (IFOR,ISPC,D,H,MODE)
     use DBCHK_MOD, only: DBCHK
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE CONTAINS THE DEFAULT HEIGHT-DIAMETER RELATIONSHIPS
@@ -39,7 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: MODE,ISPC,IFOR,J,I

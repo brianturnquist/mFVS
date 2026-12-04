@@ -23,6 +23,8 @@ contains
     use FMFCOM_MOD, only: IDCRPT, ICRPTB, ICRPTE, ICRPAS, ICMETH, ICMETRC, CRDCAY, BIOCON, &
          &BIOLIVE, BIOREM, BIOSNAG, BIODDW, BIOFLR, BIOSHRB, BIOROOT, CARBVAL
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -42,8 +44,6 @@ contains
 
     !     COMMON INCLUDE FILES
 
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
     !      INCLUDE 'FMCLCOM.F77'
 
     !     VARIABLE DECLARATIONS

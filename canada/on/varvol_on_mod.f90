@@ -26,6 +26,8 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD, LOGDIA, LOGVOL
     use ARRAYS_MOD, only: HT2TD, IMC
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: ICYC, JOSTND, METHB, METHC, DBHMIN, TOPD
     implicit none
 
     !  THIS SUBROUTINE CALLS THE APPROPRIATE VOLUME CALCULATION ROUTINE
@@ -52,8 +54,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: VOL(15),BOLTHT(21),LOGLEN(7,21),BBFV1,UPSHT1

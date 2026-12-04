@@ -17,6 +17,7 @@ contains
     use RDCOM_MOD, only: IDITYP, IRRSP, IRTSPC, ISPS, ISTEP, ISTFLG, DBHDA, PCOLO, PROBDA, &
          &ROOTDA
     use RDADD_MOD, only: MAXRR
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  ADD INSIDE INFECTED STUMPS TO STUMP ARRAYS. ONLY ADD THE INFECTED PORTION
@@ -56,7 +57,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
 
     !.... Local variables
 

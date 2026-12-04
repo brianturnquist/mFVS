@@ -25,6 +25,7 @@ contains
     use FMCOM_MOD, only: NFMSVPX, TCWD, TCWD2, V2T
     use FMSVCM_MOD, only: NFLPTS, FMY1, FMY2, OFFSET, CATCHUP, FLAMEHT, IFMTYP, IOBJTPTMP, &
          &IS2FTMP
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -43,7 +44,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
 
     !     THE NEXT SET OF LOCAL VARIABLES ARE USED FOR CALCULATING HEIGHT AND

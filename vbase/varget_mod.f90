@@ -70,7 +70,7 @@ contains
 
       use ESCOMN_MOD, only: IFT0, OCURFT
       use VARCOM_MOD, only: HTT11, HTT12, HTT13, XMAXPT
-      include 'PLOT.f90'
+      use PLOT_MOD, only: IIFORTP
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 2,MXR = 5)
 

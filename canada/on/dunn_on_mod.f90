@@ -24,8 +24,8 @@ contains
     !     UP IN THE SITSET ROUTINE.
 
     ! Common blocks
+    use PLOT_MOD, only: ISISP, SITEAR
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     SITEAR(ISISP) = SS
 

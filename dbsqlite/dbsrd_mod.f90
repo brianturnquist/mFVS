@@ -253,6 +253,7 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IRD2, IOUTDBREF, CASEID
+    use PLOT_MOD, only: FIAJSP, JSP, PLNJSP
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE 2ND ROOT DISEASE MODEL REPORT,
@@ -275,7 +276,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !     ARGUMENT LIST
 
@@ -508,6 +508,7 @@ contains
 
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IRD3, IOUTDBREF, CASEID
+    use PLOT_MOD, only: FIAJSP, JSP, PLNJSP
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE 2ND ROOT DISEASE MODEL REPORT,
@@ -530,7 +531,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !     ARGUMENT LIST
 

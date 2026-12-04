@@ -26,6 +26,7 @@ contains
     use RDCOM_MOD, only: IBBOUT, IRRSP, ISTEP, NUMBB, FRINGE, PRANKL, RDKILL, RROBNK, WINDSP
     use RDADD_MOD, only: MINRR, MAXRR, BBKILL, FFPROB, OAKL, PROAKL
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT
+    use CONTRL_MOD, only: ICYC, ITRN
     implicit none
 
     !  Purpose :
@@ -79,7 +80,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,J

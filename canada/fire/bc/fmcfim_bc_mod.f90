@@ -20,6 +20,8 @@ contains
     use FMCOM_MOD, only: FOLMC, FMSLOP
     use FMFCOM_MOD, only: ACTCBH, ATEMP, DEPTH, FMOD, FWG, FWT, IFLOGIC, MEXT, MOIS, MPS, ULHV, &
          &CFIM_INPUT
+    use PLOT_MOD, only: AVH
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -37,8 +39,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: CFIM_DRIVER
 #if !(_WIN64)

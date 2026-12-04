@@ -27,6 +27,8 @@ contains
          &IDCPAS, IDDWRP, IDDWCV, IDWRPB, IDWRPE, IDWCVB, IDWCVE, BIOCON, BIOLIVE, BIOREM, &
          &BIOSNAG, BIODDW, BIOFLR, BIOSHRB
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -58,8 +60,6 @@ contains
     include 'FMPARM.f90'
 
     !.... COMMON INCLUDE FILES.
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.
     ! Variables

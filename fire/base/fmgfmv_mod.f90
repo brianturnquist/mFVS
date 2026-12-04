@@ -19,6 +19,7 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use FMFCOM_MOD, only: DEPTH, DPMOD, FMDEP, FMLOAD, FWG, MEXT, MOIS, MOISEX, MPS, ND, NL, &
          &SURFVL
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  PURPOSE:
@@ -41,7 +42,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

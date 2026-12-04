@@ -15,11 +15,11 @@ contains
   subroutine MULTS (KIND,IDT,XMULT)
     use VARCFG_MOD, only: CFG_MAXSP
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use CONTRL_MOD, only: ISPGRP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !     GETS THE MULTIPLIERS - NL CROOKSTON - JAN 1981 - MOSCOW.
 

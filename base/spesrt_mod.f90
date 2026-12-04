@@ -16,6 +16,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use LNKCHN_MOD, only: LNKCHN
     use SETUP_MOD, only: SETUP
+    use CONTRL_MOD, only: IREC1, ITRN, NUMSP, IBEGIN, IREF, ISCT, KOUNT
     implicit none
 
     !     REALIGNS THE SPECIES-ORDER SORT AFTER THE TREE LIST HAS
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I

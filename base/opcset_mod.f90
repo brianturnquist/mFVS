@@ -14,6 +14,7 @@ contains
 
   subroutine OPCSET (ICYC)
     use IAPSRT_MOD, only: IAPSRT
+    use OPCOM_MOD, only: IMG1, IMG2, IACT, IMGPTS, IOPCYC, IOPSRT
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: ICYC,I

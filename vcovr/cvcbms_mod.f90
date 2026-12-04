@@ -17,6 +17,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: COVOPT, TRFBMS
     use ARRAYS_MOD, only: DBH, DG, HT, ICR, ISP, ITRE
+    use PLOT_MOD, only: FINT, OLDTPA, ORMSQD, RMSQD, TPROB
+    use CONTRL_MOD, only: LFIRE, ICYC, ITRN, JOSTND, IY
     implicit none
 
     !  **CVCBMS** COMPUTES FOLIAGE BIOMASS FOR INDIVIDUAL TREES.
@@ -55,8 +57,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

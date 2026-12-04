@@ -16,12 +16,11 @@ contains
   subroutine BFVOL_LS(ISPC,D,H,D2H,BBFV,TKILL,LCONE,BARK,VMAX,ITHT,&
        &BTKFLG)
     use VOLSTD_MOD, only: IBTRAN, BFVEQL, BFVEQS, BTRAN
+    use CONTRL_MOD, only: METHB
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  ************** BOARD FOOT MERCHANTABILITY SPECIFICATIONS ********
 

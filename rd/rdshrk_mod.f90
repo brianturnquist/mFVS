@@ -20,6 +20,8 @@ contains
     use RDARRY_MOD, only: PROBIT, PROBIU
     use RDADD_MOD, only: DECFN, RSITFN, YRSITF
     use ARRAYS_MOD, only: IND1
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, JOSTND, ISCT
     implicit none
 
     !  Purpose :
@@ -61,8 +63,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variables.
 

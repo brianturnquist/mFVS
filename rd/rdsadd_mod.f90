@@ -54,7 +54,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
 
     !.... Local variables
 

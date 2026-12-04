@@ -25,6 +25,8 @@ contains
     use RDARRY_MOD, only: PROBI, PROBIT, PROBIU, ROOTL
     use RDADD_MOD, only: LONECT, PINT, FFPROB, SPPROP, SPYTK
     use ARRAYS_MOD, only: DBH, IND1, ISP
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE RATE OF SPREAD OF DISEASE CENTER
@@ -138,8 +140,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

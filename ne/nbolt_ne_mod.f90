@@ -15,6 +15,7 @@ contains
 
   subroutine NBOLT_NE(ISPC,H,D,DBHMIN,BFMIND,SINDX,TOPDOB,BFTDOB,&
        &JOSTND,DEBUG,IHT1,IHT2)
+    use PLOT_MOD, only: BA
     implicit none
 
     ! THIS ROUTINE CALCULATES THE NUMBER OF 8' BOLTS TO SPECIFIED SAWTIMBER
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

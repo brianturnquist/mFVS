@@ -15,6 +15,7 @@ contains
 
   subroutine VARMRT_EC(TOKILL,DEBUG,SUMKIL)
     use ARRAYS_MOD, only: ISP, PCT, PROB, WK2
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     ! SUBROUTINE TO DISTRIBUTE MORTALITY ACCORDING TO PERCENTILE AND
@@ -22,8 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

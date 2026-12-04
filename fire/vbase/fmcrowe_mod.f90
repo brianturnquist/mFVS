@@ -17,6 +17,8 @@ contains
     use FMSVOL_MOD, only: FMSVL2
     use HTDBH_MOD, only: HTDBH
     use DBCHK_MOD, only: DBCHK
+    use PLOT_MOD, only: IFOR
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND, DBHMIN
     implicit none
 
     !     CALLED FROM: FMCROW
@@ -135,8 +137,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  VARIABLE DECLARATIONS
 

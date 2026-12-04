@@ -11,6 +11,9 @@ module INTREE_MOD
   private
   public :: INTREE
 
+  ! Species field read by INTREE from either the tree file or the database.
+  character(len=8), save :: CSPI
+
 contains
 
   subroutine INTREE (RECORD,IRDPLV,ISDSP,SDLO,SDHI,LKECHO)
@@ -34,6 +37,9 @@ contains
     use STDSTK_MOD, only: PDBH, PHT
     use ARRAYS_MOD, only: ABIRTH, DAMSEV, DBH, DG, HT, HTG, ICR, IDTREE, IMC, ISP, ITRE, ITRUNC, &
          &KUTKOD, LBIRTH, NORMHT, PROB, ZRAND, CULL, DECAYCD, WDLDSTEM
+    use PLOT_MOD, only: FIAJSP, JSP, PLNJSP, IPTINV, JSPINDEF, NSITET, IPVEC, JSPIN, SITETR
+    use CONTRL_MOD, only: TREFMT, LFIA, MORDAT, ICYC, IDG, IREC1, IREC2, IRECRD, ISTDAT, JOSTND, &
+         &LSTKNT, NSTKNT
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -55,8 +61,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IPP,IAXE,ISPI,IUP,IHIT3,IHIT2,IHIT1,I,IK
@@ -65,13 +69,11 @@ contains
     real    :: SDHI,SDLO,THT
     logical :: DEBUG,LDELTR,LRDGO,LRDTE,LKECHO,LCONN
     integer*4 :: IDCMP1,DBSKODE
-    character(len=8) :: CSPI
     character(len=*) :: RECORD
     character(len=8) :: ANOSPC(1000)
     integer :: ICNTR1,ICNTR2
     integer :: IOSTAT,IOSTATUS,FIASPCD
     dimension IPVARS(5),IDAMCD(6)
-    common / INTREECOM / CSPI
     data IDCMP1/10000000/
 
     ! Check whether debugging is enabled

@@ -14,6 +14,7 @@ contains
 
   subroutine FINDAG_AK(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1, &
        & HTMAX2,DEBUG)
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

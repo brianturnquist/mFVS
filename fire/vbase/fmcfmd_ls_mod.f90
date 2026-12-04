@@ -22,6 +22,8 @@ contains
          &SLCHNG, SLCRIT
     use FMCOM_MOD, only: CWD, FMKOD, FMPROB, HARVYR, LDYNFM, OLDICT, PERCOV
     use ARRAYS_MOD, only: CRWDTH, DBH, ISP
+    use PLOT_MOD, only: ITYPE, ATAVH
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -43,8 +45,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

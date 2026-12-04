@@ -17,6 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use SVS_STATE_MOD, only: JSVOUT, NSVOBJ, IOBJTP, IS2F, ISNSP, FALLDIR, ODIA
     use FMCOM_MOD, only: DBHS, DENIH, DENIS, NSNAG, SPS
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -30,7 +31,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: FMTOTAL

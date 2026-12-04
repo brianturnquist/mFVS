@@ -19,6 +19,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IOUTDBREF, IREG4, CASEID
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE REGENERATION TALLY
@@ -30,8 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ColNumber,iret,NTALLY,SUMTPA1,SUMPCT1,BESTTPA1

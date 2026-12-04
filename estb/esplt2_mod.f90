@@ -17,14 +17,14 @@ contains
     use ESHAP_MOD, only: IHTYPE, IPINFO, LOAD, NPTIDS, IPHAB, IPHYS, IPPREP, IPTIDS, PASP, &
          &PSLO
     use ESHAP2_MOD, only: NEW => PROB1_INT, NON => PNN_INT, NSID => ESB1_INT, NSTK => SUMPRB_INT
+    use PLOT_MOD, only: IASPEC, IPTINV, ISLOP, NONSTK, IPVEC
+    use CONTRL_MOD, only: ICL5, ICYC, IREC1, JOSTND
     implicit none
 
     !     CALLED BY INITRE TO TRANSLATE PLOT SPECIFIC VARIABLES FOR ESTAB
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

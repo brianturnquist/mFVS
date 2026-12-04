@@ -21,6 +21,7 @@ contains
     use ESHAP_MOD, only: LAUTAL
     use FMCOM_MOD, only: CWD, FLIVE, HARVYR, TCWD
     use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, MOIS, PBRNCR, SMOKE
+    use CONTRL_MOD, only: ICYC, JOSTND, NCYC, IY
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -52,7 +53,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.
 

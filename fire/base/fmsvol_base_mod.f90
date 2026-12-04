@@ -21,6 +21,7 @@ contains
     use CFVOL_MOD, only: CFVOL
     use NATCRS_MOD, only: NATCRS, OCFVOL
     use FMCOM_MOD, only: DBHS, HTDEAD, SPS
+    use CONTRL_MOD, only: VARACD, LFIANVB, METHC, DBHMIN
     implicit none
 
     !     CALLED FROM: FMSOUT
@@ -60,7 +61,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.
 

@@ -3277,7 +3277,7 @@ prerequisite batch without introducing a module dependency cycle.
   both serializers and the SVS consumers after interface edits to their
   owners and after restoring those interfaces.
 
-- [ ] **MOD23 — Migrate stand and cycle control state.**
+- [x] **MOD23 — Migrate stand and cycle control state.**
   Depends on the supporting MOD19–MOD22 batches. Split CONTRL, PLOT, operation
   scheduling and remaining core blocks by actual declaration/storage units.
   Preserve GRINIT defaults, keyword overrides, treatment sequencing and
@@ -3287,6 +3287,32 @@ prerequisite batch without introducing a module dependency cycle.
   printed or stored changed. Acceptance: successive stands, repeated
   library entry and interrupted/resumed projections preserve control flow and
   results, with no accidental default initialization from the new modules.
+
+  Result, 4 December 2026. Moved command controls and the keyword table
+  first, followed by operation scheduling, plot state and stand controls.
+  The [MOD23 inventory](MODULE_INVENTORY.md#mod23-stand-and-cycle-control)
+  records the module owners, load-time initializers and the `WKSTR3`
+  character alias. `VARACD` still comes from SET_VARIANT_CONFIG or CHGET,
+  and all six restart serializers retain their transfer order. The sole
+  PLTCHR backing store is in PLOT_MOD to preserve the character layout
+  affected by an existing FIAVBC write before ECOREG.
+  [Bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)
+
+  Make, CMake and the five-dimension poisoned Make build matched SP17 and
+  immediate `af612a14` across all 24 variants on macOS arm64 with GNU
+  Fortran 15.2. All 29 UUID-normalized restart files matched. The two-stand
+  IE deck exercised a continued event expression and conditional thinning,
+  keyword overrides, and the next stand's defaults and screen routing.
+  Its two stop years and the IE, BC and ON near-limit decks resumed in
+  both directions between `af612a14` and each of the new Make and CMake
+  builds. The poison run still covers 364 arrays.
+
+  All 68 documented API symbols, first-call data for all 24 variants,
+  repeated R library entry and both memory-table clients passed. The
+  inventory, screen, RNG, database transaction and poison fixtures passed.
+  An incremental Make build rebuilt the operation readers and both main
+  restart serializers after an OPCOM_MOD interface edit and after its
+  restoration. The next Make build did no work.
 
 - [ ] **MOD24 — Migrate RNG and persistent helper state.**
   Depends on MOD08, MOD17–MOD18 and the relevant model batches. Cover model

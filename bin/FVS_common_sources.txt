@@ -104,7 +104,7 @@
 ../base/emcom_mod.f90
 ../base/calden_mod.f90
 ../base/coeffs_mod.f90
-../common/CONTRL.f90
+../base/contrl_mod.f90
 ../covr/cvcom_mod.f90
 ../base/cwdcom_mod.f90
 ../dbsqlite/db_stack_mod.f90
@@ -124,16 +124,16 @@
 ../canada/bc/bcplot_mod.f90
 ../base/kotcom_mod.f90
 ../vorganon/organon_mod.f90
-../common/GLBLCNTL.f90
+../base/glblcntl_mod.f90
 ../base/htcal_mod.f90
-../common/KEYCOM.f90
+../base/keycom_mod.f90
 ../base/metric_mod.f90
 ../mistoe/miscom_mod.f90
 ../base/multcm_mod.f90
-../common/OPCOM.f90
+../base/opcom_mod.f90
 ../base/outcom_mod.f90
 ../base/pden_mod.f90
-../common/PLOT.f90
+../base/plot_mod.f90
 ../common/RANCOM.f90
 ../base/sncom_mod.f90
 ../base/sstgmc_mod.f90
@@ -299,7 +299,6 @@
 ../base/keydmp_mod.f90
 ../base/keyopn_mod.f90
 ../base/keyrdr_mod.f90
-../base/keywds.f90
 ../base/ksstag_mod.f90
 ../base/lb1mem_mod.f90
 ../base/lbaglr_mod.f90

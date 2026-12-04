@@ -17,6 +17,9 @@ contains
     use MCNVRT_MOD, only: MCNVRT
     use OPADD_MOD, only: OPADD, OPINCR
     use METRIC_MOD, only: N_METRIC_PRMS
+    use OPCOM_MOD, only: WKSTR1
+    use PLOT_MOD, only: NPLT
+    use CONTRL_MOD, only: ICYC, NCYC, IY
     implicit none
 
     !     READS A FILE OF "MORE ACTIVITIES" AND SCHEDULES THEM FOR
@@ -31,9 +34,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: MXADDP,IPASS,NADD,I,NPRMS,IACTK,IDT,KODE,JEXOPT,NFAIL

@@ -15,6 +15,7 @@ contains
   subroutine OPMERG (NMYA,MYACTS,NTODO)
     use OPSORT_MOD, only: OPSORT
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MXPTDO, IMG1, IMG2, IACT, IDATE, IOPCYC, IPTODO, ISEQ
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     !     SET THE NUMBER OF ACTIVITIES TO DO EQUAL TO ZERO.
 

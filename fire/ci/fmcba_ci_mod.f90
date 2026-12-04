@@ -27,6 +27,7 @@ contains
          &PERCOV, PRDUFF, SETDECAY, TODUFF
     use CICOM_MOD, only: ICINDX
     use ARRAYS_MOD, only: CRWDTH, DBH, ISP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -57,8 +58,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  Variable declarations.
 

@@ -32,6 +32,10 @@ contains
     use ORGANON_MOD, only: INDS, ACALIB
     use ARRAYS_MOD, only: ABIRTH, DAMSEV, DBH, DG, HT, HTG, ICR, IDTREE, IMC, ISP, ISPECL, ITRE, &
          &ITRUNC, KUTKOD, NORMHT, PROB, ZRAND
+    use PLOT_MOD, only: FIAJSP, JSP, PLNJSP, IAGE, IMODTY, IPTINV, JSPINDEF, NSITET, IPVEC, &
+         &JSPIN, SDIDEF, SITEAR, SITETR
+    use CONTRL_MOD, only: VARACD, LFIA, MORDAT, ICYC, IDG, IREC1, IREC2, IRECRD, JOSTND, LSTKNT, &
+         &NSTKNT
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -48,8 +52,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=20) :: TITLE

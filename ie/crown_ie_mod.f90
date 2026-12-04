@@ -29,6 +29,9 @@ contains
     use PDEN_MOD, only: PCCF
     use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT, OLDPCT, &
          &PCT
+    use PLOT_MOD, only: ITYPE, AVH, BA, FINT, OLDBA, ORMSQD, RELDEN, RELDM1, RMAI, SDIAC, TPROB, &
+         &SDIDEF, SITEAR
+    use CONTRL_MOD, only: LSTART, ICYC, IREC2, ITRN, JOSTND, ISCT, ISPGRP, DGSD
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -60,8 +63,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DECLARATIONS AND DIMENSIONS FOR INTERNAL VARIABLES:
 

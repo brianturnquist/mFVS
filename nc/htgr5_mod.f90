@@ -13,6 +13,7 @@ module HTGR5_MOD
 contains
 
   subroutine HTGR5(ISP,SSITE,BAA,YHTG,RELHT,CR,H,DEBUG)
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     ! SUBROUTINE TO CALCULATE 5-YEAR HEIGHT GROWTH
@@ -21,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

@@ -22,6 +22,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, ROOTL, RRKILL
     use RDADD_MOD, only: MINRR, MAXRR, BBKILL, DPROB, OAKL
     use ARRAYS_MOD, only: DBH, ISP, PROB, WK2
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !  Purpose :
@@ -61,7 +62,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Local variable declarations
 

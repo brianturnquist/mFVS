@@ -13,6 +13,7 @@ module FMBRKT_MOD
 contains
 
   function FMBRKT(DBH,ISP)
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     COMPUTES THE BARK THICKNESS FOR USE IN THE FIRE-CAUSED MORTALITY
@@ -30,7 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: ISP,IEQ

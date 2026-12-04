@@ -26,6 +26,8 @@ contains
          &CWDDIA
     use METRIC_MOD, only: INTOM, ACRTOHA
     use ARRAYS_MOD, only: DBH, IDTREE, ITRE, PROB
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, IREC2, ITRN, JOSTND, IY, FINTM
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -41,8 +43,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     PPP     - SUM OF PROB PER PLOT
     !     IPLCNT  - SUM OF OBJECT TREES PER PLOT

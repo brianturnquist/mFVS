@@ -34,6 +34,8 @@ contains
          &ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND, &
          &MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, &
          &MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
+    use PLOT_MOD, only: MGMID, NPLT, NSP
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, ISPGRP, IY
     implicit none
 
     !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.
@@ -42,8 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

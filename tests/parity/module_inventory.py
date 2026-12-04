@@ -534,8 +534,14 @@ def build_index() -> dict:
                     kind = "integer" if name[0] in "IJKLMN" else "real"
                     block["declarations"][name] = f"implicit default {kind} :: {name}"
     module_state = []
-    for module in (u for u in units if u["kind"] == "module" and u["persistent_locals"]):
+    for module in (u for u in units if u["kind"] == "module"):
         members, users = set(module["persistent_locals"]), []
+        # A module can expose members of its own COMMON through USE, as
+        # PLOT_MOD does for the retained PLTCHR character layout.
+        blocks = [block for block in layouts if block["scope"] == module["id"]]
+        members.update(name for block in blocks for name in block["members"])
+        if not members:
+            continue
         for unit in units:
             hosts = [by_id[uid] for uid in unit["host_scopes"]]
             imports = [use for host in hosts for use in host["uses"]
@@ -553,6 +559,9 @@ def build_index() -> dict:
                         original = original.strip() or local.strip()
                         if original in members:
                             visible[local.strip()] = original
+            for block in blocks:
+                if unit["id"] not in block["consumers"] and set(block["members"]).intersection(visible.values()):
+                    block["consumers"].append(unit["id"])
             users.append({"unit": unit["id"], **{key: sorted({visible[word] for word in values if word in visible})
                                                  for key, values in unit["_access"].items()}})
         module_state.append({"module": module["name"], "source": module["source"],
@@ -1005,12 +1014,21 @@ def main() -> None:
                                       for u in index["units"] for call in u["calls"] if call["name"] == name]}, indent=1))
     elif args.common:
         name = args.common.upper()
-        members = {m for b in index["common_layouts"] if b["name"] == name for m in b["members"]}
-        print(json.dumps({"layouts": [b for b in index["common_layouts"] if b["name"] == name],
+        blocks = [b for b in index["common_layouts"] if b["name"] == name]
+        members = {m for block in blocks for m in block["members"]}
+        module_owners = {(u["source"], u["name"]) for u in index["units"] if u["kind"] == "module"
+                         and any(block["scope"] == u["id"] for block in blocks)}
+        print(json.dumps({"layouts": blocks,
                           "access": [{"id": u["id"], "variants": u["variants"], "equivalence": u["equivalence"],
                                       **{k: sorted(set(u[k]) & members) for k in
                                          ("common_references", "common_assignments", "possible_call_mutations", "possible_io_mutations")}}
-                                     for u in index["units"] if name in u["common"]]}, indent=1))
+                                     for u in index["units"] if name in u["common"]],
+                          "module_access": [{"unit": user["unit"],
+                                             **{key: sorted(set(values) & members) for key, values in user.items() if key != "unit"}}
+                                            for state in index["module_state"]
+                                            if (state["source"], state["module"]) in module_owners
+                                            for user in state["users"]
+                                            if any(user["unit"] in block["consumers"] for block in blocks)]}, indent=1))
     else:
         print(json.dumps({"selected_paths": len(index["files"]), "units": len(index["units"]),
                           "families": dict(sorted(Counter(u["family"] for u in index["units"]).items())),

@@ -13,6 +13,7 @@ module OPCYCL_MOD
 contains
 
   subroutine OPCYCL (NCYC,IY)
+    use OPCOM_MOD, only: IMGL, IDATE, IMGPTS, IOPSRT
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -27,7 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IY(MAXCY1),NCYC,MXACT,I,J,ILDT,IY2

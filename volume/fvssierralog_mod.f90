@@ -16,12 +16,12 @@ contains
     use BEHPRM_MOD, only: BEHPRM
     use BEHRE_MOD, only: BEHRE
     use COEFFS_MOD, only: AHAT, BHAT
+    use CONTRL_MOD, only: DBHMIN, STMP, TOPD
     implicit none
     !  This routine
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: VN,VM,VMAX,D,H,BARK,ALVN,STUMP

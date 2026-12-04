@@ -15,14 +15,14 @@ contains
   subroutine EXTREE
     use OUTCOM_MOD, only: IONSP, IOICR, DBHIO, DGIO, HTIO, PCTIO, PRBIO
     use ARRAYS_MOD, only: DBH, DG, HT, ICR, IMC, ISP, PCT, PROB
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: ITRN, INS, TRM
     implicit none
 
     !     ASSIGNS THE EXAMPLE TREES TO THE OUTPUT ARRAYS.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,INS1,IMCI,ISP1

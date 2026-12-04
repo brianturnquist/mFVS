@@ -14,13 +14,13 @@ contains
 
   subroutine RCDSET (IC,LRETRN)
     use CMDLINE_MOD, only: fvsSetRtnCode
+    use CONTRL_MOD, only: ICCODE
     implicit none
 
     !     SETS THE RETURN CODE FOR THE PROGNOSIS MODEL.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IC

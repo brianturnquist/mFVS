@@ -14,6 +14,8 @@ contains
 
   subroutine RESAGE
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use PLOT_MOD, only: IAGE
+    use CONTRL_MOD, only: ICYC, IY
     implicit none
 
     !     RESAGE RESETS THE AGE OF THE STAND TO THE VALUE SPECIFIED
@@ -22,8 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: MYACT2(1)

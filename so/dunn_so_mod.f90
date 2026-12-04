@@ -15,6 +15,7 @@ contains
 
   subroutine DUNN_SO (SS)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: SITEAR
     implicit none
 
     ! THIS SUBROUTINE PROCESSES THE DUNNING CODE INFORMATION THAT WAS
@@ -28,8 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  SPECIES ORDER:
     !  1=WP,  2=SP,  3=DF,  4=WF,  5=MH,  6=IC,  7=LP,  8=ES,  9=SH,  10=PP,

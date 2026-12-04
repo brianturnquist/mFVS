@@ -17,12 +17,12 @@ contains
   subroutine CWCALC_VIE(ISPC,P,D,H,CR,IICR,CW,IWHO,JSTND2)
     use R5CRWD_MOD, only: R5CRWD
     use DBCHK_MOD, only: DBCHK
+    use PLOT_MOD, only: IFOR, KODFOR, BA, ELEV, TLAT, TLONG
+    use CONTRL_MOD, only: VARACD, ICYC
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  THIS ROUTINE CONTAINS A LIBRARY OF CROWN WIDTH EQUATIONS AVAILABLE
     !  FOR USE IN THE WESTERN UNITED STATES.

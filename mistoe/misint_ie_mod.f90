@@ -54,6 +54,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DBCHK_MOD, only: DBCHK
     use MISCOM_MOD, only: CSPARR, MISFIT, DGPDMR, HGPDMR, PMCSP
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !.... Parameter statements.
@@ -65,7 +66,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

@@ -21,6 +21,8 @@ contains
     use METRIC_MOD, only: ACRTOHA, M2PHATOFT2PACR, FT2PACRTOM2PHA
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
     use BCPLOT_MOD, only: BEC
+    use PLOT_MOD, only: FIAJSP, NSP, KODFOR, PMSDIU, SDIDEF
+    use CONTRL_MOD, only: VARACD, LFIA, JOSTND, METHB, METHC, BAMAX
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IFIASP,ERRFLAG

@@ -16,6 +16,8 @@ contains
     use VARCFG_MOD, only: CFG_VARIANTCD
     use FMCOM_MOD, only: FMPROB
     use ARRAYS_MOD, only: DBH, ISP
+    use PLOT_MOD, only: IFORTP, ISTCL, ATAVH
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -30,8 +32,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90' ! since using FIA algorithm info
 
     !     LOCAL VARIABLE DECLARATIONS
 

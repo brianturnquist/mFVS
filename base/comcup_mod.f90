@@ -27,6 +27,7 @@ contains
     use DENSE_MOD, only: DENSE
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     use ARRAYS_MOD, only: ABIRTH, DBH, HT, IMC, IND, IND2, ISP, PROB, WK2, WK3
+    use CONTRL_MOD, only: NOTRIP, ICYC, IFST, IREC1, ITRN, JOSTND, IY
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE COMPRESSION ROUTINE TO
@@ -39,7 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LDEBU,LCMPRS

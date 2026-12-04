@@ -10,6 +10,9 @@ module KEYRDR_MOD
   private
   public :: KEYRDR, KEYFN
 
+  ! KEYFN records the filename for the next keyword heading.
+  character(len=110), save :: CKEYFN
+
 contains
 
   subroutine KEYRDR (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK, &
@@ -48,8 +51,6 @@ contains
     ! Variables
     integer :: KODE,IRECNT,IOUT,INUNIT,I,NF,IP,J,K
     real    :: ARRAY(12)
-    character(len=110) :: CKEYFN
-    common /CKEYFN/ CKEYFN
     character(len=130) :: RECORD
     character(len=10) :: KARD
     character(len=8) :: KEYWRD

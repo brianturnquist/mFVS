@@ -25,6 +25,8 @@ contains
     use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, IFMFLE, IFMMRB, IFMMRE, IDBRN, IDFUL, &
          &IDMRT, IFLPAS, IMRPAS, IFMBRB, IFMBRE, IFMFLB, LOWDBH, SMOKE
     use ARRAYS_MOD, only: CFV, DBH, ISP
+    use PLOT_MOD, only: MGMID, NPLT, JSP
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -62,8 +64,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... VARIABLE DECLARATIONS.
     !        note: if change MAXCL,must also change the formats 335,345!

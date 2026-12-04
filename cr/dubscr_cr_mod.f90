@@ -16,6 +16,7 @@ contains
   subroutine DUBSCR_CR(ISPC,D,H,CR,TPCT,TPCCF)
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
+    use PLOT_MOD, only: IMODTY, AVH, BA, RMAI
     implicit none
 
     !  THIS SUBROUTINE CALCULATES CROWN RATIOS FOR TREES INSERTED BY
@@ -27,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: BCR0(11),BCR1(11),BCR2(11),BCR3(11),CRSD(11),BCR5(11),BCR6(11),BCR8(11),BCR9(11),BCR10(11)

@@ -13,6 +13,7 @@ module TRNASP_MOD
 contains
 
   subroutine TRNASP
+    use PLOT_MOD, only: ASPECT
     implicit none
 
     !  TRNASP DECODES THE INPUT AZIMUTH VALUE GIVEN IN DEGREES AND CONVERTS
@@ -21,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !   CONVERT ASPECT TO RADIANS.
 

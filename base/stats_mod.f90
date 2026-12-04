@@ -23,6 +23,8 @@ contains
     use ARRAYS_MOD, only: BFV, CFV, DBH, ISP, ITRE, PROB, ABVGRD_BIO, ABVGRD_CARB, &
          &SUMT => STATS_SUMT, SUMBA => STATS_SUMBA, SUMCF => STATS_SUMCF, SUMBF => STATS_SUMBF, &
          &TOTTR => STATS_TOTTR, TOTBA => STATS_TOTBA, TOTCF => STATS_TOTCF, TOTBF => STATS_TOTBF
+    use PLOT_MOD, only: JSP, NSP, IPTINV, GROSPC, PI
+    use CONTRL_MOD, only: ITRN, JOSTND, IY
     implicit none
 
     !  THIS ROUTINE COMPUTES STATISTICS THAT DESCRIBE THE INPUT
@@ -42,8 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: NSTAT

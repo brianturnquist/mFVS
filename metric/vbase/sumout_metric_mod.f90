@@ -23,6 +23,7 @@ contains
     use DBSSUMRY_MOD, only: DBSSUMRY
     use SUMTAB_MOD, only: IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, BCYMAI, QDBHAT, QSDBT
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     WRITES SUMMARY OUTPUT.
@@ -70,7 +71,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LCONN,LDSK,LPRT

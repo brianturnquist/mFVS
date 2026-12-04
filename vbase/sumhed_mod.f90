@@ -19,6 +19,8 @@ contains
     use ISTFNB_MOD, only: ISTFNB
     use SCREEN_MOD, only: JOSCRN, LSCRN
     use OUTCOM_MOD, only: ITITLE
+    use PLOT_MOD, only: MGMID, NPLT, IMODTY
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  THIS SUBROUTINE WRITES A HEADER FOR THE SUMMARY OUTPUT ON THE
@@ -26,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=7) :: FMT

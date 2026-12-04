@@ -15,6 +15,8 @@ contains
   subroutine CVSCON
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: IDIST, INF, IOV, IPHYS, ITUN, IUN, CCON, HCON, PCON, TCON
+    use PLOT_MOD, only: ASPECT, ELEV, SLOPE
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  CONTAINS COEFFICIENT VALUES FOR COMPUTING TOTAL SHRUB COVER,
@@ -33,8 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

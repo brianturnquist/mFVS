@@ -23,6 +23,8 @@ contains
     use WORKCM_MOD, only: WORK1
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HT2TD, HTG, ICR, IDTREE, &
          &IMC, IND1, ISP, ISPECL, ITRE, ITRUNC, LBIRTH, NORMHT, PCT, PROB, WK1, WK2, MCFV, SCFV
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP, IFINT, IPVEC, FINT, GROSPC
+    use CONTRL_MOD, only: VARACD, ICYC, IREC2, ITRN, ISCT, IY, FINTM
     implicit none
 
     !     PURPOSE: TO OUTPUT THE TREELIST DATA TO THE DATABASE
@@ -35,8 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=8) :: TID

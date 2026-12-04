@@ -16,6 +16,7 @@ contains
 
   subroutine DUNN_WS (SS)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: SITEAR
     implicit none
 
     ! THIS SUBROUTINE PROCESSES THE DUNNING CODE INFORMATION THAT WAS
@@ -29,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IST,ISPC,I

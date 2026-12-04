@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: CRAREA, TRECW
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, PROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !  COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.
@@ -42,8 +43,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

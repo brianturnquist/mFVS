@@ -15,6 +15,8 @@ contains
 
   subroutine CCFCAL_IE(ISPC,D,H,JCR,P,LTHIN,CCFT,CRWDTH,MODE)
     use R6CRWD_MOD, only: R6CRWD
+    use PLOT_MOD, only: IFOR, BA, OLDBA
+    use CONTRL_MOD, only: LFIRE
     implicit none
 
     !  THIS ROUTINE COMPUTES CROWN WIDTH AND CCF FOR INDIVIDUAL TREES.
@@ -27,8 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  ARGUMENT DEFINITIONS:
     !    ISPC = NUMERIC SPECIES CODE

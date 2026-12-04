@@ -19,6 +19,8 @@ contains
     use OPEVAL_MOD, only: OPEVAL
     use MCNVRT_MOD, only: MCNVRT
     use METRIC_MOD, only: N_METRIC_PRMS
+    use OPCOM_MOD, only: MAXACT, MXCACT, CACT, IEPT, IMGL, IMPL, ISEQDN, ITOPRM, KTODO, IACT, &
+         &IDATE, IOPSRT, IPTODO, ISEQ, PARMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -35,7 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     real    :: PRMS(*)

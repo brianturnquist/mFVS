@@ -21,7 +21,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     !      Public Function CWHRSizeDensity(rst As DAO.Recordset) As String
     !'  rst is a DAO recordset, field names must be trees, Dbh, Ht, CrA

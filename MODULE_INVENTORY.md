@@ -122,8 +122,8 @@ names before ENTRY names; that is not a claim that each is a documented API.
 `CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
 setup, restart and stop-point operations and imports the checked file and
 serializer routines. The restart-code and stop-point ENTRY groups retain
-their external Fortran adapters in `cmdline.f90`. The GLBLCNTL block data
-stays in the same file.
+their external Fortran adapters in `cmdline.f90`. Since MOD23, `GLBLCNTL_MOD`
+holds their shared state and the load-time `fvsRtnCode` value.
 
 `APISUBS_MOD` contains the implementations shared by the Fortran and C
 attribute and file adapters. The external adapters preserve their dummy
@@ -148,7 +148,7 @@ each block batch must resolve member-level resets before moving declarations.
 | Proposed owner | Complete COMMON membership |
 |---|---|
 | MOD22 tree/work (migrated) | ARRAYS, WORKCM |
-| MOD23 stand/cycle/input | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
+| MOD23 stand/cycle/input (migrated, PLTCHR storage retained) | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
 | MOD19 reports (migrated) | OUTCOM, OUTCHR, SUMTAB, FVSSTDCM, GENRCM |
 | MOD18 screen (migrated) | SCREEN |
 | MOD19 visualization (migrated) | SVDATA, SVDEAD, SVRCOM |
@@ -191,18 +191,19 @@ CLKCOEF_MOD and MRULES_MOD supply types, rather than mutable instances.
 Existing mFVS modules can still use COMMON within their procedures, so an
 empty module-global list does not establish a stateless procedure.
 
-Initialization owners include the selected BLKDAT/CUBRDS/FMCBLK/RDBLK1 units,
-KEYWDS, ESBLKD and SETGLBLCNTL, and the module DATA that replaced SVBLKD,
-DBSBLKD (MOD19) and DMBLKD (MOD20). Preserve their linkage
-and startup timing. GRINIT, keyword processing and extension initialization
-own stand setup; cycle drivers and extension routines own later updates.
+Initialization owners include the selected BLKDAT/CUBRDS/FMCBLK/RDBLK1 and
+ESBLKD routines reached from `fvsBlockDataInit`. Module DATA replaced
+SVBLKD and DBSBLKD (MOD19), DMBLKD (MOD20), and KEYWDS and SETGLBLCNTL
+(MOD23). Preserve their linkage and startup timing. GRINIT, keyword
+processing and extension initialization own stand setup. Cycle drivers and
+extension routines own later updates.
 RANSED/RANNGET/RANNPUT and the establishment/SVS/root-disease equivalents
 preserve separate seed/reset contracts. Do not replace an initialization
 owner with a DATA/default initializer merely because both produce zero in
 one test.
 
 Database/file state requires both Fortran and foreign owners. DB_STATE_MOD
-and DB_STACK_MOD (formerly DBSCOM/DBSTK, MOD19), CONTRL and GLBLCNTL carry
+and DB_STACK_MOD (formerly DBSCOM/DBSTK, MOD19), CONTRL_MOD and GLBLCNTL_MOD carry
 handles, units, case/stand controls and filenames;
 `dbsqlite/fvsqlite3.c` owns the process connection/statement arrays dbset and
 stmtset. DBSTABLES getters share that statement slot with writers. Preserve
@@ -585,6 +586,23 @@ each backing array once. LBIRTH is logical and retains its previous
 exclusion. MOD22 removed the two COMMON data symbols. The executable
 and documented shared-library entry points use the new owners.
 
+#### MOD23 stand and cycle control
+
+| Owner | State and initialization |
+|---|---|
+| `CONTRL_MOD` | CONTRL and CONCHR. GRINIT, INITRE and the keyword readers retain their default and override sites. SET_VARIANT_CONFIG sets `VARACD`, and CHGET restores it from a restart. CHPUT and the reports still use that field. |
+| `PLOT_MOD` | PLOT and the sole PLTCHR backing store. Plot attributes and species tables retain their existing writers and active extents. |
+| `OPCOM_MOD` | OPCOM and OPCHR. OPINIT still resets the schedule. EVTACT and OPNEWC import the first 80 characters of `WKSTR3` as `RECORD` through a shared EQUIVALENCE view. |
+| `GLBLCNTL_MOD` | GLBLCNTL and GLBLCNTLC. The old SETGLBLCNTL value `fvsRtnCode = -1` is present at load time. The command and restart routines retain their other assignments. |
+| `KEYCOM_MOD` | KEYCOM. The eight old KEYWDS DATA ranges populate `TABLE` at load time. The variant initializers retain their keyword overrides. |
+| `KEYRDR_MOD`, `INTREE_MOD`, `CUTQFA_MOD` | Private saved storage replaces CKEYFN, INTREECOM and QFACOM. KEYFN supplies the next keyword heading, INTREE uses the saved species field, and CUTQFA and CYCQFA share the diameter class workspace. |
+
+GETSTD, PUTSTD, CHGET, CHPUT, VARGET and VARPUT retain their transfer
+order, extents and types. The legacy PLTCHR layout keeps `DBCN` immediately
+before `ECOREG` while the FIAVBC validator still has an out-of-bounds write
+for digit-free input. All users reach it through `PLOT_MOD`.
+[FIAVBC bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)
+
 ## Variant configuration and name collisions (SP01, SP02)
 
 Added 19 November 2026 at `f17ff270`. Both reports come from the same index:
@@ -616,8 +634,9 @@ statements, and the three `FMBIOGRP` DATA statements they include, written as
 assignments of the same values. At SP14 each variant's `blkdat_XX.f90`
 defines `BLKINIT_XX`. The common `fvsBlockDataInit` entry selects that root
 when called by the load-time constructor in `base/blkinit.c`, at the point
-when BLOCK DATA values used to take effect. Five single-copy BLOCK DATA units remain:
-KEYWDS, DBSBLKD, SVBLKD, SETGLBLCNTL and BC's DMBLKD.
+when BLOCK DATA values used to take effect. Five single-copy BLOCK DATA units
+remained at SP14. MOD19, MOD20 and MOD23 moved KEYWDS, DBSBLKD, SVBLKD,
+SETGLBLCNTL and BC's DMBLKD into their state modules.
 
 Every statement that names one of these inputs, or the runtime `VARACD`,
 has one kind and a use. The table gives the SP01 counts (4,729 statements

@@ -21,6 +21,7 @@ contains
     use RDARRY_MOD, only: PROBI, PROBIT, RRKILL
     use RDCRY_MOD, only: PROBIN
     use RDADD_MOD, only: MINRR, MAXRR
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !  SETS UP INITIAL CONDITIONS FOR THE OTHER AGENTS AND ROOT DISEASE
@@ -50,7 +51,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

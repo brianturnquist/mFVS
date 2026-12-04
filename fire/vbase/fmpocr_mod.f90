@@ -18,6 +18,8 @@ contains
     use FMCOM_MOD, only: CANMHT, CBHCUT, CROWNW, FMICR, FMPROB, ICANSP
     use FMFCOM_MOD, only: ACTCBH, CBD, ICFPB, LSW, TCLOAD
     use ARRAYS_MOD, only: DBH, HT, ISP
+    use PLOT_MOD, only: NPLT, KODFOR
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -44,8 +46,6 @@ contains
 
     !     COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     VARIABLE DECLARATIONS.
 

@@ -202,6 +202,8 @@ contains
     use MISCOM_MOD, only: DMFLAG, FSTMIS, FSTTBL, LSORT4, PRTMIS, PRTTBL, MISTBL, CSPARR, &
          &IMOUT1, IMOUT2, IMOUT3, IMOUT4, IDMSOUT, IMIST, ISVSP4, MISFIT, DMRMIN, DMMTPA
     use ARRAYS_MOD, only: CFV, DBH, IND1, ISP, PROB
+    use PLOT_MOD, only: MGMID, NPLT, IAGE, BA
+    use CONTRL_MOD, only: LSTART, ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !     Parameter statements.
@@ -213,8 +215,6 @@ contains
 
     !     Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     Variable declarations.
 

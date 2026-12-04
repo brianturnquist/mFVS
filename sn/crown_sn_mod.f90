@@ -20,6 +20,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND, IND1, ISP, ITRUNC, NORMHT
+    use PLOT_MOD, only: FINT, ORMSQD, RELDEN, SDIAC, TPROB, SDIDEF
+    use CONTRL_MOD, only: LSTART, ICYC, IREC2, ITRN, JOSTND, ISCT, ISPGRP
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -52,8 +54,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

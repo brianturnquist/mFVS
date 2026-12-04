@@ -35,6 +35,8 @@ contains
          &WK2, WK3, WK4, WK5, WK6, ZRAND, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, &
          &MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, &
          &FOLI_CARB, OBSERV => WK6_OBSERV
+    use PLOT_MOD, only: PI
+    use CONTRL_MOD, only: ICYC, IREC1, ITRN, JOSTND, IY
     implicit none
 
     !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS
@@ -88,8 +90,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IDF44,IDF33,IDF22,IDF11,IDMR,II,ICL,IREC

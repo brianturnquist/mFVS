@@ -18,6 +18,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IOUTDBREF, IREG1, CASEID
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP
     implicit none
 
     !----------C
@@ -27,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ColNumber,I,iret,TOT,IYEAR,TPASUM1,IYEAR1

@@ -16,6 +16,8 @@ contains
 
   subroutine CUTSTK_ON
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
+    use PLOT_MOD, only: NONSTK, PI, RMSQD
+    use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
     !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
@@ -23,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: LINCL

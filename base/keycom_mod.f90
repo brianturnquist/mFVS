@@ -1,18 +1,22 @@
-!==================================!
-!   Initialize the keyword table   !
-!==================================!
-! BASE $Id$
-block data KEYWDS
+!======================!
+!   base : keycom_mod
+!======================!
+! Keyword table shared by the readers and the variant initializers.
+module KEYCOM_MOD
   implicit none
+  private
 
-  !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
-
-  !     DATA STATEMENT FOR TABLE OF KEYWORDS
-
-  ! Common blocks
-  include 'KEYCOM.f90'
+  public :: TABLE, ISIZE
 
   ! Variables
+  integer, parameter :: ISIZE = 150
+  character(len=8) :: TABLE(ISIZE)
+
+  !  VARIABLE DEFINITIONS:
+
+  !  TABLE -- ARRAY HOLDING VALID KEYWORD NAMES.
+
+  ! Load-time keyword assignments formerly provided by KEYWDS.
   integer :: I
 
   data (TABLE(I),I = 1,20) / &
@@ -53,4 +57,4 @@ block data KEYWDS
        & 'THINRDSL','MORTMSB','SETSITE','CLIMATE','SDICALC', &
        & 'THINQFA','PTGROUP ','ORGANON','SPLEAVE','CCADJ', &
        & 'PRMFROST','FIAVBC','        ','        ','        '/
-end block data KEYWDS
+end module KEYCOM_MOD

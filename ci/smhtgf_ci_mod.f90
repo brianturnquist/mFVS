@@ -17,6 +17,7 @@ contains
     use RANN_MOD, only: RANN
     use FINDAG_MOD, only: FINDAG
     use ARRAYS_MOD, only: ABIRTH, DBH, HT, ZRAND
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     ! THIS SUBROUTINE COMPUTES THE HEIGHT GROWTH FOR SMALL TREES (HTGRTH)
@@ -26,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG,LESTB

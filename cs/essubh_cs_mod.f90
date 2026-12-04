@@ -17,11 +17,11 @@ contains
     use HTCALC_MOD, only: HTCALC
     use DBCHK_MOD, only: DBCHK
     use ESCOMN_MOD, only: TIME
+    use CONTRL_MOD, only: ICYC
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: MAPCS(96)

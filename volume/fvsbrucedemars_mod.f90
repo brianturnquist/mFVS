@@ -19,6 +19,7 @@ contains
     use BEHPRM_MOD, only: BEHPRM
     use BEHRE_MOD, only: BEHRE
     use COEFFS_MOD, only: AHAT, BHAT
+    use CONTRL_MOD, only: DBHMIN, STMP, TOPD
     implicit none
     !  This routine calculates volumes for the AK variant using
     !  the Bruce and Demars method METHC = 8
@@ -29,7 +30,6 @@ contains
 
     !      INCLUDE 'ARRAYS.F77'
 
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: VMAX,BARK,H,D,VM,VN,BBF,VVN,VOLT

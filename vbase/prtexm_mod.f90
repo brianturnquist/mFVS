@@ -16,6 +16,7 @@ contains
     use CMDLINE_MOD, only: fvsGetRtnCode
     use ERRGRO_MOD, only: ERRGRO
     use GHEADS_MOD, only: GHEADS
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     READS THE DATA THAT COMPRISES THE EXAMPLE TREE AND STAND
@@ -38,7 +39,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(len=4) :: MGTID

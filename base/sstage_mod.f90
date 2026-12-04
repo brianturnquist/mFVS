@@ -25,6 +25,8 @@ contains
     use SSTGMC_MOD, only: LCALC, LPRNT, IRREF, ISTRCL, CCMIN, DBHDOM, GAPPCT, PCTSMX, SAWDBH, &
          &SSDBH, TPAMIN, OSTRST
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, PROB, WK6
+    use PLOT_MOD, only: MGMID, NPLT, JSP, ISMALL, ATSDIX, BTSDIX, SDIAC, SDIBC, TPROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY, CCCOEF, CCCOEF2
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE STAND STRUCTURAL STAGE CLASSES, AS
@@ -40,8 +42,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IOUT,ICD,MSP1,MSP2,IS3OK,IS2OK,I2,IS1OK,IS3I2,IS3I1
@@ -955,6 +955,7 @@ contains
 
   subroutine UPDATECCCOEF(INICYCLE,INBA)
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use CONTRL_MOD, only: CCCOEF, CCCOEF2
     implicit none
 
     !     THIS IS A PRIVATE HELPER ROUTINE CALLED BY SSTAGE
@@ -964,7 +965,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !     ACTIVITY 444 = CCADJ KEYWORD
 

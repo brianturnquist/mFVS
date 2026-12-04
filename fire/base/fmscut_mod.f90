@@ -23,6 +23,7 @@ contains
     use FMFCOM_MOD, only: ICMETH, CDBRK, BIOREM, BIOROOT, FATE
     use FMPROP_MOD, only: BIOGRP
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP, WK3
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -42,8 +43,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  Local Variable Definitions:
 

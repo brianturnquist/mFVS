@@ -13,6 +13,7 @@ module HTDBH_EC_MOD
 contains
 
   subroutine HTDBH_EC (IFORXX,ISPC,D,H,MODE)
+    use PLOT_MOD, only: IFOR, IGL
     implicit none
 
     !  THIS SUBROUTINE CONTAINS THE DEFAULT HEIGHT-DIAMETER RELATIONSHIPS
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  DEFINITION OF VARIABLES:
     !         D = DIAMETER AT BREAST HEIGHT

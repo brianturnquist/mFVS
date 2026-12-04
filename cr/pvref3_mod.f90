@@ -31,11 +31,11 @@ contains
     !                      FROM FSVEG DATA BASE
     !     HABPVR         - FVS HABITAT/ECOCLASS CODE CORRESPONDING TO
     !                      PV CODE/REFERENCE CODE COMBINATION
+    use PLOT_MOD, only: CPVREF, KODTYP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  DECLARATIONS
     ! Variables

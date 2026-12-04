@@ -58,12 +58,6 @@ subroutine fvsSetCmdLine(theCmdLine,lenCL,IRTNCD)
   call fvsSetCmdLine_CHECKED(theCmdLine,lenCL,IRTNCD)
 end subroutine fvsSetCmdLine
 
-block data setglblcntl
-  ! Common blocks
-  include "GLBLCNTL.f90"
-  data fvsRtnCode/-1/
-end block data setglblcntl
-
 subroutine fvsGetStoppointCodes (spptcd,spptyr)
   use CMDLINE_MOD, only: fvsGetStoppointCodes_CHECKED => fvsGetStoppointCodes
   implicit none

@@ -19,12 +19,11 @@ contains
     use RXDIBS_MOD, only: RXDIBS
     use SCALEF_MOD, only: SCALEF
     use VOLSTD_MOD, only: IBTRAN, BFMIND, BFSTMP, BFTOPD, BFVEQL, BFVEQS, BTRAN
+    use CONTRL_MOD, only: JOSTND, METHB, FRMCLS
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  ************** BOARD FOOT MERCHANTABILITY SPECIFICATIONS ********
 

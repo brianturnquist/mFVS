@@ -17,6 +17,8 @@ contains
     use GRDTIM_MOD, only: GRDTIM
     use REVISE_MOD, only: REVISE
     use FVSVERSION
+    use PLOT_MOD, only: IMODTY
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     WRITES HEADER FOR BASE MODEL PORTION OF PROGNOSIS SYSTEM
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=10) :: DAT

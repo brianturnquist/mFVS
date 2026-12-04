@@ -44,10 +44,10 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND, ISPGRP
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -142,10 +142,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -226,11 +226,11 @@ contains
   subroutine FMKPOTFIRE(ICALL,KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IDPFLM, IPFLMB, IPFLME
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -258,11 +258,11 @@ contains
   subroutine FMKSNAGFALL(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,LKECHO)
     use SPDECD_MOD, only: SPDECD
     use FMCOM_MOD, only: ALLDWN, FALLX
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: JSP
     character(len=4) :: NSP(MAXSP,3)
@@ -311,11 +311,11 @@ contains
   subroutine FMKSNAGBRK(JSP,NSP,KEYWRD,ARRAY,KARD,YRS50,YRS30,LNOTBK,LKECHO)
     use SPDECD_MOD, only: SPDECD
     use FMCOM_MOD, only: HTR1, HTR2, HTX, HTXSFT
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: JSP
     character(len=4) :: NSP(MAXSP,3)
@@ -454,11 +454,11 @@ contains
   subroutine FMKSNAGDCAY(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,LKECHO)
     use SPDECD_MOD, only: SPDECD
     use FMCOM_MOD, only: DECAYX
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: JSP
     character(len=4) :: NSP(MAXSP,3)
@@ -496,11 +496,11 @@ contains
   subroutine FMKSNAGOUT(ICALL,KEYWRD,IDT,PRMS,LNOTBK,ARRAY,LKECHO,MYACT,NPARMS,KODE)
     use OPNEW_MOD, only: OPNEW
     use FMFCOM_MOD, only: JSNOUT
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -557,11 +557,11 @@ contains
   subroutine FMKFUELPOOL(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,IDEC,LKECHO)
     use SPDECD_MOD, only: SPDECD
     use FMCOM_MOD, only: DKRCLS
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: JSP
     character(len=4) :: NSP(MAXSP,3)
@@ -602,10 +602,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -701,11 +701,11 @@ contains
 
   subroutine FMKFUELMULT(IDEC,LNOTBK,DKMULT,ARRAY,I,LKECHO,KEYWRD)
     use FMCOM_MOD, only: DKR, PRDUFF, TODUFF
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDEC
     logical :: LNOTBK(12)
@@ -744,10 +744,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -810,11 +810,11 @@ contains
   subroutine FMKSNAGPSFT(JSP,NSP,KEYWRD,ARRAY,KARD,LNOTBK,LKECHO)
     use SPDECD_MOD, only: SPDECD
     use FMCOM_MOD, only: PSOFT
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: JSP
     character(len=4) :: NSP(MAXSP,3)
@@ -860,11 +860,11 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer :: MYACT
     integer :: NPARMS
@@ -968,10 +968,10 @@ contains
     use FMPHOTOCODE_MOD, only: FMPHOTOCODE
     use RCDSET_MOD, only: RCDSET
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -1148,10 +1148,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -1223,10 +1223,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: ICALL
     character(len=8) :: KEYWRD
@@ -1307,11 +1307,11 @@ contains
   subroutine FMKFUELREPT(KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IFMFLE, IDFUL, IFMFLB
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LKECHO
@@ -1344,11 +1344,11 @@ contains
   subroutine FMKMORTREPT(KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IFMMRB, IFMMRE, IDMRT
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LKECHO
@@ -1381,11 +1381,11 @@ contains
   subroutine FMKSOILHEAT(KEYWRD,LNOTBK,LKECHO,ARRAY)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IDSHEAT, ISHEATB, ISHEATE, SOILTP
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -1422,11 +1422,11 @@ contains
   subroutine FMKCARBREPT(KEYWRD,LKECHO,ICALL)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IDCRPT, ICRPTB, ICRPTE
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LKECHO
@@ -1462,11 +1462,11 @@ contains
   subroutine FMKCARBCUT(KEYWRD,LKECHO,ICALL)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IDCHRV, ICHRVB, ICHRVE
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LKECHO
@@ -1503,11 +1503,11 @@ contains
   subroutine FMKCANFPROF(KEYWRD,LKECHO,ICALL,ICANPR)
     use DBSFMLINK_MOD, only: DBSFMLINK
     use FMFCOM_MOD, only: ICFPB, ICFPE
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LKECHO
@@ -1545,11 +1545,11 @@ contains
   subroutine FMKFUELINIT(KEYWRD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,PRMS,ARRAY,KODE,MYACT,I)
     use OPNEW_MOD, only: OPNEW
     use METRIC_MOD, only: HATOACR, TMTOTI
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -1638,11 +1638,11 @@ contains
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
     use METRIC_MOD, only: CMTOIN, MTOFT, HATOACR
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=4) :: NSP(MAXSP,3)
     character(len=8) :: KEYWRD
@@ -1719,11 +1719,11 @@ contains
   subroutine FMKPOTFWIND(KEYWRD,LNOTBK,LKECHO,ARRAY)
     use METRIC_MOD, only: MITOKM, KMTOMI
     use FMFCOM_MOD, only: PREWND
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -1759,11 +1759,11 @@ contains
   subroutine FMKPOTFTEMP(KEYWRD,LNOTBK,LKECHO,ARRAY)
     use METRIC_MOD, only: FTOC1, FTOC2, CTOF1, CTOF2
     use FMFCOM_MOD, only: POTEMP
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -1799,11 +1799,11 @@ contains
   subroutine FMKCARBCALC(KEYWRD,LNOTBK,LKECHO,ICALL,ARRAY)
     use METRIC_MOD, only: CMTOIN, INTOCM
     use FMFCOM_MOD, only: ICMETH, ICMETRC, CRDCAY, CDBRK
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -1874,11 +1874,11 @@ contains
     use OPNEW_MOD, only: OPNEW
     use METRIC_MOD, only: MTOFT, FTTOM, M3TOFT3, FT3TOM3, KGTOLB, LBTOKG, KJTOBTU, BTUTOKJ
     use FMFCOM_MOD, only: IFLOGIC, IFMSET, USAV, UBD, ULHV
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     character(len=10) :: KARD(12)
@@ -2012,11 +2012,11 @@ contains
   subroutine FMKFUELSOFT(KEYWRD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,PRMS,ARRAY,KODE,MYACT,I)
     use OPNEW_MOD, only: OPNEW
     use METRIC_MOD, only: HATOACR, TMTOTI
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -2095,11 +2095,11 @@ contains
   subroutine FMKFUELDCAY(KEYWRD,LNOTBK,LKECHO,J,ARRAY,IDEC,ID,I)
     use ERRGRO_MOD, only: ERRGRO
     use FMCOM_MOD, only: DKR, PRDUFF, SETDECAY, TODUFF
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -2212,11 +2212,11 @@ contains
   subroutine FMKPOTFMOIS(KEYWRD,LNOTBK,LKECHO,ARRAY,I,IFIRE,IARRY)
     use FMMOIS_MOD, only: FMMOIS
     use FMFCOM_MOD, only: MOIS, PRESVL
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)
@@ -2296,11 +2296,11 @@ contains
 
   subroutine FMKDUFFPROD(KEYWRD,LNOTBK,LKECHO,ARRAY,IDEC,ID,I)
     use FMCOM_MOD, only: DKR, PRDUFF, TODUFF
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     character(len=8) :: KEYWRD
     logical :: LNOTBK(12)

@@ -37,6 +37,7 @@ contains
          &MXHT, MXTHRX, DSTLEN, TWOPIE, NTDN, DCDN, DMDMR, DMRATE, DMRDMX, DMOPQM, DMOPAQ, &
          &DMOPQ2, DMKTUN, DMDETH, DMSURV, NEWSPR, NEWINT, DMINF, SHADE, BRKPNT, PBRKPT
     use ARRAYS_MOD, only: IND1, PROB
+    use CONTRL_MOD, only: ITRN, ISCT
     implicit none
 
     ! **DMTREG -- NISI  Date of last revision: 12/20/03
@@ -210,7 +211,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Local variables.
 

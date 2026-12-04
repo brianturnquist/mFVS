@@ -14,6 +14,8 @@ contains
 
   subroutine TWIGBF(ISPC,H,D,VMAX,BBFV)
     use VOLSTD_MOD, only: BFTOPD
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  CENTRAL STATES ACCEPTABLE TREE CLASS BD FT VOLUME EQUATION:
@@ -60,8 +62,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  ************** BOARD FOOT MERCHANTABILITY SPECIFICATIONS ********
 

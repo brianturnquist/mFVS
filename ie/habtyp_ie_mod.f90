@@ -16,6 +16,8 @@ contains
     use PVREF1_MOD, only: PVREF1
     use ERRGRO_MOD, only: ERRGRO
     use HBDECD_MOD, only: HBDECD
+    use PLOT_MOD, only: CPVREF, IFOR, ITYPE, KODTYP, JTYPE
+    use CONTRL_MOD, only: LSTART, ICL5, JOSTND
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF
@@ -26,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: NPA,MTYPE,KTYPE,I,I1,I2,INDEX,NITYPE,K

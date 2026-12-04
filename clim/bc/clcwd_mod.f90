@@ -18,6 +18,8 @@ contains
     use CLHAB_MOD, only: CLHAB
     use DBCHK_MOD, only: DBCHK
     use CLIMATE_MOD, only: LCLIMATE, IXDD5, IXMAP, IXMAT, IXMTCM, NYEARS, YEARS, ATTRS
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !     CLIMATE EXTENSION -- COMPUTES MAT_BASED DECAY MODIFIER BASED ON HABITAT
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !      Q10 = TEMPERATURE-RESPIRATION SCALING: 10C INCREASE INCREASES RESPIRATION BY Q10
     !      REFTEMP = REFERENCE TEMPERATURE FOR Q10, SHOULD BE 10c

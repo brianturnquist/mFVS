@@ -15,12 +15,12 @@ contains
   subroutine SDEFLN (LNOTBK,ARRAY,KEYWRD,B0,B1,KARD,IS)
     use VARCFG_MOD, only: CFG_MAXSP
     use SPDECD_MOD, only: SPDECD
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: IRECNT, JOSTND, ISPGRP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     PROCESSES BFFDLN OR MCFDLN KEYWORDS - CALLED FROM INITRE.
     !     NL CROOKSTON - INT. MOSCOW - 4/80.

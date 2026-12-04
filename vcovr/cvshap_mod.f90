@@ -17,6 +17,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: ISHAPE, TRECW
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP
+    use PLOT_MOD, only: OLDTPA, TPROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !  SUBROUTINE CVSHAP ASSIGNS EACH TREE CROWN TO ONE OF FIVE SHAPES.
@@ -48,8 +50,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

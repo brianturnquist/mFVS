@@ -23,6 +23,8 @@ contains
          &NSNAG, PERCOV
     use SSTGMC_MOD, only: CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, TPAMIN
     use ARRAYS_MOD, only: DBH, ISP, WK2
+    use PLOT_MOD, only: ITYPE, KODFOR, AVH, RELDEN, RMSQD, RELDSP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -54,8 +56,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

@@ -28,7 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,J,TFALLCLS(MAXSP),SNAGCLS(MAXSP)

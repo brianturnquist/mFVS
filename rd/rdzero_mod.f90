@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RDCOM_MOD, only: IRRSP, NCENTS, NSCEN, PCENTS, RRATES, SHCENT
     use RDADD_MOD, only: ICENSP
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE TAKES THE CENTERS, CHECKS IF THE RADIUS OF ANY IS ZERO
@@ -44,8 +45,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

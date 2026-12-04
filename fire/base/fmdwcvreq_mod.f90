@@ -12,11 +12,11 @@ contains
   subroutine FMDWCVREQ(ICALL,KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
     use FMFCOM_MOD, only: IDDWCV, IDWCVB, IDWCVE
+    use CONTRL_MOD, only: JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     integer, intent(in) :: ICALL
     character(len=8), intent(in) :: KEYWRD

@@ -33,6 +33,10 @@ contains
     use ORGANON_MOD, only: LORGANON, IORG, PN
     use ARRAYS_MOD, only: ABIRTH, DBH, DG, HT, HTG, ICR, IND1, ISP, ITRE, PCT, PROB, WK3, WK4, &
          &WK5, ZRAND
+    use PLOT_MOD, only: NPLT, JSP, NSP, IFOR, IGL, ISISP, ITYPE, MANAGD, ASPECT, ATAVH, ATBA, &
+         &ATCCF, AVH, BA, ELEV, FINT, RELDEN, RELDM1, RMAI, RMSQD, SLOPE, SITEAR
+    use CONTRL_MOD, only: LRCOR2, LSTART, LTRIP, LHTDRG, ICL5, ICYC, ITRN, JOCALB, JOSTND, NUMSP, &
+         &IREF, ISCT, IY, DGSD, YR, RCOR2, SIZCAP
     implicit none
 
     !  REGENT COMPUTES SMALL-TREE HEIGHT AND DIAMETER INCREMENTS; REGCON
@@ -49,8 +53,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     logical :: LESTB,LCON
     integer :: ITRNIN

@@ -18,6 +18,7 @@ contains
     use GENRPT_MOD, only: GETLUN, GETID
     use METRIC_MOD, only: INTOCM, ACRTOHA
     use FMCOM_MOD, only: DBHS, DENIH, DENIS, HARD, IFMYR1, ISNGSM, NSNAG, SNPRCL
+    use PLOT_MOD, only: MGMID, NPLT
     implicit none
 
     !  Purpose:
@@ -27,7 +28,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,II,JOUT,K

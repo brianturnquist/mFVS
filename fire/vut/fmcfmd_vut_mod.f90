@@ -27,6 +27,8 @@ contains
          &LDYNFM, NSNAG, OLDICT, OLDCRW, PERCOV, SPS, V2T
     use SSTGMC_MOD, only: CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, TPAMIN
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, IND1, ISP
+    use PLOT_MOD, only: IMODTY, SITEAR
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, ISCT, CCCOEF
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -48,8 +50,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  LOCAL VARIABLE DECLARATIONS
 

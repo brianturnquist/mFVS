@@ -15,6 +15,7 @@ module CWCALC_LS_MOD
 contains
 
   subroutine CWCALC_LS(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)
+    use PLOT_MOD, only: NSP, ELEV, TLAT, TLONG
     implicit none
 
     !  THIS ROUTINE CONTAINS A LIBRARY OF CROWN WIDTH EQUATIONS AVAILABLE
@@ -74,7 +75,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ISPC,IWHO,IICR,JOSTND

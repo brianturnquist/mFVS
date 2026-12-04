@@ -15,6 +15,7 @@ contains
 
   subroutine MAICAL_AK
     use ADJMAI_MOD, only: ADJMAI
+    use PLOT_MOD, only: ISISP, RMAI, SITEAR
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE MAI FOR THE STAND.
@@ -22,8 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IERR,ISICD

@@ -16,6 +16,7 @@ contains
   subroutine GHEADS(NPLT,MGMID,KOSTND,KOTREE,ITITLE)
     use ISTLNB_MOD, only: ISTLNB
     use GROHED_MOD, only: GROHED
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     PRINTS HEADINGS. IF I/O UNIT(S) IS/ARE ZERO THE PRINTING
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(len=4) :: MGMID

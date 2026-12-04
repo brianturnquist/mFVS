@@ -16,6 +16,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use STKVAL_MOD, only: STKVAL
     use VARCOM_MOD, only: LFLAGV
+    use PLOT_MOD, only: ICNTY, IFORTP, IIFORTP, ISTATE, ISTCL, ISZCL, KODFOR, TLAT, TLONG
+    use CONTRL_MOD, only: VARACD, LSTART, ICYC, JOSTND
     implicit none
 
     !  THIS ROUTINE EXECUTES A DECISION TREE TO ESTIMATE FOREST TYPE
@@ -48,8 +50,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  DECLARATIONS
 

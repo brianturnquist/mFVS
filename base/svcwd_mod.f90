@@ -25,6 +25,7 @@ contains
     use FMCOM_MOD, only: CWD, FMPROB, LFMON, V2T
     use FMSVCM_MOD, only: IOBJTPTMP, IS2FTMP
     use ARRAYS_MOD, only: DBH, ISP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -67,7 +68,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: CWDDL1,CWDDL2,I,IBP,ICWD,ID,IH,IP,IPC,IPCNT,IPS,IPUT,IOBJ,ISVOBJ,ISZCLS,IYEAR,J,JBP,KSP, &

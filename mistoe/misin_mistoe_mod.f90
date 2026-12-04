@@ -106,6 +106,8 @@ contains
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
     use MISCOM_MOD, only: MISFLG
+    use PLOT_MOD, only: NSP, ITYPE
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     !.... Parameter statements.
@@ -117,8 +119,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Variable declarations.
     ! Variables

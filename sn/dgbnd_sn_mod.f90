@@ -13,6 +13,7 @@ module DGBND_SN_MOD
 contains
 
   subroutine DGBND_SN (ISPC,DBH,DDG)
+    use CONTRL_MOD, only: SIZCAP
     implicit none
 
     !  THIS SUBROUTINE IS INSURES THAT A MAXIMUM VALUE FOR DIAMETER
@@ -26,7 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !  DLODHI - (I,J) I IS SPECIES AND J=1 IS THE LOOWER BOUND FOR DG
     !           ADJUSTMENT AND J=2 IS THE UPPER BOUND FOR DG ADJUSTMENT.

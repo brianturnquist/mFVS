@@ -18,6 +18,8 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use DMCOM_MOD, only: DMCLMP, DMALPH, DMBETA
     use ARRAYS_MOD, only: ITRE, PROB
+    use PLOT_MOD, only: IPTINV, PI
+    use CONTRL_MOD, only: ICYC, ITRN, IY
     implicit none
 
     ! **DMOPTS -- NISI  Date of last revision: April 10 1994
@@ -88,8 +90,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Local variables.
 

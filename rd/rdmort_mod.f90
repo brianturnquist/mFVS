@@ -24,6 +24,8 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI, ROOTL, RRKILL
     use RDADD_MOD, only: MINRR, MAXRR, SPPROP, SPYTK
     use ARRAYS_MOD, only: DBH, IND1, PROB
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE INFECTION OF THE ROOT SYSTEMS OF
@@ -53,8 +55,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

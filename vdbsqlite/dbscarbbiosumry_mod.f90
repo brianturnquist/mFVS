@@ -18,13 +18,13 @@ contains
          &OFOLICARBREM, OAGCARBCUR, OAGCARBREM, OMERCARBCUR, OMERCARBREM, OCSAWCARBCUR, &
          &OCSAWCARBREM
     use DB_STATE_MOD, only: IOUTDBREF, IVBCSUM, CASEID
+    use OPCOM_MOD, only: TSTV1
+    use PLOT_MOD, only: NPLT, GROSPC
+    use CONTRL_MOD, only: LFIANVB, ICYC, NCYC, IY
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: iRet,ColNumber,IHRVC,IYEAR,I

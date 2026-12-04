@@ -13,6 +13,7 @@ module BRATIO_SN_MOD
 contains
 
   function BRATIO_SN(IS,D,H) result(BRATIO)
+    use PLOT_MOD, only: IFOR
     implicit none
 
     !  FUNCTION TO COMPUTE BARK RATIOS.  THIS ROUTINE IS VARIANT SPECIFIC
@@ -39,7 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IS,J,I

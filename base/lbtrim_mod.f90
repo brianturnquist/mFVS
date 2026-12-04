@@ -14,6 +14,7 @@ contains
 
   subroutine LBTRIM (MAE,MAELNK)
     use LBINTR_MOD, only: LBINTR
+    use OPCOM_MOD, only: SLSET, WKSTR1, AGLSET, LENSLS, LENAGL
     implicit none
 
     !     CALLED FROM PPEVMI, DELETE ACTIVITY GROUPS THAT MIGHT CREATE
@@ -31,7 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: MAELNK(2,50),MAE,IDEL,I,J,KODE,LEN

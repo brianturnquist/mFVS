@@ -20,6 +20,7 @@ contains
          &SNPRCL, TFALL, TODUFF, V2T
     use FMFCOM_MOD, only: CANCLS, CORFAC, CCCRIT, IDRYB, IDRYE, LSW, LOWDBH, POTEMP, PREWND, &
          &SLCRIT
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  Purpose:
@@ -34,8 +35,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,J

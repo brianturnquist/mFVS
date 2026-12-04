@@ -18,6 +18,8 @@ contains
     use RDARRY_MOD, only: FPROB, PROBIT, PROBIU, PROBL
     use RDADD_MOD, only: MINRR, MAXRR, PROAKL
     use ARRAYS_MOD, only: DBH, IND1, ISP
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT
     implicit none
 
     !  Purpose :
@@ -87,8 +89,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ALLX,DTYPE,I,I1,I2,ISPI,J,LIVE,METHOD,OUTSDE,RRTYPE,SDI,SPACE,STEM

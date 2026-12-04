@@ -30,6 +30,7 @@ contains
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     use RDCOM_MOD, only: IRCOMP, DSEED, PAREA
     use ARRAYS_MOD, only: DBH, IMC, IND, ISP, PROB, WK2, WK3
+    use CONTRL_MOD, only: ICYC, IFST, ITRN, JOSTND, IY
     implicit none
 
     !  THIS SUBROUTINE IS CALLED FROM PROGNOSIS MAIN AND INITIALIZES THE
@@ -81,7 +82,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LGO,LTEE,DEBUG

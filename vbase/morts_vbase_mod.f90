@@ -36,6 +36,10 @@ contains
     use ORGANON_MOD, only: LORGANON, IORG, MORTEXP
     use WORKCM_MOD, only: IWORK1, WORK3
     use ARRAYS_MOD, only: CFV, DBH, DG, HT, ICR, IND1, ISP, ITRE, PCT, PROB, WK1, WK2
+    use PLOT_MOD, only: IFOR, IMODTY, IPTINV, ISISP, ITYPE, AVH, BA, FINT, PMSDIL, PMSDIU, RMSQD, &
+         &SDIMAX, SITEAR
+    use CONTRL_MOD, only: LZEIDE, ICYC, ITRN, JOSTND, ISCT, ISPGRP, IY, BAMAX, DBHSDI, DBHSTAGE, &
+         &DBHZEIDE, SIZCAP
     implicit none
 
     !  THIS SUBROUTINE COMPUTES PERIODIC MORTALITY RATES FOR EACH TREE
@@ -59,8 +63,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables shared by the kernels and helpers
     logical :: DEBUG

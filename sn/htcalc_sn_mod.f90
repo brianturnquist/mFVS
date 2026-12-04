@@ -14,6 +14,7 @@ contains
 
   subroutine HTCALC_SN (N,ISPC,AGET,H,HTMAX,HTG1,JOSTND,DEBUG)
     use VARCOM_MOD, only: PCOM
+    use PLOT_MOD, only: SITEAR
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT
@@ -33,7 +34,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

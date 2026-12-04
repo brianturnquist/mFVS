@@ -19,6 +19,7 @@ contains
          &XMINKL, XXINF, YTKILL, YYINF
     use RDADD_MOD, only: IDPLOT, MINRR, MAXRR
     use ARRAYS_MOD, only: DBH, ISP, PROB
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  Purpose :
@@ -65,8 +66,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Argument variable declarations.
 

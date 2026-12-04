@@ -27,6 +27,8 @@ contains
     use HTCAL_MOD, only: LHCOR2, HCOR2
     use PDEN_MOD, only: PCCF
     use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ITRE, PCT, PROB
+    use PLOT_MOD, only: IAGE, IFOR, AVH, BA, ELEV, FINT, RELDEN, RMAI, SITEAR
+    use CONTRL_MOD, only: LTRIP, ICYC, ITRN, JOSTND, ISCT, IY, YR, SIZCAP
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -39,8 +41,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

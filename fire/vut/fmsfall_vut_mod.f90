@@ -16,6 +16,7 @@ contains
   subroutine FMSFALL_VUT(IYR,KSP,D,ORIGDEN,DENTTL,ISWTCH,&
        &RSOFT,RSMAL,DFALLN)
     use FMCOM_MOD, only: ALLDWN, BURNYR, FALLX, NZERO, PBSOFT, PBSMAL, PBTIME
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     SNAG FALL PREDICTION
@@ -74,7 +75,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: ISWTCH,IYR,KSP

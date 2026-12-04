@@ -26,6 +26,8 @@ contains
     use RDADD_MOD, only: MINRR, MAXRR
     use METRIC_MOD, only: LMTRIC, FTTOM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     use ARRAYS_MOD, only: CFV, DBH, IND1, WK1, WK2
+    use PLOT_MOD, only: MGMID, NPLT, IAGE
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !  PRODUCES SUMMARY OUTPUT IN TABLE FORM FROM THE ROOT
@@ -73,8 +75,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG,FIRSTL

@@ -16,6 +16,8 @@ contains
     use PVREF1_MOD, only: PVREF1
     use ERRGRO_MOD, only: ERRGRO
     use EMCOM_MOD, only: IEMTYP
+    use PLOT_MOD, only: CPVREF, ITYPE, KODTYP, JTYPE
+    use CONTRL_MOD, only: LSTART, JOSTND
     implicit none
 
     !     TRANSLATES HABITAT-TYPE CODE INTO A SUBSCRIPT, IEMTYP, AND IF
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: ARRAY2

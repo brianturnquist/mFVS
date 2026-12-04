@@ -23,6 +23,8 @@ contains
     use BEHRE_MOD, only: BEHRE
     use COEFFS_MOD, only: AHAT, BHAT
     use VOLSTD_MOD, only: ICTRAN, CFVEQL, CFVEQS, CTRAN
+    use PLOT_MOD, only: IFOR
+    use CONTRL_MOD, only: JOSTND, METHC, DBHMIN, STMP, TOPD
     implicit none
 
     ! THIS ROUTINE CALCULATES TOTAL CUBIC FOOT VOLUME USING A NUMBER OF
@@ -30,8 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DIMENSION STATEMENT FOR INTERNAL ARRAYS.
 

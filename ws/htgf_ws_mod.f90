@@ -31,6 +31,8 @@ contains
     use VARCOM_MOD, only: ISTAGF
     use GGCOM_MOD, only: AGERNG, DSTAG, BAU
     use ARRAYS_MOD, only: ABIRTH, DBH, DG, HT, HTG, ICR, IND1, IND2, ITRE, PCT, PROB
+    use PLOT_MOD, only: IFOR, ISMALL, AVH, BA, ELEV, FINT, RMAI, SLOPE, TLAT, SITEAR
+    use CONTRL_MOD, only: LTRIP, ICYC, ITRN, JOSTND, ISCT, IY, DGSD, YR, SIZCAP
     implicit none
 
     !   THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -41,8 +43,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

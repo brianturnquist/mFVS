@@ -15,6 +15,7 @@ contains
   subroutine FMR6HTLS (KSP,X)
     use RANN_MOD, only: RANN
     use DBCHK_MOD, only: DBCHK
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -53,7 +54,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !  Variable declarations.
 

@@ -17,6 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CROWNW, CWD, DKRCLS, LFMON
     use ARRAYS_MOD, only: DBH, ISP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION.
@@ -26,8 +27,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     dimension CTCRWN(MAXTRE)
     ! Variables

@@ -17,6 +17,8 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDEL1, OPDONE
     use COEFFS_MOD, only: BFDEFT, CFDEFT
     use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
+    use CONTRL_MOD, only: LFIANVB, ICYC, JOSTND, ISPGRP, IY, METHB, METHC, DBHMIN, FRMCLS, STMP, &
+         &TOPD, SCFMIND, SCFTOPD, SCFSTMP
     implicit none
 
     !  THIS SUBROUTINE PROCESSES THE KEYWORDS USED TO MODIFY VOLUME
@@ -24,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

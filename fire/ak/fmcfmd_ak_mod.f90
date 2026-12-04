@@ -18,6 +18,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMKOD, HARVYR, LDYNFM, PERCOV
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -39,8 +40,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

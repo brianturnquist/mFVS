@@ -24,6 +24,8 @@ contains
     use VARCOM_MOD, only: PTBAA, XMAXPT
     use CRCOEF_MOD, only: CRINT, CRHDR, CRRD, CRDQMD, CRNMLT, DHI, DLOW, ICFLG
     use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT
+    use PLOT_MOD, only: FINT, PI, TPROB
+    use CONTRL_MOD, only: LSTART, ICYC, IREC2, ITRN, JOSTND, ISCT, ISPGRP
     implicit none
 
     !  THIS ROUTINE IS CALLED FROM **CRATET** TO DUB
@@ -35,8 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

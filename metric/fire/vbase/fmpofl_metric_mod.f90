@@ -36,6 +36,8 @@ contains
          &IDPFLM, IPFPAS, IPFLMB, LARGE, SMALL, MOIS, NFMODS, PFLAM, POTSEAS, POTTYP, POTPAB, &
          &POTEMP, POTKIL, POTVOL, POTFSR, POTRINT, PRESVL, PREWND, RFINAL, SCH, SFRATE, SXIR, &
          &TCLOAD, CFIM_ON, CFIM_DC, POTCONS
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -65,8 +67,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  VARIABLE DECLARATIONS.
 
@@ -612,7 +612,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
 
     !     SET THE MAXIMUM NUMBER OF REPLICATIONS.
 

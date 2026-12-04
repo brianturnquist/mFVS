@@ -44,6 +44,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use MISCOM_MOD, only: IMIST
     use ARRAYS_MOD, only: ISP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IREF
     implicit none
 
     !.... Parameter statements.
@@ -55,7 +56,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

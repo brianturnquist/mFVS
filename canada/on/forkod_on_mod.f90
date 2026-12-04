@@ -14,6 +14,8 @@ contains
 
   subroutine FORKOD_ON
     use ERRGRO_MOD, only: ERRGRO
+    use PLOT_MOD, only: IFOR, IGL, KODFOR, ELEV, TLAT, TLONG
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !     TRANSLATES FOREST CODE INTO A SUBSCRIPT, IFOR, AND IF
@@ -24,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: JFOR(11),KFOR(11),NUMFOR,I

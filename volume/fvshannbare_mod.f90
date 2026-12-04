@@ -15,6 +15,8 @@ contains
   subroutine FVSHANNBARE(VN,VM,VMAX,ISPC,D,H,CTKFLG)
     use GGCOM_MOD, only: IGFOR
     use VOLSTD_MOD, only: BFMIND, BFTOPD
+    use PLOT_MOD, only: IFOR
+    use CONTRL_MOD, only: DBHMIN, TOPD
     implicit none
     !  This routine calculates volumes for the CR variant using
     !  the Hann and Bare method METHC = 8, R2 forestes use coefficients
@@ -23,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  DECLARATIONS: NOTE THAT THIS IS A R2 VOLUME CALCULATION METHOD only SO
     !  THE MAXSP ELEMENT IN THE IEQMAP ARRAY IS HARD CODDED TO THe NUMBER

@@ -15,6 +15,8 @@ contains
   subroutine TWIGCF(ISPC,H,D,VN,VM,I)
     use VOLSTD_MOD, only: BFMIND, BFTOPD
     use ARRAYS_MOD, only: IMC
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: VARACD, TOPD
     implicit none
 
     ! THIS ROUTINE CALCULATES TOTAL CUBIC FOOT VOLUME AND MERCH
@@ -74,8 +76,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  VARIABLE DEFINITIONS:
 

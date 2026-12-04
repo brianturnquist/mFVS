@@ -15,6 +15,7 @@ contains
   subroutine ESSUBH_WS (I,HHT,EMSQR,DILATE,DELAY,EL,IHTSER,&
        &GENTIM,TRAGE)
     use ESCOMN_MOD, only: TIME
+    use PLOT_MOD, only: SITEAR
     implicit none
 
     !     ASSIGNS HEIGHTS TO SUBSEQUENT AND PLANTED TREE RECORDS
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !   DECLARATIONS
 

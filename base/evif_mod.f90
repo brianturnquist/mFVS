@@ -17,6 +17,7 @@ contains
     use CMDLINE_MOD, only: fvsGetRtnCode
     use EVCOMP_MOD, only: EVCOMP
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MAXEVT, LEVUSE, LOPEVN, ICOD, IEVT, IEVNTS
     implicit none
 
     !     COMPILES AND STORES THE IF EXPRESSION.
@@ -37,7 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: JOSTND,IREAD,IRECNT,IWAIT,IRC,IRTNCD

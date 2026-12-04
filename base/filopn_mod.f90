@@ -26,6 +26,7 @@ contains
     use FVSSTD_STATE_MOD, only: KOLIST
     use ECON_MOD, only: JOSUME
     use FMFCOM_MOD, only: JSNOUT
+    use CONTRL_MOD, only: VARACD, KWDFIL, IREAD, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE
     implicit none
 
     ! BASE
@@ -36,7 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
     include 'FMPARM.f90'
 
     ! Variables

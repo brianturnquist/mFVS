@@ -35,6 +35,11 @@ contains
     use WORKCM_MOD, only: WORK1
     use ARRAYS_MOD, only: BFV, CFV, CRWDTH, DBH, DG, HT, IMC, ISP, ITRE, PROB, WK1, WK2, WK4, &
          &MCFV, SCFV
+    use OPCOM_MOD, only: MAXPRM, LTSTV4, LTSTV5, IPHASE, ACCFSP, BCCFSP, PARMS, TSTV1, TSTV2, &
+         &TSTV3, TSTV4, TSTV5
+    use PLOT_MOD, only: FIAJSP, IPTINV, NONSTK, IPVEC, GROSPC, PI, TPROB
+    use CONTRL_MOD, only: ICYC, ITHNPI, ITRN, JOSTND, NSPGRP, IPTGRP, ISPGRP, CCCOEF, DBHSTAGE, &
+         &DBHZEIDE
     implicit none
 
     !     CALLED FROM ALGEVL
@@ -51,9 +56,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: M,I1,I2,I3,I4,INDEX(MAXTRE),ISRTI

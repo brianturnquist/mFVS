@@ -23,12 +23,12 @@ contains
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
     use COEFFS_MOD, only: BFDEFT, CFDEFT
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND, ISPGRP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !     PROCESSES BFDEFECT OR MCDEFECT KEYWORDS - CALLED FROM INITRE.
 

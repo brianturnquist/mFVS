@@ -17,6 +17,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IOUTDBREF, IREG5, CASEID
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH REGENERATION INGROWTH
@@ -25,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ColNumber,I,iret,IYEAR,IYEAR1

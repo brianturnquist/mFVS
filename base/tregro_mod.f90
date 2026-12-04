@@ -18,13 +18,13 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GRINCR_MOD, only: GRINCR
     use GRADD_MOD, only: GRADD
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !    CALLED FROM **MAIN** EACH CYCLE.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !  DECLARATIONS:
 

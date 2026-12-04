@@ -14,6 +14,7 @@ contains
 
   subroutine INTRSCRN (I,ISDSP,SDLO,SDHI,LDELTR)
     use ARRAYS_MOD, only: DBH, ISP
+    use CONTRL_MOD, only: ISPGRP
     implicit none
 
     !  CALLED FROM **INTREE** AND **ORG_INTREE**.
@@ -29,7 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,ISDSP,IG,IULIM,IGRP

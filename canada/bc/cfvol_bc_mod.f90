@@ -15,6 +15,8 @@ contains
   subroutine CFVOL_BC(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,&
        &CTKFLG)
     use MIN_MOD, only: MIN
+    use PLOT_MOD, only: IAGE
+    use CONTRL_MOD, only: DBHMIN, STMP, TOPD
     implicit none
 
     ! THIS ROUTINE CALCULATES TOTAL CUBIC FOOT VOLUME USING A NUMBER OF
@@ -22,8 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DIMENSION STATEMENT FOR INTERNAL ARRAYS.
 

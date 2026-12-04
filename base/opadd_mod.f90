@@ -17,6 +17,8 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEW_MOD, only: OPNEW
     use OPCSET_MOD, only: OPCSET
+    use OPCOM_MOD, only: LOPEVN, IEPT, IMGL, IMPL, ISEQDN, ITOPRM, IACT, IDATE, IOPSRT, ISEQ, &
+         &PARMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JUNE 1981 - MOSCOW
@@ -41,7 +43,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     !     ISPACT= AN ARRAY OF ACTIVITIY CODES WHICH CORRESPOND TO
     !             ACTIVITIES WHICH THE DATE AN EVENT OCCURES IS PLACED IN

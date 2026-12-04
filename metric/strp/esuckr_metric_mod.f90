@@ -33,6 +33,8 @@ contains
     use VARCOM_MOD, only: PTBALT
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
          &ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND
+    use PLOT_MOD, only: MGMID, NPLT, NSP
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, ISPGRP, IY
     implicit none
 
     !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.
@@ -41,8 +43,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

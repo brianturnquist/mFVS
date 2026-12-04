@@ -14,6 +14,7 @@ contains
 
   subroutine RDDBUG (ICODE)
     use RDCOM_MOD, only: IRUNIT, JRAGED, DBHDA, PROBDA, ROOTDA
+    use CONTRL_MOD, only: ICYC
     implicit none
 
     !  PRINT DEBUG INFORMATION BASED ON PARAMETER ICODE.
@@ -54,7 +55,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
 
     !.... Local variables
 

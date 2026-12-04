@@ -14,11 +14,11 @@ contains
 
   subroutine LNKINT
     use VARCFG_MOD, only: CFG_MAXSP
+    use CONTRL_MOD, only: NUMSP, IBEGIN, IREF, ISCT, KOUNT
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I

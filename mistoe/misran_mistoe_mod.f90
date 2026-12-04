@@ -47,6 +47,7 @@ contains
     !     MAXTRE: From PRGPRM; maximum number tree records.
 
     use MISCOM_MOD, only: JRAN
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     ! Variables
@@ -69,7 +70,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

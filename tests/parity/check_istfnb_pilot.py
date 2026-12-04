@@ -38,8 +38,9 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD07; its ISTFNB and SUMHED are the pre-pilot oracle.
 PRE_PILOT = "0cf347e4f58659de3b8f277fcb72d970d0a332f4"
 FROZEN_SOURCES = ("base/istfnb.f90", "vbase/sumhed.f90", "base/istlnb.f90")
-CURRENT_SOURCES = ("base/varcfg_mod.f90", "base/istfnb_mod.f90", "base/istlnb_mod.f90",
-                   "base/screen_mod.f90", "base/outcom_mod.f90", "vbase/sumhed_mod.f90")
+CURRENT_SOURCES = ("base/contrl_mod.f90", "base/plot_mod.f90", "base/varcfg_mod.f90",
+                   "base/istfnb_mod.f90", "base/istlnb_mod.f90", "base/screen_mod.f90",
+                   "base/outcom_mod.f90", "vbase/sumhed_mod.f90")
 
 REVISE = """subroutine REVISE(VAR, REV)
   implicit none
@@ -64,12 +65,13 @@ DRIVER = """program PILOT
   use SCREEN_MOD, only: JOSCRN, LSCRN
   use OUTCOM_MOD, only: ITITLE
   use VARCFG_MOD, only: SET_VARIANT_CONFIG
+  use PLOT_MOD, only: IMODTY, NPLT, MGMID
 #endif
   implicit none
   include 'PRGPRM.f90'
+#ifndef CURRENT
   include 'CONTRL.f90'
   include 'PLOT.f90'
-#ifndef CURRENT
   include 'OUTCOM.f90'
   include 'SCREEN.f90'
   integer, external :: ISTFNB
@@ -190,8 +192,8 @@ def check_variant(variant: str, frozen: str, work: Path, env: dict[str, str]) ->
     manifest = git(ROOT, "show", f"{frozen}:bin/FVS{variant}_sourceList.txt")
     prgprm, = [name[3:] for name in manifest.splitlines() if name.upper().endswith("/PRGPRM.F90")]
     (frozen_dir / "PRGPRM.f90").write_text(git(ROOT, "show", f"{frozen}:{prgprm}") + "\n")
-    # The frozen run still uses the COMMON declarations for screen and report state.
-    for name in ("SCREEN.f90", "OUTCOM.f90"):
+    # The frozen run still uses its COMMON declarations with native capacities.
+    for name in ("SCREEN.f90", "OUTCOM.f90", "PLOT.f90", "CONTRL.f90"):
         (frozen_dir / name).write_text(git(ROOT, "show", f"{frozen}:common/{name}") + "\n")
     frozen_sources = []
     for name in FROZEN_SOURCES:
@@ -199,7 +201,7 @@ def check_variant(variant: str, frozen: str, work: Path, env: dict[str, str]) ->
         path.write_bytes(subprocess.check_output(["git", "-C", str(ROOT), "show", f"{frozen}:{name}"]))
         frozen_sources.append(path)
     for path in includes.iterdir():
-        if path.name.upper() != "PRGPRM.F90":
+        if not (frozen_dir / path.name).exists():
             shutil.copy2(path, frozen_dir / path.name)
     before = compile_and_run(root / "frozen", variant, frozen_sources, frozen_dir, False, env)
     after = compile_and_run(root / "current", variant, [ROOT / name for name in CURRENT_SOURCES],

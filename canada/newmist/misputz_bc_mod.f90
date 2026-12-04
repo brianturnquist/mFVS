@@ -18,6 +18,7 @@ contains
     use MISCOM_MOD, only: IMIST
     use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MAXBC, DMRATE, DMINF, DMINF_BC, &
          &BRKPNT, PBRKPT, DMKLDG
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  **MISPUTZ--MS  Date of last revision:  03/06/01
@@ -57,7 +58,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

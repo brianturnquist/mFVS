@@ -23,6 +23,7 @@ contains
          &MXSVOB, NSVOBJ, IOBJTP, IS2F, XSLOC, YSLOC
     use FMCOM_MOD, only: CROWNW
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, IDTREE, IMC, ISP
+    use CONTRL_MOD, only: ICYC, JOSTND, IY, FINTM
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -46,8 +47,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !     ISNADD - VECTOR OF SNAGS THAT NEED TO BE ADDED
     !     SNASCO - SNAG SCORE

@@ -27,6 +27,8 @@ contains
          &PERCOV, PRDUFF, SETDECAY, TODUFF
     use FMFCOM_MOD, only: CCCHNG
     use ARRAYS_MOD, only: CRWDTH, DBH, ISP
+    use PLOT_MOD, only: ISISP, ITYPE, SITEAR
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -66,8 +68,6 @@ contains
 
     !     Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     Variable declarations.
 

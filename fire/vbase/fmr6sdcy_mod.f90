@@ -14,6 +14,8 @@ contains
 
   subroutine FMR6SDCY (KSP, DBH, X, Y, SML)
     use DBCHK_MOD, only: DBCHK
+    use PLOT_MOD, only: ITYPE
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -74,8 +76,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  Variable declarations.
 

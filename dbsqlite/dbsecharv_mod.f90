@@ -26,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: fsql3_tableexists,fsql3_exec,fsql3_prepare
@@ -124,11 +123,11 @@ contains
        &ft3Volume, ft3Value, bfVolume, bfValue, totalValue)
 
     use DB_STATE_MOD, only: IDBSECON, IOUTDBREF
+    use PLOT_MOD, only: FIAJSP, JSP, PLNJSP
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90' !Contains MAXSP
-    include 'PLOT.f90' !Contains JSPIN(speciesId,speciesSymboltype), JSP, FIAJSP, & PLNJSP
 
     ! Variables
     integer :: fsql3_bind_int,fsql3_bind_text,fsql3_bind_double,fsql3_step,fsql3_errmsg,fsql3_reset,iRet

@@ -13,6 +13,8 @@ module OPINIT_MOD
 contains
 
   subroutine OPINIT
+    use OPCOM_MOD, only: MAXACT, MAXEVA, MAXPRM, MXTST4, LBSETS, LOPEVN, LTSTV4, ICACT, ICOD, &
+         &IEPT, IEVA, IEVT, ILGNUM, IMGL, IMPL, ISEQDN, ITOPRM, ITST5, LENSLS, LENAGL
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JUNE 1981 - MOSCOW
@@ -21,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: I

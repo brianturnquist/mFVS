@@ -20,6 +20,9 @@ contains
     use UPCASE_MOD, only: UPCASE
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MAXCOD, MAXPRM, MXEXPR, MXPTDO, CEXPRS, LEVUSE, LOPEVN, ICOD, IEPT, &
+         &IMGL, IMPL, ITOPRM, IACT, IDATE, IEVCOD, IOPSRT, IPTODO, PARMS, &
+         &RECORD => WKSTR3_RECORD
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JULY 1988 - MOSCOW
@@ -41,13 +44,10 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: ICYC,IRECNT,IPRMPT,IACTK,IDT,IREAD,JOSTND,KODE,ICEX
     integer :: J,K,I,IAMP,IRC,IRTNCD
-    character(len=80) :: RECORD
-    equivalence (RECORD,WKSTR3)
     character(len=10) :: KARD(12)
     character(len=8) :: KEYWRD
     logical :: DEBUG

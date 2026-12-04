@@ -17,6 +17,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CROWNW, CWD2B, CWD2B2, DKRCLS, FMICR, OLDCRL, OLDHT, OLDCRW, TFALL
     use ARRAYS_MOD, only: DBH, HT
+    use PLOT_MOD, only: KODFOR
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -66,8 +68,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Variable declarations.
     ! Variables

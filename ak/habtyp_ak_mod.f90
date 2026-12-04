@@ -15,6 +15,7 @@ contains
 
   subroutine HABTYP_AK (KARD2,ARRAY2)
     use VARCOM_MOD, only: PCOM
+    use CONTRL_MOD, only: LSTART, ICL5, JOSTND
     implicit none
 
     !  DUMMY HABITAT ROUTINE USED IN VARIANTS THAT DON'T USE
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(len=10) :: KARD2

@@ -18,13 +18,13 @@ contains
     use ESCOM2_MOD, only: FHAB, FPRE, PXCS
     use ESHAP_MOD, only: IFO, XESMLT
     use PDEN_MOD, only: OVER
+    use PLOT_MOD, only: ELEV
     implicit none
 
     !     PREDICT THE PROBABILITY OF EXCESS SPECIES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: PN

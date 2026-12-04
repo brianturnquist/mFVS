@@ -37,6 +37,8 @@ contains
          &ICMRPT, ICHRPT, IOUTDBREF, IINDBREF, ICALIB, ISTATS1, ISTATS2, IREG1, IREG2, IREG3, &
          &IREG4, IREG5, IPOTFIREC, IVBCSUM, IVBCTRELST, IVBCCUTLST, IVBCATRLST, DSNOUT, DSNIN, &
          &CASEID
+    use PLOT_MOD, only: NPLT
+    use CONTRL_MOD, only: LFLAG, MORDAT, IREAD, IRECNT, JOSTND, IY
     implicit none
 
     !     OPTION PROCESSOR FOR DATA BASE CONNECTIVITY
@@ -48,9 +50,7 @@ contains
     ! Common blocks
     include  'PRGPRM.f90'
 
-    include  'CONTRL.f90'
 
-    include  'PLOT.f90'
 
 
     ! Variables

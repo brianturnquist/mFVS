@@ -35,6 +35,9 @@ contains
     use MCNVRT_MOD, only: MCNVRT
     use ECOPLS_MOD, only: ECOPLS
     use METRIC_MOD, only: N_METRIC_PRMS
+    use KEYCOM_MOD, only: TABLE
+    use OPCOM_MOD, only: MAXACT, CTSTV5, IMGL, IACT, IDATE, IMGPTS, IOPCYC, IOPSRT, ISEQ, PARMS
+    use CONTRL_MOD, only: JOSTND, NCYC, IY
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -53,9 +56,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
-    include 'KEYCOM.f90'
 
     ! Variables
     integer :: I1,I,ICY,I2,II,IACTK,IDT,KEY,LOC,J1,J2,J,ID,K

@@ -16,13 +16,13 @@ subroutine BLKDAT_AK
   use HTCAL_MOD, only: HCOR2
   use PDEN_MOD, only: REGNBK
   use VARCOM_MOD, only: HTT1, HTT2, HTT11, HTT12, HTT13
+  use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
+       &RCOR2
   implicit none
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-  include 'KEYCOM.f90'
-  include 'PLOT.f90'
   include 'RANCOM.f90'
 
   ! SPECIES LIST FOR ALASKA VARIANT.

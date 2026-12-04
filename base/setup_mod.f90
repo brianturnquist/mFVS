@@ -15,6 +15,7 @@ contains
   subroutine SETUP
     use VARCFG_MOD, only: CFG_MAXSP
     use ARRAYS_MOD, only: IND1, IND2
+    use CONTRL_MOD, only: IREC1, ITRN, IBEGIN, IREF, ISCT, KOUNT
     implicit none
 
     !     SET UP THE INDEX POINTERS FOR IND1( SPECIES INDICES ).
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IX,LAST,I,IR,KNT,ISTART,NEXT,J

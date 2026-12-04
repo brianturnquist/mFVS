@@ -14,6 +14,8 @@ contains
 
   subroutine ALGSPP (CTOK,LEN,NUM,IRC)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: NAMGRP, NSPGRP
     implicit none
 
     !     CALLED FROM ALGKEY
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=20) :: CTOK

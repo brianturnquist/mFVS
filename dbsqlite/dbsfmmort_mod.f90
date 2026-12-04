@@ -18,6 +18,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
     use DB_STATE_MOD, only: IMORTF, IOUTDBREF, CASEID
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE MORTALITY REPORT
@@ -33,7 +34,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

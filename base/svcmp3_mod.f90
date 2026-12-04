@@ -15,6 +15,7 @@ contains
   subroutine SVCMP3
     use SVS_STATE_MOD, only: JSVOUT, NSVOBJ, IOBJTP, IS2F
     use WORKCM_MOD, only: IWKCM1 => WORK1_INT
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: ISVOBJ,IPT

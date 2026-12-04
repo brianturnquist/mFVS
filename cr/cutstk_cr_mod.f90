@@ -16,6 +16,8 @@ contains
   subroutine CUTSTK_CR
     use VARCFG_MOD, only: CFG_MAXSP
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, WK4
+    use PLOT_MOD, only: IMODTY, NONSTK, PI, RMSQD, SDIDEF
+    use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
     !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
@@ -23,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,IC,IGRP,IULIM,IG,JPNUM,JSPCUT,JTYP

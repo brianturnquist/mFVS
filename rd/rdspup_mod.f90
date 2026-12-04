@@ -19,6 +19,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBIU
     use RDADD_MOD, only: LBORAX, LSPFLG, ISDATE, MAXRR, BODBH, BOTRT, DBHOUT, DBHUIN, RTOUT, &
          &RTUIN, SPDBH, SPINF, STOUT, STUIN
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !  Purpose :
@@ -65,7 +66,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Local variable declarations.
 

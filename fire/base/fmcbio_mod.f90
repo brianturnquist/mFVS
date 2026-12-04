@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use METRIC_MOD, only: INTOCM, TMTOTI
     use FMPROP_MOD, only: BIOGRP
+    use CONTRL_MOD, only: ICYC, JOSTND, DBHMIN
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -40,8 +41,6 @@ contains
 
     !     COMMON INCLUDE FILES
 
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS
 

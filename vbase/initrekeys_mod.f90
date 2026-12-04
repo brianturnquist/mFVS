@@ -23,10 +23,10 @@ contains
   subroutine INKTIMEINT(I2,LNOTBK,ARRAY,I,KEYWRD,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
+    use CONTRL_MOD, only: IRECNT, JOSTND, IY
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: I2
     logical :: LNOTBK(12)
@@ -63,10 +63,10 @@ contains
   subroutine INKNUMCYCLE(ARRAY,KEYWRD,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
+    use CONTRL_MOD, only: IRECNT, JOSTND, NCYC
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     real :: ARRAY(12)
     character(len=8) :: KEYWRD
@@ -85,10 +85,10 @@ contains
 
   subroutine INKTREELIST(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: JOLIST, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDT
     logical :: LNOTBK(12)
@@ -130,10 +130,10 @@ contains
     use DBPRSE_MOD, only: DBPRSE
     use DBALL_MOD, only: DBALL
     use DBCHK_MOD, only: DBCHK
+    use CONTRL_MOD, only: IREAD, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)
@@ -174,10 +174,10 @@ contains
   subroutine INKADDFILE(LNOTBK,KEYWRD,ARRAY,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
+    use CONTRL_MOD, only: ICL1, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LNOTBK(12)
     character(len=8) :: KEYWRD
@@ -205,10 +205,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND, AUTMAX, AUTMIN, EFF
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDT
     logical :: LNOTBK(12)
@@ -263,11 +263,11 @@ contains
   subroutine INKNOCALIB(IS,KEYWRD,ARRAY,KARD,IGRP,IULIM,IG,IGSP,ILEN,LKECHO,J)
     use SPDECD_MOD, only: SPDECD
     use HTCAL_MOD, only: LHTCAL
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: LDGCAL, IRECNT, JOSTND, ISPGRP
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer :: IS
     character(len=8) :: KEYWRD
@@ -329,11 +329,11 @@ contains
   subroutine INKNOHTDREG(IS,KEYWRD,ARRAY,KARD,IGRP,IULIM,IG,IGSP,LNOTBK,ILEN,LKECHO,&
        &J)
     use SPDECD_MOD, only: SPDECD
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: LHTDRG, IRECNT, JOSTND, ISPGRP
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer :: IS
     character(len=8) :: KEYWRD
@@ -427,10 +427,10 @@ contains
   subroutine INKCHEAPO(LNOTBK,ARRAY,LKECHO,KEYWRD)
     use ECVOLS_MOD, only: ECAVAL
     use ECON_MOD, only: LECBUG, LECON, JOSUME
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)
@@ -453,10 +453,10 @@ contains
   subroutine INKCOMPRESS(LNOTBK,ARRAY,IDT,KODE,LKECHO,KEYWRD,I)
     use VARCFG_MOD, only: CFG_MAXTRE
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)
@@ -484,10 +484,10 @@ contains
   subroutine INKCALBSTAT(LNOTBK,ARRAY,LKECHO,KEYWRD)
     use ECON_MOD, only: JOSUME
     use CALCOM_MOD, only: NCALHT, FNMIN
+    use CONTRL_MOD, only: JOCALB, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)
@@ -514,10 +514,10 @@ contains
   end subroutine INKCALBSTAT
 
   subroutine INKDELOTAB(JJTAB,LNOTBK,ARRAY,I,LKECHO,KEYWRD)
+    use CONTRL_MOD, only: JOSTND, ITABLE
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: JJTAB
     logical :: LNOTBK(12)
@@ -567,10 +567,10 @@ contains
 
   subroutine INKCUTLIST(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: JOLIST, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDT
     logical :: LNOTBK(12)
@@ -605,10 +605,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDT
     integer :: IPRMPT
@@ -653,11 +653,11 @@ contains
 
   subroutine INKMANAGED(IDT,LNOTBK,ARRAY,KODE,LKECHO,KEYWRD)
     use OPNEW_MOD, only: OPNEW
+    use PLOT_MOD, only: MANAGD
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer :: IDT
     logical :: LNOTBK(12)
@@ -688,10 +688,10 @@ contains
 
   subroutine INKFVSSTAND(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDT
     logical :: LNOTBK(12)
@@ -727,10 +727,10 @@ contains
   subroutine INKPOINTREF(LNOTBK,ARRAY,KEYWRD,KARD,LKECHO)
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
+    use CONTRL_MOD, only: IRECNT, ITHNPI, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)
@@ -759,10 +759,10 @@ contains
   end subroutine INKPOINTREF
 
   subroutine INKECHO(LKECHO,JRECNT,KEYWRD)
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LKECHO
     integer :: JRECNT
@@ -783,10 +783,10 @@ contains
     use KEYDMP_MOD, only: KEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use WORKCM_MOD, only: IWORK1
+    use CONTRL_MOD, only: IRECNT, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: NEWYR
     real :: ARRAY(12)
@@ -826,10 +826,10 @@ contains
 
   subroutine INKATRTLIST(IDT,LNOTBK,ARRAY,NP,KODE,LKECHO,KEYWRD)
     use OPNEW_MOD, only: OPNEW
+    use CONTRL_MOD, only: JOLIST, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     integer :: IDT
     logical :: LNOTBK(12)
@@ -854,10 +854,10 @@ contains
 
   subroutine INKORGANON(LKECHO,KEYWRD,DEBUG,LNOTRE)
     use EXORGANON_MOD, only: ORIN
+    use CONTRL_MOD, only: VARACD, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     logical :: LKECHO
     character(len=8) :: KEYWRD

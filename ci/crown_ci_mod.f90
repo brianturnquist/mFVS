@@ -24,6 +24,8 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use PDEN_MOD, only: PCCF
     use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT
+    use PLOT_MOD, only: AVH, BA, FINT, ORMSQD, RELDEN, RMAI, SDIAC, TPROB, SDIDEF, SITEAR
+    use CONTRL_MOD, only: LSTART, ICYC, IREC2, ITRN, JOSTND, ISCT, ISPGRP, BAMAX
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -46,8 +48,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

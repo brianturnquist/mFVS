@@ -124,8 +124,12 @@ def build(directory: Path) -> Path:
     original = original.replace("subroutine DBSREFERENCE\n", "subroutine DBSREFERENCE\n"
                                 "  use NATIVE_EXTENTS_MOD, only: MAXSP_IE\n"
                                 "  use DB_STATE_MOD, only: IoutDBref, CASEID\n"
+                                "  use CONTRL_MOD, only: CFCTYPE, LZEIDE, DBHMIN, STMP, TOPD, SCFMIND, SCFTOPD, SCFSTMP\n"
+                                "  use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP, KODFOR, SDIDEF, SITEAR\n"
                                 "  use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD\n", 1)
     original = original.replace("  include 'DBSCOM.f90'\n", "", 1)
+    original = original.replace("  include 'CONTRL.f90'\n", "", 1)
+    original = original.replace("  include 'PLOT.f90'\n", "", 1)
     original = original.replace("  include 'VOLSTD.f90'\n", "", 1)
     original = original.replace("do I = 1,MAXSP", "do I = 1,MAXSP_IE", 1)
     (directory / "original.f90").write_text(original.replace(LEAK, REPAIR).replace(
@@ -137,9 +141,9 @@ def build(directory: Path) -> Path:
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in source_entries(manifest)}
     # The checked module routines are the same ones used in the combined build.
-    modules = ("volstd_mod.f90", "db_state_mod.f90", "db_transaction_mod.f90",
+    modules = ("plot_mod.f90", "volstd_mod.f90", "db_state_mod.f90", "db_transaction_mod.f90",
                "dbsreference_mod.f90", "dbsfmcanpr_mod.f90", "dbsecharv_mod.f90")
-    for name in ("PRGPRM.f90", "CONTRL.f90", "PLOT.f90",
+    for name in ("PRGPRM.f90", "contrl_mod.f90",
                  "native_extents_mod.f90", "varcfg_mod.f90", "sqlite3.c", "fvsqlite3.c",
                  *modules):
         shutil.copy2(selected[name], directory / name)
@@ -151,7 +155,8 @@ def build(directory: Path) -> Path:
                     "-DSQLITE_OMIT_LOAD_EXTENSION", "sqlite3.c", "fvsqlite3.c", "probes.c"],
                    cwd=directory, check=True)
     subprocess.run(["gfortran", "-cpp", "-DCMPgcc", "-g", "-fcheck=all", "-fbacktrace",
-                    "-ffpe-trap=invalid,zero,overflow", "native_extents_mod.f90", "varcfg_mod.f90", "dbscase_stub_mod.f90",
+                    "-ffpe-trap=invalid,zero,overflow", "native_extents_mod.f90", "contrl_mod.f90",
+                    "varcfg_mod.f90", "dbscase_stub_mod.f90",
                     *modules, "original.f90", "unrepaired.f90",
                     "driver.f90", "sqlite3.o", "fvsqlite3.o", "probes.o",
                     "-o", "check"], cwd=directory, check=True)

@@ -20,6 +20,8 @@ contains
     use COEFFS_MOD, only: COR, COR2
     use VARCOM_MOD, only: PTBAA
     use ARRAYS_MOD, only: HT, ITRE, PCT
+    use PLOT_MOD, only: ASPECT, SLOPE, SITEAR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  GIANT SEQUOIA AND COASTAL REDWOOD (EQUATIONS FIT BY MARK CASTLE IN
@@ -28,8 +30,6 @@ contains
     !  FOR THESE SPECIES.  PBAL IS RETURNED FOR THE CALLER'S DIAGNOSTICS.
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer :: I,ISPC
     real    :: D,CR,BAL,PRD,CONSPP,PBAL,DDS,DGLT,BRAT
@@ -54,6 +54,7 @@ contains
 
   subroutine RWGSDG(ISPC,D,H,CR,PBAL,PRD,CONSPP,DGLT,BRAT,DDS)
     use BRATIO_MOD, only: BRATIO
+    use PLOT_MOD, only: ASPECT, SLOPE
     implicit none
 
     !  GS/RW OUTSIDE-BARK DIAMETER INCREMENT DGLT, CONVERTED WITH THE
@@ -62,7 +63,6 @@ contains
     !  ALSO CALLED DIRECTLY BY NC, WHICH HAS ITS OWN DIAGNOSTICS.
 
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     integer :: ISPC
     real    :: D,H,CR,PBAL,PRD,CONSPP,DGLT,BRAT,DDS
@@ -86,6 +86,7 @@ contains
 
   subroutine DGFRA(ISPC,D,BARK,DIAGR,DDS)
     use COEFFS_MOD, only: COR, COR2
+    use PLOT_MOD, only: BA
     implicit none
 
     !  RED ALDER, USED BY EC, SO, OP, PN AND WC WITH THE CALLER'S BARK
@@ -94,7 +95,6 @@ contains
     !  RETURNS DIAMETER INCREMENT DIAGR AND LN(DDS) WITH COR2 AND COR.
 
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     integer :: ISPC
     real    :: D,BARK,DIAGR,DDS,CONST

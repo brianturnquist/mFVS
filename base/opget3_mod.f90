@@ -15,6 +15,7 @@ contains
   subroutine OPGET3 (IACTK,IDT,IYR1,IYR2,ISQNUM,MXPM,NPRMS, &
        & PRMS,KODE)
     use OPEVAL_MOD, only: OPEVAL
+    use OPCOM_MOD, only: IMGL, IACT, IDATE, IOPSRT, PARMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JUNE 1981 - MOSCOW
@@ -43,7 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: KODE,NPRMS,ISQNUM,IYR1,IYR2,IDT,IACTK,MXPM,IFIND,NTIMES

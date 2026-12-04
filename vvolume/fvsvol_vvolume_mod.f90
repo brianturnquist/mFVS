@@ -40,6 +40,9 @@ contains
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD, LOGDIA, LOGVOL, CFLDIA, &
          &CFLVOL, BFLDIA, BFLVOL
     use ARRAYS_MOD, only: HT2TD, IMC
+    use PLOT_MOD, only: FIAJSP, JSP, IFOR, ISTATE, KODFOR
+    use CONTRL_MOD, only: CFCTYPE, BFCTYPE, VARACD, LFIANVB, ICYC, JOSTND, METHB, DBHMIN, STMP, &
+         &TOPD, SCFMIND, SCFTOPD, SCFSTMP
     implicit none
 
     !  THIS SUBROUTINE CALLS THE VOLINIT ROUTINE TO ACCESS THE
@@ -50,8 +53,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=1) :: CTYPE

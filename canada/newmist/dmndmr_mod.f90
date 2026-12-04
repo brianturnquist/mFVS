@@ -15,6 +15,7 @@ contains
   subroutine DMNDMR
     use DMRANN_MOD, only: DMRANN
     use DMCOM_MOD, only: CRTHRD, SUPRSD, ACTIVE, DEAD_BC, MAXBC, DMRATE, DMINF, DMINF_BC
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     ! **DMNDMR -- NISI  Date of last revision: 04/06/04
@@ -66,7 +67,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: i,j,k,L

@@ -13,6 +13,7 @@ module EVAGE_MOD
 contains
 
   subroutine EVAGE (IDTE)
+    use OPCOM_MOD, only: IEVA, IEVT, IEVACT, IEVNTS
     implicit none
 
     !     CALLED FROM EVMON, AGES THE EVENTS WHICH HAVE ALREADY OCCURED
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IDTE,ISTRT,NEVA,NE,IEN,I1,I

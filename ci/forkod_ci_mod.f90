@@ -13,6 +13,8 @@ contains
 
   subroutine FORKOD_CI
     use ERRGRO_MOD, only: ERRGRO
+    use PLOT_MOD, only: IFOR, IGL, KODFOR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  **FORKOD--CI   DATE OF LAST REVISION:  06/20/11
@@ -22,8 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  NATIONAL FORESTS:
     !  117 = NEZ PERCE

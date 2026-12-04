@@ -16,6 +16,8 @@ contains
     use PVREF4_MOD, only: PVREF4
     use ERRGRO_MOD, only: ERRGRO
     use CICOM_MOD, only: ICINDX, ICITYP
+    use PLOT_MOD, only: CPVREF, ITYPE, KODTYP
+    use CONTRL_MOD, only: LSTART, ICL5, JOSTND
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO SUBSCRIPTS:
@@ -25,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LPVCOD,LPVREF,LPVXXX

@@ -19,6 +19,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: BURNYR, FIRKIL, FMICR, LFMON, LFMON2, PBURNYR
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP, ITRE, PROB, WK2
+    use PLOT_MOD, only: IFINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -41,8 +43,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,YEAR,ICALL,ISHAG

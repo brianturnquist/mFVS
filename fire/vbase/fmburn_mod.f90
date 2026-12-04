@@ -31,6 +31,7 @@ contains
     use FMCOM_MOD, only: BURNYR, COVTYP, CRBURN, PBSCOR, PERCOV
     use FMFCOM_MOD, only: ATEMP, BURNSEAS, CANCLS, CORFAC, FIRTYPE, FLAG, FMDEP, FMLOAD, FWIND, &
          &IFLOGIC, IDRYB, IDRYE, LFLBRN, MOIS, MOISEX, RFINAL, SCH, SURFVL, TCLOAD, CFIM_ON
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND, IY
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -69,7 +70,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS.
 

@@ -14,6 +14,7 @@ contains
 
   subroutine SGDECD (ISPC,KARD,IFLAG)
     use UPCASE_MOD, only: UPCASE
+    use CONTRL_MOD, only: NAMGRP, NSPGRP
     implicit none
 
     !     DECODE THE SPECIES GROUP CODE.
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IFLAG,ISPC,J,I

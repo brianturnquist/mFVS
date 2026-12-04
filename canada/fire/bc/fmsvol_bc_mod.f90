@@ -55,7 +55,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.
 

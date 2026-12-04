@@ -13,6 +13,7 @@ module CVMAPSP_MOD
 contains
 
   subroutine CVMAPSP (MAPISP)
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  **CVMAPSP** MAPS EACH VARIANT SPECIES TO ONE OF THE ORIGINAL 11 NI
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: MAPISP(49),MAPAK(49),MAPCA(49),MAPBM(49),MAPCI(49),MAPCR(49),MAPEC(49),MAPEM(49),&

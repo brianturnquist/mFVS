@@ -27,6 +27,9 @@ contains
     use VARCOM_MOD, only: PTBALT
     use WORKCM_MOD, only: IWORK1, WORK3
     use ARRAYS_MOD, only: CFV, DBH, DG, HT, IND1, ISP, ITRE, PROB, WK2
+    use PLOT_MOD, only: IPTINV, BA, FINT, PMSDIL, PMSDIU, SDIMAX
+    use CONTRL_MOD, only: LZEIDE, ICYC, ITRN, JOSTND, ISCT, ISPGRP, IY, BAMAX, DBHSTAGE, &
+         &DBHZEIDE, SIZCAP
     implicit none
 
     ! VWC $Id$
@@ -68,8 +71,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  DEFINITIONS:
     !      BM1 --  ARRAY CONTAINING INTERCEPT COEFFICIENTS FOR SURVIVAL EQUATION

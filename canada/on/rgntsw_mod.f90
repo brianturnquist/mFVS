@@ -30,6 +30,8 @@ contains
     use HTCAL_MOD, only: IFINTH
     use MULTCM_MOD, only: XRDMLT, XRHMLT
     use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ISP, PCT, PROB, WK3
+    use PLOT_MOD, only: ATBA, ATCCF, BA, FINT, RELDEN, RMSQD, SITEAR
+    use CONTRL_MOD, only: LSTART, LTRIP, ICYC, ITRN, JOSTND, ISCT, IY, DGSD, YR, SIZCAP
     implicit none
 
     !  THIS SUBROUTINE PREDICTS DIAMETER AND HT GROWTH FOR SOFTWOODS THAT
@@ -57,8 +59,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES:
 

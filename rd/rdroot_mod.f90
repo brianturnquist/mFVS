@@ -14,6 +14,7 @@ contains
 
   subroutine RDROOT(I,A,ANS,F1,F2,HEI)
     use RDADD_MOD, only: SDISLP, YINCPT
+    use PLOT_MOD, only: BA, GROSPC, OLDTPA, ORMSQD
     implicit none
 
     !  FUNCTION FOR CALCULATING THE ROOT RADIUS OF LIVE TREES
@@ -45,7 +46,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I

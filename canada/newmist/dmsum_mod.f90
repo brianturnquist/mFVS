@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use DMCOM_MOD, only: RADIUS, VOLUME, MESH, MXHT, FPM, PIE, HLFPIE, DMRDMX
     use ARRAYS_MOD, only: HT, ICR
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     ! **DMSUM --     DATE OF LAST REVISION:  02/23/96
@@ -79,8 +80,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Argument list variables.
 

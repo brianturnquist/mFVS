@@ -37,6 +37,7 @@ contains
          &LONECT, MINRR, MAXRR, PINT, ANUINF, BODBH, BOTRT, DBHOUT, DBHUIN, DECFN, DPROB, &
          &FFPROB, OAKL, PLPROP, PROAKL, RINNF, RINUF, RISTU, RRNEW, RSITFN, RTOUT, RTUIN, &
          &SDISLP, SDNORM, SPDBH, SPINF, SPPROP, SPTRAN, SPYTK, STOUT, STUIN, YINCPT, YRSITF
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  Purpose :
@@ -150,8 +151,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
     include 'RRANN.f90'
 
     !.... Local variable declarations.

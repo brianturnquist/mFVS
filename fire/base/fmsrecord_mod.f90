@@ -17,12 +17,11 @@ contains
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3
     use FMCOM_MOD, only: LSHEAD
     use FMFCOM_MOD, only: JSNOUT
+    use PLOT_MOD, only: NPLT, JSP
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer, intent(in) :: IYR,YRLAST
     real, intent(inout) :: TOTDBH(MAXSP,100,6),TOTHTH(MAXSP,100,6)

@@ -17,6 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use METRIC_MOD, only: MTOFT, INTOCM, FTTOM, M3TOFT3
     use ARRAYS_MOD, only: ABIRTH
+    use CONTRL_MOD, only: ICYC, JOSTND, STMP, TOPD
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE SPECIAL VOLUME EQUATIONS SUBMITTED
@@ -37,8 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG,LTOTAL

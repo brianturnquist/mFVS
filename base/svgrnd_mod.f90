@@ -17,6 +17,7 @@ contains
     use SVRANN_MOD, only: SVRANN
     use FMSVFL_MOD, only: FMGETFL
     use SVS_STATE_MOD, only: ICOLIDX, IGRID, IMETRIC, NIMAGE
+    use CONTRL_MOD, only: KWDFIL
     implicit none
 
     !     SVS BASIC GROUND DEFINITION GENERATION
@@ -79,7 +80,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(len=256) :: GRIDLINE

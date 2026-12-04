@@ -16,6 +16,8 @@ contains
 
   subroutine VARMRT_VBASE(TOKILL,DEBUG,SUMKIL)
     use ARRAYS_MOD, only: HT, ISP, PROB, WK2
+    use PLOT_MOD, only: AVH
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     ! SUBROUTINE TO DISTRIBUTE MORTALITY ACCORDING TO PERCENTILE AND
@@ -23,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: VARADJ,TEMWK2(MAXTRE),EFFTR(MAXTRE)

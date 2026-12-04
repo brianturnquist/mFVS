@@ -23,12 +23,12 @@ contains
     use DB_STATE_MOD, only: IOUTDBREF, IVBCATRLST, CASEID
     use ARRAYS_MOD, only: CFV, IDTREE, IND1, ISP, ITRE, ITRUNC, PROB, MCFV, SCFV, ABVGRD_BIO, &
          &MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_BIO, FOLI_CARB
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP, IPVEC, GROSPC
+    use CONTRL_MOD, only: LFIANVB, ICYC, ITRN, ISCT, IY
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=8) :: TID

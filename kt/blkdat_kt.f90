@@ -15,14 +15,15 @@ subroutine BLKDAT_KT
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
   use KOTCOM_MOD, only: KOTHAB
+  use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
+       &RCOR2
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'CONTRL.f90'
-  include 'PLOT.f90'
   include 'RANCOM.f90'
 
   KOTHAB = [integer :: 10,65,70,74,79,91,92,93,95,100,110,120,130,140,141,&

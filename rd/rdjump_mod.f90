@@ -21,6 +21,7 @@ contains
     use RDARRY_MOD, only: FPROB, ROOTL
     use RDADD_MOD, only: ICENSP, SPPROP
     use ARRAYS_MOD, only: IND1
+    use CONTRL_MOD, only: ITRN, ISCT
     implicit none
 
     !  Purpose :
@@ -55,8 +56,6 @@ contains
 
     !.... Common include files
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variable declarations
 

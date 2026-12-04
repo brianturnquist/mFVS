@@ -32,12 +32,12 @@ contains
     use WORKCM_MOD, only: WORK1
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HT2TD, HTG, ICR, IDTREE, &
          &IMC, IND1, ISP, ISPECL, ITRE, ITRUNC, LBIRTH, NORMHT, PCT, PROB, WK1, MCFV, SCFV
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP, IFINT, IPVEC, GROSPC
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, ISCT, IY
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
     include 'wdbkwtdata.inc'
 
     ! Variables

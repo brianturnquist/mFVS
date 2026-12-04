@@ -15,6 +15,8 @@ contains
   subroutine FINDAG_NE(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX1,HTMAX2,&
        &DEBUG)
     use HTCALC_MOD, only: HTCALC
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  THIS ROUTINE FINDS EFFECTIVE TREE AGE
@@ -23,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DECLARATIONS
 

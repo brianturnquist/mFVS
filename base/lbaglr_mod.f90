@@ -15,6 +15,7 @@ contains
   subroutine LBAGLR (KEYWRD,JOSTND,IREAD,IRECNT,RECORD,KODE)
     use RCDSET_MOD, only: RCDSET
     use LBSTRD_MOD, only: LBSTRD
+    use OPCOM_MOD, only: WKSTR1, WKSTR2, WKSTR3, AGLSET, LBSETS, LOPEVN, IEVA, LENAGL
     implicit none
 
     !     READ AN ACTIVITY GROUP LABEL FOR THE CURRENT ACTIVITY GROUP.
@@ -30,7 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     character(len=8) :: KEYWRD

@@ -41,11 +41,10 @@ contains
   end function VARIANT_SELECTED
 
   subroutine SET_VARIANT_CONFIG(CODE,METRIC,SPECIES,TREES,PLOTS,SPROUTING,FORESTS)
+    use CONTRL_MOD, only: VARACD
     character(len=2), intent(in) :: CODE
     logical, intent(in) :: METRIC
     integer, intent(in) :: SPECIES,TREES,PLOTS,SPROUTING,FORESTS
-
-    include 'CONTRL.f90'
 
     CFG_VARIANTCD = CODE
     CFG_LMETRICVAR = METRIC
@@ -56,8 +55,8 @@ contains
     CFG_NSPSPE = SPROUTING
     CFG_MXFRCDS = FORESTS
 
-    ! Keep the existing CONCHR layout and the name used in model reports.
-    ! The selected configuration is the sole writer of its identity.
+    ! Set the initial report and restart field. CHGET can restore VARACD
+    ! from a saved stand without changing the selected configuration.
     VARACD = CFG_VARIANTCD
   end subroutine SET_VARIANT_CONFIG
 

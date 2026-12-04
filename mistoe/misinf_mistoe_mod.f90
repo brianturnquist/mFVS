@@ -85,6 +85,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use MISCOM_MOD, only: DMFLAG, IMIST, MISFIT
     use ARRAYS_MOD, only: HT, IND1, ISP, PROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !.... Parameter statements.
@@ -96,7 +97,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

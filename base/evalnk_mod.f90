@@ -14,6 +14,7 @@ contains
 
   subroutine EVALNK (JOSTND,IEN,IALNK)
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: IEVA, IEVACT
     implicit none
 
     !     CALLED FROM EVMON:  FOR A GIVEN EVENT, IEN, FINDS A
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IALNK,IEN,JOSTND,N,I

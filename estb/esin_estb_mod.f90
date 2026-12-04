@@ -36,14 +36,14 @@ contains
          &PSLO
     use ESHAP2_MOD, only: IPPR => PNN_INT
     use ESWSBW_MOD, only: NBWHST, IBWHST
+    use PLOT_MOD, only: NSP, IPVEC
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, LSTKNT, ISPGRP
     implicit none
 
     !     OPTION PROCESSOR FOR ESTABLISHMENT MODEL
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     INTERNAL STORAGE
 

@@ -17,6 +17,8 @@ contains
     use EXRD_MOD, only: RDPRIN
     use ERRGRO_MOD, only: ERRGRO
     use ARRAYS_MOD, only: DBH, IDTREE, ISP, PROB
+    use PLOT_MOD, only: BAF, BRK, FINT, FPA, GROSPC, PI, TFPA
+    use CONTRL_MOD, only: IREC1, IREC2, ITRN, JOSTND, FINTM
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE NUMBER OF TREES PER ACRE EACH
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !       VP -- VARIABLE PLOT EXPANSION FACTOR.  IF BAF IS NEGATIVE,
     !             VP IS SET TO ZERO, AND BAF IS ASSUMED TO BE THE

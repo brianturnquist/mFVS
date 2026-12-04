@@ -18,6 +18,7 @@ contains
     use DMCOM_MOD, only: ACTIVE, MAXBC, NEWMOD, BC
     use MISCOM_MOD, only: FSTMIS, FSTTBL, MISFLG, PRTMIS, USEMRT, MISCYC, IMOUT1, IMOUT2, &
          &IMOUT3, IMOUT4, JRAN, IDMSOUT, IMIST, DMMMLT, DMMTPA, PRFMST, YNGMLT, YPLMLT
+    use CONTRL_MOD, only: YR
     implicit none
 
     !  **MISIN0--    Date of last revision:  04/01/11
@@ -81,7 +82,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

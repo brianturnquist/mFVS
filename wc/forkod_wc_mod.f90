@@ -14,6 +14,8 @@ contains
 
   subroutine FORKOD_WC
     use ERRGRO_MOD, only: ERRGRO
+    use PLOT_MOD, only: IFOR, IGL, KODFOR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !     TRANSLATES FOREST CODE INTO A SUBSCRIPT, IFOR, AND IF
@@ -21,8 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !  NATIONAL FORESTS:
     !  603 = GIFFORD PINCHOT

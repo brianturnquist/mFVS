@@ -14,6 +14,7 @@ module R6CRWD_VSO_MOD
 contains
 
   subroutine R6CRWD_VSO(ISPC,D,H,CRWDTH)
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  THIS ROUTINE COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.
@@ -89,7 +90,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: BG1(30),BG2(30),SM(30),CRWDTH,H,D

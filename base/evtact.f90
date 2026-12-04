@@ -8,6 +8,8 @@ subroutine EVTACT
   use ALGCMP_MOD, only: ALGCMP
   use UPCASE_MOD, only: UPCASE
   use ERRGRO_MOD, only: ERRGRO
+  use OPCOM_MOD, only: MAXCOD, MAXEVA, MAXPRM, MXEXPR, MXPTDO, CEXPRS, LOPEVN, ICOD, IEPT, IEVA, &
+       &IEVT, ILGNUM, IMPL, ITOPRM, IEVACT, IEVCOD, IPTODO, PARMS, RECORD => WKSTR3_RECORD
   implicit none
 
   !     ESTABLISHES THE LINKAGE BETWEEN AN EVENT, REFERENCED BY THE MOST
@@ -31,16 +33,13 @@ subroutine EVTACT
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'OPCOM.f90'
 
   ! Variables
   logical :: LNOTBK(12),DEBUG,LKECHO
   character(len=8) :: KEYWRD
   character(len=10) :: KARD(12)
-  character(len=80) :: RECORD
   real    :: ARRAY(12)
   integer :: IPRMPT,IRECNT,IREAD,JOSTND,ICEX,J,K,I,IAMP,IRC,IRTNCD
-  equivalence (RECORD,WKSTR3)
 
   entry EVALSO (DEBUG,JOSTND,IREAD,IRECNT,KEYWRD,ARRAY,LNOTBK, &
        & KARD,IPRMPT)

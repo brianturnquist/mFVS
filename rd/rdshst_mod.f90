@@ -14,6 +14,7 @@ contains
 
   subroutine RDSHST
     use RDCOM_MOD, only: ROOTH, RROOTT, WK22, XMTH
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  SUBROUTINE FOR UPDATING THE STUMP HISTORY ARRAYS
@@ -32,7 +33,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,J,K,KK

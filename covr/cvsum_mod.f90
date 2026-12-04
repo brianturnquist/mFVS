@@ -20,6 +20,8 @@ contains
          &PCXHT, PIND, PROXHT, SCOV, SCV, SD2XHT, SDIAM, SH, SHT, SPB, STDHT, TCVOL, TOTBMS, &
          &TPCTCV, TPROAR, TRECW, TRETOT, TRFBMS, TRSH, TXHT, VOLXHT
     use ARRAYS_MOD, only: DBH, HT, ICR, PROB
+    use PLOT_MOD, only: IAGE, AVH
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !  COMPUTES CROWN PROJECTION AREA, NUMBER OF TREES, AND SUMS OF
@@ -115,8 +117,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: LOWLIM

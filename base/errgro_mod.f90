@@ -16,14 +16,14 @@ contains
   subroutine ERRGRO (LRETRN,IERRN)
     use DBSERROR_MOD, only: DBSERROR
     use CMDLINE_MOD, only: fvsSetRtnCode
+    use PLOT_MOD, only: NPLT
+    use CONTRL_MOD, only: ICCODE, IREC1, IRECNT, IRECRD, JOSTND, LSTKNT, NSTKNT
     implicit none
 
     !     ERROR PROCESSOR FOR THE FOREST VEGETATION SIMULATOR.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
 
     ! Variables

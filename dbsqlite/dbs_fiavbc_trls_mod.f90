@@ -21,14 +21,14 @@ contains
     use ARRAYS_MOD, only: CFV, IDTREE, IND1, ISP, ITRE, ITRUNC, PROB, WK2, MCFV, SCFV, &
          &ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_BIO, &
          &FOLI_CARB
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP, IPVEC, FINT, GROSPC
+    use CONTRL_MOD, only: LFIANVB, ICYC, IREC2, ITRN, ISCT, IY, FINTM
     implicit none
 
     !     PURPOSE: TO OUTPUT THE FVS_FIAVBCTRELST TABLE TO THE DATABASE
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=8) :: TID

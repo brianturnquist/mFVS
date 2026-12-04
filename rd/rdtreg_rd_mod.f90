@@ -34,6 +34,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, ROOTL
     use RDCRY_MOD, only: CRNSTO
     use ARRAYS_MOD, only: DBH, HT, ISP, PROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !  Purpose :
@@ -86,8 +87,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variable declarations.
 

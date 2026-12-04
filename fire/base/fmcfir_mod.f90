@@ -19,6 +19,7 @@ contains
     use FMCOM_MOD, only: CRBURN, FOLMC
     use FMFCOM_MOD, only: ACTCBH, CBD, DEPTH, FIRTYPE, FWG, FWIND, MEXT, MPS, ND, NL, RFINAL, &
          &SCBE, SFRATE, SIRXI, SPHIS, SRHOBQ, SSIGMA
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -49,8 +50,6 @@ contains
     include 'FMPARM.f90'
 
     !     COMMON INCLUDE FILES.
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS.
 

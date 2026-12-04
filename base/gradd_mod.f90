@@ -49,6 +49,8 @@ contains
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, DBH, DG, HT, IMC, IND, ISP, OLDPCT, PCT, PROB, WK2, &
          &WK3, MCFV, SCFV, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, &
          &CUBSAW_CARB, FOLI_BIO, FOLI_CARB
+    use PLOT_MOD, only: MGMID, NPLT, JSP, FINT
+    use CONTRL_MOD, only: LFIRE, LFIANVB, ICYC, ITRN, JOSTND, IY, YR
     implicit none
 
     !     UPDATES TREE DESCRIPTIONS, COMPUTES END-OF-CYCLE SHRUB AND
@@ -59,9 +61,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     logical :: LTMGO,LMPBGO,LDFBGO,LBWEGO,LCVATV,DEBUG

@@ -25,6 +25,10 @@ contains
     use VARCOM_MOD, only: PCOM, LFLAGV
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
     use SNCOM_MOD, only: ISEFOR, KODIST
+    use PLOT_MOD, only: FIAJSP, JSP, NSP, IFOR, IFORTP, ISISP, ITYPE, KODFOR, PMSDIU, SDIDEF, &
+         &SITEAR
+    use CONTRL_MOD, only: LFIA, LFIANVB, ICYC, JOSTND, METHB, METHC, BAMAX, DBHMIN, TOPD, &
+         &SCFMIND, SCFTOPD
     implicit none
 
     !  THIS SUBROUTINE LOADS THE SITEAR ARRAY WITH A SITE INDEX FOR EACH
@@ -40,8 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IFIASP,ERRFLAG

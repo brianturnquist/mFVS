@@ -16,6 +16,8 @@ contains
        &DEBUG)
     use FNDAG_MOD, only: FNDAG
     use GGCOM_MOD, only: BAU
+    use PLOT_MOD, only: BA, SITEAR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  THIS ROUTINE FINDS EFFECTIVE TREE AGE BASED ON INPUT VARIABLE(S)
@@ -26,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

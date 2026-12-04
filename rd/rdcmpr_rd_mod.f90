@@ -19,6 +19,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROP1, PROPI, ROOTL, RRKILL, &
          &TXP8
     use RDADD_MOD, only: MINRR, MAXRR, FFPROB, OAKL
+    use CONTRL_MOD, only: LSTART, ICYC, IREC1
     implicit none
 
     !  THIS SUBROUTINE IS USED TO COMPRESS THE TREE RECORDS ARRAYS FOR
@@ -48,7 +49,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,I1,I2,ICL,IDI,IENDYR,IND(MAXTRE),IND1(MAXTRE),IP,IREC,J,JJ,K,NCLAS

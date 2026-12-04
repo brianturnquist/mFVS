@@ -18,6 +18,8 @@ contains
     use NBOLT_MOD, only: NBOLT
     use DBCHK_MOD, only: DBCHK
     use VOLSTD_MOD, only: ICTRAN, BFMIND, BFTOPD, CFVEQL, CFVEQS, CTRAN
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: ICYC, JOSTND, DBHMIN, TOPD
     implicit none
 
     ! THIS ROUTINE CALCULATES CUBIC FOOT VOLUME USING A
@@ -25,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DIMENSION STATEMENT FOR INTERNAL ARRAYS.
 

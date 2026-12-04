@@ -14,6 +14,7 @@ module BALMOD_LS_MOD
 contains
 
   subroutine BALMOD_LS(ISPC,D,BA,RMSQD,GM,DEBUG)
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE VALUE OF A GROWTH MODIFIER BASED
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

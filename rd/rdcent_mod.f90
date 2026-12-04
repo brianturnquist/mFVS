@@ -17,6 +17,7 @@ contains
     use RDRANN_MOD, only: RDRANN
     use DBCHK_MOD, only: DBCHK
     use RDADD_MOD, only: ICENSP, SPPROP
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE CREATES NEW INFECTION CENTERS BASED ON THE TOTAL
@@ -48,7 +49,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
     include 'RDPARM.f90'
 
     ! Variables

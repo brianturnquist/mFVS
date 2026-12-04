@@ -16,6 +16,7 @@ contains
   subroutine ESOUT_ESTB (LFG)
     use ISTLNB_MOD, only: ISTLNB
     use ESHAP_MOD, only: IPRINT, JOREGT
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !     PART OF THE ESTABLISHMENT MODEL SUBSYSTEM.  COPIES THE
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: ISTAT,ICOUNT

@@ -14,6 +14,7 @@ contains
 
   subroutine ESTOCK_AK (ELEV,IFT,XBA,XTPA,PN,DEBUG)
     use ESCOMN_MOD, only: ELEVSQ, SLO, XCOS
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !     CALCULATES PROBABILITY OF STOCKING FOR REGENERATION MODEL.
@@ -21,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !  VARIABLE DEFINITIONS:
 

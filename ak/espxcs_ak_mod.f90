@@ -19,13 +19,13 @@ contains
     use ESCOM2_MOD, only: PXCS
     use ESHAP_MOD, only: XESMLT
     use PDEN_MOD, only: BAAA, OVER, PRDA
+    use PLOT_MOD, only: ELEV, TLAT
     implicit none
 
     !     PREDICTS THE PROBABILITY OF EXCESS SPECIES.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  VARIABLE DEFINITIONS:
 

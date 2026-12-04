@@ -14,6 +14,7 @@ module HTCALC_AK_MOD
 contains
 
   subroutine HTCALC_AK (N,ISPC,AGET,H,HTMAX,HTG,JOSTND,DEBUG)
+    use PLOT_MOD, only: SITEAR
     implicit none
 
     !  THIS SUBROUTINE COMPUTES ONE OF THE FOLLOWING:
@@ -52,7 +53,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  VARIABLE DEFINITIONS:
 

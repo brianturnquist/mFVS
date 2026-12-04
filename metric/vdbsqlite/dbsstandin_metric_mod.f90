@@ -32,6 +32,10 @@ contains
     use HTCAL_MOD, only: IFINTH, IHTG, FINTH
     use VARCOM_MOD, only: LBAMAX, LFLAGV
     use BCPLOT_MOD, only: BEC
+    use PLOT_MOD, only: CPVREF, NPLT, DBCN, FIAJSP, NSP, PLNJSP, IAGE, ICNTY, IFINT, IFORTP, &
+         &IMODTY, IPHREG, IPTINV, ISISP, ISTATE, KODFOR, KODTYP, NONSTK, ASPECT, BAF, BRK, ELEV, &
+         &FINT, FPA, GROSPC, SAMWT, SLOPE, TLAT, TLONG, SDIDEF, SITEAR
+    use CONTRL_MOD, only: VARACD, LSITE, ICL5, IDG, JOSTND, IY, BAMAX, FINTM
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE
@@ -43,14 +47,11 @@ contains
 
 
 
-    include  'CONTRL.f90'
-
-    include  'PLOT.f90'
 
 
 
 
-    include  'KEYCOM.f90'
+
 
 
 

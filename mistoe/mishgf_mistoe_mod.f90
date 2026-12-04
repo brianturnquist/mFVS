@@ -61,6 +61,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use MISCOM_MOD, only: MISCYC, IMIST, MISFIT, HGPDMR
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !.... Parameter statements.
@@ -72,8 +73,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Variable declarations.
 

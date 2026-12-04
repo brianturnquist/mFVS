@@ -30,6 +30,8 @@ contains
     use MISCOM_MOD, only: MISFLG
     use DMCOM_MOD, only: ACTIVE, MESH, MXHT, DMTINY, MAXBC, LDETAIL, NEWMOD, DMDMR, DMOPQM, &
          &DMOPAQ, DMLTRX, DMLTNP, DMKTUN, DMETUN, DMSTUN, DMITUN, DMFLWR, DMCAP, DMDETH, BC
+    use PLOT_MOD, only: NSP, ITYPE
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, YR
     implicit none
 
     !  Purpose:
@@ -133,8 +135,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Variable declarations.
 

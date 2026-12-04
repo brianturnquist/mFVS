@@ -15,6 +15,7 @@ contains
 
   real function RDSLP(X,XX,YY,N)
     use DBCHK_MOD, only: DBCHK
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  Given two arrays XX and YY, each of dimension N, representing
@@ -53,7 +54,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
 
     !.... Local variables
 

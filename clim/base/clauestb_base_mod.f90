@@ -30,14 +30,14 @@ contains
          &SPVIAB
     use METRIC_MOD, only: ACRTOHA, FT2PACRTOM2PHA
     use ARRAYS_MOD, only: DBH, ISP, PROB
+    use PLOT_MOD, only: NPLT, JSP, FINT, RMSQD, TPROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, NCYC, IY
     implicit none
 
     !     CLIMATE EXTENSION--AUTOMATIC ESTABLISHMENT ROUTINE
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: TMAXTRS,XX,XMAX,PRMS(6),THISYR,PTREES,TTOADD,SPBA(MAXSP),SPTPA(MAXSP),SPIMP(MAXSP)
@@ -295,6 +295,8 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
     use CLIMATE_MOD, only: INDXSPECIES, NYEARS, YEARS, ATTRS
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, IY
     implicit none
 
     !     CLIMATE EXTENSION--FETCH THE VIABILITY SCORE FOR SPECIES ISP
@@ -306,8 +308,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: THISYR,VIA

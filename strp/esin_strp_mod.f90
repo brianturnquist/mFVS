@@ -37,14 +37,14 @@ contains
     use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IBLK, IDSDAT, INADV, IPINFO, IPRINT, JOREGT, &
          &MINREP, NPTIDS, IPHAB, IPHYS, IPPREP, IPTIDS, CONFID, STOADJ, PASP, PSLO
     use ESWSBW_MOD, only: NBWHST, IBWHST
+    use PLOT_MOD, only: NSP, IPVEC
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, LSTKNT, ISPGRP
     implicit none
 
     !     OPTION PROCESSOR FOR ESTABLISHMENT MODEL
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     INTERNAL STORAGE
 

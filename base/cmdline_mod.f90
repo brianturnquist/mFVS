@@ -16,10 +16,10 @@ module CMDLINE_MOD
 contains
 
   subroutine fvsGetStoppointCodes (spptcd,spptyr)
+    use GLBLCNTL_MOD, only: MINORSTOPPTCODE, MINORSTOPPTYEAR
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
 
     ! Variables
@@ -36,10 +36,10 @@ contains
   end subroutine fvsGetStoppointCodes
 
   subroutine fvsSetStoppointCodes (spptcd,spptyr)
+    use GLBLCNTL_MOD, only: MINORSTOPPTCODE, MINORSTOPPTYEAR
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
 
     ! Variables
@@ -51,10 +51,10 @@ contains
   end subroutine fvsSetStoppointCodes
 
   subroutine fvsGetRestartCode (restrtcd)
+    use GLBLCNTL_MOD, only: FVSRTNCODE, RESTARTCODE
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
 
     ! Variables
@@ -77,10 +77,10 @@ contains
   end subroutine fvsGetRestartCode
 
   subroutine fvsGetKeywordFileName (fn,mxch,nch)
+    use GLBLCNTL_MOD, only: KEYWORDFILE
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
 
     ! Variables
@@ -109,9 +109,9 @@ contains
 
   subroutine fvsSetRtnCode (rtnCode)
     use FILCLOSE_MOD, only: FILCLOSE
+    use GLBLCNTL_MOD, only: FVSRTNCODE
     implicit none
     ! Common blocks
-    include "GLBLCNTL.f90"
     ! Variables
     integer :: rtnCode
 
@@ -126,10 +126,10 @@ contains
   end subroutine fvsSetRtnCode
 
   subroutine fvsGetRtnCode (rtnCode)
+    use GLBLCNTL_MOD, only: FVSRTNCODE
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
     ! Variables
     integer :: rtnCode
 

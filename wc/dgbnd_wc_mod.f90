@@ -14,6 +14,7 @@ module DGBND_WC_MOD
 contains
 
   subroutine DGBND_WC (ISPC,DBH,DDG)
+    use CONTRL_MOD, only: SIZCAP
     implicit none
 
     !  THIS SUBROUTINE IS USED TO INSURE THAT A MAXIMUM VALUE FOR DG
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! MAX DG CHECK.
 

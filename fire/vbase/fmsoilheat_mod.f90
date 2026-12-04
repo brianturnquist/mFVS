@@ -20,6 +20,8 @@ contains
     use RCDSET_MOD, only: RCDSET
     use FMCOM_MOD, only: CRBURN, CWD, FLIVE
     use FMFCOM_MOD, only: BURNSEAS, IDSHEAT, ISHEATB, ISHEATE, MOIS, SOILTP, TCLOAD
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -37,8 +39,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FM_FOFEM
 #if !(_WIN64)

@@ -16,6 +16,8 @@ contains
     use PCTILE_MOD, only: PCTILE
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PERCENTAGE OF A GIVEN STAND
@@ -25,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: MXSP3

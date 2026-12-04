@@ -17,6 +17,8 @@ contains
        &HTMAX2,DEBUG)
     use HTCALC_MOD, only: HTCALC
     use GGCOM_MOD, only: BAU
+    use PLOT_MOD, only: IFOR, BA, SITEAR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  CALLED FROM **COMCUP
@@ -24,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  LOCAL VARIABLE DEFINITIONS:
 

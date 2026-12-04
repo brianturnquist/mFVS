@@ -29,6 +29,8 @@ contains
     use WORKCM_MOD, only: WORK1
     use ARRAYS_MOD, only: BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, IND1, &
          &ISP, ISPECL, ITRE, ITRUNC, PCT, PROB, WK1, WK2, WK3, MCFV, SCFV
+    use PLOT_MOD, only: MGMID, NPLT, NSP, IFINT, IPVEC, FINT, GROSPC, SAMWT
+    use CONTRL_MOD, only: VARACD, LSTART, ICYC, IREC2, ITRN, ISCT, IY, FINTM
     implicit none
 
     !     PRINT THE TREE LIST.
@@ -37,8 +39,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: LFORMT,LHD,LOK,LRC,LTREE

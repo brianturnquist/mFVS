@@ -19,6 +19,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use VARCOM_MOD, only: LBAMAX, ISILFT, XMAXPT
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, IMC, IND1, ISP, ITRE, PROB, WK4
+    use PLOT_MOD, only: FIAJSP, NONSTK, FINT, PI, PMSDIU, SDIDEF
+    use CONTRL_MOD, only: VARACD, LSTART, LEAVESP, ICYC, IREC1, IREC2, ITRN, JOSTND, ISPGRP, &
+         &BAMAX, CCCOEF, DBHSTAGE, DBHZEIDE, FINTM
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE MAXIMUM SDI IN EFFECT FOR A STAND.
@@ -40,8 +43,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DEFINITIONS:
     !    BAXSP -- BASAL AREA BY SPECIES

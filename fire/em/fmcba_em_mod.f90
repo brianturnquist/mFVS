@@ -25,6 +25,7 @@ contains
     use EMCOM_MOD, only: IEMTYP
     use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKRCLS, FMKOD, FLIVE, FMPROB, PERCOV
     use ARRAYS_MOD, only: CRWDTH, DBH, ISP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -53,8 +54,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  LOCAL VARIABLES DECLARATIONS
 

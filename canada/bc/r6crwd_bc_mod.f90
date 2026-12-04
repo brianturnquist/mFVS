@@ -13,6 +13,7 @@ module R6CRWD_BC_MOD
 contains
 
   subroutine R6CRWD_BC(ISPC,D,H,CRWDTH)
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  THIS ROUTINE COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.
@@ -88,7 +89,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: ISPC,INDX

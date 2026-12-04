@@ -21,11 +21,11 @@ contains
     use ARRAYS_MOD, only: ABIRTH, CFV, DBH, HT, HTG, ICR, IMC, IND1, ITRUNC, NORMHT, WK6, &
          &HT1 => WK6_TOPKILL_HT1, HT2 => WK6_TOPKILL_HT2, PRB => WK6_TOPKILL_PRB, &
          &AVEPRB => WK6_TOPKILL_AVEPRB, STDPBR => WK6_TOPKILL_STDPBR
+    use CONTRL_MOD, only: ICYC, ISCT, ISPGRP, IY
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: MYACT(2)

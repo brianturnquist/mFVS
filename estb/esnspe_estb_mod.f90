@@ -16,13 +16,13 @@ contains
   subroutine ESNSPE_ESTB (PSPE,TPPLN,ISER,ITPP,TPP)
     use ESCOMN_MOD, only: BAA, BWAF, REGT, SLO, XCOS, XSIN
     use ESCOM2_MOD, only: SPEHAB
+    use PLOT_MOD, only: ELEV
     implicit none
 
     !     PREDICT PROBS FOR NUMBER OF SPECIES ON STOCKED PLOTS
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ITPP,ISER

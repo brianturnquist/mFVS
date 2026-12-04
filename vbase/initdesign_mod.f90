@@ -11,11 +11,11 @@ contains
 
   subroutine INITDESIGN(ARRAY,LNOTBK,KEYWRD,LKECHO)
     use METRIC_MOD, only: CMTOIN, INTOCM, HATOACR, ACRTOHA, M2PHATOFT2PACR, FT2PACRTOM2PHA
+    use PLOT_MOD, only: IPTINV, NONSTK, BAF, BRK, FPA, GROSPC, SAMWT
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     real, intent(inout) :: ARRAY(12)
     logical, intent(in) :: LNOTBK(12),LKECHO

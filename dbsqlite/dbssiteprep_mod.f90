@@ -16,6 +16,7 @@ contains
        &PCTMECH,PCTBURN)
     use DBSCASE_MOD, only: DBSCASE
     use DB_STATE_MOD, only: IOUTDBREF, IREG2, CASEID
+    use PLOT_MOD, only: NPLT
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE PROGNOSIS MODEL
@@ -24,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

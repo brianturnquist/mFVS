@@ -23,14 +23,14 @@ contains
          &IDEMTCM, IDEMTWM, IDESDI, IXGSDD5, IXGSP, IXMAP, IXMTCM, IXMTWM, NYEARS, YEARS, &
          &ATTRS, CLMRTMLT1, CLMRTMLT2, SPCALIB, SPMORT1, SPMORT2
     use ARRAYS_MOD, only: ABIRTH, DBH, ISP, PROB, WK2
+    use PLOT_MOD, only: JSP, FINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !     CLIMATE EXTENSION - COMPUTES CLIMATE-CAUSED MORTALITY
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,I2

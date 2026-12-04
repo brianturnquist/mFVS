@@ -27,6 +27,8 @@ contains
          &IGFHAB, IHTYPE, INF, IOV, IPHYS, ITUN, IUN, CRAREA, SAGE, SUMCVR, TCOV, BHTCF, BPCCF, &
          &CCON, CLOW, CMED, CTALL, HCON, PB, PBCV, PCON, PGT0, SBMASS, SH, SHRBHT, SHRBPC, &
          &TCON, TIMESD, TOTLCV, TWIGS
+    use PLOT_MOD, only: IAGE, IFOR, BA, RELDEN
+    use CONTRL_MOD, only: VARACD, LSTART, ICL5, ICYC, JOSTND, IY
     implicit none
 
     !   COMPUTES TOTAL SHRUB COVER, AND PROBABILITY OF OCCURRENCE, HEIGHT,
@@ -250,8 +252,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

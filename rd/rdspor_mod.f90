@@ -20,6 +20,7 @@ contains
     use RDCOM_MOD, only: IRRSP, ISTEP, NCENTS, DBHDA, PAREA, PCENTS, PROBDA, ROOTDA
     use RDADD_MOD, only: LSPFLG, ICENSP, ISDATE, LONECT, MINRR, MAXRR, DBHOUT, DBHUIN, RTOUT, &
          &RTUIN, SPDBH, SPPROP, STOUT, STUIN
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !  Purpose :
@@ -59,7 +60,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

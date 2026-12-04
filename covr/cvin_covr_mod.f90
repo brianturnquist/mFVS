@@ -26,6 +26,8 @@ contains
     use CVCOM_MOD, only: LBROW, LCAL1, LCAL2, LCALIB, LCNOP, LCOVER, LCVNOH, LCVSUM, LSHOW, &
          &LSHRUB, COVOPT, IDIST, IHTYPE, IPHYS, JCVNOH, JOSHRB, NKLASS, NSHOW, ISHOW, SAGE, &
          &SUMCVR, AVGBHT, AVGBPC, SHRBHT, SHRBPC
+    use PLOT_MOD, only: IAGE
+    use CONTRL_MOD, only: LDUBDG, LFLAG, IREAD, IRECNT, JOSTND
     implicit none
 
     !  PROCESSES OPTIONS AND WRITES OPTION TABLE FOR COVER ROUTINES.
@@ -95,8 +97,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  INTERNAL STORAGE
 

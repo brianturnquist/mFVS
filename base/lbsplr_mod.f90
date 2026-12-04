@@ -15,6 +15,7 @@ contains
   subroutine LBSPLR (KEYWRD,JOSTND,IREAD,IRECNT,RECORD,KODE,LKECHO)
     use RCDSET_MOD, only: RCDSET
     use LBSTRD_MOD, only: LBSTRD
+    use OPCOM_MOD, only: SLSET, WKSTR1, WKSTR2, LBSETS, LENSLS
     implicit none
 
     !     READ A STAND POLICY LABEL FROM IREAD.
@@ -31,7 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     character(len=8) :: KEYWRD

@@ -16,6 +16,7 @@ contains
   subroutine CCFCAL_CA(ISPC,D,H,JCR,P,LTHIN,CCFT,CRWDTH,MODE)
     use R6CRWD_MOD, only: R6CRWD
     use R5CRWD_MOD, only: R5CRWD
+    use PLOT_MOD, only: IFOR
     implicit none
 
     !  THIS ROUTINE COMPUTES CROWN WIDTH AND CCF FOR INDIVIDUAL TREES.
@@ -36,7 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  DIMENSION AND DATA STATEMENTS FOR INTERNAL VARIABLES.
 

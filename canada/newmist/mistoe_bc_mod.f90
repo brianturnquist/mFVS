@@ -24,6 +24,8 @@ contains
          &YNGMLT, YPLMLT
     use DMCOM_MOD, only: NEWMOD, DMRATE
     use ARRAYS_MOD, only: HT, HTG, IMC, IND1, ITRE, PROB
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !  **MISTOE--MS  Date of last revision:  03/10/05
@@ -171,8 +173,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Variable declarations.
 

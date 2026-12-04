@@ -33,6 +33,10 @@ contains
     use WORKCM_MOD, only: WORK1
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
          &IND1, ISP, ISPECL, ITRE, ITRUNC, NORMHT, PCT, PROB, WK1, WK2, WK3, YRDLOS
+    use PLOT_MOD, only: MGMID, NPLT, FIAJSP, NSP, IAGE, IFINT, IPTINV, ISISP, KODFOR, IPVEC, BA, &
+         &FINT, GROSPC, SAMWT, SITEAR
+    use CONTRL_MOD, only: VARACD, KWDFIL, LSTART, ICYC, IDG, IREC2, ITRN, JOSTND, ISCT, IY, &
+         &FINTM
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.
@@ -41,9 +45,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IWHO,MYACT(1),KSDI,IOPEN,I,NTODO,ITODO,NPRMS,IACTK,IDT

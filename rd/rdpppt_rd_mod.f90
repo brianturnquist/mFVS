@@ -87,7 +87,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
     include 'RRANN.f90'
 
     !     WRITE ALL INTEGER VARIABLES WITH IFWRIT, LOGICAL VARIABLES

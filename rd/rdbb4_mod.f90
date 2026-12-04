@@ -22,6 +22,8 @@ contains
     use RDARRY_MOD, only: PROBI, PROPI
     use RDADD_MOD, only: MAXRR, PROAKL
     use ARRAYS_MOD, only: DBH, IND1
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, ITRN, NCYC, ISCT, IY
     implicit none
 
     !  Purpose :
@@ -85,8 +87,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variable declarations.
 

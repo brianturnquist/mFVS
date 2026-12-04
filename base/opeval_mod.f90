@@ -16,6 +16,8 @@ contains
     use ALGEVL_MOD, only: ALGEVL
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MAXCOD, MXLREG, MXXREG, LREG, IMPL, ITOPRM, IACT, IEVCOD, PARMS, XREG
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JULY 1988 - MOSCOW
@@ -29,8 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IRC,IREFN,J1,NP,I

@@ -85,6 +85,7 @@ contains
     use MISCOM_MOD, only: DMFLAG, FSTMIS, FSTTBL, LSORT4, MISFLG, PRTMIS, PRTTBL, USEMRT, &
          &MISCYC, MISTBL, IMOUT1, IMOUT2, IMOUT3, IMOUT4, JRAN, DMPLT, IDMSOUT, IMIST, ISVSP4, &
          &MISFIT, DMRMIN, DGPDMR, DMMMLT, DMMTPA, HGPDMR, PMCSP, PRFMST, YNGMLT, YPLMLT
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !.... Parameter statements for numeric variable processing.
@@ -99,7 +100,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

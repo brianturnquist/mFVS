@@ -13,12 +13,11 @@ contains
 
   subroutine NVB_REGION_CHECK
     use ERRGRO_MOD, only: ERRGRO
+    use PLOT_MOD, only: ECOREG
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(LEN = 4) :: DIVS(19)

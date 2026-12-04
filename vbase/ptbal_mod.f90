@@ -16,6 +16,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use VARCOM_MOD, only: PTBAA, PTBALT
     use ARRAYS_MOD, only: DBH, IND, IND2, ITRE, PROB, WK5, IPNDX => WK6_POINT_INDEX
+    use PLOT_MOD, only: GROSPC, PI
+    use CONTRL_MOD, only: VARACD, ICYC, IREC2, ITRN, JOSTND
     implicit none
 
     !     COMPUTES THE POINT BASAL AREA IN LARGER TREES.  THIS IS A
@@ -25,8 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

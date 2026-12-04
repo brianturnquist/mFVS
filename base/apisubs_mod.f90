@@ -21,6 +21,7 @@ contains
     use VARCOM_MOD, only: PTBALT
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
          &ISP, ISPECL, ITRE, KUTKOD, PCT, PLTSIZ, PROB, WK2, WK6, MCFV, SCFV
+    use CONTRL_MOD, only: LSTART, IREC1, ITRN
     implicit none
 
     !     set and/or gets the named tree attributes
@@ -37,7 +38,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "FMPARM.f90"
-    include "CONTRL.f90"
 
 
     ! Variables
@@ -176,6 +176,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use MULTCM_MOD, only: XDMULT, XHMULT, XMDIA1, XMDIA2, XMMULT, XRDMLT, XRHMLT
     use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
+    use PLOT_MOD, only: RELDSP, SDIDEF, SITEAR
+    use CONTRL_MOD, only: METHB, METHC, DBHMIN, FRMCLS, SIZCAP, STMP, TOPD
     implicit none
 
     !     set and/or gets the named species attributes
@@ -188,8 +190,6 @@ contains
 
     ! Common blocks
     include "PRGPRM.f90"
-    include "PLOT.f90"
-    include 'CONTRL.f90'
 
 
     ! Variables
@@ -298,6 +298,8 @@ contains
   subroutine fvsEvmonAttr(name,nch,action,attr,rtnCode)
     use UPCASE_MOD, only: UPCASE
     use FMCOM_MOD, only: FLIVE
+    use OPCOM_MOD, only: MXTST5, CTSTV5, LTSTV4, LTSTV5, ITST5, TSTV1, TSTV2, TSTV3, TSTV4, &
+         &TSTV5
     implicit none
 
     !     set and/or gets the named tree attributes
@@ -311,7 +313,6 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "FMPARM.f90"
-    include "OPCOM.f90"
 
 
     ! Variables
@@ -731,8 +732,6 @@ contains
 
     ! Common blocks
     include "PRGPRM.f90"
-    include "CONTRL.f90"
-    include "PLOT.f90"
 
 
     ! Variables

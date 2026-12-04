@@ -22,13 +22,13 @@ contains
          &XTES, HTADJ, XESMLT
     use ESHAP2_MOD, only: NSTK => SUMPRB_INT
     use ESWSBW_MOD, only: NBWHST
+    use CONTRL_MOD, only: KWDFIL
     implicit none
 
     !     CALLED FROM INITRE, ONLY ONCE, TO INITIALIZE REGEN. MODEL.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
     include 'ESRNCM.f90'
 
     ! Variables

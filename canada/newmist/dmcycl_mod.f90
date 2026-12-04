@@ -21,6 +21,8 @@ contains
          &MXHT, DMTINY, MAXBC, ZPDN, DMRDMX, DMLTRX, DMLTNP, DMFLWR, DMCAP, DMSURV, NEWSPR, &
          &NEWINT, DMINF, DMINF_BC, SHADE, BRKPNT, BC
     use ARRAYS_MOD, only: IND1
+    use PLOT_MOD, only: IFINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     ! **DMCYCL -- NISI  Date of last revision April 7 1994
@@ -145,8 +147,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Local variables.
 

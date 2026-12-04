@@ -13,6 +13,8 @@ module FNDAG_CR_MOD
 contains
 
   subroutine FNDAG_CR(I,TAGE,SITE,RHT,BAUTBA,ISPC,DEBUG)
+    use PLOT_MOD, only: IMODTY, RELDEN
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     ! THIS ROUTINE USES THE LOGIC FROM GENGYM THAT CALCULATES A HEIGHT
@@ -21,8 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

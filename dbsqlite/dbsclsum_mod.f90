@@ -19,13 +19,13 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: ICLIM, IOUTDBREF, CASEID
+    use PLOT_MOD, only: FIAJSP, JSP, PLNJSP
     implicit none
 
     !     POPULATE A DATABASE WITH THE CLIMATE SUMMARY
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,IYR,IRCODE

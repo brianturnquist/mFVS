@@ -20,13 +20,13 @@ contains
     use REGENT_MOD, only: REGENT
     use ESCOMN_MOD, only: HHTMAX, SUMPI, SUMPX
     use ARRAYS_MOD, only: DBH, DG, HT, HTG, IMC, ISP, PROB, WK4
+    use CONTRL_MOD, only: ICYC, IREC1, ITRN, JOSTND
     implicit none
 
     !     USES REGENT TO ADD HEIGHT INCREMENT TO REGENERATED TREES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: ITRNIN,I,N

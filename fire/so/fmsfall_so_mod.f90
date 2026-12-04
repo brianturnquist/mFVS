@@ -18,6 +18,8 @@ contains
     use FMR6FALL_MOD, only: FMR6FALL
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: ALLDWN, BURNYR, FALLX, NZERO, PBSOFT, PBSMAL, PBTIME
+    use PLOT_MOD, only: KODFOR
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     SNAG FALL PREDICTION
@@ -76,8 +78,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ISWTCH,IYR,JADJ,JSML,JYRSOFT,KSP

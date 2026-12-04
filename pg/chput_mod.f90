@@ -22,6 +22,9 @@ contains
          &IOSPMO, IOSPMR, IOSPRT, IOSPTT, IOSPTV, IOSPSC, IOSPSR
     use DB_STACK_MOD, only: ALLSUB, SUBNAM, ITOP
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
+    use OPCOM_MOD, only: SLSET, CACT, CTSTV5, AGLSET, LBSETS, ICACT, IEVA, ITST5, LENSLS, LENAGL
+    use PLOT_MOD, only: MGMID, CPVREF, NPLT, DBCN
+    use CONTRL_MOD, only: CFCTYPE, BFCTYPE, VARACD, CALCSDI, NAMGRP, PTGNAME
     implicit none
 
     !     WRITE THE ALL-DATA CHARACTER DATA TO THE DA FILE.
@@ -30,9 +33,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: LNCBUF,IRECLN

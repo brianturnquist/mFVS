@@ -16,6 +16,9 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
     use DB_STATE_MOD, only: ICOMPUTE, I_CMPU, IOUTDBREF, CASEID
+    use OPCOM_MOD, only: MXTST5, CTSTV5, ITST5, IACT, IMGPTS, IOPSRT, PARMS
+    use PLOT_MOD, only: NPLT
+    use CONTRL_MOD, only: NCYC
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE COMPUTE TABLE
@@ -23,10 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
-    include 'KEYCOM.f90'
-    include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

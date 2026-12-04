@@ -14,6 +14,7 @@ contains
 
   subroutine OPSAME (MAE,MAELNK,IOUT,LDEB)
     use LBUNIN_MOD, only: LBUNIN
+    use OPCOM_MOD, only: WKSTR1, AGLSET, LBSETS, IACT, IEVACT, LENAGL, PARMS
     implicit none
 
     !     CALLED FROM EVMON, DELETE ACTIVITY GROUPS THAT MIGHT CREATE
@@ -31,7 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IOUT,MAE,IDEL,I1,J1,MF1,MF2,NMF,II,I2,J2,MS1,MS2,NMS

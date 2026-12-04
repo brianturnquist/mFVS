@@ -21,6 +21,8 @@ contains
     use ALGKEY_MOD, only: ALGKEY
     use ERRGRO_MOD, only: ERRGRO
     use OPNEW_MOD, only: OPNEW
+    use OPCOM_MOD, only: MAXCOD, MAXPRM, MXEXPR, MXPTDO, MXTST5, CEXPRS, ICOD, IMPL, ITOPRM, &
+         &IEVCOD, IPTODO, PARMS
     implicit none
 
     !     CALLED FROM INITRE.  READS, COMPILES, AND STORES USER
@@ -39,7 +41,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IRECNT,JOSTND,IREAD,IDT,IRC,LCLFT,LENCEX,IRCKEY,IKEY

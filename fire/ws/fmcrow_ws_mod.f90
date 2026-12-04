@@ -21,6 +21,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CROWNW, GROW, V2T
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP, ITRUNC, PROB
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     CALLED FROM: FMSDIT, FMPRUN
@@ -56,7 +57,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'CONTRL.f90'
 
     !.... Parameter statements.
 

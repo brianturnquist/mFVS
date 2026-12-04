@@ -17,6 +17,8 @@ contains
     use RDADD_MOD, only: MINRR, MAXRR, DECFN, RSITFN, YRSITF
     use RDCOM_MOD, only: ISTEP, JRAGED, JRSIT, DBHDA, DECRAT, DSFAC, PROBDA, ROOTDA, ROTSIT, &
          &XMINLF
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  Purpose :
@@ -65,8 +67,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variables.
 

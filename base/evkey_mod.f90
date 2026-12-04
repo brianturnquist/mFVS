@@ -13,6 +13,7 @@ module EVKEY_MOD
 contains
 
   subroutine EVKEY (CTOK,NUM,IRC)
+    use OPCOM_MOD, only: CTSTV5, ITST5
     implicit none
 
     !     CALLED FROM ALGCMP
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IRC,NUM,I

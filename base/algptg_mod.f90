@@ -13,6 +13,7 @@ module ALGPTG_MOD
 contains
 
   subroutine ALGPTG(CTOK,LEN,NUM,IRC)
+    use CONTRL_MOD, only: PTGNAME, NPTGRP
     implicit none
 
     !     CALLED FROM ALGKEY
@@ -27,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=20) :: CTOK

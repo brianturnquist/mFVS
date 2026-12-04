@@ -30,6 +30,8 @@ contains
     use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IDSDAT, IPINFO, ITRNRM, IYRLRM, NTALLY, &
          &STOADJ, THRES1, THRES2, XTES, HTADJ, XESMLT
     use ARRAYS_MOD, only: DBH, IND
+    use PLOT_MOD, only: NPLT, IFINT
+    use CONTRL_MOD, only: ICYC, IFST, IREC1, ITRN, JOSTND, ISPGRP, IY
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.
@@ -38,8 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: NCLAS,MYACT2(5),IESTB(3),NTODO,KDT,I,NP,IACTK,IDT,J,IGRP

@@ -18,6 +18,7 @@ contains
     use FMMODSEL_MOD, only: FMMODSEL
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: FMOD, FWT
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMCFMD
@@ -53,7 +54,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
     include 'FMPARM.f90'
 
     !     LOCAL VARIABLE DEFINITIONS:

@@ -13,6 +13,7 @@ module OPDON2_MOD
 contains
 
   subroutine OPDON2(IACTK,IDT,IYR1,IYR2,ISQNUM,KODE)
+    use OPCOM_MOD, only: IMGL, ISEQDN, IACT, IDATE, IOPSRT, ISEQ
     implicit none
 
     !     OPDON2 IS USED TO SET THE STATUS OF AN OPTION FOUND AS
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: KODE,ISQNUM,IYR1,IYR2,IDT,IACTK,IFIND,NTIMES,I2,II,I,ID

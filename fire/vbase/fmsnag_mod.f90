@@ -24,6 +24,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use FMCOM_MOD, only: BURNYR, DBHS, DENIH, DENIS, DEND, HARD, HTDEAD, HTIH, HTIS, NSNAG, &
          &NZERO, PBFRIH, PBFRIS, PBSIZE, PBTIME, SPS, YRDEAD
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMMAIN
@@ -74,7 +75,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

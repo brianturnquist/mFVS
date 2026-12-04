@@ -23,6 +23,7 @@ contains
     use SVS_STATE_MOD, only: MXSVOB, JSVOUT, NSVOBJ, IOBJTP, SVS0
     use FMCOM_MOD, only: CWD, FIRKIL, FMICR, FMPROB, LFMON
     use ARRAYS_MOD, only: ICR, PROB, WK3
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -33,7 +34,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

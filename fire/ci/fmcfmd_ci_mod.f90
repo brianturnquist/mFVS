@@ -21,6 +21,7 @@ contains
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, PERCOV
     use ARRAYS_MOD, only: CRWDTH, DBH, ICR, IND1
+    use CONTRL_MOD, only: ICYC, JOSTND, ISCT
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -47,8 +48,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

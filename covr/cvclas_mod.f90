@@ -17,6 +17,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: ISTAGE, CRAREA, HTMAX, HTMIN, SAGE, TALLSH, CRXHT, SD2XHT, TOTLCV, &
          &TXHT
+    use PLOT_MOD, only: AVH, ORMSQD, RELDEN, RMSQD
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE IS CALLED BY **CVBROW** OR **CVCNOP** TO COMPUTE A
@@ -63,8 +65,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! DIMENSION AND TYPE STATEMENTS FOR INTERNAL VARIABLES.
 

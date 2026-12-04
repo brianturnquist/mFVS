@@ -16,6 +16,7 @@ contains
     use RDCOM_MOD, only: IDITYP, IRTSPC, RRGEN
     use RDADD_MOD, only: MAXRR
     use ARRAYS_MOD, only: ISP, PROB
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  SUBROUTINE FOR SUMMING UP OPROB FOR TIM
@@ -34,7 +35,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,IDI

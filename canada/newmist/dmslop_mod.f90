@@ -14,6 +14,7 @@ contains
 
   subroutine DMSLOP(Dstnce, Offset)
     use DMRANN_MOD, only: DMRANN
+    use PLOT_MOD, only: SLOPE
     implicit none
 
     ! **DMSLOP -- NISI  Date of last revision: April 14 1994
@@ -56,7 +57,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Argument list variables.
 

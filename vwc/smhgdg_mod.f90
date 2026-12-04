@@ -16,6 +16,8 @@ contains
   subroutine SMHGDG (IT,ISPC,H,D,HG5,DG5,JCYC,JSTND2,DEBUG,MODE)
     use VARCOM_MOD, only: PTBAA, PTBALT
     use ARRAYS_MOD, only: ICR, ITRE, PCT
+    use PLOT_MOD, only: ATAVH, AVH, FINT, SITEAR
+    use CONTRL_MOD, only: VARACD, JOSTND
     implicit none
 
     !  THIS ROUTINE CALCULATES THE HEIGHT GROWTH AND DIAMETER GROWTH
@@ -38,8 +40,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

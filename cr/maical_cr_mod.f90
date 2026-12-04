@@ -16,6 +16,8 @@ contains
   subroutine MAICAL_CR
     use ADJMAI_MOD, only: ADJMAI
     use DBCHK_MOD, only: DBCHK
+    use PLOT_MOD, only: IMODTY, ISISP, RMAI, SITEAR
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE MAI FOR THE STAND. IT IS CALLED
@@ -23,8 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

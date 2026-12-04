@@ -15,6 +15,7 @@ module FORMCL_FVS_PN_MOD
 contains
 
   subroutine FORMCL_FVS_PN(ISPC,IFOR,D,FC)
+    use CONTRL_MOD, only: FRMCLS
     implicit none
 
     ! THIS PROGRAM CALCULATES FORM FACTORS FOR CALCULATING CUBIC AND
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: OLYMFC(MAXSP,5),SIUSFC(MAXSP,5),BLM708(MAXSP),BLM709(MAXSP),BLM712(MAXSP)

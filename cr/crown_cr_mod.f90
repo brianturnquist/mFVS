@@ -22,6 +22,8 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use GGCOM_MOD, only: BAU
     use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND1, ISP, ITRUNC, NORMHT, PCT
+    use PLOT_MOD, only: IMODTY, BA, FINT, RELDEN, TPROB
+    use CONTRL_MOD, only: LSTART, ICYC, IREC2, ITRN, JOSTND, ISCT, ISPGRP
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -37,11 +39,9 @@ contains
     include 'PRGPRM.f90'
 
 
-    include  'CONTRL.f90'
 
 
 
-    include  'PLOT.f90'
 
 
 

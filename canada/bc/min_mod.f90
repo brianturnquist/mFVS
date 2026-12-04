@@ -55,8 +55,8 @@ contains
 
     ! Common blocks
     use METRIC_MOD, only: INTOCM, FTTOM, M3TOFT3
+    use CONTRL_MOD, only: ICYC, JOSTND
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer*2 :: IS,IM,IFZ

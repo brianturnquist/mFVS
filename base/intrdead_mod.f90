@@ -16,6 +16,7 @@ contains
     use STDSTK_MOD, only: PDBH, PHT
     use ARRAYS_MOD, only: ABIRTH, DAMSEV, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, ISP, &
          &ISPECL, ITRE, ITRUNC, KUTKOD, NORMHT, PROB, ZRAND
+    use CONTRL_MOD, only: IREC2
     implicit none
 
     !  CALLED FROM **INTREE** AND **ORG_INTREE** WHEN THE TREE RECORD JUST
@@ -31,7 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,ITH,I3

@@ -14,6 +14,7 @@ contains
 
   subroutine FMMOIS (FMOIS, MOIS)
     use DBCHK_MOD, only: DBCHK
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
 
     !     CALLED FROM: FMBURN
@@ -37,7 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: FMOIS

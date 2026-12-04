@@ -14,12 +14,11 @@ contains
     use METRIC_MOD, only: FTTOM, MITOKM
     use FMCOM_MOD, only: FMSLOP
     use FMFCOM_MOD, only: FMOD, FWIND, FWT, IDBRN, IBRPAS, IFMBRB, IFMBRE, MOIS, NFMODS, SCH
+    use PLOT_MOD, only: MGMID, NPLT
     implicit none
 
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer, intent(in) :: IYR,FMD,IFIRE,JROUT
     real, intent(in) :: FLAME

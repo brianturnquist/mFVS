@@ -15,6 +15,7 @@ contains
   subroutine DMCW(DMTRCW)
     use DBCHK_MOD, only: DBCHK
     use ARRAYS_MOD, only: CRWDTH
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     ! **DMCW --NISI Date of last revision: 15-July-2008
@@ -61,8 +62,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Argument list variables
 

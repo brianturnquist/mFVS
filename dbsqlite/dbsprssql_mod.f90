@@ -19,6 +19,8 @@ contains
     use ALGKEY_MOD, only: ALGKEY
     use UPCASE_MOD, only: UPCASE
     use DB_STATE_MOD, only: CASEID
+    use PLOT_MOD, only: MGMID, NPLT, DBCN
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !     PURPOSE: TO PARSE OUT AND REPLACE EVENT MONITOR VARIABLES AND OTHER
@@ -31,10 +33,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
-    include 'KEYCOM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=1) :: DELIMSTR

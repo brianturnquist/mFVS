@@ -21,6 +21,8 @@ contains
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use EMCOM_MOD, only: IEMTYP
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
+    use PLOT_MOD, only: FIAJSP, NSP, ISISP, ITYPE, KODFOR, PMSDIU, SDIDEF, SITEAR
+    use CONTRL_MOD, only: LFIA, LFIANVB, ICYC, JOSTND, METHB, METHC, BAMAX
     implicit none
 
     ! THIS SUBROUTINE LOADS THE SITEAR ARRAY WITH A SITE INDEX FOR EACH
@@ -30,8 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

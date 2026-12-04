@@ -44,6 +44,7 @@ contains
     !     MISFLG: From MISCOM; logical flag to turn DM effects on or off.
 
     use MISCOM_MOD, only: MISFLG, IMIST
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !.... Parameter statements.
@@ -55,7 +56,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

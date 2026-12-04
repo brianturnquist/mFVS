@@ -16,14 +16,14 @@ contains
     use CVCOM_MOD, only: LCOV, LCVNOH, LTHIND, ICVBGN, JCVNOH, ICVAGE, ISTAGE, ASHT, CLOW, &
          &CMED, CTALL, PGT0, PROXHT, SBMASS, SDIAM, STDHT, TIMESD, TOTBMS, TOTLCV, TPCTCV, &
          &TPROAR, TRETOT, TWIGS
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: NCYC, IY
     implicit none
 
     !     WRITES THE COVER STATISTICS TO A FLAT FILE (NOHEADINGS).
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,ITHN,ISUM1,ISUM2,ISUM31,ISUM32,ISUM33,ISUM3,ISUM4,ISUM7

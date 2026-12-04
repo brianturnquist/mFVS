@@ -20,6 +20,7 @@ contains
     use FMCOM_MOD, only: CWD, CWDNEW, DBHS, DKR, DKRCLS, HTDEAD, HTIH, HTIS, NYRS, PRDUFF, SPS, &
          &V2T
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
+    use CONTRL_MOD, only: VARACD, ICYC, JOSTND, METHC
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -47,7 +48,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

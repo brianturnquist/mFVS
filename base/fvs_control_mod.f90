@@ -18,10 +18,12 @@ contains
     use FILCLOSE_MOD, only: FILCLOSE
     use GENRPT_MOD, only: GENRPT
     use FILOPN_MOD, only: FILOPN
+    use GLBLCNTL_MOD, only: KEYWORDFILE, RESTARTFILE, STOPPTFILE, FIRSTWRITE, FVSRTNCODE, &
+         &JDSTASH, JSTASH, MAJORSTOPPTCODE, MAJORSTOPPTYEAR, MAXSTOPPTS, MINORSTOPPTCODE, &
+         &MINORSTOPPTYEAR, ORIGINALRESTARTCODE, OLDSTOPYR, READFILEPOS, RESTARTCODE, STOPSTATCD
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
 
     ! Variables
@@ -234,10 +236,11 @@ contains
 
   subroutine fvsRestart (restrtcd)
     use GETSTD_MOD, only: GETSTD
+    use GLBLCNTL_MOD, only: FVSRTNCODE, JDSTASH, ORIGINALRESTARTCODE, READFILEPOS, RESTARTCODE, &
+         &SEEKREADPOS, STOPSTATCD
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
     ! Variables
     integer :: restrtcd
@@ -284,10 +287,10 @@ contains
 
   subroutine fvsRestartLastStand(restrtcd)
     use GETSTD_MOD, only: GETSTD
+    use GLBLCNTL_MOD, only: FVSRTNCODE, READFILEPOS, RESTARTCODE, SEEKREADPOS, STOPSTATCD
     implicit none
 
     ! Common blocks
-    include "GLBLCNTL.f90"
 
 
     ! Variables
@@ -312,14 +315,15 @@ contains
 
   subroutine fvsStopPoint (LOCODE,ISTOPDONE)
     use PUTSTD_MOD, only: PUTSTD
+    use GLBLCNTL_MOD, only: KEYWORDFILE, FIRSTWRITE, JSTASH, MAJORSTOPPTCODE, MAJORSTOPPTYEAR, &
+         &MINORSTOPPTCODE, MINORSTOPPTYEAR, RESTARTCODE, STOPSTATCD
+    use CONTRL_MOD, only: ICYC, IY
     implicit none
 
     !     note that this routine is called during the simulation
 
     ! Common blocks
     include "PRGPRM.f90"
-    include "GLBLCNTL.f90"
-    include "CONTRL.f90"
 
     ! Variables
     integer :: LOCODE,ISTOPDONE,i,tmpyr

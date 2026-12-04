@@ -26,6 +26,8 @@ contains
     use HTCAL_MOD, only: LHCOR2, HCOR2
     use BCPLOT_MOD, only: BEC, LTH, LV2ATV, LV2HTCP, LMHTDUB, SEISHT, XHT1B, XHT2B
     use ARRAYS_MOD, only: DBH, DG, HT, HTG, IND1, PROB, WK1
+    use PLOT_MOD, only: ISMALL, ITYPE, FINT
+    use CONTRL_MOD, only: LTRIP, ICYC, ITRN, JOSTND, ISCT, IY, YR, SIZCAP
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -37,8 +39,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !   MODEL COEFFICIENTS AND CONSTANTS:
 

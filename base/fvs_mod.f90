@@ -62,6 +62,11 @@ contains
     use WORKCM_MOD, only: IWORK1
     use ARRAYS_MOD, only: BFV, CFV, IND, PROB, WK3, MCFV, SCFV, ABVGRD_BIO, MERCH_BIO, &
          &CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_BIO, FOLI_CARB
+    use OPCOM_MOD, only: TSTV1
+    use PLOT_MOD, only: MGMID, NPLT, IAGE, AVH, BA, OLDAVH, OLDBA, OLDTPA, ORMSQD, RELDEN, &
+         &RELDM1, RMSQD, SDIAC, SDIAC2, SDIBC, SDIBC2, TPROB
+    use CONTRL_MOD, only: LFLAG, LSTART, ICL1, ICL6, ICYC, IREC2, ITRN, JOSTND, NCYC, ITABLE, IY, &
+         &DR016, ODR016
     implicit none
 
     !     THE PROGNOSIS MODEL FOR STAND DEVELOPMENT
@@ -79,9 +84,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
 
 
     ! Variables

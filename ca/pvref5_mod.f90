@@ -13,6 +13,7 @@ module PVREF5_MOD
 contains
 
   subroutine PVREF5 (KARD2,ARRAY2,LPVCOD,LPVREF)
+    use PLOT_MOD, only: CPVREF, KODTYP
     implicit none
 
     !     MAPS PV/REFERENCE CODES INTO A FVS HABITAT/ECOCLASS CODE
@@ -35,7 +36,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  DECLARATIONS
     ! Variables

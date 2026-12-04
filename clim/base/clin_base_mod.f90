@@ -34,14 +34,14 @@ contains
          &NATTRS, NESPECIES, NYEARS, YEARS, AESNTREES, AESTOCK, ATTRS, CLGROWMULT, CLMRTMLT1, &
          &CLMRTMLT2, CLMXDENMULT
     use METRIC_MOD, only: ACRTOHA
+    use PLOT_MOD, only: NPLT, JSP, NSP, PLNJSP
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     !     CLIMATE EXTENSION
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: KWCNT

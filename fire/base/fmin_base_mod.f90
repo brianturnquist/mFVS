@@ -39,6 +39,7 @@ contains
          &LANHED, LFMON, LDYNFM, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, SNPRCL
     use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, IFMBRB, IFMBRE, LOWDBH, MOISEX, PLSIZ, POTSEAS, &
          &POTPAB, SURFVL
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, IY
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -59,7 +60,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: KWCNT

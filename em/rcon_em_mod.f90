@@ -21,6 +21,7 @@ contains
     use DGF_MOD, only: DGCONS_EM
     use REGENT_MOD, only: REGCON
     use COEFFS_MOD, only: H2COF, HDGCOF, ATTEN, CRCON, DGCON, HTCON, RHCON
+    use CONTRL_MOD, only: ICL5, ICYC, JOSTND
     implicit none
 
     !  MOST OF THE MODELS IN THE PROGNOSIS PROGRAM CONTAIN TERMS
@@ -33,8 +34,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

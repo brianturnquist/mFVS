@@ -14,6 +14,7 @@ contains
 
   subroutine FINDAG_KT(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX1,HTMAX2,&
        &DEBUG)
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  IN THE NI VARIANT, FINDAG IS A DUMMY ROUTINE THAT RETURNS WITHOUT
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

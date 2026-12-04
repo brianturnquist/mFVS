@@ -26,6 +26,8 @@ contains
          &IMOUT1, IMOUT2, IMOUT3, IMOUT4, IDMSOUT, IMIST, ISVSP4, MISFIT, DMRMIN, DMMTPA
     use DMCOM_MOD, only: NEWMOD
     use ARRAYS_MOD, only: CFV, DBH, IND1, ISP, PROB
+    use PLOT_MOD, only: MGMID, NPLT, IAGE, BA
+    use CONTRL_MOD, only: LSTART, ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
     !  Purpose:
@@ -213,8 +215,6 @@ contains
 
     !     Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     Variable declarations.
 

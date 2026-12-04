@@ -15,6 +15,7 @@ contains
   subroutine SVKEY(KEYWRD,LNOTBK,ARRAY)
     use RCDSET_MOD, only: RCDSET
     use SVS_STATE_MOD, only: ICOLIDX, IDPLOTS, IGRID, IMETRIC, IPLGEM, IRPOLES, JSVOUT
+    use CONTRL_MOD, only: KWDFIL, JOSTND
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LNOTBK(12),LOPEN

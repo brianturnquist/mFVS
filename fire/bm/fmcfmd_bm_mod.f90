@@ -20,6 +20,7 @@ contains
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, PERCOV
     use ARRAYS_MOD, only: DBH
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -46,8 +47,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 
@@ -352,11 +351,11 @@ contains
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXTRE
     use ARRAYS_MOD, only: CRWDTH, HT, PROB, WK6, INDEX => WK5_INT
+    use CONTRL_MOD, only: ITRN, JOSTND, CCCOEF
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !     INDEX: HT-ORDERED LIST OF TREE INDEX
     !     LA:    INDEX OF MEMBERS IN LAYER "A"

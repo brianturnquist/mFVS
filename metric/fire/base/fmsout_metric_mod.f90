@@ -21,6 +21,7 @@ contains
     use FMCOM_MOD, only: DBHS, DENIH, DENIS, HARD, HTIH, HTIS, LSHEAD, NSNAG, SNPRCL, SPS, &
          &YRDEAD
     use FMFCOM_MOD, only: ISNAGB, ISNAGE, JSNOUT
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     ! METRIC-FIRE-BASE
@@ -59,8 +60,6 @@ contains
 
     !sng  INCLUDE 'CONTRL.F77'
     !sng  INCLUDE 'PLOT.F77'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... VARIABLE DECLARATIONS.
     ! Variables

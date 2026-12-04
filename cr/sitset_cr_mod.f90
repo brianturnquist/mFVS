@@ -22,6 +22,10 @@ contains
     use COEFFS_MOD, only: SIGMAR
     use GGCOM_MOD, only: IGFOR, BARK1, BARK2, DBHMAX, SITEHI, SITELO
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
+    use PLOT_MOD, only: FIAJSP, NSP, IFOR, IMODTY, ISISP, KODFOR, ELEV, PMSDIU, TLAT, SDIDEF, &
+         &SITEAR
+    use CONTRL_MOD, only: LFIA, LFIANVB, JOSTND, METHB, METHC, BAMAX, DBHMIN, TOPD, SCFMIND, &
+         &SCFTOPD
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET ALL VARIANT SPECIFIC VARIABLES,
@@ -34,8 +38,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=2) :: FORST

@@ -17,6 +17,8 @@ contains
   subroutine FINDAG_WC(I,ISPC,D,D2,H,SITAGE,SITHT,AGMAX1,HTMAX,HTMAX2,&
        &DEBUG)
     use HTCALC_MOD, only: HTCALC
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !  THIS ROUTINE FINDS EFFECTIVE TREE AGE BASED ON INPUT VARIABLE(S)
@@ -26,8 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  LOCAL VARIABLE DEFINITIONS:
 

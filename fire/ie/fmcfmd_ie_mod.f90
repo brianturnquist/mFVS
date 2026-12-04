@@ -20,6 +20,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMKOD, HARVYR, LDYNFM, PERCOV
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -46,7 +47,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

@@ -18,6 +18,7 @@ contains
     use BEHPRM_MOD, only: BEHPRM
     use BEHRE_MOD, only: BEHRE
     use COEFFS_MOD, only: AHAT, BHAT
+    use CONTRL_MOD, only: STMP, TOPD, SCFTOPD, SCFSTMP
     implicit none
 
     ! THIS ROUTINE CORRECTS TOTAL CUBIC FOOT VOLUME AND MERCHANTABLE
@@ -28,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !  DIMENSION STATEMENT FOR INTERNAL ARRAYS.
 

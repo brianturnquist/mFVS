@@ -16,11 +16,11 @@ contains
     use COEFFS_MOD, only: HT1, HT2
     use VARCOM_MOD, only: IABFLG, AA
     use ARRAYS_MOD, only: DBH, HT, ICR, PROB
+    use PLOT_MOD, only: SITEAR
+    use CONTRL_MOD, only: VARACD, ITRN, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     integer, intent(in) :: ISSP,ISHAG
     real, intent(in) :: PREM,SMULT,HMULT

@@ -54,8 +54,6 @@ contains
 
     !.... Coomon include fules.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Local variable declaraions.
 

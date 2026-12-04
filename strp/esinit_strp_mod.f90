@@ -22,13 +22,13 @@ contains
          &IYRLRM, JOREGT, KDTOLD, LOAD, MINREP, NPTIDS, NTALLY, CONFID, STOADJ, THRES1, THRES2, &
          &XTES, HTADJ, XESMLT
     use ESWSBW_MOD, only: NBWHST
+    use CONTRL_MOD, only: KWDFIL
     implicit none
 
     !     CALLED FROM INITRE, ONLY ONCE, TO INITIALIZE REGEN. MODEL.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
     include 'ESRNCM.f90'
 
     ! Variables

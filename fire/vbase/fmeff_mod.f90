@@ -27,6 +27,7 @@ contains
          &FMPROB, GROW, OLDCRW, TCWD2
     use FMFCOM_MOD, only: BURNSEAS, BURNCR, FIRTYPE, PBRNCR, SCH
     use ARRAYS_MOD, only: CFV, DBH, HT, ISP, MCFV
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -84,7 +85,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !.... VARIABLE DECLARATIONS.
 

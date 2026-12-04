@@ -19,6 +19,7 @@ contains
     use RDCOM_MOD, only: ISTEP, PAREA, ROOTH, RROOTT, WK22, XMTH
     use RDADD_MOD, only: MINRR, MAXRR, FFPROB
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROBL, PROPI, ROOTL, RRKILL
+    use CONTRL_MOD, only: LSTART, ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE DELETES AND PACKS THE ROOT DISEASE TREE LISTS.
@@ -50,7 +51,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG,LGO,LTEE

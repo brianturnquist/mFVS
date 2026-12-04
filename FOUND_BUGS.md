@@ -2922,3 +2922,28 @@ summary rows match. The MOD21 build reproduces the same lost settings.
 reading existing restart files before changing the AK payload. Compare
 continuous and resumed projections across a diameter-limited treatment
 and successive stands.
+
+## 92. FIAVBC writes before an ecodivision field that contains no digits
+
+**Scope.** Any FIAVBC run that sends a blank or other digit-free ecodivision
+to `NVB_REGION_CHECK`. The issue was reproduced in IE.
+
+**Location.** `fiavbc/nvb_region_check_mod.f90` assigns the result of
+`SCAN(ECOREG, '0123456789', .true.)` to `I`, then writes `ECOREG(I:I)` before
+checking the division. With no digit, `I` is zero. The later `0000` fallback
+and diagnostic 43 still run in the unchecked build.
+
+**Confirmation.** On macOS arm64 with GNU Fortran 15.2, a blank division in
+`af612a14` changed `DBCN(40:40)` to `0`. The same check with `-fcheck=bounds`
+reported substring lower bound zero for `ECOREG`. A valid `M260` left the
+adjacent field intact and issued no diagnostic. During MOD23, giving the
+plot characters separate storage placed the last byte of `ELEV` at that
+address. This changed IE's `IEDiag` calibration input from 33.0 to about
+4.8e-10 and changed the growth and output for that deck. Keeping the original
+character layout in `PLOT_MOD` restored parity. The effect of the legacy
+write on downstream `DBCN` users was not measured.
+
+**Status.** Keep `PLTCHR` in `PLOT_MOD` until the validator has a separate
+fix. Guard the substring operation when `I` is zero and retain the invalid
+division fallback and diagnostic. Check digit-free and valid divisions and
+rerun the affected IE deck before retiring the retained layout.

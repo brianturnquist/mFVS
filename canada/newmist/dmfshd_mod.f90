@@ -16,6 +16,7 @@ contains
     use DMRANN_MOD, only: DMRANN
     use DMCOM_MOD, only: RADIUS, MESH, MXHT, SQM2AC, DMRDMX, DMOPAQ, SHADE, LIGHT
     use ARRAYS_MOD, only: ISP, PROB
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     ! **DMFSHD --  DATE OF LAST REVISION: 02/16/96
@@ -103,7 +104,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Local variables and Parameters.
 

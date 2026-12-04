@@ -23,11 +23,11 @@ contains
     use VOLEQDEF_MOD, only: VOLEQDEF
     use SPDECD_MOD, only: SPDECD
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
+    use PLOT_MOD, only: NSP, KODFOR
+    use CONTRL_MOD, only: VARACD, LFIANVB, IRECNT, JOSTND, ISPGRP
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     logical :: LKECHO
     character(len=8) :: KEYWRD
@@ -572,11 +572,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use SDEFLN_MOD, only: SDEFLN
     use COEFFS_MOD, only: CFLA0, CFLA1
+    use CONTRL_MOD, only: VARACD, LCVOLS, LFIANVB, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     real :: ARRAY(12)
     integer :: IS
@@ -629,11 +628,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use SDEFLN_MOD, only: SDEFLN
     use COEFFS_MOD, only: BFLA0, BFLA1
+    use CONTRL_MOD, only: VARACD, LBVOLS, LFIANVB, JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     real :: ARRAY(12)
     integer :: IS
@@ -683,11 +681,11 @@ contains
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
     use COEFFS_MOD, only: CFDEFT
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: VARACD, LCVOLS, LFIANVB, IRECNT, JOSTND, ISPGRP
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     real :: ARRAY(12)
     integer :: IGSP
@@ -955,11 +953,11 @@ contains
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
     use COEFFS_MOD, only: BFDEFT
+    use PLOT_MOD, only: NSP
+    use CONTRL_MOD, only: VARACD, LBVOLS, IRECNT, JOSTND, ISPGRP
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     real :: ARRAY(12)
     integer :: IGSP

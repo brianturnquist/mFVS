@@ -14,13 +14,13 @@ contains
 
   subroutine EVMKV(CTOK)
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MXTST5, CTSTV5, LEVUSE, LTSTV5, ITST5
     implicit none
 
     !     CREATES A NEW VARIABLE, IF IT CAN!
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     character(len=*) :: CTOK

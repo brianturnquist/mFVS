@@ -13,6 +13,7 @@ module LBSPLW_MOD
 contains
 
   subroutine LBSPLW (JOSTND)
+    use OPCOM_MOD, only: SLSET, LBSETS, LENSLS
     implicit none
 
     !     WRITE THE STAND POLICY LABEL SET ON DATA SET JOSTND
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: JOSTND,I1,I2

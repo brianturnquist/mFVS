@@ -15,6 +15,8 @@ contains
   subroutine DBSEXECSQL (SQLCMD,IConn,LSCHED,IRC)
     use DBSPRSSQL_MOD, only: DBSPRSSQL
     use RCDSET_MOD, only: RCDSET
+    use OPCOM_MOD, only: MXTST5, CTSTV5, LTSTV5, ITST5, TSTV5
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !     PURPOSE: EXECUTES USER DEFINED QUERIES UPON OPENED
@@ -27,11 +29,8 @@ contains
     ! Common blocks
     include  'PRGPRM.f90'
 
-    include  'CONTRL.f90'
 
-    include  'OPCOM.f90'
 
-    include  'PLOT.f90'
 
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT

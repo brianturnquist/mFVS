@@ -36,7 +36,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IRECNT,JOSTND,ISP,IPOS,IFLAG,J,I

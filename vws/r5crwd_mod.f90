@@ -13,6 +13,7 @@ module R5CRWD_MOD
 contains
 
   subroutine R5CRWD(ISPC,D,H,CRWDTH)
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  THIS ROUTINE COMPUTES CROWN WIDTH FOR INDIVIDUAL TREES.
@@ -106,7 +107,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: WB1(35),WB2(35),WB3(35),DX1(35),DX2(35),SM(35)

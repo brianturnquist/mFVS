@@ -15,6 +15,7 @@ contains
 
   subroutine RDTRP_RD (LTRP)
     use EXRD_MOD, only: RDATV
+    use CONTRL_MOD, only: NOTRIP, ICL4, ICYC, ITRN
     implicit none
 
     !  SUBROUTINE WHICH RETURNS LTRP TO INDICATE WHETHER TRIPLING WILL
@@ -39,7 +40,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LTRP,LGO,LTEE

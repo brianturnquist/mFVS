@@ -24,6 +24,8 @@ contains
     use RDADD_MOD, only: MINRR
     use METRIC_MOD, only: LMTRIC, INTOCM, ACRTOHA
     use ARRAYS_MOD, only: DBH, IND1
+    use PLOT_MOD, only: MGMID, NPLT, JSP
+    use CONTRL_MOD, only: ICYC, ITRN, ISCT, IY
     implicit none
 
     !  Purpose :
@@ -150,8 +152,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !.... Dimension statements for local variables.
 

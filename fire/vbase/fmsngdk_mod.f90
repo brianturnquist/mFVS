@@ -16,6 +16,7 @@ contains
     use FMR6SDCY_MOD, only: FMR6SDCY
     use SVHABT_MOD, only: SVHABT
     use FMCOM_MOD, only: DECAYX
+    use PLOT_MOD, only: KODFOR
     implicit none
 
     !     SNAG DECAY PREDICTION
@@ -41,7 +42,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=2) :: VAR

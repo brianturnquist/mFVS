@@ -117,7 +117,7 @@ Shared routines select variant-specific behavior with three values:
 
 | Value | Where it is defined | When to use it |
 |---|---|---|
-| `VARACD` | Common block `CONTRL`, set at run time by `GRINIT` | Most variant-specific branches, e.g. `if (VARACD .eq. 'OC') ...` or `select case (VARACD)` |
+| `VARACD` | `CONTRL_MOD`, set by `SET_VARIANT_CONFIG` and restored by `CHGET` | Most variant-specific branches, e.g. `if (VARACD .eq. 'OC') ...` or `select case (VARACD)` |
 | `VARIANTCD` | Parameter in each variant's `PRGPRM.f90` | Code that can run before `GRINIT`, such as the first output header or file opening |
 | `LMETRICVAR` | Parameter in each variant's `PRGPRM.f90`; `.true.` only for BC and ON | Choosing between metric and imperial units, instead of keeping a separate copy in `metric/` |
 

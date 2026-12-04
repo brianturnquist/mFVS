@@ -17,6 +17,8 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use HBDECD_MOD, only: HBDECD
     use VARCOM_MOD, only: PCOM
+    use PLOT_MOD, only: ITYPE, KODFOR, KODTYP
+    use CONTRL_MOD, only: LSTART, ICL5, ICYC, JOSTND
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF
@@ -24,8 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IHB,NPA,I

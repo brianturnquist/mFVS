@@ -49,6 +49,12 @@ contains
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use VARCOM_MOD, only: LBAMAX, MAXSDI
     use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HTG, ISP, WK1, WK3, WK4, MCFV, SCFV
+    use OPCOM_MOD, only: TSTV1
+    use PLOT_MOD, only: CPVREF, NPLT, NSP, IAGE, IFINT, ISISP, ITYPE, KODTYP, ATAVD, ATAVH, ATBA, &
+         &ATCCF, ATSDIX, ATTPA, AVH, BA, BTSDIX, FINT, OLDAVH, OLDBA, OLDTPA, ORMSQD, RELDEN, &
+         &RELDM1, RMSQD, SDIAC, SDIAC2, SDIBC, SDIBC2, STNDSI, TPROB, SDIDEF, SITEAR
+    use CONTRL_MOD, only: VARACD, LPERM, LSITE, LTRIP, NOTRIP, ICL4, ICL5, ICYC, IREC1, ITRN, &
+         &JOSTND, NCYC, ISPGRP, IY, BAMAX, DR016, ATDR016, ODR016
     implicit none
 
     !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.
@@ -57,9 +63,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     real    :: PRM(6)

@@ -13,6 +13,7 @@ module ADJMAI_MOD
 contains
 
   function ADJMAI(INSPEC,SINDEX,POINTS,IERROR)
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !         THIS FUNCTION COMPUTES THE ADJUSTED MAI FOR AN NFI PLOT USING
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IMAP(36),ISP(36),IERROR,INSPEC,NCALLS,I,INUM

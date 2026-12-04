@@ -30,7 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IYEAR,IAGE,IPRDLEN,IACC,IMORT,ITPA,IBA,ISDI,ICCF,ITOPHT,ITCUFT,IMCUFT,ISCUFT,IBDFT,IRTPA,&
@@ -216,15 +215,16 @@ contains
          &ONTREM, OSCCUR, OSCREM, TRTPA, TRTCUFT, TRMCUFT, TRBDFT, TRSCUFT
     use SUMTAB_MOD, only: IBTAVH, IBTCCF, ISDI, ISDIAT, BCYMAI
     use DB_STATE_MOD, only: ISUMARY, IOUTDBREF, CASEID
+    use OPCOM_MOD, only: TSTV1
+    use PLOT_MOD, only: NPLT, ISTCL, ISZCL, ATAVD, ATAVH, ATBA, ATCCF, ATSDIX, ATTPA, BTSDIX, &
+         &GROSPC, OLDBA, OLDTPA, ORMSQD, SDIAC, SDIAC2, SDIBC, SDIBC2
+    use CONTRL_MOD, only: ICYC, NCYC, IY, ATDR016, ODR016
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH SUMMARY STATISTICS
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'OPCOM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: IYEAR,ICCF,ITOPHT,IOSDI,IPRDLEN,IHRVC,IAGEOUT,IFRTP,SDIX,IZSDI,IRSDI

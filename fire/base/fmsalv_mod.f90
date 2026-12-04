@@ -23,6 +23,7 @@ contains
          &NSNAGSALV, DBHSSALV, HTIHSALV, HTISSALV, HTDEADSALV, HARDSALV
     use FMFCOM_MOD, only: CDBRK, FATE
     use FMPROP_MOD, only: BIOGRP
+    use CONTRL_MOD, only: ICYC, JOSTND, ISPGRP
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -69,7 +70,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
 

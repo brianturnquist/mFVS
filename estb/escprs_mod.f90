@@ -25,11 +25,11 @@ contains
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, OSPCT
     use ESHAP_MOD, only: JOREGT
     use ARRAYS_MOD, only: ABIRTH, DBH, HT, IMC, IND, ISP, PROB, WK3
+    use CONTRL_MOD, only: ICYC, IFST, ITRN, IY
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: DEBUG

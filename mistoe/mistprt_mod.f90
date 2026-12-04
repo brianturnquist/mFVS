@@ -12,10 +12,10 @@ contains
   subroutine MISTPRT(ARRAY,LNOTBK,LKECHO,KEYWRD)
     use METRIC_MOD, only: CMTOIN, INTOCM
     use MISCOM_MOD, only: PRTMIS, DMRMIN
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     real, intent(in) :: ARRAY(12)
     logical, intent(in) :: LNOTBK(12),LKECHO

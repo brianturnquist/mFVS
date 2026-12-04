@@ -26,6 +26,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU
     use RDADD_MOD, only: OAKL
     use ARRAYS_MOD, only: DBH, IMC, IND, IND1, ISP, PROB, WK2, WK3
+    use CONTRL_MOD, only: ICYC, IFST, ITRN, JOSTND, ISCT
     implicit none
 
     !  THIS SUBROUTINE LOOPS THRU THE TREELIST TO DETERMINE IF
@@ -61,8 +62,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

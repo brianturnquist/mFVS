@@ -22,6 +22,8 @@ contains
     use PDEN_MOD, only: REGNBK
     use CALDEN_MOD, only: TPACRE, BAAINV, TPAAINV
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4, IDENWK => WK5_INT, IPLOT => WK6_INT
+    use PLOT_MOD, only: NONSTK, PI
+    use CONTRL_MOD, only: ITRN, IY
     implicit none
 
     !      CALLED AFTER CRATET TO COLLECT INVENTORY INFORMATION FOR
@@ -29,8 +31,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: NOTE(30),ICHOIS(30),NULL(MAXSP),ITALL(MAXSP)

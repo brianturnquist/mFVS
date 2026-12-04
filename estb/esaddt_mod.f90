@@ -19,14 +19,14 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPGETC, OPDONE, OPDEL1
     use OPRDAT_MOD, only: OPRDAT
     use ARRAYS_MOD, only: DBH, ISP, PROB
+    use PLOT_MOD, only: NPLT, IASPEC, ISLOP, KODTYP, ATBA, ELEV, GROSPC, OLDBA, SDIAC, SDIBC
+    use CONTRL_MOD, only: VARACD, KWDFIL, ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     ADD NEW TREES FROM A FILE OR EXTERNAL DATA BASE.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: ICALL

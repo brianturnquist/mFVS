@@ -13,12 +13,11 @@ contains
 
   subroutine NVBEQDEF (SPCD, VOLEQ)
     use ERRGRO_MOD, only: ERRGRO
+    use PLOT_MOD, only: ECOREG, ISTATE, ISTDORG
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(LEN = 4) :: SppID

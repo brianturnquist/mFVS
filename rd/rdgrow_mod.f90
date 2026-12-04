@@ -20,6 +20,7 @@ contains
     use RDARRY_MOD, only: FPROB, PROBI, PROBIT, PROBIU, PROPI
     use RDADD_MOD, only: MINRR, MAXRR
     use ARRAYS_MOD, only: DG, HTG, ISP
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  SUBROUTINE FOR CALCULATING GROWTH INCREMENT REDUCTION
@@ -40,7 +41,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,IDI,IP,IS,J

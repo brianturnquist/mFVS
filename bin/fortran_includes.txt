@@ -1,11 +1,6 @@
 canada/newmist/DMRNCM.f90
-common/CONTRL.f90
 common/ESRNCM.f90
-common/GLBLCNTL.f90
 common/HVDNCM.f90
-common/KEYCOM.f90
-common/OPCOM.f90
-common/PLOT.f90
 common/PRGPRM.f90
 common/RANCOM.f90
 fire/base/common/FMOPCM.f90

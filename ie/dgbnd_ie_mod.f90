@@ -15,6 +15,7 @@ module DGBND_IE_MOD
 contains
 
   subroutine DGBND_IE (ISPC,DBH,DDG)
+    use CONTRL_MOD, only: SIZCAP
     implicit none
 
     !  THIS SUBROUTINE IS INSURES THAT A MAXIMUM VALUE FOR DIAMETER
@@ -22,7 +23,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! CHECK FOR SIZE CAP COMPLIANCE.
     ! Variables

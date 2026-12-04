@@ -19,6 +19,8 @@ contains
     use FMEVMON_MOD, only: FMEVMSN
     use DBCHK_MOD, only: DBCHK
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ICR, ISP, PROB
+    use PLOT_MOD, only: IFOR, SLOPE, TPROB
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
     implicit none
 
     !  THIS SUBROUTINE COMPUTES VALUES OF PRE-DEFINED EVENT MONITOR
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,ISPC,INDEX(MAXTRE),ISRTI

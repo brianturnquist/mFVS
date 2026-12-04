@@ -15,6 +15,8 @@ contains
   subroutine OPEXPN (IOUT,NCYC,IY)
     use OPSORT_MOD, only: OPSORT
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MAXACT, IMG1, IMG2, IMGL, IMPL, ISEQDN, ITOPRM, IACT, IDATE, IOPSRT, &
+         &ISEQ, PARMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -28,7 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IY(MAXCY1),NCYC,IOUT,I,IY1,IMG3,IPSYR,ISYR,IC,J,IP,K

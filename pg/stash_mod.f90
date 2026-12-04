@@ -13,6 +13,7 @@ module STASH_MOD
 contains
 
   subroutine STASH (BUFFER,ILIMIT)
+    use GLBLCNTL_MOD, only: JSTASH
     implicit none
 
     !     STASH A BUFFER FULL OF DATA
@@ -21,7 +22,6 @@ contains
     !     ILIMIT= LENGTH OF THE BUFFER.
 
     ! Common blocks
-    include 'GLBLCNTL.f90'
 
     ! Variables
     integer :: ILIMIT
@@ -31,6 +31,7 @@ contains
   end subroutine STASH
 
   subroutine CHSTSH (CBUFF,LNCBUF)
+    use GLBLCNTL_MOD, only: JSTASH
     implicit none
 
     !     STASH A BUFFER FULL OF DATA
@@ -39,7 +40,6 @@ contains
     !     ILIMIT= LENGTH OF THE BUFFER.
 
     ! Common blocks
-    include 'GLBLCNTL.f90'
 
     ! Variables
     integer :: LNCBUF
@@ -50,12 +50,12 @@ contains
 
   subroutine DSTASH (BUFFER,IPNT)
     use CMDLINE_MOD, only: fvsSetRtnCode
+    use GLBLCNTL_MOD, only: JDSTASH, SEEKREADPOS
     implicit none
 
     !     GET DATA STASHED WITH STASH.
 
     ! Common blocks
-    include 'GLBLCNTL.f90'
 
     ! Variables
     integer :: IPNT,ISIZE
@@ -76,6 +76,7 @@ contains
 
   subroutine CHDSTH (CBUFF,IPNT)
     use CMDLINE_MOD, only: fvsSetRtnCode
+    use GLBLCNTL_MOD, only: JDSTASH
     implicit none
 
     !     GET A BUFFER FULL OF DATA
@@ -84,7 +85,6 @@ contains
     !     IPNT= LENGTH OF THE BUFFER.
 
     ! Common blocks
-    include 'GLBLCNTL.f90'
 
     ! Variables
     integer :: IPNT

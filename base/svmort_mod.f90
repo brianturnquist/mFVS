@@ -16,6 +16,7 @@ contains
     use SVRMOV_MOD, only: SVRMOV
     use SVS_STATE_MOD, only: IMORTCNT, SVMSAVE
     use ARRAYS_MOD, only: WK2
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !     STAND VISUALIZATION GENERATION
@@ -45,7 +46,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !     SUM= TOTAL CHANGE IN MORT THIS CALL
     !     CREATE DUMMY VERSIONS OF SSNG,DSNG,CTCRWN

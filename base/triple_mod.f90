@@ -25,6 +25,7 @@ contains
          &ISPECL, ITRE, ITRUNC, KUTKOD, LBIRTH, NORMHT, OLDPCT, PCT, PROB, WK1, WK2, WK3, ZRAND, &
          &MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, &
          &MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
+    use CONTRL_MOD, only: ITRN, TRM
     implicit none
 
     !  **TRIPLE** PARTITIONS EACH TREE RECORD INTO THREE RECORDS.
@@ -35,7 +36,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: I,ITFN,IDMR

@@ -14,6 +14,7 @@ module CCFCAL_CR_MOD
 contains
 
   subroutine CCFCAL_CR(ISPC,D,H,JCR,P,LTHIN,CCFT,CRWDTH,MODE)
+    use PLOT_MOD, only: IMODTY
     implicit none
 
     !  THIS ROUTINE COMPUTES CROWN WIDTH AND CCF FOR INDIVIDUAL TREES.
@@ -34,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     !  DIMENSION AND DATA STATEMENTS FOR INTERNAL VARIABLES.
 

@@ -20,6 +20,8 @@ contains
     use SDICAL_MOD, only: SDICAL
     use METRIC_MOD, only: ACRTOHA
     use VARCOM_MOD, only: LFIXSD
+    use PLOT_MOD, only: PMSDIL, PMSDIU, RMSQD, SDIMAX, TPROB, SDIDEF
+    use CONTRL_MOD, only: LZEIDE, ICYC, JOSTND, DR016
     implicit none
 
     !  THIS SUBROUTINE CHECKS TO SEE IF THE INITIAL STAND SDI
@@ -30,8 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DEFINITIONS:
 

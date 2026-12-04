@@ -16,6 +16,7 @@ contains
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
     use ARRAYS_MOD, only: OLDRN, WK2
+    use CONTRL_MOD, only: DGSD
     implicit none
 
     !  THIS SUBROUTINE CALCULATES THE ERROR IN DIAMETER GROWTH PREDICTION
@@ -23,8 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
 
     ! Variables

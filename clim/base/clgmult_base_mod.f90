@@ -22,14 +22,14 @@ contains
     use CLIMATE_MOD, only: LCLIMATE, INDXSPECIES, IXD100, IXDD0, IXDD5, IXGSP, IXMAT, IXMMIN, &
          &IXMTCM, IXPSITE, NYEARS, YEARS, ATTRS, CLGROWMULT, SPGMULT, SPSITGM, SPVIAB
     use ARRAYS_MOD, only: ABIRTH, DBH, ISP, PROB
+    use PLOT_MOD, only: JSP, PLNJSP, FINT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY
     implicit none
 
     !     CLIMATE EXTENSION -- COMUTES TREE-LEVEL GROWTH MULTIPLIER
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,I1,I2

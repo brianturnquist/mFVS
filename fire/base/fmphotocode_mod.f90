@@ -16,6 +16,7 @@ contains
     use UPCASE_MOD, only: UPCASE
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     TRANSLATES THE CHARACTER PHOTO SERIES PHOTO CODE INTO AN
@@ -29,7 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(len=13) :: CFOTOCODE

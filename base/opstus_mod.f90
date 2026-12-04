@@ -14,6 +14,7 @@ contains
 
   subroutine OPSTUS(IACTK,IYR1,IYR2,ISQNUM, &
        & NTIMES,IDT,NPRMS,ISTAT,KODE)
+    use OPCOM_MOD, only: MAXACT, IEPT, IMGL, IACT, IDATE, IOPSRT
     implicit none
 
     !     OPSTUS IS USED TO CHECK THE STATUS OF AN ACTIVITY.  THE
@@ -49,7 +50,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: KODE,ISTAT,NPRMS,IDT,NTIMES,ISQNUM,IYR1,IACTK

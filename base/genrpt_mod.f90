@@ -18,6 +18,7 @@ contains
 
   subroutine GENRPT
     use ERRGRO_MOD, only: ERRGRO
+    use CONTRL_MOD, only: KWDFIL, JOSTND
     implicit none
 
     !     THIS ROUTINE HANDLES MULTIPLE PRINT REPORTS.  THAT IS
@@ -27,7 +28,6 @@ contains
 
     ! Common blocks
     include "PRGPRM.f90"
-    include "CONTRL.f90"
 
     ! Variables
     integer :: IFID,JROUT,ID,IR

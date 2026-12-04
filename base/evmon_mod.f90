@@ -23,6 +23,9 @@ contains
     use OPSAME_MOD, only: OPSAME
     use LBINTR_MOD, only: LBINTR
     use OPADD_MOD, only: OPSCHD, OPINCR
+    use OPCOM_MOD, only: MAXCOD, MAXEVT, MXLREG, MXXREG, SLSET, WKSTR1, AGLSET, LBSETS, LEVUSE, &
+         &LREG, IEVT, IPHASE, LENSLS, IEVACT, IEVCOD, IEVNTS, LENAGL, XREG
+    use CONTRL_MOD, only: ICYC, JOSTND, NCYC, IY
     implicit none
 
     !     CALLED FROM TREGRO.
@@ -41,8 +44,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
 
     !     MAE   = LENGTH OF MAELNK.
     !     MAELNK= LIST OF ACTIVITY GROUPS THAT ARE ASSOCIATED WITH

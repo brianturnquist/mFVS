@@ -10,7 +10,6 @@ subroutine OPCYCL(NCYC,IY)
   use OPCYCL_MOD, only: OPCYCL_CHECKED => OPCYCL
   implicit none
   include 'PRGPRM.f90'
-  include 'OPCOM.f90'
   integer :: NCYC
   integer :: IY(MAXCY1)
   call OPCYCL_CHECKED(NCYC,IY)

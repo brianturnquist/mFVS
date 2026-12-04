@@ -16,14 +16,14 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IOUTDBREF, CASEID
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, PLNJSP, KODFOR, SDIDEF, SITEAR
+    use CONTRL_MOD, only: CFCTYPE, LZEIDE, DBHMIN, STMP, TOPD, SCFMIND, SCFTOPD, SCFSTMP
     implicit none
 
     !  ROUTINE TO OUTPUT INVENTORY REFERENCE INFORMATION
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: iRet,ITXN,ColNumber,iInvRef,I,ISPPSDI,ISTIDX

@@ -15,6 +15,7 @@ contains
   subroutine DMOTHR (Sp)
     use DMCOM_MOD, only: CRTHRD, MESH, TRAJWT, DMETUN, DMSTUN, DMITUN, NEWSPR, NEWINT
     use ARRAYS_MOD, only: IND1
+    use CONTRL_MOD, only: ISCT
     implicit none
 
     ! **DMOTHR -- NISI  Date of last revision: April 12 1994
@@ -86,7 +87,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Subroutine arguments.
 

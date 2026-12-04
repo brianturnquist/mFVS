@@ -19,6 +19,8 @@ contains
     use UPCASE_MOD, only: UPCASE
     use RCDSET_MOD, only: RCDSET
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MAXCOD, MAXPRM, MXEXPR, MXPTDO, CEXPRS, ICOD, IMPL, ITOPRM, IEVCOD, &
+         &IPTODO, PARMS
     implicit none
 
     !     CALLED FROM EVIF.  READS LOGICAL EXPRESSIONS AND CALLS
@@ -35,7 +37,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
 
     ! Variables
     integer :: IRECNT,JOSTND,IREAD,IRC,I,J,I1,I2,II,IRTNCD

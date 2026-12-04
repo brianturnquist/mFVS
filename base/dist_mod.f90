@@ -14,6 +14,7 @@ contains
 
   subroutine DIST(N,ATTR,PCTWK)
     use ARRAYS_MOD, only: DBH, IND
+    use CONTRL_MOD, only: IFST, ITRN, INS, TRM
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE DIAMETERS CORRESPONDING TO THE
@@ -27,7 +28,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.
 

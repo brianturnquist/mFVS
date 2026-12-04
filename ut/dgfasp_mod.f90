@@ -13,14 +13,14 @@ module DGFASP_MOD
 contains
 
   subroutine DGFASP(D,ASPDG,CR,BARK,SI,DEBUG)
+    use PLOT_MOD, only: BA, RMSQD
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     !   CALCULATES DIAMETER GROWTH RATES FOR LARGE ASPEN TREES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

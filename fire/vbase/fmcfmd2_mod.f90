@@ -20,6 +20,7 @@ contains
          &USAV, UBD
     use FMCOM_MOD, only: CANMHT, CROWNW, CWD, FLIVE, FMPROB, LDYNFM
     use ARRAYS_MOD, only: HT
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
     implicit none
 
     !     CALLED FROM: FMBURN, FMPOFL
@@ -71,7 +72,6 @@ contains
 
     !.... COMMON INCLUDE FILES.
 
-    include 'CONTRL.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 
@@ -519,9 +519,9 @@ contains
     use FMCOM_MOD, only: BURNYR, CANMHT, CROWNW, CWD, FLIVE, FMPROB
     use FMFCOM_MOD, only: FMDEP, FMLOAD, IFLOGIC, MOISEX, SURFVL, USAV, UBD
     use ARRAYS_MOD, only: HT
+    use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS: for use if turned into its own file
 

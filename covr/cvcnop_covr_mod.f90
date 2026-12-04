@@ -22,6 +22,7 @@ contains
     use CVCLAS_MOD, only: CVCLAS
     use DBCHK_MOD, only: DBCHK
     use CVCOM_MOD, only: LBROW, LCNOP, LCOV, LTHIND
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  **CVCNOP** CONTROLS THE CALLS TO THE CROWN WIDTH, CROWN SHAPE,
@@ -29,7 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LTHIN,DEBUG

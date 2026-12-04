@@ -22,6 +22,7 @@ contains
          &LFMON, MAXHT, MINHT, NSNAG, PSOFT, SNGNEW, SPS, YRDEAD
     use FMFCOM_MOD, only: CRDCAY, BIOROOT
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRUNC, NORMHT
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     ! PURPOSE:
@@ -72,7 +73,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: DENJ,MIDHT(MAXSP,19),MINDEN,TOTDEN,UNFIRE

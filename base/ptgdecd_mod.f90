@@ -14,6 +14,7 @@ contains
 
   subroutine PTGDECD(POINTNO,KARD,IFLAG)
     use UPCASE_MOD, only: UPCASE
+    use CONTRL_MOD, only: PTGNAME, NPTGRP
     implicit none
 
     !     DECODE THE POINT GROUP NAME CODE
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IFLAG,POINTNO,J,I

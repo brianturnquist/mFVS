@@ -19,6 +19,8 @@ contains
     use METRIC_MOD, only: ACRTOHA, TITOTM
     use FMFCOM_MOD, only: IDCHRV, ICHRVB, ICHRVE, ICHPAS, ICMETRC, ICHABT, FATE, CARBVAL
     use FMPROP_MOD, only: FAPROP
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -37,8 +39,6 @@ contains
 
     !     COMMON INCLUDE FILES
 
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     !     VARIABLE DECLARATIONS
 

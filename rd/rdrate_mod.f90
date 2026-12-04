@@ -16,6 +16,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use RDCOM_MOD, only: IRRSP, NCENTS, NSCEN, MCRATE, RRATES, RRRATE, SHCENT
     use RDADD_MOD, only: ICENSP
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !  THIS SUBROUTINE CALCULATES SPREAD RATE TO APPLY TO EACH CENTER
@@ -56,8 +57,6 @@ contains
 
     !.... COMMON INCLUDE FILES
 
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG,LZERO

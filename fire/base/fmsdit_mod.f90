@@ -21,6 +21,8 @@ contains
     use FMCOM_MOD, only: BURNYR, FIRKIL, FMICR, FMKOD, FMPROB, FMSLOP, IFMYR1, LFMON, LFMON2, &
          &OLDCRL, OLDHT, OLDCRW, SCCF, TONRMC, TONRMS, TONRMH
     use ARRAYS_MOD, only: HT, ICR, PROB
+    use PLOT_MOD, only: KODTYP, SLOPE
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, IY, FINTM
     implicit none
 
     !     PART OF THE FIRE MODEL EXTENSION. THIS ROUTINE IS ENTERED
@@ -37,8 +39,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: I,J

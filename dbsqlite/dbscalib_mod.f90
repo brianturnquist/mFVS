@@ -20,14 +20,14 @@ contains
     use DB_STATE_MOD, only: IOUTDBREF, ICALIB, CASEID
     use COEFFS_MOD, only: WCI
     use CALCOM_MOD, only: FNMIN
+    use PLOT_MOD, only: NPLT, FIAJSP, JSP, NSP, PLNJSP
+    use CONTRL_MOD, only: IREF
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE CALIBRATION STATS
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_BIND_DOUBLE

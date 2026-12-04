@@ -15,6 +15,8 @@ contains
   subroutine AUTCOR (COV,VRNEXT)
     use COEFFS_MOD, only: BJPHI, BJTHET, BJRHO
     use PDEN_MOD, only: OLDFNT
+    use PLOT_MOD, only: IFINT
+    use CONTRL_MOD, only: LSTART, YR
     implicit none
 
     !  PROCEDURE FOR CALCULATING EFFECT OF CYCLE LENGTH ON RANDOM COMPONENT OF
@@ -28,8 +30,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !OMMON
 

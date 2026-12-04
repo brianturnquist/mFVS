@@ -24,6 +24,8 @@ contains
          &PCXHT, PGT0, PIND, PROXHT, SBMASS, SCOV, SCV, SDIAM, SHRBHT, SHRBPC, SHT, SPB, STDHT, &
          &TCVOL, TIMESD, TOTBMS, TOTLCV, TPCTCV, TPROAR, TRETOT, TRSH, TWIGS, TXHT, VOLXHT, &
          &XCV, XSH
+    use PLOT_MOD, only: MGMID, NPLT
+    use CONTRL_MOD, only: NCYC
     implicit none
 
     !  PRINTS (PRE- AND POST-THIN) **COVER** STATISTICS BY CYCLE.
@@ -31,8 +33,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     integer :: NCYCP1,I,ITHN,J,K,KODE

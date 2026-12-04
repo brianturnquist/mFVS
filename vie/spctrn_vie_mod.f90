@@ -16,6 +16,8 @@ contains
 
   subroutine SPCTRN_VIE (SPCIN, ISPC1)
     use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: NSP, JSPINDEF, JSPIN
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     !  CALLED FROM INTREE, WHEN THE INPUT SPECIES CODE IS NOT RECOGNIZED.
@@ -30,8 +32,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     character(len=*) :: SPCIN

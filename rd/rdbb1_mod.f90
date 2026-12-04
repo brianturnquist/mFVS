@@ -19,6 +19,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OPADD_MOD, only: OPCOPY, OPINCR
     use RDCOM_MOD, only: HOST, NUMBB, IURATE, IIRATE, MINDBH, MININF, OFRATE, ORATE
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND, NCYC, ISCT, IY
     implicit none
 
     !  Purpose :
@@ -78,7 +79,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Local variable declarations.
 

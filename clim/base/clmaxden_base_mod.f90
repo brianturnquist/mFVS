@@ -20,13 +20,13 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use CLIMATE_MOD, only: LCLIMATE, INDXSPECIES, NYEARS, YEARS, ATTRS, CLMXDENMULT, MXDENMLT
+    use CONTRL_MOD, only: ICYC, JOSTND, IY
     implicit none
 
     !     CLIMATE EXTENSION
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     real    :: SDIDEF(MAXSP),XMAX

@@ -14,6 +14,7 @@ module FORMCL_BASE_MOD
 contains
 
   subroutine FORMCL_BASE(ISPC,IFOR,D,FC)
+    use CONTRL_MOD, only: FRMCLS
     implicit none
 
     ! THIS PROGRAM CALCULATES FORM FACTORS FOR CALCULATING CUBIC AND
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: IFOR,ISPC

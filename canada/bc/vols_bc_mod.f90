@@ -29,6 +29,8 @@ contains
     use VOLSTD_MOD, only: BFMIND, BFTOPD, LOGDIA, LOGVOL
     use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HT2TD, IMC, IND, ISP, ITRUNC, NORMHT, &
          &PROB, WK1, WK3, WK5
+    use PLOT_MOD, only: FINT
+    use CONTRL_MOD, only: LCVOLS, LSTART, ICYC, IREC2, ITRN, JOSTND, METHC
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY
@@ -45,8 +47,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.
 

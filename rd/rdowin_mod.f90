@@ -21,6 +21,7 @@ contains
     use RDARRY_MOD, only: ISTEML, ISTEMI, FPROB, PROBI, PROBIU, PROPI, RRKILL, WINDWL, WINDWI
     use RDADD_MOD, only: MAXRR, FFPROB, OAKL
     use ARRAYS_MOD, only: ICR, IND1, ISP, PCT
+    use CONTRL_MOD, only: ICYC, ITRN, NCYC, ISCT, IY
     implicit none
 
     !  Purpose :
@@ -70,7 +71,6 @@ contains
 
     !.... Common include files.
 
-    include 'CONTRL.f90'
 
     !.... Local variable declarations.
 

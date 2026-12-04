@@ -22,6 +22,7 @@ contains
     use FMCOM_MOD, only: CURKIL, CWD, FIRKIL, FMPROB, PBURNYR
     use FMFCOM_MOD, only: LFLBRN, MOIS
     use ARRAYS_MOD, only: DBH, HT, ISP
+    use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -54,7 +55,6 @@ contains
     include 'FMPARM.f90'
 
     !.... Common include files.
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
     ! Variables
@@ -199,9 +199,9 @@ contains
     ! Common blocks
     use FMCOM_MOD, only: CWD, TONRMC
     use FMFCOM_MOD, only: LARGE, SMALL, OLARGE, OSMALL, SLCHNG
+    use CONTRL_MOD, only: ICYC, JOSTND
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     !.... Variable declarations.
     !         These are declared above

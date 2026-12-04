@@ -15,6 +15,8 @@ contains
   subroutine OPCACT (KODE,CSTR)
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: MXCACT, CACT, LOPEVN, ICACT, IEPT, IMGL, IMPL, IACT
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 2003 - MOSCOW
@@ -33,8 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     logical :: LDEB

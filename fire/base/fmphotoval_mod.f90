@@ -15,6 +15,7 @@ contains
   subroutine FMPHOTOVAL (FotoRef, Fotocode, FotoVal, FotoValS)
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     CONTAINS THE SURFACE FUEL VALUES (TONS/ACRE) CORRESPONDING TO
@@ -189,7 +190,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: FOTOCODE,FOTOREF,I,J

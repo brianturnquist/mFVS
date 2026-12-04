@@ -15,6 +15,8 @@ contains
   subroutine OPNEW (KODE,IDT,IACTK,NPRMS,PRMS)
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use OPCOM_MOD, only: LOPEVN, IEPT, IMGL, IMPL, ITOPRM, IACT, IDATE, IOPSRT, PARMS
+    use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -37,8 +39,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'OPCOM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: NPRMS,IACTK,IDT,KODE,IPEND,I,J

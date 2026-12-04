@@ -16,10 +16,10 @@ contains
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PMRBFV
     use ARRAYS_MOD, only: ABIRTH, BFV, DBH, HT, HTG, ICR, IMC, ISP, ISPECL, ITRE, ITRUNC, NORMHT, &
          &PCT, YRDLOS
+    use PLOT_MOD, only: NSP, IPVEC
     implicit none
 
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     integer, intent(in) :: I,IDMR,IPTBAL,ICDF,IBDF
     character(len=8), intent(in) :: TID

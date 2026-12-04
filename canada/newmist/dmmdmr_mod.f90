@@ -13,6 +13,7 @@ module DMMDMR_MOD
 contains
 
   subroutine DMMDMR(New, Old)
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     ! **DMMDMR -- NISI  Date of last revision: April 9 1994
@@ -46,7 +47,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     ! Variables
     integer :: New

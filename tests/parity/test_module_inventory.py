@@ -70,7 +70,17 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(common=name):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
-        self.assertEqual(inline, {"QFACOM", "INTREECOM", "CKEYFN", "INFO", "SITEFPRM"})
+        self.assertEqual(inline, {"INFO", "SITEFPRM", "PLTCHR"})
+        # PLOT_MOD is the sole declaration of the retained character layout.
+        plot_chars, = [b for b in self.index["common_layouts"] if b["name"] == "PLTCHR"]
+        self.assertEqual(plot_chars["source"], "base/plot_mod.f90")
+        self.assertEqual(plot_chars["members"],
+                         ["CPVREF", "DBCN", "ECOREG", "FIAJSP", "JSP", "MGMID", "NPLT", "NSP", "PLNJSP"])
+        validator = self.unit("fiavbc/nvb_region_check_mod.f90", "NVB_REGION_CHECK")["id"]
+        self.assertIn(validator, plot_chars["consumers"])
+        plot = next(m for m in self.index["module_state"] if m["module"] == "PLOT_MOD")
+        access = next(user for user in plot["users"] if user["unit"] == validator)
+        self.assertEqual(access["assignments"], ["ECOREG"])
         self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"SITEFPRM"})
 
     def test_native_entry_contracts_remain_separate(self) -> None:
@@ -153,10 +163,14 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(flagged, set())
 
     def test_block_data_initializers_run_from_blkinit(self) -> None:
-        # SP07: only the shared BLOCK DATA units remain, each a single copy.
+        # MOD23 moved both remaining BLOCK DATA initializers to their owners.
         # Each native initializer still runs one routine per active family.
         block_data = self.configuration["block_data"]
-        self.assertEqual(set(block_data), {"KEYWDS", "SETGLBLCNTL"})
+        self.assertEqual(block_data, {})
+        control = self.unit("base/glblcntl_mod.f90", "GLBLCNTL_MOD")
+        keywords = self.unit("base/keycom_mod.f90", "KEYCOM_MOD")
+        self.assertEqual([d["code"].upper() for d in control["data"]], ["DATA FVSRTNCODE/-1/"])
+        self.assertEqual(len(keywords["data"]), 8)
         # MOD19 moved the database and SVS load-time DATA with their state.
         db = self.unit("dbsqlite/db_state_mod.f90", "DB_STATE_MOD")
         svs = self.unit("base/svs_state_mod.f90", "SVS_STATE_MOD")
@@ -168,7 +182,6 @@ class ModuleInventoryChecks(unittest.TestCase):
         dm = self.unit("canada/newmist/dmcom_mod.f90", "DMCOM_MOD")
         targets = [re.match(r"DATA\s*\(?\s*(\w+)", d["code"].upper())[1] for d in dm["data"]]
         self.assertEqual(targets, ["SHD1"] * 13 + ["SHDPTR"])
-        self.assertTrue(all(len(sources) == 1 for sources in block_data.values()))
         # SP11 + MOD14: BC, IE and KT also run FMBIOGRP_XX, their biomass
         # groups, which FMCBLK_BASE used to take from an include.
         former = re.compile(r"(BLKDAT|CUBRDS|FMCBLK|FMBIOGRP|RDBLK1|ESBLKD)_\w+$")

@@ -26,6 +26,8 @@ contains
     use VARCOM_MOD, only: PTBAA, XMAXPT
     use ORGANON_MOD, only: LORGANON, IORG, CR2
     use ARRAYS_MOD, only: DBH, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT, PCT
+    use PLOT_MOD, only: FINT, ORMSQD, PI, SDIAC, TPROB, SDIDEF
+    use CONTRL_MOD, only: LSTART, ICYC, IREC2, ITRN, JOSTND, ISCT, ISPGRP
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -45,8 +47,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
-    include 'PLOT.f90'
 
     ! Variables
     real    :: CRNEW(MAXTRE),WEIBA(17),WEIBB0(17)

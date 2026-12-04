@@ -13,6 +13,7 @@ module SMHTGF_EC_MOD
 contains
 
   subroutine SMHTGF_EC (MODE,ICYC,ISPC,H,DTIME,HHT,JOSTND,DEBUG)
+    use PLOT_MOD, only: SITEAR
     implicit none
 
     !  THIS ROUTINE CALCULATES THE HEIGHT GROWTH OF SMALL TREES (D<3.0 IN).
@@ -35,7 +36,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     logical :: DEBUG

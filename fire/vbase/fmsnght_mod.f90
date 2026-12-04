@@ -15,6 +15,7 @@ contains
   subroutine FMSNGHT(VAR,KSP,HTD,HTCURR,IHRD,HTSNEW)
     use FMR6HTLS_MOD, only: FMR6HTLS
     use FMCOM_MOD, only: HTR1, HTR2, HTX, HTXSFT, NYRS
+    use PLOT_MOD, only: KODFOR
     implicit none
 
     !     SNAG HEIGHT PREDICTION
@@ -41,7 +42,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
-    include 'PLOT.f90'
 
     ! Variables
     character(len=2) :: VAR

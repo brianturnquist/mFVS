@@ -47,6 +47,7 @@ contains
          &CFIM_INPUT, POTCONS
     use FMSVCM_MOD, only: NFLPTS, FMY1, FMY2, OFFSET, CATCHUP, FLPART, FLAMEHT, IFMTYP, &
          &IOBJTPTMP, IS2FTMP
+    use CONTRL_MOD, only: ITRN
     implicit none
 
     !  Purpose:
@@ -71,7 +72,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CONTRL.f90'
 
     !     Include files that are stored here
 
