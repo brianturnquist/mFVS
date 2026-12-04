@@ -3525,6 +3525,50 @@ component-owned coefficients.
   separate implementations and record why. Acceptance: a decision per
   family; merged families meet MRG02's acceptance.
 
+## Conditional follow-on D: dormant, stale and commented-out code
+
+*Added 4 December 2026.* This assessment measures the committed tree at `2c85aaf6`, with the NVEL submodule at `2503c0de`. It is a measurement and a set of decisions, not a cleanup. Nothing is removed until one of the tasks below decides it. If this follow-on proceeds, it overrides the exclusion of dormant research code in "Work outside this plan" for the items listed here, and for nothing else.
+
+**Method.** The source index from `module_inventory.py --json` gives every subroutine, function and ENTRY point, with its file and calls. The assessment covers the 2,634 callable units in that index, of which 2,040 belong to mFVS and 594 to the NVEL and ORGANON libraries. Comments and string literals were removed, and every name that appears in executable code was recorded. Use, interface and declaration lines are not counted as calls. Roots are the main program, the MOD09 API units, every name that appears in the product C and C++ sources, and every `bind(C)` routine. A procedure is dormant if no path from a root reaches it. Because a name used anywhere counts as a use, the dormant set is a lower bound. Each product candidate was then checked by searching the whole tree.
+
+**Findings.**
+
+1. *Dormant procedures in mFVS code.* Fifteen procedures, 2,209 lines, under 1% of the 394,000 lines of mFVS callable code. Twelve are named nowhere else in code: RGNTSW (658 lines, `canada/on`), SEAMRT (219, `ak`), R8_BEQN_BC (215, `volume/voleqdef_bc_mod.f90`), FIAVOLEQDEF_BC (126, same file), RDDBUG (155, `rd`), RDSPL1 (117, `rd`), FMHIDE (87, `fire/base`), CLCWD (66, `clim/bc`), SVNTR (25, `base`), NATCRZ (13, `canada/bc`), RGNTHW (11, `canada/on`) and DBSACTV (6, `dbsqlite`). Three are named only by dormant code: CLHAB (267, called only by CLCWD), and R5_PNWEQN_BC (87) and R6_PNWEQN_BC (157), both called only by FIAVOLEQDEF_BC. Several are public module procedures, so a public name is not evidence of an external caller. RGNTSW, RGNTHW and NATCRZ are Canadian code. The original ON build stops at keyword input (bug 5), so the ON result cannot be confirmed by decks, and their status needs measurement rather than this analysis alone.
+
+2. *Library code not reached from the FVS program.* NVEL has 119 procedures (10,521 lines) and ORGANON 13 (1,215 lines) that the FVS program does not reach. These are library entry points. Removing them is a library-interface decision, not a cleanup.
+
+3. *ENTRY points.* The index holds 364 ENTRY names. Sixteen appear nowhere in code outside their own host: ECACTV, CVACTV, GRSTOP, BMPPIN, RQSSTG, SEILTHG, OPDEL2, OPDEL3, SVRSED, DBSWW, DBSWW2, CWD2, EVGET4, BGCGO, BGCGRO and BGCFVS. Every host is reached, so only the entry names are in question. The module inventory's count of 45 names with no internal caller used a stricter call-resolution rule and is a different measure.
+
+4. *Commented-out code.* The Fortran sources hold about 105,000 comment lines, excluding tests and changeNotes. A classifier that matches Fortran statement forms (CALL, IF, WRITE, assignments, declarations, END IF and END DO) found 2,505 candidate lines in 312 files. In a random sample of 40 read by hand, about three in four were commented-out statements. The rest were documentation such as `Interval = 1 yrs`. At that rate about 1,900 lines are real. Of the candidates, 1,089 lie in the NVEL submodule, which belongs to another repository, and 1,416 in mFVS code. The largest mFVS concentrations are `canada/on/rgntsw_mod.f90` (69 candidates), `fire/ws/cwhr_mod.f90` (66), the `fmcblk` files in `fire/base`, `fire/sn` and `fire/so` (48 each), and `vbase/initre_vbase_mod.f90` (47). The classifier misses commented code with no recognisable statement form, so the count is approximate.
+
+5. *Stale files.* `organon/orgfert.f` (90 lines) is outside the build selection and is mentioned only in changeNotes. `bin/fvsbuild.c` is also outside the selection, but the bin makefile and CMake files use it, so it is not stale. The NVEL submodule holds 22 files outside its build selection, about 8,400 lines: seven copies in `files_not_in_vollib/` (4,504 lines), a dated test copy `volumelibrary_20210727test.f90` (1,101), `r8dib.f90` (601), the `volMT` C++ tree (about 2,000) and small duplicate or empty files in `vollib/` and the root. The `changeNotes/` directory holds 531 files and 37,138 lines of dated change history. None of it is compiled. Historical-document cleanup is excluded by "Work outside this plan".
+
+6. *Unused module variables.* Of the 1,200 module-level names in the index, two are never used: LUOUT and VEDBG in DEBUG_MOD. Common-block members were not assessed.
+
+7. *Not assessed.* Unreachable branches inside live routines need coverage data from the 24 defaults and the decks. The coverage runs done during the modernization were not kept. Dead code inside NVEL and ORGANON beyond their public surface was also not assessed.
+
+Tasks:
+
+- [ ] **DOR01 — Make the assessment repeatable.** Turn the method above into `tests/parity/dormant_code.py`, built on the source index. It should strip comments and strings, use the stated roots, and report per family: unreached procedures, procedures referenced only by dormant code, ENTRY names with no outside reference, commented-code candidates, orphan files and unused module names. Acceptance: the tool reproduces the counts in findings 1–6 within the stated approximations, and it states the over-approximation rule in its report.
+
+- [ ] **DOR02 — Decide the volume/voleqdef_bc group.** FIAVOLEQDEF_BC, R5_PNWEQN_BC, R6_PNWEQN_BC and R8_BEQN_BC (585 lines). Check each public name against external consumers, including the volume library and the Canadian volume tables. Acceptance: each routine is kept with a named consumer, or removed in its own batch with bit-identical results for all 24 defaults.
+
+- [ ] **DOR03 — Decide the other dormant procedures.** RGNTSW, RGNTHW and NATCRZ (682 lines) after ON and BC coverage is measured; CLCWD with CLHAB (333); SEAMRT (219); RDDBUG and RDSPL1 (272); FMHIDE (87); SVNTR (25); DBSACTV (6). Acceptance: a decision per routine, with removals in batches that are bit-identical for all 24 defaults.
+
+- [ ] **DOR04 — Decide the 16 unreferenced ENTRY names.** Each name is either an external entry that stays with its MOD09 consumer, or it is removed with its host's entry table. Acceptance: a recorded decision for each name, using the boundary list in MOD09.
+
+- [ ] **DOR05 — Remove commented-out code from mFVS files.** Use DOR01's classifier, review each candidate by hand, and remove one file family per batch. Removing comments cannot change compiled code, but each batch must still give bit-identical results for all 24 defaults. Do not open a file while a MOD21–MOD27 batch is in progress on it. Acceptance: candidates reviewed, and removals recorded per batch.
+
+- [ ] **DOR06 — Remove `organon/orgfert.f` and settle the NVEL orphans.** Remove `orgfert.f` after confirming that no build list or document depends on it. The NVEL orphans belong to the VolumeLibrary repository; record their decision there, and change the pinned NVEL commit only in its own task. Acceptance: `orgfert.f` removed, and the NVEL decision recorded.
+
+- [ ] **DOR07 — Remove the unused module variables.** LUOUT and VEDBG in DEBUG_MOD, and check common-block members with the same method. Acceptance: bit-identical results for all 24 defaults.
+
+- [ ] **DOR08 — Measure unreachable branches in live code.** Build the 24 defaults with coverage and run the existing decks, adding none. Report branches and routines never executed, per family. Report only: removal waits for DOR02–DOR07. Acceptance: the report, and a recorded decision on whether a removal task follows.
+
+- [ ] **DOR09 — Decide on `changeNotes/`.** It is 531 files and 37,138 lines outside the build. Whether to move or archive it is a documentation decision, and it stays excluded unless decided here. Acceptance: a recorded decision.
+
+This follow-on starts after MOD27, so removals do not collide with batches still moving the same lines. Each removal batch is verified by the 24-default corrected-reference suite and recorded as a dated outcome line under the task that made it.
+
 ## Work outside this plan
 
 - Changes to scientific equations, coefficients, units, defaults, precision,
