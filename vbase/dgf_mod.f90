@@ -21,6 +21,15 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use OUTCOM_MOD, only: IOSUM, ONTREM
     use METRIC_MOD, only: CMTOIN, INTOCM, FTTOM, ACRTOHA, M2PHATOFT2PACR, FT2PACRTOM2PHA
+    use CALCOM_MOD, only: ISPCCF, ISPDSQ, ISPFOR, ISPHAB
+    use COEFFS_MOD, only: ATTEN, COR, COR2, DGCCF, DGCON, DGDSQ, HTCON, SMCON
+    use PDEN_MOD, only: PCCF
+    use CICOM_MOD, only: ICINDX
+    use GGCOM_MOD, only: AGERNG, DSTAG, BAU, TBA
+    use VARCOM_MOD, only: PCOM, ISTAGF, BB, PTBAA, PTBALT, XMAXPT
+    use KOTCOM_MOD, only: KKTYPE, KOTFOR
+    use BCPLOT_MOD, only: BEC_DESCRIPTION, BEC, DGLD1, DGBAL1, DGCR1, DGDBAL1, DGDBAL2, DGCCF1, &
+         &DGDSQ1, LV2ATV, V2SEICOR
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE VALUE OF DDS (CHANGE IN SQUARED
@@ -47,17 +56,9 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
-    include 'GGCOM.f90'
-    include 'VARCOM.f90'
-    include 'CICOM.f90'
-    include 'KOTCOM.f90'
-    include 'BCPLOT.f90'
 
     !     DIAM -- ARRAY LOADED WITH TREE DIAMETERS (PASSED AS AN
     !             ARGUEMENT).

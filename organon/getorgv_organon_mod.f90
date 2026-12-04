@@ -14,13 +14,13 @@ module GETORGV_ORGANON_MOD
 contains
 
   subroutine GETORGV_ORGANON(I,VALU)
+    use ORGANON_MOD, only: OAHT, OCC
     implicit none
 
     !  SUBROUTINE TO RETURN EVENT MONITOR VARIABLES
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ORGANON.f90'
 
     ! Variables
     integer :: I

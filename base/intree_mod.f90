@@ -30,6 +30,8 @@ contains
     use INTRFIN_MOD, only: INTRFIN
     use METRIC_MOD, only: CMTOIN, MTOFT
     use ESTREE_MOD, only: IESTAT
+    use HTCAL_MOD, only: IHTG
+    use STDSTK_MOD, only: PDBH, PHT
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -54,8 +56,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'HTCAL.f90'
-    include 'STDSTK.f90'
 
     ! Variables
     integer :: IPP,IAXE,ISPI,IUP,IHIT3,IHIT2,IHIT1,I,IK

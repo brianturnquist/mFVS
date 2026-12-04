@@ -20,6 +20,7 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use PVREF6_MOD, only: PVREF6
     use HBDECD_MOD, only: HBDECD
+    use VARCOM_MOD, only: PCOM, PCOMX
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF
@@ -40,7 +41,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     integer :: NPA,NR5,I,IR5,IR6,LIMIT,IHB

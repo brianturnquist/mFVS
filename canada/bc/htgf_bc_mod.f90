@@ -20,6 +20,11 @@ contains
     use EXMIST_MOD, only: MISHGF
     use DBCHK_MOD, only: DBCHK
     use MULTS_MOD, only: MULTS
+    use CALCOM_MOD, only: HGHCH
+    use COEFFS_MOD, only: H2COF, HDGCOF, HT1, HT2, HTCON
+    use MULTCM_MOD, only: XHMULT
+    use HTCAL_MOD, only: LHCOR2, HCOR2
+    use BCPLOT_MOD, only: BEC, LTH, LV2ATV, LV2HTCP, LMHTDUB, SEISHT, XHT1B, XHT2B
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -31,14 +36,9 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MULTCM.f90'
-    include 'HTCAL.f90'
-    include 'BCPLOT.f90'
 
     !   MODEL COEFFICIENTS AND CONSTANTS:
 
@@ -2080,11 +2080,11 @@ contains
     ! Variables
   real function V3HTG(ISPC,HT,DBH,DG)
     use METRIC_MOD, only: MTOFT, INTOCM, FTTOM
+    use BCPLOT_MOD, only: LTH
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'BCPLOT.f90'
 
     integer :: ISPC
     real    :: HT,DBH,DG

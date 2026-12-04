@@ -16,6 +16,7 @@ contains
   subroutine FINDAG_WS(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX1,&
        &HTMAX2,DEBUG)
     use HTCALC_MOD, only: HTCALC
+    use GGCOM_MOD, only: BAU
     implicit none
 
     !  CALLED FROM **COMCUP
@@ -26,7 +27,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'GGCOM.f90'
 
     !  LOCAL VARIABLE DEFINITIONS:
 

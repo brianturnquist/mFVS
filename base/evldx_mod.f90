@@ -30,6 +30,8 @@ contains
          &ONTCUR, ONTREM, ONTRES, OSCCUR, OSCREM
     use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2TOM2, ACRTOHA, LBTOKG, &
          &TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA, BTUTOKJ
+    use STDSTK_MOD, only: PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use SSTGMC_MOD, only: LCALC, OSTRST
     implicit none
 
     !     CALLED FROM ALGEVL
@@ -50,9 +52,7 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'STDSTK.f90'
     include 'WORKCM.f90'
-    include 'SSTGMC.f90'
 
     ! Variables
     integer :: M,I1,I2,I3,I4,INDEX(MAXTRE),ISRTI

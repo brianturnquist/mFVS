@@ -20,6 +20,9 @@ contains
     use HTONT_MOD, only: HTONT
     use DBCHK_MOD, only: DBCHK
     use MULTS_MOD, only: MULTS
+    use COEFFS_MOD, only: HTCON
+    use MULTCM_MOD, only: XHMULT
+    use HTCAL_MOD, only: HCOR2
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT
@@ -33,12 +36,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'MULTCM.f90'
-    include 'PDEN.f90'
-    include 'HTCAL.f90'
 
     ! Variables
     logical :: DEBUG

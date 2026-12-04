@@ -11,19 +11,19 @@ subroutine BLKDAT_KT
   use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   use ECON_MOD, only: JOSUME
   use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN
+  use COEFFS_MOD, only: BKRAT, COR2, HT1, HT2, SIGMAR
+  use PDEN_MOD, only: REGNBK
+  use HTCAL_MOD, only: HCOR2
+  use KOTCOM_MOD, only: KOTHAB
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'COEFFS.f90'
-  include 'PDEN.f90'
-  include 'HTCAL.f90'
   include 'CONTRL.f90'
   include 'PLOT.f90'
   include 'RANCOM.f90'
-  include 'KOTCOM.f90'
 
   KOTHAB = [integer :: 10,65,70,74,79,91,92,93,95,100,110,120,130,140,141,&
        &161,170,171,172,180,181,182,200,210,220,221,230,250,&

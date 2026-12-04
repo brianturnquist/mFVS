@@ -19,6 +19,9 @@ contains
     use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
     use VOLEQDEF_MOD, only: VOLEQDEF
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
+    use COEFFS_MOD, only: SIGMAR
+    use GGCOM_MOD, only: IGFOR, BARK1, BARK2, DBHMAX, SITEHI, SITELO
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET ALL VARIANT SPECIFIC VARIABLES,
@@ -31,12 +34,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'GGCOM.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     character(len=2) :: FORST

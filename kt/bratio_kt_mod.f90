@@ -14,6 +14,7 @@ module BRATIO_KT_MOD
 contains
 
   function BRATIO_KT(IS,D,H) result(BRATIO)
+    use COEFFS_MOD, only: BKRAT
     implicit none
 
     ! FUNCTION TO COMPUTE BARK RATIOS. THIS ROUTINE IS VARIANT SPECIFIC
@@ -21,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
 
     ! Variables
     integer :: IS

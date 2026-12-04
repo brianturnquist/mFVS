@@ -13,6 +13,7 @@ module TWIGBF_MOD
 contains
 
   subroutine TWIGBF(ISPC,H,D,VMAX,BBFV)
+    use VOLSTD_MOD, only: BFTOPD
     implicit none
 
     !  CENTRAL STATES ACCEPTABLE TREE CLASS BD FT VOLUME EQUATION:
@@ -61,7 +62,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     !  ************** BOARD FOOT MERCHANTABILITY SPECIFICATIONS ********
 

@@ -30,6 +30,8 @@ contains
     use DIST_MOD, only: DIST
     use OUTCOM_MOD, only: IOSPAC, IOSPBV, IOSPCV, IOSPMC, IOSPSC, OACC, OSPAC, OSPBV, OSPCV, &
          &OSPMC, OSPSC
+    use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
+    use VOLSTD_MOD, only: VEQNNC, BFMIND, BFTOPD, CFLDIA, CFLVOL, BFLDIA, BFLVOL
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES TO THREE MERCHANTABILITY
@@ -47,11 +49,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
-    include 'GGCOM.f90'
     include 'wdbkwtdata.inc'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.

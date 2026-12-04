@@ -49,7 +49,6 @@ contains
     include 'CONTRL.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'
-    include 'SSTGMC.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

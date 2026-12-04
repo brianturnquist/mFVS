@@ -41,6 +41,14 @@ contains
     use REGENT_MOD, only: REGENT
     use OUTCOM_MOD, only: IOSPCT, ONTCUR, ONTREM, OSPCT
     use METRIC_MOD, only: MTOFT, INTOCM, FTTOM
+    use COEFFS_MOD, only: HT1, HT2
+    use HTCAL_MOD, only: IHTG
+    use VARCOM_MOD, only: IABFLG, AA, BB, HTT1, HTT2, HTT11, HTT12, HTT13
+    use GGCOM_MOD, only: AGERNG
+    use BCPLOT_MOD, only: LMHTDUB
+    use ORGANON_MOD, only: LORGANON, LORGPREP, BHAGE, IERROR, STAGE, INDS, IORG, PTNO, SERROR, &
+         &SPECIES, SWARNING, TERROR, TREENO, TWARNING, USER, ACALIB, CR1, DBH1, EXPAN1, HT1OR, &
+         &RVARS
     implicit none
 
     !  THIS SUBROUTINE IS CALLED PRIOR TO PROJECTION.  IT HAS THE
@@ -70,13 +78,7 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'HTCAL.f90'
-    include 'VARCOM.f90'
-    include 'GGCOM.f90'
-    include 'ORGANON.f90'
-    include 'BCPLOT.f90'
 
     !  CI/KT KEEP SCALAR AAHT/BBHT SEPARATE FROM THE VARCOM ARRAYS AA/BB.
     !  NATIVE DATA TABLE LENGTHS AND ORGANON LABEL WIDTHS ARE RETAINED.

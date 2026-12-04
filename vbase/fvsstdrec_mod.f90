@@ -13,12 +13,12 @@ contains
        &PDBHI,PHTI,RTCUFV,RMCUFV,RPTOCFV,RMRCFV)
     use FVSSTD_STATE_MOD, only: KOLIST
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PMRBFV
     implicit none
 
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'STDSTK.f90'
 
     integer, intent(in) :: I,IDMR,IPTBAL,ICDF,IBDF
     character(len=8), intent(in) :: TID

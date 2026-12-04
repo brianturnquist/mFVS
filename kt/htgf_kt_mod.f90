@@ -19,6 +19,10 @@ contains
     use EXMIST_MOD, only: MISHGF
     use DBCHK_MOD, only: DBCHK
     use MULTS_MOD, only: MULTS
+    use CALCOM_MOD, only: HGHCH
+    use COEFFS_MOD, only: H2COF, HDGCOF, HTCON
+    use MULTCM_MOD, only: XHMULT
+    use HTCAL_MOD, only: LHCOR2, HCOR2
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE PREDICTED PERIODIC HEIGHT INCREMENT FOR
@@ -30,13 +34,9 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MULTCM.f90'
-    include 'HTCAL.f90'
 
     !   MODEL COEFFICIENTS AND CONSTANTS:
 

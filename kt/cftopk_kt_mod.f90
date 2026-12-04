@@ -16,6 +16,7 @@ contains
     use KTFCTR_MOD, only: KTFCTR
     use BEHPRM_MOD, only: BEHPRM
     use BEHRE_MOD, only: BEHRE
+    use COEFFS_MOD, only: AHAT, BHAT
     implicit none
 
     ! THIS ROUTINE CORRECTS TOTAL CUBIC FOOT VOLUME AND MERCHANTABLE
@@ -26,7 +27,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
 
     !  DIMENSION STATEMENT FOR INTERNAL ARRAYS.

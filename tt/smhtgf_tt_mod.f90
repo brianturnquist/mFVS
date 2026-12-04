@@ -16,6 +16,7 @@ contains
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
     use FINDAG_MOD, only: FINDAG
+    use VARCOM_MOD, only: B0ACCF, B0ASTD, B0BCCF, B1ACCF, B1BCCF, B1BSTD
     implicit none
 
     ! THIS SUBROUTINE COMPUTES THE HEIGHT GROWTH FOR SMALL TREES (HTGRTH)
@@ -27,11 +28,7 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'CALCOM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'PDEN.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     logical :: DEBUG,LESTB

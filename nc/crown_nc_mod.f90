@@ -20,6 +20,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICAL, SDICLS
+    use PDEN_MOD, only: PCCF, PTPA
+    use VARCOM_MOD, only: PTBAA, XMAXPT
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -43,11 +45,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     real    :: CRNEW(MAXTRE),WEIBA(12),WEIBB0(12),WEIBB1(12),WEIBC0(12),WEIBC1(12),C0(12),C1(12),PRM(5),&

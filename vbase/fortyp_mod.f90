@@ -15,6 +15,7 @@ contains
   subroutine FORTYP(IXF,SDIFIA)
     use DBCHK_MOD, only: DBCHK
     use STKVAL_MOD, only: STKVAL
+    use VARCOM_MOD, only: LFLAGV
     implicit none
 
     !  THIS ROUTINE EXECUTES A DECISION TREE TO ESTIMATE FOREST TYPE
@@ -49,7 +50,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'VARCOM.f90'
     include 'ARRAYS.f90'
 
     !  DECLARATIONS

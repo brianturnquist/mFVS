@@ -24,6 +24,7 @@ contains
     use FMCOM_MOD, only: ALLDWN, COVTYP, CURKIL, CWD, DECAYX, DKR, DKRCLS, FALLX, FMICR, FLIVE, &
          &FMPROB, HTX, LEAFLF, LFMON, PBSOFT, PBSMAL, PERCOV, PRDUFF, TFALL, TODUFF
     use FMFCOM_MOD, only: LSW, ICHABT
+    use SSTGMC_MOD, only: CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, TPAMIN
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -84,7 +85,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'SSTGMC.f90'
 
     ! VARIABLE DECLARATIONS.
 

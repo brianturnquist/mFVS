@@ -22,6 +22,8 @@ contains
     use GENRPT_MOD, only: GETID, GETLUN
     use OUTCOM_MOD, only: ONTREM
     use METRIC_MOD, only: INTOCM, FTTOM
+    use SSTGMC_MOD, only: LCALC, LPRNT, IRREF, ISTRCL, CCMIN, DBHDOM, GAPPCT, PCTSMX, SAWDBH, &
+         &SSDBH, TPAMIN, OSTRST
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE STAND STRUCTURAL STAGE CLASSES, AS
@@ -40,7 +42,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'SSTGMC.f90'
 
     ! Variables
     integer :: IOUT,ICD,MSP1,MSP2,IS3OK,IS2OK,I2,IS1OK,IS3I2,IS3I1

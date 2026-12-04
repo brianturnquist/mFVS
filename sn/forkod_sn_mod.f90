@@ -13,6 +13,7 @@ contains
 
   subroutine FORKOD_SN
     use ERRGRO_MOD, only: ERRGRO
+    use SNCOM_MOD, only: ISEFOR, KODIST
     implicit none
 
     ! SN $ID: FORKOD.F 2591 2018-12-14 18:21:52Z TCOURTER $
@@ -24,7 +25,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'SNCOM.f90'
 
     ! Variables
     integer :: JFOR(20),NUMFOR,IFORDI,I

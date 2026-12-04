@@ -25,6 +25,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use GROHED_MOD, only: GROHED
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3, FT2PACRTOM2PHA
+    use VARCOM_MOD, only: PTBALT
     implicit none
 
     !     PRINT THE TREE LIST.
@@ -36,7 +37,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
     include 'WORKCM.f90'
 
     ! Variables

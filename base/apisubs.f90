@@ -251,6 +251,8 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
   use EXMIST_MOD, only: MISPUTZ
   use SPESRT_MOD, only: SPESRT
   use ESTREE_MOD, only: IESTAT
+  use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV
+  use VARCOM_MOD, only: PTBALT
   implicit none
 
   !     rtnCode = 0 when all is OK
@@ -262,8 +264,6 @@ subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio, &
   include "ARRAYS.f90"
   include "CONTRL.f90"
   include "PLOT.f90"
-  include "VARCOM.f90"
-  include "STDSTK.f90"
 
 !DEC$ ATTRIBUTES DLLEXPORT,C,DECORATE,ALIAS:'FVSADDTREES'::FVSADDTREES
 !DEC$ ATTRIBUTES REFERENCE :: IN_DBH, IN_SPECIES, IN_HT, IN_CRATIO

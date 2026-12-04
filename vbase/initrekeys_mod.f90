@@ -262,12 +262,12 @@ contains
 
   subroutine INKNOCALIB(IS,KEYWRD,ARRAY,KARD,IGRP,IULIM,IG,IGSP,ILEN,LKECHO,J)
     use SPDECD_MOD, only: SPDECD
+    use HTCAL_MOD, only: LHTCAL
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'HTCAL.f90'
 
     integer :: IS
     character(len=8) :: KEYWRD
@@ -483,11 +483,11 @@ contains
 
   subroutine INKCALBSTAT(LNOTBK,ARRAY,LKECHO,KEYWRD)
     use ECON_MOD, only: JOSUME
+    use CALCOM_MOD, only: NCALHT, FNMIN
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'CALCOM.f90'
 
     logical :: LNOTBK(12)
     real :: ARRAY(12)

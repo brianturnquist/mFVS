@@ -11,21 +11,21 @@ subroutine BLKDAT_CR
   use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   use ECON_MOD, only: JOSUME
   use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN
+  use COEFFS_MOD, only: BKRAT, COR2, HT1, HT2
+  use PDEN_MOD, only: REGNBK
+  use HTCAL_MOD, only: HCOR2
+  use GGCOM_MOD, only: IGFOR, BREAK, SITEHI, SITELO
+  use VARCOM_MOD, only: B0ACCF, B0ASTD, B0BCCF, B1ACCF, B1BCCF, B1BSTD
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'COEFFS.f90'
-  include 'PDEN.f90'
-  include 'GGCOM.f90'
-  include 'HTCAL.f90'
   include 'CONTRL.f90'
   include 'PLOT.f90'
   include 'KEYCOM.f90'
   include 'RANCOM.f90'
-  include 'VARCOM.f90'
 
   !  SPECIES ORDER:
   !   1=AF,  2=CB,  3=DF,  4=GF,  5=WF,  6=MH,  7=RC,  8=WL,  9=BC, 10=LM,

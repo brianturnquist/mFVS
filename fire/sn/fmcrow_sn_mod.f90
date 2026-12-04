@@ -38,7 +38,6 @@ contains
     include 'FMPARM.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'SNCOM.f90'
 
     !  VARIABLE DECLARATIONS
 

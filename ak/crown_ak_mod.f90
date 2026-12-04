@@ -5,9 +5,9 @@
 ! AK implementation of CROWN, CRCONS (MOD12 + SP10), renamed CROWN_AK,
 ! CRCONS_AK. The AK BINDIMPL routine binds them to the dispatcher in
 ! dispatch/crown_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
+! dispatcher. The bodies are unchanged, except that MOD21 moved CRCONS_AK's
+! DATA statements for the former COMMON /CRCOM/ into CRCOEF_MOD.
 module CROWN_AK_MOD
-  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK
   implicit none
   private
   public :: CROWN_AK, CRCONS_AK
@@ -20,6 +20,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICAL, SDICLS
+    use PDEN_MOD, only: PTPA
+    use VARCOM_MOD, only: PTBAA, XMAXPT
+    use CRCOEF_MOD, only: CRINT, CRHDR, CRRD, CRDQMD, CRNMLT, DHI, DLOW, ICFLG
     implicit none
 
     !  THIS ROUTINE IS CALLED FROM **CRATET** TO DUB
@@ -32,12 +35,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'PDEN.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
-    include 'CRCOEF.f90'
 
     ! Variables
     logical :: DEBUG
@@ -469,50 +468,8 @@ contains
     !  ENTRY POINT FOR LOADING CROWN RATIO MODEL COEFFICIENTS
     !  AND CRNMULT ARRAYS
 
-    !  SPECIES ORDER:
-    !  1   2   3   4   5   6   7   8   9   10  11  12
-    !  SF  AF  YC  TA  WS  LS  BE  SS  LP  RC  WH  MH
-
-    !  13  14  15  16  17  18  19  20  21  22  23
-    !  OS  AD  RA  PB  AB  BA  AS  CW  WI  SU  OH
-
-    !  CROWN RATIO INTERCEPT COEFFICIENTS
-    data CRINT(1:MAXSP_TABLE)/ &
-         & -2.818788, -2.818788,  0.655733,  6.469047, -4.02647, &
-         & -4.02647,  -2.781735, -2.818788, -0.425173, -0.449694, &
-         & -0.364665, -0.47458,  -4.026470,  0.977291, -2.799049, &
-         & -1.268650, -1.268650,  0.977291,  0.802511,  0.977291, &
-         & -2.406592, -2.406592,  0.977291/
-
-    !  CROWN RATIO HT/DBH RATIO COEFFICIENTS
-    data CRHDR(1:MAXSP_TABLE)/ &
-         & 0.623633,  0.623633, -0.064716, -1.495754,  0.655230, &
-         & 0.655230,  0.438826,  0.623633,  0.295262,  0.104368, &
-         & 0.116994,  0.141604,  0.655230, -0.314026,  0.660530, &
-         & 0.147556,  0.147556, -0.314026, -0.143680, -0.314026, &
-         & 0.347417,  0.347417, -0.314026/
-
-    !  CROWN RATIO RELATIVE DENSITY COEFFICIENTS
-    data CRRD(1:MAXSP_TABLE)/ &
-         & 0.952948, 0.952948, 0.439411, 0.913909, 0.914077, &
-         & 0.914077, 0.970251, 0.952948, 0.732675, 0.557638, &
-         & 0.573079, 0.590263, 0.914077, 0.848483, 0.987503, &
-         & 1.092390, 1.092390, 0.848483, 1.023227, 0.848483, &
-         & 0.952753, 0.952753, 0.848483/
-
-    !  CROWN RATIO DQMD COEFFICIENTS - CONSISTENT ACROSS ALL SPECIES
-    data CRDQMD(1:MAXSP_TABLE)/ &
-         & -0.174337, -0.174337, -0.174337, -0.051268, -0.051268, &
-         & -0.051268, -0.051268, -0.174337, -0.174337, -0.174337, &
-         & -0.174337, -0.174337, -0.051268, -0.051268, -0.174337, &
-         & -0.051268, -0.051268, -0.051268, -0.051268, -0.051268, &
-         & -0.051268, -0.051268, -0.051268/
-
-    !  CRNMULT PARAMETERS
-    data CRNMLT/MAXSP*1.0/
-    data ICFLG/MAXSP*0/
-    data DLOW/MAXSP*0.0/
-    data DHI/MAXSP*999.0/
+    !  THE COEFFICIENTS AND CRNMULT DEFAULTS ARE LOAD-TIME DATA IN CRCOEF_MOD
+    !  (FORMERLY HERE, FOR COMMON /CRCOM/).
 
     return
   end subroutine CROWN_AK

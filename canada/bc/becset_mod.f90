@@ -11,6 +11,10 @@ module BECSET_MOD
   private
   public :: BECSET, SEILTDG, SEISTHG, SEILTHG, SEIMORT
 
+  ! The BEC row that BECSET found, read later by the SEI* entries
+  ! (formerly COMMON /BECREF/, which only BECSET declared).
+  integer, save :: JBECY
+
 contains
 
   subroutine BECSET
@@ -18,6 +22,8 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use ERRGRO_MOD, only: ERRGRO
     use METRIC_MOD, only: MTOFT, INTOCM, FTTOM
+    use COEFFS_MOD, only: HT1, HT2
+    use BCPLOT_MOD, only: BEC, LV2ATV, LV2HTCP, LV2HDR, LLTDGOK, LMHTDUB, SEICON, XHT1B, XHT2B
     implicit none
 
     !     THE PRINCIPAL TASK IS TO RESOLVE SITE AND BEC INFORMATION
@@ -62,9 +68,7 @@ contains
     ! Common blocks
     include  'PRGPRM.f90'
     include  'PLOT.f90'
-    include  'COEFFS.f90'
     include  'CONTRL.f90'
-    include  'BCPLOT.f90'
 
     ! Variables
     integer :: NCNT,KCNT
@@ -103,9 +107,7 @@ contains
     integer :: I,J,IP
     integer :: IREGN,IBEC,INOSPP,IBECX,IBECY
 
-    !     NEED TO REMEMBER THIS BETWEEN CALLS
-    integer :: JBECY
-    common  /BECREF/  JBECY
+    !     NEED TO REMEMBER JBECY BETWEEN CALLS: IT IS A MODULE VARIABLE.
 
     !     ENTRY SEISTHG VARS
     integer :: ISP1

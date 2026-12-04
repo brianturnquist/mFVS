@@ -11,6 +11,9 @@ subroutine BLKDAT_CS
   use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   use ECON_MOD, only: JOSUME
   use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN
+  use COEFFS_MOD, only: BKRAT, COR2, HT1, HT2, SIGMAR
+  use PDEN_MOD, only: REGNBK
+  use HTCAL_MOD, only: HCOR2
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -20,13 +23,9 @@ subroutine BLKDAT_CS
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'COEFFS.f90'
-  include 'PDEN.f90'
-  include 'HTCAL.f90'
   include 'CONTRL.f90'
   include 'PLOT.f90'
   include 'RANCOM.f90'
-  include 'VARCOM.f90'
 
   BKRAT(1:MAXSP_TABLE) = [real :: spread(.95,1,2),spread(.93,1,3),spread(.91,1,4),spread(.95,1,4),spread(.93,1,11),&
        &spread(.95,1,3),.91,spread(.95,1,4),spread(.93,1,8),&

@@ -23,8 +23,8 @@ contains
     !     PART OF THE PARALLEL PROCESSING EXTENSION TO PROGNOSIS.
 
     !     SHARED BY ALL VARIANTS. VARIANTCD SELECTS THE VARIANT'S PAYLOAD,
-    !     KEPT IN ITS OWN INTERNAL PROCEDURE WITH ITS OWN COMMON BLOCKS. THE
-    !     FIELD ORDER, COUNTS AND WORK BUFFERS ARE THOSE OF THE FORMER
+    !     KEPT IN ITS OWN INTERNAL PROCEDURE WITH IMPORTS FOR THAT VARIANT.
+    !     THE FIELD ORDER, COUNTS AND WORK BUFFERS ARE THOSE OF THE FORMER
     !     PER-VARIANT ROUTINES. VARIANTS WITHOUT A PAYLOAD READ NOTHING.
 
     ! Common blocks
@@ -69,8 +69,8 @@ contains
       !  AK
 
       use ESCOMN_MOD, only: IFT0, OCURFT
+      use VARCOM_MOD, only: HTT11, HTT12, HTT13, XMAXPT
       include 'PLOT.f90'
-      include 'VARCOM.f90'
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 2,MXR = 5)
 
@@ -106,7 +106,10 @@ contains
       !  BC
 
       use ESHAP_MOD, only: ZBRSH
-      include 'BCPLOT.f90'
+      use BCPLOT_MOD, only: MRT_PY, MRT_BA_UB, MRT_DBH_UB, BCPLOT_SPECIES, MORT, LTH, STG, &
+           &TMRT, DGLD1, DGBAL1, DGCR1, DGDBAL1, DGDBAL2, DGCCF1, DGDSQ1, CRHTDBH, CRHT, &
+           &CRDBH2, CRBAL, CRLNCCF, CRSD, LV2ATV, LV2HTCP, LV2HDR, LLTDGOK, LMHTDUB, SEISHT, &
+           &V2SEICOR, SEICON, XHT1B, XHT2B
       integer :: MXL,MXR,MXI,IRECLN
       parameter (MXR = 2,MXL = 3,MXI = 1,IRECLN = 1024)
       integer :: I,J,K
@@ -244,7 +247,7 @@ contains
 
       !  CI,TT
 
-      include 'CICOM.f90'
+      use CICOM_MOD, only: ICINDX
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 1,MXR = 1)
 
@@ -267,7 +270,8 @@ contains
 
       !  CR
 
-      include 'GGCOM.f90'
+      use GGCOM_MOD, only: IGFOR, AGERNG, BAINIT, DSTAG, SEEDS, TPAT, BARK1, BARK2, BAU, BCLAS, &
+           &BREAK, DBHMAX, SITEHI, SITELO, TBA, TCLAS
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 1,MXR = 5)
 
@@ -333,7 +337,7 @@ contains
 
       !  KT
 
-      include 'KOTCOM.f90'
+      use KOTCOM_MOD, only: KKTYPE, KOTFOR
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 2,MXR = 1)
 
@@ -357,7 +361,13 @@ contains
 
       !  OC,OP
 
-      include 'ORGANON.f90'
+      use ORGANON_MOD, only: LORGANON, LORGPREP, LORGVOLS, ITEST, BHAGE, CYCLG, IERROR, NPTS, &
+           &NTREES1, NTREES2, STAGE, VERSION, BRCNT, BRDIA, BRHT, INDS, IORG, JCORE, NPR, &
+           &PRAGE, PTNO, SERROR, SPECIES, SWARNING, TERROR, TREENO, TWARNING, USER, BABT, CFSH, &
+           &CFTD, CFTDHW, LOGLL, LOGML, LOGSH, LOGTA, LOGTD, MSDI_1, MSDI_2, MSDI_3, OAHT, OCC, &
+           &SITE_1, SITE_2, ACALIB, BART, CR1, CR2, CRCHNG, DBH1, DBH2, DGRO, EXPAN1, EXPAN2, &
+           &HGRO, HT1OR, HT2OR, MGEXP, MORTEXP, PN, PRCR, PRDBH, PREXP, PRHT, PRLH, RVARS, &
+           &SCR1B, SCR2B, SCRCHNG, STOR, YSF, YST
       integer :: MXL,MXI,MXR,I,II
       parameter (MXL = 3,MXI = 8,MXR = 16)
       integer :: INTS2(1)
@@ -531,7 +541,7 @@ contains
 
       !  SN
 
-      include 'SNCOM.f90'
+      use SNCOM_MOD, only: ISEFOR, KODIST
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 2,MXR = 1)
 
@@ -557,13 +567,13 @@ contains
   !===========================================!
   subroutine VARCHGET (CBUFF, IPNT, LNCBUF)
     use PUTGETSUBS_MOD, only: CHREAD
+    use BCPLOT_MOD, only: BEC, MORT, LTH, STG
     implicit none
 
     !     Get variant-specific character data. Only BC has any.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'BCPLOT.f90'
 
     ! Variables
     integer :: LNCBUF,IPNT

@@ -43,9 +43,10 @@ class ModuleInventoryChecks(unittest.TestCase):
         # SP12: one program links every variant's sources, so each named
         # COMMON must have one storage layout across the union. The inline blocks
         # each belong to one file set.
-        # TAPER (BC's LOG and VLM) and SITEFPRM (ORGANON) are
-        # declared more than once, with other member names (and SITEFPRM's H1
-        # INTEGER*4 where WHPHG has REAL*4) but the same storage.
+        # SITEFPRM (ORGANON) is declared more than once, with other member names
+        # and H1 INTEGER*4 where WHPHG has REAL*4, but the same storage. MOD21
+        # made TAPER (BC's LOG and VLM), BECREF, VOLMET and FVSVOLCOM module
+        # variables of their routines' modules.
         size = {"real": 4, "integer": 4, "logical": 4, "real*8": 8, "doubleprecision": 8}
 
         def shape(block: dict, member: str) -> tuple:
@@ -69,9 +70,8 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(common=name):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
-        self.assertEqual(inline, {"QFACOM", "INTREECOM", "CKEYFN", "BECREF", "TAPER",
-                                  "VOLMET", "INFO", "SITEFPRM", "FVSVOLCOM"})
-        self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"TAPER", "SITEFPRM"})
+        self.assertEqual(inline, {"QFACOM", "INTREECOM", "CKEYFN", "INFO", "SITEFPRM"})
+        self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"SITEFPRM"})
 
     def test_native_entry_contracts_remain_separate(self) -> None:
         # SP12: one DGF for every variant. EM's entry, which receives IDTYPE,
@@ -97,7 +97,8 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertIn("DIBAHI", {f["name"] for f in logs["statement_functions"]})
         self.assertTrue(any(c["name"] == "DIBAHI" and c["boundary"] == "statement-function" for c in logs["calls"]))
         crown = self.unit("canada/bc/crown_bc_mod.f90", "CRNMD")
-        self.assertFalse(any(c["name"] == "BB" for c in crown["calls"]))  # COMMON array
+        # BB is VARCOM's array (VARCOM_MOD since MOD21), not NVEL's function BB.
+        self.assertFalse(any(c["name"] == "BB" for c in crown["calls"]))
         # MOD08 found the mistletoe stub's scalar CBUFF read as an entry-dummy
         # function; SP08 + MOD14 declared it CBUFF(LNCBUF) as the real routines
         # do (bug 81), so CBUFF(1) is now an array element, not a call.

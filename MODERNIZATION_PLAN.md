@@ -3204,13 +3204,44 @@ prerequisite batch without introducing a module dependency cycle.
   as `e04c9d7b` and original F77 do. FFCOM is not in the restart data,
   as in original F77.
 
-- [ ] **MOD21 — Migrate variant-specific state and tables.**
+- [x] **MOD21 — Migrate variant-specific state and tables.**
   Depends on MOD18 and the relevant extension batches. Cover native layouts,
   regional COMMON definitions and ORGANON state one family at a time.
   Acceptance: matching variable names do not conceal different types, species
   orders or dimensions; each configuration preserves its own state and
   initialization. Species storage is padded to the maximum by SP05; do not
   pad or unify any other incompatible layout without evidence.
+
+  Result, 4 December 2026. Moved 28 COMMON blocks for growth and calibration,
+  regional tables, BC site and volume, AK crown ratios and the FVS-side OC/OP
+  ORGANON adapter. The [MOD21 inventory](MODULE_INVENTORY.md#mod21-variant-specific-state-and-tables)
+  lists each owner. The move preserved BC's 15-species derived-type fields,
+  ORGANON's 2,000-tree arrays, AK's load-time coefficients and the existing
+  stand initialization and restart transfers.
+
+  GNU Make, CMake and the five-dimension poisoned Make build each matched
+  SP17 and immediate `2c85aaf6` for all 24 defaults, including 29
+  UUID-normalized restart files. These runs used macOS arm64 with GNU
+  Fortran 15.2. Poisoning still covers 364 arrays, of which 121 now live
+  in MOD21 modules. Thirteen focused restart cases passed in both
+  directions between `2c85aaf6` and each of the Make and CMake builds,
+  with three same-build controls per case. The cases cover all variant
+  restart payloads, including BC near the tree limit and AK with active
+  CRNMULT settings. Multi-stand continuous runs matched for those AK
+  settings and for OP with western hemlock.
+
+  All 68 documented API symbols resolved. First-call data for all 24
+  defaults, the IE/BC/ON API checks, the normalized R API transcript and
+  both memory-table clients passed with all three builds. The inventory,
+  database transaction, RNG and screen-output fixtures passed. An incremental
+  BCPLOT_MOD interface edit rebuilt its BC and restart dependents, and
+  restoring the interface rebuilt them again.
+
+  The ORGANON library keeps INFO and SITEFPRM. The latter's incompatible
+  H1 views and shared coefficient cache are recorded as
+  [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients).
+  AK's fresh resume loses previously applied CRNMULT settings in both
+  versions ([bug 91](FOUND_BUGS.md#91-an-ak-restart-loses-active-crown-ratio-multipliers)).
 
 - [ ] **MOD22 — Migrate tree arrays and shared workspaces.**
   Depends on MOD17–MOD18 and the required preceding state batches. Treat

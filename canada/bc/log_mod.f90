@@ -10,6 +10,10 @@ module LOG_MOD
   private
   public :: LOG, VLM
 
+  ! Taper equation terms that LOG sets for VLM (formerly COMMON /TAPER/,
+  ! which VLM declared with DBH and HT in place of DDD and HH).
+  real, save :: DH,DDD,HH,PER,B(8),FF
+
 contains
 
   subroutine LOG(IO,IZ,IM,DBH,HT,SH,TD,GOL,NL,VLOG,TDL,HLL,DBT,TVOL,&
@@ -45,9 +49,7 @@ contains
     ! Variables
     real    :: VLOG(50),TDL(50),PP(16,3),A1(16,3),A2(16,3),A3(16,3)
     real    :: A4(16,3),A5(16,3),A6(16,3),A7(16,3),A8(16,3),AA(16,3,8)
-    real    :: B(8)
     integer*2 :: IO,IZ,IM,NL
-    common/TAPER/ DH,DDD,HH,PER,B,FF
     equivalence (AA(1,1,1),A1(1,1)),(AA(1,1,2),A2(1,1)),&
          &(AA(1,1,3),A3(1,1)),(AA(1,1,4),A4(1,1)),&
          &(AA(1,1,5),A5(1,1)),(AA(1,1,6),A6(1,1)),&
@@ -340,8 +342,7 @@ contains
     !C  CALCULATE VOLUME FOR LOGS BY NEWTON'S FORMULA
 
     ! Variables
-    real    :: D(7),B(8)
-    common/TAPER/ DH,DBH,HT,PER,B,FF
+    real    :: D(7)
     data CONS/0.00005236/
     EE(D4,D5,D6,D7,D8,X,E) = D4*X**2+D5*ALOG(X+0.001)+D6*SQRT(X)+&
          &D7*E+D8*EXP(X)
@@ -356,7 +357,7 @@ contains
     X1 = HL
     do I = 2,N
        X1 = X1+DS
-       Y = X1/HT
+       Y = X1/HH
        EXPO = EE(B(4),B(5),B(6),B(7),B(8),Y,DH)
        X = (1.0-SQRT(Y))/PER
        1 D(I) = FF*X**EXPO

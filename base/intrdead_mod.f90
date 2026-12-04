@@ -13,6 +13,7 @@ module INTRDEAD_MOD
 contains
 
   subroutine INTRDEAD (I,ITH)
+    use STDSTK_MOD, only: PDBH, PHT
     implicit none
 
     !  CALLED FROM **INTREE** AND **ORG_INTREE** WHEN THE TREE RECORD JUST
@@ -30,7 +31,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'STDSTK.f90'
 
     ! Variables
     integer :: I,ITH,I3

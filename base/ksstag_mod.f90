@@ -15,6 +15,7 @@ contains
 
   subroutine KSSTAG (IPRINT,KEYWRD,LNOTBK,ARRAY,LKECHO)
     use METRIC_MOD, only: CMTOIN, INTOCM, HATOACR, ACRTOHA
+    use SSTGMC_MOD, only: LCALC, LPRNT, CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, TPAMIN
     implicit none
 
     !   THIS SUBROUTINE PROCESSES THE KEYWORD FOR THE STAND STRUCTURAL
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SSTGMC.f90'
 
     ! Variables
     character(len=8) :: KEYWRD

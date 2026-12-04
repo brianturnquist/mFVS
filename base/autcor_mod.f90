@@ -13,6 +13,8 @@ module AUTCOR_MOD
 contains
 
   subroutine AUTCOR (COV,VRNEXT)
+    use COEFFS_MOD, only: BJPHI, BJTHET, BJRHO
+    use PDEN_MOD, only: OLDFNT
     implicit none
 
     !  PROCEDURE FOR CALCULATING EFFECT OF CYCLE LENGTH ON RANDOM COMPONENT OF
@@ -26,10 +28,8 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
-    include 'PDEN.f90'
     include 'PLOT.f90'
 
     !OMMON

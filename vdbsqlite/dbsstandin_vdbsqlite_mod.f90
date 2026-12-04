@@ -29,6 +29,8 @@ contains
     use OPNEW_MOD, only: OPNEW
     use FORTYP_MOD, only: FORTYP
     use DB_STATE_MOD, only: IINDBREF
+    use HTCAL_MOD, only: IFINTH, IHTG, FINTH
+    use VARCOM_MOD, only: LBAMAX, LFLAGV
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE
@@ -40,23 +42,18 @@ contains
 
     include  'ARRAYS.f90'
 
-    include  'COEFFS.f90'
 
     include  'CONTRL.f90'
 
     include  'PLOT.f90'
 
 
-    include  'HTCAL.f90'
 
 
     include  'KEYCOM.f90'
 
-    include  'MULTCM.f90'
 
-    include  'VOLSTD.f90'
 
-    include  'VARCOM.f90'
 
 
     ! Variables

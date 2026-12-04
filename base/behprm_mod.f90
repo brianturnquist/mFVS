@@ -13,6 +13,7 @@ module BEHPRM_MOD
 contains
 
   subroutine BEHPRM (VMAX,D,H,BARK,LCONE)
+    use COEFFS_MOD, only: AHAT, BHAT
     implicit none
 
     !  SUBROUTINE TO COMPUTE THE TREE SPECIFIC PARAMETERS FOR THE
@@ -20,7 +21,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
 
     ! Variables
     logical :: LCONE

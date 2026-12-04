@@ -19,6 +19,8 @@ contains
     use OPGET2_MOD, only: OPGET2
     use ESTREE_MOD, only: IESTAT
     use ESHAP_MOD, only: IDSDAT
+    use PDEN_MOD, only: REGNBK
+    use CALDEN_MOD, only: TPACRE, BAAINV, TPAAINV
     implicit none
 
     !      CALLED AFTER CRATET TO COLLECT INVENTORY INFORMATION FOR
@@ -29,9 +31,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
-    include 'CALDEN.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     integer :: IDENWK(MAXTRE),NOTE(30),ICHOIS(30),NULL(MAXSP),ITALL(MAXSP),IPLOT(MAXTRE)

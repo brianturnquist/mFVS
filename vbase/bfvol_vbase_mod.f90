@@ -20,15 +20,14 @@ contains
     use LOGS_MOD, only: LOGS
     use RXDIBS_MOD, only: RXDIBS
     use SCALEF_MOD, only: SCALEF
+    use VOLSTD_MOD, only: IBTRAN, BFMIND, BFSTMP, BFTOPD, BFVEQL, BFVEQS, BTRAN
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     !  ************** BOARD FOOT MERCHANTABILITY SPECIFICATIONS ********
 

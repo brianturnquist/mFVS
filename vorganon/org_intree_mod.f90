@@ -27,6 +27,9 @@ contains
     use INTRDEAD_MOD, only: INTRDEAD
     use INTRFIN_MOD, only: INTRFIN
     use ESTREE_MOD, only: IESTAT
+    use HTCAL_MOD, only: IHTG
+    use STDSTK_MOD, only: PDBH, PHT
+    use ORGANON_MOD, only: INDS, ACALIB
     implicit none
 
     !     IRDPLV= 0 IF PLOT SPECIFIC SITE VARIABLES ARE NOT BEING READ,
@@ -46,9 +49,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'HTCAL.f90'
-    include 'STDSTK.f90'
-    include 'ORGANON.f90'
 
     ! Variables
     character(len=20) :: TITLE

@@ -25,6 +25,15 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use METRIC_MOD, only: INTOCM, HATOACR, ACRTOHA, FT2PACRTOM2PHA
     use ESTREE_MOD, only: IESTAT
+    use CALCOM_MOD, only: POTEN, GMULT, REIN
+    use MULTCM_MOD, only: XMDIA1, XMDIA2, XMMULT
+    use PDEN_MOD, only: OLDFNT
+    use VARCOM_MOD, only: IBASP, MFLMSB, CEPMRT, CEPMSB, DHIMSB, DLOMSB, EFFMSB, QMDMSB, &
+         &SLPMRT, SLPMSB, TPAMRT, PTBALT
+    use BCPLOT_MOD, only: MRT_ICH, MRT_IDF, MRT_PW, MRT_LW, MRT_FD, MRT_BG, MRT_HW, MRT_CW, &
+         &MRT_PL, MRT_SE, MRT_PY, MRT_BA_UB, MRT_DBH_UB, BEC, MORT, TMRT, LV2ATV, LLTDGOK, &
+         &V2SEICOR, GMULT_C, REIN_C
+    use ORGANON_MOD, only: LORGANON, IORG, MORTEXP
     implicit none
 
     !  THIS SUBROUTINE COMPUTES PERIODIC MORTALITY RATES FOR EACH TREE
@@ -49,16 +58,9 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'CALCOM.f90'
     include 'CONTRL.f90'
-    include 'COEFFS.f90'
-    include 'MULTCM.f90'
-    include 'PDEN.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'ORGANON.f90'
-    include 'BCPLOT.f90'
 
     ! Variables shared by the kernels and helpers
     logical :: DEBUG

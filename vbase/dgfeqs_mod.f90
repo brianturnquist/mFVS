@@ -17,6 +17,8 @@ module DGFEQS_MOD
 contains
 
   subroutine DGFRWGS(I,ISPC,D,CR,BAL,PRD,CONSPP,DEBUG,PBAL,DDS)
+    use COEFFS_MOD, only: COR, COR2
+    use VARCOM_MOD, only: PTBAA
     implicit none
 
     !  GIANT SEQUOIA AND COASTAL REDWOOD (EQUATIONS FIT BY MARK CASTLE IN
@@ -26,10 +28,8 @@ contains
 
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     integer :: I,ISPC
     real    :: D,CR,BAL,PRD,CONSPP,PBAL,DDS,DGLT,BRAT
@@ -85,6 +85,7 @@ contains
   end subroutine RWGSDG
 
   subroutine DGFRA(ISPC,D,BARK,DIAGR,DDS)
+    use COEFFS_MOD, only: COR, COR2
     implicit none
 
     !  RED ALDER, USED BY EC, SO, OP, PN AND WC WITH THE CALLER'S BARK
@@ -93,7 +94,6 @@ contains
     !  RETURNS DIAMETER INCREMENT DIAGR AND LN(DDS) WITH COR2 AND COR.
 
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'PLOT.f90'
 
     integer :: ISPC

@@ -19,6 +19,7 @@ contains
     use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
     use VOLEQDEF_MOD, only: VOLEQDEF
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES
@@ -28,7 +29,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     !  SPECIES EXPANSION
     !  WB USE COEFFICIENTS FOR L

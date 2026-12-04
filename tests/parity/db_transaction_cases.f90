@@ -21,11 +21,11 @@ program DB_TRANSACTION_CASES
   use DB_STATE_MOD, only: IoutDBref, CASEID, ICANPR, IDBSECON
   use NATIVE_EXTENTS_MOD, only: MAXSP_IE, NSPSPE_IE, MXFRCDS_IE
   use VARCFG_MOD, only: SET_VARIANT_CONFIG
+  use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD
   implicit none
   include 'PRGPRM.f90'
   include 'CONTRL.f90'
   include 'PLOT.f90'
-  include 'VOLSTD.f90'
 
   character(len=16) :: CASENAME,ROUTINE
   integer :: I,IRET,IREADER

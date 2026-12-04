@@ -61,7 +61,6 @@ contains
     !.... COMMON INCLUDE FILES.
 
     include 'CONTRL.f90'
-    include 'COEFFS.f90'
 
     !.... VARIABLE DECLARATIONS.
 

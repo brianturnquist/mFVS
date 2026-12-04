@@ -18,6 +18,7 @@ contains
   subroutine fvsTreeAttr(name,nch,action,ntrees,attr,rtnCode)
     use VARCFG_MOD, only: CFG_MAXTRE
     use FMCOM_MOD, only: CROWNW
+    use VARCOM_MOD, only: PTBALT
     implicit none
 
     !     set and/or gets the named tree attributes
@@ -36,7 +37,6 @@ contains
     include "FMPARM.f90"
     include "ARRAYS.f90"
     include "CONTRL.f90"
-    include "VARCOM.f90"
 
 
     ! Variables
@@ -173,6 +173,8 @@ contains
 
   subroutine fvsSpeciesAttr(name,nch,action,attr,rtnCode)
     use VARCFG_MOD, only: CFG_MAXSP
+    use MULTCM_MOD, only: XDMULT, XHMULT, XMDIA1, XMDIA2, XMMULT, XRDMLT, XRHMLT
+    use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
     implicit none
 
     !     set and/or gets the named species attributes
@@ -186,9 +188,7 @@ contains
     ! Common blocks
     include "PRGPRM.f90"
     include "PLOT.f90"
-    include 'VOLSTD.f90'
     include 'CONTRL.f90'
-    include 'MULTCM.f90'
 
 
     ! Variables

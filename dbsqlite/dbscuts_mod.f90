@@ -29,6 +29,7 @@ contains
     use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
     use DB_STATE_MOD, only: ICUTLIST, IOUTDBREF, CASEID
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3, FT2PACRTOM2PHA
+    use VARCOM_MOD, only: PTBALT
     implicit none
 
     ! Common blocks
@@ -36,7 +37,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
     include 'WORKCM.f90'
     include 'wdbkwtdata.inc'
 

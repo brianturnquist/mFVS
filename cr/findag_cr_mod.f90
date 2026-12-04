@@ -15,6 +15,7 @@ contains
   subroutine FINDAG_CR(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,&
        &DEBUG)
     use FNDAG_MOD, only: FNDAG
+    use GGCOM_MOD, only: BAU
     implicit none
 
     !  THIS ROUTINE FINDS EFFECTIVE TREE AGE BASED ON INPUT VARIABLE(S)
@@ -27,7 +28,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'GGCOM.f90'
 
     ! Variables
     logical :: DEBUG

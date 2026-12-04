@@ -15,6 +15,7 @@ contains
   subroutine HABTYP_KT (KARD2,ARRAY2)
     use PVREF1_MOD, only: PVREF1
     use ERRGRO_MOD, only: ERRGRO
+    use KOTCOM_MOD, only: KKTYPE, KOTHAB
     implicit none
 
     !     TRANSLATES HABITAT TYPE CODE INTO A SUBSCRIPT, ITYPE, AND IF
@@ -26,7 +27,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'KOTCOM.f90'
 
     ! Variables
     real    :: ARRAY2

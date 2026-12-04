@@ -19,6 +19,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use TVALUE_MOD, only: TVALUE
     use METRIC_MOD, only: ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
+    use VOLSTD_MOD, only: LSTATS, ALPHA
     implicit none
 
     !  THIS ROUTINE COMPUTES STATISTICS THAT DESCRIBE THE INPUT
@@ -40,7 +41,6 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'VOLSTD.f90'
     include 'PLOT.f90'
 
     ! Variables

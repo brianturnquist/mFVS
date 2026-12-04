@@ -54,6 +54,10 @@ contains
          &BWB4, ELEVSQ, REGT, SLO, SQBWAF, SQREGT, TIME, XCOS, XCOSAS, XSIN, XSINAS, HHTMAX, &
          &OCURHT, OCURNF, SUMPI, SUMPX, XMIN
     use ESCOM2_MOD, only: PADV, PSUB, PXCS
+    use PDEN_MOD, only: REGNBK, BAAA, OVER
+    use CALDEN_MOD, only: TPACRE, BAAINV
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use VARCOM_MOD, only: PTBAA, PTBALT
     implicit none
 
     ! Common blocks
@@ -61,10 +65,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
-    include 'CALDEN.f90'
-    include 'VARCOM.f90'
-    include 'STDSTK.f90'
 
     !     REGENERATION ESTABLISHMENT MODEL   --   VERSION 2.0
     !     USDA FOREST SERVICE, INTERMOUNTAIN RESEARCH STATION

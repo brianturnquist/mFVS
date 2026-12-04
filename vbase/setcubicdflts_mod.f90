@@ -13,16 +13,14 @@ contains
 
   subroutine SETCUBICDFLTS
     use VARCFG_MOD, only: CFG_MAXSP
+    use GGCOM_MOD, only: IGFOR
+    use SNCOM_MOD, only: ISEFOR, KODIST
     implicit none
 
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'VARCOM.f90'
-    include 'VOLSTD.f90'
-    include 'GGCOM.f90'
-    include 'SNCOM.f90'
 
     ! Variables
     integer :: AKMERCHCDS(2,17),AKMERCHCAT,I,ISPC,IREGN

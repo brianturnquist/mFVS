@@ -15,6 +15,7 @@ contains
     use DBSCASE_MOD, only: DBSCASE
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_STATE_MOD, only: IOUTDBREF, CASEID
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD
     implicit none
 
     !  ROUTINE TO OUTPUT INVENTORY REFERENCE INFORMATION
@@ -23,7 +24,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     integer :: iRet,ITXN,ColNumber,iInvRef,I,ISPPSDI,ISTIDX

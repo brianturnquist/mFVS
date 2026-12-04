@@ -12,18 +12,18 @@ subroutine BLKDAT_AK
   use ECON_MOD, only: JOSUME
   use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN, &
        &OCURFT
+  use COEFFS_MOD, only: BKRAT, COR2, HT1, HT2, SIGMAR
+  use HTCAL_MOD, only: HCOR2
+  use PDEN_MOD, only: REGNBK
+  use VARCOM_MOD, only: HTT1, HTT2, HTT11, HTT12, HTT13
   implicit none
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'COEFFS.f90'
   include 'CONTRL.f90'
-  include 'HTCAL.f90'
   include 'KEYCOM.f90'
-  include 'PDEN.f90'
   include 'PLOT.f90'
   include 'RANCOM.f90'
-  include 'VARCOM.f90'
 
   ! SPECIES LIST FOR ALASKA VARIANT.
 

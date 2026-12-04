@@ -24,6 +24,7 @@ contains
     use VOLONT_MOD, only: HONER, MOWRASKI, ZAKHT, ZAKVOL
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD, LOGDIA, LOGVOL
     implicit none
 
     !  THIS SUBROUTINE CALLS THE APPROPRIATE VOLUME CALCULATION ROUTINE
@@ -51,7 +52,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'VOLSTD.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'
 

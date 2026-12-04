@@ -54,6 +54,10 @@ contains
          &XESMLT
     use ESHAP2_MOD, only: NSTORE, ESB1, PLPROB, PNN, PROB1, SUMPRB, XSTORE
     use ESTREE_MOD, only: IESTAT
+    use CALDEN_MOD, only: TPACRE, BAAINV, TPAAINV
+    use PDEN_MOD, only: REGNBK, BAAA, OVER, PTPAA
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use VARCOM_MOD, only: PTBAA, PTBALT
     implicit none
 
     ! AK estab.f
@@ -61,12 +65,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'CALDEN.f90'
     include 'CONTRL.f90'
-    include 'PDEN.f90'
     include 'PLOT.f90'
-    include 'STDSTK.f90'
-    include 'VARCOM.f90'
 
     !     REGENERATION ESTABLISHMENT MODEL   --   VERSION 2.0
     !     USDA FOREST SERVICE, INTERMOUNTAIN RESEARCH STATION

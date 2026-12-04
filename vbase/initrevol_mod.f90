@@ -22,12 +22,12 @@ contains
        &ERRFLAG,ILEN,I)
     use VOLEQDEF_MOD, only: VOLEQDEF
     use SPDECD_MOD, only: SPDECD
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC
     implicit none
 
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     logical :: LKECHO
     character(len=8) :: KEYWRD
@@ -571,10 +571,10 @@ contains
   subroutine INVMCFDLN(ARRAY,IS,LNOTBK,LKECHO,KARD,KEYWRD)
     use ERRGRO_MOD, only: ERRGRO
     use SDEFLN_MOD, only: SDEFLN
+    use COEFFS_MOD, only: CFLA0, CFLA1
     implicit none
 
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
@@ -628,10 +628,10 @@ contains
   subroutine INVBFFDLN(ARRAY,IS,LNOTBK,LKECHO,KARD,KEYWRD)
     use ERRGRO_MOD, only: ERRGRO
     use SDEFLN_MOD, only: SDEFLN
+    use COEFFS_MOD, only: BFLA0, BFLA1
     implicit none
 
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
@@ -682,10 +682,10 @@ contains
     use ERRGRO_MOD, only: ERRGRO
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
+    use COEFFS_MOD, only: CFDEFT
     implicit none
 
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 
@@ -954,10 +954,10 @@ contains
     use CMDLINE_MOD, only: fvsGetRtnCode
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
+    use COEFFS_MOD, only: BFDEFT
     implicit none
 
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

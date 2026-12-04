@@ -13,6 +13,7 @@ module TWIGCF_MOD
 contains
 
   subroutine TWIGCF(ISPC,H,D,VN,VM,I)
+    use VOLSTD_MOD, only: BFMIND, BFTOPD
     implicit none
 
     ! THIS ROUTINE CALCULATES TOTAL CUBIC FOOT VOLUME AND MERCH
@@ -75,7 +76,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     !  VARIABLE DEFINITIONS:
 

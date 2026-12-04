@@ -16,6 +16,7 @@ module ESSPRT_VSTRP_MOD
 contains
 
   subroutine ESSPRT_VSTRP(VAR,ISPC,PREM,DSTMP)
+    use SNCOM_MOD, only: ISEFOR
     implicit none
 
     !  SUBROUTINE CONTAINING ENTRY POINTS TO HANDLE COMPUTATIONS FOR
@@ -28,7 +29,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'SNCOM.f90'
 
     ! Variables
     character(len=2) :: VAR

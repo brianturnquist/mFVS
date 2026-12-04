@@ -26,6 +26,9 @@ contains
     use MULTS_MOD, only: MULTS
     use METRIC_MOD, only: FTTOM
     use ESTCOR_MOD, only: HCOR
+    use COEFFS_MOD, only: BKRAT, RHCON
+    use HTCAL_MOD, only: IFINTH
+    use MULTCM_MOD, only: XRDMLT, XRHMLT
     implicit none
 
     !  THIS SUBROUTINE PREDICTS DIAMETER AND HT GROWTH FOR SOFTWOODS THAT
@@ -53,14 +56,9 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'HTCAL.f90'
-    include 'MULTCM.f90'
-    include 'VARCOM.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES:
 

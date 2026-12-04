@@ -123,8 +123,10 @@ def build(directory: Path) -> Path:
     # frozen loop over IE's active species, its original capacity.
     original = original.replace("subroutine DBSREFERENCE\n", "subroutine DBSREFERENCE\n"
                                 "  use NATIVE_EXTENTS_MOD, only: MAXSP_IE\n"
-                                "  use DB_STATE_MOD, only: IoutDBref, CASEID\n", 1)
+                                "  use DB_STATE_MOD, only: IoutDBref, CASEID\n"
+                                "  use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD\n", 1)
     original = original.replace("  include 'DBSCOM.f90'\n", "", 1)
+    original = original.replace("  include 'VOLSTD.f90'\n", "", 1)
     original = original.replace("do I = 1,MAXSP", "do I = 1,MAXSP_IE", 1)
     (directory / "original.f90").write_text(original.replace(LEAK, REPAIR).replace(
         "subroutine DBSREFERENCE", "subroutine BASE_DBSREFERENCE"))
@@ -135,9 +137,9 @@ def build(directory: Path) -> Path:
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in source_entries(manifest)}
     # The checked module routines are the same ones used in the combined build.
-    modules = ("db_state_mod.f90", "db_transaction_mod.f90", "dbsreference_mod.f90",
-               "dbsfmcanpr_mod.f90", "dbsecharv_mod.f90")
-    for name in ("PRGPRM.f90", "CONTRL.f90", "PLOT.f90", "VOLSTD.f90",
+    modules = ("volstd_mod.f90", "db_state_mod.f90", "db_transaction_mod.f90",
+               "dbsreference_mod.f90", "dbsfmcanpr_mod.f90", "dbsecharv_mod.f90")
+    for name in ("PRGPRM.f90", "CONTRL.f90", "PLOT.f90",
                  "native_extents_mod.f90", "varcfg_mod.f90", "sqlite3.c", "fvsqlite3.c",
                  *modules):
         shutil.copy2(selected[name], directory / name)

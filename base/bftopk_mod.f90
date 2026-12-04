@@ -15,6 +15,8 @@ contains
   subroutine BFTOPK(ISPC,D,H,BBFV,LCONE,BARK,VMAX,ITHT)
     use BEHPRM_MOD, only: BEHPRM
     use BEHRE_MOD, only: BEHRE
+    use COEFFS_MOD, only: AHAT, BHAT
+    use VOLSTD_MOD, only: BFSTMP, BFTOPD
     implicit none
 
     !    THIS SUBROUTINE CORRECTS BOARD FOOT VOLUMES FOR DEAD/DAMAGED
@@ -22,8 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     logical :: LCONE

@@ -27,6 +27,9 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICLS
     use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
+    use HTCAL_MOD, only: IHTG
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use VARCOM_MOD, only: PTBALT
     implicit none
 
     !     CREATE A FILE FOR FVSTAND POST-PROCESSOR INPUT.
@@ -37,11 +40,8 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'HTCAL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
     include 'WORKCM.f90'
-    include 'STDSTK.f90'
     include 'OPCOM.f90'
 
     ! Variables

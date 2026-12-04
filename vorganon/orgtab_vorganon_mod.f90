@@ -15,6 +15,9 @@ contains
 
   subroutine ORGTAB_VORGANON
     use VARCFG_MOD, only: CFG_MAXSP
+    use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
+    use ORGANON_MOD, only: LORGVOLS, ITEST, INDS, CFSH, CFTD, CFTDHW, LOGLL, LOGML, LOGSH, &
+         &LOGTA, LOGTD, ACALIB, RVARS
     implicit none
 
     !    WRITES TABLE OF FVS-ORGANON PARAMETER SETTINGS.
@@ -22,9 +25,7 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'ORGANON.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     integer :: I,J

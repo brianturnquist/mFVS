@@ -17,6 +17,7 @@ contains
     use PVREF5_MOD, only: PVREF5
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
+    use VARCOM_MOD, only: PCOM, PCOMX
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO A SUBSCRIPT, ITYPE, AND IF
@@ -26,7 +27,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     integer :: NR5,I,I2,I1,IHB

@@ -20,6 +20,7 @@ contains
     use GEMCR_MOD, only: GEMCR
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
+    use GGCOM_MOD, only: BAU
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -35,18 +36,14 @@ contains
     include 'PRGPRM.f90'
     include  'ARRAYS.f90'
 
-    include  'COEFFS.f90'
 
     include  'CONTRL.f90'
 
-    include  'GGCOM.f90'
 
 
     include  'PLOT.f90'
 
-    include  'PDEN.f90'
 
-    include  'VARCOM.f90'
 
     ! Variables
     real    :: CRNMLT(MAXSP),DLOW(MAXSP),DHI(MAXSP),CRNEW(MAXTRE),PRM(5)

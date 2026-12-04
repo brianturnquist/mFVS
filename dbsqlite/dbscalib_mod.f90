@@ -18,15 +18,15 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT, DB_ROLLBACK
     use DB_STATE_MOD, only: IOUTDBREF, ICALIB, CASEID
+    use COEFFS_MOD, only: WCI
+    use CALCOM_MOD, only: FNMIN
     implicit none
 
     !     PURPOSE: TO POPULATE A DATABASE WITH THE CALIBRATION STATS
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'CALCOM.f90'
     include 'PLOT.f90'
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT

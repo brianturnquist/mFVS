@@ -14,6 +14,7 @@ contains
 
   subroutine FORKOD_KT
     use ERRGRO_MOD, only: ERRGRO
+    use KOTCOM_MOD, only: KOTFOR, KOTNUM
     implicit none
 
     !     TRANSLATES FOREST CODE INTO A SUBSCRIPT, IFOR, AND IF
@@ -23,7 +24,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'KOTCOM.f90'
 
     !  NATIONAL FORESTS:
     !  103 = BITTERROOT

@@ -17,6 +17,7 @@ contains
          &SLO, TIME, XCOS, XSIN, OCURHT, OCURNF
     use ESCOM2_MOD, only: CHAB, CPRE, PADV
     use ESHAP_MOD, only: IFO, XESMLT
+    use PDEN_MOD, only: OVER
     implicit none
 
     !   PREDICT PROBS OF ADVANCE SPECIES.
@@ -24,7 +25,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
 
     ! Variables
     real    :: PN

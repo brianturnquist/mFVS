@@ -14,6 +14,7 @@ module BRATIO_CR_MOD
 contains
 
   function BRATIO_CR(IS,D,H) result(BRATIO)
+    use GGCOM_MOD, only: BARK1, BARK2
     implicit none
 
     ! FUNCTION TO COMPUTE BARK RATIOS AS A FUNCTION OF DIAMETER AND SPECIES.
@@ -23,7 +24,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'GGCOM.f90'
 
     !  SPECIES ORDER:
     !   1=AF,  2=CB,  3=DF,  4=GF,  5=WF,  6=MH,  7=RC,  8=WL,  9=BC, 10=LM,

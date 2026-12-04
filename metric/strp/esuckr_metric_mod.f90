@@ -29,6 +29,8 @@ contains
     use ESCOMN_MOD, only: ISPSPE
     use ESHAP_MOD, only: IPRINT, ITRNRM, JOREGT
     use ESTREE_MOD, only: IESTAT
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV
+    use VARCOM_MOD, only: PTBALT
     implicit none
 
     !  CREATE STUMP & ROOT SPROUTS FROM TREES CUT AT BEGINNING OF CYCLE.
@@ -38,11 +40,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'STDSTK.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     logical :: DEBUG

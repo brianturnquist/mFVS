@@ -17,6 +17,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use EXCLIM_MOD, only: CLMAXDEN
     use DBCHK_MOD, only: DBCHK
+    use VARCOM_MOD, only: LBAMAX, ISILFT, XMAXPT
     implicit none
 
     !  THIS SUBROUTINE COMPUTES THE MAXIMUM SDI IN EFFECT FOR A STAND.
@@ -41,7 +42,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     !  DEFINITIONS:
     !    BAXSP -- BASAL AREA BY SPECIES

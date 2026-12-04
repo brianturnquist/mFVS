@@ -23,6 +23,8 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICAL
     use ESTREE_MOD, only: IESTAT
+    use MULTCM_MOD, only: XMDIA1, XMDIA2, XMMULT
+    use VARCOM_MOD, only: PTBALT
     implicit none
 
     ! VWC $Id$
@@ -66,13 +68,8 @@ contains
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'CALCOM.f90'
     include 'CONTRL.f90'
-    include 'COEFFS.f90'
-    include 'MULTCM.f90'
-    include 'PDEN.f90'
     include 'WORKCM.f90'
-    include 'VARCOM.f90'
 
     !  DEFINITIONS:
     !      BM1 --  ARRAY CONTAINING INTERCEPT COEFFICIENTS FOR SURVIVAL EQUATION

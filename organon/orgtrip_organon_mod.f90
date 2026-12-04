@@ -14,13 +14,13 @@ module ORGTRIP_ORGANON_MOD
 contains
 
   subroutine ORGTRIP_ORGANON(I,ITFN)
+    use ORGANON_MOD, only: IORG
     implicit none
 
     !     TRIPLES TREE VARIABLES NEEDED FOR ORGANON PROCESSING.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ORGANON.f90'
 
     ! Variables
     integer :: I,ITFN

@@ -45,6 +45,9 @@ contains
     use REGENT_MOD, only: REGENT
     use OUTCOM_MOD, only: ONTREM
     use ESHAP_MOD, only: IPHAB
+    use PDEN_MOD, only: OLDFNT
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use VARCOM_MOD, only: LBAMAX, MAXSDI
     implicit none
 
     !     COMPUTES GROWTH AND MORTALITY ON EACH TREE RECORD.
@@ -56,9 +59,6 @@ contains
     include 'PLOT.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'PDEN.f90'
-    include 'STDSTK.f90'
-    include 'VARCOM.f90'
     include 'OPCOM.f90'
 
     ! Variables

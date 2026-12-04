@@ -11,17 +11,16 @@ subroutine BLKDAT_BM
   use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   use ECON_MOD, only: JOSUME
   use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN
+  use COEFFS_MOD, only: BKRAT, COR2, HT1, HT2, SIGMAR
+  use HTCAL_MOD, only: HCOR2
+  use PDEN_MOD, only: REGNBK
   implicit none
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'COEFFS.f90'
   include 'CONTRL.f90'
-  include 'HTCAL.f90'
-  include 'PDEN.f90'
   include 'PLOT.f90'
   include 'RANCOM.f90'
-  include 'VARCOM.f90'
 
   ! Data statements
   !  SPECIES ORDER:

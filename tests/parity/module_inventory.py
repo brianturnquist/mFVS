@@ -46,7 +46,8 @@ OWNERS = {
     "MOD19:stand-visualization": "SVDATA SVDEAD SVRCOM",
     "MOD19:database": "DBSCOM DBSCHR DBSTK DBCHR",
     "MOD21:growth-calibration": "COEFFS CALCOM CALDEN CICOM HTCAL MULTCM PDEN SSTGMC STDSTK",
-    "MOD21:regional-volume": "BCPLT1 BCPLT2 BECREF CRCOEFFS CRCOM DGCOEFFS VARCOM VARCHR KOTCOM V23DUB V2PLOT SECOM TAPER VOLMET VOLSTD VOLCHR FVSVOLCOM",
+    "MOD21:regional-volume": "BCPLT1 BCPLT2 BECREF CRCOEFFS CRCOM DGCOEFFS VARCOM VARCHR KOTCOM V23DUB V2PLOT SECOM GGCOM TAPER VOLMET VOLSTD VOLCHR FVSVOLCOM",
+    "MOD21:organon-adapters": "ORGANON",
     "MOD20:fire": "CFIMCOM CRBCOM FMCOM FMFCOM FMOPCM FMSVCM FMBLK2 CWDCOM",
     "MOD20:establishment": "ESCOM2 ESCOMN ESHAP ESHAP2 ESHOOT ESTCOR ESTREE ESWSBW HVDNCM",
     "MOD20:mistletoe": "MISTL MISTL2 MISTL3 DMBCCM DMMIST",
@@ -56,7 +57,7 @@ OWNERS = {
     "MOD20:economics": "ECON ECON1 ECONSAVE",
     "MOD20:other-extensions": "EMCOM FFCOM TWIGCOM",
     "MOD24:random-streams": "RANCOM ESRNCM DMRNCM RRANN",
-    "boundary:ORGANON-state": "ORGANON GGCOM INFO SITEFPRM",
+    "boundary:ORGANON-state": "INFO SITEFPRM",
 }
 
 
@@ -524,9 +525,8 @@ def build_index() -> dict:
         block["declarations"] = {name: files[block["source"]].get("declarations", {}).get(name)
                                   or by_id.get(block["scope"], {}).get("declarations", {}).get(name)
                                   for name in block["members"]}
-        # Kozak's LOG/VLM use ordinary implicit typing. Record that fact
-        # explicitly rather than inventing declarations or treating missing
-        # declarations as interchangeable with another TAPER layout.
+        # Record the ordinary implicit type for inline COMMON members in
+        # legacy scopes that have no IMPLICIT statement.
         owner = by_id.get(block["scope"])
         if owner and not owner["implicit"]:
             for name, declaration in block["declarations"].items():
@@ -561,7 +561,10 @@ def build_index() -> dict:
                              "users": users})
     # Since MOD18 state moves from COMMON into modules. A module variable passed
     # as an argument is data, even where a procedure elsewhere has its name
-    # (FMCOM_MOD's GROW in FMPPGET/FMPPPUT, for example).
+    # (FMCOM_MOD's GROW in FMPPGET/FMPPPUT, for example). Likewise a reference
+    # to an imported module array is not a function call (since MOD21, VARCOM_MOD's
+    # BB in BC's CRNMD, where NVEL also defines a function BB), unless a local
+    # declaration hides the import.
     variables = {state["module"]: set(state["declarations"]) for state in module_state}
     for unit in units:
         visible = set()
@@ -576,6 +579,8 @@ def build_index() -> dict:
                 if (original.strip() or local.strip()) in members:
                     visible.add(local.strip())
         unit["procedure_arguments"] = [p for p in unit["procedure_arguments"] if p["procedure"] not in visible]
+        unit["calls"] = [c for c in unit["calls"]
+                         if c["name"] not in visible or c["name"] in unit["declarations"]]
     for unit in units:
         unit["host_persistent_access"] = []
         for uid in unit["host_scopes"][1:]:

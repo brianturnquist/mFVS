@@ -20,6 +20,15 @@ contains
     use ECON_MOD, only: LECBUG, LECON
     use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
          &CWTDBH
+    use CALCOM_MOD, only: NCALHT, FNMIN
+    use COEFFS_MOD, only: IORDER, BJPHI, BJTHET, BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1, &
+         &COR
+    use HTCAL_MOD, only: LHCOR2, LHTCAL, IFINTH, IHTG, FINTH
+    use MULTCM_MOD, only: XDMULT, XHMULT, XMDIA1, XMDIA2, XMMULT, XRDMLT, XRHMLT
+    use VARCOM_MOD, only: PCOMX, LBAMAX, LFIXSD, LFLAGV, IBASP, ISILFT, MFLMSB, IABFLG, ISTAGF, &
+         &MAXSDI, CEPMRT, CEPMSB, DHIMSB, DLOMSB, EFFMSB, QMDMSB, SLPMRT, SLPMSB
+    use VOLSTD_MOD, only: LSTATS, VEQNNB, VEQNNC, ALPHA, BFMIND, BFSTMP, BFTOPD, LOGDIA, &
+         &LOGVOL
     implicit none
 
     !  INITIALIZE PROGNOSIS MODEL VARIABLES
@@ -27,15 +36,9 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'CALCOM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'HTCAL.f90'
-    include 'MULTCM.f90'
     include 'OPCOM.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
-    include 'VOLSTD.f90'
     include 'WORKCM.f90'
 
     ! Variables

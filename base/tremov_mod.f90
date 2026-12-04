@@ -15,6 +15,7 @@ contains
   subroutine TREMOV (IREC1,IREC2)
     use EXMIST_MOD, only: MISGET, MISPUT
     use ESTREE_MOD, only: IESTAT
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     implicit none
 
     !      SWITCH THE TREES FROM POSITION IREC1 AND POSITION IREC2.
@@ -22,7 +23,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'STDSTK.f90'
 
     ! Variables
     real    :: RTEM(36)

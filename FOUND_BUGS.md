@@ -2877,3 +2877,48 @@ restored, the build succeeded and a second build compiled nothing.
 `check_build_support.py` checks the same behavior on a fixture, which the
 previous helper fails. With the repaired helper, all 24 defaults matched
 SP17 and `093eb494` on macOS arm64.
+
+## 90. ORGANON's western hemlock curves overwrite each other's cached coefficients
+
+**Variants:** OC and OP when using the ORGANON western hemlock height curves.
+
+**Location:** `organon/start2.f90` (`SITECV_F_EDIT`, `SITEF_C_EDIT`) and
+`organon/whphg.f90` (`SITECV_F`, `SITEF_C`). Each height routine saves its own
+last site index. Both coefficient routines write `/SITEFPRM/`, whose sixth
+word, H1, is `INTEGER*4` in the edit routine and `REAL*4` in the growth
+routine. The second writer replaces the first routine's coefficients while
+its saved site index still says they are current.
+
+**Confirmation:** at breast-height age 40, call `SITECV_F_EDIT` with a site
+index of 30 m, call `SITECV_F` with 31.3716 m, then repeat the first call.
+The edit result changes from 24.87480 m to 26.73940 m, the value from the
+intervening growth call. This reproduced in the `2c85aaf6` and MOD21 GNU
+libraries. The effect on a full projection was not measured.
+
+**Status:** found during MOD21. Keep the existing COMMON and both typed
+views until the height curves can be corrected separately. Give each curve
+its own coefficient cache with its native H1 type, then test interleaved
+calls at ages on both sides of XK and compare OC and OP projections.
+
+## 91. An AK restart loses active crown-ratio multipliers
+
+**Variant:** AK.
+
+**Location:** `ak/crown_ak_mod.f90` marks each CRNMULT activity done and
+keeps the multiplier, diameter limits and flag in the old CRCOM state
+(`CRCOEF_MOD` after MOD21). The restart saves the completed activity and
+omits this state. A fresh process therefore uses the load-time defaults
+for the remaining cycles instead of the settings already applied.
+
+**Confirmation:** add CRNMULT for WS (0.70 in 2000) and LP (1.30 in 2010,
+DBH 3 to 12 inches) before TREEDATA in the first stand of `akt01.key`.
+Stop at point 2 in 2020 and resume in a fresh process. With DEBUG enabled
+in that stand, CROWN's first resumed cycle logs 1.00 for both species.
+The uninterrupted run keeps 0.70 and 1.30. Nine summary rows differ in
+the `2c85aaf6` run with CRNMULT. With the two keywords removed, all 56
+summary rows match. The MOD21 build reproduces the same lost settings.
+
+**Status:** found during MOD21. Define how to restore this state while
+reading existing restart files before changing the AK payload. Compare
+continuous and resumed projections across a diameter-limited treatment
+and successive stands.

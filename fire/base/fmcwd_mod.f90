@@ -19,6 +19,7 @@ contains
     use DB_STACK_MOD, only: ITOP
     use FMCOM_MOD, only: CWD, CWDNEW, DBHS, DKR, DKRCLS, HTDEAD, HTIH, HTIS, NYRS, PRDUFF, SPS, &
          &V2T
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC
     implicit none
 
     !     CALLED FROM: FMSNAG
@@ -47,7 +48,6 @@ contains
     !.... Common include files.
 
     include 'CONTRL.f90'
-    include 'VOLSTD.f90'
 
     !.... Variable declarations.
 

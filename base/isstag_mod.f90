@@ -13,6 +13,8 @@ module ISSTAG_MOD
 contains
 
   subroutine ISSTAG
+    use SSTGMC_MOD, only: LCALC, LPRNT, IRREF, ISTRCL, CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, &
+         &TPAMIN, OSTRST
     implicit none
 
     !   INITIALIZE THE STAND STRUCTURAL STAGE CLASSES CALCULATIONS.
@@ -23,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'SSTGMC.f90'
 
     ! Variables
     logical :: LON,LPRT

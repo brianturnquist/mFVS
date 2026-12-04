@@ -21,6 +21,7 @@ contains
     use FMFCOM_MOD, only: ACTCBH, LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: BURNYR, DBHS, DENIH, DENIS, FMICR, FMKOD, FMPROB, HARVYR, LDYNFM, &
          &NSNAG, PERCOV
+    use SSTGMC_MOD, only: CCMIN, GAPPCT, PCTSMX, SAWDBH, SSDBH, TPAMIN
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -55,7 +56,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'SSTGMC.f90'
 
     !     LOCAL VARIABLE DECLARATIONS
 

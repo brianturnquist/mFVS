@@ -22,6 +22,9 @@ contains
     use MBACAL_MOD, only: MBACAL
     use PTBAL_MOD, only: PTBAL
     use METRIC_MOD, only: HATOACR
+    use HTCAL_MOD, only: FINTH
+    use PDEN_MOD, only: REGNBK, BAAA, OVER, PCCF, PTPA, PRDA, PTPAA
+    use VARCOM_MOD, only: XMAXPT
     implicit none
 
     !   THIS SUBROUTINE CALCULATES THE AVERAGE HEIGHT OF THE STAND,
@@ -33,12 +36,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
-    include 'HTCAL.f90'
-    include 'PDEN.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     integer :: I,IS,IP,ISPC,I1,I2,I3,II

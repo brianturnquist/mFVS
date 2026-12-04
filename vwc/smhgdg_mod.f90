@@ -14,6 +14,7 @@ module SMHGDG_MOD
 contains
 
   subroutine SMHGDG (IT,ISPC,H,D,HG5,DG5,JCYC,JSTND2,DEBUG,MODE)
+    use VARCOM_MOD, only: PTBAA, PTBALT
     implicit none
 
     !  THIS ROUTINE CALCULATES THE HEIGHT GROWTH AND DIAMETER GROWTH
@@ -39,7 +40,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     logical :: DEBUG

@@ -20,8 +20,8 @@ contains
     use CLIMATE_MOD, only: CLHABINDX
 
     ! Common blocks
+    use BCPLOT_MOD, only: BEC
     include 'PRGPRM.f90'
-    include 'BCPLOT.f90'
 
     !     Structure and data for default Mean Annual Temperature
     !     Reference = Historical values

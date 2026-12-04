@@ -14,6 +14,7 @@ contains
 
   subroutine PTBAL
     use DBCHK_MOD, only: DBCHK
+    use VARCOM_MOD, only: PTBAA, PTBALT
     implicit none
 
     !     COMPUTES THE POINT BASAL AREA IN LARGER TREES.  THIS IS A
@@ -26,7 +27,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     logical :: DEBUG

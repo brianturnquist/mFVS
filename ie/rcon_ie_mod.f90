@@ -22,6 +22,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use DGF_MOD, only: DGCONS
     use REGENT_MOD, only: REGCON
+    use COEFFS_MOD, only: H2COF, HDGCOF, ATTEN, CRCON, DGCON, HTCON, RHCON
     implicit none
 
     !  MOST OF THE MODELS IN THE PROGNOSIS PROGRAM CONTAIN TERMS
@@ -34,7 +35,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
 

@@ -11,6 +11,9 @@ subroutine BLKDAT_NE
   use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
   use ECON_MOD, only: JOSUME
   use ESCOMN_MOD, only: IFORCD, IFORST, ISPSPE, BNORML, DBHMID, HHTMAX, OCURHT, OCURNF, XMIN
+  use COEFFS_MOD, only: BKRAT, COR2, SIGMAR
+  use PDEN_MOD, only: REGNBK
+  use HTCAL_MOD, only: HCOR2
   implicit none
 
   !     SEE **MAIN** FOR DICTIONARY OF VARIABLE NAMES.
@@ -20,13 +23,9 @@ subroutine BLKDAT_NE
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'COEFFS.f90'
-  include 'PDEN.f90'
-  include 'HTCAL.f90'
   include 'CONTRL.f90'
   include 'PLOT.f90'
   include 'RANCOM.f90'
-  include 'VARCOM.f90'
 
   !  SPECIES SPECIFIC BARK RATIOS
 

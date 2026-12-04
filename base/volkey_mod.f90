@@ -15,6 +15,8 @@ contains
   subroutine VOLKEY(DEBUG)
     use VARCFG_MOD, only: CFG_MAXSP
     use OPFIND_MOD, only: OPFIND, OPGET, OPDEL1, OPDONE
+    use COEFFS_MOD, only: BFDEFT, CFDEFT
+    use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
     implicit none
 
     !  THIS SUBROUTINE PROCESSES THE KEYWORDS USED TO MODIFY VOLUME
@@ -23,10 +25,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     logical :: DEBUG

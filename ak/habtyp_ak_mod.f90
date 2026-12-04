@@ -14,6 +14,7 @@ module HABTYP_AK_MOD
 contains
 
   subroutine HABTYP_AK (KARD2,ARRAY2)
+    use VARCOM_MOD, only: PCOM
     implicit none
 
     !  DUMMY HABITAT ROUTINE USED IN VARIANTS THAT DON'T USE
@@ -22,7 +23,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     character(len=10) :: KARD2

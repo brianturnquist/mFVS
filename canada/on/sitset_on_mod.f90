@@ -19,6 +19,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use METRIC_MOD, only: MTOFT, FTTOM, ACRTOHA
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
     implicit none
 
     ! THIS SUBROUTINE LOADS THE SITELG ARRAY WITH A SITE INDEX FOR EACH
@@ -30,7 +31,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     logical :: DEBUG

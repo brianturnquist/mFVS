@@ -23,11 +23,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'HTCAL.f90'
-    include 'PDEN.f90'
 
     ! Variables
     integer :: ISPC,II,I,MDX

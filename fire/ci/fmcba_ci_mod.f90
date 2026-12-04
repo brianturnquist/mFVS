@@ -25,6 +25,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKR, DKRCLS, FLIVE, FMPROB, FMTBA, OLDCOVTYP, &
          &PERCOV, PRDUFF, SETDECAY, TODUFF
+    use CICOM_MOD, only: ICINDX
     implicit none
 
     !     SINGLE-STAND VERSION
@@ -58,7 +59,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'CICOM.f90'
 
     !  Variable declarations.
 

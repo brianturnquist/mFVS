@@ -15,6 +15,7 @@ contains
 
   subroutine HTDBH_LS (IFOR,ISPC,D,H,MODE)
     use DBCHK_MOD, only: DBCHK
+    use COEFFS_MOD, only: HT1, HT2
     implicit none
 
     !  THIS SUBROUTINE CONTAINS THE DEFAULT HEIGHT-DIAMETER RELATIONSHIPS
@@ -47,7 +48,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
 
     ! Variables

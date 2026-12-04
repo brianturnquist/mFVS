@@ -18,6 +18,8 @@ contains
     use FNDKEY_MOD, only: FNDKEY
     use ORG_INTREE_MOD, only: ORG_INTREE
     use ERRGRO_MOD, only: ERRGRO
+    use ORGANON_MOD, only: LORGANON, LORGPREP, LORGVOLS, INDS, CFSH, CFTD, CFTDHW, LOGLL, &
+         &LOGML, LOGSH, LOGTA, LOGTD
     implicit none
 
     !     ORGANON EXTENSION KEYWORD PROCESSOR.
@@ -26,8 +28,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
-    include 'ORGANON.f90'
 
     ! Variables
     integer :: KWCNT

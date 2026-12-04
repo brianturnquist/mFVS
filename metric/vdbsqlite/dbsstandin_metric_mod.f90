@@ -29,6 +29,9 @@ contains
     use DB_STATE_MOD, only: IINDBREF
     use METRIC_MOD, only: MTOFT, FTTOM, HATOACR, ACRTOHA, TMTOTI, TITOTM, M2PHATOFT2PACR, &
          &FT2PACRTOM2PHA
+    use HTCAL_MOD, only: IFINTH, IHTG, FINTH
+    use VARCOM_MOD, only: LBAMAX, LFLAGV
+    use BCPLOT_MOD, only: BEC
     implicit none
 
     !     PURPOSE: TO POPULATE FVS STAND LEVEL DATA FROM THE DATABASE
@@ -40,26 +43,20 @@ contains
 
     include  'ARRAYS.f90'
 
-    include  'COEFFS.f90'
 
     include  'CONTRL.f90'
 
     include  'PLOT.f90'
 
 
-    include  'HTCAL.f90'
 
 
     include  'KEYCOM.f90'
 
-    include  'MULTCM.f90'
-
-    include  'VOLSTD.f90'
-
-    include  'VARCOM.f90'
 
 
-    include  'BCPLOT.f90'
+
+
 
 
     !DEC$ ATTRIBUTES DLLIMPORT :: FSQL3_ADDCOLIFABSENT

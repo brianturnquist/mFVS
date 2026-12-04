@@ -17,6 +17,7 @@ contains
   subroutine HABTYP_BC (KARD2,ARRAY2)
     use UPCASE_MOD, only: UPCASE
     use ERRGRO_MOD, only: ERRGRO
+    use BCPLOT_MOD, only: BEC_DESCRIPTION, BEC
     implicit none
 
     !     TRANSLATES BEC STRINGS INTO VARIOUS USEFUL FORMATS;
@@ -24,7 +25,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'BCPLOT.f90'
 
     ! Variables
     real    :: ARRAY2

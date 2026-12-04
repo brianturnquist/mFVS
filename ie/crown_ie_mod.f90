@@ -24,6 +24,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use OUTCOM_MOD, only: ONTREM
+    use CALCOM_MOD, only: ICRHAB
+    use COEFFS_MOD, only: CRCON
+    use PDEN_MOD, only: PCCF
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND COMPUTE CROWN
@@ -55,14 +58,9 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
-    include 'VARCOM.f90'
-    include 'GGCOM.f90'
 
     !  DECLARATIONS AND DIMENSIONS FOR INTERNAL VARIABLES:
 

@@ -83,6 +83,12 @@ contains
          &KGTOLB, M2PHATOFT2PACR, M3PHATOFT3PACR, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     use CWDCOM_MOD, only: LSPCWE, CWDL0, CWDL1, CWDL2, CWDL3, CWDS0, CWDS1, CWDS2, CWDS3, &
          &CWTDBH
+    use COEFFS_MOD, only: BJPHI, BJTHET, BFDEFT, CFDEFT, COR2
+    use HTCAL_MOD, only: LHCOR2, IFINTH, IHTG, FINTH, HCOR2
+    use VOLSTD_MOD, only: LSTATS, IBTRAN, ICTRAN, ALPHA, BFMIND, BFSTMP, BFTOPD, BFVEQL, &
+         &BFVEQS, BTRAN, CFVEQL, CFVEQS, CTRAN
+    use VARCOM_MOD, only: PCOM, LBAMAX, LFLAGV, MFLMSB, ISTAGF, MAXSDI, CEPMSB, DHIMSB, DLOMSB, &
+         &EFFMSB, QMDMSB, SLPMSB
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -96,28 +102,21 @@ contains
 
     include  'ARRAYS.f90'
 
-    include  'COEFFS.f90'
 
     include  'CONTRL.f90'
 
     include  'PLOT.f90'
 
 
-    include  'HTCAL.f90'
 
 
     include  'KEYCOM.f90'
 
-    include  'MULTCM.f90'
-
-    include  'VOLSTD.f90'
-
-    include  'SNCOM.f90'
-
-    include  'VARCOM.f90'
 
 
-    include  'CALCOM.f90'
+
+
+
 
     include  'WORKCM.f90'
 

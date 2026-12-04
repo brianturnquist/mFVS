@@ -13,14 +13,14 @@ contains
     use BACHLO_MOD, only: BACHLO
     use ESRANN_MOD, only: ESRANN
     use ESSPRT_MOD, only: SPRTHT
+    use COEFFS_MOD, only: HT1, HT2
+    use VARCOM_MOD, only: IABFLG, AA
     implicit none
 
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     integer, intent(in) :: ISSP,ISHAG
     real, intent(in) :: PREM,SMULT,HMULT

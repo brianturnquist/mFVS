@@ -15,12 +15,12 @@ contains
   subroutine FVSSIERRALOG(VN,VM,VMAX,ISPC,D,H,BARK,LCONE,CTKFLG)
     use BEHPRM_MOD, only: BEHPRM
     use BEHRE_MOD, only: BEHRE
+    use COEFFS_MOD, only: AHAT, BHAT
     implicit none
     !  This routine
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
 
     ! Variables

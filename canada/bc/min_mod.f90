@@ -11,6 +11,10 @@ module MIN_MOD
   private
   public :: MIN
 
+  ! Log volumes and diameters from LOG (formerly COMMON /VOLMET/, which
+  ! only MIN declared).
+  real, save :: GROS,VLOG(50),TDL(50),HLL,DBT,TVOL,BAR,HMERC
+
 contains
 
   subroutine MIN(ISC,AGE,FIZ,DBH,HT,SH,TD,HTRUNC,GROSIMP,TVOLIMP)
@@ -77,7 +81,7 @@ contains
     !C    ***  HMRIMP = Merchantable height in feet      ! not used
 
     real    :: DBH,DBHMET,HTMET,HT,SHMET,SH,TDMET,TD,GOL
-    real    :: HTRUNC,HTM,HMERC
+    real    :: HTRUNC,HTM
 
     !C    *** volumes and top diameters are in metric
     !C    *** VLOG     = volumes for each log (40)
@@ -90,11 +94,9 @@ contains
     !C    *** GROSIMP  = total volume from ground to top in imperial
     !C    *** BAR      = bark thickness (not available in this program )
 
-    real    :: VLOG(50),TDL(50)
-    real    :: GROS,GROSIMP,TVOL,TVOLIMP,HLL,DBT,BAR
+    real    :: GROSIMP,TVOLIMP
     integer*2 :: NL,SPTR(MAXSP)
     logical :: DEBUG
-    common /VOLMET/ GROS,VLOG,TDL,HLL,DBT,TVOL,BAR,HMERC
 
     data GOL  / 3.0 /
     data SPTR(1:MAXSP_TABLE) /  7,10, 1, 4, 3,&

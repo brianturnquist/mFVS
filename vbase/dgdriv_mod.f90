@@ -32,6 +32,16 @@ contains
     use DGSCOR_MOD, only: DGSCOR
     use DGF_MOD, only: DGF
     use ESTCOR_MOD, only: HCOR
+    use CALCOM_MOD, only: FNMIN
+    use COEFFS_MOD, only: ATTEN, BKRAT, COR, DIFH, FL, FM, FU, SIGMA, SIGMAR, VARDG, WCI
+    use MULTCM_MOD, only: XDMULT
+    use GGCOM_MOD, only: BREAK
+    use BCPLOT_MOD, only: LV2ATV
+    use ORGANON_MOD, only: LORGANON, BHAGE, CYCLG, IERROR, NPTS, NTREES1, NTREES2, STAGE, &
+         &VERSION, BRCNT, BRDIA, BRHT, INDS, IORG, JCORE, NPR, PRAGE, PTNO, SERROR, SPECIES, &
+         &SWARNING, TERROR, TREENO, TWARNING, USER, BABT, OAHT, OCC, ACALIB, BART, CR1, CR2, &
+         &CRCHNG, DBH1, DBH2, DGRO, EXPAN1, EXPAN2, HGRO, HT1OR, HT2OR, MGEXP, MORTEXP, PN, &
+         &PRCR, PRDBH, PREXP, PRHT, PRLH, RVARS, SCR1B, SCR2B, SCRCHNG, STOR, YSF, YST
     implicit none
 
     !  THIS SUBROUTINE SERVES TWO PURPOSES:
@@ -55,16 +65,10 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'CALCOM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'MULTCM.f90'
     include 'WORKCM.f90'
-    include 'GGCOM.f90'
-    include 'ORGANON.f90'
-    include 'BCPLOT.f90'
 
     !  DIMENSIONS AND DATA STATEMENTS FOR INTERNAL VARIABLES.
 

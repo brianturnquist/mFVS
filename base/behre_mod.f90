@@ -13,6 +13,7 @@ module BEHRE_MOD
 contains
 
   function BEHRE(L1,L2)
+    use COEFFS_MOD, only: AHAT, BHAT
     implicit none
 
     !  THIS FUNCTION CALCULATES THE VOLUME OF A SOLID OF REVOLUTION
@@ -25,7 +26,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'COEFFS.f90'
 
     ! Variables
     real    :: L1,L2,BEHRE,ALB1,ALB2

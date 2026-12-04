@@ -29,6 +29,7 @@ contains
     use SVCMP3_MOD, only: SVCMP3
     use TREDEL_MOD, only: TREDEL
     use ESTREE_MOD, only: IESTAT
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     implicit none
 
     !     TREE LIST COMPRESSION ROUTINE FOR THE PROGNOSIS
@@ -85,7 +86,6 @@ contains
     include 'ARRAYS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'STDSTK.f90'
 
     ! Variables
     integer :: IDF44,IDF33,IDF22,IDF11,IDMR,II,ICL,IREC

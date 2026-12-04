@@ -134,9 +134,9 @@ below for the current wrapper list.
 ## Shared-state ownership and lifetime
 
 The Phase 1 index found 99 named COMMON blocks in 103 source/scope layouts,
-assembled from 116 COMMON statements. DMMIST's fourteen statements append
-one layout. Native dimensions stay tied to their selected PRGPRM, and
-TAPER and SITEFPRM keep their separate declaration/alias views.
+assembled from 116 COMMON statements. DMMIST's fourteen statements appended
+one layout. Native dimensions were tied to their selected PRGPRM, and
+TAPER and SITEFPRM had separate declaration and alias views.
 
 The owners below are proposed declaration/storage owners. They do not move
 initialization into a module declaration. Preserve the existing linked process
@@ -153,8 +153,9 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD18 screen (migrated) | SCREEN |
 | MOD19 visualization (migrated) | SVDATA, SVDEAD, SVRCOM |
 | MOD19 database (migrated) | DBSCOM, DBSCHR, DBSTK, DBCHR |
-| MOD21 growth/calibration | COEFFS, CALCOM, CALDEN, CICOM, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK |
-| MOD21 regional/volume | BCPLT1, BCPLT2, BECREF, CRCOEFFS, CRCOM, DGCOEFFS, VARCOM, VARCHR, KOTCOM, V23DUB, V2PLOT, SECOM, TAPER, VOLMET, VOLSTD, VOLCHR, FVSVOLCOM |
+| MOD21 growth/calibration (migrated) | COEFFS, CALCOM, CALDEN, CICOM, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK |
+| MOD21 regional/volume (migrated) | BCPLT1, BCPLT2, BECREF, CRCOEFFS, CRCOM, DGCOEFFS, VARCOM, VARCHR, KOTCOM, V23DUB, V2PLOT, SECOM, GGCOM, TAPER, VOLMET, VOLSTD, VOLCHR, FVSVOLCOM |
+| MOD21 ORGANON adapter (migrated) | ORGANON |
 | MOD20 fire/fuels (migrated) | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMOPCM, FMSVCM, FMBLK2, CWDCOM |
 | MOD20 establishment (migrated) | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW, HVDNCM |
 | MOD20 mistletoe/NISI (migrated) | MISTL, MISTL2, MISTL3, DMBCCM, DMMIST |
@@ -164,7 +165,7 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD20 economics (migrated) | ECON, ECON1, ECONSAVE |
 | MOD20 other extensions (migrated) | EMCOM, FFCOM, TWIGCOM |
 | MOD24 separate RNG streams | RANCOM, ESRNCM, DMRNCM, RRANN |
-| ORGANON boundary/shared adapters | ORGANON, GGCOM, INFO, SITEFPRM |
+| ORGANON library boundary | INFO, SITEFPRM |
 
 METRIC holds only `LMTRIC`, the root-disease model's metric flag. SP04
 deferred it to SP07 as a configuration value, but RDINIT sets it from
@@ -323,10 +324,11 @@ order before the final character. Audit both members of each pair.
 Keep the existing overlays together until their owning batch has a
 checked equivalent. Retain the OUTCOM_MOD prefix view and the mixed tree-work
 views in STATS, compression, establishment and SVS. Preserve the capacity
-offsets `MAXPLT+1` and `MAXSP+1` in STATS. Defer TAPER's differently named BC views,
-SITEFPRM's differently typed ORGANON views, and the remaining local
-equivalences to their owners. Keep current stream gaps, including RDPR's
-omitted LYAREA (bug 60), the IE/BC/ON differences from continuous
+offsets `MAXPLT+1` and `MAXSP+1` in STATS. MOD21 resolved BC's TAPER views
+in LOG_MOD. Keep SITEFPRM's differently typed ORGANON views together
+pending bug 90 and defer the remaining local equivalences to their owners.
+Keep current stream gaps, including RDPR's omitted LYAREA (bug 60),
+the IE/BC/ON differences from continuous
 projections, and the economics prefix (bug 72). Compare resumed runs
 with resumed runs. Follow the existing restart comparator's UUID
 normalization and use exact comparisons with the corrected and immediate
@@ -520,6 +522,36 @@ resumed within and across builds. The fertilizer deck needs its tree file
 under the keyword file's name. Without trees, the treatment shows bug 88.
 FFCOM's treatment date and parameters are not in the restart data, as in
 original F77.
+
+#### MOD21 variant-specific state and tables
+
+| Group | Former blocks | Owner |
+|---|---|---|
+| Growth and calibration | CALCOM, CALDEN, CICOM, COEFFS, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK | One `<include>_MOD` each, in `base/` |
+| Regional | GGCOM, KOTCOM, SECOM, VARCOM, VARCHR | `GGCOM_MOD`, `KOTCOM_MOD`, `SNCOM_MOD`, `VARCOM_MOD`, all in `base/` |
+| AK crown ratio | CRCOM | `CRCOEF_MOD` (`ak/crcoef_mod.f90`) |
+| BC plot and site | BCPLT1, BCPLT2, CRCOEFFS, DGCOEFFS, V23DUB, V2PLOT | `BCPLOT_MOD` (`canada/bc/bcplot_mod.f90`) |
+| BC site and volume | BECREF, TAPER, VOLMET | Private saved variables in `BECSET_MOD`, `LOG_MOD` and `MIN_MOD`, respectively |
+| Volume | VOLSTD, VOLCHR, FVSVOLCOM | `VOLSTD_MOD` (`base/volstd_mod.f90`) and private saved variables in `FVSVOL_VVOLUME_MOD` |
+| OC and OP ORGANON adapter | ORGANON | `ORGANON_MOD` (`vorganon/organon_mod.f90`) |
+
+The 17 includes moved to modules with their declarations intact. BC's
+derived types keep their SEQUENCE layouts, including the 15-species
+components and padding fields. ORGANON's FVS-side arrays keep their
+2,000-tree and other fixed native dimensions. Variant BLKDAT and GRINIT
+still initialize their existing members. AK's eight DATA statements moved
+from CROWN_AK to CRCOEF_MOD, with the four coefficient tables initialized
+in native species order and the existing defaults for all storage slots.
+The 305 importing scopes use the same backing variables as the writers.
+
+BC's VLM uses LOG's saved HH, which it formerly declared as HT through
+TAPER. BC's restart still writes derived-type fields separately and uses
+the same active counts. GETSTD/PUTSTD, CHGET/CHPUT and the numeric and
+character pairs in VARGET/VARPUT retain their transfers and order.
+The library's INFO stays at the ORGANON boundary. SITEFPRM stays shared
+with its integer and real views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients).
+AK's active CRNMULT settings remain outside the restart payload, as
+documented in [bug 91](FOUND_BUGS.md#91-an-ak-restart-loses-active-crown-ratio-multipliers).
 
 ## Variant configuration and name collisions (SP01, SP02)
 

@@ -18,6 +18,7 @@ contains
     use ESCOMN_MOD, only: NNID, SLO, OCURFT
     use ESCOM2_MOD, only: PADV
     use ESHAP_MOD, only: XESMLT
+    use PDEN_MOD, only: BAAA, OVER, PRDA
     implicit none
 
     !     PREDICTS THE PROBABILITY OF ADVANCE SPECIES.
@@ -25,7 +26,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'PDEN.f90'
 
     !  VARIABLE DEFINITIONS:
 

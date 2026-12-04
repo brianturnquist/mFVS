@@ -20,6 +20,8 @@ contains
     use VOLEQDEF_MOD, only: VOLEQDEF
     use SITERANGE_MOD, only: SITERANGE
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
+    use CICOM_MOD, only: ICINDX
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES
@@ -32,8 +34,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'CICOM.f90'
-    include 'VOLSTD.f90'
 
     ! Variables
     character(len=2) :: FORST

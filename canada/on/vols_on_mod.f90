@@ -31,6 +31,8 @@ contains
     use OUTCOM_MOD, only: IOSPAC, IOSPBV, IOSPCV, IOSPMC, OACC, OBFCUR, OMCCUR, OSPAC, OSPBV, &
          &OSPCV, OSPMC
     use METRIC_MOD, only: FT3TOM3
+    use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
+    use VOLSTD_MOD, only: BFMIND, BFTOPD
     implicit none
 
     !  THIS SUBROUTINE CALCULATES TREE VOLUMES AND COMPUTES
@@ -42,10 +44,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.
 

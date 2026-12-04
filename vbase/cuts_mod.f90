@@ -48,6 +48,9 @@ contains
          &OSPRT, OSPTT, OSPTV, OSPSR
     use ECON_MOD, only: LECON
     use ESHOOT_MOD, only: ASBAR, ASTPAR
+    use COEFFS_MOD, only: IORDER
+    use PDEN_MOD, only: PCCF, PTPA
+    use VARCOM_MOD, only: ISILFT, PTBAA
     implicit none
 
     !  THIS SUBROUTINE IS CALLED ONCE PER CYCLE.  IT INITIALIZES THE
@@ -60,11 +63,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'PDEN.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     !  TYPE DECLARATIONS FOR INTERNAL VARIABLES.
 

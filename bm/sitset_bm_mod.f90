@@ -23,6 +23,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use SITERANGE_MOD, only: SITERANGE
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
+    use VARCOM_MOD, only: PCOM
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC
     implicit none
 
     ! THIS SUBROUTINE LOADS THE SITELG ARRAY WITH A SITE INDEX FOR EACH
@@ -32,8 +34,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
-    include 'VOLSTD.f90'
 
     !  VARIABLE DEFINITIONS:
 

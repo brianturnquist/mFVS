@@ -15,14 +15,14 @@ contains
   subroutine GEMDG(DDS,IMODTY,IS,BAUTBA,SPBA,SI,DP,BAT,BARK,&
        &CR,SLOPE,ASPECT,ELEV,PBAL,PCCFI,RELDEN,BAL)
     use DGFEQS_MOD, only: DGFCOA, DGFCOB, DGFJUN
+    use GGCOM_MOD, only: AGERNG, DSTAG, DBHMAX
+    use VARCOM_MOD, only: ISTAGF
     implicit none
 
     !   THIS SUBROUTINE CALCULATES DDS. IT IS CALLED FROM DGF.
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'GGCOM.f90'
-    include 'VARCOM.f90'
 
     ! Variables
     real    :: BAL,RELDEN,PCCFI,PBAL,ELEV,SLOPE,CR,BARK,BAT,DP

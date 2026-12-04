@@ -19,6 +19,8 @@ contains
     use RCDSET_MOD, only: RCDSET
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use METRIC_MOD, only: ACRTOHA, M2PHATOFT2PACR, FT2PACRTOM2PHA
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC
+    use BCPLOT_MOD, only: BEC
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES
@@ -28,8 +30,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
-    include 'BCPLOT.f90'
 
     ! Variables
     integer :: IFIASP,ERRFLAG

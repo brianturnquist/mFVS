@@ -7,12 +7,20 @@
 ! GETEQN (SP12), renamed NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME and
 ! GETEQN_VVOLUME. Each of these variants' BINDIMPL routine binds them to the
 ! dispatcher in dispatch/natcrs_mod.f90 when the program is loaded; callers use
-! the dispatcher. The bodies are unchanged. FVSVOL keeps its name;
+! the dispatcher. The bodies are unchanged, except that MOD21 made the former
+! COMMON /FVSVOLCOM/ module variables. FVSVOL keeps its name;
 ! vvolume/fvsvol.f90 keeps the legacy external wrapper.
 module FVSVOL_VVOLUME_MOD
   implicit none
   private
   public :: FVSVOL, NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME, GETEQN_VVOLUME
+
+  ! Kept between FVSVOL's entries (formerly COMMON /FVSVOLCOM/, which only
+  ! FVSVOL declared).
+  character(len=11), save :: VOLEQ
+  real, save :: MTOPP,MTOPS
+  integer, save :: IREGN
+  character(len=2), save :: FORST,PROD
 
 contains
 
@@ -29,6 +37,8 @@ contains
     use TWIGBF_MOD, only: TWIGBF
     use TWIGCF_MOD, only: TWIGCF
     use DBCHK_MOD, only: DBCHK
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFSTMP, BFTOPD, LOGDIA, LOGVOL, CFLDIA, &
+         &CFLVOL, BFLDIA, BFLVOL
     implicit none
 
     !  THIS SUBROUTINE CALLS THE VOLINIT ROUTINE TO ACCESS THE
@@ -40,27 +50,20 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VOLSTD.f90'
-
-    common/FVSVOLCOM/VOLEQ,MTOPP,MTOPS,IREGN,FORST,PROD
 
     ! Variables
     character(len=1) :: CTYPE
     character(len=1) :: HTTYPE
     character(len=1) :: LIVEDEAD
-    character(len=2) :: FORST
-    character(len=2) :: PROD
     character(len=4) :: CONSPEC
     character(len=4) :: FIASP
     character(len=11) :: EQNC
     character(len=11) :: EQNB
-    character(len=11) :: VOLEQ
     integer :: CUTFLG,BFPFLG,CUPFLG,CDPFLG,SPFLG
     integer :: IT,ITRNC,ISPC,INTFOR,IERR,IZERO,FIASPCD
-    integer :: I1,IREGN,IFC
+    integer :: I1,IFC
     integer :: I,II,I3,I7,I15,I20,I21
     integer :: ITD,BADUM,SIDUM,HTTDUM,IDIST,TLOGS
     integer :: HTLOG,HTREF
@@ -68,7 +71,7 @@ contains
     real    :: FC,DBTBH,TVOL1,TVOL4,TVOL7,TDIBB,TDIBC
     real    :: NOLOGP,NOLOGS
     real    :: BOLHT(21),LOGLEN(20),TVOL(15)
-    real    :: HT1PRD,HT2PRD,MTOPP,MTOPS,STUMP,TOPDIAM
+    real    :: HT1PRD,HT2PRD,STUMP,TOPDIAM
     real    :: DRCOB,UPSHT1,UPSHT2,UPSD1,UPSD2,AVGZ1,AVGZ2,RCULL,PCULL
     real    :: TCF,MCF,SCF,CLMSTOP,RCRATIO,BRKHT
     logical :: TKILL,CTKFLG,BTKFLG,LCONE,DEBUG

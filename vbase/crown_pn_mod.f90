@@ -23,6 +23,9 @@ contains
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use SDICAL_MOD, only: SDICAL, SDICLS
+    use PDEN_MOD, only: PCCF, PTPA
+    use VARCOM_MOD, only: PTBAA, XMAXPT
+    use ORGANON_MOD, only: LORGANON, IORG, CR2
     implicit none
 
     !  THIS SUBROUTINE IS USED TO DUB MISSING CROWN RATIOS AND
@@ -46,11 +49,7 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'ARRAYS.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
-    include 'PDEN.f90'
-    include 'VARCOM.f90'
-    include 'ORGANON.f90'
 
     ! Variables
     logical :: DEBUG

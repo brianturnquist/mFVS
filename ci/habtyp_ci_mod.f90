@@ -15,6 +15,7 @@ contains
   subroutine HABTYP_CI (KARD2,ARRAY2)
     use PVREF4_MOD, only: PVREF4
     use ERRGRO_MOD, only: ERRGRO
+    use CICOM_MOD, only: ICINDX, ICITYP
     implicit none
 
     !     TRANSLATES HABITAT TYPE  CODE INTO SUBSCRIPTS:
@@ -26,7 +27,6 @@ contains
     include 'PRGPRM.f90'
     include 'PLOT.f90'
     include 'CONTRL.f90'
-    include 'CICOM.f90'
 
     ! Variables
     logical :: LPVCOD,LPVREF,LPVXXX

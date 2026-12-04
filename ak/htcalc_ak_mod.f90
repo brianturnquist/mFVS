@@ -53,7 +53,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     !  VARIABLE DEFINITIONS:
 

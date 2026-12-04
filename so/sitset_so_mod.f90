@@ -24,6 +24,8 @@ contains
     use DBCHK_MOD, only: DBCHK
     use SITERANGE_MOD, only: SITERANGE
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
+    use VARCOM_MOD, only: PCOM
+    use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFTOPD
     implicit none
 
     ! THIS SUBROUTINE LOADS THE SITEAR ARRAY WITH A SITE INDEX FOR EACH
@@ -35,8 +37,6 @@ contains
     include 'PRGPRM.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
-    include 'VOLSTD.f90'
 
     !  SPECIES ORDER:
     !  1=WP,  2=SP,  3=DF,  4=WF,  5=MH,  6=IC,  7=LP,  8=ES,  9=SH,  10=PP,

@@ -23,6 +23,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDONE
     use FMCOM_MOD, only: BURNYR, COVTYP, CURKIL, CWD, DKRCLS, FLIVE, FMPROB, OLDCOVTYP, PERCOV
     use FMFCOM_MOD, only: ICHABT
+    use VARCOM_MOD, only: PCOM
     implicit none
 
     !  SINGLE-STAND VERSION
@@ -48,7 +49,6 @@ contains
     include 'CONTRL.f90'
     include 'ARRAYS.f90'
     include 'PLOT.f90'
-    include 'VARCOM.f90'
 
     !  LOCAL VARIABLE DECLARATIONS
 

@@ -21,6 +21,16 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use METRIC_MOD, only: CMTOIN, CMTOFT, MTOFT, FTTOM, FT2PACRTOM2PHA
     use ESTCOR_MOD, only: HCOR
+    use CALCOM_MOD, only: IRHHAB, NCALHT, REGCH
+    use COEFFS_MOD, only: CRCON, HT1, HT2, RHCON
+    use HTCAL_MOD, only: LHTCAL, IFINTH, IHTG, FINTH
+    use MULTCM_MOD, only: XRDMLT, XRHMLT
+    use PDEN_MOD, only: PCCF
+    use VARCOM_MOD, only: IABFLG, AA, BB, HTT1, HTT2, PTBAA, HTT11, HTT12, HTT13
+    use GGCOM_MOD, only: BREAK, SITEHI, SITELO
+    use KOTCOM_MOD, only: KKTYPE, KOTFOR
+    use BCPLOT_MOD, only: BEC, STG, CRLNCCF, LV2ATV, LLTDGOK, SEISHT, V2SEICOR
+    use ORGANON_MOD, only: LORGANON, IORG, PN
     implicit none
 
     !  REGENT COMPUTES SMALL-TREE HEIGHT AND DIAMETER INCREMENTS; REGCON
@@ -38,18 +48,8 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'ARRAYS.f90'
-    include 'CALCOM.f90'
-    include 'COEFFS.f90'
     include 'CONTRL.f90'
     include 'PLOT.f90'
-    include 'HTCAL.f90'
-    include 'MULTCM.f90'
-    include 'PDEN.f90'
-    include 'VARCOM.f90'
-    include 'ORGANON.f90'
-    include 'GGCOM.f90'
-    include 'KOTCOM.f90'
-    include 'BCPLOT.f90'
 
     logical :: LESTB,LCON
     integer :: ITRNIN
