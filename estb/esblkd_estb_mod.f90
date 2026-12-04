@@ -13,6 +13,7 @@ module ESBLKD_ESTB_MOD
 contains
 
   subroutine ESBLKD_ESTB
+    use ESRANN_MOD, only: ESS0, ESSS
     !  FORMERLY BLOCK DATA ESBLKD (SP07): ITS DATA STATEMENTS ARE NOW
     !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
     use ESCOM2_MOD, only: CHAB, CPRE, DHAB, DPRE, FHAB, FPRE, SPEHAB, XPREP
@@ -21,7 +22,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESRNCM.f90'
 
     ! Variables
     JOREGT = 17

@@ -13,6 +13,7 @@ module RDRANI_MOD
 contains
 
   subroutine RDRANI(SSEED)
+    use RDRANN_MOD, only: S0, SS
     implicit none
 
     !  THIS SUBROUTINE INITIALIZES THE RANDOM NUMBER GENERATOR FOR THE
@@ -37,7 +38,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RRANN.f90'
 
     ! Variables
     integer :: ISEED

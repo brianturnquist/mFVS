@@ -2263,7 +2263,10 @@ repair, 432 remaining IE objects compiled and linked in 118 seconds at `-j12`.
 **Status:** found 19 November 2026 by the SP19 restart decks
 `tests/FVSbc/BCRestart` and `tests/FVSon/ONRestart`, at `f17ff270` with the
 SP19 repairs. Original F77 `c2105365` cannot reach this path for BC or ON
-(bug 5). Unfixed; the cause has not been diagnosed.
+(bug 5). Unfixed. MOD24 traced BC's divergence to
+[bug 93](#93-a-bc-restart-loses-the-nisi-dwarf-mistletoe-model-state): the
+restart omits the NISI model state, and without `NEWSPRED` the BC deck's
+fresh resume matches the straight run. The ON cause has not been diagnosed.
 
 Each deck runs one stand straight through, then stops it and restarts it
 from the `.stop` file. The restarted projection does not reproduce the
@@ -2947,3 +2950,70 @@ write on downstream `DBCN` users was not measured.
 fix. Guard the substring operation when `I` is zero and retain the invalid
 division fallback and diagnostic. Check digit-free and valid divisions and
 rerun the affected IE deck before retiring the retained layout.
+
+## 93. A BC restart loses the NISI dwarf mistletoe model state
+
+**Variant.** BC with the NISI spread and intensification model (`MISTOE`,
+`NEWSPRED`).
+
+**Location.** No restart routine saves or restores `DMCOM_MOD` or
+`DMRANN_MOD`. The mistletoe pair MSPPPT/MSPPGT transfers only `MISCOM_MOD`
+fields, including the older `JRAN`. After a resume in a fresh process,
+`NEWMOD` is false, so `canada/newmist/mistoe_bc_mod.f90` no longer calls
+DMTREG (`NEWSI = NEWMOD .and. MISFLG`). The remaining cycles use the interim
+model. The NISI stream (`DMS0`, `DMSS`) is also zero. A stop and resume in
+the same process keeps all of this state.
+
+**Confirmation.** Insert `DMSED` with field 1 set to 7158 after `NEWSPRED`
+in `tests/FVSbc/BCBiocontrol.key`, then stop at point 2 in 2024. In the
+uninterrupted run, a library probe sees DMTREG draw from the NISI stream in
+every cycle. At the stop, `DMS0 = 1652980284` and `DMSS = 7159`. After a
+fresh resume both are zero, and no remaining cycle draws. Writing the saved
+values back at the stop point changes no output, because DMTREG is never
+called. Three of the seven `.sum` rows differ from the uninterrupted run.
+
+This also explains BC's part of
+[bug 70](#70-bc-and-on-restarted-projections-diverge-from-the-straight-run).
+With `NEWSPRED` removed from `tests/FVSbc/BCRestart.key`, a fresh resume at
+2034 reproduces all nine `.sum` rows of the straight run. With `NEWSPRED`,
+three rows differ from 2048. On macOS arm64 with GNU Fortran 15.2, the
+BCRestart results are the same in corrected `3ecc8af7`, in `9d390e17` and
+after MOD24. The library probe used `9d390e17` and the MOD24 build. The
+original F77 MSPPPT and MSPPGT also include only MISCOM, but original BC
+stops during keyword input (bug 5).
+
+**Status.** Unfixed. A repair needs a NISI restart payload: `NEWMOD`, the
+`DMS0`/`DMSS` stream and any other `DMCOM_MOD` state that NISI carries
+between cycles. That other state has not been audited. Define how existing
+restart files without the payload are read. Then check that fresh resumes of
+BCBiocontrol with `DMSED` and of BCRestart reproduce their uninterrupted runs.
+
+## 94. A resumed SVS stand without the fire model divides by zero in FMSFALL
+
+**Scope.** Reproduced in IE. It needs SVS output without the fire model and a
+resume in a fresh process after SVS snags exist.
+
+**Location.** FMVINIT sets the snag fall-rate multipliers `FALLX` when INITRE
+calls FMINIT for each stand. PUTSTD and GETSTD transfer the fire state
+through FMPPPUT and FMPPGET only when the fire model is active (`LFM`).
+SVSNAGE calls FMSFALL for its snags in either case. After a fresh resume of
+a stand without `FMIN`, `FALLX` is zero, and
+`fire/base/fmsfall_base_mod.f90:198` evaluates
+`(0.05 - 1) / (-BASE*FALLX(KSP))`. Original F77 PUTSTD and GETSTD use the
+same `LFM` guard; the original build was not run.
+
+**Confirmation.** Use one stand from `tests/FVSie/iet01.tre` with the
+`iet01.key` tree format, `INVYEAR 1990`, `NUMCYCLE 4` and
+`SVS 1 0 0 0 0 0 1`. Stop at point 2 in 2010, then resume in a fresh process.
+On macOS arm64 with GNU Fortran 15.2, the Make builds stop with SIGILL at
+line 198 in corrected `3ecc8af7`, in `9d390e17` and after MOD24. The
+uninterrupted run finishes. The CMake build has no floating-point traps; it
+finishes the resume and reports `IEEE_DIVIDE_BY_ZERO`. With a second stand
+and establishment added, the CMake resume's `.sum` file matched the
+uninterrupted run apart from run times. Adding `FMIN` and `END` to each stand removes the trap. The effect
+on SVS snag output was not measured.
+
+**Status.** Unfixed. Restore or reinitialize the snag fall parameters that
+SVS uses when the fire model is inactive, without changing the payload of
+fire-active restart files. Then compare SVS snag output from the resumed and
+uninterrupted runs.

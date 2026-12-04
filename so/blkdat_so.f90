@@ -3,6 +3,7 @@
 !================================================!
 ! SO $Id$
 subroutine BLKDAT_SO
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO, &
        &NSPSPE_TABLE => NSPSPE_SO, MXFRCDS_TABLE => MXFRCDS_SO
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -27,7 +28,6 @@ subroutine BLKDAT_SO
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   ! Variables
   BKRAT = 0.

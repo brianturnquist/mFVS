@@ -24,6 +24,7 @@ contains
     character(len=10) :: DAT
     character(len=8) :: TIM
 
+    ! Keep the clock-seed counter across calls to GETSED from any stream.
     save I4
     data I4/100/
 

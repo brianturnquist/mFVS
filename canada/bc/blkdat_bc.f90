@@ -3,6 +3,7 @@
 !================================================!
 ! CANADA-BC $Id$
 subroutine BLKDAT_BC
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC, &
        &NSPSPE_TABLE => NSPSPE_BC, MXFRCDS_TABLE => MXFRCDS_BC
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -24,7 +25,6 @@ subroutine BLKDAT_BC
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   !  INITIALIZE THE HEIGHT ARCHIVE FLAG ONCE FOR BC. A DATA STATEMENT IN
   !  GRINIT_BC WOULD INITIALIZE THIS COMMON FLAG IN EVERY SP14 BINARY.

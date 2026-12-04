@@ -3,6 +3,7 @@
 !================================================!
 ! UT $Id$
 subroutine BLKDAT_UT
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_UT, &
        &NSPSPE_TABLE => NSPSPE_UT, MXFRCDS_TABLE => MXFRCDS_UT
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -24,7 +25,6 @@ subroutine BLKDAT_UT
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   ! SPECIES LIST FOR UTAH VARIANT:
 

@@ -3,7 +3,7 @@
 !==========================================!
 ! BASE $Id$
 ! Checked home of RANN and its ENTRY points (MOD08a). The group moves intact:
-! RANSED, RANNGET and RANNPUT stay ENTRY points of RANN and share its RANCOM
+! RANSED, RANNGET and RANNPUT stay ENTRY points of RANN and share its module
 ! state. Internal callers import these names, so the compiler checks their
 ! arguments and, through BACHLO_MOD's UNIFORM_DRAW, every use of RANN as a
 ! procedure argument; base/rann.f90 keeps the legacy external symbols.
@@ -11,6 +11,13 @@ module RANN_MOD
   implicit none
   private
   public :: RANN, RANSED, RANNGET, RANNPUT
+  public :: S0, SS, RSEED
+
+  ! Variant BLKDAT supplies the starting state. RANSED uses SS to restart
+  ! the stream, and the stand serializers read and write S0 as two real words.
+  double precision :: S0,S1
+  real    :: SS,RSEED(2)
+  equivalence (RSEED,S0)
 
 contains
 
@@ -38,9 +45,6 @@ contains
     !     OCT 1982, FROM THE ALGORITHM PUBLISHED IN THE IMSL MANUAL AND
     !     TESTED BY COMPAIRING THE FIRST 10000 DRAWS FORM THIS VERSION AND
     !     AND THE GENERATOR 'GGUBS' IN THE 1981 EDITION OF IMSL.
-
-    ! Common blocks
-    include 'RANCOM.f90'
 
     ! Variables
     real, intent(out) :: SEL

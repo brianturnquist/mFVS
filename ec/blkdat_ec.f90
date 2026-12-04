@@ -3,6 +3,7 @@
 !================================================!
 ! EC $Id$
 subroutine BLKDAT_EC
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC, &
        &NSPSPE_TABLE => NSPSPE_EC, MXFRCDS_TABLE => MXFRCDS_EC
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -24,7 +25,6 @@ subroutine BLKDAT_EC
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   !  SPECIES LIST FOR EAST CASCADES VARIANT.
 

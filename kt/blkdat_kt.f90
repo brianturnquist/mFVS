@@ -3,6 +3,7 @@
 !================================================!
 ! KT $Id$
 subroutine BLKDAT_KT
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_KT, &
        &NSPSPE_TABLE => NSPSPE_KT, MXFRCDS_TABLE => MXFRCDS_KT
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -24,7 +25,6 @@ subroutine BLKDAT_KT
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   KOTHAB = [integer :: 10,65,70,74,79,91,92,93,95,100,110,120,130,140,141,&
        &161,170,171,172,180,181,182,200,210,220,221,230,250,&

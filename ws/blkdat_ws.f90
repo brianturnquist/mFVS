@@ -3,6 +3,7 @@
 !================================================!
 ! WS $Id$
 subroutine BLKDAT_WS
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS, &
        &NSPSPE_TABLE => NSPSPE_WS, MXFRCDS_TABLE => MXFRCDS_WS
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -23,7 +24,6 @@ subroutine BLKDAT_WS
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   !     SPECIES LIST FOR WESTERN SIERRAS VARIANT.
 

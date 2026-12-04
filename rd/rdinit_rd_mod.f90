@@ -14,6 +14,7 @@ module RDINIT_RD_MOD
 contains
 
   subroutine RDINIT_RD
+    use RDRANN_MOD, only: S0, SS
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use METRIC_MOD, only: LMTRIC
     use RDCOM_MOD, only: HOST, IDOBB, IDITYP, IFRRC, IIEND, ILEND, INFLAG, IPCFLG, IPUSH, &
@@ -148,10 +149,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-
-    !.... Common include files.
-
-    include 'RRANN.f90'
 
     !.... Local variable declarations.
 

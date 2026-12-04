@@ -14,6 +14,7 @@ module RDPPGT_RD_MOD
 contains
 
   subroutine RDPPGT_RD (WK3, IPNT, ILIMIT)
+    use RDRANN_MOD, only: SS, SEED0, SEED1
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use PUTGETSUBS_MOD, only: LFREAD, IFREAD, BFREAD
     use METRIC_MOD, only: LMTRIC
@@ -85,10 +86,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
 
-    !.... Common include files.
-
-    include 'RRANN.f90'
-
     !     READ ALL INTEGER VARIABLES WITH IFREAD, LOGICAL VARIABLES
     !     WITH LFREAD, AND REAL VARIABLES WITH BFREAD.
     !     LONG INTEGERS ARE EQIVALENCED TO REAL VARIABLES AND READ
@@ -101,8 +98,6 @@ contains
     logical :: LOGICS(MXL)
     integer :: INTS(MXI),I,J,K,ILIMIT,IPNT
     real    :: REALS(MXR),WK3(*)
-    real    :: SEED0(2),SEED1(2)
-    equivalence (SEED0,S0), (SEED1,S1)
 
     !     Read logical scalars from buffer.
 

@@ -10,6 +10,14 @@ module RDRANN_MOD
   implicit none
   private
   public :: RDRANN
+  public :: S0, SS, SEED0, SEED1
+
+  ! This stream is independent of the base model's RANN. RDINIT sets the
+  ! stand defaults, RDRANI applies the selected seed, and RDPPPT/RDPPGT
+  ! transfer each double as two real words in the legacy restart order.
+  double precision :: S0,S1
+  real    :: SS,SEED0(2),SEED1(2)
+  equivalence (SEED0,S0), (SEED1,S1)
 
 contains
 
@@ -41,7 +49,6 @@ contains
     ! Common blocks
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
-    include 'RRANN.f90'
 
     integer :: J
     integer :: IDANUW

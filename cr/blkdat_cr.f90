@@ -3,6 +3,7 @@
 !================================================!
 ! CR $Id$
 subroutine BLKDAT_CR
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR, &
        &NSPSPE_TABLE => NSPSPE_CR, MXFRCDS_TABLE => MXFRCDS_CR
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -25,7 +26,6 @@ subroutine BLKDAT_CR
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   !  SPECIES ORDER:
   !   1=AF,  2=CB,  3=DF,  4=GF,  5=WF,  6=MH,  7=RC,  8=WL,  9=BC, 10=LM,

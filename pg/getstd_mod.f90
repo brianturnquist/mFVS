@@ -13,6 +13,8 @@ module GETSTD_MOD
 contains
 
   subroutine GETSTD
+    use RANN_MOD, only: RSEED
+    use ESRANN_MOD, only: ESSEED
     use CMDLINE_MOD, only: fvsGetRtnCode
     use DBSPPGET_MOD, only: DBSPPGET
     use MYOPEN_MOD, only: MYOPEN
@@ -107,8 +109,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'RANCOM.f90'
-    include 'ESRNCM.f90'
 
     !     READ ALL INTEGER VARIABLES WITH IFREAD, ALL REAL VARIABLES WITH
     !     BFREAD, AND ALL LOGICAL VARIABLES WITH LFREAD.  ONE EXCEPTION IS
@@ -124,8 +124,6 @@ contains
     integer :: ILIMIT,IPNT,K,I,II,KODE
     !      LOGICAL LBWE,LRR1,LRR2
     logical :: LCVGO,LMORED,LFM,LCLM,LWRD,LCONN
-    real    :: RSEED(2),ESSEED(2)
-    equivalence (RSEED,S0),(ESSEED,ESS0)
 
     ILIMIT = IRECLN
 

@@ -13,6 +13,8 @@ module PUTSTD_MOD
 contains
 
   subroutine PUTSTD
+    use RANN_MOD, only: RSEED
+    use ESRANN_MOD, only: ESSEED
     use DBSPPPUT_MOD, only: DBSPPPUT
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
     use PUTGETSP_MOD, only: BFWRSP,IFWRSP
@@ -109,8 +111,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESRNCM.f90'
-    include 'RANCOM.f90'
 
     !     WRITE ALL INTEGER VARIABLES WITH IFWRIT, LOGICAL VARIABLES
     !     WITH LFWRIT, AND REAL VARIABLES WITH BFWRIT.  ONE EXCEPTION
@@ -125,8 +125,6 @@ contains
     integer :: ILIMIT,IPNT,K,I,II
     !      LOGICAL LBWE,LRR1,LRR2
     logical :: LCVGO,LMORED,LFM,LCLM,LWRD,LZ
-    real    :: RSEED(2),ESSEED(2)
-    equivalence (RSEED,S0),(ESSEED,ESS0)
 
     if (itable(2) .eq.0) then
        itable(2) = 1

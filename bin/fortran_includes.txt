@@ -1,12 +1,8 @@
-canada/newmist/DMRNCM.f90
-common/ESRNCM.f90
 common/HVDNCM.f90
 common/PRGPRM.f90
-common/RANCOM.f90
 fire/base/common/FMOPCM.f90
 fire/base/common/FMPARM.f90
 fire/base/common/FMSNGL.f90
-rd/RRANN.f90
 rd/RDPARM.f90
 volume/NVEL/beqinfo.inc
 volume/NVEL/beqrefinfo.inc

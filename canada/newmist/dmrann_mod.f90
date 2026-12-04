@@ -9,6 +9,14 @@ module DMRANN_MOD
   implicit none
   private
   public :: DMRANN, DMRNSD
+  public :: DMS0, DMSS
+
+  ! DMINITBC starts this separate stream for each stand. DMRNSD keeps
+  ! the most recent starting seed in DMSS for later resets.
+  !     DMS0  Current generator value; DMS1 holds the next one during a draw.
+  !     DMSS  Starting seed.
+  real*8  :: DMS0,DMS1
+  real    :: DMSS
 
 contains
 
@@ -49,15 +57,8 @@ contains
 
     !     [none]
 
-    ! Common block variables and parameters:
-
-    !     DMS0      DMCOM
-    !     DMS1      DMCOM
-    !     DMSS      DMCOM
-
-    ! Common blocks
+    ! Parameters
     include 'PRGPRM.f90'
-    include 'DMRNCM.f90'
 
     ! Argument list (including ENTRY point) variables.
 

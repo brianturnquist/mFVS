@@ -13,6 +13,7 @@ module ESBLKD_STRP_MOD
 contains
 
   subroutine ESBLKD_STRP
+    use ESRANN_MOD, only: ESS0, ESSS
     !  FORMERLY BLOCK DATA ESBLKD (SP07): ITS DATA STATEMENTS ARE NOW
     !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
     use ESHAP_MOD, only: JOREGT
@@ -20,7 +21,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESRNCM.f90'
 
     JOREGT = 17
     ESS0 = 55329D0

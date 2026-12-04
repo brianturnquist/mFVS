@@ -1,6 +1,6 @@
 """Check MOD08a: the random-number ENTRY groups and BACHLO's checked callback.
 
-RANN, ESRANN and SVRANN each keep a seed in COMMON and expose ENTRY points that
+RANN, ESRANN and SVRANN each keep a separate seed and expose ENTRY points that
 reseed, save or restore it; BACHLO draws normal deviates from whichever of the
 three it is passed. MOD08a moved the three groups intact into RANN_MOD,
 ESRANN_MOD and SVRANN_MOD, gave BACHLO_MOD's RANGEN dummy the explicit
@@ -49,9 +49,9 @@ INCLUDES = ("common/RANCOM.f90", "common/ESRNCM.f90")
 # SEQEXT calls the original externals in the frozen build.
 SEQUENCE = """subroutine {name}(TAG)
 {uses}  implicit none
+#ifndef CURRENT
   include 'RANCOM.f90'
   include 'ESRNCM.f90'
-#ifndef CURRENT
   include 'SVRCOM.f90'
 #endif
   character(len=*), intent(in) :: TAG
@@ -62,8 +62,8 @@ SEQUENCE = """subroutine {name}(TAG)
   data SD   /1.0, 2.5, 0.5, 0.0, -1.0/
 
   write (*,'(2A)') '=== sequence ', TAG
-  S0 = 0D0; S1 = 0D0; SS = 55329.
-  ESS0 = 0D0; ESS1 = 0D0; ESSS = 55329.
+  S0 = 0D0; SS = 55329.
+  ESS0 = 0D0; ESSS = 55329.
   SVS0 = 0D0; SVS1 = 0D0; SVSS = 55329.
 
   ! Reseed: an odd seed is kept, an even seed is made odd and returned, and
@@ -156,8 +156,8 @@ end subroutine SHOW
 """
 
 MODULE_USES = """  use BACHLO_MOD, only: BACHLO
-  use ESRANN_MOD, only: ESRANN, ESRNSD
-  use RANN_MOD, only: RANN, RANSED, RANNGET, RANNPUT
+  use ESRANN_MOD, only: ESRANN, ESRNSD, ESS0, ESSS
+  use RANN_MOD, only: RANN, RANSED, RANNGET, RANNPUT, S0, SS
   use SVRANN_MOD, only: SVRANN, SVRSED, SVRANNGET, SVRANNPUT
   use SVS_STATE_MOD, only: SVS0, SVS1, SVSS
 """
@@ -242,8 +242,8 @@ def main() -> int:
                                      dir="/private/tmp" if sys.platform == "darwin" else None) as name:
         work = Path(name)
         includes = work / "include"
-        stage(includes, root, None, (*INCLUDES, "common/PRGPRM.f90"))
-        # The frozen SVRANN exposes its seeds through the original COMMON.
+        stage(includes, root, None, ("common/PRGPRM.f90",))
+        # The frozen generators expose their seeds through the original COMMON.
         frozen_includes = work / "frozen-include"
         stage(frozen_includes, root, frozen, (*INCLUDES, "common/SVRCOM.f90"))
         old_dir, new_dir = work / "frozen", work / "current"

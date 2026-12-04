@@ -15,7 +15,7 @@ contains
 
   subroutine DMINIT
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
-    use DMRANN_MOD, only: DMRNSD
+    use DMRANN_MOD, only: DMRNSD, DMS0, DMSS
     use DMCOM_MOD, only: CRTHRD, ACTIVE, DEAD_BC, MESH, MXTHRX, SQM2AC, PIE, MAXBC, NTDN, DCDN, &
          &NEWMOD, ZPDN, DMDMR, DMRATE, DMOPQM, DMOPAQ, DMLTRX, DMLTNP, DMKTUN, DMETUN, DMSTUN, &
          &DMITUN, DMFLWR, DMCAP, DMDETH, DMCLMP, DMALPH, DMBETA, DMRDFF, SF, DMINF, DMINF_BC, &
@@ -85,17 +85,13 @@ contains
     !     DMFLWR  DMCOM
     !     DMCAP   DMCOM
     !     DMDETH  DMCOM
-    !     DMS0    DMCOM
-    !     DMSS    DMCOM
+    !     DMS0    DMRANN_MOD
+    !     DMSS    DMRANN_MOD
 
     !.... Parameter include files.
 
     ! Common blocks
     include 'PRGPRM.f90'
-
-    !.... Common include files.
-
-    include 'DMRNCM.f90'
 
     !.... Local variable declarations.
 

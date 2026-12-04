@@ -115,7 +115,6 @@
 ../base/eshap_mod.f90
 ../base/eshap2_mod.f90
 ../base/eshoot_mod.f90
-../common/ESRNCM.f90
 ../base/estcor_mod.f90
 ../base/estree_mod.f90
 ../base/eswsbw_mod.f90
@@ -134,7 +133,6 @@
 ../base/outcom_mod.f90
 ../base/pden_mod.f90
 ../base/plot_mod.f90
-../common/RANCOM.f90
 ../base/sncom_mod.f90
 ../base/sstgmc_mod.f90
 ../base/stdstk_mod.f90
@@ -937,7 +935,6 @@
 ../fire/cfim/stdafx.cpp
 ../fire/cfim/stdafx.h
 ../fire/cfim/vegas.cpp
-../rd/RRANN.f90
 ../rd/rdadd_mod.f90
 ../rd/rdarry_mod.f90
 ../rd/rdcom_mod.f90
@@ -1017,7 +1014,6 @@
 ../rd/rdtrip_rd_mod.f90
 ../rd/rdtrp_rd_mod.f90
 ../rd/rdzero_mod.f90
-../canada/newmist/DMRNCM.f90
 ../canada/newmist/dmcom_mod.f90
 ../mistoe/misint_bc_mod.f90
 ../metric/newmist/misin_bc_mod.f90

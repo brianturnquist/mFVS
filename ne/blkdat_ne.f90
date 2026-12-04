@@ -3,6 +3,7 @@
 !================================================!
 ! NE $Id$
 subroutine BLKDAT_NE
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NE, &
        &NSPSPE_TABLE => NSPSPE_NE, MXFRCDS_TABLE => MXFRCDS_NE
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -26,7 +27,6 @@ subroutine BLKDAT_NE
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   !  SPECIES SPECIFIC BARK RATIOS
 

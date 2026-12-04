@@ -3,6 +3,7 @@
 !================================================!
 ! CS $Id$
 subroutine BLKDAT_CS
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CS, &
        &NSPSPE_TABLE => NSPSPE_CS, MXFRCDS_TABLE => MXFRCDS_CS
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -26,7 +27,6 @@ subroutine BLKDAT_CS
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   BKRAT(1:MAXSP_TABLE) = [real :: spread(.95,1,2),spread(.93,1,3),spread(.91,1,4),spread(.95,1,4),spread(.93,1,11),&
        &spread(.95,1,3),.91,spread(.95,1,4),spread(.93,1,8),&

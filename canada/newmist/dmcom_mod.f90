@@ -2,7 +2,7 @@
 !   canada/newmist : dmcom_mod
 !========================!
 ! NISI dwarf mistletoe model state and biocontrol settings.
-! The model random-number state stays in COMMON /DMRNCM/ (DMRNCM.f90) for MOD24.
+! DMRANN_MOD owns the separate mistletoe random-number stream.
 module DMCOM_MOD
   implicit none
   private
@@ -384,12 +384,6 @@ module DMCOM_MOD
   !                          breakpoints, and the infection levels
   !                          of each life history stage in each
   !                          crown third of the canopy.
-
-  !  >> RANDOM NUMBERS <<
-
-  !     DOUBLE  DMS0        Random number modulus 0
-  !     DOUBLE  DMS1        Random number modulus 1
-  !     REAL    DMSS        Starting seed.
 
   logical :: LDETAIL
   logical :: NTDn

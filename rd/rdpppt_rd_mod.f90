@@ -14,6 +14,7 @@ module RDPPPT_RD_MOD
 contains
 
   subroutine RDPPPT_RD (WK3, IPNT, ILIMIT)
+    use RDRANN_MOD, only: SS, SEED0, SEED1
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
     use PUTGETSUBS_MOD, only: LFWRIT, IFWRIT, BFWRIT
     use METRIC_MOD, only: LMTRIC
@@ -85,10 +86,6 @@ contains
     include 'PRGPRM.f90'
     include 'RDPARM.f90'
 
-    !.... Common include files.
-
-    include 'RRANN.f90'
-
     !     WRITE ALL INTEGER VARIABLES WITH IFWRIT, LOGICAL VARIABLES
     !     WITH LFWRIT, AND REAL VARIABLES WITH BFWRIT.
     !     LONG INTEGERS ARE EQIVALENCED TO REAL VARIABLES AND WRITTEN
@@ -101,8 +98,6 @@ contains
     logical :: LOGICS(MXL)
     integer :: INTS(MXI),I,J,K,ILIMIT,IPNT
     real    :: REALS(MXR),WK3(*)
-    real    :: SEED0(2),SEED1(2)
-    equivalence (SEED0,S0), (SEED1,S1)
 
     !.... Store logical scalars in LOGICS array.
 

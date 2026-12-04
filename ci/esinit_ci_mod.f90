@@ -29,7 +29,6 @@ contains
 
     ! Common blocks
     include 'PRGPRM.f90'
-    include 'ESRNCM.f90'
 
     ! Variables
     logical :: LTEMP,LKECHO

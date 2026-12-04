@@ -3,7 +3,7 @@
 !===================!
 ! ESTB $Id$
 ! Checked home of ESRANN and its ENTRY point ESRNSD (MOD08a). The group moves
-! intact; both share the ESRNCM state. Internal callers import these names, so
+! intact; both share the module state. Internal callers import these names, so
 ! the compiler checks their arguments and, through BACHLO_MOD's UNIFORM_DRAW,
 ! every use of ESRANN as a procedure argument; estb/esrann.f90 keeps the
 ! legacy external symbols.
@@ -11,6 +11,13 @@ module ESRANN_MOD
   implicit none
   private
   public :: ESRANN, ESRNSD
+  public :: ESS0, ESSS, ESSEED
+
+  ! ESBLKD supplies the default seed. ESRNSD changes ESS0 when reseeding,
+  ! so a later stand reset still uses ESSS. ESSEED is the restart word view.
+  double precision :: ESS0,ESS1
+  real    :: ESSS,ESSEED(2)
+  equivalence (ESSEED,ESS0)
 
 contains
 
@@ -38,9 +45,6 @@ contains
     !     OCT 1982, FROM THE ALGORITHM PUBLISHED IN THE IMSL MANUAL AND
     !     TESTED BY COMPAIRING THE FIRST 10000 DRAWS FORM THIS VERSION AND
     !     AND THE GENERATOR 'GGUBS' IN THE 1981 EDITION OF IMSL.
-
-    ! Common blocks
-    include 'ESRNCM.f90'
 
     ! Variables
     real, intent(out) :: SEL

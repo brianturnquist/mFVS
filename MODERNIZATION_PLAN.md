@@ -3314,7 +3314,7 @@ prerequisite batch without introducing a module dependency cycle.
   restart serializers after an OPCOM_MOD interface edit and after its
   restoration. The next Make build did no work.
 
-- [ ] **MOD24 — Migrate RNG and persistent helper state.**
+- [x] **MOD24 — Migrate RNG and persistent helper state.**
   Depends on MOD08, MOD17–MOD18 and the relevant model batches. Cover model
   and extension RNGs plus SAVE/DATA locals identified in MOD04. Leave locals
   local where appropriate; module scope must not silently extend their
@@ -3322,6 +3322,47 @@ prerequisite batch without introducing a module dependency cycle.
   Acceptance: fixed-seed runs, reseeding, successive stands and stop/resume
   reproduce the corrected reference exactly; no reset or stream is shared
   differently. An undefined-state repair requires a separate bug-fix task.
+
+  Result, 4 December 2026. RANCOM, ESRNCM, DMRNCM and RRANN became
+  variables of the modules that already held their generators: RANN_MOD,
+  ESRANN_MOD, DMRANN_MOD and RDRANN_MOD. Each stream keeps separate state.
+  The two-real restart views `RSEED`, `ESSEED`, `SEED0` and `SEED1` are
+  EQUIVALENCE overlays in those modules, so PUTSTD, GETSTD, RDPPPT and
+  RDPPGT transfer the same words in the same order. The initialization and
+  reseed sites are unchanged. No procedure-local SAVE or DATA object moved:
+  the live index lists the same 870 procedure scopes before and after. The
+  [MOD24 inventory](MODULE_INVENTORY.md#mod24-random-number-streams-and-saved-helpers)
+  records the owners.
+
+  Make, CMake and the five-dimension poisoned Make build matched SP17 and
+  immediate `9d390e17` across all 24 variants on macOS arm64 with GNU
+  Fortran 15.2. The poisoned build covers the same arrays as `9d390e17`. A
+  library probe made 80,000 interleaved draws from the base, establishment,
+  NISI and root-disease streams, with reseeds and resets, and matched both
+  references in every draw and seed. Focused decks ran two IE stands with
+  RANNSEED, ESRANSD and RSEED reseeds, establishment, root disease and SVS,
+  and a BC NISI deck with DMSED. Their continuous runs matched both
+  references. Resumes at 2000, 2010 and 2024 matched in both directions
+  between each new build and each reference, and the restart files were
+  identical apart from run identifiers.
+
+  All 68 documented API symbols, first-call data for all 24 variants, the
+  IE, BC and ON API checks, the normalized R API transcript and both
+  memory-table clients passed. The inventory, screen, RNG callback, database
+  transaction, poison and build-support fixtures passed. After an interface
+  edit to RANN_MOD, an incremental Make build recompiled the module and
+  exactly its 87 direct importers and relinked. Restoring the edit did the
+  same, and the next Make build did no work.
+
+  The restart checks found two defects that are present in corrected
+  `3ecc8af7`. The original F77 restart routines have the same omissions. A
+  BC restart loses all NISI model state, not only its stream, and this
+  accounts for BC's part of bug 70.
+  [Bug 93](FOUND_BUGS.md#93-a-bc-restart-loses-the-nisi-dwarf-mistletoe-model-state)
+  A fresh resume of an SVS stand without the fire model divides by zero in
+  FMSFALL.
+  [Bug 94](FOUND_BUGS.md#94-a-resumed-svs-stand-without-the-fire-model-divides-by-zero-in-fmsfall)
+  Both remain for separate repair tasks.
 
 - [ ] **MOD25 — Reconcile initialization.**
   Depends on MOD19–MOD24 and SP07. SP07 has already replaced the per-variant

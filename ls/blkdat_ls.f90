@@ -3,6 +3,7 @@
 !================================================!
 ! LS $Id$
 subroutine BLKDAT_LS
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_LS, &
        &NSPSPE_TABLE => NSPSPE_LS, MXFRCDS_TABLE => MXFRCDS_LS
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -26,7 +27,6 @@ subroutine BLKDAT_LS
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   !  SPECIES SPECIFIC BARK RATIOS.  FROM RAILE, G.K. 1982. ESTIMATING
   !  STUMP VOLUME. RES. PAP. NC-224, 4 P.

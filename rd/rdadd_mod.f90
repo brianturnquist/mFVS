@@ -2,7 +2,7 @@
 !   rd : rdadd_mod
 !====================!
 ! Root disease spore, stump and bark beetle state.
-! The model random-number state stays in COMMON /RRANN/ (RRANN.f90) for MOD24.
+! RDRANN_MOD owns the separate root-disease random-number stream.
 module RDADD_MOD
   implicit none
   private

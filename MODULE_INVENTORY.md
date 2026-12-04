@@ -164,7 +164,7 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD20 cover (migrated) | CVCOM |
 | MOD20 economics (migrated) | ECON, ECON1, ECONSAVE |
 | MOD20 other extensions (migrated) | EMCOM, FFCOM, TWIGCOM |
-| MOD24 separate RNG streams | RANCOM, ESRNCM, DMRNCM, RRANN |
+| MOD24 separate RNG streams (migrated) | RANCOM, ESRNCM, DMRNCM, RRANN |
 | ORGANON library boundary | INFO, SITEFPRM |
 
 METRIC holds only `LMTRIC`, the root-disease model's metric flag. SP04
@@ -181,10 +181,10 @@ runtime VARACD is not a substitute before GRINIT. Parameter statements and
 derived-type definitions are retained in the include index. DATA alone does
 not make a table immutable.
 
-There are 873 scopes with saved, DATA-initialized or module-owned objects and
-38 scopes with EQUIVALENCE. Persistent local objects retain their procedure
-owner and existing process lifetime; they are not automatically promoted to
-module variables. Host-associated state remains attached to its host. The
+The MOD04 snapshot counted 873 scopes with saved, DATA-initialized or
+module-owned objects and 38 scopes with EQUIVALENCE. Persistent local
+objects retain their procedure owner and existing process lifetime.
+Host-associated state remains attached to its host. The
 three mutable NVEL module owners are DEBUG_MOD, R8VLIST and VOLINPUT_MOD;
 their imported users/read/write sites are indexed separately. CHARMOD,
 CLKCOEF_MOD and MRULES_MOD supply types, rather than mutable instances.
@@ -304,7 +304,7 @@ Resume with the same selected variant as the writer.
 | `OUTCOM_MOD` (`OUTCOM.f90` before MOD19), IOSUM through ROSUM | IOSUM is `INTEGER*4(22,MAXCY1)`. Its real view is `ROSUM(20,MAXCY1)`. Each pair of GETSTD/PUTSTD transfers moves 20 words at `ROSUM(1,I)` for `I=1..ICYC+1`. This is the first `20*(ICYC+1)` consecutive words of IOSUM. Word 21 is IOSUM(21,1), and word 23 is IOSUM(1,2). Keep that prefix and leave the unsaved tail untouched on read. MOD19 moved the view unchanged into OUTCOM_MOD, beside IOSUM. |
 | `ARRAYS_MOD` (MOD22), IDTREE through RDTREE | IDTREE is the integer tree ID array. Both serializers transfer its first `ITRN` elements as integers and later repeat those bits through the real alias. Preserve both transfers and their order. |
 | `ARRAYS_MOD` (MOD22), WK6 through INTS, LOGICS and REALS | The 120, 40 and 137 elements reuse the start of the same tree-capacity workspace, in successive phases. WK3 is the separate stream buffer. Keep the current workspace owners and audit the last access to each view before changing its use. |
-| RNG and primitive packing | RSEED, ESSEED and SVSED0/1 hold two real words for each double-precision seed from RANCOM, ESRNCM and SVRCOM. MOD19 moved SVRCOM and its SVSED views into SVS_STATE_MOD. SVSS is in real scalar slot 108. RDPPPT/RDPPGT separately pack both double-precision seeds from `RRANN`, which MOD20 split from `rd/RDADD.f90` into `rd/RRANN.f90`. Preserve each stream, order and count. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
+| RNG and primitive packing | `RANN_MOD`, `ESRANN_MOD` and `SVS_STATE_MOD` expose RSEED, ESSEED and SVSED0/1 as two-real-word views of their double-precision seeds. SVSS stays in real scalar slot 108. RDPPPT and RDPPGT pack both double-precision seeds from `RDRANN_MOD`, using SEED0 and SEED1. IF and LF primitives use same-width real/integer or real/logical overlays for individual words. |
 | Active slices | Keep the existing counts for `ITRN`, `IPTINV`, `ICYC+1` and the `CFG_*` limits where used. PUTGETSP moves the active species rows of each storage-sized column. PUTGETTR moves the legacy word stream using the active tree count as the column span and the storage tree count as the in-memory stride. |
 
 The numeric extension sequence is VARPUT/VARGET, cover, mistletoe,
@@ -317,7 +317,7 @@ order before the final character. Audit both members of each pair.
 |---|---|
 | VARPUT/VARGET and VARCHPUT/VARCHGET | Keep their runtime variant dispatch. Preserve the BC character branch and the order of BC plot/coefficient fields. |
 | CVPUT/CVGET and MSPPPT/MSPPGT | Cover's logical slot 6 gates the cover pair. Both sides call MISACT before the mistletoe numeric data. Preserve the selected mistletoe character implementation as well. |
-| RDPPPT/RDPPGT and FMPPPUT/FMPPGET | Root disease uses logical slot 39 and includes the RRANN words. Fire uses slot 36. GETSTD calls FMSATV with the restored fire flag before reading the fire data. Preserve the fire tree/species extents and snag/SVS object counts. |
+| RDPPPT/RDPPGT and FMPPPUT/FMPPGET | Root disease uses logical slot 39 and includes the `RDRANN_MOD` seed words. Fire uses slot 36. GETSTD calls FMSATV with the restored fire flag before reading the fire data. Preserve the fire tree/species extents and snag/SVS object counts. |
 | ECNPUT/ECNGET | Preserve the active-species harvest counts and the `ITRN*MAX_LOGS` word prefix of each of the four log arrays. Bug 72 changes that layout if repaired. |
 | DBSPPPUT/DBSPPGET and DBSCHPUT/DBSCHGET | Keep the report flags, string lengths and filenames in order. DBSPPGET closes existing connections and restores the reopen signals. DBSCHGET uses the restored strings to reopen resources. Preserve the connection and statement owners. |
 | CLPUT/CLGET | GETSTD restores logical slot 38 through CLSETACTV before the climate pair. The active implementation uses the climate-active guard and the recorded year and species counts. Preserve which variants bind the stubs. |
@@ -491,8 +491,9 @@ imports MAX_KEYWORDS from ECNCOM_MOD.
 Some storage needed specific handling:
 
 - DMCOM and RDADD also held MOD24's random-number blocks. DMRNCM and RRANN
-  stay in COMMON, in the new includes `canada/newmist/DMRNCM.f90` and
-  `rd/RRANN.f90`. The seven scopes that use those seeds include them.
+  stayed in COMMON, in the new includes `canada/newmist/DMRNCM.f90` and
+  `rd/RRANN.f90`, used by seven scopes. MOD24 moved them into DMRANN_MOD and
+  RDRANN_MOD and deleted both includes.
 - DMCOM's SEQUENCE type BIOCONTROL_DESCRIPTION is now defined once in
   DMCOM_MOD and exported by name; its components are not exported. DMBLKD's
   thirteen Shd1 statements and ShdPtr became module DATA, leaving KEYWDS and
@@ -602,6 +603,34 @@ order, extents and types. The legacy PLTCHR layout keeps `DBCN` immediately
 before `ECOREG` while the FIAVBC validator still has an out-of-bounds write
 for digit-free input. All users reach it through `PLOT_MOD`.
 [FIAVBC bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)
+
+#### MOD24 random-number streams and saved helpers
+
+| Stream and owner | Initialization, reset and restart |
+|---|---|
+| Base, `RANN_MOD` (formerly RANCOM) | The 24 BLKDAT routines still set `S0` and `SS`. RANSED retains the last supplied starting seed in `SS`. RANNGET and RANNPUT access `S0`. PUTSTD and GETSTD transfer `S0` through `RSEED(2)` at the same point in the stream. |
+| Establishment, `ESRANN_MOD` (formerly ESRNCM) | ESBLKD_ESTB and ESBLKD_STRP set `ESS0` and `ESSS`. The stand initializers reset from `ESSS` through ESRNSD. An explicit reseed changes `ESS0` and leaves the default `ESSS` available for the next reset. `ESSEED(2)` is the restart view of `ESS0`. |
+| BC NISI, `DMRANN_MOD` (formerly DMRNCM) | DMINITBC supplies `DMS0` and `DMSS`. The DMSED keyword reseeds this stream through DMRNSD. No restart routine saves this stream or the rest of the NISI state; the mistletoe pair carries only the older `JRAN` field. [Bug 93](FOUND_BUGS.md#93-a-bc-restart-loses-the-nisi-dwarf-mistletoe-model-state) |
+| Root disease, `RDRANN_MOD` (formerly RRANN) | RDINIT supplies the stand defaults and RDRANI applies the selected seed. RDPPPT and RDPPGT keep `SS` in real scalar slot 5 and transfer `SEED0(2)` and `SEED1(2)` in their legacy order. |
+| Visualization, `SVS_STATE_MOD` (migrated in MOD19) | SVRANN and its ENTRY points continue to use `SVS0`, `SVS1` and `SVSS`, with the existing word views in the stand restart files. |
+
+The stand and root-disease word views remain EQUIVALENCE overlays in their
+owners. The serializers use those views directly, so a read updates the
+generator's double-precision state without a separate copy or conversion.
+BACHLO keeps the same callback interface and advances whichever stream it
+receives. Fire and other callers sharing the base stream still call RANN.
+
+MOD24 moved no procedure-local state. Before and after MOD24, the live index
+lists the same 870 procedure scopes with SAVE or DATA-initialized locals,
+with the same members. The only new module owners are the four streams
+above. The COMMON blocks left in the index are FMOPCM, HVDNCM, INFO,
+SITEFPRM and the PLTCHR layout kept in PLOT_MOD. GETSED keeps its
+clock-seed counter `I4` under local SAVE/DATA with the original value 100.
+RDRANP's cached `OLDPRP`
+and `CDF` keep their RDCOM_MOD owner from MOD20. The database UUID
+generator's saved initialization flag stays local to UUIDGEN. CFIM's
+file-scope `idum` and the C library generator it seeds stay inside the CFIM
+boundary.
 
 ## Variant configuration and name collisions (SP01, SP02)
 

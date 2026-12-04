@@ -3,6 +3,7 @@
 !================================================!
 ! OP $Id$
 subroutine BLKDAT_OP
+  use RANN_MOD, only: S0, SS
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_OP, &
        &NSPSPE_TABLE => NSPSPE_OP, MXFRCDS_TABLE => MXFRCDS_OP
   use SCREEN_MOD, only: JOSCRN, LSCRN
@@ -24,7 +25,6 @@ subroutine BLKDAT_OP
 
   ! Common blocks
   include 'PRGPRM.f90'
-  include 'RANCOM.f90'
 
   ! TYPE DECLARATIONS AND COMMON STATEMENT FOR CONTROL VARIABLES.
 
