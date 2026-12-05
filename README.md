@@ -123,6 +123,9 @@ WC height-diameter equations also need a donor forest code, given as
 default variant. Donor selection is for research comparisons and rejects
 `--stoppoint` and `--restart`. [Component donors](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
+[COMPONENTS.md](COMPONENTS.md) lists the equations each variant uses, the
+donors each base accepts and when a donor is a defensible research choice.
+
 ### Migrating existing clients
 
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with

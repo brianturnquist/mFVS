@@ -132,6 +132,10 @@ forwards the checked call to the implementation that the selected variant
 bound when it was selected; `base/variant_defaults_mod.f90` lists the
 bindings. Callers import the dispatcher. Change an implementation in its
 module, and do not add another external routine with the same name.
+After changing a binding, a donor list or a variant guard in the shared
+`DGF` or `MORTS` code, run `python3 -B tests/parity/component_tables.py
+--write` to regenerate the tables in [COMPONENTS.md](COMPONENTS.md). The
+script without `--write` fails while the tables are out of date.
 
 ## Commits and pull requests
 

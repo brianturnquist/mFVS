@@ -1,7 +1,7 @@
 """Check SP23 component donors against their native equations and tables.
 
-Height-diameter, crown-width, fire and snag donors are compared, for every
-qualified donor and a range of bases, with the same donor's dispatcher or
+Bark-ratio, height-diameter, crown-width, fire and snag donors are compared,
+for every qualified donor and every eligible base, with the same donor's dispatcher or
 initializer in a natively selected library. The script also checks run
 setup errors, library setup and reset, the startup report and projections.
 """
@@ -95,6 +95,12 @@ def set_location(lib, location) -> None:
     scalar(lib, "__plot_mod_MOD_ifor", C.c_int).value = 1
 
 
+def bratio_values(lib, species: int) -> list[float]:
+    call = lib.__bratio_mod_MOD_bratio
+    call.restype = C.c_float
+    return [call(C.byref(C.c_int(species)), C.byref(C.c_float(d)), C.byref(C.c_float(h))) for d, h in HD_POINTS]
+
+
 def cwcalc_values(lib, species: int) -> list[float]:
     out = []
     for location in LOCATIONS:
@@ -167,6 +173,7 @@ def probe(library: str, variant: str, kind: str, argument: str) -> None:
                 else "height-diameter" in components):
             result["htdbh"] = {f: {s: htdbh_values(lib, s, f) for s in used} for f in forests}
         result["cwcalc"] = {s: cwcalc_values(lib, s) for s in used}
+        result["bratio"] = {s: bratio_values(lib, s) for s in used}
         result["tables"] = table_rows(lib, count)
     print(RESULT + json.dumps(result), flush=True)
 
@@ -276,6 +283,8 @@ def check(build: Path, reference: Path) -> None:
         for base in VARIANTS:
             for donor in cw_donors:
                 cases.append((base, {"crown-width": donor}, 0))
+            for donor in fortran_list("BARK_RATIO_DONORS"):
+                cases.append((base, {"bark-ratio": donor}, 0))
         western = [v for v in VARIANTS if v not in eastern]
         for n, base in enumerate(western):
             for k, donor in enumerate(table_donors):
@@ -315,6 +324,10 @@ def check(build: Path, reference: Path) -> None:
                         expected = native[donor]["htdbh"][str(forest if location else 1)][str(j)]
                         assert same(result["htdbh"]["1"][str(i + 1)], expected), (base, donor, i + 1, j)
                         compared += len(expected)
+                    if component == "bark-ratio" and j:
+                        expected = native[donor]["bratio"][str(j)]
+                        assert same(result["bratio"][str(i + 1)], expected), (base, donor, i + 1, j)
+                        compared += len(expected)
                     if component == "crown-width" and j:
                         expected = native[donor]["cwcalc"][str(j)]
                         assert same(result["cwcalc"][str(i + 1)], expected), (base, donor, i + 1, j)
@@ -331,6 +344,8 @@ def check(build: Path, reference: Path) -> None:
             if "crown-width" not in entries:
                 used = [k for k in result["cwcalc"]]
                 assert all(same(result["cwcalc"][k], native[base]["cwcalc"][k]) for k in used), base
+            if "bark-ratio" not in entries:
+                assert all(same(result["bratio"][k], native[base]["bratio"][k]) for k in result["bratio"]), base
 
         # Library setup: install, retain after a failed setup, then reset.
         text, maps = checker.configure("SO", {"height-diameter": "BM"}, 616)

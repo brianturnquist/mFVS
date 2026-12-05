@@ -3826,13 +3826,39 @@ and height growth, as documented research use.
   The SP20–SP22 checks, SP15 bindings and first-call images, API boundary
   and memory-table clients, and module inventory passed.
 
-- [ ] **SP24 — User documentation.**
+- [x] **SP24 — User documentation.**
   SP15 already generates, from the configuration table, the
   implementation each default binds for every dispatched family. Extend
   that report into per-variant user tables showing which equations each
   variant uses and, with overrides, which variant they come from. Add guidance on when an override is scientifically
   defensible. Acceptance: the tables match the code. Changing any default is a
   separate, documented model change.
+
+  [COMPONENTS.md](COMPONENTS.md) is the user page. Its tables show, for each
+  of the 24 defaults, the routine behind every named component. Mortality
+  shows the `MORTS` kernel and diameter growth the `DGF` equation family,
+  read from the variant guards in the shared code. Further tables list the
+  qualified donors and location inputs for each component, the donors each
+  base accepts, and the source file of every implementation. An appendix
+  lists every dispatched routine. The page explains how to select donors,
+  when a donor is a defensible research choice, and why changing a default
+  is a separate model change.
+
+  `tests/parity/component_tables.py` generates the tables between markers
+  from the SP15 variant table, the `DGF` and `MORTS` guards and the donor
+  lists in `base/component_config_mod.f90`. Each implementation must have
+  exactly one defining source file. Without `--write`, the script fails if
+  any committed table differs from the code. Contributing.md asks for a
+  regeneration after binding, guard or donor-list changes. The SP23 direct
+  check now also covers bark ratio, so it runs every base and donor pair
+  in the base table.
+
+  Result, 4 December 2026. The tables cover 24 defaults, 10 components and
+  228 dispatched routines. The check passed, and it failed as intended
+  after a planted edit to a table and, separately, to a donor list. The
+  extended direct check passed 835 configurations with 288,811 mapped values
+  or rows. Model sources are unchanged from `09b3ad91`, so the build and the
+  regression suite were not rerun.
 
 ## Conditional follow-on C: merge near-identical variant implementations
 
