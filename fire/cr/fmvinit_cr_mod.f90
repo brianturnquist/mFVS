@@ -4,20 +4,21 @@
 ! FIRE-CR $Id$
 ! CR implementation of FMVINIT (SP11 + MOD14), renamed FMVINIT_CR. The CR
 ! BINDIMPL routine binds it to the dispatcher in dispatch/fmvinit_mod.f90 when
-! the program is loaded; callers use the dispatcher. The bodies are unchanged.
+! the program is loaded; callers use the dispatcher. The bodies are unchanged except
+! that SP23 moved the species loop into FMVINIT_CR_SPECIES.
 module FMVINIT_CR_MOD
   implicit none
   private
-  public :: FMVINIT_CR
+  public :: FMVINIT_CR, FMVINIT_CR_SPECIES
 
 contains
 
   subroutine FMVINIT_CR
+    use FMSPECIES_MOD, only: FIRE_SPECIES_ROW, LOAD_FIRE_SPECIES_ROW, STORE_FIRE_SPECIES_ROW
     use VARCFG_MOD, only: CFG_MAXSP
-    use FMCOM_MOD, only: ALLDWN, DECAYX, DKR, DKRCLS, FALLX, HTR1, HTR2, HTX, HTXSFT, LEAFLF, &
-         &LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, PSOFT, &
-         &SNPRCL, TFALL, TODUFF, V2T
-    use FMFCOM_MOD, only: CANCLS, CORFAC, IDRYB, IDRYE, LSW, LOWDBH, POTEMP, PREWND, SLCRIT
+    use FMCOM_MOD, only: DKR, HTR1, HTR2, HTXSFT, LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, &
+         &PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, SNPRCL, TODUFF
+    use FMFCOM_MOD, only: CANCLS, CORFAC, IDRYB, IDRYE, LOWDBH, POTEMP, PREWND, SLCRIT
     implicit none
 
     !  Purpose:
@@ -35,6 +36,7 @@ contains
 
     ! Variables
     integer :: I,J
+    type(FIRE_SPECIES_ROW) :: ROW
 
     LVWEST = .true. ! WESTERN VARIANT
 
@@ -142,7 +144,9 @@ contains
     HTR1 = 0.0228
     HTR2 = 0.01
     do I = 1,CFG_MAXSP
-       PSOFT(I) = 0.0
+       ROW = LOAD_FIRE_SPECIES_ROW(I)
+       call FMVINIT_CR_SPECIES(I,ROW)
+       call STORE_FIRE_SPECIES_ROW(I,ROW)
     end do
 
     !     ** SPECIES-LEVEL VARIABLE ASSIGNMENT **
@@ -183,276 +187,6 @@ contains
     !     CAN USE THE FUELDCAY KEYWORD TO REASSIGN RATES WITHIN THE 4
     !     CLASSES, AND THE FUELPOOL KEYWORD TO REASSIGN CLASS
 
-    do I = 1,CFG_MAXSP
-
-       select case (I)
-
-          !         subalpine fir & corkbark fir
-       case (1,2)
-          V2T(I) = 19.3
-          LEAFLF(I) = 7.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 40.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 2.5
-          do J = 1,4
-             HTX(I,J) = 1.494
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         Douglas-fir
-       case (3)
-          V2T(I) = 26.8 ! DF-south in Wood Handbook
-          LEAFLF(I) = 5.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 100.0
-          DECAYX(I) = 1.1
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.9
-          end do
-          DKRCLS(I) = 3
-          LSW(I) = .true.
-
-          !         grand fir, white fir
-       case (4,5)
-          select case (I)
-          case (4)
-             V2T(I) = 21.8
-          case (5)
-             V2T(I) = 23.1
-          end select
-          LEAFLF(I) = 7.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 40.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 2.5
-          do J = 1,4
-             HTX(I,J) = 1.494
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         mountain hemlock
-       case (6)
-          V2T(I) = 26.2
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         western redcedar (from NI, which uses DF for some RC attributes)
-       case (7)
-          V2T(I) = 19.3
-          LEAFLF(I) = 5.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 90.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.1
-          do J = 1,4
-             HTX(I,J) = 0.9
-          end do
-          DKRCLS(I) = 2
-          LSW(I) = .true.
-
-          !         western larch (from NI, which uses similarity to PP for some WL attributes)
-       case (8)
-          V2T(I) = 29.9
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 1.1
-          FALLX(I) = 0.9
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 3
-          LSW(I) = .true.
-
-          !         bristlecone pine (based on LP)
-       case (9)
-          V2T(I) = 23.7
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 999.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 0.001
-          do J = 1,4
-             HTX(I,J) = 0.0462
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         whitebark & limber pine
-       case (10,14)
-          V2T(I) = 22.5 ! use white pine
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         lodgepole pine & 'other' softwoods
-       case (11,37)
-          V2T(I) = 23.7
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0462
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         pinyon pine, singleleaf pinyon, border pinyon, Arizona pinyon
-       case (12,33:35)
-          V2T(I) = 31.8
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         ponderosa pine, chihuahua pine
-       case (13,36)
-          V2T(I) = 23.7
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         southwestern white pine
-       case (15)
-          V2T(I) = 22.5
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         Utah juniper, alligator juniper, Rocky Mtn juniper, oneseed juniper
-          !         Eastern redcedar
-       case (16,29:32)
-          V2T(I) = 34.9
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 2
-          LSW(I) = .true.
-
-          !         Blue, Engelmann & white spruce
-       case (17:19)
-          select case (I)
-          case (19)
-             V2T(I) = 23.1
-          case (17,18)
-             V2T(I) = 20.6
-          end select
-          LEAFLF(I) = 6.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 100.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,4
-             HTX(I,J) = 0.0462
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         quaking aspen, paper birch
-          !         narrowleaf cottonwood, plains cottonwood
-          !         other hardwoods
-       case (20:22,28,38)
-          select case (I)
-          case (20,28,38)
-             V2T(I) = 21.8
-          case (21,22)
-             V2T(I) = 19.3
-          end select
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 5.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 4.0
-          do J = 1,4
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         Gambel oak, Arizona white oak, emory oak, bur oak, silverleaf oak
-       case (23:27)
-          V2T(I) = 39.6
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 40.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 2.5
-          do J = 1,4
-             HTX(I,J) = 1.494
-          end do
-          DKRCLS(I) = 2
-          LSW(I) = .false.
-
-       end select
-
-       !       TIME-TO-FALL FOR OTHER CROWN CATEGORIES
-
-       TFALL(I,1) = 10.0
-       TFALL(I,2) = 15.0
-       TFALL(I,4) = TFALL(I,3)
-       TFALL(I,5) = TFALL(I,3)
-
-       !       DEAD LEAF FALL CANNOT BE > LIVE
-
-       TFALL(I,0) = MIN(2.0, LEAFLF(I))
-
-       !       TFALL(I,3) CANNOT BE < TFALL(I,2)
-
-       if (TFALL(I,2) .gt. TFALL(I,3)) then
-          TFALL(I,2) = TFALL(I,3)
-       end if
-
-       !       CONVERT LB/FT**3 TO TONS/FT**3
-
-       V2T(I) = V2T(I) / 2000.0
-
-    end do
 
     !     PARAMETERS FOR POST-BURN SNAG FALL RATES:
 
@@ -477,5 +211,285 @@ contains
 
     return
   end subroutine FMVINIT_CR
+
+  ! The species rows of FMVINIT_CR, unchanged. FMVINIT_CR stores them
+  ! for its own run. SP23 fire and snag donors read them for mapped species.
+  subroutine FMVINIT_CR_SPECIES(I,ROW)
+    use FMSPECIES_MOD, only: FIRE_SPECIES_ROW
+    implicit none
+    integer, intent(in) :: I
+    type(FIRE_SPECIES_ROW), intent(inout) :: ROW
+    integer :: J
+
+    ROW%PSOFT = 0.0
+
+    select case (I)
+
+       !         subalpine fir & corkbark fir
+    case (1,2)
+       ROW%V2T = 19.3
+       ROW%LEAFLF = 7.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 40.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 2.5
+       do J = 1,4
+          ROW%HTX(J) = 1.494
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         Douglas-fir
+    case (3)
+       ROW%V2T = 26.8 ! DF-south in Wood Handbook
+       ROW%LEAFLF = 5.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 100.0
+       ROW%DECAYX = 1.1
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.9
+       end do
+       ROW%DKRCLS = 3
+       ROW%LSW = .true.
+
+       !         grand fir, white fir
+    case (4,5)
+       select case (I)
+       case (4)
+          ROW%V2T = 21.8
+       case (5)
+          ROW%V2T = 23.1
+       end select
+       ROW%LEAFLF = 7.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 40.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 2.5
+       do J = 1,4
+          ROW%HTX(J) = 1.494
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         mountain hemlock
+    case (6)
+       ROW%V2T = 26.2
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         western redcedar (from NI, which uses DF for some RC attributes)
+    case (7)
+       ROW%V2T = 19.3
+       ROW%LEAFLF = 5.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 90.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.1
+       do J = 1,4
+          ROW%HTX(J) = 0.9
+       end do
+       ROW%DKRCLS = 2
+       ROW%LSW = .true.
+
+       !         western larch (from NI, which uses similarity to PP for some WL attributes)
+    case (8)
+       ROW%V2T = 29.9
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 1.1
+       ROW%FALLX = 0.9
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 3
+       ROW%LSW = .true.
+
+       !         bristlecone pine (based on LP)
+    case (9)
+       ROW%V2T = 23.7
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 999.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 0.001
+       do J = 1,4
+          ROW%HTX(J) = 0.0462
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         whitebark & limber pine
+    case (10,14)
+       ROW%V2T = 22.5 ! use white pine
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         lodgepole pine & 'other' softwoods
+    case (11,37)
+       ROW%V2T = 23.7
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0462
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         pinyon pine, singleleaf pinyon, border pinyon, Arizona pinyon
+    case (12,33:35)
+       ROW%V2T = 31.8
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         ponderosa pine, chihuahua pine
+    case (13,36)
+       ROW%V2T = 23.7
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         southwestern white pine
+    case (15)
+       ROW%V2T = 22.5
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         Utah juniper, alligator juniper, Rocky Mtn juniper, oneseed juniper
+       !         Eastern redcedar
+    case (16,29:32)
+       ROW%V2T = 34.9
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 2
+       ROW%LSW = .true.
+
+       !         Blue, Engelmann & white spruce
+    case (17:19)
+       select case (I)
+       case (19)
+          ROW%V2T = 23.1
+       case (17,18)
+          ROW%V2T = 20.6
+       end select
+       ROW%LEAFLF = 6.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 100.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0462
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         quaking aspen, paper birch
+       !         narrowleaf cottonwood, plains cottonwood
+       !         other hardwoods
+    case (20:22,28,38)
+       select case (I)
+       case (20,28,38)
+          ROW%V2T = 21.8
+       case (21,22)
+          ROW%V2T = 19.3
+       end select
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 5.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 4.0
+       do J = 1,4
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         Gambel oak, Arizona white oak, emory oak, bur oak, silverleaf oak
+    case (23:27)
+       ROW%V2T = 39.6
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 40.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 2.5
+       do J = 1,4
+          ROW%HTX(J) = 1.494
+       end do
+       ROW%DKRCLS = 2
+       ROW%LSW = .false.
+
+    end select
+
+    !       TIME-TO-FALL FOR OTHER CROWN CATEGORIES
+
+    ROW%TFALL(1) = 10.0
+    ROW%TFALL(2) = 15.0
+    ROW%TFALL(4) = ROW%TFALL(3)
+    ROW%TFALL(5) = ROW%TFALL(3)
+
+    !       DEAD LEAF FALL CANNOT BE > LIVE
+
+    ROW%TFALL(0) = MIN(2.0, ROW%LEAFLF)
+
+    !       TFALL(I,3) CANNOT BE < TFALL(I,2)
+
+    if (ROW%TFALL(2) .gt. ROW%TFALL(3)) then
+       ROW%TFALL(2) = ROW%TFALL(3)
+    end if
+
+    !       CONVERT LB/FT**3 TO TONS/FT**3
+
+    ROW%V2T = ROW%V2T / 2000.0
+
+  end subroutine FMVINIT_CR_SPECIES
 
 end module FMVINIT_CR_MOD

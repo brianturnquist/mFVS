@@ -115,6 +115,14 @@ component configuration file. To resolve an unmapped row, add a
 `bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The pilot also accepts
 a numeric donor index after the colon. [Bark-ratio pilot](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
+The same file can select donors for `height-diameter`, `crown-width`,
+`fire` and `snags`, for example `crown-width=BM`. Each component takes its
+own `COMPONENT-surrogate=BASE_INDEX:DONOR_CODE` lines. The BM, PN, SO and
+WC height-diameter equations also need a donor forest code, given as
+`height-diameter-location=616`. The other components remain fixed to the
+default variant. Donor selection is for research comparisons and rejects
+`--stoppoint` and `--restart`. [Component donors](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+
 ### Migrating existing clients
 
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with

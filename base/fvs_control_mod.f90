@@ -6,8 +6,8 @@ module FVS_CONTROL_MOD
   use VARCFG_MOD, only: VARIANT_SELECTED, NORMALIZE_VARIANT, CFG_VARIANTCD, &
        &FVS_NO_VARIANT, FVS_VARIANT_CONFLICT
   use COMPONENT_CONFIG_MOD, only: IS_COMPONENT_CONFIG_OPTION, SET_COMPONENT_CONFIG_PATH, &
-       &COMPONENT_CONFIG, READ_COMPONENT_CONFIG, REPORT_COMPONENT_CONFIG, FVS_COMPONENT_CONFIG_ERROR
-  use BRATIO_MOD, only: BRATIO_SET_OVERRIDE
+       &COMPONENT_CONFIG, READ_COMPONENT_CONFIG, REPORT_COMPONENT_CONFIG, FVS_COMPONENT_CONFIG_ERROR, &
+       &HAS_COMPONENT_OVERRIDE, INSTALL_COMPONENT_OVERRIDES
   use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetRtnCode
   implicit none
   private
@@ -94,8 +94,8 @@ contains
     end if
     ! Existing checkpoint files have no component identity or species map.
     ! Reject the combination before opening any run file or replacing state.
-    if (associated(CONFIG%BARK%EQUATION) .and. CHECKPOINT_REQUESTED) then
-       write(error_unit,'(A)') 'FVS bark-ratio override requires run setup without --stoppoint or --restart.'
+    if (HAS_COMPONENT_OVERRIDE(CONFIG) .and. CHECKPOINT_REQUESTED) then
+       write(error_unit,'(A)') 'FVS component donors require run setup without --stoppoint or --restart.'
        IRTNCD = FVS_COMPONENT_CONFIG_ERROR
        return
     end if
@@ -247,7 +247,7 @@ contains
     call fvsGetRtnCode(IRTNCD)
     if (IRTNCD.ne.0) return
 
-    call BRATIO_SET_OVERRIDE(CONFIG%BARK)
+    call INSTALL_COMPONENT_OVERRIDES(CONFIG)
     return
   end subroutine fvsSetCmdLine
 

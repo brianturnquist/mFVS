@@ -1620,3 +1620,4 @@
 ../base/native_species_mod.f90
 ../base/variant_defaults_mod.f90
 ../base/variant_selection_mod.f90
+../fire/base/fmspecies_mod.f90

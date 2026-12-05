@@ -4,20 +4,21 @@
 ! FIRE-TT $Id$
 ! TT implementation of FMVINIT (SP11 + MOD14), renamed FMVINIT_TT. The TT
 ! BINDIMPL routine binds it to the dispatcher in dispatch/fmvinit_mod.f90 when
-! the program is loaded; callers use the dispatcher. The bodies are unchanged.
+! the program is loaded; callers use the dispatcher. The bodies are unchanged except
+! that SP23 moved the species loop into FMVINIT_TT_SPECIES.
 module FMVINIT_TT_MOD
   implicit none
   private
-  public :: FMVINIT_TT
+  public :: FMVINIT_TT, FMVINIT_TT_SPECIES
 
 contains
 
   subroutine FMVINIT_TT
+    use FMSPECIES_MOD, only: FIRE_SPECIES_ROW, LOAD_FIRE_SPECIES_ROW, STORE_FIRE_SPECIES_ROW
     use VARCFG_MOD, only: CFG_MAXSP
-    use FMCOM_MOD, only: ALLDWN, DECAYX, DKR, DKRCLS, FALLX, HTR1, HTR2, HTX, HTXSFT, LEAFLF, &
-         &LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, PSOFT, &
-         &SNPRCL, TFALL, TODUFF, V2T
-    use FMFCOM_MOD, only: CANCLS, CORFAC, IDRYB, IDRYE, LSW, LOWDBH, POTEMP, PREWND, SLCRIT
+    use FMCOM_MOD, only: DKR, HTR1, HTR2, HTXSFT, LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, &
+         &PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, SNPRCL, TODUFF
+    use FMFCOM_MOD, only: CANCLS, CORFAC, IDRYB, IDRYE, LOWDBH, POTEMP, PREWND, SLCRIT
     implicit none
 
     !  Purpose:
@@ -36,6 +37,7 @@ contains
 
     ! Variables
     integer :: I,J
+    type(FIRE_SPECIES_ROW) :: ROW
 
     LVWEST = .true. ! WESTERN VARIANT
 
@@ -116,7 +118,9 @@ contains
     HTR1 = 0.0228
     HTR2 = 0.01
     do I = 1,CFG_MAXSP
-       PSOFT(I) = 0.0
+       ROW = LOAD_FIRE_SPECIES_ROW(I)
+       call FMVINIT_TT_SPECIES(I,ROW)
+       call STORE_FIRE_SPECIES_ROW(I,ROW)
     end do
 
     !     ** SPECIES-LEVEL VARIABLE ASSIGNMENT **
@@ -173,293 +177,6 @@ contains
     ! MC USES MC (CURL-LEAF MTN-MAHOGANY) EQUATIONS FROM SO
     ! OS USES OT (OTHER SP.) EQUATIONS FROM TT
 
-    do I = 1,CFG_MAXSP
-
-       select case (I)
-
-          !         whitebark pine, limber pine, other softwoods
-
-       case (1,2,17)
-          V2T(I) = 22.5 ! from white pine
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 90.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 0.41
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         Douglas-fir (NI)
-
-       case (3)
-          V2T(I) = 28.1 ! north DF in Wood Handbook
-          LEAFLF(I) = 5.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 100.0
-          DECAYX(I) = 1.1
-          FALLX(I) = 0.81 ! 95% of 15" down in 30 yr
-          HTX(I,1) = 1.01 ! hard, first 50%
-          HTX(I,2) = 4.61 ! hard, second 50%
-          DKRCLS(I) = 3
-          LSW(I) = .true.
-
-          !         ponderosa pine
-
-       case (10)
-          V2T(I) = 23.7
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 90.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0 ! NI default
-          do J = 1,2
-             HTX(I,J) = 0.001 ! no height loss
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         singleleaf pinyon
-
-       case (4)
-          V2T(I) = 31.8
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,2
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         quaking aspen
-          !         special rules following burn **FMSNAG**
-
-       case (6)
-          V2T(I) = 21.8
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 15.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 2.4
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         lodgepole pine
-
-       case (7)
-          V2T(I) = 23.7
-          LEAFLF(I) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 50.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.60 ! 95% of 15" down in 15 yr
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         Engelmann spruce, Blue spruce
-          !         special handling of FALLX(8) in **FMSNAG**
-
-       case (5,8)
-          V2T(I) = 20.6
-          LEAFLF(I) = 6.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 100.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 0.61 !! 95% of 15" down in 40 yr
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         subalpine fir
-
-       case (9)
-          V2T(I) = 19.3
-          LEAFLF(I) = 7.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 40.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 0.81 !! 95% of 15" down in 30 yr
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         Utah juniper
-
-       case (11)
-          V2T(I) = 34.9
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,2
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 2
-          LSW(I) = .true.
-
-          !         Rocky Mtn juniper
-
-       case (12)
-          V2T(I) = 34.9
-          LEAFLF(I) = 4.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 150.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 1.0
-          do J = 1,2
-             HTX(I,J) = 0.0978
-          end do
-          DKRCLS(I) = 2
-          LSW(I) = .true.
-
-          !         bigtooth maple
-
-       case (13)
-          V2T(I) = 27.4
-          LEAFLF(I) = 1.0
-          TFALL(I,0) = 1.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 90.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0
-          do J = 1,2
-             HTX(I,J) = 1.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         Rocky Mtn maple
-
-       case (14)
-          V2T(I) = 30.6 ! red maple
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 100.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0
-          do J = 1,2
-             HTX(I,J) = 1.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         narrowleaf cottonwood
-
-       case (15)
-          V2T(I) = 19.3
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 5.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 4.0
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         curlleaf mountain-mahogany
-
-       case (16)
-          V2T(I) = 21.8
-          LEAFLF(I) = 1.0
-          TFALL(I,0) = 1.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 90.0
-          DECAYX(I) = 1.0
-          FALLX(I) = 1.0
-          do J = 1,2
-             HTX(I,J) = 1.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         other hardwoods
-
-       case (18)
-          V2T(I) = 19.3
-          LEAFLF(I) = 1.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 5.0
-          DECAYX(I) = 0.9
-          FALLX(I) = 4.0
-          do J = 1,2
-             HTX(I,J) = 0.0
-          end do
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-       end select
-
-       !       HEIGHT LOSS RATE FOR SOFT SNAGS IS THE SAME AS HARD SNAGS
-       !       IN BOTH THE FIRST 50% OF HT LOSS AND THE 50-95% OF HT LOSS
-
-       HTX(I,3) = HTX(I,1)
-       HTX(I,4) = HTX(I,2)
-
-       !       TIME-TO-FALL FOR OTHER CROWN CATEGORIES
-
-       select case (I)
-
-       case (13,16)
-          TFALL(I,1) = 5.0
-          TFALL(I,2) = 5.0
-          TFALL(I,4) = TFALL(I,3)
-          TFALL(I,5) = TFALL(I,3)
-
-          !       DEAD LEAF FALL CANNOT BE > LIVE
-
-          TFALL(I,0) = MIN(TFALL(I,0), LEAFLF(I))
-
-       case (4,11,12,15,18)
-          TFALL(I,1) = 10.0
-          TFALL(I,2) = 15.0
-          TFALL(I,4) = TFALL(I,3)
-          TFALL(I,5) = TFALL(I,3)
-
-          !       DEAD LEAF FALL CANNOT BE > LIVE
-
-          TFALL(I,0) = MIN(2.0, LEAFLF(I))
-
-       case default
-          TFALL(I,1) = 5.0
-          TFALL(I,2) = TFALL(I,1)
-          TFALL(I,4) = TFALL(I,3)
-          TFALL(I,5) = TFALL(I,3)
-
-          !       DEAD LEAF FALL CANNOT BE > LIVE
-
-          TFALL(I,0) = MIN(2.0, LEAFLF(I))
-
-       end select
-
-       !       TFALL(I,3) CANNOT BE < TFALL(I,2)
-
-       if (TFALL(I,2) .gt. TFALL(I,3)) then
-          TFALL(I,2) = TFALL(I,3)
-       end if
-
-       !       CONVERT LB/FT**3 TO TONS/FT**3
-
-       V2T(I) = V2T(I) / 2000.0
-
-    end do
 
     !     PARAMETERS FOR POST-BURN SNAG FALL RATES:
 
@@ -484,5 +201,302 @@ contains
 
     return
   end subroutine FMVINIT_TT
+
+  ! The species rows of FMVINIT_TT, unchanged. FMVINIT_TT stores them
+  ! for its own run. SP23 fire and snag donors read them for mapped species.
+  subroutine FMVINIT_TT_SPECIES(I,ROW)
+    use FMSPECIES_MOD, only: FIRE_SPECIES_ROW
+    implicit none
+    integer, intent(in) :: I
+    type(FIRE_SPECIES_ROW), intent(inout) :: ROW
+    integer :: J
+
+    ROW%PSOFT = 0.0
+
+    select case (I)
+
+       !         whitebark pine, limber pine, other softwoods
+
+    case (1,2,17)
+       ROW%V2T = 22.5 ! from white pine
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 90.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 0.41
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         Douglas-fir (NI)
+
+    case (3)
+       ROW%V2T = 28.1 ! north DF in Wood Handbook
+       ROW%LEAFLF = 5.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 100.0
+       ROW%DECAYX = 1.1
+       ROW%FALLX = 0.81 ! 95% of 15" down in 30 yr
+       ROW%HTX(1) = 1.01 ! hard, first 50%
+       ROW%HTX(2) = 4.61 ! hard, second 50%
+       ROW%DKRCLS = 3
+       ROW%LSW = .true.
+
+       !         ponderosa pine
+
+    case (10)
+       ROW%V2T = 23.7
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 90.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0 ! NI default
+       do J = 1,2
+          ROW%HTX(J) = 0.001 ! no height loss
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         singleleaf pinyon
+
+    case (4)
+       ROW%V2T = 31.8
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,2
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         quaking aspen
+       !         special rules following burn **FMSNAG**
+
+    case (6)
+       ROW%V2T = 21.8
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 15.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 2.4
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         lodgepole pine
+
+    case (7)
+       ROW%V2T = 23.7
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 50.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.60 ! 95% of 15" down in 15 yr
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         Engelmann spruce, Blue spruce
+       !         special handling of FALLX(8) in **FMSNAG**
+
+    case (5,8)
+       ROW%V2T = 20.6
+       ROW%LEAFLF = 6.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 100.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 0.61 !! 95% of 15" down in 40 yr
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         subalpine fir
+
+    case (9)
+       ROW%V2T = 19.3
+       ROW%LEAFLF = 7.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 40.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 0.81 !! 95% of 15" down in 30 yr
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         Utah juniper
+
+    case (11)
+       ROW%V2T = 34.9
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,2
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 2
+       ROW%LSW = .true.
+
+       !         Rocky Mtn juniper
+
+    case (12)
+       ROW%V2T = 34.9
+       ROW%LEAFLF = 4.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 150.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 1.0
+       do J = 1,2
+          ROW%HTX(J) = 0.0978
+       end do
+       ROW%DKRCLS = 2
+       ROW%LSW = .true.
+
+       !         bigtooth maple
+
+    case (13)
+       ROW%V2T = 27.4
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(0) = 1.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 90.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0
+       do J = 1,2
+          ROW%HTX(J) = 1.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         Rocky Mtn maple
+
+    case (14)
+       ROW%V2T = 30.6 ! red maple
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 100.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0
+       do J = 1,2
+          ROW%HTX(J) = 1.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         narrowleaf cottonwood
+
+    case (15)
+       ROW%V2T = 19.3
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 5.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 4.0
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         curlleaf mountain-mahogany
+
+    case (16)
+       ROW%V2T = 21.8
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(0) = 1.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 90.0
+       ROW%DECAYX = 1.0
+       ROW%FALLX = 1.0
+       do J = 1,2
+          ROW%HTX(J) = 1.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         other hardwoods
+
+    case (18)
+       ROW%V2T = 19.3
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 5.0
+       ROW%DECAYX = 0.9
+       ROW%FALLX = 4.0
+       do J = 1,2
+          ROW%HTX(J) = 0.0
+       end do
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+    end select
+
+    !       HEIGHT LOSS RATE FOR SOFT SNAGS IS THE SAME AS HARD SNAGS
+    !       IN BOTH THE FIRST 50% OF HT LOSS AND THE 50-95% OF HT LOSS
+
+    ROW%HTX(3) = ROW%HTX(1)
+    ROW%HTX(4) = ROW%HTX(2)
+
+    !       TIME-TO-FALL FOR OTHER CROWN CATEGORIES
+
+    select case (I)
+
+    case (13,16)
+       ROW%TFALL(1) = 5.0
+       ROW%TFALL(2) = 5.0
+       ROW%TFALL(4) = ROW%TFALL(3)
+       ROW%TFALL(5) = ROW%TFALL(3)
+
+       !       DEAD LEAF FALL CANNOT BE > LIVE
+
+       ROW%TFALL(0) = MIN(ROW%TFALL(0), ROW%LEAFLF)
+
+    case (4,11,12,15,18)
+       ROW%TFALL(1) = 10.0
+       ROW%TFALL(2) = 15.0
+       ROW%TFALL(4) = ROW%TFALL(3)
+       ROW%TFALL(5) = ROW%TFALL(3)
+
+       !       DEAD LEAF FALL CANNOT BE > LIVE
+
+       ROW%TFALL(0) = MIN(2.0, ROW%LEAFLF)
+
+    case default
+       ROW%TFALL(1) = 5.0
+       ROW%TFALL(2) = ROW%TFALL(1)
+       ROW%TFALL(4) = ROW%TFALL(3)
+       ROW%TFALL(5) = ROW%TFALL(3)
+
+       !       DEAD LEAF FALL CANNOT BE > LIVE
+
+       ROW%TFALL(0) = MIN(2.0, ROW%LEAFLF)
+
+    end select
+
+    !       TFALL(I,3) CANNOT BE < TFALL(I,2)
+
+    if (ROW%TFALL(2) .gt. ROW%TFALL(3)) then
+       ROW%TFALL(2) = ROW%TFALL(3)
+    end if
+
+    !       CONVERT LB/FT**3 TO TONS/FT**3
+
+    ROW%V2T = ROW%V2T / 2000.0
+
+  end subroutine FMVINIT_TT_SPECIES
 
 end module FMVINIT_TT_MOD

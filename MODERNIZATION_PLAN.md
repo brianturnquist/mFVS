@@ -3742,13 +3742,89 @@ and height growth, as documented research use.
   API boundary and memory-table clients, and module inventory passed.
   Repeated Make and CMake builds did no work.
 
-- [ ] **SP23 — Extend component by component,** in order of interface
+- [x] **SP23 — Extend component by component,** in order of interface
   narrowness: height–diameter, crown, mortality method, establishment model,
   fire and snag tables. Volume is already selectable through keywords and
   NVEL. Where a component needs donor-variant location, habitat or site codes,
   it must map them. Substituting diameter or height growth comes last, is
   marked as research use, and relies on FVS's existing self-calibration.
   Acceptance per component: as SP22, plus documented provenance.
+
+  Four more components accept donors: `height-diameter`, `crown-width`,
+  `fire` and `snags`. A donor qualifies when its equation or table row
+  depends only on the mapped species, the caller's arguments and a stated
+  location. Each component uses the SP21 crosswalk and takes its own
+  `COMPONENT-surrogate=BASE_INDEX:DONOR_CODE` lines, as `bark-ratio` does.
+  FVS checks every populated base species before it opens run files. A
+  successful setup installs all overrides together and a setup without
+  donors restores every default. Donor runs reject `--stoppoint` and
+  `--restart`, as in SP22.
+
+  | Component | Replaced routine | Qualified donors | Donor inputs | Provenance |
+  |---|---|---|---|---|
+  | `height-diameter` | `HTDBH` | BM, CA, NC, PN, SO, WC, WS | Mapped species, D or H, mode; BM, PN, SO and WC also need `height-diameter-location=FOREST_CODE` | Each donor's inventory Curtis–Arney equations in `xx/htdbh_xx_mod.f90`, with that donor's coefficients by forest. Forest codes reach the forest index that the donor's `FORKOD` assigns, including its remapped codes. |
+  | `crown-width` | `CWCALC` | AK, BC, BM, CI, CR, EC, EM, IE, KT, OP, PN, TT, UT, WC; CS, LS, NE, ON, SN | Mapped species and the stand's latitude, longitude, elevation, basal area and national forest code | Western library `vie/cwcalc_vie_mod.f90` (`CWCALC_VIE_EQUATION`), indexed by the donor's species-to-equation map. Eastern library `vbase/cwcalc_ls_mod.f90` (`CWCALC_LS_CODE`), indexed by the donor's species code or ON's US code table. |
+  | `fire` | Species rows of `FMVINIT`: `V2T`, `LEAFLF`, `TFALL`, `DKRCLS`, `LSW` | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT, WS | Mapped species | `FMVINIT_XX_SPECIES` in each donor's `fmvinit_xx_mod.f90`, the donor's own FFE species loop moved unchanged into a row procedure. |
+  | `snags` | Species rows of `FMVINIT`: `ALLDWN`, `DECAYX`, `FALLX`, `HTX`, `PSOFT` | As for `fire` | Mapped species | As for `fire`. |
+
+  Height-diameter replaces the inventory equation only where the base calls
+  `HTDBH`. That call dubs missing heights when the base does not calibrate
+  its Wykoff equation, and it also estimates regeneration diameters. BC, CI,
+  CR, EM, IE, KT, TT and UT have no such equation and reject a donor. CA,
+  NC and WS reject a location because their equations ignore the forest.
+  The CS, LS and NE equations read the base's calibrated Wykoff
+  coefficients, and EC reads the base's forest and geographic-location
+  globals. SN chooses its Fort Bragg coefficients by forest index, and its
+  location codes are ranger-district codes that SP23 does not map. None of
+  these five is qualified.
+
+  The crown-width libraries take the variant code and species code as
+  arguments. The default binding passes its own codes unchanged. A western
+  donor's species map selects the equation, and the stand's national forest
+  code applies the Region 6 forest factors where they exist. CA, OC, NC, SO
+  and WS choose the Region 5 equations by their own forest index and are
+  not qualified. Crown width feeds canopy cover and crown profiles, and in
+  CS, LS, NE, ON and SN it also feeds open-grown crown competition factor
+  and therefore growth.
+
+  The fire and snag rows are replaced after the base's `FMVINIT`, before
+  stand keywords such as `SNAGFALL`, `SNAGDCAY` and `FUELDCAY` apply.
+  `FMVINIT_XX` keeps its non-species settings. The base's fire and snag
+  equations then use the donor rows, so the substitution changes table
+  values, not equation forms. Run setup computes each donor row twice from
+  different starting values and rejects a row the donor leaves unset. Base
+  CS, LS, NE, ON and SN use the eastern fire model and reject these donors.
+  The `FMVINIT` routines for OP, PN and WC read the variant code, those for
+  CA and OC read `VARACD`, and SO's assigns species rows outside its loops.
+  These five are not qualified donors.
+
+  `crown`, `mortality`, `establishment`, `diameter-growth` and
+  `height-growth` still accept only the base. Each replaced routine
+  processes the whole tree list, not one tree. It reads the base's species
+  groups, per-species stand arrays (`SDIDEF`, `MORTMULT` multipliers,
+  calibration factors) and habitat and forest codes. The merged `MORTS`
+  and `DGF` code also branches on `CFG_VARIANTCD`. Swapping the dispatcher
+  would run donor code on base-indexed state, so no such donor is qualified.
+  Qualifying one requires that component's donor equations to take donor
+  species, location or habitat codes and coefficients as explicit inputs, as
+  `CWCALC_VIE_EQUATION` now does. Each component also needs a direct check
+  against the native donor. Growth substitution would also depend on
+  self-calibration (SP23's research-use condition).
+
+  Result, 4 December 2026. On macOS arm64, Make and CMake each matched
+  corrected SP17 (`3ecc8af7`) and SP22 (`e18e87c0`) for all 24 defaults,
+  including databases and restarts. The direct check ran 789 base and donor
+  configurations, every qualified donor with every eligible base. It
+  compared 279,256 mapped values or table rows with natively selected donors
+  in an `e18e87c0` library. The forest tables matched each donor's
+  `FORKOD`. Unselected components kept the base values. The default
+  crown-width and fire-table values of all 24 variants, and the
+  height-diameter values of the seven donors, matched `e18e87c0`. Library setup installed, retained after failed setup
+  and reset the overrides. Fourteen rejected setups created no run files.
+  The SO height-diameter projection and the IE fire-test crown profile,
+  fuels and snag tables each changed under the corresponding override.
+  The SP20–SP22 checks, SP15 bindings and first-call images, API boundary
+  and memory-table clients, and module inventory passed.
 
 - [ ] **SP24 — User documentation.**
   SP15 already generates, from the configuration table, the

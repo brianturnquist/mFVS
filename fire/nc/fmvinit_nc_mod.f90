@@ -4,21 +4,21 @@
 ! FIRE-NC $Id$
 ! NC implementation of FMVINIT (SP11 + MOD14), renamed FMVINIT_NC. The NC
 ! BINDIMPL routine binds it to the dispatcher in dispatch/fmvinit_mod.f90 when
-! the program is loaded; callers use the dispatcher. The bodies are unchanged.
+! the program is loaded; callers use the dispatcher. The bodies are unchanged except
+! that SP23 moved the species loop into FMVINIT_NC_SPECIES.
 module FMVINIT_NC_MOD
   implicit none
   private
-  public :: FMVINIT_NC
+  public :: FMVINIT_NC, FMVINIT_NC_SPECIES
 
 contains
 
   subroutine FMVINIT_NC
+    use FMSPECIES_MOD, only: FIRE_SPECIES_ROW, LOAD_FIRE_SPECIES_ROW, STORE_FIRE_SPECIES_ROW
     use VARCFG_MOD, only: CFG_MAXSP
-    use FMCOM_MOD, only: ALLDWN, DECAYX, DKR, DKRCLS, FALLX, HTR1, HTR2, HTX, HTXSFT, LEAFLF, &
-         &LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, PSOFT, &
-         &SNPRCL, TFALL, TODUFF, V2T
-    use FMFCOM_MOD, only: CANCLS, CORFAC, CCCRIT, IDRYB, IDRYE, LSW, LOWDBH, POTEMP, PREWND, &
-         &SLCRIT
+    use FMCOM_MOD, only: DKR, HTR1, HTR2, HTXSFT, LIMBRK, LVWEST, OLDICT, NZERO, PBSCOR, &
+         &PBSOFT, PBSIZE, PBSMAL, PBTIME, PRDUFF, SNPRCL, TODUFF
+    use FMFCOM_MOD, only: CANCLS, CORFAC, CCCRIT, IDRYB, IDRYE, LOWDBH, POTEMP, PREWND, SLCRIT
     implicit none
 
     !  Purpose:
@@ -36,6 +36,7 @@ contains
 
     ! Variables
     integer :: I,J
+    type(FIRE_SPECIES_ROW) :: ROW
 
     LVWEST = .true. ! WESTERN VARIANT
 
@@ -121,7 +122,9 @@ contains
     LIMBRK = 0.01
     HTXSFT = 10.0
     do I = 1,CFG_MAXSP
-       PSOFT(I) = 0.0
+       ROW = LOAD_FIRE_SPECIES_ROW(I)
+       call FMVINIT_NC_SPECIES(I,ROW)
+       call STORE_FIRE_SPECIES_ROW(I,ROW)
     end do
 
     !     VALUE OF HTR1 BASED ON 50% HEIGHT LOSS IN 20 YEARS; ALL SPECIES
@@ -172,148 +175,6 @@ contains
 
     !     DECAYX() MULTIPLIER = 999.0; INITIALLY HARD SNAGS NEVER BECOME SOFT
 
-    do I = 1,CFG_MAXSP
-
-       select case (I)
-
-          !         sugar pine
-       case (2)
-          V2T(I) = 21.2
-          LEAFLF(I) = 3.0
-          TFALL(I,0) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 100.0
-          FALLX(I) = 1.235
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         Douglas-fir, other conifers
-       case (3,1)
-          V2T(I) = 28.7 ! interior west DF in Wood Handbook
-          LEAFLF(I) = 5.0
-          TFALL(I,0) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 100.0
-          FALLX(I) = 0.882
-          DKRCLS(I) = 3
-          LSW(I) = .true.
-
-          !         white fir & red fir
-       case (4,9)
-          select case (I)
-          case (4)
-             V2T(I) = 23.1
-          case (9)
-             V2T(I) = 22.5
-          end select
-          LEAFLF(I) = 7.0
-          TFALL(I,0) = 3.0
-          TFALL(I,3) = 15.0
-          ALLDWN(I) = 100.0
-          FALLX(I) = 0.882
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         madrone
-       case (5)
-          V2T(I) = 36.2 ! use tanoak
-          LEAFLF(I) = 1.0
-          TFALL(I,0) = 1.0
-          TFALL(I,3) = 15.0 ! like tanoak and black oak
-          ALLDWN(I) = 50.0
-          FALLX(I) = 1.545 ! like tanoak and black oak
-          DKRCLS(I) = 3
-          LSW(I) = .false.
-
-          !         incense cedar
-       case (6)
-          V2T(I) = 21.8
-          LEAFLF(I) = 5.0
-          TFALL(I,0) = 1.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 100.0
-          FALLX(I) = 0.687
-          DKRCLS(I) = 2
-          LSW(I) = .true.
-
-          !         California black oak
-       case (7)
-          V2T(I) = 34.9
-          LEAFLF(I) = 1.0
-          TFALL(I,0) = 1.0
-          TFALL(I,3) = 15.0 ! wild guess
-          ALLDWN(I) = 50.0
-          FALLX(I) = 1.545
-          DKRCLS(I) = 2
-          LSW(I) = .false.
-
-          !         tanoak & other hardwoods
-       case (8,11)
-          V2T(I) = 36.2
-          LEAFLF(I) = 1.0
-          TFALL(I,0) = 1.0
-          TFALL(I,3) = 15.0 ! wild guess
-          ALLDWN(I) = 50.0
-          FALLX(I) = 1.545
-          DKRCLS(I) = 4
-          LSW(I) = .false.
-
-          !         ponderosa pine
-       case (10)
-          V2T(I) = 23.7
-          LEAFLF(I) = 3.0
-          TFALL(I,0) = 3.0
-          TFALL(I,3) = 10.0
-          ALLDWN(I) = 100.0
-          FALLX(I) = 1.235
-          DKRCLS(I) = 4
-          LSW(I) = .true.
-
-          !         coast redwood
-       case (12)
-          V2T(I) = 21.2
-          LEAFLF(I) = 5.0
-          TFALL(I,0) = 3.0
-          TFALL(I,3) = 20.0
-          ALLDWN(I) = 150.0
-          FALLX(I) = 0.687
-          DKRCLS(I) = 1
-          LSW(I) = .true.
-
-       end select
-
-       !       HARD SNAGS NEVER BECOME SOFT
-       !       HEIGHT LOSS IS THE SAME FOR ALL SPP; SEE 'HTR1' (ABOVE)
-       !       HEIGHT LOSS CEASES FOR THE LAST 50% (USED TO BE SET BY HTR2, CHANGED FEB 2002)
-
-       DECAYX(I) = 999.0
-       HTX(I,1) = 1.0
-       HTX(I,3) = 1.0
-       HTX(I,2) = 0.0
-       HTX(I,4) = 0.0
-
-       !       TIME-TO-FALL FOR OTHER CROWN CATEGORIES
-
-       TFALL(I,1) = 10.0
-       TFALL(I,2) = 15.0
-       TFALL(I,4) = TFALL(I,3)
-       TFALL(I,5) = TFALL(I,3)
-
-       !       DEAD LEAF FALL CANNOT BE > LIVE
-
-       TFALL(I,0) = MIN(TFALL(I,0), LEAFLF(I))
-
-       !       TFALL(I,3) CANNOT BE < TFALL(I,2)
-
-       if (TFALL(I,2) .gt. TFALL(I,3)) then
-          TFALL(I,2) = TFALL(I,3)
-       end if
-
-       !       CONVERT LB/FT**3 TO TONS/FT**3
-
-       V2T(I) = V2T(I) / 2000.0
-
-    end do
 
     !     parameters for post-burn snag fall rates:
 
@@ -340,5 +201,156 @@ contains
 
     return
   end subroutine FMVINIT_NC
+
+  ! The species rows of FMVINIT_NC, unchanged. FMVINIT_NC stores them
+  ! for its own run. SP23 fire and snag donors read them for mapped species.
+  subroutine FMVINIT_NC_SPECIES(I,ROW)
+    use FMSPECIES_MOD, only: FIRE_SPECIES_ROW
+    implicit none
+    integer, intent(in) :: I
+    type(FIRE_SPECIES_ROW), intent(inout) :: ROW
+
+    ROW%PSOFT = 0.0
+
+    select case (I)
+
+       !         sugar pine
+    case (2)
+       ROW%V2T = 21.2
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(0) = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 100.0
+       ROW%FALLX = 1.235
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         Douglas-fir, other conifers
+    case (3,1)
+       ROW%V2T = 28.7 ! interior west DF in Wood Handbook
+       ROW%LEAFLF = 5.0
+       ROW%TFALL(0) = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 100.0
+       ROW%FALLX = 0.882
+       ROW%DKRCLS = 3
+       ROW%LSW = .true.
+
+       !         white fir & red fir
+    case (4,9)
+       select case (I)
+       case (4)
+          ROW%V2T = 23.1
+       case (9)
+          ROW%V2T = 22.5
+       end select
+       ROW%LEAFLF = 7.0
+       ROW%TFALL(0) = 3.0
+       ROW%TFALL(3) = 15.0
+       ROW%ALLDWN = 100.0
+       ROW%FALLX = 0.882
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         madrone
+    case (5)
+       ROW%V2T = 36.2 ! use tanoak
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(0) = 1.0
+       ROW%TFALL(3) = 15.0 ! like tanoak and black oak
+       ROW%ALLDWN = 50.0
+       ROW%FALLX = 1.545 ! like tanoak and black oak
+       ROW%DKRCLS = 3
+       ROW%LSW = .false.
+
+       !         incense cedar
+    case (6)
+       ROW%V2T = 21.8
+       ROW%LEAFLF = 5.0
+       ROW%TFALL(0) = 1.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 100.0
+       ROW%FALLX = 0.687
+       ROW%DKRCLS = 2
+       ROW%LSW = .true.
+
+       !         California black oak
+    case (7)
+       ROW%V2T = 34.9
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(0) = 1.0
+       ROW%TFALL(3) = 15.0 ! wild guess
+       ROW%ALLDWN = 50.0
+       ROW%FALLX = 1.545
+       ROW%DKRCLS = 2
+       ROW%LSW = .false.
+
+       !         tanoak & other hardwoods
+    case (8,11)
+       ROW%V2T = 36.2
+       ROW%LEAFLF = 1.0
+       ROW%TFALL(0) = 1.0
+       ROW%TFALL(3) = 15.0 ! wild guess
+       ROW%ALLDWN = 50.0
+       ROW%FALLX = 1.545
+       ROW%DKRCLS = 4
+       ROW%LSW = .false.
+
+       !         ponderosa pine
+    case (10)
+       ROW%V2T = 23.7
+       ROW%LEAFLF = 3.0
+       ROW%TFALL(0) = 3.0
+       ROW%TFALL(3) = 10.0
+       ROW%ALLDWN = 100.0
+       ROW%FALLX = 1.235
+       ROW%DKRCLS = 4
+       ROW%LSW = .true.
+
+       !         coast redwood
+    case (12)
+       ROW%V2T = 21.2
+       ROW%LEAFLF = 5.0
+       ROW%TFALL(0) = 3.0
+       ROW%TFALL(3) = 20.0
+       ROW%ALLDWN = 150.0
+       ROW%FALLX = 0.687
+       ROW%DKRCLS = 1
+       ROW%LSW = .true.
+
+    end select
+
+    !       HARD SNAGS NEVER BECOME SOFT
+    !       HEIGHT LOSS IS THE SAME FOR ALL SPP; SEE 'HTR1' (ABOVE)
+    !       HEIGHT LOSS CEASES FOR THE LAST 50% (USED TO BE SET BY HTR2, CHANGED FEB 2002)
+
+    ROW%DECAYX = 999.0
+    ROW%HTX(1) = 1.0
+    ROW%HTX(3) = 1.0
+    ROW%HTX(2) = 0.0
+    ROW%HTX(4) = 0.0
+
+    !       TIME-TO-FALL FOR OTHER CROWN CATEGORIES
+
+    ROW%TFALL(1) = 10.0
+    ROW%TFALL(2) = 15.0
+    ROW%TFALL(4) = ROW%TFALL(3)
+    ROW%TFALL(5) = ROW%TFALL(3)
+
+    !       DEAD LEAF FALL CANNOT BE > LIVE
+
+    ROW%TFALL(0) = MIN(ROW%TFALL(0), ROW%LEAFLF)
+
+    !       TFALL(I,3) CANNOT BE < TFALL(I,2)
+
+    if (ROW%TFALL(2) .gt. ROW%TFALL(3)) then
+       ROW%TFALL(2) = ROW%TFALL(3)
+    end if
+
+    !       CONVERT LB/FT**3 TO TONS/FT**3
+
+    ROW%V2T = ROW%V2T / 2000.0
+
+  end subroutine FMVINIT_NC_SPECIES
 
 end module FMVINIT_NC_MOD

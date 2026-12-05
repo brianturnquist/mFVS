@@ -174,6 +174,15 @@ also checks library setup and reset, named surrogates, checkpoint guards
 and volume output in an opt-in multistand projection. Use `--reference-bin`
 to read the native equations and the initial base values from a prior build.
 
+Run `python3 -B tests/parity/check_component_donors.py /path/to/build/bin
+--reference-bin /path/to/prior/bin` for SP23. It evaluates the height-diameter
+and crown-width dispatchers and the fire and snag table rows for every
+qualified donor. It compares each mapped value with the donor in a natively
+selected prior library, for every eligible base. It also checks that default
+values are unchanged and that the forest-code tables match each donor's
+`FORKOD`. The run includes library setup and reset, rejected setups, the
+startup report and projections where each override changes output.
+
 The interface checks below load the single library (`bin/FVS.so`,
 `bin/FVS.dll` on Windows, or a CMake build's `FVS.so`) and select a default
 first.

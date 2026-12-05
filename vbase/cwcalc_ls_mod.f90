@@ -10,12 +10,41 @@ module CWCALC_LS_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
   private
-  public :: CWCALC_LS
+  public :: CWCALC_LS, CWCALC_LS_CODE
+
+  ! ON maps its 72 species to the US 2-character codes that select an
+  ! equation. SP23 crown-width donors use the same table.
+  character(len=4), parameter, public :: ON_CROWN_WIDTH_CODES(72) = [character(len=4) :: &
+       &'JP ','SC ','RN ','RP ','WP ','WS ','NS ','BF ',&
+       &'BS ','TA ','WC ','EH ','OS ','RC ','BA ','GA ','CW ','SV ',&
+       &'RM ','BC ','AE ','RL ','RE ','YB ','BW ','SM ','BM ','AB ',&
+       &'WA ','WO ','SW ','BR ','CK ','RO ','BO ','NP ','BH ','PH ',&
+       &'SH ','BT ','QA ','BP ','PB ','CH ','BN ','WN ','HH ','BK ',&
+       &'NC ','BE ','ST ','MM ','AH ','AC ','HB ','DW ','HT ','AP ',&
+       &'BG ','SY ','PR ','CC ','PL ','WI ','BL ','DM ','SS ','MA ',&
+       &'JP ','WP ','WS ','BS ']
 
 contains
 
   subroutine CWCALC_LS(ISPC,P,D,H,CR,IICR,CW,IWHO,JOSTND)
-    use PLOT_MOD, only: NSP, ELEV, TLAT, TLONG
+    use PLOT_MOD, only: NSP
+    implicit none
+    integer :: ISPC,IWHO,IICR,JOSTND
+    real    :: P,D,H,CR,CW
+    character(len=4) :: SPCODE
+
+    !  SET THE EQUATION NUMBER
+
+    if (CFG_VARIANTCD .eq. 'ON') then
+       SPCODE = ON_CROWN_WIDTH_CODES(ISPC)
+    else
+       SPCODE = NSP(ISPC,1)(1:2)
+    end if
+    call CWCALC_LS_CODE(SPCODE,P,D,H,CR,IICR,CW,IWHO,JOSTND)
+  end subroutine CWCALC_LS
+
+  subroutine CWCALC_LS_CODE(SPCODE,P,D,H,CR,IICR,CW,IWHO,JOSTND)
+    use PLOT_MOD, only: ELEV, TLAT, TLONG
     implicit none
 
     !  THIS ROUTINE CONTAINS A LIBRARY OF CROWN WIDTH EQUATIONS AVAILABLE
@@ -28,11 +57,11 @@ contains
 
     !  SHARED BY CS, LS, NE, SN AND ON. THE US VARIANTS SELECT EQUATIONS BY
     !  THEIR OWN 2-CHARACTER SPECIES CODES. ON MAPS ITS 72 SPECIES TO US CODES
-    !  (JSP2ON) AND USES FIVE CASES (CH, HS, NC, OL, UH) THAT NO US VARIANT'S
+    !  (ON_CROWN_WIDTH_CODES) AND USES FIVE CASES (CH, HS, NC, OL, UH) THAT NO US VARIANT'S
     !  CODES REACH.
 
     !  DEFINITION OF VARIABLES:
-    ! JSP(ISPC) = FVS SPECIES ALPHA NUMBER
+    !    SPCODE = 2-CHARACTER US SPECIES CODE
     !         P = TREES PER ACRE
     !         D = TREE DBH
     !         H = TREE HEIGHT
@@ -77,10 +106,9 @@ contains
     include 'PRGPRM.f90'
 
     ! Variables
-    integer :: ISPC,IWHO,IICR,JOSTND
+    integer :: IWHO,IICR,JOSTND
     character(len=5) :: CWEQ
-    character(len=4) :: SPCODE
-    character(len=4) :: JSP2ON(72)
+    character(len=4), intent(in) :: SPCODE
     real    :: D,CW,HI,HILAT,HILONG,HIELEV,MIND,CR,OMIND
     real    :: P,H
     real    :: RDANUW
@@ -89,17 +117,6 @@ contains
     ! Data statements
     data MIND/5./,OMIND/3./
 
-    !     ON: FOR COMPLIANCE WITH US CROWN WIDTH EQUATIONS, THE 2-CHAR US SPECIES
-    !     CODES ARE USED HERE, RATHER THAN THE 2-CHAR CDN CODES
-
-    data JSP2ON  /'JP ','SC ','RN ','RP ','WP ','WS ','NS ','BF ',&
-         &'BS ','TA ','WC ','EH ','OS ','RC ','BA ','GA ','CW ','SV ',&
-         &'RM ','BC ','AE ','RL ','RE ','YB ','BW ','SM ','BM ','AB ',&
-         &'WA ','WO ','SW ','BR ','CK ','RO ','BO ','NP ','BH ','PH ',&
-         &'SH ','BT ','QA ','BP ','PB ','CH ','BN ','WN ','HH ','BK ',&
-         &'NC ','BE ','ST ','MM ','AH ','AC ','HB ','DW ','HT ','AP ',&
-         &'BG ','SY ','PR ','CC ','PL ','WI ','BL ','DM ','SS ','MA ',&
-         &'JP ','WP ','WS ','BS '/
 
     !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
 
@@ -121,13 +138,7 @@ contains
     HI = ((HIELEV-887.)/100.)*1.0 + (HILAT-39.54)*4.0 +&
          &(-82.52 - HILONG)*1.25
 
-    !  SET THE EQUATION NUMBER
-
-    if (CFG_VARIANTCD .eq. 'ON') then
-       SPCODE = JSP2ON(ISPC)
-    else
-       SPCODE = NSP(ISPC,1)(1:2)
-    end if
+    !  THE CALLER SETS THE 2-CHARACTER US SPECIES CODE THAT SELECTS THE EQUATION.
 
     select case (SPCODE)
     case('AB ') !AMERICAN BEECH (531)
@@ -2502,6 +2513,6 @@ contains
     if (CW .gt.99.9) CW = 99.9
 
     return
-  end subroutine CWCALC_LS
+  end subroutine CWCALC_LS_CODE
 
 end module CWCALC_LS_MOD

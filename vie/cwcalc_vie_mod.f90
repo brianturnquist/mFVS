@@ -10,16 +10,28 @@
 module CWCALC_VIE_MOD
   implicit none
   private
-  public :: CWCALC_VIE
+  public :: CWCALC_VIE, CWCALC_VIE_EQUATION
 
 contains
 
   subroutine CWCALC_VIE(ISPC,P,D,H,CR,IICR,CW,IWHO,JSTND2)
+    use CONTRL_MOD, only: VARACD
+    implicit none
+    integer :: ISPC,IICR,IWHO,JSTND2
+    real    :: P,D,H,CR,CW
+
+    call CWCALC_VIE_EQUATION(VARACD,ISPC,P,D,H,CR,IICR,CW,IWHO,JSTND2)
+  end subroutine CWCALC_VIE
+
+  ! VARACD selects the variant's species-to-equation map. SP23 passes a
+  ! donor code and donor species index; default runs pass the run's code.
+  subroutine CWCALC_VIE_EQUATION(VARACD,ISPC,P,D,H,CR,IICR,CW,IWHO,JSTND2)
     use R5CRWD_MOD, only: R5CRWD
     use DBCHK_MOD, only: DBCHK
     use PLOT_MOD, only: IFOR, KODFOR, BA, ELEV, TLAT, TLONG
-    use CONTRL_MOD, only: VARACD, ICYC
+    use CONTRL_MOD, only: ICYC
     implicit none
+    character(len=2), intent(in) :: VARACD
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -2413,6 +2425,6 @@ contains
     if (CW .lt.0.5) CW = 0.5
     if (CW .gt.99.9) CW = 99.9
     return
-  end subroutine CWCALC_VIE
+  end subroutine CWCALC_VIE_EQUATION
 
 end module CWCALC_VIE_MOD
