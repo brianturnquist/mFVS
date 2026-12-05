@@ -170,14 +170,8 @@ module VARIANT_DEFAULTS_MOD
   use ECIN_ECON_MOD, only: ECIN_ECON, ECKEY_ECON
   use ECNGET_PG_MOD, only: ECNGET_PG
   use ECNPUT_PG_MOD, only: ECNPUT_PG
-  use ECOCLS_BM_MOD, only: ECOCLS_BM
-  use ECOCLS_CA_MOD, only: ECOCLS_CA
-  use ECOCLS_EC_MOD, only: ECOCLS_EC
+  use ECOCLS_FAMILY_MOD, only: ECOCLS_FAMILY
   use ECOCLS_MOD, only: ECOCLS_BIND, ECOCLS_IFACE
-  use ECOCLS_NC_MOD, only: ECOCLS_NC
-  use ECOCLS_PN_MOD, only: ECOCLS_PN
-  use ECOCLS_SO_MOD, only: ECOCLS_SO
-  use ECOCLS_WC_MOD, only: ECOCLS_WC
   use ECSETP_ECON_MOD, only: ECSETP_ECON
   use ECSTATUS_ECON_MOD, only: ECSTATUS_ECON, GETISPRETENDACTIVE_ECON
   use ECVOL_ECON_MOD, only: ECVOL_ECON
@@ -1507,7 +1501,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_BM, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -1682,7 +1676,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_CA, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -2390,7 +2384,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_EC, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -3289,7 +3283,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_NC, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -3639,7 +3633,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_CA, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -3989,7 +3983,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_PN, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -4166,7 +4160,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_PN, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -4516,7 +4510,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_SO, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -5042,7 +5036,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_WC, &
+           &ECOCLS=ECOCLS_FAMILY, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &

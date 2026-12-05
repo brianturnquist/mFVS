@@ -226,7 +226,7 @@ end subroutine BLKDAT_IE
 !     TOOK FROM A MANIFEST-SELECTED INCLUDE UNTIL SP11 + MOD14.
 
 subroutine BLKINIT_IE()
-  use CUBRDS_IE_MOD, only: CUBRDS_IE
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_BASE_MOD, only: FMCBLK_BASE
   use FMBIOGRP_IE_MOD, only: FMBIOGRP_IE
   use RDBLK1IE_MOD, only: RDBLK1_IE
@@ -240,7 +240,7 @@ subroutine BLKINIT_IE()
   end interface
 
   call BLKDAT_IE
-  call CUBRDS_IE
+  call CUBRDS_FAMILY
   call FMCBLK_BASE
   call FMBIOGRP_IE
   call RDBLK1_IE

@@ -190,7 +190,7 @@ end subroutine BLKDAT_KT
 !     TOOK FROM A MANIFEST-SELECTED INCLUDE UNTIL SP11 + MOD14.
 
 subroutine BLKINIT_KT()
-  use CUBRDS_KT_MOD, only: CUBRDS_KT
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_BASE_MOD, only: FMCBLK_BASE
   use FMBIOGRP_KT_MOD, only: FMBIOGRP_KT
   use RDBLK1_MOD, only: RDBLK1_KT
@@ -204,7 +204,7 @@ subroutine BLKINIT_KT()
   end interface
 
   call BLKDAT_KT
-  call CUBRDS_KT
+  call CUBRDS_FAMILY
   call FMCBLK_BASE
   call FMBIOGRP_KT
   call RDBLK1_KT

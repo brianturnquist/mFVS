@@ -279,7 +279,7 @@ end subroutine BLKDAT_AK
 !     ITS DISPATCHERS HAVE BEEN BOUND. KEEP THE NATIVE INITIALIZER ORDER.
 
 subroutine BLKINIT_AK()
-  use CUBRDS_AK_MOD, only: CUBRDS_AK
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_AK_MOD, only: FMCBLK_AK
   use ESBLKD_ESTB_MOD, only: ESBLKD_ESTB
   implicit none
@@ -291,7 +291,7 @@ subroutine BLKINIT_AK()
   end interface
 
   call BLKDAT_AK
-  call CUBRDS_AK
+  call CUBRDS_FAMILY
   call FMCBLK_AK
   call ESBLKD_ESTB
 end subroutine BLKINIT_AK

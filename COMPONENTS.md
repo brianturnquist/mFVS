@@ -407,7 +407,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `ECKEY` | `ECKEY_ECON`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `ECKEY_STUB`: BC, ON |
 | `ECNGET` | `ECNGET_PG`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `ECNGET_STUB`: BC, ON |
 | `ECNPUT` | `ECNPUT_PG`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `ECNPUT_STUB`: BC, ON |
-| `ECOCLS` | `ECOCLS_BM`: BM; `ECOCLS_CA`: CA, OC; `ECOCLS_EC`: EC; `ECOCLS_NC`: NC; `ECOCLS_PN`: OP, PN; `ECOCLS_SO`: SO; `ECOCLS_WC`: WC; `unbound`: AK, BC, CI, CR, CS, EM, IE, KT, LS, NE, ON, SN, TT, UT, WS |
+| `ECOCLS` | `ECOCLS_FAMILY`: BM, CA, EC, NC, OC, OP, PN, SO, WC; `unbound`: AK, BC, CI, CR, CS, EM, IE, KT, LS, NE, ON, SN, TT, UT, WS |
 | `ECSETP` | `ECSETP_ECON`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `ECSETP_STUB`: BC, ON |
 | `ECSTATUS` | `ECSTATUS_ECON`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `ECSTATUS_STUB`: BC, ON |
 | `ECVOL` | `ECVOL_ECON`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `ECVOL_STUB`: BC, ON |

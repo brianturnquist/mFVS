@@ -215,7 +215,7 @@ end subroutine BLKDAT_TT
 !     ITS DISPATCHERS HAVE BEEN BOUND. KEEP THE NATIVE INITIALIZER ORDER.
 
 subroutine BLKINIT_TT()
-  use CUBRDS_TT_MOD, only: CUBRDS_TT
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_TT_MOD, only: FMCBLK_TT
   use RDBLK1TT_MOD, only: RDBLK1_TT
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
@@ -228,7 +228,7 @@ subroutine BLKINIT_TT()
   end interface
 
   call BLKDAT_TT
-  call CUBRDS_TT
+  call CUBRDS_FAMILY
   call FMCBLK_TT
   call RDBLK1_TT
   call ESBLKD_STRP

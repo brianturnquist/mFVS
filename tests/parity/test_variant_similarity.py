@@ -90,10 +90,16 @@ class LiveReport(unittest.TestCase):
         self.assertIn("fvsvol+varvol", families)
 
     def test_initializer_tables_are_data(self) -> None:
-        cubrds = next(f for f in self.report["families"] if f["family"] == "cubrds")
-        self.assertEqual(cubrds["tier"], "<=5%")
-        self.assertTrue(all(m["role"] == "initializer" for m in cubrds["implementations"]))
+        fmcblk = next(f for f in self.report["families"] if f["family"] == "fmcblk")
+        self.assertEqual(fmcblk["tier"], "<=5%")
+        self.assertTrue(all(m["role"] == "initializer" for m in fmcblk["implementations"]))
 
+    def test_merged_families_are_listed_not_measured(self) -> None:
+        merged = {m["family"]: m for m in self.report["merged"]}
+        self.assertEqual(len(merged["ecocls"]["variants"]), 9)
+        self.assertEqual(len(merged["cubrds"]["variants"]), 23)
+        measured = {f["family"] for f in self.report["families"]} | {s["family"] for s in self.report["singletons"]}
+        self.assertFalse({"ecocls", "cubrds", "ecocls_family", "cubrds_family"} & measured)
 
 if __name__ == "__main__":
     unittest.main()

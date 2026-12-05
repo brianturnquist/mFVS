@@ -244,7 +244,7 @@ end subroutine BLKDAT_WS
 !     ITS DISPATCHERS HAVE BEEN BOUND. KEEP THE NATIVE INITIALIZER ORDER.
 
 subroutine BLKINIT_WS()
-  use CUBRDS_WS_MOD, only: CUBRDS_WS
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_WS_MOD, only: FMCBLK_WS
   use RDBLK1WS_MOD, only: RDBLK1_WS
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
@@ -257,7 +257,7 @@ subroutine BLKINIT_WS()
   end interface
 
   call BLKDAT_WS
-  call CUBRDS_WS
+  call CUBRDS_FAMILY
   call FMCBLK_WS
   call RDBLK1_WS
   call ESBLKD_STRP

@@ -15,7 +15,8 @@ Implementations and families
   the same dispatched name are joined (FORMCL_BASE and FORMCL_FVS_BM).
   Dispatchers, stubs and legacy `_CHECKED` wrappers are not candidates: a
   stub is the absence of an extension, and a wrapper only forwards to the
-  module beside it.
+  module beside it. A `<name>_family_mod.f90` is an already merged family
+  (MRG02 onwards); it is listed, not measured.
 
 Variants served
   For each default, reachability starts from the main program, the MOD09 API
@@ -249,12 +250,16 @@ def build_report(index: dict | None = None) -> dict:
     wrappers = {path for path, found in units_in.items()
                 if all(any(re.search(r"\w+_CHECKED\s*=>", use, re.I) for use in u["uses"]) for u in found)}
 
-    candidates = []
+    candidates, merged = [], []
     for path, record in sorted(index["files"].items()):
         if (not path.endswith(".f90") or record["include"] or record["family"].startswith("boundary")
                 or path.startswith("dispatch/") or path == TABLE):
             continue
         key, tag = family_key(path)
+        if key.endswith("_family"):
+            merged.append({"family": key.removesuffix("_family"), "path": path,
+                           "variants": sorted(served.get(path, ()))})
+            continue
         if key.endswith("_stub") or path in wrappers:
             continue
         if tag or len(served.get(path, ())) < len(VARIANTS):
@@ -334,6 +339,7 @@ def build_report(index: dict | None = None) -> dict:
         "candidates": len(candidates),
         "candidate_statements": sum(sum(map(len, source_statements(p)[:2])) for _, p in candidates),
         "singletons": singletons,
+        "merged": merged,
         "families": families,
         "summary": summary,
         "mean_shared_with_closest": (1 - sum(m["absent_fraction"] for m in multi) / len(multi)) if multi else 0.0,
@@ -347,6 +353,9 @@ def print_report(report: dict) -> None:
           f"{report['candidate_statements']} statements")
     print(f"No sibling: {len(report['singletons'])} files; "
           f"{len(families)} families hold {files} files")
+    if report["merged"]:
+        print("Already merged (follow-on C): " + ", ".join(
+            f"{m['family']} ({len(m['variants'])} variants)" for m in report["merged"]))
     print(f"Mean share of an implementation's logic found in its closest sibling: "
           f"{report['mean_shared_with_closest']:.0%}")
     print()

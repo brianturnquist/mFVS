@@ -248,6 +248,25 @@ script's docstring states the masking rules and how variant use is
 derived; `--family` lists the statements that differ and `--json` prints
 everything. It reads the source tree only and needs no build.
 
+## Merged variant families (MRG02)
+
+```sh
+python3 -B tests/parity/check_merged_families.py
+python3 -B tests/parity/check_merged_families.py --family ECOCLS --static-only
+```
+
+The script checks each merged family (`vbase/*_family_mod.f90`) against
+the per-variant implementations it replaced, read from git at the
+family's pre-merge revision. It compares every table with the original
+values and literal text, checks the variant mapping against the pre-merge
+and current callers, and checks that the routine's statements are the
+original's. It then builds one probe program from the originals and the
+family module and compares every row, call result and state element bit
+for bit at `-O2 -ffp-contract=off`, at `-O0` with bounds checking and under
+gcov, which must show every executable line run. It needs GNU Fortran and
+its matching `gcov`, and runs in about ten seconds. Add a family to
+`FAMILIES` with its pre-merge revision when it is merged.
+
 ## State images (MOD25)
 
 ```sh

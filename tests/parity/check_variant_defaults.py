@@ -73,6 +73,10 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     manifests = git(ROOT, "ls-tree", "--name-only", f"{SP14}:bin")
     variants = sorted(code.upper() for code in re.findall(r"(?m)^FVS([a-z]{2})_sourceList\.txt$", manifests))
     assert len(variants) == 24 and sorted(rows) == variants
+    from check_merged_families import FAMILIES, provenance
+    merged = {(f"{family}_{table}", variant): f"{family}_FAMILY"
+              for family, (source, _) in FAMILIES.items()
+              for table, _, served in provenance(family, source) for variant in served}
     for code, row in rows.items():
         lower = code.lower()
         native = git(ROOT, "show", f"{SP14}:bin/FVS{lower}_sourceList.txt").removeprefix("../")
@@ -80,6 +84,9 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         binder = Path(native).parent.parent / f"bindimpl_{lower}_mod.f90"
         bindings = git(ROOT, "show", f"{SP14}:{binder.as_posix()}")
         expected = dict(re.findall(r"(?m)^ *call (\w+)_BIND\((\w+)\)", bindings))
+        # MRG02 onwards: a merged family replaces the implementations its
+        # provenance header lists, for exactly the variants listed there.
+        expected = {key: merged.get((value, code), value) for key, value in expected.items()}
         assert {key: value for key, value in row.items() if key in fields} == expected, code
         assert row["initialize"] == f"BLKINIT_{code}", code
         for key, parameter in EXTENTS.items():

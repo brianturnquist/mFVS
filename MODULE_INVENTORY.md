@@ -719,7 +719,7 @@ python3 -B tests/parity/check_state_images.py --owners
 | `SVS_STATE_MOD` | SVDATA, SVDEAD, SVRCOM | 1 |  | SVINIT | GETSTD | 20 |
 | `TWIGCOM_MOD` | TWIGCOM |  |  | GRINIT_xx (1) |  | 1 |
 | `VARCOM_MOD` | VARCHR, VARCOM |  | BLKDAT_xx (11) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 37 |
-| `VOLSTD_MOD` | VOLCHR, VOLSTD |  | CUBRDS_xx (20) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 31 |
+| `VOLSTD_MOD` | VOLCHR, VOLSTD |  | CUBRDS_FAMILY | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 31 |
 | `WORKCM_MOD` | WORKCM |  |  | GRINIT_VBASE, GRINIT_xx (20) |  | 8 |
 
 The columns are lifetimes, in order:

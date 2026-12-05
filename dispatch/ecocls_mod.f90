@@ -5,10 +5,9 @@
 ! Per-variant dispatcher for ECOCLS (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: ECOCLS_BM (BM); ECOCLS_CA (CA, OC); ECOCLS_EC (EC);
-! ECOCLS_NC (NC); ECOCLS_PN (OP, PN); ECOCLS_SO (SO); ECOCLS_WC (WC).
-! dispatch/ecocls_ext.f90 keeps the legacy external symbols (ECOCLS) for
-! callers outside the model.
+! Implementation: ECOCLS_FAMILY (vbase/ecocls_family_mod.f90) for BM, CA,
+! EC, NC, OC, OP, PN, SO and WC; MRG02 merged the seven per-variant
+! implementations into it.
 module ECOCLS_MOD
   implicit none
   private

@@ -293,7 +293,7 @@ end subroutine BLKDAT_NE
 !     ITS DISPATCHERS HAVE BEEN BOUND. KEEP THE NATIVE INITIALIZER ORDER.
 
 subroutine BLKINIT_NE()
-  use CUBRDS_NE_MOD, only: CUBRDS_NE
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_NE_MOD, only: FMCBLK_NE
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
   implicit none
@@ -305,7 +305,7 @@ subroutine BLKINIT_NE()
   end interface
 
   call BLKDAT_NE
-  call CUBRDS_NE
+  call CUBRDS_FAMILY
   call FMCBLK_NE
   call ESBLKD_STRP
 end subroutine BLKINIT_NE

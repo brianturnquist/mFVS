@@ -137,6 +137,14 @@ After changing a binding, a donor list or a variant guard in the shared
 --write` to regenerate the tables in [COMPONENTS.md](COMPONENTS.md). The
 script without `--write` fails while the tables are out of date.
 
+Some families have been merged into one routine with a table per variant
+(`vbase/ecocls_family_mod.f90`, `vbase/cubrds_family_mod.f90`). Change a
+variant's values in its table, not in a new copy of the routine. The
+module's header lists the upstream USFS files that each table came from and
+the upstream commit last reconciled; a ported upstream change is a model
+change. After editing a family module, run
+`python3 -B tests/parity/check_merged_families.py`.
+
 ## Commits and pull requests
 
 Keep commits small and focused, with messages that say what changed and why. In a pull request, describe the change, list the variants it affects and report how you verified it. Say which variants you compared against the reference and whether any output differed. For a model-changing fix, link the [FOUND_BUGS.md](FOUND_BUGS.md) entry it resolves, summarize how results change, and update or remove that entry.

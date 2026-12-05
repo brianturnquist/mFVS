@@ -176,7 +176,7 @@ end subroutine BLKDAT_NC
 !     ITS DISPATCHERS HAVE BEEN BOUND. KEEP THE NATIVE INITIALIZER ORDER.
 
 subroutine BLKINIT_NC()
-  use CUBRDS_NC_MOD, only: CUBRDS_NC
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_NC_MOD, only: FMCBLK_NC
   use RDBLK1NC_MOD, only: RDBLK1_NC
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
@@ -189,7 +189,7 @@ subroutine BLKINIT_NC()
   end interface
 
   call BLKDAT_NC
-  call CUBRDS_NC
+  call CUBRDS_FAMILY
   call FMCBLK_NC
   call RDBLK1_NC
   call ESBLKD_STRP

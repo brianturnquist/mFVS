@@ -549,6 +549,15 @@ def owner_report(tree: Path, data: dict) -> tuple[list[dict], list[str]]:
             if user["assignments"] and name != owner:
                 writers.setdefault(name, set()).update(a.upper() for a in user["assignments"])
         chosen = {name for name in writers if name in selection}
+        # A contained helper reached from an initializer writes for its host
+        # (COPY_TABLES in CUBRDS_FAMILY, MRG02); list the host.
+        hosts = {}
+        for name in chosen:
+            for uid in named.get(name, []):
+                unit = units[uid]
+                while unit.get("parent") in units and units[unit["parent"]]["kind"] != "module":
+                    unit = units[unit["parent"]]
+                hosts[name] = unit["name"].upper()
         stand = {name for name in writers if STAND.match(name) and name not in selection}
         restart = {name for name in writers if RESTART.match(name)}
         other = set(writers) - chosen - stand - restart
@@ -557,7 +566,8 @@ def owner_report(tree: Path, data: dict) -> tuple[list[dict], list[str]]:
                 conflicts.append(f"{owner}.{member}: module DATA and {name}")
         rows.append({"owner": owner, "source": item["source"],
                      "blocks": sorted(b for b, o in STATE_OWNERS.items() if o == owner),
-                     "load": sorted(loaded), "selection": sorted(chosen), "stand": sorted(stand),
+                     "load": sorted(loaded), "selection": sorted({hosts.get(n, n) for n in chosen}),
+                     "stand": sorted(stand),
                      "restart": sorted(restart), "other_writers": len(other)})
     return rows, conflicts
 

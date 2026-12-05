@@ -226,7 +226,7 @@ end subroutine BLKDAT_OC
 !     ITS DISPATCHERS HAVE BEEN BOUND. KEEP THE NATIVE INITIALIZER ORDER.
 
 subroutine BLKINIT_OC()
-  use CUBRDS_CA_MOD, only: CUBRDS_CA
+  use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
   use FMCBLK_CA_MOD, only: FMCBLK_CA
   use ESBLKD_STRP_MOD, only: ESBLKD_STRP
   implicit none
@@ -238,7 +238,7 @@ subroutine BLKINIT_OC()
   end interface
 
   call BLKDAT_OC
-  call CUBRDS_CA
+  call CUBRDS_FAMILY
   call FMCBLK_CA
   call ESBLKD_STRP
 end subroutine BLKINIT_OC

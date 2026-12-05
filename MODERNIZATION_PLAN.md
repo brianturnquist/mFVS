@@ -4049,7 +4049,7 @@ component-owned coefficients.
      inventory and `component_tables.py` pass; binding changes regenerate
      COMPONENTS.md.
 
-- [ ] **MRG02 — Pilot.**
+- [x] **MRG02 — Pilot.**
   Depends on MRG01. Merge one logic family from the ≤5% tier (`ECOCLS` or
   `FMCROW`) and one initializer family (`CUBRDS` or `FMCBLK`). MRG01 chose
   ECOCLS and CUBRDS, using its method, bit-identity checks and upstream
@@ -4057,6 +4057,91 @@ component-owned coefficients.
   all 24 defaults bit-identical against the re-pinned reference, the
   direct checks pass, the merged implementations' former files are
   deleted, and the binding table names one implementation per family.
+
+  *ECOCLS.* `vbase/ecocls_family_mod.f90` replaces the seven ECOCLS_XX
+  files. Each plant-association table is a `type(ECOCLS_ROW), parameter`
+  array whose elements are the original DATA rows, in order, with their
+  comments and reference keys. ECOCLS_FAMILY selects the table for
+  `CFG_VARIANTCD` and runs the lookup once, with `TABLE(K)%PA` in place of
+  `PA(K)`. The method in MRG01 names one array per column; a row type was
+  used instead because all seven tables share one column layout, and it
+  keeps each upstream DATA row on one line. The SP15 table binds
+  ECOCLS_FAMILY for BM, CA, EC, NC, OC, OP, PN, SO and WC.
+
+  *CUBRDS.* `vbase/cubrds_family_mod.f90` replaces the twenty CUBRDS_XX
+  initializers. Each variant's eight volume tables are named constants,
+  `real, parameter :: CUBRDS_CFVEQS_IE(7,MAXSP_IE)` and so on, sized by the
+  native species count. Eight variants assigned whole tables from one value
+  (`= 0.0001`); those constants are initialized the same way. SO, UT and WS
+  assigned arrays in column sections; their sections are joined in column
+  order. CUBRDS_FAMILY copies the selected variant's tables into
+  VOLSTD_MOD in the original order. All 23 BLKINITs that called a
+  CUBRDS_XX call CUBRDS_FAMILY at the same point. CUBRDS has no
+  dispatcher, so the binding criterion here is that one routine is called.
+
+  Both modules carry the upstream provenance header that MRG01 requires.
+  `check_merged_families.py` reads that header, so it also checks the
+  header. Both modules have a `case default` that calls DISPATCH_UNBOUND
+  for a variant without a table.
+
+  *Checks.* `tests/parity/check_merged_families.py` implements MRG01's
+  checks 1–4. It reads the originals from git at `6f96cfb4`.
+  1. Transcription: every table matches the original values' text and
+     type, in order. The variants of each table match both the pre-merge
+     callers (SP15 rows, BLKINIT calls) and the current ones.
+  2. Conversion: the probe reads every original DATA row through the
+     original declarations, including ECOCLS's SCIEN column, which the
+     lookup never returns.
+  3. Folding: the lookup's statements equal each original's after the
+     table mapping. COPY_TABLES contains no literal except each section's
+     lower bound of 1.
+  4. Direct: originals and family run in one probe at `-O2
+     -ffp-contract=off` with the FPE traps, at `-O0` with bounds checking,
+     and under gcov. The plan asked for two libraries; with the originals
+     and the family compiled together under the same flags, the probe needs
+     no library build and gives gcov the merged routine.
+
+  Four planted faults were each caught. A table value written as `899.0`
+  for `899.`, with the same bits, was caught by transcription only. A
+  changed site index failed 7 lookups. A dropped OP case failed 244. A
+  last-digit change in a WS coefficient failed one state comparison.
+
+  Result, 4 December 2026, on macOS arm64. The direct check passed at
+  every setting. ECOCLS matched 924 rows and 3,041 lookups, covering every
+  ecoclass, every row index, unknown, blank and other variants' codes, and
+  starting indices of 0 and -1. CUBRDS matched 79,488 state elements for
+  23 variants, including the untouched columns beyond each native count.
+  Both families' unbound cases were reached. gcov showed every executable
+  line run, except the END MODULE line, where gfortran places the
+  derived-type copy helper. Make and CMake each matched corrected SP17
+  (`3ecc8af7`) and the immediate `6f96cfb4` for all 24 defaults. The SP15
+  library probe matched 24/24 first-call images against a `6f96cfb4`
+  library. The API boundary, memory-table client, SP23 donors (835
+  configurations), component configuration and crosswalk checks and the
+  module inventory passed. State images matched SP17 at all 14,585
+  checkpoints of the 24 defaults, including the one after variant
+  selection, where the VOLSTD tables are set; only CASEID is masked.
+  `check_variant_defaults.py` now maps a merged table's SP14 binding to
+  its family. `component_tables.py` regenerated COMPONENTS.md. The owners
+  report lists a contained helper under its host (VOLSTD_MOD:
+  CUBRDS_FAMILY). `variant_similarity.py` lists merged families instead
+  of measuring them. A repeated build does nothing, and touching a family
+  module recompiles only that module. The build has one unused-label
+  warning in ECOCLS_LOOKUP, which each of the seven originals also had.
+
+  *For the MRG03 decision.* ECOCLS went from 7 files, 4,896 lines and
+  414 statements to 1 file, 4,189 lines and 86 statements. CUBRDS went
+  from 20 files, 2,807 lines and 432 statements to 1 file, 2,454 lines and
+  232 statements. The lines are mostly tables that moved; the logic now
+  exists once. The diff is large but mechanical: conversion scripts
+  generated both modules, and the transcription check, not a reader,
+  verifies the tables. Review effort is the family routine, the select
+  case, the header and the callers, about 250 lines for the pair. The
+  family checker runs in about ten seconds. The program-level checks are
+  the usual suite runs. Each family needed a few family-specific rules in
+  the checker (150 to 200 lines each): the DATA row layout for ECOCLS and
+  the section assignments for CUBRDS. MRG03's families will need similar
+  extractors.
 
 - [ ] **MRG03 — Merge the remaining ≤15% families.**
   Depends on MRG02 and a recorded decision to continue after the pilot.

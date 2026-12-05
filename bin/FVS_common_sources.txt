@@ -146,7 +146,7 @@
 ../ak/ccfcal_ak_mod.f90
 ../vbase/cratet_mod.f90
 ../ak/crown_ak_mod.f90
-../ak/cubrds_ak_mod.f90
+../vbase/cubrds_family_mod.f90
 ../vbase/dgdriv_mod.f90
 ../vbase/dgf_mod.f90
 ../ak/dubscr_ak_mod.f90
@@ -1049,10 +1049,9 @@
 ../bm/bratio_bm_mod.f90
 ../bm/ccfcal_bm_mod.f90
 ../bm/crown_bm_mod.f90
-../bm/cubrds_bm_mod.f90
 ../vbase/dgfeqs_mod.f90
 ../bm/dubscr_bm_mod.f90
-../bm/ecocls_bm_mod.f90
+../vbase/ecocls_family_mod.f90
 ../bm/findag_bm_mod.f90
 ../bm/forkod_bm_mod.f90
 ../bm/formcl_fvs_bm_mod.f90
@@ -1082,10 +1081,8 @@
 ../ca/bratio_ca_mod.f90
 ../ca/ccfcal_ca_mod.f90
 ../vbase/crown_ca_mod.f90
-../ca/cubrds_ca_mod.f90
 ../ca/dubscr_ca_mod.f90
 ../vbase/dunn_vbase_mod.f90
-../ca/ecocls_ca_mod.f90
 ../ca/findag_ca_mod.f90
 ../ca/forkod_ca_mod.f90
 ../ca/formcl_fvs_ca_mod.f90
@@ -1119,7 +1116,6 @@
 ../ci/bratio_ci_mod.f90
 ../ci/ccfcal_ci_mod.f90
 ../ci/crown_ci_mod.f90
-../ci/cubrds_ci_mod.f90
 ../ci/dubscr_ci_mod.f90
 ../ci/findag_ci_mod.f90
 ../ci/forkod_ci_mod.f90
@@ -1156,7 +1152,6 @@
 ../cr/bratio_cr_mod.f90
 ../cr/ccfcal_cr_mod.f90
 ../cr/crown_cr_mod.f90
-../cr/cubrds_cr_mod.f90
 ../cr/cutstk_cr_mod.f90
 ../cr/dubscr_cr_mod.f90
 ../cr/findag_cr_mod.f90
@@ -1185,7 +1180,6 @@
 ../cs/balmod_cs_mod.f90
 ../cs/blkdat_cs.f90
 ../cs/crown_cs_mod.f90
-../cs/cubrds_cs_mod.f90
 ../cs/cutstk_cs_mod.f90
 ../cs/findag_cs_mod.f90
 ../cs/forkod_cs_mod.f90
@@ -1217,9 +1211,7 @@
 ../ec/bratio_ec_mod.f90
 ../ec/ccfcal_ec_mod.f90
 ../ec/crown_ec_mod.f90
-../ec/cubrds_ec_mod.f90
 ../ec/dubscr_ec_mod.f90
-../ec/ecocls_ec_mod.f90
 ../ec/findag_ec_mod.f90
 ../ec/forkod_ec_mod.f90
 ../ec/formcl_fvs_ec_mod.f90
@@ -1244,7 +1236,6 @@
 ../em/blkdat_em.f90
 ../em/ccfcal_em_mod.f90
 ../em/crown_em_mod.f90
-../em/cubrds_em_mod.f90
 ../em/dubscr_em_mod.f90
 ../em/findag_em_mod.f90
 ../em/forkod_em_mod.f90
@@ -1277,7 +1268,6 @@
 ../ie/blkdat_ie.f90
 ../ie/ccfcal_ie_mod.f90
 ../ie/crown_ie_mod.f90
-../ie/cubrds_ie_mod.f90
 ../ie/dubscr_ie_mod.f90
 ../ie/forkod_ie_mod.f90
 ../ie/formcl_ie_mod.f90
@@ -1302,7 +1292,6 @@
 ../kt/cftopk_kt_mod.f90
 ../kt/cfvol_kt_mod.f90
 ../kt/crown_kt_mod.f90
-../kt/cubrds_kt_mod.f90
 ../kt/dubscr_kt_mod.f90
 ../kt/findag_kt_mod.f90
 ../kt/forkod_kt_mod.f90
@@ -1327,7 +1316,6 @@
 ../ls/blkdat_ls.f90
 ../ls/bratio_ls_mod.f90
 ../ls/crown_ls_mod.f90
-../ls/cubrds_ls_mod.f90
 ../ls/cutstk_ls_mod.f90
 ../ls/forkod_ls_mod.f90
 ../ls/habtyp_ls_mod.f90
@@ -1347,9 +1335,7 @@
 ../nc/bratio_nc_mod.f90
 ../nc/ccfcal_nc_mod.f90
 ../nc/crown_nc_mod.f90
-../nc/cubrds_nc_mod.f90
 ../nc/dubscr_nc_mod.f90
-../nc/ecocls_nc_mod.f90
 ../nc/findag_nc_mod.f90
 ../nc/forkod_nc_mod.f90
 ../nc/formcl_nc_mod.f90
@@ -1373,7 +1359,6 @@
 ../ne/balmod_ne_mod.f90
 ../ne/blkdat_ne.f90
 ../ne/crown_ne_mod.f90
-../ne/cubrds_ne_mod.f90
 ../ne/cutstk_ne_mod.f90
 ../ne/findag_ne_mod.f90
 ../ne/forkod_ne_mod.f90
@@ -1419,7 +1404,6 @@
 ../canada/on/blkdat_on.f90
 ../canada/on/bratio_on_mod.f90
 ../canada/on/crown_on_mod.f90
-../canada/on/cubrds_on_mod.f90
 ../canada/on/cutstk_on_mod.f90
 ../canada/on/dgbnd_on_mod.f90
 ../canada/on/dunn_on_mod.f90
@@ -1449,14 +1433,12 @@
 ../op/sitset_op_mod.f90
 ../pn/bratio_pn_mod.f90
 ../pn/ccfcal_pn_mod.f90
-../pn/ecocls_pn_mod.f90
 ../pn/forkod_pn_mod.f90
 ../pn/formcl_fvs_pn_mod.f90
 ../pn/habtyp_pn_mod.f90
 ../pn/htcalc_pn_mod.f90
 ../pn/sichg_pn_mod.f90
 ../vwc/smhgdg_mod.f90
-../wc/cubrds_wc_mod.f90
 ../wc/dgbnd_wc_mod.f90
 ../wc/dubscr_wc_mod.f90
 ../wc/findag_wc_mod.f90
@@ -1477,7 +1459,6 @@
 ../sn/blkdat_sn.f90
 ../sn/bratio_sn_mod.f90
 ../sn/crown_sn_mod.f90
-../sn/cubrds_sn_mod.f90
 ../sn/dgbnd_sn_mod.f90
 ../sn/dubscr_sn_mod.f90
 ../sn/findag_sn_mod.f90
@@ -1500,10 +1481,8 @@
 ../so/bratio_so_mod.f90
 ../so/ccfcal_so_mod.f90
 ../so/crown_so_mod.f90
-../so/cubrds_so_mod.f90
 ../so/dubscr_so_mod.f90
 ../so/dunn_so_mod.f90
-../so/ecocls_so_mod.f90
 ../so/findag_so_mod.f90
 ../so/forkod_so_mod.f90
 ../so/formcl_fvs_so_mod.f90
@@ -1532,7 +1511,6 @@
 ../tt/bratio_tt_mod.f90
 ../tt/ccfcal_tt_mod.f90
 ../tt/crown_tt_mod.f90
-../tt/cubrds_tt_mod.f90
 ../tt/dubscr_tt_mod.f90
 ../tt/findag_tt_mod.f90
 ../tt/forkod_tt_mod.f90
@@ -1556,7 +1534,6 @@
 ../ut/bratio_ut_mod.f90
 ../ut/ccfcal_ut_mod.f90
 ../ut/crown_ut_mod.f90
-../ut/cubrds_ut_mod.f90
 ../ut/dubscr_ut_mod.f90
 ../ut/findag_ut_mod.f90
 ../ut/forkod_ut_mod.f90
@@ -1576,7 +1553,6 @@
 ../wc/blkdat_wc.f90
 ../wc/bratio_wc_mod.f90
 ../wc/ccfcal_wc_mod.f90
-../wc/ecocls_wc_mod.f90
 ../wc/forkod_wc_mod.f90
 ../wc/formcl_fvs_wc_mod.f90
 ../wc/habtyp_wc_mod.f90
@@ -1592,7 +1568,6 @@
 ../ws/bratio_ws_mod.f90
 ../ws/ccfcal_ws_mod.f90
 ../ws/crown_ws_mod.f90
-../ws/cubrds_ws_mod.f90
 ../ws/dgbnd_ws_mod.f90
 ../ws/dubscr_ws_mod.f90
 ../ws/dunn_ws_mod.f90
