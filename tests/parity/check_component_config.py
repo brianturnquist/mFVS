@@ -112,7 +112,7 @@ def check_binaries(build: Path) -> None:
             "malformed": ("bark-ratio IE\n", "expected component=variant"),
             "unknown-component": ("unknown=IE\n", "unknown component"),
             "unknown-variant": ("bark-ratio=ZZ\n", "known two-letter donor variant"),
-            "donor": ("bark-ratio=BC\n", "requires species mapping"),
+            "donor": ("bark-ratio=BC\n", "requires a qualified component"),
             "duplicate": ("bark-ratio=IE\nbark-ratio=IE\n", "duplicate component"),
             "long-record": ("bark-ratio=IE #" + "x" * 256, "record exceeds 255 characters"),
         }
@@ -134,7 +134,7 @@ def check_binaries(build: Path) -> None:
 
         api = run(sys.executable, "-B", str(Path(__file__).resolve()), "--api", str(library))
         assert api.returncode == 0, (api.stdout, api.stderr)
-        assert "requires species mapping" in api.stderr, api.stderr
+        assert "requires a qualified component" in api.stderr, api.stderr
         check_report(api.stdout, "IE")
     print(f"PASS {len(variants)}/24 species reports, default output, CLI validation and library setup")
 

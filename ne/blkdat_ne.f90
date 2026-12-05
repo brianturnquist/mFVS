@@ -16,6 +16,7 @@ subroutine BLKDAT_NE
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_NE, FIA_NE, PLANTS_NE
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -104,59 +105,11 @@ subroutine BLKDAT_NE
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'BF ',   'TA ',   'WS ',   'RS ',   'NS ',   'BS ',   'PI ',&
-       &'RN ',   'WP ',   'LP ',   'VP ',   'WC ',   'AW ',   'RC ',&
-       &'JU ',   'EH ',   'HM ',   'OP ',   'JP ',   'SP ',   'TM ',&
-       &'PP ',   'PD ',   'SC ',   'OS ',   'RM ',   'SM ',   'BM ',&
-       &'SV ',   'YB ',   'SB ',   'RB ',   'PB ',   'GB ',   'HI ',&
-       &'PH ',   'SL ',   'SH ',   'MH ',   'AB ',   'AS ',   'WA ',&
-       &'BA ',   'GA ',   'PA ',   'YP ',   'SU ',   'CT ',   'QA ',&
-       &'BP ',   'EC ',   'BT ',   'PY ',   'BC ',   'WO ',   'BR ',&
-       &'CK ',   'PO ',   'OK ',   'SO ',   'QI ',   'WK ',   'PN ',&
-       &'CO ',   'SW ',   'SN ',   'RO ',   'SK ',   'BO ',   'CB ',&
-       &'   ',   'BU ',   'YY ',   'WR ',   'HK ',   'PS ',   'HY ',&
-       &'BN ',   'WN ',   'OO ',   'MG ',   'MV ',   'AP ',   'WT ',&
-       &'BG ',   'SD ',   'PW ',   'SY ',   'WL ',   'BK ',   'BL ',&
-       &'SS ',   'BW ',   'WB ',   'EL ',   'AE ',   'RL ',   'OH ',&
-       &'BE ',   'ST ',   'AI ',   'SE ',   'AH ',   'DW ',   'HT ',&
-       &'HH ',   'PL ',   'PR ']
+  JSP(1:MAXSP_TABLE) = ALPHA_NE
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'012',   '071',   '094',   '097',   '091',   '095',   '090',&
-       &'125',   '129',   '131',   '132',   '241',   '043',   '068',&
-       &'057',   '261',   '260',   '100',   '105',   '110',   '123',&
-       &'126',   '128',   '130',   '299',   '316',   '318',   '314',&
-       &'317',   '371',   '372',   '373',   '375',   '379',   '400',&
-       &'403',   '405',   '407',   '409',   '531',   '540',   '541',&
-       &'543',   '544',   '545',   '621',   '611',   '651',   '746',&
-       &'741',   '742',   '743',   '744',   '762',   '802',   '823',&
-       &'826',   '835',   '800',   '806',   '817',   '827',   '830',&
-       &'832',   '804',   '825',   '833',   '812',   '837',   '813',&
-       &'   ',   '330',   '332',   '374',   '462',   '521',   '591',&
-       &'601',   '602',   '641',   '650',   '653',   '660',   '691',&
-       &'693',   '711',   '712',   '731',   '831',   '901',   '922',&
-       &'931',   '951',   '952',   '970',   '972',   '975',   '998',&
-       &'313',   '315',   '341',   '356',   '391',   '491',   '500',&
-       &'701',   '760',   '761']
+  FIAJSP(1:MAXSP_TABLE) = FIA_NE
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'ABBA  ','LALA  ','PIGL  ','PIRU  ','PIAB  ','PIMA  ','PICEA ',&
-       &'PIRE  ','PIST  ','PITA  ','PIVI2 ','THOC2 ','CHTH2 ','JUVI  ',&
-       &'JUNIP ','TSCA  ','TSUGA ','PINUS ','PIBA2 ','PIEC2 ','PIPU5 ',&
-       &'PIRI  ','PISE  ','PISY  ','2TN   ','ACRU  ','ACSA3 ','ACNI5 ',&
-       &'ACSA2 ','BEAL2 ','BELE  ','BENI  ','BEPA  ','BEPO  ','CARYA ',&
-       &'CAGL8 ','CALA21','CAOV2 ','CAAL27','FAGR  ','FRAXI ','FRAM2 ',&
-       &'FRNI  ','FRPE  ','FRPR  ','LITU  ','LIST2 ','MAAC  ','POTR5 ',&
-       &'POBA2 ','PODE3 ','POGR4 ','POHE4 ','PRSE2 ','QUAL  ','QUMA2 ',&
-       &'QUMU  ','QUST  ','QUERC ','QUCO2 ','QUIM  ','QUNI  ','QUPA2 ',&
-       &'QUPR2 ','QUBI  ','QUMI  ','QURU  ','QUFA  ','QUVE  ','QUPA5 ',&
-       &'      ','AESCU ','AEFL  ','BEOC2 ','CEOC  ','DIVI5 ','ILOP  ',&
-       &'JUCI  ','JUNI  ','MAPO  ','MAGNO ','MAVI2 ','MALUS ','NYAQ2 ',&
-       &'NYSY  ','OXAR  ','PATO2 ','PLOC  ','QUPH  ','ROPS  ','SANI  ',&
-       &'SAAL5 ','TIAM  ','TIAMH ','ULMUS ','ULAM  ','ULRU  ','2TB   ',&
-       &'ACNE2 ','ACPE  ','AIAL  ','AMELA ','CACA18','COFL2 ','CRATA ',&
-       &'OSVI  ','PRUNU ','PRPE2 ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_NE
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

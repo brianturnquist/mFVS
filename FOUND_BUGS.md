@@ -3077,3 +3077,22 @@ on SVS snag output was not measured.
 SVS uses when the fire model is inactive, without changing the payload of
 fire-active restart files. Then compare SVS snag output from the resumed and
 uninterrupted runs.
+
+## 95. OP species translation can index JSPIN at zero
+
+**Variant.** OP, when tree input reaches `SPCTRN_VIE` with a code whose
+translation names `PB` or `WA`.
+
+**Location.** The OP column of `vie/spctrn_vie_mod.f90` contains five
+rules targeting `PB` and four targeting `WA`. OP's first `NSP` column in
+`op/blkdat_op.f90` has neither target. The search leaves `ISPC1` at zero
+and writes `JSPIN(ISPC1)` before substituting `CFG_MAXSP`.
+
+**Confirmation.** A GNU Fortran bounds-checked probe of `54bbc03d` used
+OP's 39 native `NSP` entries. FIA `375` (paper birch) and PLANTS `ALRH2`
+each stopped with index zero in `JSPIN`. The unknown-code path returned
+the other-tree index 39 and FIA `202` returned the Douglas-fir index 16.
+
+**Status.** Unfixed. Decide the intended OP mappings for `PB` and `WA`
+and guard the assignment when a translation has no valid index. SP21
+reports these rows as unresolved when it finds no native donor match.

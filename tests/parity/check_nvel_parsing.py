@@ -479,28 +479,19 @@ def check_volinit(directory: Path, jobs: int) -> None:
                   ("bad-forst", "bad-han"))
 
 
-def block_data_codes(name: str) -> list[str]:
-    """Distinct 4-character values given to NAME by any variant's BLKDAT.
-
-    Since SP07 the former DATA statements are assignments of an array
-    constructor, for example `JSP(1:MAXSP_TABLE) = [character(len=4) :: ...]`.
-    """
-    values = set()
-    statement = re.compile(rf"^\s*{name}\s*(?:\([^)]*\))?\s*=\s*\[[^\]]*?::(.*?)\]", re.I | re.M | re.S)
-    manifest = ROOT / "bin/FVS_sourceList.txt"
-    for entry in source_entries(manifest):
-        if re.search(r"/blkdat_[a-z]{2}\.f90$", entry):
-            text = (manifest.parent / entry).read_text()
-            for block in statement.findall(text):
-                values.update(v.ljust(4)[:4] for v in re.findall(r"'([^']*)'", block))
-    return sorted(values)
+def catalog_codes(name: str) -> list[str]:
+    """Distinct 4-character values supplied to BLKDAT by the native catalog."""
+    source = (ROOT / "base/native_species_mod.f90").read_text(encoding="latin1")
+    statement = rf"(?ms)^ *character\(len=4\), parameter, public :: {name}_[A-Z]{{2}}\(.*?\) = \[.*?::(.*?)\]"
+    return sorted({value.ljust(4)[:4] for block in re.findall(statement, source)
+                   for value in re.findall(r"'([^']*)'", block)})
 
 
 def check_natcrs(directory: Path) -> None:
     """O12: NATCRS's FIA-code READ, forest WRITE and (A) WRITE replacements."""
-    fia, alpha = block_data_codes("FIAJSP"), block_data_codes("JSP")
+    fia, alpha = catalog_codes("FIA"), catalog_codes("ALPHA")
     if len(fia) < 100 or len(alpha) < 100:
-        raise RuntimeError(f"too few block-data codes found: {len(fia)} FIA, {len(alpha)} alpha")
+        raise RuntimeError(f"too few native catalog codes found: {len(fia)} FIA, {len(alpha)} alpha")
     def array(name: str, values: list[str]) -> str:
         items = ",&\n  ".join("'" + v.replace("'", "''") + "'" for v in values)
         # Initialized variables, not parameters: a READ cannot use a constant as its unit.

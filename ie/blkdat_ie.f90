@@ -16,6 +16,7 @@ subroutine BLKDAT_IE
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_IE, FIA_IE, PLANTS_IE
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -154,23 +155,11 @@ subroutine BLKDAT_IE
   !    22 = OTHER HARDWOODS (OH)           (OH FR0M CR)
   !    23 = OTHER SOFTWOODS (OS)           (FR0M NI)
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WP ',   'WL ',   'DF ',   'GF ',   'WH ',   'RC ',   'LP ',&
-       &'ES ',   'AF ',   'PP ',   'MH ',   'WB ',   'LM ',   'LL ',&
-       &'PM ',   'RM ',   'PY ',   'AS ',   'CO ',   'MM ',   'PB ',&
-       &'OH ',   'OS ']
+  JSP(1:MAXSP_TABLE) = ALPHA_IE
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'119',   '073',   '202',   '017',   '263',   '242',   '108',&
-       &'093',   '019',   '122',   '264',   '101',   '113',   '072',&
-       &'133',   '066',   '231',   '746',   '740',   '321',   '375',&
-       &'998',   '299']
+  FIAJSP(1:MAXSP_TABLE) = FIA_IE
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSHE  ','THPL  ','PICO  ',&
-       &'PIEN  ','ABLA  ','PIPO  ','TSME  ','PIAL  ','PIFL2 ','LALY  ',&
-       &'PIMO  ','JUSC2 ','TABR2 ','POTR5 ','POPUL ','ACGL  ','BEPA  ',&
-       &'2TB   ','2TN   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_IE
 
   JTYPE = [integer :: 10,100,110,130,140,160,170,180,190,200,&
        &210,220,230,250,260,280,290,310,320,330,&

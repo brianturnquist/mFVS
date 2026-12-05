@@ -16,6 +16,7 @@ subroutine BLKDAT_NC
   use HTCAL_MOD, only: HCOR2
   use PDEN_MOD, only: REGNBK
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_NC, FIA_NC, PLANTS_NC
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -117,17 +118,11 @@ subroutine BLKDAT_NC
   !    11 = OTHER HARDWOOD (OH)
   !    12 = REDWOOD (RW)                   SEQUIOA SEMPERVIRENS
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'OS ',   'SP ',   'DF ',   'WF ',   'MA ',   'IC ',   'BO ',&
-       &'TO ',   'RF ',   'PP ',   'OH ',   'RW ']
+  JSP(1:MAXSP_TABLE) = ALPHA_NC
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'299',   '117',   '202',   '015',   '361',   '081',   '818',&
-       &'631',   '020',   '122',   '998',   '211']
+  FIAJSP(1:MAXSP_TABLE) = FIA_NC
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'2TN   ','PILA  ','PSME  ','ABCO  ','ARME  ','CADE27','QUKE  ',&
-       &'LIDE3 ','ABMA  ','PIPO  ','2TB   ','SESE3 ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_NC
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

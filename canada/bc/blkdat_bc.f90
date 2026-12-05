@@ -17,6 +17,7 @@ subroutine BLKDAT_BC
   use HTCAL_MOD, only: HCOR2
   use BCPLOT_MOD, only: LV2HTCP
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_BC, FIA_BC, PLANTS_BC
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -79,18 +80,11 @@ subroutine BLKDAT_BC
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: 'PW ','LW ','FD ','BG ','HW ','CW ','PL ','SE ',&
-       &'BL ','PY ','EP ','AT ','AC ','OC ','OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_BC
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'119',   '073',   '202',   '017',   '263',   '242',   '108',&
-       &'093',   '019',   '122',   '375',   '746',   '747',   '202',&
-       &'376']
+  FIAJSP(1:MAXSP_TABLE) = FIA_BC
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSHE  ','THPL  ','PICO  ',&
-       &'PIEN  ','ABLA  ','PIPO  ','BEPA  ','POTR5 ','POBAT ','SOFT  ',&
-       &'HARD  ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_BC
 
   !     JTYPE NOT USED IN BC VARIANT
 

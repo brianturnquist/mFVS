@@ -5,6 +5,7 @@ PROGRAM MAIN
   use FVS_MOD, only: FVS
   use VARIANT_SELECTION_MOD, only: SELECT_COMMAND_LINE_VARIANT
   use COMPONENT_CONFIG_MOD, only: FVS_COMPONENT_CONFIG_ERROR
+  use SPECIES_CROSSWALK_REPORT_MOD, only: CROSSWALK_OPTION, REPORT_SPECIES_CROSSWALK
   use, intrinsic :: iso_fortran_env, only: error_unit
   IMPLICIT NONE
 
@@ -27,6 +28,10 @@ PROGRAM MAIN
     ELSE IF (TRIM(arg) .EQ. '--build-info') THEN
       CALL fvsGetBuildInfo(ibuf, FVS_BUILDINFO_BUFLEN, nch)
       WRITE(*,'(A)') ibuf(1:nch)
+      STOP
+    ELSE IF (arg .EQ. CROSSWALK_OPTION .OR. INDEX(arg,CROSSWALK_OPTION//'=') .EQ. 1) THEN
+      CALL REPORT_SPECIES_CROSSWALK(rtnCode)
+      IF (rtnCode .NE. 0) STOP 1
       STOP
     END IF
   END IF

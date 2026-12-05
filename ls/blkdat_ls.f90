@@ -16,6 +16,7 @@ subroutine BLKDAT_LS
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_LS, FIA_LS, PLANTS_LS
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -97,41 +98,11 @@ subroutine BLKDAT_LS
 
   !  COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'JP ',   'SC ',   'RN ',   'RP ',   'WP ',   'WS ',   'NS ',&
-       &'BF ',   'BS ',   'TA ',   'WC ',   'EH ',   'OS ',   'RC ',&
-       &'BA ',   'GA ',   'EC ',   'SV ',   'RM ',   'BC ',   'AE ',&
-       &'RL ',   'RE ',   'YB ',   'BW ',   'SM ',   'BM ',   'AB ',&
-       &'WA ',   'WO ',   'SW ',   'BR ',   'CK ',   'RO ',   'BO ',&
-       &'NP ',   'BH ',   'PH ',   'SH ',   'BT ',   'QA ',   'BP ',&
-       &'PB ',   '   ',   'BN ',   'WN ',   'HH ',   'BK ',   'OH ',&
-       &'BE ',   'ST ',   'MM ',   'AH ',   'AC ',   'HK ',   'DW ',&
-       &'HT ',   'AP ',   'BG ',   'SY ',   'PR ',   'CC ',   'PL ',&
-       &'WI ',   'BL ',   'DM ',   'SS ',   'MA ']
+  JSP(1:MAXSP_TABLE) = ALPHA_LS
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'105',   '130',   '125',   '125',   '129',   '094',   '091',&
-       &'012',   '095',   '071',   '241',   '261',   '299',   '068',&
-       &'543',   '544',   '742',   '317',   '316',   '762',   '972',&
-       &'975',   '977',   '371',   '951',   '318',   '314',   '531',&
-       &'541',   '802',   '804',   '823',   '826',   '833',   '837',&
-       &'809',   '402',   '403',   '407',   '743',   '746',   '741',&
-       &'375',   '   ',   '601',   '602',   '701',   '901',   '998',&
-       &'313',   '315',   '319',   '391',   '421',   '462',   '491',&
-       &'500',   '660',   '693',   '731',   '761',   '763',   '760',&
-       &'920',   '922',   '923',   '931',   '935']
+  FIAJSP(1:MAXSP_TABLE) = FIA_LS
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIBA2 ','PISY  ','PIRE  ','PIRE  ','PIST  ','PIGL  ','PIAB  ',&
-       &'ABBA  ','PIMA  ','LALA  ','THOC2 ','TSCA  ','2TN   ','JUVI  ',&
-       &'FRNI  ','FRPE  ','PODE3 ','ACSA2 ','ACRU  ','PRSE2 ','ULAM  ',&
-       &'ULRU  ','ULTH  ','BEAL2 ','TIAM  ','ACSA3 ','ACNI5 ','FAGR  ',&
-       &'FRAM2 ','QUAL  ','QUBI  ','QUMA2 ','QUMU  ','QURU  ','QUVE  ',&
-       &'QUEL  ','CACO15','CAGL8 ','CAOV2 ','POGR4 ','POTR5 ','POBA2 ',&
-       &'BEPA  ','      ','JUCI  ','JUNI  ','OSVI  ','ROPS  ','2TB   ',&
-       &'ACNE2 ','ACPE  ','ACSP2 ','CACA18','CADE12','CEOC  ','COFL2 ',&
-       &'CRATA ','MALUS ','NYSY  ','PLOC  ','PRPE2 ','PRVI  ','PRUNU ',&
-       &'SALIX ','SANI  ','SAERF ','SAAL5 ','SOAM3 ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_LS
 
   JTYPE = 0
 

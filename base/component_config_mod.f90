@@ -140,7 +140,7 @@ contains
        end if
        if (DONOR /= CONFIG%BASE) then
           MESSAGE = 'donor '//DONOR//' for '//trim(COMPONENTS(COMPONENT))// &
-               &' requires species mapping (SP21) and a qualified component (SP22/SP23)'
+               &' requires a qualified component (SP22/SP23)'
           exit
        end if
        CONFIG%DONOR(COMPONENT) = DONOR

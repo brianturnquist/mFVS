@@ -104,6 +104,12 @@ space-delimited command string requires a path without whitespace. SP20
 records the file syntax and the prerequisites for selecting donor variants.
 [Component configuration](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
+Run `FVS --species-crosswalk=IE,BC` to inspect the CSV mapping from
+Inland Empire species to British Columbia donor species. The table
+includes the native codes, donor index and match method for every row.
+For an unresolved row, the query accepts `--surrogate=BASE_INDEX:DONOR_CODE`
+or `--surrogate=BASE_INDEX:#DONOR_INDEX`. [Species crosswalk](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+
 ### Migrating existing clients
 
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with

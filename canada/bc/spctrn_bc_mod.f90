@@ -8,7 +8,7 @@
 module SPCTRN_BC_MOD
   implicit none
   private
-  public :: SPCTRN_BC
+  public :: SPCTRN_BC, BC_SPECIES_ALIAS
 
 contains
 
@@ -21,86 +21,66 @@ contains
     !     RANGE; NON-MATCHES ARE ASSIGNED 14. THIS MESSY FORM IS SIMPLEST
     !     GIVEN THE WIDE VARIETY OF INPUT SPECIES CODES.
 
-    ! Common blocks
-    include 'PRGPRM.f90'
-
-    ! Variables
     character(len=*) :: SPCIN
-    character(len=3) :: SPCOUT
     integer :: ISPC1
 
-    select case (SPCIN(:2))
+    ISPC1 = BC_SPECIES_ALIAS(SPCIN(:2))
+    if (ISPC1 == 0) ISPC1 = 14
+  end subroutine SPCTRN_BC
+
+  pure integer function BC_SPECIES_ALIAS(SPCIN) result(ISPC1)
+    character(len=2), intent(in) :: SPCIN
+
+    ! Crosswalk callers may name a BC alias explicitly. Return zero for
+    ! an unknown alias so only the legacy tree reader takes the fallback.
+    select case (SPCIN)
     case ("PW")
        ISPC1 = 1
-       SPCOUT = "PW "
     case ("LW","L ")
        ISPC1 = 2
-       SPCOUT = "LW "
     case ("FD","F ")
        ISPC1 = 3
-       SPCOUT = "FD "
     case ("BG")
        ISPC1 = 4
-       SPCOUT = "BG "
     case ("HW","H ","HM")
        ISPC1 = 5
-       SPCOUT = "HW "
     case ("CW","C ")
        ISPC1 = 6
-       SPCOUT = "CW "
     case ("PL")
        ISPC1 = 7
-       SPCOUT = "PL "
     case ("SE","SX","S ","SW","SB","SS")
        ISPC1 = 8
-       SPCOUT = "SE "
     case ("BL","B ")
        ISPC1 = 9
-       SPCOUT = "BL "
     case ("PY")
        ISPC1 = 10
-       SPCOUT = "PY "
     case ("EP","E ")
        ISPC1 = 11
-       SPCOUT = "EP "
     case ("AT")
        ISPC1 = 12
-       SPCOUT = "AT "
     case ("AC")
        ISPC1 = 13
-       SPCOUT = "AC "
     case ("OC","Y ","YC","YP","BA","J ","JR","LA","LT","P ")
        ISPC1 = 14
-       SPCOUT = "OC "
     case ("PJ","PF","PX","PA","T ","TW","X ","XC","Z ","ZC")
        ISPC1 = 14
-       SPCOUT = "OC "
     case ("BB","BP","BM","BC","OA","OB","PM","PR","PS","SN")
        ISPC1 = 14
-       SPCOUT = "OC "
     case ("OT")
        ISPC1 = 14
-       SPCOUT = "OC "
     case ("OH","D ","DR","U ","UP","A ","AX","R ","RA","EA")
        ISPC1 = 15
-       SPCOUT = "OH "
     case ("EX","EW","K ","KC","V ","VB","VV","VP","G ","GP")
        ISPC1 = 15
-       SPCOUT = "OH "
     case ("M ","MB","MV","Q ","QG","W ","WB","WP","WA","WD")
        ISPC1 = 15
-       SPCOUT = "OH "
     case ("WS","WT","XH","ZH","UA","AD","EE","ES","VS","ME")
        ISPC1 = 15
-       SPCOUT = "OH "
     case ("MN","MS","OD","OE","OF","OG","QE")
        ISPC1 = 15
-       SPCOUT = "OH "
     case default
-       ISPC1 = 14
-       SPCOUT = "OC "
+       ISPC1 = 0
     end select
-    return
-  end subroutine SPCTRN_BC
+  end function BC_SPECIES_ALIAS
 
 end module SPCTRN_BC_MOD

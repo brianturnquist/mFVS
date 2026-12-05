@@ -18,6 +18,7 @@ subroutine BLKDAT_AK
   use PDEN_MOD, only: REGNBK
   use VARCOM_MOD, only: HTT1, HTT2, HTT11, HTT12, HTT13
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_AK, FIA_AK, PLANTS_AK
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -167,21 +168,11 @@ subroutine BLKDAT_AK
 
   !  DATA STATEMENTS FOR COMMONS PLTCHR AND PLOT VARIABLES
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       & 'SF ', 'AF ', 'YC ', 'TA ', 'WS ', 'LS ', 'BE ', 'SS ', &
-       & 'LP ', 'RC ', 'WH ', 'MH ', 'OS ', 'AD ', 'RA ', 'PB ', &
-       & 'AB ', 'BA ', 'AS ', 'CW ', 'WI ', 'SU ', 'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_AK
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       & '011', '019', '042', '071', '094', '   ', '095', '098', &
-       & '108', '242', '263', '264', '299', '350', '351', '375', &
-       & '376', '741', '746', '747', '920', '928', '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_AK
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       & 'ABAM  ', 'ABLA  ', 'CANO9 ', 'LALA  ', 'PIGL  ', 'PILU  ', &
-       & 'PIMA  ', 'PISI  ', 'PICO  ', 'THPL  ', 'TSHE  ', 'TSME  ', &
-       & '2TN   ', 'ALNUS ', 'ALRU2 ', 'BEPA  ', 'BENE4 ', 'POBA2 ', &
-       & 'POTR5 ', 'POBAT ', 'SALIX ', 'SASC  ', '2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_AK
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420, &
        & 470,510,520,530,540,550,570,610,620,640, &

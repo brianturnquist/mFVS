@@ -18,6 +18,7 @@ subroutine BLKDAT_CR
   use GGCOM_MOD, only: IGFOR, BREAK, SITEHI, SITELO
   use VARCOM_MOD, only: B0ACCF, B0ASTD, B0BCCF, B1ACCF, B1BCCF, B1BSTD
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_CR, FIA_CR, PLANTS_CR
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -161,29 +162,11 @@ subroutine BLKDAT_CR
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'AF ',   'CB ',   'DF ',   'GF ',   'WF ',   'MH ',   'RC ',&
-       &'WL ',   'BC ',   'LM ',   'LP ',   'PI ',   'PP ',   'WB ',&
-       &'SW ',   'UJ ',   'BS ',   'ES ',   'WS ',   'AS ',   'NC ',&
-       &'PW ',   'GO ',   'AW ',   'EM ',   'BK ',   'SO ',   'PB ',&
-       &'AJ ',   'RM ',   'OJ ',   'ER ',   'PM ',   'PD ',   'AZ ',&
-       &'CI ',   'OS ',   'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_CR
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'019',   '018',   '202',   '017',   '015',   '264',   '242',&
-       &'073',   '102',   '113',   '108',   '106',   '122',   '101',&
-       &'114',   '065',   '096',   '093',   '094',   '746',   '749',&
-       &'745',   '814',   '803',   '810',   '823',   '843',   '375',&
-       &'063',   '066',   '069',   '068',   '133',   '134',   '143',&
-       &'118',   '299',   '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_CR
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'ABLA  ','ABLAA ','PSME  ','ABGR  ','ABCO  ','TSME  ','THPL  ',&
-       &'LAOC  ','PIAR  ','PIFL2 ','PICO  ','PIED  ','PIPO  ','PIAL  ',&
-       &'PIST3 ','JUOS  ','PIPU  ','PIEN  ','PIGL  ','POTR5 ','POAN3 ',&
-       &'PODEM ','QUGA  ','QUAR  ','QUEM  ','QUMA2 ','QUHY  ','BEPA  ',&
-       &'JUDE2 ','JUSC2 ','JUMO  ','JUVI  ','PIMO  ','PIDI3 ','PIMOF ',&
-       &'PILE  ','2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_CR
 
   JTYPE = 0
 

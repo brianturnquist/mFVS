@@ -17,6 +17,7 @@ subroutine BLKDAT_KT
   use HTCAL_MOD, only: HCOR2
   use KOTCOM_MOD, only: KOTHAB
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_KT, FIA_KT, PLANTS_KT
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -128,17 +129,11 @@ subroutine BLKDAT_KT
   !    10 = PONDEROSA PINE (PP)            PINUS PONDEROSA
   !    11 = OTHER (OT)  grown as MOUNTAIN HEMLOCK   TSUGA MERTENSIANA
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WP ',   'WL ',   'DF ',   'GF ',   'WH ',   'RC ',   'LP ',&
-       &'ES ',   'AF ',   'PP ',   'OT ']
+  JSP(1:MAXSP_TABLE) = ALPHA_KT
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'119',   '073',   '202',   '017',   '263',   '242',   '108',&
-       &'093',   '019',   '122',   '999']
+  FIAJSP(1:MAXSP_TABLE) = FIA_KT
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSHE  ','THPL  ','PICO  ',&
-       &'PIEN  ','ABLA  ','PIPO  ','2TREE ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_KT
 
   JTYPE = [integer :: 10,100,110,130,140,160,170,180,190,200,&
        &210,220,230,250,260,280,290,310,320,330,&

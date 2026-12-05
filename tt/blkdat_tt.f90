@@ -18,6 +18,7 @@ subroutine BLKDAT_TT
   use VARCOM_MOD, only: B0ACCF, B0ASTD, B0BCCF, B1ACCF, B1BCCF, B1BSTD
   use GGCOM_MOD, only: BREAK
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_TT, FIA_TT, PLANTS_TT
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -117,23 +118,11 @@ subroutine BLKDAT_TT
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WB ',   'LM ',   'DF ',   'PM ',   'BS ',&
-       &'AS ',   'LP ',   'ES ',   'AF ',   'PP ',&
-       &'UJ ',   'RM ',   'BI ',   'MM ',   'NC ',&
-       &'MC ',   'OS ',   'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_TT
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'101',   '113',   '202',   '133',   '096',&
-       &'746',   '108',   '093',   '019',   '122',&
-       &'065',   '066',   '322',   '321',   '749',&
-       &'475',   '299',   '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_TT
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIAL  ','PIFL2 ','PSME  ','PIMO  ','PIPU  ',&
-       &'POTR5 ','PICO  ','PIEN  ','ABLA  ','PIPO  ',&
-       &'JUOS  ','JUSC2 ','ACGR3 ','ACGL  ','POAN3 ',&
-       &'CELE3 ','2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_TT
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

@@ -16,6 +16,7 @@ subroutine BLKDAT_WS
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_WS, FIA_WS, PLANTS_WS
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -161,38 +162,11 @@ subroutine BLKDAT_WS
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'SP ',   'DF ',   'WF ',   'GS ',   'IC ',&
-       &'JP ',   'RF ',   'PP ',   'LP ',   'WB ',&
-       &'WP ',   'PM ',   'SF ',   'KP ',   'FP ',&
-       &'CP ',   'LM ',   'MP ',   'GP ',   'WE ',&
-       &'GB ',   'BD ',   'RW ',   'MH ',   'WJ ',&
-       &'UJ ',   'CJ ',   'LO ',   'CY ',   'BL ',&
-       &'BO ',   'VO ',   'IO ',   'TO ',   'GC ',&
-       &'AS ',   'CL ',   'MA ',   'DG ',   'BM ',&
-       &'MC ',   'OS ',   'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_WS
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'117',   '202',   '015',   '212',   '081',&
-       &'116',   '020',   '122',   '108',   '101',&
-       &'119',   '133',   '011',   '103',   '104',&
-       &'109',   '113',   '124',   '127',   '137',&
-       &'142',   '201',   '211',   '264',   '064',&
-       &'065',   '062',   '801',   '805',   '807',&
-       &'818',   '821',   '839',   '631',   '431',&
-       &'746',   '981',   '361',   '492',   '312',&
-       &'475',   '299',   '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_WS
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PILA  ','PSME  ','ABCO  ','SEGI2 ','CADE27',&
-       &'PIJE  ','ABMA  ','PIPO  ','PICO  ','PIAL  ',&
-       &'PIMO3 ','PIMO  ','ABAM  ','PIAT  ','PIBA  ',&
-       &'PICO3 ','PIFL2 ','PIRA2 ','PISA2 ','PIWA  ',&
-       &'PILO  ','PSMA  ','SESE3 ','TSME  ','JUOC  ',&
-       &'JUOS  ','JUCA7 ','QUAG  ','QUCH2 ','QUDO  ',&
-       &'QUKE  ','QULO  ','QUWI2 ','LIDE3 ','CHCHC4',&
-       &'POTR5 ','UMCA  ','ARME  ','CONU4 ','ACMA3 ',&
-       &'CELE3 ','2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_WS
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

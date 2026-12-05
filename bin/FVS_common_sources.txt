@@ -3,6 +3,8 @@
 ../ak/crcoef_mod.f90
 ../base/varcfg_mod.f90
 ../base/component_config_mod.f90
+../base/species_crosswalk_mod.f90
+../base/species_crosswalk_report_mod.f90
 ../base/screen_mod.f90
 ../dispatch/dispatch_mod.f90
 ../dispatch/badist_mod.f90
@@ -1615,5 +1617,6 @@
 ../mistoe/misint_ws_mod.f90
 ../rd/rdblk1ws_mod.f90
 ../base/native_extents_mod.f90
+../base/native_species_mod.f90
 ../base/variant_defaults_mod.f90
 ../base/variant_selection_mod.f90

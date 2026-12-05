@@ -3651,11 +3651,52 @@ and height growth, as documented research use.
   before run input, explicit identity selections, and library setup and
   retry. The SP15 binding check and module inventory passed.
 
-- [ ] **SP21 — Species crosswalk.**
+- [x] **SP21 — Species crosswalk.**
   Map the configuration's species to a donor variant's species through FIA and
   PLANTS codes plus the donor's own surrogate rules. An unmapped species is
   either an error or requires a surrogate the user names; it is never silent.
   Acceptance: crosswalk tables for every donor variant, with tests.
+
+  `NATIVE_SPECIES_MOD` supplies the original FVS, FIA and PLANTS tables
+  to all 24 initializers and the crosswalk. The crosswalk works with the
+  base and donor catalogs before or after selecting a run variant. It
+  returns the donor index and how it was resolved for every base index.
+  Equal variants preserve native indices. For different variants, paired
+  FIA and PLANTS codes identify a unique donor row. One code can suffice
+  when the other is absent on either side. Tied or contradictory matches
+  require an explicit selection. BC's other-conifer and other-hardwood
+  rows have FIA values shared with named taxa, so those two values are
+  excluded from the crosswalk's taxonomic lookups.
+
+  When the donor has no direct match, the VIE and VLS `SPCTRN` tables
+  can supply a recorded FIA or PLANTS surrogate. The matched rules must
+  resolve to one donor-native index. The BC and ON translation routines
+  use local alpha codes. A user may name a BC alias explicitly and ON's
+  duplicate `WI` code can be resolved by naming a donor index. Several
+  base rows may map to one donor row when they share a taxon and the
+  donor offers one model row. Component qualification must account for
+  distinctions such as plantation and natural stock.
+
+  Run `FVS --species-crosswalk=BASE,DONOR` to print a CSV table for any
+  ordered pair. An index of zero identifies an unused or unresolved row.
+  Callers must resolve a requested species before using its donor index.
+  For an unresolved row, pass `--surrogate=BASE_INDEX:DONOR_CODE` or use
+  `#DONOR_INDEX` in place of the code. Repeat the option for different
+  base indices. For example, `FVS --species-crosswalk=LS,ON --surrogate=5:WP`
+  explicitly maps Lake States white pine to Ontario's planted white pine
+  row (70). The query prints the selected index and provenance before
+  exiting. Component execution is gated by SP22 and SP23.
+
+  Result, 4 December 2026. Make and CMake on macOS arm64 passed all
+  576 ordered crosswalks and 23,496 native index rows against first-call
+  species codes and recorded donor rules. The tables identify 8,646
+  unmapped rows, 19 ambiguous rows and 207 unused slots. A disposable
+  catalog change tested FIA-only, PLANTS-only and conflicting matches
+  and rebuilt all 24 initializers in both build systems. The 24 default
+  decks matched corrected SP17 (`3ecc8af7`) and SP20 (`54bbc03d`), including
+  databases and restarts. The SP20 startup report, SP15 binding and API
+  checks, module inventory and NATCRS catalog parser check passed.
+  The OP probe confirmed [bug 95](FOUND_BUGS.md#95-op-species-translation-can-index-jspin-at-zero).
 
 - [ ] **SP22 — Component pilot.**
   Choose a narrow, self-contained component such as bark ratio or crown width.
@@ -3679,68 +3720,6 @@ and height growth, as documented research use.
   variant uses and, with overrides, which variant they come from. Add guidance on when an override is scientifically
   defensible. Acceptance: the tables match the code. Changing any default is a
   separate, documented model change.
-
-## Conditional follow-on B: explicit per-stand simulation state
-
-Start MOD28–MOD34 only if independent instances, embedding or another concrete
-use justifies their cost. These tasks need a scope decision after MOD27; their
-presence here does not start them. Threading remains separate work.
-
-- [ ] **MOD28 — Assess the need and remaining shared-state barriers.**
-  Depends on MOD27. Identify actual callers and the desired independent-
-  instance behavior. Audit module globals, saved locals, RNGs, NVEL/ORGANON
-  state, extension state, files, SQLite handles and process-wide runtime
-  settings. Acceptance: a proceed/defer decision, a bounded instance contract
-  and a complete list of barriers. Modules alone must not be described as
-  reentrant.
-
-- [ ] **MOD29 — Design explicit state types and their lifecycle.**
-  Depends on a proceed decision in MOD28. Separate immutable configuration
-  data, persistent stand state, extension state, workspaces and external
-  resources. Define initialization, reset, completion, error cleanup and
-  restart behavior. Preserve current array organization, precision and fixed
-  dimensions initially. Acceptance: an ownership/dependency design and a
-  compatibility path for the existing API, without an unrelated
-  object-oriented or dynamic-memory rewrite.
-
-- [ ] **MOD30 — Pilot passing a state object through one subsystem.**
-  Depends on MOD29. Move one well-covered state group into a derived type and
-  pass it explicitly through its procedures. Retain a default instance behind
-  the legacy external API if needed. Acceptance: no hidden second copy of the
-  pilot state, two independent pilot instances retain separate values, and
-  single-instance results and existing external calls remain unchanged.
-
-- [ ] **MOD31 — Migrate the remaining mutable model state.**
-  Depends on MOD30. Expand by named core/extension/variant families, including
-  RNG streams and persistent helper locals. Separate instance-owned storage
-  from genuinely immutable shared tables. Acceptance per batch: every mutable
-  object has an owner, dependencies are explicit and corrected comparisons
-  pass. Any external dependency that still shares mutable state is an
-  explicit barrier to independent full-model instances.
-
-- [ ] **MOD32 — Assign resources and serialization to their owners.**
-  Depends on the relevant MOD31 batches. Make file/database handles, output
-  destinations and cleanup paths instance-specific where required. Adapt
-  restart code to the explicit state while preserving existing file content
-  and the legacy API. Acceptance: closing or failing one instance leaves
-  another usable; resource cleanup and restart/resume preserve results.
-
-- [ ] **MOD33 — Verify independent instances by interleaving execution.**
-  Depends on MOD31–MOD32. Run two different stands in isolated processes and
-  then interleave their supported execution boundaries in one process. Cover
-  different inputs, seeds, extensions, resets, errors and stop/resume. Running
-  several variants at once in one process is covered only if it is part of
-  the selected API scope. Acceptance: each instance matches its isolated
-  result and state, with no cross-instance changes. This demonstrates the
-  tested sequential instance isolation; it does not establish thread safety
-  or parallel speedup.
-
-- [ ] **MOD34 — Close the instance-state work and document its limits.**
-  Depends on MOD33. Repeat the full corrected comparison, legacy-client and
-  supported-build checks. Document lifecycle, instance ownership, API usage
-  and remaining process-wide limitations. Acceptance: the selected
-  independent-instance contract is met, compatibility is verified and any
-  later concurrency or API expansion has its own separately defined work.
 
 ## Conditional follow-on C: merge near-identical variant implementations
 

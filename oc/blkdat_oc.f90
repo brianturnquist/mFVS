@@ -17,6 +17,7 @@ subroutine BLKDAT_OC
   use HTCAL_MOD, only: HCOR2
   use VARCOM_MOD, only: HTT1
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_OC, FIA_OC, PLANTS_OC
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -128,35 +129,11 @@ subroutine BLKDAT_OC
   !    49 = OTHER HARDWOOD (OH)
   !    50 = REDWOOD (RW)                      SEQUOIA SEMPERVIRENS
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'PC ',   'IC ',   'RC ',   'GF ',   'RF ',   'SH ',   'DF ',&
-       &'WH ',   'MH ',   'WB ',   'KP ',   'LP ',   'CP ',   'LM ',&
-       &'JP ',   'SP ',   'WP ',   'PP ',   'MP ',   'GP ',   'WJ ',&
-       &'BR ',   'GS ',   'PY ',   'OS ',   'LO ',   'CY ',   'BL ',&
-       &'EO ',   'WO ',   'BO ',   'VO ',   'IO ',   'BM ',   'BU ',&
-       &'RA ',   'MA ',   'GC ',   'DG ',   'FL ',   'WN ',   'TO ',&
-       &'SY ',   'AS ',   'CW ',   'WI ',   'CN ',   'CL ',   'OH ',&
-       &'RW ']
+  JSP(1:MAXSP_TABLE) = ALPHA_OC
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'041',   '081',   '242',   '017',   '020',   '021',   '202',&
-       &'263',   '264',   '101',   '103',   '108',   '109',   '113',&
-       &'116',   '117',   '119',   '122',   '124',   '127',   '064',&
-       &'092',   '212',   '231',   '299',   '801',   '805',   '807',&
-       &'811',   '815',   '818',   '821',   '839',   '312',   '333',&
-       &'351',   '361',   '431',   '492',   '542',   '600',   '631',&
-       &'730',   '746',   '747',   '920',   '251',   '981',   '998',&
-       &'211']
+  FIAJSP(1:MAXSP_TABLE) = FIA_OC
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'CHLA  ','CADE27','THPL  ','ABGR  ','ABMA  ','ABSH  ','PSME  ',&
-       &'TSHE  ','TSME  ','PIAL  ','PIAT  ','PICO  ','PICO3 ','PIFL2 ',&
-       &'PIJE  ','PILA  ','PIMO3 ','PIPO  ','PIRA2 ','PISA2 ','JUOC  ',&
-       &'PIBR  ','SEGI2 ','TABR2 ','2TN   ','QUAG  ','QUCH2 ','QUDO  ',&
-       &'QUEN  ','QUGA4 ','QUKE  ','QULO  ','QUWI2 ','ACMA3 ','AECA  ',&
-       &'ALRU2 ','ARME  ','CHCHC4','CONU4 ','FRLA  ','JUGLA ','LIDE3 ',&
-       &'PLRA  ','POTR5 ','POBAT ','SALIX ','TOCA  ','UMCA  ','2TB   ',&
-       &'SESE3 ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_OC
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

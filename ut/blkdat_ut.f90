@@ -17,6 +17,7 @@ subroutine BLKDAT_UT
   use HTCAL_MOD, only: HCOR2
   use GGCOM_MOD, only: BREAK
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_UT, FIA_UT, PLANTS_UT
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -119,23 +120,11 @@ subroutine BLKDAT_UT
 
   ! COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WB ',   'LM ',   'DF ',   'WF ',   'BS ',   'AS ',   'LP ',&
-       &'ES ',   'AF ',   'PP ',   'PI ',   'WJ ',   'GO ',   'PM ',&
-       &'RM ',   'UJ ',   'GB ',   'NC ',   'FC ',   'MC ',   'BI ',&
-       &'BE ',   'OS ',   'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_UT
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'101',   '113',   '202',   '015',   '096',   '746',   '108',&
-       &'093',   '019',   '122',   '106',   '064',   '814',   '133',&
-       &'066',   '065',   '142',   '749',   '748',   '475',   '322',&
-       &'313',   '299',   '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_UT
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIAL  ','PIFL2 ','PSME  ','ABCO  ','PIPU  ','POTR5 ','PICO  ',&
-       &'PIEN  ','ABLA  ','PIPO  ','PIED  ','JUOC  ','QUGA  ','PIMO  ',&
-       &'JUSC2 ','JUOS  ','PILO  ','POAN3 ','POFR2 ','CELE3 ','ACGR3 ',&
-       &'ACNE2 ','2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_UT
 
   NSP(1:MAXSP_TABLE,:) = reshape([character(len=4) :: 'WB1','LM1','DF1','WF1','BS1','AS1','LP1','ES1','AF1',&
        &'PP1','PI1','WJ1','GO1','PM1','RM1','UJ1','GB1','NC1',&

@@ -161,6 +161,12 @@ native species codes for all 24 defaults. It also checks silent ordinary
 startup, rejected configuration files before run I/O, and command setup
 through the shared library.
 
+Run `python3 -B tests/parity/check_species_crosswalk.py /path/to/build/bin`
+for SP21. It checks each base and donor pair against native species codes
+from the library and checks reported surrogate targets against the legacy
+`SPCTRN` data rows. It exercises named choices, ambiguous native rows,
+Canadian aliases and invalid query arguments.
+
 The interface checks below load the single library (`bin/FVS.so`,
 `bin/FVS.dll` on Windows, or a CMake build's `FVS.so`) and select a default
 first.

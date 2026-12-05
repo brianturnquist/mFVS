@@ -10,36 +10,17 @@
 module SPCTRN_VIE_MOD
   implicit none
   private
-  public :: SPCTRN_VIE
+  public :: SPCTRN_VIE, GET_VIE_SURROGATE_RULES
 
-contains
+  integer, parameter :: MAXASPT = 442
+  integer :: I,J   ! Implied-do indices in the DATA statements.
+  character(len=8) :: ASPT(MAXASPT,21)
 
-  subroutine SPCTRN_VIE (SPCIN, ISPC1)
-    use VARCFG_MOD, only: CFG_MAXSP
-    use PLOT_MOD, only: NSP, JSPINDEF, JSPIN
-    use CONTRL_MOD, only: VARACD
-    implicit none
+  character(len=2), parameter :: DONORS(*) = ['AK','BM','CA','CI','CR','EC','EM','IE','KT','NC', &
+       &'PN','SO','TT','UT','WC','WS','OC','OP']
 
-    !  CALLED FROM INTREE, WHEN THE INPUT SPECIES CODE IS NOT RECOGNIZED.
-    !  THIS ROUTINE ASSIGNS THE MOST SIMILAR SPECIES SEQUENCE NUMBER TO THE
-    !  SPECIES NOT RECOGNIZED IN THE VARIANT.  TRANSLATES FVS ALPHA CODES,
-    !  FIA CODES, AND USDA PLANTS SYMBOLS.  THE ASPT ARRAY CONTAINS THE
-    !  SPECIES MAPPING.  ALL SPECIES MAPPING WAS APPROVED BY THE FVS
-    !  REGIONAL CONTACTS IN APRIL 2007. TO PROVIDE ADEQUATE CODE
-    !  DOCUMENTATION, STANDARD FVS CODING FORMAT HAS BEEN RELAXED TO ALLOW
-    !  THE USE OF EXCLAMATION MARKS (!) TO PLACE COMMENTS AT THE
-    !  END OF VALID FORTRAN STATEMENTS.
-
-    ! Common blocks
-    include 'PRGPRM.f90'
-
-    ! Variables
-    character(len=*) :: SPCIN
-    integer :: MAXASPT,ISPC1,I,J,J2,IJSPIN
-    parameter (MAXASPT = 442)
-    character(len=3) :: SPCOUT
-    character(len=8) :: ASPT(MAXASPT,21)
-    character(len=2) :: VAR
+  ! Preserve the approved translation rules for tree input and expose
+  ! their typed columns to the crosswalk without running SPCTRN.
 
     !  DATA STATEMENT
 
@@ -1196,6 +1177,44 @@ contains
          !      IE    KT    NC    PN    SO    TT    UT    WC    WS    OC    OP       SPECIES
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','CL ','CL ','OT ',& !Umbellularia californica var. californica
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','CL ','CL ','OT '/ !Umbellularia californica var. fresnensis
+
+contains
+
+  pure subroutine GET_VIE_SURROGATE_RULES(VARIANT,RULES)
+    character(len=2), intent(in) :: VARIANT
+    character(len=8), allocatable, intent(out) :: RULES(:,:)
+    integer :: COLUMN
+
+    ! Ignore the variant-local alpha input column. Return FIA, PLANTS and
+    ! the donor's native alpha target in that order.
+    COLUMN = findloc(DONORS,VARIANT,dim=1)
+    if (COLUMN /= 0) RULES = ASPT(:,[2,3,COLUMN+3])
+  end subroutine GET_VIE_SURROGATE_RULES
+
+  subroutine SPCTRN_VIE (SPCIN, ISPC1)
+    use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: NSP, JSPINDEF, JSPIN
+    use CONTRL_MOD, only: VARACD
+    implicit none
+
+    !  CALLED FROM INTREE, WHEN THE INPUT SPECIES CODE IS NOT RECOGNIZED.
+    !  THIS ROUTINE ASSIGNS THE MOST SIMILAR SPECIES SEQUENCE NUMBER TO THE
+    !  SPECIES NOT RECOGNIZED IN THE VARIANT.  TRANSLATES FVS ALPHA CODES,
+    !  FIA CODES, AND USDA PLANTS SYMBOLS.  THE ASPT ARRAY CONTAINS THE
+    !  SPECIES MAPPING.  ALL SPECIES MAPPING WAS APPROVED BY THE FVS
+    !  REGIONAL CONTACTS IN APRIL 2007. TO PROVIDE ADEQUATE CODE
+    !  DOCUMENTATION, STANDARD FVS CODING FORMAT HAS BEEN RELAXED TO ALLOW
+    !  THE USE OF EXCLAMATION MARKS (!) TO PLACE COMMENTS AT THE
+    !  END OF VALID FORTRAN STATEMENTS.
+
+    ! Common blocks
+    include 'PRGPRM.f90'
+
+    ! Variables
+    character(len=*) :: SPCIN
+    integer :: ISPC1,I,J2,IJSPIN
+    character(len=3) :: SPCOUT
+    character(len=2) :: VAR
 
     !  INITIALIZATIONS
 

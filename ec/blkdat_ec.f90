@@ -17,6 +17,7 @@ subroutine BLKDAT_EC
   use HTCAL_MOD, only: HCOR2
   use VARCOM_MOD, only: HTT1
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_EC, FIA_EC, PLANTS_EC
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -171,37 +172,16 @@ subroutine BLKDAT_EC
 
   !     COMMON STATEMENT FOR PLOT VARIABLES.
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WP ',   'WL ',   'DF ',   'SF ',   'RC ',&
-       &'GF ',   'LP ',   'ES ',   'AF ',   'PP ',&
-       &'WH ',   'MH ',   'PY ',   'WB ',   'NF ',&
-       &'WF ',   'LL ',   'YC ',   'WJ ',   'BM ',&
-       &'VN ',   'RA ',   'PB ',   'GC ',   'DG ',&
-       &'AS ',   'CW ',   'WO ',   'PL ',   'WI ',&
-       &'OS ',   'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_EC
 
   !  NOTE: VINE MAPLE IS CONSIDERED A SHRUB BY FIA (CODE 324); THE FIA
   !  CODE FOR ROCKY MTN MAPLE (321) WAS APPARENTLY USED IN THE INVENTORY
   !  DATA FOR VINE MAPLE. HOWEVER, IN THIS VARIANT, FIA CODE 321 IS BEING
   !  ASSOCIATED WITH VINE MAPLE IN THE SPECIES TRANSLATOR.
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'119',   '073',   '202',   '011',   '242',&
-       &'017',   '108',   '093',   '019',   '122',&
-       &'263',   '264',   '231',   '101',   '022',&
-       &'015',   '072',   '042',   '064',   '312',&
-       &'324',   '351',   '375',   '431',   '492',&
-       &'746',   '747',   '815',   '760',   '920',&
-       &'299',   '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_EC
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIMO3 ','LAOC  ','PSME  ','ABAM  ','THPL  ',&
-       &'ABGR  ','PICO  ','PIEN  ','ABLA  ','PIPO  ',&
-       &'TSHE  ','TSME  ','TABR2 ','PIAL  ','ABPR  ',&
-       &'ABCO  ','LALY  ','CANO9 ','JUOC  ','ACMA3 ',&
-       &'ACCI  ','ALRU2 ','BEPA  ','CHCHC4','CONU4 ',&
-       &'POTR5 ','POBAT ','QUGA4 ','PRUNU ','SALIX ',&
-       &'2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_EC
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

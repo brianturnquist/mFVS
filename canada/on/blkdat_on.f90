@@ -16,6 +16,7 @@ subroutine BLKDAT_ON
   use PDEN_MOD, only: REGNBK
   use HTCAL_MOD, only: HCOR2
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_ON, FIA_ON, PLANTS_ON
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -109,40 +110,11 @@ subroutine BLKDAT_ON
 
   !     ONTARIO SPECIES CODES.
   !        ADD IN THE FOUR NEW PLANTATION SPECIES
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: 'PJ ','PS ','RN ','RP ','PW ','SW ','SN ','BF ',& ! 8
-       &'SB ','TA ','CE ','HE ','SO ','CR ','AB ','AR ','CW ','MV ',& !18
-       &'MR ','CB ','EW ','ES ','ER ','BY ','BD ','MH ','MB ','BE ',& !28
-       &'AW ','OW ','OP ','OB ','OC ','OR ','BO ','PN ','HB ','HP ',& !38
-       &'HU ','PG ','PT ','PB ','BW ','CH ','BT ','WB ','IW ','LB ',& !48
-       &'NC ','MM ','MS ','MT ','BB ','CA ','BH ','DF ','HT ','ML ',& !58
-       &'GB ','SY ','CP ','CC ','PL ','WI ','WI ','WI ','SS ','AM ',& !68
-       &'JP ','WP ','SP ','BP '] !72
+  JSP(1:MAXSP_TABLE) = ALPHA_ON !72
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'105',   '130',   '125',   '125',   '129',   '094',   '091',&
-       &'012',   '095',   '071',   '241',   '261',   '298',   '068',&
-       &'543',   '544',   '742',   '317',   '316',   '762',   '972',&
-       &'975',   '977',   '371',   '951',   '318',   '314',   '531',&
-       &'541',   '802',   '804',   '823',   '826',   '833',   '837',&
-       &'809',   '402',   '403',   '407',   '743',   '746',   '741',&
-       &'375',   '   ',   '601',   '602',   '701',   '901',   '   ',&
-       &'313',   '315',   '319',   '391',   '421',   '462',   '491',&
-       &'500',   '660',   '693',   '731',   '761',   '763',   '760',&
-       &'920',   '922',   '923',   '931',   '935',   '105',   '129',&
-       &'094',   '095']
+  FIAJSP(1:MAXSP_TABLE) = FIA_ON
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIBA2 ','PISY  ','PIRE  ','PIRE  ','PIST  ','PIGL  ','PIAB  ',&
-       &'ABBA  ','PIMA  ','LALA  ','THOC2 ','TSCA  ','2TE   ','JUVI  ',&
-       &'FRNI  ','FRPE  ','PODE3 ','ACSA2 ','ACRU  ','PRSE2 ','ULAM  ',&
-       &'ULRU  ','ULTH  ','BEAL2 ','TIAM  ','ACSA3 ','ACNI5 ','FAGR  ',&
-       &'FRAM2 ','QUAL  ','QUBI  ','QUMA2 ','QUMU  ','QURU  ','QUVE  ',&
-       &'QUEL  ','CACO15','CAGL8 ','CAOV2 ','POGR4 ','POTR5 ','POBA2 ',&
-       &'BEPA  ','      ','JUCI  ','JUNI  ','OSVI  ','ROPS  ','      ',&
-       &'ACNE2 ','ACPE  ','ACSP2 ','CACA18','CADE12','CEOC  ','COFL2 ',&
-       &'CRATA ','MALUS ','NYSY  ','PLOC  ','PRPE2 ','PRVI  ','PRUNU ',&
-       &'SALIX ','SANI  ','SAERF ','SAAL5 ','SOAM3 ','PIBA2 ','PIST  ',&
-       &'PIGL  ','PIMA  ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_ON
 
   JTYPE = 0
 

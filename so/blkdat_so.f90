@@ -17,6 +17,7 @@ subroutine BLKDAT_SO
   use HTCAL_MOD, only: HCOR2
   use VARCOM_MOD, only: HTT1, HTT2
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_SO, FIA_SO, PLANTS_SO
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -194,26 +195,11 @@ subroutine BLKDAT_SO
   !    32 = OTHER SOFTWOOD            (OS)   DOUGLAS-FIR (DF) (FROM SO) updated to 299 02/2022
   !    33 = OTHER HARDWOOD            (OH)   MISC. HARDWOOD (FROM WC)
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WP ','SP ','DF ','WF ','MH ','IC ','LP ','ES ','SH ','PP ',&
-       &'WJ ','GF ','AF ','SF ','NF ','WB ','WL ','RC ','WH ','PY ',&
-       &'WA ','RA ','BM ','AS ','CW ','CH ','WO ','WI ','GC ','MC ',&
-       &'MB ','OS ','OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_SO
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'119','117','202','015','264','081','108','093','021','122',&
-       &'064','017','019','011','022','101','073','242','263','231',&
-       &'352','351','312','746','747','768','815','920','431','475',&
-       &'478','299','998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_SO
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIMO3 ','PILA  ','PSME  ','ABCO  ','TSME  ',&
-       &'CADE27','PICO  ','PIEN  ','ABSH  ','PIPO  ',&
-       &'JUOC  ','ABGR  ','ABLA  ','ABAM  ','ABPR  ',&
-       &'PIAL  ','LAOC  ','THPL  ','TSHE  ','TABR2 ',&
-       &'ALRH2 ','ALRU2 ','ACMA3 ','POTR5 ','POBAT ',&
-       &'PREM  ','QUGA4 ','SALIX ','CHCHC4','CELE3 ',&
-       &'CEMOG ','2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_SO
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

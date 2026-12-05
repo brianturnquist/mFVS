@@ -16,6 +16,7 @@ subroutine BLKDAT_BM
   use HTCAL_MOD, only: HCOR2
   use PDEN_MOD, only: REGNBK
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_BM, FIA_BM, PLANTS_BM
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -116,20 +117,11 @@ subroutine BLKDAT_BM
   !    17 = OTHER SOFTWOOD       299 OS  2TN    (PP FROM BM)
   !    18 = OTHER HARDWOOD       998 OH  2TB    (OT FROM WC)
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'WP ',   'WL ',   'DF ',   'GF ',   'MH ',   'WJ ',   'LP ',&
-       &'ES ',   'AF ',   'PP ',   'WB ',   'LM ',   'PY ',   'YC ',&
-       &'AS ',   'CW ',   'OS ',   'OH ']
+  JSP(1:MAXSP_TABLE) = ALPHA_BM
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'119',   '073',   '202',   '017',   '264',   '064',   '108',&
-       &'093',   '019',   '122',   '101',   '113',   '231',   '042',&
-       &'746',   '747',   '299',   '998']
+  FIAJSP(1:MAXSP_TABLE) = FIA_BM
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'PIMO3 ','LAOC  ','PSME  ','ABGR  ','TSME  ','JUOC  ','PICO  ',&
-       &'PIEN  ','ABLA  ','PIPO  ','PIAL  ','PIFL2 ','TABR2 ','CANO9 ',&
-       &'POTR5 ','POBAT ','2TN   ','2TB   ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_BM
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&

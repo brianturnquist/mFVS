@@ -17,6 +17,7 @@ subroutine BLKDAT_OP
   use HTCAL_MOD, only: HCOR2
   use VARCOM_MOD, only: HTT1
   use PLOT_MOD, only: FIAJSP, JSP, NSP, PLNJSP, JTYPE
+  use NATIVE_SPECIES_MOD, only: ALPHA_OP, FIA_OP, PLANTS_OP
   use CONTRL_MOD, only: TREFMT, ICCODE, IREAD, IRECNT, ISTDAT, JOLIST, JOSTND, JOSUM, JOTREE, YR, &
        &RCOR2
   implicit none
@@ -113,29 +114,11 @@ subroutine BLKDAT_OP
   !    38 = ---
   !    39 = OTHER (OT)
 
-  JSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'SF ',   'WF ',   'GF ',   'AF ',   'RF ',   'SS ',   'NF ',&
-       &'YC ',   'IC ',   'ES ',   'LP ',   'JP ',   'SP ',   'WP ',&
-       &'PP ',   'DF ',   'RW ',   'RC ',   'WH ',   'MH ',   'BM ',&
-       &'RA ',   'MA ',   'TO ',   'GC ',   'AS ',   'CW ',   'WO ',&
-       &'WJ ',   'LL ',   'WB ',   'KP ',   'PY ',   'DG ',   'HT ',&
-       &'CH ',   'WI ',   '   ',   'OT ']
+  JSP(1:MAXSP_TABLE) = ALPHA_OP
 
-  FIAJSP(1:MAXSP_TABLE) = [character(len=4) :: &
-       &'011',   '015',   '017',   '019',   '020',   '098',   '022',&
-       &'042',   '081',   '093',   '108',   '116',   '117',   '119',&
-       &'122',   '202',   '211',   '242',   '263',   '264',   '312',&
-       &'351',   '361',   '631',   '431',   '746',   '747',   '815',&
-       &'064',   '072',   '101',   '103',   '231',   '492',   '500',&
-       &'768',   '920',   '   ',   '999']
+  FIAJSP(1:MAXSP_TABLE) = FIA_OP
 
-  PLNJSP(1:MAXSP_TABLE) = [character(len=6) :: &
-       &'ABAM  ','ABCO  ','ABGR  ','ABLA  ','ABMA  ','PISI  ','ABPR  ',&
-       &'CANO9 ','CADE27','PIEN  ','PICO  ','PIJE  ','PILA  ','PIMO3 ',&
-       &'PIPO  ','PSME  ','SESE3 ','THPL  ','TSHE  ','TSME  ','ACMA3 ',&
-       &'ALRU2 ','ARME  ','LIDE3 ','CHCHC4','POTR5 ','POBAT ','QUGA4 ',&
-       &'JUOC  ','LALY  ','PIAL  ','PIAT  ','TABR2 ','CONU4 ','CRATA ',&
-       &'PREM  ','SALIX ','      ','2TREE ']
+  PLNJSP(1:MAXSP_TABLE) = PLANTS_OP
 
   JTYPE = [integer :: 130,170,250,260,280,290,310,320,330,420,&
        &470,510,520,530,540,550,570,610,620,640,&
