@@ -155,6 +155,12 @@ with a built SP17 library or the archived per-variant SP14 libraries.
 It checks missing and conflicting
 selections, case-insensitive codes and the interactive startup banners.
 
+Run `python3 -B tests/parity/check_component_config.py /path/to/build/bin`
+for SP20. This checks the runtime report against the selected library's
+native species codes for all 24 defaults. It also checks silent ordinary
+startup, rejected configuration files before run I/O, and command setup
+through the shared library.
+
 The interface checks below load the single library (`bin/FVS.so`,
 `bin/FVS.dll` on Windows, or a CMake build's `FVS.so`) and select a default
 first.

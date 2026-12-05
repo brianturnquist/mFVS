@@ -97,6 +97,13 @@ selection holds for the lifetime of the library. Selecting the same variant
 again succeeds and preserves the current simulation state. Use a separate
 process to run another variant at the same time.
 
+Add `--component-config=FILE` to print the startup component report and
+the selected variant's native species mapping. An empty file reports all
+defaults. The option is also available through `fvsSetCmdLineC`, whose
+space-delimited command string requires a path without whitespace. SP20
+records the file syntax and the prerequisites for selecting donor variants.
+[Component configuration](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+
 ### Migrating existing clients
 
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with

@@ -779,7 +779,7 @@ module VARIANT_DEFAULTS_MOD
 
   implicit none
   private
-  public :: INITIALIZE_VARIANT
+  public :: INITIALIZE_VARIANT, KNOWN_VARIANT
 
   abstract interface
     subroutine INITIALIZER()
@@ -1078,6 +1078,31 @@ contains
     character(len=2), intent(in) :: CODE
     logical, intent(out) :: FOUND
     type(VARIANT_DEFAULT) :: DEFAULT
+
+    call LOOKUP_VARIANT_DEFAULT(CODE,DEFAULT,FOUND)
+    if (.not.FOUND) return
+
+    call SET_VARIANT_CONFIG(CODE,DEFAULT%metric,DEFAULT%species,DEFAULT%trees,DEFAULT%plots, &
+         &DEFAULT%sprouting,DEFAULT%forests)
+    call BIND_DEFAULT(DEFAULT)
+    call DEFAULT%initialize()
+  end subroutine INITIALIZE_VARIANT
+
+  logical function KNOWN_VARIANT(CODE)
+    character(len=2), intent(in) :: CODE
+    type(VARIANT_DEFAULT) :: DEFAULT
+    logical :: FOUND
+
+    ! Validate a donor against the same table without binding it or
+    ! initializing any of its state in the selected variant's process.
+    call LOOKUP_VARIANT_DEFAULT(CODE,DEFAULT,FOUND)
+    KNOWN_VARIANT = FOUND
+  end function KNOWN_VARIANT
+
+  subroutine LOOKUP_VARIANT_DEFAULT(CODE,DEFAULT,FOUND)
+    character(len=2), intent(in) :: CODE
+    type(VARIANT_DEFAULT), intent(out) :: DEFAULT
+    logical, intent(out) :: FOUND
 
     FOUND = .true.
     select case (CODE)
@@ -5320,11 +5345,7 @@ contains
       return
     end select
 
-    call SET_VARIANT_CONFIG(CODE,DEFAULT%metric,DEFAULT%species,DEFAULT%trees,DEFAULT%plots, &
-         &DEFAULT%sprouting,DEFAULT%forests)
-    call BIND_DEFAULT(DEFAULT)
-    call DEFAULT%initialize()
-  end subroutine INITIALIZE_VARIANT
+  end subroutine LOOKUP_VARIANT_DEFAULT
 
   subroutine BIND_DEFAULT(DEFAULT)
     type(VARIANT_DEFAULT), intent(in) :: DEFAULT

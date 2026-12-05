@@ -5,6 +5,8 @@
 module FVS_CONTROL_MOD
   use VARCFG_MOD, only: VARIANT_SELECTED, NORMALIZE_VARIANT, CFG_VARIANTCD, &
        &FVS_NO_VARIANT, FVS_VARIANT_CONFLICT
+  use COMPONENT_CONFIG_MOD, only: IS_COMPONENT_CONFIG_OPTION, SET_COMPONENT_CONFIG_PATH, &
+       &REPORT_COMPONENT_CONFIG, FVS_COMPONENT_CONFIG_ERROR
   use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetRtnCode
   implicit none
   private
@@ -27,11 +29,12 @@ contains
 
 
     ! Variables
-    integer :: i,n,irtn,ieq,iend,lenCL,IRTNCD
-    logical :: fstat
+    integer :: i,n,irtn,ieq,iend,lenCL,IRTNCD,CMDLEN
+    logical :: fstat,LEGACY_ARGS
     character(len=256) :: arg
     character(len=lenCL) :: theCmdLine
     character(len=1024) :: cmdLcopy
+    character(len=:), allocatable :: CONFIG_PATH,OPTION
 
     if (.not.VARIANT_SELECTED()) then
        IRTNCD = FVS_NO_VARIANT
@@ -42,29 +45,54 @@ contains
        cmdLcopy = theCmdLine(:lenCL)
     else
        cmdLcopy = " "
+       LEGACY_ARGS = .true.
        n = command_argument_count()
        i = 0
        do
           i = i+1
           if (i > n) exit
           call get_command_argument(i,arg,iend,irtn)
-          if (irtn /= 0) exit
-          if (i == 1) then
-             cmdLcopy = arg(:iend) // " "
-          else
-             cmdLcopy = trim(cmdLcopy)// " " // arg(:iend)
+          if (IS_COMPONENT_CONFIG_OPTION(arg)) then
+             ! Keep the native argument boundary for config paths with spaces.
+             allocate(character(len=iend) :: OPTION)
+             call get_command_argument(i,OPTION,status=irtn)
+             if (irtn /= 0) then
+                IRTNCD = FVS_COMPONENT_CONFIG_ERROR
+                return
+             end if
+             call SET_COMPONENT_CONFIG_PATH(OPTION,CONFIG_PATH,irtn)
+             if (irtn /= 0) then
+                IRTNCD = irtn
+                return
+             end if
+             deallocate(OPTION)
+          else if (irtn /= 0) then
+             ! Preserve the old argument limit for the legacy options.
+             LEGACY_ARGS = .false.
+          else if (LEGACY_ARGS) then
+             if (i == 1) then
+                cmdLcopy = arg(:iend) // " "
+             else
+                cmdLcopy = trim(cmdLcopy)// " " // arg(:iend)
+             end if
           end if
        end do
        lenCL = len_trim(cmdLcopy)
     end if
 
 
-    ! Check a variant option against the already selected default before
-    ! clearing command state or opening a keyword, stop or restart file.
-    if (.not.VARIANT_OPTION_MATCHES(cmdLcopy)) then
-       IRTNCD = FVS_VARIANT_CONFLICT
+    ! Validate the run options before clearing command state or opening a
+    ! keyword, stop or restart file. Emit a report only on explicit request.
+    call CHECK_RUN_OPTIONS(cmdLcopy,CONFIG_PATH,irtn)
+    if (irtn == 0 .and. allocated(CONFIG_PATH)) call REPORT_COMPONENT_CONFIG(CONFIG_PATH,irtn)
+    if (irtn /= 0) then
+       IRTNCD = irtn
        return
     end if
+    CMDLEN = lenCL
+    ! The library scanner blanks the config token in its command copy.
+    ! Stop the legacy parser at the last remaining option without changing lenCL.
+    if (allocated(CONFIG_PATH)) CMDLEN = len_trim(cmdLcopy)
 
     !     make sure the files are closed if resetting with the cmdLine.
     !     (this is only done if a none-zero return or restart code is set)
@@ -96,11 +124,11 @@ contains
     jstash = -1
     jdstash = -1
 
-    if (lenCL == 0) goto 100
+    if (CMDLEN == 0) goto 100
 
     i = 1
     do
-       if (i >= lenCL) exit
+       if (i >= CMDLEN) exit
        i = index(cmdLcopy(i:),"--")+i-1
        if (i == 0) exit
        ieq = index(cmdLcopy(i:),"=")
@@ -108,7 +136,7 @@ contains
        ieq = ieq+i-1
        iend = index(cmdLcopy(ieq+1:)," ")
        if (iend == 0) then
-          iend = lenCL
+          iend = CMDLEN
        else
           iend = iend+ieq-1
        end if
@@ -211,12 +239,14 @@ contains
     return
   end subroutine fvsSetCmdLine
 
-  logical function VARIANT_OPTION_MATCHES(COMMAND)
-    character(len=*), intent(in) :: COMMAND
+  subroutine CHECK_RUN_OPTIONS(COMMAND,CONFIG_PATH,STATUS)
+    character(len=*), intent(inout) :: COMMAND
+    character(len=:), allocatable, intent(inout) :: CONFIG_PATH
+    integer, intent(out) :: STATUS
     integer :: FIRST,LAST,START,WIDTH
     character(len=*), parameter :: WHITE = ' '//achar(9)
 
-    VARIANT_OPTION_MATCHES = .false.
+    STATUS = 0
     START = 1
     do while (START <= len_trim(COMMAND))
        FIRST = verify(COMMAND(START:),WHITE)
@@ -225,14 +255,23 @@ contains
        WIDTH = scan(COMMAND(START:),WHITE)-1
        if (WIDTH < 0) WIDTH = len_trim(COMMAND)-START+1
        LAST = START+WIDTH-1
-       if (COMMAND(START:LAST) == '--variant') return
-       if (index(COMMAND(START:LAST),'--variant=') == 1) then
-          if (NORMALIZE_VARIANT(COMMAND(START+10:LAST)) /= CFG_VARIANTCD) return
+       if (COMMAND(START:LAST) == '--variant') then
+          STATUS = FVS_VARIANT_CONFLICT
+          return
+       else if (index(COMMAND(START:LAST),'--variant=') == 1) then
+          if (NORMALIZE_VARIANT(COMMAND(START+10:LAST)) /= CFG_VARIANTCD) then
+             STATUS = FVS_VARIANT_CONFLICT
+             return
+          end if
+       else if (IS_COMPONENT_CONFIG_OPTION(COMMAND(START:LAST))) then
+          call SET_COMPONENT_CONFIG_PATH(COMMAND(START:LAST),CONFIG_PATH,STATUS)
+          if (STATUS /= 0) return
+          ! Leave only legacy options for the existing command parser.
+          COMMAND(START:LAST) = ' '
        end if
        START = LAST+1
     end do
-    VARIANT_OPTION_MATCHES = .true.
-  end function VARIANT_OPTION_MATCHES
+  end subroutine CHECK_RUN_OPTIONS
 
   subroutine fvsRestart (restrtcd)
     use GETSTD_MOD, only: GETSTD

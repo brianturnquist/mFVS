@@ -381,7 +381,9 @@ constrain particular tasks and should be checked when a batch reaches them.
   The Stage A decisions needed for MOD09 and SP15–SP18 are recorded below.
 
   - (a) Stage A only, or Stage A followed by Stage B. *Decided 19 November
-    2026:* Stage A now. Whether to start Stage B is decided after SP17.
+    2026:* Stage A first, with a decision on Stage B after SP17.
+    *4 December 2026:* Start Stage B with SP20. Donor selection depends on
+    the crosswalk and qualification of the individual component.
   - (b) Whether BC/ON join the single program or remain separate builds.
     *Decided 19 November 2026:* BC and ON join, and are converted alongside
     the U.S. variants in every phase so that the result is one cohesive
@@ -442,8 +444,8 @@ constrain particular tasks and should be checked when a batch reaches them.
     program and one library implementation, with the 24 variants expressed
     as runtime defaults. No per-variant names are packaged (see (d)).
 
-  Result, 30 November 2026: all Stage A decisions are recorded. The Stage B
-  decision remains scheduled after SP17.
+  Result, 30 November 2026: all Stage A decisions are recorded. SP00(a)
+  records the 4 December decision to start Stage B with SP20.
 
 ## Phase 3. Module builds and the pilot
 
@@ -3596,20 +3598,58 @@ user-selectable components or merged variant implementations.
 
 ## Conditional follow-on A: configurable components (Stage B)
 
-Stage A is under way; whether to start Stage B is decided after SP17
-(SP00(a)). If it goes ahead, it starts only after MOD17–MOD26 have given
-ownership of the tables each component uses. Free mixing of every component,
-especially the core diameter- and height-growth equations, is not
-scientifically neutral; it should be offered as documented research use, not
-as an ordinary option.
+Stage B starts with SP20 after SP17 and the state-ownership work in
+MOD17–MOD26 (SP00(a)). Treat component substitutions, especially diameter
+and height growth, as documented research use.
 
-- [ ] **SP20 — Configuration model and report.**
+- [x] **SP20 — Configuration model and report.**
   Define a configuration as a default variant plus per-component overrides.
   Specify the selection syntax (a keyword or file). Print a report at the
   start of each run listing every component, the variant it comes from, and
   the species mapping. Database schema additions need explicit authorization.
   Acceptance: a design is agreed, and output is unchanged when there is no
   override.
+
+  The base is the variant already selected by `--variant=xx` or
+  `fvsSelectVariantC`. It supplies the native species order, dimensions,
+  initialization and default dispatch bindings. An omitted component
+  inherits the base. A component entry selects its own donor. Setting an
+  entry to the base is an explicit identity selection. A different donor
+  requires an SP21 mapping and qualification of that component in SP22 or
+  SP23 before it can be selected. Check the complete file before opening
+  model input or resetting the run's command state.
+
+  Use `FVS --variant=ie --component-config=components.txt --keywordfile=stand.key`.
+  The text file takes one `component=variant` entry per line, with a limit
+  of 255 characters per line. It accepts blank lines, `#` comments and
+  case-insensitive two-letter variant codes. Use the component names shown
+  in the report (`bark-ratio`, `crown-width`, `height-diameter`, `crown`,
+  `mortality`, `establishment`, `fire`, `snags`, `diameter-growth` and
+  `height-growth`). Volume selection continues through the existing
+  keywords and NVEL. Duplicate entries, unknown names or codes, and donor
+  requests that lack a qualified mapping are configuration errors. Library
+  clients can supply the same option in `fvsSetCmdLineC` after selecting the
+  base. Use a path without whitespace in the library command string.
+  Invalid configurations return status 8 to a library caller and exit 1
+  from the executable, with a diagnostic on standard error.
+
+  With this option, FVS prints one report on standard output during run
+  setup, before keyword or restart input. It identifies the source
+  configuration of each component and prints the base and source species
+  indices and FVS, FIA and PLANTS codes for the identity mapping.
+  The variant column identifies the configuration supplying the component.
+  SP15's dispatch table identifies the actual routines, including shared
+  implementations used by several defaults. An empty file requests a
+  report of the defaults. An ordinary command omits the option and the
+  report. To request the report on restart, pass the option again.
+
+  Result, 4 December 2026. On macOS arm64, Make and CMake each matched
+  corrected SP17 (`3ecc8af7`) and `4ce53fe6` for all 24 variants, including
+  database and restart outputs, with ordinary commands and with an empty
+  component file. The startup check matched every native species row to
+  the library API for all 24 defaults. It also exercised invalid files
+  before run input, explicit identity selections, and library setup and
+  retry. The SP15 binding check and module inventory passed.
 
 - [ ] **SP21 — Species crosswalk.**
   Map the configuration's species to a donor variant's species through FIA and

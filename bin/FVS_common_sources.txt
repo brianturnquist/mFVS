@@ -2,6 +2,7 @@
 ../fiavbc/nvb_region_check_mod.f90
 ../ak/crcoef_mod.f90
 ../base/varcfg_mod.f90
+../base/component_config_mod.f90
 ../base/screen_mod.f90
 ../dispatch/dispatch_mod.f90
 ../dispatch/badist_mod.f90

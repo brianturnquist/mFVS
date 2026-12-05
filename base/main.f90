@@ -4,6 +4,7 @@ PROGRAM MAIN
   use ERRGRO_MOD, only: fvsGetICCode
   use FVS_MOD, only: FVS
   use VARIANT_SELECTION_MOD, only: SELECT_COMMAND_LINE_VARIANT
+  use COMPONENT_CONFIG_MOD, only: FVS_COMPONENT_CONFIG_ERROR
   use, intrinsic :: iso_fortran_env, only: error_unit
   IMPLICIT NONE
 
@@ -38,6 +39,7 @@ PROGRAM MAIN
 
   lenCL = 0
   CALL fvsSetCmdLine(' ', lenCL, rtnCode)
+  IF (rtnCode .EQ. FVS_COMPONENT_CONFIG_ERROR) STOP 1
   IF (rtnCode .NE. 0) GOTO 10
 
   DO
