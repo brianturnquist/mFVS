@@ -188,6 +188,34 @@ whole-file migration audits, use the original tooling and records at
 `3ecc8af7`. Fixtures that require native-size per-variant includes or
 executables can be run from their historical checkpoints.
 
+## State images (MOD25)
+
+```sh
+python3 -B tests/parity/check_state_images.py --work /private/tmp/mfvs-state
+python3 -B tests/parity/check_state_images.py --owners
+```
+
+The first command compares the storage of every former COMMON member with
+SP17. It extracts SP17 and copies the working tree into `--work`, builds a
+layout probe into each and runs every FVS invocation of the 24 deck
+makefiles through a traced process. The trace hashes each member when the
+library loads, after variant selection, after the command line is set and
+after every return from FVS. Invocations without restart options stop at
+every stop point. SP17 runs twice, and members that differ between those two
+runs are masked and listed; at present that is only the run's CASEID. The
+static checks require each member to be declared by its owner in
+`module_inventory.STATE_OWNERS`, with the SP17 size, no new address overlap
+and no other exported COMMON block. `--variants` restricts a batch check, and
+`--reference-tree`/`--candidate-tree` reuse disposable snapshots that are
+already built. `--report FILE` writes each member's owner and the first
+checkpoint at which it is nonzero.
+
+`--owners` prints, without a build, the table of initialization owners in
+the [MOD25 inventory](../../MODULE_INVENTORY.md#mod25-initialization-owners):
+load-time DATA, the routines that variant selection runs, stand
+initializers, restart readers and the count of other writers. It reports any
+member that has both module DATA and a selection-time assignment.
+
 ## Poisoned storage (SP03 and SP17)
 
 ```sh

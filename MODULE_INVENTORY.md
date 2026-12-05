@@ -156,8 +156,8 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD21 growth/calibration (migrated) | COEFFS, CALCOM, CALDEN, CICOM, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK |
 | MOD21 regional/volume (migrated) | BCPLT1, BCPLT2, BECREF, CRCOEFFS, CRCOM, DGCOEFFS, VARCOM, VARCHR, KOTCOM, V23DUB, V2PLOT, SECOM, GGCOM, TAPER, VOLMET, VOLSTD, VOLCHR, FVSVOLCOM |
 | MOD21 ORGANON adapter (migrated) | ORGANON |
-| MOD20 fire/fuels (migrated) | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMOPCM, FMSVCM, FMBLK2, CWDCOM |
-| MOD20 establishment (migrated) | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW, HVDNCM |
+| MOD20 fire/fuels (migrated) | CFIMCOM, CRBCOM, FMCOM, FMFCOM, FMSVCM, FMBLK2, CWDCOM |
+| MOD20 establishment (migrated) | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW |
 | MOD20 mistletoe/NISI (migrated) | MISTL, MISTL2, MISTL3, DMBCCM, DMMIST |
 | MOD20 root disease (migrated) | PRPDAT, PRPDATD, RDADD, RDARRY, RDCOM, RDCRY, METRIC |
 | MOD20 climate (migrated) | CLIMATE, CLIMCHR |
@@ -166,6 +166,7 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD20 other extensions (migrated) | EMCOM, FFCOM, TWIGCOM |
 | MOD24 separate RNG streams (migrated) | RANCOM, ESRNCM, DMRNCM, RRANN |
 | ORGANON library boundary | INFO, SITEFPRM |
+| Retired in MOD26 (no includer, no storage) | FMOPCM, HVDNCM |
 
 METRIC holds only `LMTRIC`, the root-disease model's metric flag. SP04
 deferred it to SP07 as a configuration value, but RDINIT sets it from
@@ -191,10 +192,13 @@ CLKCOEF_MOD and MRULES_MOD supply types, rather than mutable instances.
 Existing mFVS modules can still use COMMON within their procedures, so an
 empty module-global list does not establish a stateless procedure.
 
-Initialization owners include the selected BLKDAT/CUBRDS/FMCBLK/RDBLK1 and
-ESBLKD routines reached from `fvsBlockDataInit`. Module DATA replaced
-SVBLKD and DBSBLKD (MOD19), DMBLKD (MOD20), and KEYWDS and SETGLBLCNTL
-(MOD23). Preserve their linkage and startup timing. GRINIT, keyword
+Initialization owners include the BLKDAT, CUBRDS, FMCBLK, FMBIOGRP, RDBLK1
+and ESBLKD routines that the selected variant's BLKINIT calls once, at
+variant selection. Module DATA replaced SVBLKD and DBSBLKD (MOD19), DMBLKD
+(MOD20), and KEYWDS and SETGLBLCNTL (MOD23); it is present when the library
+loads. MOD25 lists the owners of every migrated block
+([MOD25 initialization owners](#mod25-initialization-owners)). Preserve their
+linkage and startup timing. GRINIT, keyword
 processing and extension initialization own stand setup. Cycle drivers and
 extension routines own later updates.
 RANSED/RANNGET/RANNPUT and the establishment/SVS/root-disease equivalents
@@ -631,6 +635,180 @@ and `CDF` keep their RDCOM_MOD owner from MOD20. The database UUID
 generator's saved initialization flag stays local to UUIDGEN. CFIM's
 file-scope `idum` and the C library generator it seeds stay inside the CFIM
 boundary.
+
+#### MOD25 initialization owners
+
+The 71 modules below own the storage of the 95 SP17 COMMON blocks with
+storage. `module_inventory.STATE_OWNERS` records the owner of each block.
+The table is generated from the source index:
+
+```sh
+python3 -B tests/parity/check_state_images.py --owners
+```
+
+| Owner | Former blocks | Load-time DATA | Variant selection | Stand initialization | Restart readers | Other writers |
+|---|---|---|---|---|---|---:|
+| `ARRAYS_MOD` | ARRAYS |  |  | INITRE_VBASE, INITRE_xx (2) |  | 168 |
+| `BCPLOT_MOD` | BCPLT1, BCPLT2, CRCOEFFS, DGCOEFFS, V23DUB, V2PLOT |  | BLKDAT_xx (1) | GRINIT_xx (1) | VARCHGET | 8 |
+| `BECSET_MOD` | BECREF |  |  |  |  | 1 |
+| `CALCOM_MOD` | CALCOM |  |  | GRINIT_VBASE, GRINIT_xx (20) | GETSTD | 26 |
+| `CALDEN_MOD` | CALDEN |  |  |  | GETSTD | 3 |
+| `CICOM_MOD` | CICOM |  | BLKDAT_xx (1) | GRINIT_xx (1) |  | 2 |
+| `CLIMATE_MOD` | CLIMATE, CLIMCHR |  |  | CLINIT_BASE | CLGET_BASE | 7 |
+| `COEFFS_MOD` | COEFFS |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 73 |
+| `CONTRL_MOD` | CONCHR, CONTRL |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 114 |
+| `CRCOEF_MOD` | CRCOM | 8 |  |  |  | 1 |
+| `CUTQFA_MOD` | QFACOM |  |  |  |  | 1 |
+| `CVCOM_MOD` | CVCOM |  |  | CVINIT_COVR | CVGET_xx (1) | 10 |
+| `CWDCOM_MOD` | CWDCOM |  |  | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) |  | 0 |
+| `DB_STACK_MOD` | DBCHR, DBSTK |  |  | DBINIT | GETSTD | 1 |
+| `DB_STATE_MOD` | DBSCHR, DBSCOM | 5 |  | DBSINIT | DBSCHGET, DBSPPGET | 51 |
+| `DMCOM_MOD` | DMBCCM, DMMIST | 2 |  | DMINIT, MISIN0_xx (1) |  | 13 |
+| `DMRANN_MOD` | DMRNCM |  |  | DMINIT |  | 1 |
+| `ECNCOMSAVES_MOD` | ECONSAVE |  |  |  | ECNGET_xx (1) | 7 |
+| `ECNCOM_MOD` | ECON1 |  |  | ECINIT_ECON | ECNGET_xx (1) | 10 |
+| `ECON_MOD` | ECON |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20) | GETSTD | 1 |
+| `EMCOM_MOD` | EMCOM |  |  |  |  | 2 |
+| `ESCOM2_MOD` | ESCOM2 |  | ESBLKD_ESTB |  |  | 13 |
+| `ESCOMN_MOD` | ESCOMN |  | BLKDAT_xx (24) |  | GETSTD | 10 |
+| `ESHAP2_MOD` | ESHAP2 |  |  | ESINIT_ESTB, ESINIT_xx (1) | GETSTD | 5 |
+| `ESHAP_MOD` | ESHAP |  | ESBLKD_ESTB, ESBLKD_STRP | ESINIT_ESTB, ESINIT_STRP, ESINIT_xx (1) | GETSTD | 18 |
+| `ESHOOT_MOD` | ESHOOT |  |  |  |  | 2 |
+| `ESRANN_MOD` | ESRNCM |  | ESBLKD_ESTB, ESBLKD_STRP |  |  | 1 |
+| `ESTCOR_MOD` | ESTCOR |  |  |  |  | 21 |
+| `ESTREE_MOD` | ESTREE |  |  |  |  | 18 |
+| `ESWSBW_MOD` | ESWSBW |  |  | ESINIT_ESTB, ESINIT_STRP, ESINIT_xx (1) |  | 2 |
+| `FFERT_BASE_MOD` | FFCOM |  |  |  |  | 1 |
+| `FMCOM_MOD` | FMCOM |  |  | FMINIT, FMVINIT_BASE, FMVINIT_xx (19) | FMPPGET | 93 |
+| `FMFCOM_MOD` | CFIMCOM, CRBCOM, FMFCOM |  |  | FMINIT, FMVINIT_BASE, FMVINIT_xx (19) | FMPPGET | 69 |
+| `FMPROP_MOD` | FMBLK2 |  | FMBIOGRP_xx (3), FMCBLK_BASE, FMCBLK_xx (20) |  |  | 0 |
+| `FMSVCM_MOD` | FMSVCM |  |  |  | FMPPGET | 4 |
+| `FVSSTD_STATE_MOD` | FVSSTDCM |  | BLKDAT_xx (24) |  | GETSTD | 2 |
+| `FVSVOL_VVOLUME_MOD` | FVSVOLCOM |  |  |  |  | 1 |
+| `GENRPT_MOD` | GENRCM |  |  |  |  | 1 |
+| `GGCOM_MOD` | GGCOM |  | BLKDAT_xx (3) | GRINIT_xx (6) | GETSTD | 8 |
+| `GLBLCNTL_MOD` | GLBLCNTL, GLBLCNTLC | 1 |  |  |  | 9 |
+| `HTCAL_MOD` | HTCAL |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 4 |
+| `INTREE_MOD` | INTREECOM |  |  |  |  | 1 |
+| `KEYCOM_MOD` | KEYCOM | 1 |  |  |  | 0 |
+| `KEYRDR_MOD` | CKEYFN |  |  |  |  | 1 |
+| `KOTCOM_MOD` | KOTCOM |  | BLKDAT_xx (1) |  |  | 3 |
+| `LOG_MOD` | TAPER |  |  |  |  | 1 |
+| `METRIC_MOD` | METRIC |  | RDBLK1_xx (1) | RDINIT_xx (1) | RDPPGT_xx (1) | 0 |
+| `MIN_MOD` | VOLMET |  |  |  |  | 0 |
+| `MISCOM_MOD` | MISTL, MISTL2, MISTL3 |  |  | MISIN0_MISTOE, MISIN0_xx (1) | MSPPGT_MISTOE | 34 |
+| `MULTCM_MOD` | MULTCM |  |  | GRINIT_VBASE, GRINIT_xx (20) |  | 4 |
+| `OPCOM_MOD` | OPCHR, OPCOM |  |  | GRINIT_VBASE, GRINIT_xx (20), OPINIT | GETSTD | 29 |
+| `ORGANON_MOD` | ORGANON |  |  | GRINIT_xx (2) |  | 16 |
+| `OUTCOM_MOD` | OUTCHR, OUTCOM |  |  | INITRE_VBASE, INITRE_xx (2) | GETSTD | 7 |
+| `PDEN_MOD` | PDEN |  | BLKDAT_xx (24) |  | GETSTD | 2 |
+| `PLOT_MOD` | PLOT, PLTCHR |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 137 |
+| `RANN_MOD` | RANCOM |  | BLKDAT_xx (24) |  |  | 1 |
+| `RDADD_MOD` | RDADD |  |  | RDINIT_xx (1) | RDPPGT_xx (1) | 22 |
+| `RDARRY_MOD` | RDARRY |  |  | RDINIT_xx (1) |  | 17 |
+| `RDCOM_MOD` | PRPDAT, PRPDATD, RDCOM |  | RDBLK1_xx (15) | RDINIT_xx (1) | RDPPGT_xx (1) | 44 |
+| `RDCRY_MOD` | RDCRY |  |  | RDINIT_xx (1) |  | 3 |
+| `RDRANN_MOD` | RRANN |  |  | RDINIT_xx (1) | RDPPGT_xx (1) | 2 |
+| `SCREEN_MOD` | SCREEN |  | BLKDAT_xx (24) | INITRE_VBASE, INITRE_xx (2) | GETSTD | 0 |
+| `SNCOM_MOD` | SECOM |  |  | GRINIT_xx (1) |  | 2 |
+| `SSTGMC_MOD` | SSTGMC |  |  |  | GETSTD | 3 |
+| `STDSTK_MOD` | STDSTK |  |  |  |  | 17 |
+| `SUMTAB_MOD` | SUMTAB |  |  | GRINIT_VBASE, GRINIT_xx (20) | GETSTD | 3 |
+| `SVS_STATE_MOD` | SVDATA, SVDEAD, SVRCOM | 1 |  | SVINIT | GETSTD | 20 |
+| `TWIGCOM_MOD` | TWIGCOM |  |  | GRINIT_xx (1) |  | 1 |
+| `VARCOM_MOD` | VARCHR, VARCOM |  | BLKDAT_xx (11) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 37 |
+| `VOLSTD_MOD` | VOLCHR, VOLSTD |  | CUBRDS_xx (20) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 31 |
+| `WORKCM_MOD` | WORKCM |  |  | GRINIT_VBASE, GRINIT_xx (20) |  | 8 |
+
+The columns are lifetimes, in order:
+
+- **Load-time DATA** counts the members that module DATA or a declaration
+  initializer sets. These values are present when the library loads, as the
+  BLOCK DATA values were in SP17. No member with module DATA is also assigned
+  by a selection routine, so the two never conflict.
+- **Variant selection** names the routines that the selected BLKINIT calls
+  once, from INITIALIZE_VARIANT. Selecting the same variant again does not
+  call it, and selecting another is refused, so these values also last for
+  the process.
+- **Stand initialization** names GRINIT, the INITRE keyword pass and the
+  extension initializers that each new stand runs.
+- **Restart readers** names the restart routines that assign members
+  directly. GETSTD and the extension readers also restore arrays through the
+  IFREAD, BFREAD, LFREAD and CHREAD primitives, which the index records as
+  possible call mutations rather than assignments.
+- **Other writers** counts the remaining scopes that assign members during
+  cycles or as call workspace. A module with no initializer column holds
+  state that its routines write before reading it, such as CUTQFA_MOD's
+  diameter classes, LOG_MOD's taper values and KEYRDR_MOD's keyword heading.
+  Its storage starts at zero, as the COMMON storage did.
+
+`check_state_images.py` compares the storage itself with SP17. It builds a
+probe into disposable SP17 and working-tree snapshots. On the SP17 side the
+probe declares each COMMON from its include file, or from the inline
+declarations in the SP17 index. On the working-tree side it imports each
+member from its owner module. LOC and SIZEOF give the address and size of
+each of the 1,817 members. The 36 private module variables are found in the
+library symbol table, and RDRANN_MOD's private S1 is measured through its
+public EQUIVALENCE view SEED1. A traced process then hashes every member:
+
+- when the library has loaded, before any call;
+- after variant selection;
+- after the command line is set;
+- after every return from FVS.
+
+Each deck invocation in the 24 `tests/FVSxx` makefiles runs through this
+trace in place of the executable, with the makefile's other commands left
+as they are. An invocation without `--stoppoint` or `--restart` stops at every
+stop point, so the trace covers each stand's initialization, every cycle and
+the next stand. Invocations that write or read restart files run without
+extra stops, so the restart stream is the same as the program's. SP17 runs
+twice; a member that differs between those two runs is masked and listed.
+
+The static part requires one declaration per member in its owner, equal
+sizes, no address overlap that SP17 did not have and no exported COMMON
+symbol other than PLTCHR, INFO and SITEFPRM. Six names occur in two SP17
+blocks: CRAREA (CVCOM and DMMIST), IHTYPE and IPHYS (CVCOM and ESHAP), and
+S0, S1 and SS (RANCOM and RRANN). Each block's owner declares its own copy,
+as SP17 had separate storage. A declaration of a member's name in any other
+module fails the check.
+
+Result, 4 December 2026, on macOS arm64 with GNU Fortran 15.2: all 24
+defaults matched SP17 in all 138 deck invocations and 14,585 checkpoints,
+about 13.6 MB of state at each. Only DBSCHR's CASEID, the run's UUID, was
+masked. Fourteen members are already nonzero at load: the AK crown-ratio
+tables, `fvsRtnCode`, the keyword table, DBSBLKD's four values and DMBLKD's
+shading tables. 82 first become nonzero at selection, 16 at the command line
+and 1,296 during the run. 409 stay zero in every deck.
+
+Four planted changes on IE each failed at the expected point: an AK DATA
+value at load, an IE BLKDAT value at selection, an IE GRINIT default at the
+first stand return, and a GETSTD restore only in the four resumed
+invocations. A second module declaration of JOSCRN failed the static check.
+
+#### MOD26 retired includes and remaining COMMON
+
+FMOPCM and HVDNCM were COMMON declarations for the Parallel Processing
+Extension, which is not part of this repository. No scope included them, so
+neither library had their storage; FMSNGL supplied only their MXSTND and
+NOSTND bounds. MOD26 removed the three includes from the source and include
+lists and deleted them. An incremental Make build after the removal compiled
+and linked nothing and removed their staged copies from `bin/FVS_buildDir`.
+
+The selected Fortran includes outside NVEL are now PRGPRM, FMPARM and RDPARM,
+which declare named constants only. NVEL's `.inc` tables belong to that
+library. The named COMMON blocks still in the selection are:
+
+| Block | Owner | Reason |
+|---|---|---|
+| PLTCHR | `PLOT_MOD` | Sole backing store of the plot character members. It keeps DBCN immediately before ECOREG while the FIAVBC validator writes outside DBCN for an ecodivision without digits ([bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)). No other scope declares it. |
+| INFO, SITEFPRM | ORGANON library | Library boundary. SITEFPRM keeps its differently typed views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients). |
+
+No documented API or in-tree client reads a COMMON symbol. `pltchr_` is still
+exported from the GNU library because PLOT_MOD declares the block.
+`test_module_inventory.py` fails if another named COMMON appears, if a
+selected include outside NVEL declares a variable, or if a former block's
+owner module loses its state. The parity fixtures that compile frozen
+includes take them from their archived revisions.
 
 ## Variant configuration and name collisions (SP01, SP02)
 

@@ -188,7 +188,7 @@ baseline. Use `--reference sp14` to compare the older per-variant builds.
 | Folder | Contents |
 |---|---|
 | `bin/` | Build recipes and model source list |
-| `base/`, `common/`, `vbase/` | Core model shared by all variants, and the include files (common blocks) |
+| `base/`, `common/`, `vbase/` | Core model shared by all variants; `common/PRGPRM.f90` holds the storage sizes |
 | `ak/` … `ws/`, `canada/` | Variant-specific code; `canada/` holds BC and ON |
 | `metric/` | Metric-unit copies of routines for BC and ON that have not yet been merged |
 | `v*/` (e.g. `vestb/`, `vdbsqlite/`) | Versions of shared routines used by a subset of variants |

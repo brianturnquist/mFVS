@@ -5,8 +5,9 @@ import re
 import unittest
 
 from check_suite import variants_in
-from module_inventory import (ENTRY_REVIEWS, ROOT, build_index, configuration_inventory,
-                              entry_inventory, manifest_views)
+from module_inventory import (ENTRY_REVIEWS, LIVE_COMMON, OWNERS, PARAMETER_INCLUDES, ROOT,
+                              STATE_BOUNDARY, STATE_OWNERS, build_index, configuration_inventory,
+                              entry_inventory, manifest_views, statements)
 from poison_storage import ESTABLISHMENT_STORAGE, STORAGE, native_values
 
 # MOD08a: the random-number groups and BACHLO, by module and legacy wrapper file.
@@ -38,6 +39,41 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(block=block["name"], source=block["source"]):
                 self.assertTrue(block["proposed_owner"])
                 self.assertTrue(all(block["declarations"].values()))
+
+    def test_former_common_state_has_one_module_owner(self) -> None:
+        # MOD26: every former COMMON block has one owner module with state;
+        # only the documented layouts remain named COMMON.
+        live = {b["name"] for b in self.index["common_layouts"]}
+        self.assertEqual(live, LIVE_COMMON)
+        grouped = set(" ".join(OWNERS.values()).split())
+        self.assertEqual(grouped, set(STATE_OWNERS) | STATE_BOUNDARY)
+        modules = {m["module"]: m for m in self.index["module_state"]}
+        for block, owner in STATE_OWNERS.items():
+            with self.subTest(block=block):
+                self.assertIn(owner, modules)
+                self.assertTrue(modules[owner]["declarations"])
+        plot_chars, = [b for b in self.index["common_layouts"] if b["name"] == "PLTCHR"]
+        self.assertEqual(plot_chars["scope"].rsplit(":", 1)[1], STATE_OWNERS["PLTCHR"])
+
+    def test_remaining_includes_declare_only_constants(self) -> None:
+        # MOD26: outside NVEL, the selected Fortran includes are the parameter
+        # layer. A variable or COMMON statement in one would be shared state
+        # outside a module.
+        selected = {p for p, f in self.index["files"].items() if f["include"]
+                    and not p.startswith("volume/NVEL/")}
+        self.assertEqual(selected, PARAMETER_INCLUDES)
+        for path in sorted(selected):
+            code = [line for _, line in statements(path)]
+            declared = set()
+            for line in code:
+                self.assertNotRegex(line, r"(?i)^\s*(common|data|equivalence|save)\b", path)
+                match = re.match(r"(?i)^(integer|real|logical|character)\b[^:]*::(.*)", line)
+                if match and "parameter" not in match[0].lower():
+                    declared |= {name.upper() for name in re.findall(r"([A-Za-z]\w*)", match[2])}
+            constants = {m.upper() for line in code
+                         for m in re.findall(r"(?i)\b([A-Za-z]\w*)\s*=", line)}
+            with self.subTest(include=path):
+                self.assertTrue(declared <= constants, sorted(declared - constants))
 
     def test_common_blocks_have_one_layout_in_the_union(self) -> None:
         # SP12: one program links every variant's sources, so each named

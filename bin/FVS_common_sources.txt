@@ -845,7 +845,6 @@
 ../mistoe/msppgt_mistoe_mod.f90
 ../mistoe/mspppt_mistoe_mod.f90
 ../clim/base/climate_mod.f90
-../common/HVDNCM.f90
 ../base/twigcom_mod.f90
 ../canada/bc/becset_mod.f90
 ../canada/bc/becset.f90
@@ -904,8 +903,6 @@
 ../clim/base/clmaxden_base_mod.f90
 ../clim/base/clmorts_base_mod.f90
 ../clim/base/clput_base_mod.f90
-../fire/base/common/FMOPCM.f90
-../fire/base/common/FMSNGL.f90
 ../canada/fire/bc/fmcanc_bc_mod.f90
 ../fire/base/fmcba_base_mod.f90
 ../fire/base/fmcblk_base_mod.f90

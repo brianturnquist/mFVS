@@ -74,6 +74,7 @@ is kept but not built or supported.
 
 - Every file selected for a build needs a unique basename in that build. The build helper rejects duplicates.
 - Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.
+- **Shared state.** Declare simulation state in its owner module; [MODULE_INVENTORY.md](MODULE_INVENTORY.md#mod25-initialization-owners) lists the owners and their initializers. Includes outside NVEL hold named constants only (`PRGPRM`, `FMPARM`, `RDPARM`). The only named COMMON blocks are PLOT_MOD's PLTCHR (bug 92) and ORGANON's INFO and SITEFPRM. `tests/parity/test_module_inventory.py` fails on a new COMMON block or a variable in an include. After moving or reinitializing state, run `tests/parity/check_state_images.py`.
 - **Build helper.** `bin/fvsbuild.c` prepares dependencies (`prepare`) and
   reuses audited compilations (`compile`). Make and CMake compile it with the C
   compiler they already require. It must keep running nothing but the

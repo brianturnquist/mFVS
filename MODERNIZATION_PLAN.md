@@ -29,7 +29,10 @@ and identified the volume dispatch paths for the SP17 recheck. SP14a and
 SP14 converged the manifests, SP15 made one program that selects its
 variant at run time, and SP16 qualified its Make and CMake builds and
 converted the API clients. SP17 verified the single program. SP18 retired
-the separate builds, and SP18a removed unused internal wrappers.
+the separate builds, and SP18a removed unused internal wrappers. In Phase 8,
+MOD17–MOD24 moved the internal COMMON blocks into owner modules, MOD25
+verified their initialization and storage against SP17, and MOD26 retired
+the last unused declaration includes.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -114,8 +117,10 @@ MOD06, MOD07, MOD10, MOD11 and MOD13 are unchanged in substance.
 
 ## Current starting points
 
-- `vbase/initdesign_mod.f90` and `estb/essize_mod.f90` are examples of
-  module procedures that still use COMMON state.
+- Shared simulation state lives in owner modules (MOD18–MOD24).
+  `STATE_OWNERS` in `tests/parity/module_inventory.py` names the owner of
+  each former COMMON block, and `tests/parity/check_state_images.py`
+  compares that storage with SP17 (MOD25).
 - `base/fvs_mod.f90` owns the simulation driver. The external adapter in
   `base/fvs.f90` preserves the library entry point.
 - `pg/putstd_mod.f90` and `pg/getstd_mod.f90` connect simulation state to
@@ -3364,7 +3369,7 @@ prerequisite batch without introducing a module dependency cycle.
   [Bug 94](FOUND_BUGS.md#94-a-resumed-svs-stand-without-the-fire-model-divides-by-zero-in-fmsfall)
   Both remain for separate repair tasks.
 
-- [ ] **MOD25 — Reconcile initialization.**
+- [x] **MOD25 — Reconcile initialization.**
   Depends on MOD19–MOD24 and SP07. SP07 has already replaced the per-variant
   BLOCK DATA units; verify the initialization owner for every migrated object
   and the distinction between process, stand, cycle and call lifetime. Remove
@@ -3373,7 +3378,34 @@ prerequisite batch without introducing a module dependency cycle.
   Acceptance: no lost initializer, conflicting initializer or duplicate
   storage; fresh-process, repeated-stand and restart paths all match.
 
-- [ ] **MOD26 — Retire superseded declaration includes and bridges.**
+  Result, 4 December 2026. No BLOCK DATA unit remains. SP07 turned the
+  per-variant units into the routines that variant selection calls, and
+  MOD19, MOD20 and MOD23 replaced the five shared units with module DATA.
+  Make links objects and CMake links one OBJECT library, so no archive
+  selection can drop an initializer. A CMake build's 18 members with module
+  DATA held the same bytes at load as the Make build's. The
+  [MOD25 table](MODULE_INVENTORY.md#mod25-initialization-owners) gives each
+  of the 71 owner modules' load-time DATA, selection routines, stand
+  initializers and restart readers. No member has both module DATA and a
+  selection-time assignment.
+
+  The new `tests/parity/check_state_images.py` compares the storage of all
+  1,817 members of the 95 SP17 COMMON blocks with SP17. It hashes each
+  member when the library loads, after variant selection, after the command
+  line and after every return from FVS, in all 138 FVS invocations of the
+  24 deck makefiles. Invocations without restart options stop at every stop
+  point, so the trace covers each stand's initialization, every cycle and the
+  next stand. Restart writes and resumes run as the program runs them. On
+  macOS arm64 with GNU Fortran 15.2, all 14,585 checkpoints matched. Only
+  CASEID, which differs between two SP17 runs, was masked. Every member has
+  one declaration in its owner, with the SP17 size and no new overlap, and
+  the library exports no COMMON block besides PLTCHR, INFO and SITEFPRM.
+  Planted changes to an AK DATA value, an IE BLKDAT value, an IE GRINIT
+  default and a GETSTD restore failed at load, at selection, at the first
+  stand return and in the resumed invocations only. A planted second
+  declaration of JOSCRN failed the static check.
+
+- [x] **MOD26 — Retire superseded declaration includes and bridges.**
   Depends on MOD25. Reconcile MOD04 with every live manifest and auxiliary
   target. Remove replaced declarations and temporary adapters only when all
   consumers have migrated. Keep executable include fragments and independent
@@ -3382,6 +3414,36 @@ prerequisite batch without introducing a module dependency cycle.
   COMMON required by an external boundary is explicitly documented. No live
   caller depends on a removed include, and no dormant code is deleted merely
   because it is outside this migration.
+
+  Result, 4 December 2026. MOD18–MOD24 had already deleted each declaration
+  include as its block moved. The last three were FMOPCM, HVDNCM and FMSNGL,
+  declarations for the Parallel Processing Extension, which is not in this
+  repository. No scope included them and neither library had their storage,
+  so MOD26 removed them from the source and include lists and deleted them.
+  The selected Fortran includes outside NVEL are now PRGPRM, FMPARM and
+  RDPARM, which hold named constants only. The
+  [MOD26 inventory](MODULE_INVENTORY.md#mod26-retired-includes-and-remaining-common)
+  documents the remaining named COMMON: PLOT_MOD's PLTCHR, kept while bug 92
+  depends on its layout, and ORGANON's INFO and SITEFPRM at the library
+  boundary. No state bridge or adapter remains. The inventory now records
+  each former block's owner, and its tests fail on a new COMMON block, a
+  variable in an include or an owner without state. Its owner groups, the
+  build lists, the CMake project, the README, Contributing.md and the parity
+  guide agree with the live selection. The API clients read no COMMON
+  symbol.
+
+  GNU Make, CMake and the five-dimension poisoned Make build each matched
+  SP17 and immediate `f67e2423` for all 24 defaults, including the 29
+  UUID-normalized restart files, on macOS arm64 with GNU Fortran 15.2. The
+  poisoned build covers the same 364 arrays as before. The state-image check
+  also passed on this tree, with the same counts as in MOD25. An incremental
+  Make build after the removal compiled and
+  linked nothing, removed the three staged copies and left the next build
+  with no work. First-call data for all 24 defaults, the IE, BC and ON API
+  checks, the R API transcript (identical to SP17's apart from UUIDs) and both
+  memory-table clients passed. The inventory, build-support, screen, RNG
+  callback, poisoned-storage, database transaction, Canadian and NVEL
+  fixtures passed.
 
 ## Phase 9. Acceptance
 
