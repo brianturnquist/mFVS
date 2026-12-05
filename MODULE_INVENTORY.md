@@ -7,13 +7,15 @@ declaration, equation, initialization or restart layout changes in this phase.
 
 ## Scope and regeneration
 
-The principal migration covers the internal Fortran selected by all 24 live
-`bin/FVSxx_sourceList.txt` manifests, including metric paths, linked extension
-stubs, existing modules and the executable/library adapters. GNU Make is the
-primary build path. MOD06a tracks GNU CMake and current platform qualification.
-Compiler-specific Windows/Intel aliases and annotations remain compatibility
-boundaries. Verify dependency changes on each build path before a migration
-relies on it.
+The principal migration covered the internal Fortran selected by the 24
+per-variant manifests, including metric paths, linked extension stubs,
+existing modules and the executable/library adapters. Since SP18 the one
+selection is `bin/FVS_sourceList.txt` with `bin/FVS_common_sources.txt`.
+GNU Make and GNU CMake are the supported build paths (SP16). Compiler-specific
+Windows/Intel aliases and annotations remain compatibility boundaries.
+Verify dependency changes on each build path before a migration relies on
+it. The [MOD27 reconciliation](#mod27-acceptance-reconciliation) gives the
+current counts and the remaining exceptions.
 
 NVEL and ORGANON implementation internals, SQLite, FOFEM and CFIM remain named
 library boundaries. Their selected Fortran procedures, shared state and import
@@ -117,7 +119,7 @@ names before ENTRY names; that is not a claim that each is a documented API.
 | Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces; since MOD13 the FVS and ERRGRO bodies are in FVS_MOD and ERRGRO_MOD, and the external FVS and fvsGetICCode are their wrappers. |
 | R, C and other shared-library clients | `Cfvs*` character-pointer adapters and matching Fortran `BIND(C)` entries declared in `base/apisubsc.h`. Fortran callers retain the original external routines and character, array and by-reference conventions. |
 | File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
-| Exported data and supporting libraries | Retain the current COMMON symbols, the version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. Migrate their simulator adapters with the corresponding database, fire and volume families. |
+| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. Since Phase 8 no client reads a COMMON symbol; the library exports only PLTCHR, INFO and SITEFPRM (MOD26). |
 
 `CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
 setup, restart and stop-point operations and imports the checked file and
@@ -809,6 +811,60 @@ exported from the GNU library because PLOT_MOD declares the block.
 selected include outside NVEL declares a variable, or if a former block's
 owner module loses its state. The parity fixtures that compile frozen
 includes take them from their archived revisions.
+
+## MOD27 acceptance reconciliation
+
+Reconciled 4 December 2026 at `53d883ae` (NVEL `2503c0de`) for the plan's
+acceptance review. Both inventories now describe the one source selection.
+
+**Procedure index.** The canonical selection has 1,626 paths and 3,986
+scoped units: 2,518 subroutines, 114 functions, 1,353 modules and one
+program, with no BLOCK DATA unit and 364 ENTRY declarations. 700 procedures
+are still external (outside any module). 589 of them are NVEL and ORGANON
+library code. The other 111 are deliberate:
+
+| External procedures | Count | Reason |
+|---|---:|---|
+| MOD09 API in `base/apisubs.f90`, `base/cmdline.f90` and `dbsqlite/dbstables.f90` | 44 | Documented Fortran, C and R entry points |
+| FVS and fvsGetICCode | 2 | Simulation driver and return-code API |
+| BLKINIT_XX and BLKDAT_XX | 48 | The 24 load roots, called through checked interfaces at variant selection |
+| FVSSTD, FVSVOL and the six `volume/fvs*.f90` routines | 8 | The SP17 `fvs*` symbol family |
+| DBSSPRT, CLSSTK, RXDIBS, ECVOL, NATCRS, OPCYCL, SEILTDG | 7 | Wrappers for 12 calls deferred to bugs 77–80, 82, 83 and 86 |
+| EXBM, EVTACT | 2 | ENTRY groups blocked by bugs 13 and 74 |
+
+This matches the [SP18a wrapper table](#sp18a-retained-external-wrappers).
+The inventory had filed the three OC/OP implementations that SP12 and SP08
+renamed in place under `organon/` (VOLS_ORGANON, GETORGV_ORGANON and
+ORGTRIP_ORGANON) as ORGANON library code. They are FVS-side adapters, so
+`family()` now assigns them to MOD12 and MOD14; nothing else changed in the
+index.
+
+**Implicit calls.** A diagnostic GNU Make build of all sources with
+`-Wimplicit-interface` (`make all FVS_FOPT='-O0 -ffp-contract=off
+-Wimplicit-interface'` in a disposable tree) reported 2,764 distinct call
+sites. 1,404 are inside NVEL and ORGANON and 1,308, in 51 files, call the
+SQLite wrapper's `FSQL3_*` routines. The remaining 52 are all listed:
+
+| Group | Sites |
+|---|---:|
+| Deferred wrapper calls (bugs 77–80, 82, 83, 86) | 12 |
+| EXBM and EVTACT ENTRY calls (bugs 13, 74) | 25 |
+| Foreign calls: CFIM_DRIVER, FM_FOFEM, R9VOL (5), VOLINITNVB (2), ORGSPC (3), PREPARE, EXECUTE, VOLCAL | 15 |
+
+MOD15's tables list the same sites except VOLS_ORGANON's ORGSPC and VOLCAL
+calls, which the misclassification had counted with ORGANON. Line numbers
+have since moved by a few lines. No variant-guarded wrapper call remains:
+SP18a imported all 54. The object files agree. Apart from library-internal
+references, a model object refers to another object's external procedure
+only for those calls, the SQLite wrapper and the 24 BLKINIT roots. No model
+object calls an API wrapper or one of the `fvs*` symbols.
+
+**State.** The index finds three named COMMON blocks in six layouts:
+PLOT_MOD's PLTCHR and ORGANON's INFO and SITEFPRM. Their only exported data
+symbols are `pltchr_`, `info_` and `sitefprm_`; the others are module
+storage. `STATE_OWNERS` maps every SP17 block to an owner module, and the
+inventory tests, the state-image check and the poisoned-storage suite used
+it as described in the plan's MOD27 result.
 
 ## Variant configuration and name collisions (SP01, SP02)
 

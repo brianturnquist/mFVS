@@ -111,6 +111,13 @@ def family(path: str) -> str:
     if path.startswith("volume/NVEL/"):
         return "boundary:NVEL"
     if parts[0] == "organon":
+        # MOD27: the OC/OP implementations that SP12 (VOLS) and SP08 + MOD14
+        # (GETORGV, ORGTRIP) renamed in place are FVS-side adapters bound by
+        # dispatchers, not ORGANON library code.
+        if stem == "vols_organon_mod":
+            return "MOD12:equations"
+        if stem.endswith("_organon_mod"):
+            return "MOD14:organon"
         return "boundary:ORGANON"
     if Path(path).suffix.lower() in (".c", ".cpp", ".h"):
         if parts[0] == "dbsqlite":

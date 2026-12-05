@@ -32,7 +32,8 @@ converted the API clients. SP17 verified the single program. SP18 retired
 the separate builds, and SP18a removed unused internal wrappers. In Phase 8,
 MOD17–MOD24 moved the internal COMMON blocks into owner modules, MOD25
 verified their initialization and storage against SP17, and MOD26 retired
-the last unused declaration includes.
+the last unused declaration includes. MOD27 reviewed acceptance: the
+principal effort is complete apart from the defect-bound items it lists.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -133,6 +134,9 @@ MOD06, MOD07, MOD10, MOD11 and MOD13 are unchanged in substance.
 - The parity suite defaults to the pinned SP17 program (`3ecc8af7`) and
   the immediate committed version. Use `--reference original`,
   `--reference sp14` or `--reference sp19` for the earlier comparisons.
+- The [MOD27 reconciliation](MODULE_INVENTORY.md#mod27-acceptance-reconciliation)
+  lists every remaining external procedure and implicit model call. Update
+  it with any change that adds or removes one.
 
 ## Rules for every task
 
@@ -237,10 +241,10 @@ After layout changes, repeat a differing run before calling it a regression
 
 ## Known bugs and the tasks they affect
 
-No recorded bug needs fixing before Phase 3 or SP01–SP03, and the corrected
-reference is `513a51c5`, re-pinned by SP19 after its Canadian repairs. The
-following bugs constrain particular tasks and should be checked when a batch
-reaches them.
+No recorded bug needed fixing before Phase 3 or SP01–SP03. The corrected
+reference was `513a51c5`, re-pinned by SP19 after its Canadian repairs,
+until SP18 re-pinned it to the SP17 program `3ecc8af7`. The following bugs
+constrain particular tasks and should be checked when a batch reaches them.
 
 | Task | Bugs | Consequence |
 |---|---|---|
@@ -3447,7 +3451,7 @@ prerequisite batch without introducing a module dependency cycle.
 
 ## Phase 9. Acceptance
 
-- [ ] **MOD27 — Complete the module and shared-data acceptance review.**
+- [x] **MOD27 — Complete the module and shared-data acceptance review.**
   Depends on MOD15, MOD26, SP18 and SP18a. Reconcile both inventories, run the full
   corrected-reference suite for every default configuration and report the
   separate SP19 and original-F77 results. Exercise the supported build paths, public
@@ -3458,6 +3462,103 @@ prerequisite batch without introducing a module dependency cycle.
   output differences. Record unresolved variant/platform coverage honestly;
   deferred in-scope work prevents claiming full completion. Update the
   current-facing build/contribution guidance and add concise outcomes here.
+
+  Result, 4 December 2026, at `53d883ae` (NVEL `2503c0de`). The acceptance
+  criteria hold for all in-scope code except the deferred items listed at
+  the end of this result. The source changes since Phase 8 are confined to
+  test tools and documentation.
+
+  *Inventories.* The [MOD27 reconciliation](MODULE_INVENTORY.md#mod27-acceptance-reconciliation)
+  accounts for the 111 external procedures outside NVEL and ORGANON: the
+  MOD09 API, the 24 load roots, the `fvs*` symbol family, seven wrappers
+  for deferred bugs and the EXBM and EVTACT ENTRY groups. A diagnostic build
+  with `-Wimplicit-interface` found 52 implicit model call sites. All are
+  listed: 12 deferred wrapper calls, 25 ENTRY calls and 15 foreign-library
+  calls. The other sites are inside NVEL and ORGANON or call the SQLite
+  wrapper. Object references agree, and no model object calls an API
+  wrapper. The index had filed VOLS_ORGANON, GETORGV_ORGANON and
+  ORGTRIP_ORGANON with the ORGANON library, which hid two foreign calls
+  from MOD15's table. `module_inventory.py` now classifies them as
+  FVS-side adapters. The state inventory is unchanged from MOD26.
+
+  *Full suites (macOS arm64, GNU Fortran 15.2, GNU Make 3.81).* With GNU
+  Make, all 24 defaults matched corrected SP17 `3ecc8af7` and a fresh build
+  of the immediate `53d883ae`, covering 355 output and status files from
+  138 invocations and 29 UUID-normalized restart files. The separate
+  comparisons also passed: 24/24 against SP19 (`513a51c5` with the bug 73
+  patch) and 24/24 against the SP14 per-variant programs. Original F77
+  `c2105365` matched 22/24; BC and ON still stop during original keyword
+  input (bug 5). The CMake build (Apple Clang C and C++) and the
+  five-dimension poisoned Make build each matched SP17 and the immediate
+  build for all 24 defaults. The poisoned build excludes the same 20 logical
+  and derived-extent arrays as before. `check_state_images.py` matched
+  SP17 for all 1,817 members of the 95 former COMMON blocks at 14,585
+  checkpoints in 138 invocations. Only CASEID was masked, as in MOD25.
+
+  *Focused cases.* The decks from MOD18–MOD24 were run again where the
+  standard decks do not exercise the migrated path. They cover three-stand
+  screen routing, two stands with FVSSTAND, SVS, ECHOSUM and database
+  reports, IE cover, AK fertilizer, IE `DBReportTest` and BC biocontrol, the
+  restart payload of every variant, the IE, BC and ON near-limit restarts,
+  and the base, establishment, root-disease and NISI random streams with
+  reseeds. Apart from the three resumes described next, each continuous run
+  and each stop/resume matched SP17 with the Make and CMake builds, including resumes from SP17 by each build and
+  resumes by SP17 from each build: 29 cases and 44 modes. Only the run date
+  and time in FVSSTAND records were masked, as in MOD19. Three RNG resumes
+  reach [bug 94](FOUND_BUGS.md#94-a-resumed-svs-stand-without-the-fire-model-divides-by-zero-in-fmsfall).
+  Every pairing with the Make build stopped with the same trap as SP17,
+  with identical output before it. The CMake build has no floating-point
+  traps, so its resumes continued, as bug 94 records.
+
+  *Build paths.* macOS: Make built fresh with `-j8` and with `-j1` after
+  `make clean`. CMake built at `--parallel 8` and serially without
+  compilation reuse. A no-op compiled and linked nothing on either path, and
+  `make package` wrote both release copies. On each path, an
+  implementation-only ISTFNB_MOD edit recompiled that module and relinked;
+  an interface edit also recompiled SUMHED_MOD. A SCREEN_MOD interface edit
+  recompiled the module and its 32 importing files, and each restoration did
+  the same. Configuring CMake in `bin/` stopped and left `bin/makefile`
+  unchanged. GNU Make 3.81 compares whole seconds. A restoration made in
+  the same second as the previous build therefore went unnoticed in a first,
+  scripted pass; the results above used a one-second gap. Linux aarch64
+  (Debian container, GCC 15.3, GNU Make 4.4.1, CMake 4.5.1): Make and CMake
+  each passed the suite 24/24 against SP17 and the immediate build, both
+  built there. The Make clean, no-op, package and SCREEN_MOD checks matched
+  macOS, as did the CMake no-op and SCREEN_MOD checks. Windows was not run
+  natively after Phase 8. A MinGW-w64 GCC 14 cross-build on Linux, link
+  only, built `FVS.exe` and `FVS.dll` with both recipes. They import only
+  `KERNEL32.dll` and `msvcrt.dll`, and both DLLs export the same 6,149
+  symbols, including the variant-selection entries. SP16's native Windows
+  qualification predates Phase 8.
+
+  *Library calls.* On macOS and on Linux, the Make and CMake libraries each
+  matched SP17's first-call data for all 24 defaults and passed the
+  selection guards. They also passed the IE, BC and ON API checks
+  (including the 68 documented symbols and IE's tree and restart entries)
+  and both memory-table clients. The `Rapi.R` transcript matched SP17's
+  after UUID masking. On macOS the Clang CMake library lacks only g++'s
+  `std::pow<int,double>` among the Make library's exports, as in SP16.
+
+  *Fixtures.* The inventory, corrected-reference, suite-status,
+  build-support, ISTFNB, RNG callback, poisoned-storage, database
+  transaction, Canadian (formats and decks), NVEL repair and NVEL parsing
+  checks passed. `check_comparator.py` had needed the retired evidence
+  format. It now reads the suite's stored runs and uses the suite's own
+  comparison. An unchanged copy and rewritten header metadata are accepted;
+  13 single changes to text, database values, schema, case links, rows,
+  files, an exit status and a restart byte are rejected. The header
+  normalization passed on every header line of the IE and ON listings.
+
+  *Not complete.* Full completion is not claimed while these in-scope items
+  wait for separate model corrections. EXBM and EVTACT remain ENTRY groups
+  (bugs 13 and 74). Twelve calls use the seven legacy wrappers for bugs
+  77–80, 82, 83 and 86. PLTCHR remains a named COMMON block for bug 92. The
+  library boundaries (NVEL, ORGANON with INFO and SITEFPRM, SQLite, FOFEM and
+  CFIM) are outside this plan's scope. Coverage limits: no native Windows
+  run since Phase 8, and Intel/Visual Studio is unsupported. Bugs 24 and 25
+  still suppress two Canadian fire reports. Restart defects 60, 70, 87 and
+  91–94 are preserved as recorded. Make and CMake builds differ on
+  floating-point exceptions.
 
 The principal effort is complete after MOD27. Its acceptance does not require
 derived-type conversion, an independent-instance API, concurrent execution,

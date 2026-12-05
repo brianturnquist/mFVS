@@ -118,8 +118,18 @@ can store 3; the repaired working tree must store 0. A working-tree 3 where the
 original stores 0 is not accepted. Both exceptions stay as long as comparisons
 are made with the unrepaired original.
 
-`check_comparator.py` checks the comparator itself against deliberately
-changed IE outputs.
+`check_comparator.py` checks the comparator itself. It copies a stored IE
+run from a suite cache and compares the copies with the suite's own
+comparison. An unchanged copy and rewritten header metadata must be
+accepted. Single changes to a text value, whitespace, a header title,
+database values, schema, case links or rows, a missing or extra file, an
+exit status and a restart byte must each be rejected. It also checks the
+header normalization on the stored IE and ON listings. Stored runs are not
+modified.
+
+```sh
+python3 -B tests/parity/check_comparator.py --cache-dir /private/tmp/mfvs-suite
+```
 
 ## Screen output and random callbacks
 

@@ -88,7 +88,8 @@ is kept but not built or supported.
   Prefer `_mod.f90` for new modules. A missing `.mod` is restored/recompiled
   before consumers run; removed producers cannot leave an owned stale interface.
 - **Reusable objects.** Only audited SQLite/FOFEM C and NVEL units use
-  `fvsbuild compile`. Database wrappers stay per variant. Keep compiler/ABI,
+  `fvsbuild compile`; every other source, including the Fortran database
+  routines, is compiled in each build. Keep compiler/ABI,
   preprocessed/header and module identities complete when changing the helper;
   never pool runtime state or drop initialization-only objects from a link.
 
@@ -96,7 +97,7 @@ Run `python3 -B tests/parity/check_build_support.py` after changing build reuse.
 The test tools use Python; the build itself does not. It compiles the helper
 and checks concurrent publication, macro/header/flag and module invalidation,
 disabled reuse, immutable entries and separately linked runtime state. Test
-actual clean/incremental variant builds and API outputs as well; these small
+actual clean and incremental builds and API outputs as well; these small
 compiled fixtures do not replace the full suite. Generated caches, receipts
 and scan files are disposable build state, not retained verification evidence.
 
@@ -119,8 +120,18 @@ Shared routines select variant-specific behavior with three values:
 | Value | Where it is defined | When to use it |
 |---|---|---|
 | `VARACD` | `CONTRL_MOD`, set by `SET_VARIANT_CONFIG` and restored by `CHGET` | Most variant-specific branches, e.g. `if (VARACD .eq. 'OC') ...` or `select case (VARACD)` |
-| `VARIANTCD` | Parameter in each variant's `PRGPRM.f90` | Code that can run before `GRINIT`, such as the first output header or file opening |
-| `LMETRICVAR` | Parameter in each variant's `PRGPRM.f90`; `.true.` only for BC and ON | Choosing between metric and imperial units, instead of keeping a separate copy in `metric/` |
+| `CFG_VARIANTCD` | `VARCFG_MOD`, set once when the variant is selected | Code that can run before `GRINIT`, such as the first output header or file opening |
+| `CFG_LMETRICVAR` | `VARCFG_MOD`; `.true.` only for BC and ON | Choosing between metric and imperial units, instead of keeping a separate copy in `metric/` |
+
+Active species, tree and plot limits are runtime values in `VARCFG_MOD`
+(`CFG_MAXSP`, `CFG_MAXTRE`, `CFG_MAXPLT`); the `PRGPRM` parameters are the
+storage capacities, sized for the largest default. Some routines still have
+one implementation per variant or variant group. Each is a module procedure
+(`NAME_TAG` in `NAME_TAG_MOD`), and the dispatcher module in `dispatch/`
+forwards the checked call to the implementation that the selected variant
+bound when it was selected; `base/variant_defaults_mod.f90` lists the
+bindings. Callers import the dispatcher. Change an implementation in its
+module, and do not add another external routine with the same name.
 
 ## Commits and pull requests
 

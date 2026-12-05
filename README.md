@@ -20,35 +20,43 @@ mFVS aims to make FVS:
 
 ## Same answers, cleaner code
 
-The guiding rule is that modernization must not change model results. Module restructuring is checked against fixed post-repair main `513a51c5` with NVEL `2503c0de`, and against the immediate pre-change version. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
+The guiding rule is that modernization must not change model results. Restructuring is checked against the verified single program SP17 (`3ecc8af7`, NVEL `2503c0de`), which matched the corrected per-variant reference `513a51c5` and the last per-variant programs, and against the immediate pre-change version. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
 
 Defects found along the way are deliberately *not* fixed during modernization, because a fix changes results and would mix model changes with code restructuring. Instead they are recorded in [FOUND_BUGS.md](FOUND_BUGS.md), to be fixed later as separate, documented changes.
 
 ## Status
 
-*As of November 2026.*
+*As of December 2026.*
 
 - **Free-form conversion: done.** All Fortran source compiled by the build has been converted from fixed-form `.f` to free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
 - **Consolidation: in progress.** So far, 122 duplicate source files have been merged into single shared routines, removing about 21,000 lines of code.
-- **Module migration: in progress.** Runtime configuration, active species,
-  tree and plot limits, variant initializers, RNG callbacks and checked API
-  adapters are in place, and the leaf helpers and the keyword, expression,
-  report and database procedures live in modules whose callers the compiler
-  checks. The 24 variant programs still build separately. The next step is
-  the per-variant equation families (MOD12 with SP10).
-- **Verification.** All 24 variants match the corrected reference on the
-  current decks. The 22 U.S. variants also match the historical F77 reference.
-  The original BC and ON builds stop during keyword input. The corrected
-  BC and ON suites exercise stop/restart, multiple stands, fire and snag
-  reports, volume options and ON's tree limit. See [FOUND_BUGS.md](FOUND_BUGS.md)
-  for repairs and remaining coverage limits.
+- **Module migration and one program: principal work complete.** One `FVS`
+  program and library run all 24 variants as runtime defaults. Model
+  procedures are module procedures whose calls the compiler checks, and
+  simulation state lives in owner modules instead of common blocks. The
+  acceptance review (MOD27, 4 December 2026) lists what remains: two
+  original ENTRY groups and seven legacy wrappers kept until separate bug
+  fixes (bugs 13, 74, 77–80, 82, 83 and 86), PLOT_MOD's PLTCHR common block
+  (bug 92), and the NVEL, ORGANON, SQLite, FOFEM and CFIM library boundaries.
+  See [MODULE_INVENTORY.md](MODULE_INVENTORY.md#mod27-acceptance-reconciliation).
+- **Verification.** All 24 variants match SP17, the earlier corrected
+  reference and the last per-variant programs on the current decks, with
+  GNU Make and CMake on macOS and Linux. The 22 U.S. variants also match
+  the historical F77 reference. The original BC and ON builds stop during
+  keyword input. The suites exercise stop/restart, multiple stands, the
+  extensions, the library API and the IE, BC and ON tree limits. Windows builds
+  were last run natively before the shared-state migration; MinGW
+  cross-builds still link. See [FOUND_BUGS.md](FOUND_BUGS.md) for repairs and
+  remaining coverage limits.
 
 Planned next steps:
 
-1. Finish consolidating duplicated routines, including the remaining metric copies used by BC and ON.
-2. Move shared data and routines from common blocks and include files into modules, so the compiler checks every call, and combine the variants into one program in which each variant is a default configuration. See [MODERNIZATION_PLAN.md](MODERNIZATION_PLAN.md).
-3. Address recorded bugs in separate documented model changes as their
-   affected batches come up.
+1. Fix recorded bugs as separate, documented model changes, starting with
+   those that keep the remaining wrappers, ENTRY groups and PLTCHR in place.
+2. Finish consolidating duplicated routines, including the remaining metric copies used by BC and ON.
+3. Decide on the conditional follow-ons in [MODERNIZATION_PLAN.md](MODERNIZATION_PLAN.md):
+   configurable components, explicit per-stand state, merged variant
+   implementations and removal of dormant code.
 
 ## Variants
 
@@ -128,7 +136,7 @@ where supported, with a copy fallback; CMake uses private object copies.
 Use `make clean` before measuring a fully uncached build, then build with
 `FVS_SHARED_GROUPS=`. `FVS_SHARED_CACHE=/path/to/cache` selects another cache.
 `make clean` removes only the project's default cache, the compiled helper and
-the variant build files.
+the build files.
 `FVS_NATIVE_SOURCES=0` restores full source staging when diagnosing a build.
 For CMake, the corresponding cache settings are `FVS_SHARED_GROUPS` and
 `FVS_SHARED_CACHE`; an explicitly supplied compiler launcher is retained.
@@ -200,6 +208,7 @@ baseline. Use `--reference sp14` to compare the older per-variant builds.
 | `organon/`, `vorganon/` | ORGANON growth model (OC and OP) |
 | `volume/`, `fiavbc/` | Volume, biomass and carbon equations; `volume/NVEL` is a git submodule holding the mFVS fork of the National Volume Estimator Library (see its README) |
 | `pg/` | Stop and restart support |
+| `dispatch/` | Dispatchers that forward calls to the implementation each variant binds when it is selected |
 | `tests/` | Regression tests |
 | `changeNotes/` | Historical upstream change notes |
 
