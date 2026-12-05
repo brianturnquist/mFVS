@@ -6,9 +6,9 @@
 ! import the names from this module, so the compiler checks their arguments.
 ! Each call goes to the implementation that the variant table binds at selection. Implementations: CUTSTK_CR (CR); CUTSTK_CS (CS); CUTSTK_IE
 ! (AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC,
-! WS); CUTSTK_LS (LS); CUTSTK_NE (NE); CUTSTK_ON (ON). dispatch/cutstk_ext.f90
-! keeps the legacy external symbols (CUTSTK, AUTSTK, CLSSTK) for callers
-! outside the model.
+! WS); CUTSTK_LS (LS); CUTSTK_NE (NE); CUTSTK_ON (ON). No legacy external
+! symbol remains: CUTQFA's CLSSTK calls, the last external callers, were
+! corrected for bug 78.
 module CUTSTK_MOD
   implicit none
   private

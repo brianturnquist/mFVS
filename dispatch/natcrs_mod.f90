@@ -14,9 +14,8 @@
 ! FMSVOL_BASE (bug 55) call, and a thirteen-argument call to NATCRS is
 ! rejected. GETEQN's implementations differ only in the declared length of two
 ! character arguments; the dispatcher passes the caller's strings to whichever
-! is bound. dispatch/natcrs_ext.f90 keeps the legacy external symbols (NATCRS,
-! OCFVOL, OBFVOL, GETEQN) for callers outside the model; NATCRS_ARGS13 is new
-! and has none.
+! is bound. No legacy external symbol remains: FMCROWW, the last external
+! caller of NATCRS, was corrected for bug 82.
 module NATCRS_MOD
   implicit none
   private

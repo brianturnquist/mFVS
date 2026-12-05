@@ -2,9 +2,8 @@
 !   Compute inside bark diameters   !
 !===================================!
 ! BASE $Id$
-! Checked home of RXDIBS (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; base/rxdibs.f90 keeps the
-! legacy external procedure.
+! Checked home of RXDIBS (MOD12f). Callers import it from this module, so the
+! compiler checks their arguments.
 module RXDIBS_MOD
   implicit none
   private

@@ -32,8 +32,8 @@ converted the API clients. SP17 verified the single program. SP18 retired
 the separate builds, and SP18a removed unused internal wrappers. In Phase 8,
 MOD17–MOD24 moved the internal COMMON blocks into owner modules, MOD25
 verified their initialization and storage against SP17, and MOD26 retired
-the last unused declaration includes. MOD27 reviewed acceptance: the
-principal effort is complete apart from the defect-bound items it lists.
+the last unused declaration includes. MOD27 reviewed acceptance and the
+subsequent repairs closed its remaining internal interface and storage items.
 Phase 2 records the Stage A decisions, including retirement of the 24
 separate builds and their `FVSxx` names.
 
@@ -3549,16 +3549,46 @@ prerequisite batch without introducing a module dependency cycle.
   files, an exit status and a restart byte are rejected. The header
   normalization passed on every header line of the IE and ON listings.
 
-  *Not complete.* Full completion is not claimed while these in-scope items
-  wait for separate model corrections. EXBM and EVTACT remain ENTRY groups
-  (bugs 13 and 74). Twelve calls use the seven legacy wrappers for bugs
-  77–80, 82, 83 and 86. PLTCHR remains a named COMMON block for bug 92. The
+  *Deferred at the initial review.* EXBM and EVTACT remained external ENTRY
+  groups (bugs 13 and 74). Twelve calls used the seven legacy wrappers for
+  bugs 77–80, 82, 83 and 86. PLTCHR remained a named COMMON for bug 92. The
   library boundaries (NVEL, ORGANON with INFO and SITEFPRM, SQLite, FOFEM and
   CFIM) are outside this plan's scope. Coverage limits: no native Windows
   run since Phase 8, and Intel/Visual Studio is unsupported. Bugs 24 and 25
   still suppress two Canadian fire reports. Restart defects 60, 70, 87 and
   91–94 are preserved as recorded. Make and CMake builds differ on
   floating-point exceptions.
+
+  *Closure, 4 December 2026.* Repaired bugs 13, 74, 77–80, 82, 83, 86 and 92.
+  EXBM and EVTACT now use checked module interfaces, the seven deferred
+  wrappers were retired, and PLOT_MOD owns the former PLTCHR members as
+  ordinary module variables. The diagnostic build found only the original
+  15 foreign call sites outside the NVEL, ORGANON and SQLite library code.
+  [Updated reconciliation](MODULE_INVENTORY.md#mod27-acceptance-reconciliation)
+
+  Make, CMake and the five-dimension poisoned Make build matched SP17
+  and `3ae58670` for all 24 defaults on macOS arm64, including the 29
+  UUID-normalized restart files. SP14 and SP19 each matched 24/24. The
+  original F77 result remains 22/24, with BC and ON stopping during keyword
+  input. Both current libraries passed the first-call, public API, R reentry
+  and memory-table checks. An EVTACT_MOD interface edit rebuilt all four
+  importing files after the edit and again after restoration. The next Make
+  and CMake builds did no work. Linux and Windows coverage is as reported above.
+
+  Focused checks exercised BMIN and ALSOTRY with echo on and off in IE, BC
+  and ON, including a continued ALSOTRY expression. Both BC large-tree
+  growth call paths matched in the V2 calibration and projection deck.
+  IE's explicit Region 6 board-foot methods 3 and 4 change as documented in
+  bug 79. A bounds-checked FIAVBC probe verified that the invalid-division
+  warning survives without altering the neighboring plot fields. The
+  previously recorded fire-report and restart defects remain separately
+  tracked in FOUND_BUGS.md.
+
+  The state audit matched all 1,817 former COMMON members at 14,585
+  checkpoints in 138 invocations, masking only CASEID. The untouched SP17
+  audit found the expected `PLTCHR.DBCN` difference in `IEDiag`. The matching
+  audit used `--with-bug-92`, which applies only the substring guard to the
+  disposable SP17 reference and includes DBCN in the exact comparison.
 
 The principal effort is complete after MOD27. Its acceptance does not require
 derived-type conversion, an independent-instance API, concurrent execution,

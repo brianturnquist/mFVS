@@ -29,6 +29,10 @@ are masked and listed. Everything else must match exactly. The static part
 of the check also requires one owner per member, equal sizes, no overlap
 that SP17 did not have, and no exported COMMON block outside the documented
 library boundary.
+
+For the Phase 9 comparison, --with-bug-92 applies only the FIAVBC substring
+guard to the disposable SP17 sources. This lets DBCN remain in the exact
+comparison after the repair deliberately stops writing to its last byte.
 """
 
 from __future__ import annotations
@@ -346,7 +350,7 @@ def static_checks(reference: dict, candidate: dict, plan: dict, problems: list[s
     # are __<module>_MOD_<name> and EQUIVALENCE storage contains a dot.
     exported = sorted(symbol for symbol, (_, external, data) in owner_symbols(library).items()
                       if external and data and re.fullmatch(r"[a-z][a-z0-9_]*_", symbol))
-    allowed = {name.lower() + "_" for name in STATE_BOUNDARY | {"PLTCHR"}}
+    allowed = {name.lower() + "_" for name in STATE_BOUNDARY}
     failures += [f"exported COMMON block {symbol}" for symbol in exported if symbol not in allowed]
     return failures
 
@@ -583,6 +587,8 @@ def main() -> None:
                         help="use this disposable SP17 snapshot instead of extracting one")
     parser.add_argument("--candidate-tree", type=Path,
                         help="use this disposable working-tree snapshot instead of copying one")
+    parser.add_argument("--with-bug-92", action="store_true",
+                        help="apply the FIAVBC substring guard to the disposable SP17 reference")
     parser.add_argument("--report", type=Path, help="write member owners and first-set points as JSON")
     parser.add_argument("--owners", action="store_true",
                         help="print the working tree's initialization owners and exit (no build)")
@@ -613,6 +619,16 @@ def main() -> None:
     for tree in trees.values():
         if (tree / ".git").exists() or tree == ROOT.resolve():
             raise SystemExit(f"{tree} is a checkout; the probe needs a disposable snapshot")
+    if args.with_bug_92:
+        path = trees["reference"] / "fiavbc/nvb_region_check_mod.f90"
+        original = b"    ECOREG(I:I) = '0'\n    ECOREG = ECOREG(:I)\n"
+        guarded = b"    if (I.gt.0) then\n       ECOREG(I:I) = '0'\n       ECOREG = ECOREG(:I)\n    end if\n"
+        source = path.read_bytes()
+        if source.count(original) == 1:
+            path.write_bytes(source.replace(original, guarded, 1))
+        elif source.count(guarded) != 1:
+            raise SystemExit(f"Cannot identify the bug 92 substring in {path}")
+        print("SP17 state reference includes the bug 92 substring guard", flush=True)
     variants = args.variants or variants_in(trees["candidate"])
 
     ref_index = index(trees["reference"])

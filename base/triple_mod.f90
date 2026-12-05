@@ -13,6 +13,7 @@ module TRIPLE_MOD
 contains
 
   subroutine TRIPLE
+    use EXBM_MOD, only: BMTRIP
     use FMTRIP_MOD, only: FMTRIP
     use EXORGANON_MOD, only: ORGTRIP
     use EXRD_MOD, only: RDTRIP

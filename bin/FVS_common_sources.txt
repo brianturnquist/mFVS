@@ -13,7 +13,6 @@
 ../dispatch/cfvol_mod.f90
 ../dispatch/crown_mod.f90
 ../dispatch/cutstk_mod.f90
-../dispatch/cutstk_ext.f90
 ../dispatch/cwcalc_mod.f90
 ../dispatch/dbsfmpf_mod.f90
 ../dispatch/dbsstandin_mod.f90
@@ -49,7 +48,6 @@
 ../dispatch/exclim_mod.f90
 ../dispatch/excov_mod.f90
 ../dispatch/execon_mod.f90
-../dispatch/execon_ext.f90
 ../dispatch/exfert_mod.f90
 ../dispatch/exmist_mod.f90
 ../dispatch/exorganon_mod.f90
@@ -82,7 +80,6 @@
 ../dispatch/maical_mod.f90
 ../dispatch/morts_mod.f90
 ../dispatch/natcrs_mod.f90
-../dispatch/natcrs_ext.f90
 ../dispatch/nbolt_mod.f90
 ../dispatch/pvref1_mod.f90
 ../dispatch/pvref4_mod.f90
@@ -258,9 +255,9 @@
 ../base/evmkv_mod.f90
 ../base/evmon_mod.f90
 ../base/evpost_mod.f90
-../base/evtact.f90
+../base/evtact_mod.f90
 ../base/evusrv_mod.f90
-../base/exbm.f90
+../base/exbm_mod.f90
 ../base/exbrus_mod.f90
 ../base/exbudl_mod.f90
 ../base/exclim_stub_mod.f90
@@ -324,7 +321,6 @@
 ../base/opcact_mod.f90
 ../base/opcset_mod.f90
 ../base/opcycl_mod.f90
-../base/opcycl.f90
 ../base/opdon2_mod.f90
 ../base/opeval_mod.f90
 ../base/opexpn_mod.f90
@@ -350,7 +346,6 @@
 ../base/reass_mod.f90
 ../base/resage_mod.f90
 ../base/rxdibs_mod.f90
-../base/rxdibs.f90
 ../base/scalef_mod.f90
 ../base/sdefet_mod.f90
 ../base/sdefln_mod.f90
@@ -453,7 +448,6 @@
 ../dbsqlite/dbsprssql_mod.f90
 ../dbsqlite/dbssiteprep_mod.f90
 ../dbsqlite/dbssprt_mod.f90
-../dbsqlite/dbssprt.f90
 ../dbsqlite/dbsstrclass_mod.f90
 ../dbsqlite/dbstreesin_mod.f90
 ../dbsqlite/dbstrls_mod.f90
@@ -847,7 +841,6 @@
 ../clim/base/climate_mod.f90
 ../base/twigcom_mod.f90
 ../canada/bc/becset_mod.f90
-../canada/bc/becset.f90
 ../canada/bc/blkdat_bc.f90
 ../vbase/bratio_vbase_mod.f90
 ../canada/bc/ccfcal_bc_mod.f90

@@ -40,12 +40,6 @@ module PLOT_MOD
 
   real    :: BARANK(MAXSP),RELDSP(MAXSP),SDIDEF(MAXSP),SITEAR(MAXSP),SITETR(MAXSTR,6)
 
-  ! Keep the legacy character storage layout until the FIAVBC ecodivision
-  ! check stops writing before ECOREG when it finds no digit (bug 92).
-  common /PLTCHR/ CPVREF,DBCN,ECOREG,FIAJSP,JSP,MGMID,NPLT,NSP,&
-       &PLNJSP
-
-
   !  VARIABLE DEFINITIONS:
 
   !    ASPECT -- STAND ASPECT; READ IN DEGREES, CONVERTED TO RADIANS.

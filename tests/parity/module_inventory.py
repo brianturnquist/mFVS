@@ -94,11 +94,8 @@ STATE_OWNERS = {
 }
 # Named COMMON that stays at the ORGANON library boundary.
 STATE_BOUNDARY = {"INFO", "SITEFPRM"}
-# MOD26: the live named COMMON blocks. PLOT_MOD keeps PLTCHR as the backing
-# store of its character members while the FIAVBC write (bug 92) depends on
-# that layout; no other scope declares it. FMOPCM and HVDNCM, PPE declarations
-# that no scope included, were retired with their includes and FMSNGL.
-LIVE_COMMON = {"PLTCHR"} | STATE_BOUNDARY
+# The FIAVBC repair retired the last internal named COMMON, PLTCHR.
+LIVE_COMMON = STATE_BOUNDARY
 # MOD26: the Fortran includes that remain in the selection outside NVEL. They
 # declare named constants only; shared state belongs in modules.
 PARAMETER_INCLUDES = {"common/PRGPRM.f90", "fire/base/common/FMPARM.f90", "rd/RDPARM.f90"}
@@ -586,8 +583,7 @@ def build_index() -> dict:
     module_state = []
     for module in (u for u in units if u["kind"] == "module"):
         members, users = set(module["persistent_locals"]), []
-        # A module can expose members of its own COMMON through USE, as
-        # PLOT_MOD does for the retained PLTCHR character layout.
+        # A module can expose members of its own COMMON through USE.
         blocks = [block for block in layouts if block["scope"] == module["id"]]
         members.update(name for block in blocks for name in block["members"])
         if not members:
@@ -764,8 +760,8 @@ CALLBACK_GROUPS = {"base/rann.f90", "base/rann_mod.f90", "estb/esrann.f90", "est
                    "base/svrann.f90", "base/svrann_mod.f90"}
 STUB_ONLY = {"base/exbgc.f90", "base/exbm.f90", "base/exbrus.f90", "base/exbudl.f90",
              "base/exdfb.f90", "base/exdftm.f90", "base/exmpb.f90"}
-# MOD14 moved six of them whole into modules; EXBM stays blocked by bug 13.
-STUB_ONLY |= {"base/exbgc_mod.f90", "base/exbrus_mod.f90", "base/exbudl_mod.f90", "base/exdfb_mod.f90",
+# MOD14 moved six into modules; EXBM followed after bug 13 was repaired.
+STUB_ONLY |= {"base/exbgc_mod.f90", "base/exbm_mod.f90", "base/exbrus_mod.f90", "base/exbudl_mod.f90", "base/exdfb_mod.f90",
               "base/exdftm_mod.f90", "base/exmpb_mod.f90"}
 FAMILY_OWNERS = {"MOD09:API": "MOD09", "MOD10:helpers": "MOD10", "MOD11:database": "MOD11",
                  "MOD11:input-report-expression": "MOD11", "MOD12:equations": "MOD12 + SP10",
@@ -788,18 +784,11 @@ SP12_MODULES = {"canada/on/varvol_on_mod.f90", "vvolume/fvsvol_vvolume_mod.f90"}
 # Keys are "source:NAME" of the group's host procedure. A blocked group keeps
 # its ENTRY form and is migrated only after the named bug is repaired.
 ENTRY_REVIEWS = {
-    "base/evtact.f90:EVTACT": {
-        "treatment": "blocked (bug 74)",
-        "note": "EVALSO branches to EVTHEN's label 5 and reads LKECHO, which EVALSO does not receive; "
-                "an ALSOTRY keyword stops the program with a segmentation fault."},
     "base/sstage_mod.f90:SSTAGE": {
         "treatment": "intact",
         "note": "Guarded by FMFLAG: SSTAGE sets it to 0, so FMSTCL and FMDBH are written only after "
                 "FMSSTAGE; FMSSTAGE sets it to 1 and returns at label 100 before LSUPRT is read. "
                 "MOD13e moved the group intact into SSTAGE_MOD."},
-    "base/exbm.f90:EXBM": {
-        "treatment": "blocked (bug 13)",
-        "note": "BMIN writes with BMPPIN's dummies IRECNT and JOPPRT."},
     "fire/so/fmcba_so_mod.f90:FMCBA_SO": {
         "treatment": "intact",
         "note": "SNGCOE_SO reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "

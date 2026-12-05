@@ -16,6 +16,7 @@ contains
        & KARD,JOSTND,LDEBUG,LKECHO)
     use CMDLINE_MOD, only: fvsGetRtnCode
     use EVCOMP_MOD, only: EVCOMP
+    use EVTACT_MOD, only: EVEND
     use ERRGRO_MOD, only: ERRGRO
     use OPCOM_MOD, only: MAXEVT, LEVUSE, LOPEVN, ICOD, IEVT, IEVNTS
     implicit none

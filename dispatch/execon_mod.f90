@@ -11,8 +11,9 @@
 ! that reproduce the former stub library. Implementations by suffix: _ECON (AK,
 ! BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT,
 ! WC, WS); _PG (AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN,
-! SN, SO, TT, UT, WC, WS); the stubs (BC, ON). dispatch/execon_ext.f90 keeps
-! the legacy external symbols for callers outside the model.
+! SN, SO, TT, UT, WC, WS); the stubs (BC, ON). No legacy external symbol
+! remains: BC's VOLS, the last external caller of ECVOL, was corrected for
+! bug 80.
 module EXECON_MOD
   implicit none
   private

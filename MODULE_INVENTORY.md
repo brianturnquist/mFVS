@@ -119,7 +119,7 @@ names before ENTRY names; that is not a claim that each is a documented API.
 | Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces; since MOD13 the FVS and ERRGRO bodies are in FVS_MOD and ERRGRO_MOD, and the external FVS and fvsGetICCode are their wrappers. |
 | R, C and other shared-library clients | `Cfvs*` character-pointer adapters and matching Fortran `BIND(C)` entries declared in `base/apisubsc.h`. Fortran callers retain the original external routines and character, array and by-reference conventions. |
 | File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
-| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. Since Phase 8 no client reads a COMMON symbol; the library exports only PLTCHR, INFO and SITEFPRM (MOD26). |
+| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. The only named COMMON exports after Phase 9 are ORGANON's INFO and SITEFPRM. |
 
 `CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
 setup, restart and stop-point operations and imports the checked file and
@@ -150,7 +150,7 @@ each block batch must resolve member-level resets before moving declarations.
 | Proposed owner | Complete COMMON membership |
 |---|---|
 | MOD22 tree/work (migrated) | ARRAYS, WORKCM |
-| MOD23 stand/cycle/input (migrated, PLTCHR storage retained) | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
+| MOD23 stand/cycle/input (migrated) | CONTRL, CONCHR, PLOT, PLTCHR, OPCOM, OPCHR, GLBLCNTL, GLBLCNTLC, KEYCOM, CKEYFN, INTREECOM, QFACOM |
 | MOD19 reports (migrated) | OUTCOM, OUTCHR, SUMTAB, FVSSTDCM, GENRCM |
 | MOD18 screen (migrated) | SCREEN |
 | MOD19 visualization (migrated) | SVDATA, SVDEAD, SVRCOM |
@@ -598,16 +598,16 @@ and documented shared-library entry points use the new owners.
 | Owner | State and initialization |
 |---|---|
 | `CONTRL_MOD` | CONTRL and CONCHR. GRINIT, INITRE and the keyword readers retain their default and override sites. SET_VARIANT_CONFIG sets `VARACD`, and CHGET restores it from a restart. CHPUT and the reports still use that field. |
-| `PLOT_MOD` | PLOT and the sole PLTCHR backing store. Plot attributes and species tables retain their existing writers and active extents. |
+| `PLOT_MOD` | PLOT and the former PLTCHR members. Plot attributes and species tables retain their existing writers and active extents. |
 | `OPCOM_MOD` | OPCOM and OPCHR. OPINIT still resets the schedule. EVTACT and OPNEWC import the first 80 characters of `WKSTR3` as `RECORD` through a shared EQUIVALENCE view. |
 | `GLBLCNTL_MOD` | GLBLCNTL and GLBLCNTLC. The old SETGLBLCNTL value `fvsRtnCode = -1` is present at load time. The command and restart routines retain their other assignments. |
 | `KEYCOM_MOD` | KEYCOM. The eight old KEYWDS DATA ranges populate `TABLE` at load time. The variant initializers retain their keyword overrides. |
 | `KEYRDR_MOD`, `INTREE_MOD`, `CUTQFA_MOD` | Private saved storage replaces CKEYFN, INTREECOM and QFACOM. KEYFN supplies the next keyword heading, INTREE uses the saved species field, and CUTQFA and CYCQFA share the diameter class workspace. |
 
 GETSTD, PUTSTD, CHGET, CHPUT, VARGET and VARPUT retain their transfer
-order, extents and types. The legacy PLTCHR layout keeps `DBCN` immediately
-before `ECOREG` while the FIAVBC validator still has an out-of-bounds write
-for digit-free input. All users reach it through `PLOT_MOD`.
+order, extents and types. MOD23 retained the PLTCHR layout while the FIAVBC
+validator could write one byte before ECOREG. Phase 9 repaired the validator
+and retired PLTCHR. All users reach the fields through `PLOT_MOD`.
 [FIAVBC bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)
 
 #### MOD24 random-number streams and saved helpers
@@ -802,11 +802,11 @@ library. The named COMMON blocks still in the selection are:
 
 | Block | Owner | Reason |
 |---|---|---|
-| PLTCHR | `PLOT_MOD` | Sole backing store of the plot character members. It keeps DBCN immediately before ECOREG while the FIAVBC validator writes outside DBCN for an ecodivision without digits ([bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)). No other scope declares it. |
+| PLTCHR | `PLOT_MOD` | MOD26 retained the layout because the validator could write before ECOREG. Phase 9 retired it after the FIAVBC fix. [Bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits) |
 | INFO, SITEFPRM | ORGANON library | Library boundary. SITEFPRM keeps its differently typed views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients). |
 
-No documented API or in-tree client reads a COMMON symbol. `pltchr_` is still
-exported from the GNU library because PLOT_MOD declares the block.
+The documented API and in-tree clients access these model fields through
+their owners. After Phase 9, only the ORGANON COMMON symbols are exported.
 `test_module_inventory.py` fails if another named COMMON appears, if a
 selected include outside NVEL declares a variable, or if a former block's
 owner module loses its state. The parity fixtures that compile frozen
@@ -865,6 +865,18 @@ symbols are `pltchr_`, `info_` and `sitefprm_`; the others are module
 storage. `STATE_OWNERS` maps every SP17 block to an owner module, and the
 inventory tests, the state-image check and the poisoned-storage suite used
 it as described in the plan's MOD27 result.
+
+**Phase 9 closure.** Bugs 13 and 74 were repaired and their ENTRY groups
+moved to `EXBM_MOD` and `EVTACT_MOD`. Repairs 77–80, 82, 83 and 86 retired
+the seven deferred wrappers. The inventory now counts 102 model-side
+external procedures, covering the API, load roots and `fvs*` family. The
+diagnostic build has 15 model-side implicit call sites at the documented
+foreign boundaries, down from 52 at the initial review. The two remaining
+named COMMON blocks are ORGANON's INFO and SITEFPRM, with five source layouts.
+The FIAVBC guard retired `pltchr_` and preserves the existing owners of its
+character fields. With the same guard applied to the disposable SP17
+reference, the state audit compared all 1,817 members and 14,585 checkpoints
+with only CASEID masked. [Phase 9 results](MODERNIZATION_PLAN.md#phase-9-acceptance)
 
 ## Variant configuration and name collisions (SP01, SP02)
 
@@ -1661,8 +1673,9 @@ Since MOD08 the index resolves a renamed import used in a CALL statement
 
 ### SP18a retained external wrappers
 
-The table lists the forwarding procedures that remain in the canonical
-source set after SP18a. The GNU ABI check in `check_api_boundary.py` requires
+The table lists the forwarding procedures kept at SP18a. Phase 9 retired
+the seven rows tied to bug numbers and moved EXBM and EVTACT to checked
+modules. The GNU ABI check in `check_api_boundary.py` requires
 the SP17 names for the MOD09 boundary, including the Fortran module version
 entries, the C bindings, the R adapters and the legacy stop/restart names.
 
@@ -1684,4 +1697,4 @@ entries, the C bindings, the R adapters and the legacy stop/restart names.
 The API also includes the ordinary external implementations in
 `base/apisubs.f90`, the file/memory-table entries in
 `dbsqlite/dbstables.f90` and the version routines in `base/version.f90`.
-EXBM and EVTACT remain original external ENTRY groups for bugs 13 and 74.
+The Phase 9 diagnostic build verified the remaining boundaries.

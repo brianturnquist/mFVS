@@ -13,6 +13,8 @@ module INITRE_BC_MOD
 contains
 
   subroutine INITRE_BC
+    use EVTACT_MOD, only: EVTHEN, EVALSO, EVEND
+    use EXBM_MOD, only: BMIN
     use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetRtnCode
     use DBSINIT_MOD, only: DBSINIT
     use DBSIN_MOD, only: DBSIN
@@ -2497,7 +2499,7 @@ contains
 
     8200 continue
     call EVALSO (DEBUG,JOSTND,IREAD,IRECNT,KEYWRD,ARRAY,LNOTBK,&
-         &KARD,IPRMPT)
+         &KARD,IPRMPT,LKECHO)
     goto 10
 
     !  ==========  OPTION NUMBER 81:  ENDIF    ==========================ENDIF
@@ -4264,7 +4266,7 @@ contains
     12600 continue
     if (LKECHO)write(JOSTND,12610) KEYWRD
     12610 format (/A8,'   INDIVIDUAL STAND WWPB MODEL OPTIONS:')
-    call BMIN(LKECHO)
+    call BMIN(LKECHO,JOSTND,IRECNT)
     goto 10
 
     !  ==========  OPTION NUMBER 127: DATASCRN ========================DATASCRN

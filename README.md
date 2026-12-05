@@ -30,18 +30,15 @@ Defects found along the way are deliberately *not* fixed during modernization, b
 
 - **Free-form conversion: done.** All Fortran source compiled by the build has been converted from fixed-form `.f` to free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
 - **Consolidation: in progress.** So far, 122 duplicate source files have been merged into single shared routines, removing about 21,000 lines of code.
-- **Module migration and one program: principal work complete.** One `FVS`
-  program and library run all 24 variants as runtime defaults. Model
-  procedures are module procedures whose calls the compiler checks, and
-  simulation state lives in owner modules instead of common blocks. The
-  acceptance review (MOD27, 4 December 2026) lists what remains: two
-  original ENTRY groups and seven legacy wrappers kept until separate bug
-  fixes (bugs 13, 74, 77–80, 82, 83 and 86), PLOT_MOD's PLTCHR common block
-  (bug 92), and the NVEL, ORGANON, SQLite, FOFEM and CFIM library boundaries.
-  See [MODULE_INVENTORY.md](MODULE_INVENTORY.md#mod27-acceptance-reconciliation).
+- **Module migration and the single program are complete.** One `FVS` program and
+  library run all 24 variants as runtime defaults. Internal model calls use
+  checked interfaces, and simulation state lives in owner modules. The
+  NVEL, ORGANON, SQLite, FOFEM and CFIM library boundaries retain their own
+  interfaces. [MOD27 inventory](MODULE_INVENTORY.md#mod27-acceptance-reconciliation)
 - **Verification.** All 24 variants match SP17, the earlier corrected
-  reference and the last per-variant programs on the current decks, with
-  GNU Make and CMake on macOS and Linux. The 22 U.S. variants also match
+  reference and the last per-variant programs on the current decks. The
+  final repairs were verified with GNU Make and CMake on macOS. The initial
+  acceptance review also ran both build paths on Linux. The 22 U.S. variants match
   the historical F77 reference. The original BC and ON builds stop during
   keyword input. The suites exercise stop/restart, multiple stands, the
   extensions, the library API and the IE, BC and ON tree limits. Windows builds
@@ -51,8 +48,7 @@ Defects found along the way are deliberately *not* fixed during modernization, b
 
 Planned next steps:
 
-1. Fix recorded bugs as separate, documented model changes, starting with
-   those that keep the remaining wrappers, ENTRY groups and PLTCHR in place.
+1. Fix remaining recorded bugs as separate, documented model changes.
 2. Finish consolidating duplicated routines, including the remaining metric copies used by BC and ON.
 3. Decide on the conditional follow-ons in [MODERNIZATION_PLAN.md](MODERNIZATION_PLAN.md):
    configurable components, explicit per-stand state, merged variant

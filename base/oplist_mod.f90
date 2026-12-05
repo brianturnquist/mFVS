@@ -14,6 +14,7 @@ module OPLIST_MOD
 contains
 
   recursive subroutine OPLIST (LFIRST,NPLT,MGMID,ITITLE)
+    use EXBM_MOD, only: BMKEY
     use DBSCMPU_MOD, only: DBSCMPU
     use DBSIN_MOD, only: DBSKEY
     use OPBISR_MOD, only: OPBISR

@@ -31,8 +31,12 @@ contains
          &"M260", "M310", "M330", "M340"/
 
     I = SCAN(ECOREG, '0123456789', .true.)
-    ECOREG(I:I) = '0'
-    ECOREG = ECOREG(:I)
+    ! A digit-free code has no substring to normalize. Let it reach the
+    ! invalid-division fallback without writing before ECOREG.
+    if (I.gt.0) then
+       ECOREG(I:I) = '0'
+       ECOREG = ECOREG(:I)
+    end if
 
     VALIDDIV = .false.
     do I = 1,19

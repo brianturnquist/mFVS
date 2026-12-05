@@ -13,6 +13,7 @@ module DAMPRO_MOD
 contains
 
   subroutine DAMPRO
+    use EXBM_MOD, only: BMDAM
     use VARCFG_MOD, only: CFG_MAXTRE
     use EXRD_MOD, only: RDDAM
     use EXMIST_MOD, only: MISDAM

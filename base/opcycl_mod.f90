@@ -2,9 +2,8 @@
 !   Establish activity cycle pointers   !
 !=======================================!
 ! BASE $Id$
-! Checked home of OPCYCL (MOD13b). Internal callers import it from this module,
-! so the compiler checks its arguments; base/opcycl.f90 keeps the legacy
-! external procedure.
+! Checked home of OPCYCL (MOD13b). Callers import it from this module, so the
+! compiler checks its arguments.
 module OPCYCL_MOD
   implicit none
   private

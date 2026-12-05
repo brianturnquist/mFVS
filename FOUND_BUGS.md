@@ -383,12 +383,20 @@ Temporary builds print every record's history and final decay code. Before the r
 
 ## 13. BMIN uses dummy arguments belonging to a different ENTRY
 
-**Status:** confirmed by source inspection on 14 November 2026; present in original F77 `c2105365:base/exbm.f`. Runtime impact has not been measured. Deliberately unfixed.
+**Status:** confirmed by source inspection on 14 November 2026; present in original F77 `c2105365:base/exbm.f`. The runtime failure was reproduced and repaired during Phase 9 closure.
 **Variants:** all 24 select `base/exbm.f90`; the unsupported pine-beetle keyword path calls BMIN when keyword echo is enabled.
 
 `BMIN(LKECHO)` writes using `JOPPRT` and `IRECNT`, which are dummy arguments of `BMPPIN(IREAD,IRECNT,JOPPRT)`, not BMIN. They are undefined when BMIN is called. Its format also expects an A8 field before I6, while the supplied values are `IRECNT,NOBM`. Source inspection of the pinned F77 and current stub confirms both defects; no integrated failure or numerical effect is claimed.
 
 The proposed BMPPIN deletion would turn the two arguments into uninitialized local integers and change this already-invalid diagnostic path. BMPPIN and its declarations were retained during cleanup. A later, separate fix should obtain the correct output unit and record count explicitly and align the format with the argument list, with an unsupported-keyword fixture against a deliberately corrected reference.
+
+**Repair, 4 December 2026.** INITRE passes `JOSTND` and `IRECNT` to BMIN.
+BMIN and BMPPIN write the message and record number in the order the
+format expects. All callers use `EXBM_MOD`. Inserting `BMIN` before `PROCESS`
+in the IE, BC and ON stub decks reproduced a segmentation fault with
+keyword echo enabled before the repair. All three now issue FVS11 and
+return exit status 30. `NOECHO` suppresses the record line and retains
+FVS11 and the same exit status.
 
 ---
 
@@ -2413,7 +2421,7 @@ with those nine arguments.
 
 **Status:** found 29 November 2026 by MOD08's ENTRY-group review
 (`module_inventory.py --entries`). Present in the pinned original F77
-(`base/evtact.f`, the same entry, `GOTO 5` and `IF(LKECHO)`). Unfixed.
+(`base/evtact.f`, the same entry, `GOTO 5` and `IF(LKECHO)`). Repaired during Phase 9 closure.
 
 A dummy argument that the called entry does not list has no actual argument;
 gfortran passes a null address for it. An IE deck with `IF`, `THEN`,
@@ -2426,6 +2434,13 @@ the suite never reaches the path.
 `EVTHEN` and `EVEND` already have, and pass it from the three INITRE
 callers. That changes the entry's argument list, so it is a separate
 correctness change; MOD08 leaves the EVTACT group blocked until it is made.
+
+**Repair, 4 December 2026.** The three INITRE implementations pass their
+keyword echo flag to EVALSO. The group lives in `EVTACT_MOD`, including
+EVEND for the implicit close of a preceding IF group in EVIF. IE, BC and
+ON cases with an ALSOTRY branch reproduced the pre-repair crash. The
+repaired cases complete with the expected echo, including `NOECHO` and a
+continued `PARMS` branch multiplier.
 
 ## 75. ON's Gevorkiantz volume path passes GVRVOL a flag its entry does not receive
 
@@ -2515,7 +2530,7 @@ and tests `CSP .eq. "ALL"`, which reads one byte past the caller's label.
 interface: gfortran warns "Character length of actual argument shorter than
 of dummy argument 'csp' (2/3)" in the 22 U.S. builds. Present in the pinned
 original F77 (`estb/esuckr.f` and `strp/esuckr.f`: `CHARACTER CLABEL*2`;
-`dbsqlite/dbssprt.f`: `CHARACTER*3 CSP`). Unfixed.
+`dbsqlite/dbssprt.f`: `CHARACTER*3 CSP`). Repaired during Phase 9 closure.
 
 The undefined byte only matters if the first two characters are `AL`; no
 variant defines a species code starting with `AL`, so the test is always
@@ -2526,6 +2541,12 @@ external, which does not check it; the BC/ON copy imports DBSSPRT_MOD.
 **Suggested fix:** declare `CLABEL` with length 3, as the metric copy does,
 and have the two U.S. copies import DBSSPRT_MOD. The written species codes
 cannot change, so the suite should still match; make it a separate change.
+
+**Repair, 4 December 2026.** ESUCKR_ESTB and ESUCKR_STRP declare `CLABEL`
+with length 3, as the metric copy does, and import DBSSPRT from DBSSPRT_MOD.
+The listing's `A2` edit descriptor prints the same two characters. The
+legacy external `dbsqlite/dbssprt.f90` was removed. All 24 defaults
+matched SP17 and `3ae58670`.
 
 ## 78. CUTQFA passes CLSSTK an integer as its real lower height limit
 
@@ -2540,7 +2561,7 @@ since MOD12a); CUTQFA passes the INTEGER constant `0`.
 checked interface: gfortran rejects both calls ("Type mismatch in argument
 'hl'; passed INTEGER(4) to REAL(4)"). Present in the pinned original F77
 (`base/cutqfa.f`: `CALL CLSSTK (CSTOCK,1,ISPCUT,DCLS(I)-DIACW/2.,
-DCLS(I)+DIACW/2.,0,999.,0)`). Unfixed.
+DCLS(I)+DIACW/2.,0,999.,0)`). Repaired during Phase 9 closure.
 
 CLSSTK only compares heights with it (`H.lt.HL`). The integer zero and the
 real zero have the same 32-bit representation, so CLSSTK reads 0.0 and the
@@ -2551,6 +2572,10 @@ keeps and which does not check it.
 **Suggested fix:** pass `0.` and have CUTQFA import CUTSTK_MOD. The value
 read cannot change, so the suite should still match; make it a separate
 change.
+
+**Repair, 4 December 2026.** CUTQFA passes `0.` and imports CLSSTK from
+CUTSTK_MOD. `dispatch/cutstk_ext.f90`, the last legacy CUTSTK-family
+external, was removed. All 24 defaults matched SP17 and `3ae58670`.
 
 ## 79. IE's BFVOL reads RXDIBS's integer log count as a REAL
 
@@ -2568,7 +2593,7 @@ IE's and KT's CFVOL) declares it INTEGER.
 interface: gfortran rejects IE's call ("Type mismatch in argument 'numlog';
 passed REAL(4) to INTEGER(4)"). Present in the pinned original F77
 (`ie/bfvol.f`: `REAL DIB,FC,NUMLOG,...`; `base/rxdibs.f`: `INTEGER
-JOSTND,NUMLOG,I`). Unfixed and not reproduced.
+JOSTND,NUMLOG,I`). Reproduced and repaired during Phase 9 closure.
 
 The call is on the Region 6 log-rule path, board-foot methods 3 and 4. IE's
 GRINIT sets every species' method to 999, and no IE deck selects 3 or 4.
@@ -2582,6 +2607,13 @@ external, which does not check the call.
 do, and have it import RXDIBS_MOD. Board-foot volumes with methods 3 and 4
 would change in IE, so this is a model correction, made separately with a
 deck that selects those methods.
+
+**Repair, 4 December 2026.** IE BFVOL imports RXDIBS from RXDIBS_MOD and
+uses INTEGER `NUMLOG` in its Region 6 loops. The external wrapper was
+removed. A fixed IE stand set to methods 3 and 4 through the species API
+changed only board-foot volume in all eleven numeric summary rows. The
+1990 value changed from 0 to 5,615 board feet per acre for method 3 and
+from 4,287 to 5,110 for method 4. Method 6 matched all eleven rows.
 
 ## 80. BC's VOLS calls ECVOL with an older five-argument list
 
@@ -2601,7 +2633,7 @@ interface: gfortran rejects BC's call (more actual than formal arguments, a
 REAL passed for the LOGICAL `isCubic`, and too few elements for `LOGVOL`).
 Present in the pinned original F77 (`canada/bc/vols.f`: `CALL ECVOL(ISPC,
 IT,LOGDIA,LOGVOL,.TRUE.)`; `base/execon.f`: `ENTRY ECVOL (I1,I2,ARRAY,
-ARRAY1,LTMP)`). Unfixed.
+ARRAY1,LTMP)`). Repaired during Phase 9 closure.
 
 BC never links the real economics extension and the stub ignores its
 arguments, so nothing is computed from the call. SP08 + MOD14 gives the
@@ -2615,6 +2647,12 @@ index, IT as the log diameters and LOGDIA as the log volumes.
 the cubic log arrays, as the U.S. VOLS routines do, and have BC's VOLS
 import EXECON_MOD. The stub ignores the call, so BC's results cannot change;
 make it a separate change.
+
+**Repair, 4 December 2026.** BC's VOLS calls `ECVOL(IT,LOGDIA,LOGVOL,.true.)`
+and imports ECVOL from EXECON_MOD. `LOGDIA(21,3)` and `LOGVOL(7,20)` already
+have the shapes ECVOL declares. BC binds the economics stub, which ignores
+the call. `dispatch/execon_ext.f90` was removed. All 24 defaults matched
+SP17 and `3ae58670`.
 
 ## 81. Extension stubs declared argument lists that their callers do not pass
 
@@ -2683,8 +2721,7 @@ species index, which it uses to select METHC and VEQNNC.
 interface: gfortran rejects the call (a LOGICAL(4) passed to CHARACTER(1)).
 Present in the pinned original F77 (`fire/base/fmcroww.f`: `CALL NATCRS (V,
 VM,SCFDUM,BFDUM,SPI,D,H,.FALSE., ... LDDUM,CTKFDUM,BTKDUM,-1)` with `LOGICAL
-LDDUM`). Unfixed; FMCROWW's call stays on NATCRS's legacy external, listed
-as deferred, which does not check it.
+LDDUM`). The call used the legacy external until the Phase 9 interface repair.
 
 NVEL reads the first byte of `LDDUM` (zero), which is neither `'L'` nor
 `'D'`, so it treats the tree as live, and its assignment writes `'L'` into
@@ -2697,6 +2734,14 @@ from the equation of whichever native species has index 2.
 `'L'`, which is what NVEL now substitutes, so results cannot change; then
 FMCROWW can import NATCRS from NATCRS_MOD. Decide the species index
 separately, as a model correction with its own comparison.
+
+**Repair, 4 December 2026.** FMCROWW declares `LDDUM` as `character(len=1)`,
+sets it to `'L'` before the call and imports NATCRS from NATCRS_MOD. Both
+NATCRS paths pass the code to VOLINITNVB, which replaces any value other than
+`'D'` with `'L'` before reading it; NATCRS reads it only together with
+`TKILL`, which FMCROWW passes as `.false.`. Only NATCRS's debug output can
+show the difference. `dispatch/natcrs_ext.f90` was removed. The species
+index question is unchanged. All 24 defaults matched SP17 and `3ae58670`.
 
 ## 83. OPINCR declares the cycle-year array with one element and passes it as 41
 
@@ -2713,8 +2758,7 @@ and calls `OPCYCL (NCYC,IY(1))`. OPCYCL (`base/opcycl.f90`) declares
 interface: gfortran rejects the call ("Actual argument contains too few
 elements for dummy argument 'iy' (1/41)"). Present in the pinned original
 F77 (`base/opadd.f`: `INTEGER IY(1)` and `CALL OPCYCL (NCYC,IY(1))`).
-Unfixed; OPADD_MOD's OPCYCL call stays on OPCYCL's legacy external, listed
-as deferred, which does not check it.
+The call used the legacy external until the Phase 9 interface repair.
 
 The defect is in the declaration only. Every caller passes the whole
 41-element array, so OPCYCL reads the real cycle years, and the schedule is
@@ -2723,6 +2767,11 @@ unaffected.
 **Suggested fix:** declare the dummy `IY(*)` (or `IY(MAXCY1)` with
 PRGPRM), which changes no value read, then let OPADD_MOD import OPCYCL.
 The suite should still match; make it a separate change.
+
+**Repair, 4 December 2026.** OPADD declares `IY(MAXCY1)`, OPINCR passes the
+whole array, and OPADD_MOD imports OPCYCL from OPCYCL_MOD. Every OPINCR call
+compiled against the new interface. `base/opcycl.f90` was removed. All 24
+defaults matched SP17 and `3ae58670`.
 
 ## 84. Configuring CMake in `bin/` replaces the GNU makefile
 
@@ -2794,8 +2843,8 @@ on Windows, should do the same until the toolchain's libgfortran is fixed.
 
 **Variant:** BC, on both `LV2ATV` paths in `vbase/dgf_mod.f90`.
 
-**Status:** found in SP18a, 4 December 2026. The two calls still use the
-external wrapper in `canada/bc/becset.f90`.
+**Status:** found in SP18a, 4 December 2026. The two calls used the external wrapper in `canada/bc/becset.f90`
+until Phase 9 closure.
 
 Each call passes seven real arrays and one logical array with `MAXSP_BC`
 (15) elements. `BECSET_MOD` declares the corresponding SEILTDG dummies
@@ -2807,6 +2856,12 @@ the SP18a suite preserve the observed results on the BC decks.
 **Proposed repair:** give the eight BC-only dummy arrays their native
 extent and check both call paths with a BC `BECINFO` deck before removing
 the wrapper.
+
+**Repair, 4 December 2026.** BECSET_MOD declares SEILTDG's seven real
+outputs and `LBEC8` with BC's native extent (`MAXSP_BC`, 15), and DGFBC
+imports SEILTDG from BECSET_MOD. The entry writes `CFG_MAXSP` elements, so
+nothing written changes. `canada/bc/becset.f90` was removed. All 24
+defaults matched SP17 and `3ae58670`.
 
 ## 87. A resumed run writes FVSSTAND records to `fort.27`
 
@@ -2946,10 +3001,15 @@ address. This changed IE's `IEDiag` calibration input from 33.0 to about
 character layout in `PLOT_MOD` restored parity. The effect of the legacy
 write on downstream `DBCN` users was not measured.
 
-**Status.** Keep `PLTCHR` in `PLOT_MOD` until the validator has a separate
-fix. Guard the substring operation when `I` is zero and retain the invalid
-division fallback and diagnostic. Check digit-free and valid divisions and
-rerun the affected IE deck before retiring the retained layout.
+**Status.** Fixed during Phase 9 closure.
+
+**Repair, 4 December 2026.** NVB_REGION_CHECK normalizes the substring only
+when SCAN finds a digit. A digit-free code still falls back to `0000` and
+emits diagnostic 43. A bounds-checked probe covered blank, alphabetic,
+valid and invalid numeric codes. The adjacent database field and elevation
+kept their inputs in every case. All 24 default decks, including `IEDiag`,
+matched SP17 and `3ae58670`. The character fields are now ordinary
+`PLOT_MOD` variables and the `PLTCHR` symbol has been retired.
 
 ## 93. A BC restart loses the NISI dwarf mistletoe model state
 

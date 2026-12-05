@@ -16,6 +16,7 @@ contains
   subroutine BFVOL_IE(ISPC,D,H,D2H,BBFV,TKILL,LCONE,BARK,VMAX,ITHT,&
        &BTKFLG)
     use FORMCL_MOD, only: FORMCL
+    use RXDIBS_MOD, only: RXDIBS
     use LOGS_MOD, only: LOGS
     use SCALEF_MOD, only: SCALEF
     use VOLSTD_MOD, only: IBTRAN, BFMIND, BFSTMP, BFTOPD, BFVEQL, BFVEQS, BTRAN
@@ -66,8 +67,9 @@ contains
     real    :: SMDIA(20),GLOGLN(20)
     real    :: COFBVS(MAXSP),HDRATM(100),D2HBRK(MAXSP)
     integer :: ITHT,ISPC,ID,ITD,IVTD,I,INC,LAST
+    integer :: NUMLOG  ! RXDIBS's integer log count (bug 79)
     real    :: VMAX,BARK,BBFV,D2H,H,D,TSIZE,VT,HDRATA,DTOPK,HTRUNC,TD
-    real    :: DIB,FC,NUMLOG,SMDOLD,TLOG,XLOG,SMD,PLEFT,D1SQ,FACTOR
+    real    :: DIB,FC,SMDOLD,TLOG,XLOG,SMD,PLEFT,D1SQ,FACTOR
     real    :: RDANUW
     logical :: LDANUW
 
@@ -199,7 +201,7 @@ contains
     !  REGION 6 EAST SIDE VOLUME (16 FOOT LOGS).  BRANCH TO STATEMENT 200
     !  FOR WESTSIDE CALCULATIONS (32 FOOT LOGS).
 
-    do I = 1,INT(NUMLOG)
+    do I = 1,NUMLOG
 
        !  EXIT LOOP IF LAST LOG INCLUDED A BROKEN TOP.
 
@@ -260,8 +262,8 @@ contains
     TLOG = TLOG+XLOG
     BBFV = BBFV+XLOG*FACTOR
     SMDOLD = SMD
-    if (I .lt. INT(NUMLOG)) then
-       LAST = INT(NUMLOG - real(I))
+    if (I .lt. NUMLOG) then
+       LAST = NUMLOG - I
        if (LAST .eq.1) INC = 1
        go to 205
     end if

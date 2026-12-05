@@ -3,8 +3,8 @@
 !========================!
 ! CANADA-BC $Id$
 ! Checked home of BECSET, SEILTDG, SEISTHG, SEILTHG, SEIMORT (MOD12f).
-! Internal callers import them from this module, so the compiler checks their
-! arguments; canada/bc/becset.f90 keeps the legacy external procedures.
+! Callers import them from this module, so the compiler checks their
+! arguments.
 module BECSET_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
@@ -95,7 +95,7 @@ contains
 
     !     LBEC8 IS A COPY OF LTDGOK
 
-    logical :: LBEC8(MAXSP),LOK1,LOK2,LBECNEW
+    logical :: LBEC8(MAXSP_TABLE),LOK1,LOK2,LBECNEW
 
     character(len=1) :: CH(MAXSP)
     character(len=44) :: SPLST
@@ -123,7 +123,9 @@ contains
 
     real    :: INTRCP(MAXSP),BECTERM(MAXSP)
     real    :: SEISLP(MAXSP),SEISAS(MAXSP),SEICAS(MAXSP),SEIELV(MAXSP),SEIEL2(MAXSP),SEICCF(MAXSP)
-    real    :: XBEC1(MAXSP),XBEC2(MAXSP),XBEC3(MAXSP),XBEC4(MAXSP),XBEC5(MAXSP),XBEC6(MAXSP),XBEC7(MAXSP)
+    ! SEILTDG's outputs are DGF's native BC buffers (bug 86).
+    real    :: XBEC1(MAXSP_TABLE),XBEC2(MAXSP_TABLE),XBEC3(MAXSP_TABLE),XBEC4(MAXSP_TABLE),&
+         &XBEC5(MAXSP_TABLE),XBEC6(MAXSP_TABLE),XBEC7(MAXSP_TABLE)
     real    :: BECADJ(3),XBEC0(3)
     real    :: XHT1(MAXSP),XHT2(MAXSP)
     real    :: XLTHG(4),YLTHG(4),XMORT(4),YMORT(4)

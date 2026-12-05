@@ -16,6 +16,7 @@ contains
 
   subroutine FMCROWW_BASE (SPI,D,H,ITRNC,IC,HP,SG,XV)
     use ALGSLP_MOD, only: ALGSLP
+    use NATCRS_MOD, only: NATCRS
     implicit none
 
     !     CALLED FROM: FMCROW
@@ -104,7 +105,8 @@ contains
 
     integer :: J,CRDUM,DCYDUM,WDSTDUM
 
-    logical :: LDDUM,CTKFDUM,BTKDUM
+    logical :: CTKFDUM,BTKDUM
+    character(len=1) :: LDDUM  ! NATCRS's live/dead code (bug 82)
 
     real    :: C,DEADWT,DOMPCT,DP1,DP2,DP3
     real    :: LIVEWT,TEMP,P1,P2,P3,P4,R,TOTWT,DRC,X,X0
@@ -430,7 +432,7 @@ contains
        DCYDUM = 0
        WDSTDUM = 0
        BIODUM = 0
-       LDDUM = .false.
+       LDDUM = 'L'
        CTKFDUM = .false.
        BTKDUM = .false.
 

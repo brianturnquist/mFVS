@@ -13,6 +13,7 @@ module CUTS_MOD
 contains
 
   subroutine CUTS
+    use EXBM_MOD, only: BMSLSH
     use DBS_FIAVBC_ATRTLS_MOD, only: DBS_FIAVBC_ATRTLS
     use DBS_FIAVBC_CUTLST_MOD, only: DBS_FIAVBC_CUTLST
     use PCTILE_MOD, only: PCTILE

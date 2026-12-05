@@ -2,9 +2,8 @@
 !   dbsqlite : dbssprt   !
 !========================!
 ! DBSQLITE $Id$
-! Checked home of DBSSPRT (MOD11g). Internal callers import it from this
-! module, so the compiler checks their arguments; dbsqlite/dbssprt.f90 keeps
-! the legacy external procedure.
+! Checked home of DBSSPRT (MOD11g). Callers import it from this module, so the
+! compiler checks their arguments.
 module DBSSPRT_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none

@@ -201,7 +201,7 @@ executables can be run from their historical checkpoints.
 ## State images (MOD25)
 
 ```sh
-python3 -B tests/parity/check_state_images.py --work /private/tmp/mfvs-state
+python3 -B tests/parity/check_state_images.py --work /private/tmp/mfvs-state --with-bug-92
 python3 -B tests/parity/check_state_images.py --owners
 ```
 
@@ -219,6 +219,11 @@ and no other exported COMMON block. `--variants` restricts a batch check, and
 `--reference-tree`/`--candidate-tree` reuse disposable snapshots that are
 already built. `--report FILE` writes each member's owner and the first
 checkpoint at which it is nonzero.
+
+`--with-bug-92` applies the FIAVBC substring guard only to the disposable
+reference. Without the guard, `IEDiag` has one expected `PLTCHR.DBCN`
+difference from the former out-of-bounds write. Both comparisons include
+DBCN in the exact check. [Bug 92](../../FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits)
 
 `--owners` prints, without a build, the table of initialization owners in
 the [MOD25 inventory](../../MODULE_INVENTORY.md#mod25-initialization-owners):

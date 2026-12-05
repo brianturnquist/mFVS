@@ -3,8 +3,8 @@
 !==============================!
 ! BASE $Id$
 ! Checked home of OPADD, OPREDT, OPCOPY, OPSCHD and OPINCR (MOD13b). Internal
-! callers import them from this module, so the compiler checks their arguments;
-! base/opadd.f90 keeps the legacy external procedures.
+! callers import them from this module, so the compiler checks their arguments.
+! OPINCR's cycle-year dummy has the 41 elements OPCYCL reads (bug 83).
 module OPADD_MOD
   implicit none
   private
@@ -14,6 +14,7 @@ contains
 
   subroutine OPADD (IDT,IACTK,ISTUS,NPRMS,PRMS,KODE)
     use OPSORT_MOD, only: OPSORT
+    use OPCYCL_MOD, only: OPCYCL
     use ERRGRO_MOD, only: ERRGRO
     use OPNEW_MOD, only: OPNEW
     use OPCSET_MOD, only: OPCSET
@@ -54,7 +55,7 @@ contains
     integer :: I2,I,NCOPYS,II,NSCHDS,IP1,IP2,N,IA,I1,J,NCYC,ICYC
     parameter (NSPACT = 4)
     real    :: PRMS(NPRMS)
-    integer :: IY(1),ISPACT(NSPACT)
+    integer :: IY(MAXCY1),ISPACT(NSPACT)
     data ISPACT/33,427,428,429/
 
     !     CHECK THE RANGE OF IDT
@@ -273,7 +274,7 @@ contains
     !     NCYC =THE NUMBER OF CYCLES.
 
     call OPSORT (IMGL-1,IDATE,ISEQ,IOPSRT,.false.)
-    call OPCYCL (NCYC,IY(1))
+    call OPCYCL (NCYC,IY)
     call OPCSET (ICYC)
     return
   end subroutine OPADD

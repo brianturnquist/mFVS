@@ -2,9 +2,8 @@
 !   Compute residual diameter class targets   !
 !=============================================!
 ! BASE $Id$
-! Checked home of CUTQFA and CYCQFA (MOD13e). Internal callers import them from
-! this module, so the compiler checks their arguments; base/cutqfa.f90 keeps
-! the legacy external procedures.
+! Checked home of CUTQFA and CYCQFA (MOD13e). Callers import them from this
+! module, so the compiler checks their arguments.
 module CUTQFA_MOD
   implicit none
   private
@@ -20,6 +19,7 @@ contains
        & CTPA,CBA,CSDI,QFATAR,QFAC,DIACW, &
        & JOSTND1,DEBUG1,LDELQFA,LQFA)
     use SDICAL_MOD, only: SDICLS
+    use CUTSTK_MOD, only: CLSSTK
     implicit none
 
     !  THIS SUBROUTINE IS CALLED FROM CUTS TO CALCULATE THE RESIDUAL
@@ -119,7 +119,7 @@ contains
     do I = 1,NDCLS
 
        call CLSSTK (CSTOCK,1,ISPCUT,DCLS(I)-DIACW/2., &
-            & DCLS(I)+DIACW/2.,0,999.,0)
+            & DCLS(I)+DIACW/2.,0.,999.,0)
        TPACLS(I,1) = CSTOCK
        CSTOCKTPA = CSTOCK
 
@@ -127,7 +127,7 @@ contains
 
        if (QFATAR.le.0) then
           call CLSSTK (CSTOCK,2,ISPCUT,DCLS(I)-DIACW/2., &
-               & DCLS(I)+DIACW/2.,0,999.,0)
+               & DCLS(I)+DIACW/2.,0.,999.,0)
           if (TPACLS(I,1).gt.0) then
              CLSTAR(I,1) = CSTOCK/TPACLS(I,1)
           else

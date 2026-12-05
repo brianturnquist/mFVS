@@ -14,6 +14,7 @@ module DBSIN_MOD
 contains
 
   subroutine DBSIN (KEYWRD,ARRAY,ISDSP,SDLO,SDHI,LNOTBK,LKECHO)
+    use EXBM_MOD, only: BMLNKD
     use CMDLINE_MOD, only: fvsGetRtnCode
     use DBSCASE_MOD, only: DBSCASE
     use DBSEXECSQL_MOD, only: DBSEXECSQL

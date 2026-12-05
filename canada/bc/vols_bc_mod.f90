@@ -20,6 +20,7 @@ contains
     use CFTOPK_MOD, only: CFTOPK
     use CFVOL_MOD, only: CFVOL
     use DBCHK_MOD, only: DBCHK
+    use EXECON_MOD, only: ECVOL
     use VOLKEY_MOD, only: VOLKEY
     use COMP_MOD, only: COMP
     use DIST_MOD, only: DIST
@@ -232,7 +233,7 @@ contains
 
        !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION
 
-       if (WK1(I) .gt.0.0) call ECVOL(ISPC,IT,LOGDIA,LOGVOL,.true.)
+       if (WK1(I) .gt.0.0) call ECVOL(IT,LOGDIA,LOGVOL,.true.)
 
        !           BOARD VOLUME SECTION                  *
 

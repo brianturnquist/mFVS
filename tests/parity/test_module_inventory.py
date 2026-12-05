@@ -52,8 +52,6 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(block=block):
                 self.assertIn(owner, modules)
                 self.assertTrue(modules[owner]["declarations"])
-        plot_chars, = [b for b in self.index["common_layouts"] if b["name"] == "PLTCHR"]
-        self.assertEqual(plot_chars["scope"].rsplit(":", 1)[1], STATE_OWNERS["PLTCHR"])
 
     def test_remaining_includes_declare_only_constants(self) -> None:
         # MOD26: outside NVEL, the selected Fortran includes are the parameter
@@ -106,15 +104,11 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(common=name):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
-        self.assertEqual(inline, {"INFO", "SITEFPRM", "PLTCHR"})
-        # PLOT_MOD is the sole declaration of the retained character layout.
-        plot_chars, = [b for b in self.index["common_layouts"] if b["name"] == "PLTCHR"]
-        self.assertEqual(plot_chars["source"], "base/plot_mod.f90")
-        self.assertEqual(plot_chars["members"],
-                         ["CPVREF", "DBCN", "ECOREG", "FIAJSP", "JSP", "MGMID", "NPLT", "NSP", "PLNJSP"])
+        self.assertEqual(inline, STATE_BOUNDARY)
         validator = self.unit("fiavbc/nvb_region_check_mod.f90", "NVB_REGION_CHECK")["id"]
-        self.assertIn(validator, plot_chars["consumers"])
         plot = next(m for m in self.index["module_state"] if m["module"] == "PLOT_MOD")
+        self.assertLessEqual({"CPVREF", "DBCN", "ECOREG", "FIAJSP", "JSP", "MGMID", "NPLT", "NSP", "PLNJSP"},
+                             set(plot["declarations"]))
         access = next(user for user in plot["users"] if user["unit"] == validator)
         self.assertEqual(access["assignments"], ["ECOREG"])
         self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"SITEFPRM"})
@@ -262,8 +256,11 @@ class ModuleInventoryChecks(unittest.TestCase):
                     self.assertTrue(group["foreign_dummies"] or group["unit"] in flagged, key)
         self.assertLessEqual(set(ENTRY_REVIEWS), keys)
         blocked = {g["name"]: g["treatment"] for g in groups if g["treatment"].startswith("blocked")}
-        # SP12 repaired bug 75 and moved ON's VARVOL group intact.
-        self.assertEqual(blocked, {"EVTACT": "blocked (bug 74)", "EXBM": "blocked (bug 13)"})
+        self.assertEqual(blocked, {})
+        for name in ("EVTACT", "EXBM"):
+            group = next(g for g in groups if g["name"] == name)
+            self.assertEqual(group["module"], name + "_MOD")
+            self.assertFalse(group["foreign_dummies"])
         owners = {g["name"]: (g["owner"], g["treatment"]) for g in groups if g["name"] in ("VARVOL", "FVSVOL")}
         self.assertEqual(owners, {"VARVOL": ("SP12", "intact"), "FVSVOL": ("SP12", "intact")})
 
@@ -312,12 +309,11 @@ class ModuleInventoryChecks(unittest.TestCase):
             self.assertEqual(set(unit["external"]) & set(module_of), set(), unit["id"])
         self.assertEqual(missing, [])
 
-    def test_external_wrappers_are_api_or_deferred(self) -> None:
-        deferred = {"CLSSTK", "DBSSPRT", "ECVOL", "NATCRS", "OPCYCL", "RXDIBS", "SEILTDG"}
+    def test_external_wrappers_are_api(self) -> None:
         wrappers = {unit["name"] for unit in self.units if unit["parent"] is None and
                     any(re.search(r"_CHECKED\s*=>", use, re.I) for use in unit["uses"])}
         self.assertEqual({name for name in wrappers if not name.startswith("FVS")}
-                         - {"GETAMSTOPPING", "CLEARRESTARTCODE"}, deferred)
+                         - {"GETAMSTOPPING", "CLEARRESTARTCODE"}, set())
 
     def test_selected_initializer_interfaces(self) -> None:
         # SP15's selected row points to a checked, zero-argument initializer.

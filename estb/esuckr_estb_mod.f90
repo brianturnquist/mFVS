@@ -14,6 +14,7 @@ module ESUCKR_ESTB_MOD
 contains
 
   subroutine ESUCKR_ESTB
+    use DBSSPRT_MOD, only: DBSSPRT
     use VARCFG_MOD, only: CFG_MAXTRE, CFG_NSPSPE
     use ESSIZE_MOD, only: ESSIZE
     use CWCALC_MOD, only: CWCALC
@@ -46,7 +47,7 @@ contains
 
     ! Variables
     logical :: DEBUG
-    character(len=2) :: CLABEL
+    character(len=3) :: CLABEL  ! DBSSPRT reads three characters (bug 77)
     character(len=3) :: FINAL
     integer :: NUMSPR,I,ICL,ISSP,IPLOT,ISPSTO,II,MXRR,J,ITRGT,MXTODO
     integer*4 :: MDBH,INUMB,MSP

@@ -9994,6 +9994,7 @@ contains
 
     subroutine DGFBC(LCONS)
       use BRATIO_MOD, only: BRATIO
+      use BECSET_MOD, only: SEILTDG
       use DBCHK_MOD, only: DBCHK
       implicit none
 
