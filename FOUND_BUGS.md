@@ -141,6 +141,8 @@ As a result, **every infected tree (DMR ≥ 1) of a host species with index 11 o
 
 **Suggested fix:** rename the four mislabelled blocks in each file to `AHGP`. This changes CA, OC and WS results whenever infected trees of those species are present.
 
+**Upstream:** USFS made this fix in `misintca.f`, `misintoc.f` and `misintws.f` in staging merge `5d725206` (4 December 2026). mFVS has not ported it (MRG01).
+
 ---
 
 ## 5. Canadian keyword readers pass seven-field buffers to the twelve-field KEYRDR

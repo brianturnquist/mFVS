@@ -232,6 +232,22 @@ whole-file migration audits, use the original tooling and records at
 `3ecc8af7`. Fixtures that require native-size per-variant includes or
 executables can be run from their historical checkpoints.
 
+## Variant similarity (MRG01)
+
+```sh
+python3 -B tests/parity/variant_similarity.py
+python3 -B tests/parity/variant_similarity.py --family ecocls
+python3 -B tests/parity/test_variant_similarity.py
+```
+
+The report groups per-variant implementations into families and gives,
+for each family, how much logic its implementations lack relative to their
+closest siblings once comments, layout, variant tags and numeric literals
+are ignored. Its tier decides whether follow-on C considers a merge. The
+script's docstring states the masking rules and how variant use is
+derived; `--family` lists the statements that differ and `--json` prints
+everything. It reads the source tree only and needs no build.
+
 ## State images (MOD25)
 
 ```sh

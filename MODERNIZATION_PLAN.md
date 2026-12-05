@@ -3902,7 +3902,7 @@ native species numbers; no species crosswalk is involved (that is
 SP21). The table form chosen here should be the one SP22 uses for
 component-owned coefficients.
 
-- [ ] **MRG01 — Similarity inventory, method and decision.**
+- [x] **MRG01 — Similarity inventory, method and decision.**
   Depends on SP18. Add the measurement as a test tool
   (`tests/parity/variant_similarity.py`), with exact literal masking and
   comment handling, and report per family its implementations, the logic
@@ -3921,18 +3921,151 @@ component-owned coefficients.
   Acceptance: the tool's report, a proceed/defer decision and the agreed
   method.
 
+  *Tool.* `tests/parity/variant_similarity.py` reads the source tree and
+  needs no build; `test_variant_similarity.py` checks its rules. A live
+  source is a candidate if its file name carries a variant or
+  shared-directory tag (`htgf_ie_mod.f90`, `fmin_metric_mod.f90`) or if
+  fewer than 24 defaults reach it (`fire/sn/fmcblk_mod.f90`). Its family is
+  the stem without the tag. Files that bind the same dispatched name are
+  joined (`formcl+formcl_fvs`, `fvsvol+varvol`). Dispatchers, stubs and
+  `_CHECKED` wrappers are excluded. A default's variants come from
+  reachability. Reachability starts at the program, API and `bind(C)`
+  roots and that default's SP15 bindings, then follows resolved calls and
+  USE statements. Variant-guarded calls in shared code are followed for
+  every default, so a variant set can be too large but never too small.
+  Literals are masked by type and kind (`#I`, `#R`, `#D`, plus any kind
+  suffix). A sign belongs to the literal only in value context, and
+  `2.EQ.X` keeps its operator. Character literals and FORMAT statements
+  stay as written. DATA statements, initialized declarations and SP07
+  whole-table assignments count as data. `--family NAME` lists each
+  implementation's statements that its closest sibling lacks.
+
+  Result, 4 December 2026, at `537faaf7`. There are 887 candidate files
+  with 128,996 statements. 252 have no sibling, and 93 families hold the
+  other 635. On average 85% of an implementation's logic statements also
+  occur in its closest sibling.
+
+  | Tier | Families | Files | Statements | Distinct logic | Data |
+  |---|---|---|---|---|---|
+  | ≤5% | 14 | 133 | 21,149 | 1,511 | 987 |
+  | 5–15% | 31 | 183 | 36,736 | 7,331 | 970 |
+  | 15–30% | 31 | 258 | 31,227 | 7,251 | 1,144 |
+  | >30% | 17 | 61 | 14,328 | 4,806 | 519 |
+
+  ≤5%: cubrds, fmbiogrp, fmcblk, grinit, fmcroww, esgent, esout, ecocls,
+  fmvinit, esblkd, mistoe, esinit, esuckr, blkdat. 5–15%: esfixh, fmcrow,
+  misint, initre, esin, bfvol, fmin, sumout, varmrt, esmsgs, cftopk,
+  esnutr, dbsfmpf, fmsout, nbolt, fmpofl, dbsstandin, fvsstd, misprt,
+  fmfout, fmcba, pvref1, fmsfall, maical, crown, cutstk, fmcons, disply,
+  essubh, espadv, misdam. The tiers agree with the 1 December measurement.
+  Counting the SP07 table assignments as data moved CUBRDS, FMCBLK and
+  BLKDAT to 0.0%, 0.4% and 4.5%. A tier is a statement-weighted family
+  figure, so a family can contain an outlier. In 19 of the 45 families
+  at or below 15%, at least one implementation lacks more than 15% of
+  its own logic from its closest sibling, for example FMVINIT (1 of 20),
+  CROWN (6 of 21) and ESSUBH (8 of 20).
+
+  *Upstream changes: decided 4 December 2026, port by hand.* mFVS still
+  takes USFS changes to variant files. No upstream patch has applied
+  mechanically since the free-form and module conversion, and none has
+  been ported yet. Upstream `main` has two staging merges after
+  `c2105365`: `5315d09e` (21 November) and `5d725206` (4 December). They
+  change 33 non-test sources. Twelve of them are in five families of the
+  5–15% tier. One change to report and keyword-date handling edited every
+  copy of INITRE (BC, metric, vbase), FMIN, FMFOUT and FMPOFL (base and
+  metric). Upstream edited each copy separately, and the edits differ
+  where the copies already differed. The MISINT edits (CA, OC, WS) are the
+  bug 4 fix. A merged family receives upstream changes as follows:
+  - Its module header lists, per variant, the upstream source paths it
+    replaces and the upstream commit last reconciled (`c2105365` when
+    merged).
+  - A port diffs those paths from that commit onwards. A coefficient change
+    edits the variant's table. A logic change to all copies edits the
+    shared body once. A change to some variants only becomes a named
+    branch, which counts against the family under MRG04's rule.
+  - A port is a model change. It follows rules 1 and 4, goes in its own
+    commit with its own reference, and updates the recorded commit.
+
+  *Decision: decided 4 December 2026, proceed to the pilot.* MRG02 pilots
+  ECOCLS (logic, 2.3%, 7 files for 9 variants) and CUBRDS (initializer,
+  0.0%, 20 files for 23 variants). MRG03 starts only after a recorded
+  decision based on MRG02's diff size, review effort and check cost.
+
+  *Method.*
+  - One implementation per family, `NAME_FAMILY`, in
+    `vbase/name_family_mod.f90`. The SP15 table binds it for every variant
+    that used a merged implementation. An implementation whose own logic
+    is more than 15% absent from its closest sibling stays separate unless
+    MRG04 merges it.
+  - Coefficients become per-variant named constants in that module:
+    `real, parameter :: NAME_FIELD_XX(...)`, the SP22 form
+    (`KT_BARK_RATIO(MAXSP_KT)`). Each is sized by the variant's native
+    extent and indexed by native species number. Variants that shared an
+    implementation share its table. There is no combined padded matrix and
+    no species crosswalk. The original commentary (sources, plant
+    associations, units) moves with the values.
+  - The routine selects the variant's tables once per call, with
+    `select case (CFG_VARIANTCD)`, and passes them as `intent(in)`
+    arguments to one contained worker that holds the logic.
+  - An initializer family copies the variant's named constants into the
+    same state arrays, in the same order, as the originals did (SP07
+    form).
+  - Some literals stay in the code, or become named constants that the
+    compiler evaluates: exponents (`X**2` expands at compile time, and a
+    run-time exponent calls a library power), intrinsic calls with only
+    literal arguments (`EXP(-0.5)` is folded by MPFR at compile time but
+    computed by libm at run time), and other literal-only subexpressions.
+    Integer literals that give dimensions, kinds, lengths, labels, CASE
+    values or DO bounds and steps also stay.
+  - Each literal keeps its kind: integers stay integer, and default-real
+    and double values go in separate tables. A difference in expression
+    shape between variants is a branch, not a table. With
+    `-ffp-contract=off` and no fast-math options, the remaining
+    tabulations change the operands loaded, not the operations performed.
+
+  *Bit-identity checks for each merged family.*
+  1. Transcription (static). For each variant, putting that variant's
+     table elements in place of the worker's table references reproduces
+     the original's statements, in order, with the same literal text and
+     kind. The check uses this tool's normalization. It compares text
+     because the same text and kind give the same compile-time conversion.
+  2. Conversion probe. A generated Fortran program prints the bit pattern
+     of every table element and of each original literal converted to the
+     kind it was assigned to. This catches cases such as a double literal
+     in the DATA list of a real array.
+  3. Folding audit. The static check fails if a literal from a kept
+     category above has become a table reference.
+  4. Direct check. This uses the `check_stkval.py` pattern, retired in
+     `cbbd63f6`. Build libraries at the pre-merge commit and at the merge.
+     For every variant that used each original, call the original and the
+     merged routine over all native species and an input grid covering
+     every branch, with gcov on the merged routine as evidence. Compare
+     return values, changed arguments and the module state touched, bit
+     for bit. Run at the default `-O2 -ffp-contract=off` and at
+     `FVS_FOPT=-O0`. The FPE traps also expose any run-time underflow
+     that compile-time folding used to hide.
+  5. Program. All 24 defaults are bit-identical against the re-pinned
+     reference. `check_state_images.py`, the SP15 binding checks, module
+     inventory and `component_tables.py` pass; binding changes regenerate
+     COMPONENTS.md.
+
 - [ ] **MRG02 — Pilot.**
   Depends on MRG01. Merge one logic family from the ≤5% tier (`ECOCLS` or
-  `FMCROW`) and one initializer family (`CUBRDS` or `FMCBLK`). Acceptance:
+  `FMCROW`) and one initializer family (`CUBRDS` or `FMCBLK`). MRG01 chose
+  ECOCLS and CUBRDS, using its method, bit-identity checks and upstream
+  provenance headers. Acceptance:
   all 24 defaults bit-identical against the re-pinned reference, the
   direct checks pass, the merged implementations' former files are
   deleted, and the binding table names one implementation per family.
 
 - [ ] **MRG03 — Merge the remaining ≤15% families.**
-  Depends on MRG02. One family per batch, as listed above; `PRGPRM`
+  Depends on MRG02 and a recorded decision to continue after the pilot.
+  One family per batch, from the ≤15% tiers of `variant_similarity.py`
+  run at the start of the batch; `PRGPRM`
   (handled by SP15) and the `BINDIMPL_XX` binders (deleted by SP15) are
   excluded. MISINT is subject to bug 4: keep the mislabelled CA/OC/WS
-  values exactly as they behave now. Acceptance per batch: as MRG02.
+  values exactly as they behave now. Upstream fixed bug 4 in `5d725206`;
+  porting that fix is a separate model change. Acceptance per batch: as MRG02.
   Record each family's statement and file counts before and after.
 
 - [ ] **MRG04 — Assess the 15–30% and >30% families individually.**
