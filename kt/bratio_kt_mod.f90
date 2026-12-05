@@ -7,9 +7,15 @@
 ! dispatch/bratio_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module BRATIO_KT_MOD
+  use NATIVE_EXTENTS_MOD, only: MAXSP_KT
   implicit none
   private
-  public :: BRATIO_KT
+  public :: BRATIO_KT, BRATIO_KT_DONOR
+
+  ! KT owns these coefficients. BLKDAT copies them to the legacy run array
+  ! for default runs and restart I/O. The donor equation reads them directly.
+  real, parameter, public :: KT_BARK_RATIO(MAXSP_KT) = [0.964,0.851,0.867,0.915,0.934,0.950,0.969,0.956, &
+       &0.937,0.890,0.934]
 
 contains
 
@@ -36,5 +42,15 @@ contains
     BRATIO = BKRAT(IS)
     return
   end function BRATIO_KT
+
+  function BRATIO_KT_DONOR(IS,D,H) result(BRATIO)
+    integer :: IS
+    real :: D,H,BRATIO,RDANUW
+
+    ! The KT ratio varies only by native species, so D and H are unused.
+    RDANUW = D
+    RDANUW = H
+    BRATIO = KT_BARK_RATIO(IS)
+  end function BRATIO_KT_DONOR
 
 end module BRATIO_KT_MOD

@@ -110,6 +110,11 @@ includes the native codes, donor index and match method for every row.
 For an unresolved row, the query accepts `--surrogate=BASE_INDEX:DONOR_CODE`
 or `--surrogate=BASE_INDEX:#DONOR_INDEX`. [Species crosswalk](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
+For a fresh research run, put `bark-ratio=BM` or `bark-ratio=KT` in the
+component configuration file. To resolve an unmapped row, add a
+`bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The pilot also accepts
+a numeric donor index after the colon. [Bark-ratio pilot](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+
 ### Migrating existing clients
 
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with

@@ -167,6 +167,13 @@ from the library and checks reported surrogate targets against the legacy
 `SPCTRN` data rows. It exercises named choices, ambiguous native rows,
 Canadian aliases and invalid query arguments.
 
+Run `python3 -B tests/parity/check_bark_ratio_override.py /path/to/build/bin`
+for SP22. It compares the dispatcher with each donor's native bark-ratio
+equation at mapped species indices and several diameters and heights. It
+also checks library setup and reset, named surrogates, checkpoint guards
+and volume output in an opt-in multistand projection. Use `--reference-bin`
+to read the native equations and the initial base values from a prior build.
+
 The interface checks below load the single library (`bin/FVS.so`,
 `bin/FVS.dll` on Windows, or a CMake build's `FVS.so`) and select a default
 first.

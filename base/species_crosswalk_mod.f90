@@ -7,6 +7,7 @@ module SPECIES_CROSSWALK_MOD
   use SPCTRN_VIE_MOD, only: GET_VIE_SURROGATE_RULES
   use SPCTRN_VLS_MOD, only: GET_VLS_SURROGATE_RULES
   use SPCTRN_BC_MOD, only: BC_SPECIES_ALIAS
+  use UPCASE_MOD, only: UPCASE
   implicit none
   private
 
@@ -15,9 +16,30 @@ module SPECIES_CROSSWALK_MOD
     character(len=14) :: METHOD = 'unmapped'
   end type SPECIES_MAPPING
 
-  public :: BUILD_SPECIES_CROSSWALK, APPLY_NAMED_SURROGATE
+  public :: BUILD_SPECIES_CROSSWALK, APPLY_NAMED_SURROGATE, PARSE_SPECIES_SURROGATE
 
 contains
+
+  logical function PARSE_SPECIES_SURROGATE(TEXT,ROW,NAME) result(FOUND)
+    character(len=*), intent(in) :: TEXT
+    integer, intent(out) :: ROW
+    character(len=*), intent(out) :: NAME
+    integer :: COLON,IOS,I
+
+    FOUND = .false.
+    COLON = index(TEXT,':')
+    if (COLON <= 1 .or. COLON >= len_trim(TEXT)) return
+    if (verify(TEXT(:COLON-1),'0123456789') /= 0) return
+    if (len_trim(TEXT(COLON+1:)) > len(NAME)) return
+    read(TEXT(:COLON-1),*,iostat=IOS) ROW
+    if (IOS /= 0) return
+
+    NAME = TEXT(COLON+1:)
+    do I = 1,len_trim(NAME)
+       call UPCASE(NAME(I:I))
+    end do
+    FOUND = .true.
+  end function PARSE_SPECIES_SURROGATE
 
   pure subroutine BUILD_SPECIES_CROSSWALK(BASE,DONOR,CROSSWALK)
     character(len=*), intent(in) :: BASE,DONOR

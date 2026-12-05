@@ -6,7 +6,8 @@ module FVS_CONTROL_MOD
   use VARCFG_MOD, only: VARIANT_SELECTED, NORMALIZE_VARIANT, CFG_VARIANTCD, &
        &FVS_NO_VARIANT, FVS_VARIANT_CONFLICT
   use COMPONENT_CONFIG_MOD, only: IS_COMPONENT_CONFIG_OPTION, SET_COMPONENT_CONFIG_PATH, &
-       &REPORT_COMPONENT_CONFIG, FVS_COMPONENT_CONFIG_ERROR
+       &COMPONENT_CONFIG, READ_COMPONENT_CONFIG, REPORT_COMPONENT_CONFIG, FVS_COMPONENT_CONFIG_ERROR
+  use BRATIO_MOD, only: BRATIO_SET_OVERRIDE
   use CMDLINE_MOD, only: fvsGetRtnCode, fvsSetRtnCode
   implicit none
   private
@@ -17,6 +18,7 @@ module FVS_CONTROL_MOD
 contains
 
   subroutine fvsSetCmdLine(theCmdLine,lenCL,IRTNCD)
+    use, intrinsic :: iso_fortran_env, only: error_unit
     use FILCLOSE_MOD, only: FILCLOSE
     use GENRPT_MOD, only: GENRPT
     use FILOPN_MOD, only: FILOPN
@@ -30,11 +32,12 @@ contains
 
     ! Variables
     integer :: i,n,irtn,ieq,iend,lenCL,IRTNCD,CMDLEN
-    logical :: fstat,LEGACY_ARGS
+    logical :: fstat,LEGACY_ARGS,CHECKPOINT_REQUESTED
     character(len=256) :: arg
     character(len=lenCL) :: theCmdLine
     character(len=1024) :: cmdLcopy
     character(len=:), allocatable :: CONFIG_PATH,OPTION
+    type(COMPONENT_CONFIG) :: CONFIG
 
     if (.not.VARIANT_SELECTED()) then
        IRTNCD = FVS_NO_VARIANT
@@ -83,12 +86,20 @@ contains
 
     ! Validate the run options before clearing command state or opening a
     ! keyword, stop or restart file. Emit a report only on explicit request.
-    call CHECK_RUN_OPTIONS(cmdLcopy,CONFIG_PATH,irtn)
-    if (irtn == 0 .and. allocated(CONFIG_PATH)) call REPORT_COMPONENT_CONFIG(CONFIG_PATH,irtn)
+    call CHECK_RUN_OPTIONS(cmdLcopy,CONFIG_PATH,CHECKPOINT_REQUESTED,irtn)
+    if (irtn == 0 .and. allocated(CONFIG_PATH)) call READ_COMPONENT_CONFIG(CONFIG_PATH,CONFIG,irtn)
     if (irtn /= 0) then
        IRTNCD = irtn
        return
     end if
+    ! Existing checkpoint files have no component identity or species map.
+    ! Reject the combination before opening any run file or replacing state.
+    if (associated(CONFIG%BARK%EQUATION) .and. CHECKPOINT_REQUESTED) then
+       write(error_unit,'(A)') 'FVS bark-ratio override requires run setup without --stoppoint or --restart.'
+       IRTNCD = FVS_COMPONENT_CONFIG_ERROR
+       return
+    end if
+    if (allocated(CONFIG_PATH)) call REPORT_COMPONENT_CONFIG(CONFIG)
     CMDLEN = lenCL
     ! The library scanner blanks the config token in its command copy.
     ! Stop the legacy parser at the last remaining option without changing lenCL.
@@ -236,17 +247,20 @@ contains
     call fvsGetRtnCode(IRTNCD)
     if (IRTNCD.ne.0) return
 
+    call BRATIO_SET_OVERRIDE(CONFIG%BARK)
     return
   end subroutine fvsSetCmdLine
 
-  subroutine CHECK_RUN_OPTIONS(COMMAND,CONFIG_PATH,STATUS)
+  subroutine CHECK_RUN_OPTIONS(COMMAND,CONFIG_PATH,CHECKPOINT_REQUESTED,STATUS)
     character(len=*), intent(inout) :: COMMAND
     character(len=:), allocatable, intent(inout) :: CONFIG_PATH
+    logical, intent(out) :: CHECKPOINT_REQUESTED
     integer, intent(out) :: STATUS
     integer :: FIRST,LAST,START,WIDTH
     character(len=*), parameter :: WHITE = ' '//achar(9)
 
     STATUS = 0
+    CHECKPOINT_REQUESTED = .false.
     START = 1
     do while (START <= len_trim(COMMAND))
        FIRST = verify(COMMAND(START:),WHITE)
@@ -268,6 +282,9 @@ contains
           if (STATUS /= 0) return
           ! Leave only legacy options for the existing command parser.
           COMMAND(START:LAST) = ' '
+       else if (index(COMMAND(START:LAST),'--stoppoint=') == 1 .or. &
+            &index(COMMAND(START:LAST),'--restart=') == 1) then
+          CHECKPOINT_REQUESTED = .true.
        end if
        START = LAST+1
     end do

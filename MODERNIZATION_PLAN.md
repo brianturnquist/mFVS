@@ -3698,12 +3698,49 @@ and height growth, as documented research use.
   checks, module inventory and NATCRS catalog parser check passed.
   The OP probe confirmed [bug 95](FOUND_BUGS.md#95-op-species-translation-can-index-jspin-at-zero).
 
-- [ ] **SP22 — Component pilot.**
+- [x] **SP22 — Component pilot.**
   Choose a narrow, self-contained component such as bark ratio or crown width.
   Its coefficient tables become owned by the component rather than COMMON,
   callers pass mapped species, and the component is exposed as an override.
   Acceptance: default runs are unchanged, and override values equal the donor
   variant's equation for the mapped species (direct check).
+
+  Qualify bark ratio with the Blue Mountains (`BM`) and Kootenai (`KT`)
+  donors. BM's diameter-dependent equations already own their tables.
+  The KT component owns its species coefficients and supplies the values
+  that `BLKDAT_KT` copies into the legacy default and restart array. The
+  donor call reads the component table directly. The base variant stays
+  selected for the run, and the bark-ratio dispatcher passes the mapped
+  donor species index with the caller's diameter and height. The legacy
+  index-zero sentinel continues through the base routine.
+
+  Put `bark-ratio=BM` or `bark-ratio=KT` in the `--component-config` file
+  for a fresh run. FVS validates a donor index for every populated base
+  species before opening run files. Use `bark-ratio-surrogate=14:17` to
+  resolve base index 14 to donor index 17, or put a donor FVS code on the
+  right of the colon. The startup report lists the donor indices and the
+  resolution method. A subsequent successful library setup with no
+  bark-ratio donor selects the default again. FVS installs the proposed
+  override only after successful run setup.
+
+  The pilot accepts fresh runs with no `--stoppoint` or `--restart`
+  argument because the existing checkpoint format has no donor identity
+  or species map. Treat the result as a research comparison. Bark ratio
+  supplies inside-bark diameters used by growth, volume and other model
+  calculations.
+
+  Result, 4 December 2026. On macOS arm64, Make and CMake each matched
+  corrected SP17 (`3ecc8af7`) and SP21 (`8ed9dade`) for all 24 defaults,
+  including databases and restarts. The direct check compared 305 dispatcher
+  values with the native BM and KT equations from an `8ed9dade` library.
+  The values covered IE with each donor and BC with BM, including a named
+  and a numeric surrogate, at five diameter and height pairs. It also covered
+  library setup, reset to the default and retention after failed setup.
+  Rejected stop-point, restart and surrogate requests created no run files.
+  An opt-in IE multistand projection reported the crosswalk and changed
+  volumes. The SP20 and SP21 checks, SP15 bindings and first-call images,
+  API boundary and memory-table clients, and module inventory passed.
+  Repeated Make and CMake builds did no work.
 
 - [ ] **SP23 — Extend component by component,** in order of interface
   narrowness: height–diameter, crown, mortality method, establishment model,

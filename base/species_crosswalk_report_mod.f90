@@ -4,9 +4,9 @@
 module SPECIES_CROSSWALK_REPORT_MOD
   use, intrinsic :: iso_fortran_env, only: error_unit, output_unit
   use NATIVE_SPECIES_MOD, only: SPECIES_CATALOG, GET_SPECIES_CATALOG
-  use SPECIES_CROSSWALK_MOD, only: SPECIES_MAPPING, BUILD_SPECIES_CROSSWALK, APPLY_NAMED_SURROGATE
+  use SPECIES_CROSSWALK_MOD, only: SPECIES_MAPPING, BUILD_SPECIES_CROSSWALK, &
+       &APPLY_NAMED_SURROGATE, PARSE_SPECIES_SURROGATE
   use VARCFG_MOD, only: NORMALIZE_VARIANT
-  use UPCASE_MOD, only: UPCASE
   implicit none
   private
   character(len=*), parameter, public :: CROSSWALK_OPTION = '--species-crosswalk'
@@ -72,22 +72,13 @@ contains
     type(SPECIES_MAPPING), intent(inout) :: CROSSWALK(:)
     character(len=*), parameter :: OPTION = '--surrogate='
     integer, parameter :: FIRST = len(OPTION)+1
-    integer :: COLON,I,ROW,IOS
+    integer :: ROW
     character(len=len(ARG)) :: NAME
 
     FOUND = .false.
     if (index(ARG,OPTION) /= 1) return
-    COLON = index(ARG,':')
-    if (COLON <= FIRST .or. COLON >= len_trim(ARG)) return
-    if (verify(ARG(FIRST:COLON-1),'0123456789') /= 0) return
-    read(ARG(FIRST:COLON-1),*,iostat=IOS) ROW
-    if (IOS /= 0) return
+    if (.not.PARSE_SPECIES_SURROGATE(ARG(FIRST:),ROW,NAME)) return
     if (ROW < 1 .or. ROW > size(CROSSWALK)) return
-
-    NAME = ARG(COLON+1:)
-    do I = 1,len_trim(NAME)
-       call UPCASE(NAME(I:I))
-    end do
     call APPLY_NAMED_SURROGATE(DONOR,NAME,CROSSWALK(ROW),FOUND)
   end function READ_NAMED_SURROGATE
 
