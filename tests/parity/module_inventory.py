@@ -174,7 +174,12 @@ def labelled_statements(path: str) -> tuple[tuple[int, str, str], ...]:
     """As statements(), with each statement's label kept separately ("" if none)."""
     result, pending, first, quote = [], "", 0, ""
     for line_number, line in enumerate((ROOT / path).read_text(encoding="latin1").splitlines(), 1):
-        if line.lstrip().startswith("#"):
+        stripped = line.lstrip()
+        # A full-line comment can interrupt a continued character literal.
+        # The next literal fragment starts with &, so ! here is a comment.
+        if not stripped or stripped.startswith("!"):
+            continue
+        if stripped.startswith("#"):
             result.append((line_number, "", line.strip()))
             continue
         if not pending:
@@ -287,7 +292,7 @@ def scan(path: str) -> tuple[list[dict], list[dict], list[dict]]:
         if re.match(r"^end\s*(?:(subroutine|function|program|module|block\s*data)\b.*)?$", lower):
             if not stack:
                 raise ValueError(f"Unmatched end: {path}:{line}")
-            stack.pop()
+            stack.pop()["end_line"] = line
             continue
         for name, members in common_blocks(code):
             layouts.append({"name": name, "members": members, "source": path, "line": line,
@@ -325,7 +330,8 @@ def manifest_views() -> dict[str, dict[str, str]]:
     return {"fvs": {Path(path).name.upper(): path for path in paths}}
 
 
-def build_index() -> dict:
+def build_index(*, include_code: bool = False) -> dict:
+    """Build the source index. Lexical audits can also retain scoped statements."""
     selected, views = defaultdict(set), manifest_views()
     for variant, view in views.items():
         for path in view.values():
@@ -559,7 +565,8 @@ def build_index() -> dict:
                            "possible_call_mutations": sorted({word for call in calls for arg in call["arguments"] for word in WORD.findall(arg.upper())})}
         unit["persistent_access"] = {key: sorted(set(values) & set(unit["persistent_locals"]))
                                      for key, values in unit["_access"].items()}
-        del unit["code"]
+        if not include_code:
+            del unit["code"], unit["end_line"]
     for block in layouts:
         owners = [owner for owner, members in OWNERS.items() if block["name"] in members.split()]
         if len(owners) != 1:
@@ -649,8 +656,11 @@ def build_index() -> dict:
                 key: sorted(set(values) & visible) for key, values in unit["_access"].items()}})
     for unit in units:
         del unit["_access"]
-    return {"files": files, "units": units, "common_layouts": layouts, "module_state": module_state,
-            "method": "conservative lexical source index; CPP alternatives retained; no semantic alias proof"}
+    index = {"files": files, "units": units, "common_layouts": layouts, "module_state": module_state,
+             "method": "conservative lexical source index; CPP alternatives retained; no semantic alias proof"}
+    if include_code:
+        index["definitions"] = {name: ids for name, ids in definitions.items() if ids}
+    return index
 
 
 # ---------------------------------------------------------------------------

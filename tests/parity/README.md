@@ -232,6 +232,30 @@ whole-file migration audits, use the original tooling and records at
 `3ecc8af7`. Fixtures that require native-size per-variant includes or
 executables can be run from their historical checkpoints.
 
+## Dormant code (DOR01)
+
+```sh
+python3 -B tests/parity/dormant_code.py
+python3 -B tests/parity/dormant_code.py --family MOD12:equations
+python3 -B tests/parity/dormant_code.py --json
+```
+
+Run from an mFVS checkout with NVEL initialized. The report uses the
+source index and the common build selection. It shows unreached routines
+and their callers, unreferenced ENTRY names, commented-code candidates,
+tracked orphan sources and unused module state by inventory family.
+`--family` includes the candidate comment line numbers for one family,
+and `--json` includes them for every family. Review the comment matches
+in context before using them for DOR05.
+
+The lexical reachability rule allows an executable identifier to reach
+every matching definition. The report includes both preprocessor
+alternatives and every ENTRY path in a reached body. The unreached set is
+a lower bound under the listed roots. Orphan counts cover Fortran and
+C/C++ translation units and C/C++ headers outside the model selection.
+The report identifies the separately built helper and tallies the
+historical change notes on their own. No build is needed.
+
 ## Variant similarity (MRG01)
 
 ```sh

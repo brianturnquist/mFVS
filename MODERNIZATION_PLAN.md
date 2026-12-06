@@ -4822,7 +4822,28 @@ component-owned coefficients.
 
 Tasks:
 
-- [ ] **DOR01 — Make the assessment repeatable.** Turn the method above into `tests/parity/dormant_code.py`, built on the source index. It should strip comments and strings, use the stated roots, and report per family: unreached procedures, procedures referenced only by dormant code, ENTRY names with no outside reference, commented-code candidates, orphan files and unused module names. Acceptance: the tool reproduces the counts in findings 1–6 within the stated approximations, and it states the over-approximation rule in its report.
+- [x] **DOR01 — Make the assessment repeatable.** Turn the method above into `tests/parity/dormant_code.py`, built on the source index. It should strip comments and strings, use the stated roots, and report per family: unreached procedures, procedures referenced only by dormant code, ENTRY names with no outside reference, commented-code candidates, orphan files and unused module names. Acceptance: the tool reproduces the counts in findings 1–6 within the stated approximations, and it states the over-approximation rule in its report.
+
+  Result, 6 December 2026. Run `python3 -B tests/parity/dormant_code.py`
+  for the family report, with `--json` for all source locations. The
+  replay on `2c85aaf6` / `2503c0de` recovered all fifteen named mFVS
+  procedures and their 2,209 lines, including the three referenced only
+  by dormant code. With a separate record for each definition, it also
+  found the standalone `FVSVOL` compatibility wrapper and the `GETEQN`
+  dispatcher (17 procedures, 2,233 lines). The module body of `FVSVOL`
+  is reached via its ENTRY group. `GETEQN` has no executable reference.
+  The replay found 124 unreached NVEL procedures (11,026 lines) with C/C++
+  roots drawn from the selected product files, and 13 in ORGANON (1,215
+  lines).
+
+  The replay also recovered the same 16 ENTRY names out of 364, the two
+  unused DEBUG_MOD names out of 1,203 module state names, and the same
+  orphan inventory (one ORGANON source and 22 NVEL files, 8,227 lines in
+  NVEL). The comment heuristic yielded 2,590 candidates in 289 files
+  out of 104,968 comment lines. The changeNotes tally reproduced 531
+  files and 37,138 lines. The `7159b2f4` checkout yielded 18 unreached
+  mFVS procedures, 122 in NVEL and 13 in ORGANON, with the same 16 ENTRY
+  candidates.
 
 - [ ] **DOR02 — Decide the volume/voleqdef_bc group.** FIAVOLEQDEF_BC, R5_PNWEQN_BC, R6_PNWEQN_BC and R8_BEQN_BC (585 lines). Check each public name against external consumers, including the volume library and the Canadian volume tables. Acceptance: each routine is kept with a named consumer, or removed in its own batch with bit-identical results for all 24 defaults.
 
