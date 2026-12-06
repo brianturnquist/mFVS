@@ -46,6 +46,7 @@ sys.dont_write_bytecode = True
 MRG03_REFERENCE = "69c50936f48dbe64faeda3656771cd30dff0aaa6"
 # Family -> (module source, pre-merge revision).
 FAMILIES = {
+    "CROWN": ("vbase/crown_family_mod.f90", MRG03_REFERENCE),
     "INITRE": ("vbase/initre_family_mod.f90", MRG03_REFERENCE),
     "FMVINIT": ("vbase/fmvinit_family_mod.f90", MRG03_REFERENCE),
     "ESIN": ("vbase/esin_family_mod.f90", MRG03_REFERENCE),
@@ -82,6 +83,7 @@ FAMILIES = {
 CUBRDS_ARRAYS = ["CFVEQS", "CFVEQL", "ICTRAN", "CTRAN", "BFVEQS", "BFVEQL", "IBTRAN", "BTRAN"]
 # ESINIT and its former ENTRY point share one family module but two SP15 fields.
 DISPATCH_FIELDS = {
+    "CROWN": ("CROWN", "CRCONS"),
     "INITRE": ("INITRE",),
     "FMVINIT": ("FMVINIT",),
     "ESIN": ("ESIN", "ESKEY", "ESNOAU"),
@@ -5836,12 +5838,785 @@ def initre_static(tables, revision: str, work: Path) -> list[str]:
     return errors
 
 
+# CROWN's originals are flat routines. The family shares one skeleton and
+# helper procedures, so its static check projects the module for one variant:
+# it resolves the variant tests, inlines the helpers and compares the result
+# with the original, including the FORMAT text of each write and the statement
+# that each GO TO reaches.
+CROWN_BANKS = {"OC": "CA", "OP": "PN"}
+CROWN_TABLES = r"BCR[1-4]|WEIBA|WEIB[BC][01]|C0|C1|IMAP|MCREQN|WEIBUL|PARM|MAPHAB|CRHAB"
+# CRNMULT settings. AK's CRCOEF_MOD owns the original names.
+CROWN_SETTINGS = {"CRMULT": "CRNMLT", "CRDLOW": "DLOW", "CRDHI": "DHI", "ICRFLG": "ICFLG"}
+CROWN_PLOT_DENSITY = ("CA", "NC", "OC", "OP", "PN", "WC")
+
+
+class FlatCode:
+    """Executable statements as [labels, text] rows, with FORMATs folded into the writes."""
+
+    def __init__(self, rows, variant: str, procedures=None):
+        self.variant, self.procedures, self.inlined = variant, procedures or {}, 0
+        self.rows = self.prepare(rows, "")
+
+    @staticmethod
+    def outside(text: str, edit) -> str:
+        return "".join(p if p[:1] in "'\"" else edit(p)
+                       for p in re.split(r"('(?:[^']|'')*'|\"(?:[^\"]|\"\")*\")", text))
+
+    @staticmethod
+    def close(text: str, start: int) -> int:
+        """Index of the parenthesis that closes the one at START."""
+        depth, quote = 0, ""
+        for index in range(start, len(text)):
+            char = text[index]
+            if quote:
+                quote = "" if char == quote else quote
+            elif char in "'\"":
+                quote = char
+            elif char in "()":
+                depth += 1 if char == "(" else -1
+                if depth == 0:
+                    return index
+        raise ValueError(text)
+
+    def condition(self, text: str) -> str:
+        """Resolve variant tests and logical constants; one canonical set of parentheses."""
+        while text.startswith("(") and self.close(text, 0) == len(text) - 1:
+            text = text[1:-1]
+        for operator, absorbing, neutral in ((".or.", ".true.", ".false."), (".and.", ".false.", ".true.")):
+            parts, depth, start = [], 0, 0
+            for index, char in enumerate(text):
+                depth += (char == "(") - (char == ")")
+                if depth == 0 and text.startswith(operator, index):
+                    parts.append(text[start:index])
+                    start = index + len(operator)
+            if parts:
+                parts = [self.condition(p) for p in (*parts, text[start:])]
+                if absorbing in parts:
+                    return absorbing
+                parts = [p for p in parts if p != neutral]
+                if len(parts) < 2:
+                    return parts[0] if parts else neutral
+                return operator.join(f"({p})" if ".or." in p or ".and." in p else p for p in parts)
+        if text.startswith(".not."):
+            value = self.condition(text[5:])
+            return {".true.": ".false.", ".false.": ".true."}.get(value, f".not.{value}")
+        if match := re.fullmatch(r"CFG_VARIANTCD\.(eq|ne)\.'(\w\w)'", text):
+            return ".true." if (match[2].upper() == self.variant) == (match[1] == "eq") else ".false."
+        return text
+
+    def prepare(self, rows, prefix: str) -> list:
+        """Label the rows uniquely and fold the FORMATs."""
+        formats = {label: code[6:] for label, code in rows if code.lower().startswith("format(")}
+        result = []
+        for label, code in rows:
+            if code.lower().startswith("format("):
+                continue
+            code = re.sub(r"write\(JOSTND,(\d+)\)",
+                          lambda m: f"write(JOSTND,{formats[m[1]].replace('1H,', chr(39) + ' ' + chr(39) + ',')})", code)
+            code = re.sub(r"^((?:if\(.*\))?goto)(\d+)$", rf"\g<1>{prefix}\2", code)
+            if match := re.match(r"goto\(([\d,]+)\)", code):
+                code = f"goto({','.join(prefix + t for t in match[1].split(','))})" + code[match.end():]
+            result.append([{prefix + label} if label else set(), code])
+        return result
+
+    def drop(self, keep) -> None:
+        """Remove rows; their labels move to the next row that stays."""
+        result, pending = [], set()
+        for labels, code in self.rows:
+            labels = labels | pending
+            pending = set() if keep(code) else labels
+            if keep(code):
+                result.append([labels, code])
+        self.rows = result + ([[pending, "end"]] if pending else [])
+
+    def edit(self, function) -> None:
+        self.rows = [[labels, self.outside(code, function)] for labels, code in self.rows]
+
+    def branches(self, start: int) -> tuple[list, int]:
+        """[(row of the header, first row, end row)] of the construct at START, and its closing row."""
+        depth, heads = 0, [start]
+        for index in range(start + 1, len(self.rows)):
+            code = self.rows[index][1]
+            if re.match(r"if\(.*\)then$|selectcase\(", code):
+                depth += 1
+            elif code in ("endif", "endselect"):
+                if depth == 0:
+                    heads.append(index)
+                    return [(a, a + 1, b) for a, b in zip(heads, heads[1:])], index
+                depth -= 1
+            elif depth == 0 and (code in ("else", "casedefault") or re.match(r"elseif\(|case\(", code)):
+                heads.append(index)
+        raise ValueError(self.rows[start])
+
+    def resolve(self) -> None:
+        """Replace each construct selected by the variant or by a constant with the branch that runs."""
+        index = 0
+        while index < len(self.rows):
+            labels, code = self.rows[index]
+            if match := re.match(r"(else)?if\(", code):
+                end = self.close(code, match.end() - 1)
+                value, rest = self.condition(code[match.end():end]), code[end + 1:]
+                if rest == "then" and not match[1] and value in (".true.", ".false."):
+                    parts, close = self.branches(index)
+                    assert len(parts) <= 2 and (len(parts) == 1 or self.rows[parts[1][0]][1] == "else"), code
+                    chosen = parts[0] if value == ".true." else parts[1] if len(parts) == 2 else (0, 0, 0)
+                    body = self.rows[chosen[1]:chosen[2]]
+                    self.rows[index:close + 1] = [[labels, "continue"], *body]
+                    continue
+                if rest != "then" and value in (".true.", ".false."):
+                    self.rows[index] = [labels, rest if value == ".true." else "continue"]
+                    continue
+                self.rows[index][1] = f"{match[0]}{value}){rest}"
+            elif code == "selectcase(CFG_VARIANTCD)":
+                parts, close = self.branches(index)
+                named = [p for p in parts[1:] if f"'{self.variant}'" in self.rows[p[0]][1]]
+                default = [p for p in parts[1:] if self.rows[p[0]][1] == "casedefault"]
+                chosen = (named or default or [(0, 0, 0)])[0]
+                self.rows[index:close + 1] = [[labels, "continue"], *self.rows[chosen[1]:chosen[2]]]
+                continue
+            index += 1
+
+    def inline(self) -> None:
+        index = 0
+        while index < len(self.rows):
+            labels, code = self.rows[index]
+            match = re.fullmatch(r"call(\w+?)(?:\((.*)\))?", code)
+            if not match or match[1] not in self.procedures:
+                index += 1
+                continue
+            dummies, body = self.procedures[match[1]]
+            actuals = split_fields(match[2]) if match[2] else []
+            assert len(dummies) == len(actuals), code
+            names = {d: a.strip() for d, a in zip(dummies, actuals) if d != a.strip()}
+            self.inlined += 1
+            rows = self.prepare(body, f"{self.inlined}:")
+            for row in rows:
+                if names:
+                    pattern = re.compile(r"\b(" + "|".join(names) + r")\b")
+                    row[1] = self.outside(row[1], lambda t: pattern.sub(lambda m: names[m[1]], t))
+            # Labels on the last row of a helper belong to the row after the call.
+            self.rows[index:index + 1] = [[labels, "continue"], *rows]
+            self.resolve()
+
+    def fold_formats(self) -> None:
+        """Replace format variables with the text last assigned for this variant."""
+        values = {name: "".join(p[1:-1] for p in text.split("//"))
+                  for _, code in self.rows if (m := re.fullmatch(r"(FMT\d+)=(.*)", code)) for name, text in [m.groups()]}
+        self.drop(lambda code: not re.match(r"FMT\d+=", code))
+        for row in self.rows:
+            row[1] = re.sub(r"write\(JOSTND,(FMT\d+)\)", lambda m: f"write(JOSTND,{squeeze(values[m[1]])})", row[1])
+
+    def simplify(self) -> list[str]:
+        """Canonical statements, with each GO TO naming the row it reaches."""
+        self.drop(lambda code: code != "continue")
+        # A case that leaves the construct to skip the code after it is the
+        # case of an original construct whose default is that code.
+        for index in range(len(self.rows) - 1, 0, -1):
+            before, code = self.rows[index - 1][1], self.rows[index][1]
+            if code == "endselect" and (m := re.fullmatch(r"goto(.*)", before)):
+                target = next(i for i, (labels, _) in enumerate(self.rows) if m[1] in labels)
+                self.rows.insert(target, [self.rows[target][0] - {m[1]}, "endselect"])
+                self.rows[target + 1][0] = {m[1]}
+                self.rows[index - 1:index + 1] = [[set(), "casedefault"]]
+        changed = True
+        while changed:
+            changed = False
+            used = {m[1] for _, code in self.rows if (m := re.search(r"goto([\d:]+)$", code))}
+            used |= {t for _, code in self.rows if (m := re.match(r"goto\(([\d:,]+)\)", code)) for t in m[1].split(",")}
+            for index, (labels, code) in enumerate(self.rows):
+                labels &= used
+                following = self.rows[index + 1] if index + 1 < len(self.rows) else [set(), "end"]
+                if m := re.fullmatch(r"goto([\d:]+)", code):
+                    if m[1] in following[0]:
+                        following[0] |= labels
+                        del self.rows[index]
+                        changed = True
+                        break
+                    if not following[0] & used and not re.match(r"end|else|case", following[1]):
+                        last = self.branches(index + 1)[1] if following[1].endswith("then") else index + 1
+                        assert not any(row[0] & used for row in self.rows[index + 1:last + 1]), following
+                        del self.rows[index + 1:last + 1]
+                        changed = True
+                        break
+                if code == "if(DEBUG)then" and following[1] == "endif":
+                    following_rows = self.rows[index + 2:]
+                    following_rows[0][0] |= labels | following[0]
+                    self.rows = self.rows[:index] + following_rows
+                    changed = True
+                    break
+                # IF (C) THEN; S; END IF is IF (C) S.
+                if code.startswith("if(") and code.endswith("then") and index + 2 < len(self.rows) \
+                        and self.rows[index + 2][1] == "endif" and not following[0] \
+                        and not re.match(r"if\(|do\w+=|end|else", following[1]):
+                    self.rows[index:index + 3] = [[labels, code[:-4] + following[1]]]
+                    changed = True
+                    break
+        where = {label: i for i, (labels, _) in enumerate(self.rows) for label in labels}
+
+        def target(label: str) -> str:
+            index = where.get(label, len(self.rows))
+            while index < len(self.rows) and (m := re.fullmatch(r"goto([\d:]+)", self.rows[index][1])):
+                index = where[m[1]]
+            return f"goto@{index}"
+
+        result = [re.sub(r"goto([\d:]+)$", lambda m: target(m[1]), code) for _, code in self.rows]
+        return [re.sub(r"^goto\(([\d:,]+)\)", lambda m: ",".join(target(t) for t in m[1].split(",")), code)
+                for code in result if code != "end"]
+
+
+def crown_procedures(path: str) -> dict:
+    """Procedure -> (dummies, executable rows), and the module's DATA text by target."""
+    from module_inventory import labelled_statements
+
+    procedures, data, stack = {}, {}, []
+    for _, label, code in labelled_statements(path):
+        text = squeeze(code)
+        if match := re.match(r"subroutine(\w+?)(?:\((.*)\))?$", text):
+            stack.append(match[1])
+            procedures[match[1]] = (match[2].split(",") if match[2] else [], [])
+        elif match := re.match(r"entry(\w+)$", text):
+            stack[-1] = match[1]
+            procedures[match[1]] = ([], [])
+        elif text.startswith("endsubroutine"):
+            stack.pop()
+        elif match := re.fullmatch(r"data(.*?)/(.*)/", text):
+            target = re.sub(r"\(1:MAXSP_TABLE\)", "", match[1])
+            data[target] = match[2]
+        elif stack and not re.match(r"use\w+,|implicitnone|include'|contains$|(real|integer|logical|character)\b.*?::",
+                                    text):
+            procedures[stack[-1]][1].append((label, text))
+    return {"procedures": procedures, "data": data}
+
+
+def crown_common(text: str) -> str:
+    """Spellings of one operation that the originals mix."""
+    text = text.replace("FLOAT(", "real(").replace("IFIX(", "INT(").replace("(ITRE(I))", "(IITRE)")
+    # Each of these integers meets a real operand, which converts it anyway.
+    text = re.sub(r"\breal\((ICR\(I\)|ICRI|NORMHT\(I\)|ITRUNC\(I\))\)", r"\1", text)
+    return text.replace("CRNMLT(ISPC).eq.1.0", "CRNMLT(ISPC).eq.1")
+
+
+def crown_original(table: str, variant: str, source: dict) -> list[str]:
+    code = FlatCode(source["procedures"][f"CROWN_{table}"][1], variant)
+    if variant in CROWN_PLOT_DENSITY:
+        # The redwood SELECT CASE is the IF that follows it in the original.
+        cases = {"CA": ("case(23,50)", "ISPC.eq.23.or.ISPC.eq.50"), "NC": ("case(12)", "ISPC.eq.12"),
+                 "PN": ("case(17)", "ISPC.eq.17")}[table]
+        start = [c for _, c in code.rows].index("selectcase(ISPC)")
+        assert code.rows[start + 1][1] == cases[0]
+        parts, close = code.branches(start)
+        code.rows[parts[2][0]][1], code.rows[close][1] = "else", "endif"
+        code.rows[start:start + 2] = [[set(), f"if({cases[1]})then"]]
+    code.resolve()
+    if table == "PN":
+        # WC's equations were rows 18-33 of the bank: the data check splits it.
+        mapped = "IMAPWC(ISPC)+IBANK" if variant == "WC" else "IMAP(ISPC)"
+        assert f"JSPC={mapped}" in [c for _, c in code.rows]
+        code.drop(lambda c: not c.startswith(("IBANK=merge(17,0,", "JSPC=")))
+    if table == "CA":
+        code.drop(lambda c: c != "JSPC=IMAP(ISPC)")
+    code.edit(lambda t: t.replace("(JSPC)", "(IMAP(ISPC))"))
+    if table == "NC":
+        code.edit(lambda t: t.replace("doISPC=1,12", "doISPC=1,CFG_MAXSP"))
+        code.rows = [[l, re.sub(r"ICYC,CRNMLT$", "ICYC,CRNMLT(1:CFG_MAXSP)", c)] for l, c in code.rows]
+    if table == "KT":
+        # B7-B14 and PARM(ISPC,:) are the species row PARM of the family.
+        code.drop(lambda c: not re.fullmatch(r"B(\d+)=PARM\(ISPC,\1\)|DCRCON=0\.0", c))
+        code.edit(lambda t: re.sub(r"\bB(7|8|9|1[0-4])\b", r"PARM(\1)", t.replace("PARM(ISPC,", "PARM(")))
+    if table == "EM":
+        # CRVAR trees leave for label 53 before the test that reaches label 58.
+        code.drop(lambda c: c != "if(CRVAR)goto59")
+        code.edit(lambda t: t.replace("elseif(LPIJU)then", "else") if t == "elseif(LPIJU)then" else t)
+        rows = [c for _, c in code.rows]
+        assert rows.count("LPIJU=.true.") == 2
+        for index, text in enumerate(rows):
+            if text == "else" and rows[index + 1] == "LPIJU=.true.":
+                code.rows[index][1] = "elseif(ISPC.eq.6)then"
+    code.edit(crown_common)
+    return crown_finish(code)
+
+
+def crown_finish(code: FlatCode) -> list[str]:
+    """Stop at the RETURN that ends the routine."""
+    depth = 0
+    for index, (labels, text) in enumerate(code.rows):
+        depth += bool(re.match(r"if\(.*\)then$|selectcase\(|do\w+=", text)) - (text in ("endif", "endselect", "enddo"))
+        if text == "return" and depth == 0:
+            code.rows = code.rows[:index] + [[labels, "end"]]
+            break
+    return code.simplify()
+
+
+def crown_projection(variant: str, module: dict) -> list[str]:
+    helpers = {n: p for n, p in module["procedures"].items() if n not in ("CROWN_FAMILY", "CRCONS_FAMILY")}
+    code = FlatCode(module["procedures"]["CROWN_FAMILY"][1], variant, helpers)
+    code.resolve()
+    code.inline()
+    code.fold_formats()
+    bank = CROWN_BANKS.get(variant, variant)
+
+    def table(match):
+        assert match[2] == bank, (variant, match[0])
+        return match[1]
+
+    code.edit(lambda t: re.sub(rf"\b({CROWN_TABLES})_([A-Z][A-Z])\b", table, t))
+    code.edit(lambda t: re.sub("|".join(CROWN_SETTINGS), lambda m: CROWN_SETTINGS[m[0]], t))
+    if variant in CROWN_PLOT_DENSITY:
+        test, = {c[8:] for _, c in code.rows if c.startswith("REDWOOD=")}
+        code.drop(lambda c: not c.startswith("REDWOOD="))
+        code.edit(lambda t: t.replace("if(REDWOOD)", f"if({test})"))
+        # An ORGANON tree enters the change block at its label 41.
+        entry = next(i for i, (_, c) in enumerate(code.rows) if c.startswith("if(ORGANON_TREE)goto"))
+        inner = code.rows[entry][1].removeprefix("if(ORGANON_TREE)goto")
+        code.rows = [[l, f"goto{inner}" if re.fullmatch(r"goto\d+:41", c) else c] for l, c in code.rows]
+        code.drop(lambda c: not c.startswith(("if(ORGANON_TREE)", "ORGANON_TREE=")))
+    # Assignments that these variants never read.
+    unused = {"SN": ("IITRE=ITRE(I)", "H=HT(I)"),
+              "KT": ("IITRE=ITRE(I)", "X1=0.", "X2=0.", "XCRCON=0.", "DCRCON=0.", "PARM=PARM(ISPC,:)")}
+    code.drop(lambda c: c not in unused.get(variant, ()))
+    if variant == "KT":
+        flags = dict(re.fullmatch(r"(\w+)=(\.\w+\.)", c).groups() for _, c in code.rows
+                     if re.fullmatch(r"(EMVAR|NIVAR|CRVAR|UTTVAR|LPIJU)=\.\w+\.", c))
+        assert len(flags) == 5
+        code.drop(lambda c: not re.match(r"(EMVAR|NIVAR|CRVAR|UTTVAR|LPIJU)=", c))
+        code.edit(lambda t: re.sub("|".join(flags), lambda m: flags[m[0]], t))
+        code.resolve()
+        # KT has no CRNEW or ISORT to clear.
+        start = next(i for i, (_, c) in enumerate(code.rows) if c == "if(LSTART)then")
+        assert [c for _, c in code.rows[start + 1:start + 6]] == \
+            ["doJJ=1,CFG_MAXTRE", "CRNEW(JJ)=0.0", "ISORT(JJ)=0", "enddo", "endif"]
+        del code.rows[start:start + 6]
+    if variant == "EM":
+        code.drop(lambda c: c != "PARM=PARM")
+    if variant in ("CS", "LS", "NE", "ON"):
+        code.drop(lambda c: c != "ISORT(JJ)=0")
+    code.edit(crown_common)
+    return crown_finish(code)
+
+
+def crown_static(tables, revision: str, work: Path) -> list[str]:
+    errors = []
+    module = crown_procedures(FAMILIES["CROWN"][0])
+    data = dict(module["data"])
+    for table, path, variants in tables:
+        copy = work / "old" / path
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_text(git_show(revision, path))
+        source = crown_procedures(str(copy))
+        for variant in variants:
+            old, new = crown_original(table, variant, source), crown_projection(variant, module)
+            if old != new:
+                first = next((i for i, pair in enumerate(zip(old, new)) if pair[0] != pair[1]), min(len(old), len(new)))
+                errors.append(f"CROWN_{variant}: statements differ at {first}: {old[first:first + 3]} "
+                              f"-> {new[first:first + 3]}")
+        # CRCONS: the CRNMULT defaults are initial values of the module arrays.
+        constants = [FlatCode(p["procedures"][n][1], variants[0]) for p, n in
+                     ((source, f"CRCONS_{table}"), (module, "CRCONS_FAMILY"))]
+        for code in constants:
+            code.resolve()
+            code.edit(lambda t: re.sub(rf"\b({CROWN_TABLES})_{table}\b", r"\1", t))
+            code.drop(lambda c: c != "return")
+        if constants[0].simplify() != constants[1].simplify():
+            errors.append(f"CRCONS_{table}: statements differ")
+        for target, values in source["data"].items():
+            if target in ("CRNMLT", "ICFLG", "DLOW", "DHI"):
+                default = {"CRNMLT": "1.0", "ICFLG": "0", "DLOW": "0.0", "DHI": "99.0"}[target]
+                if not re.fullmatch(rf"(MAXSP|12)\*{re.escape(default)}", values):
+                    errors.append(f"CROWN_{table}: {target} default is {values}")
+                continue
+            if target in ("MYACTS", "CRSD"):
+                if (target, values) not in (("MYACTS", "81"), ("CRSD", "6.35")):
+                    errors.append(f"CROWN_{table}: {target} is {values}")
+                continue
+            name = target
+            bank = table
+            if match := re.fullmatch(r"\((\w+)\(I\),I=(\d+),(\d+)\)", target):
+                assert match.groups()[1:] in (("1", "17"), ("18", "33"))
+                name, bank = match[1], "PN" if match[2] == "1" else "WC"
+            elif target == "IMAPWC":
+                name, bank = "IMAP", "WC"
+            elif match := re.fullmatch(r"\(\((\w+)\(I,J\),I=1,\d+\),J=(\d+),(\d+)\)", target):
+                name, section = match[1], f"(:,{match[2]}:{match[3]})"
+                if data.pop(f"{name}_{bank}{section}", None) != values:
+                    errors.append(f"CROWN_{table}: {target} differs from the original (check 1)")
+                continue
+            else:
+                name = re.sub(r"\((1:MAXSP_TABLE,:|:,1:MAXSP_TABLE)\)$", "", name)
+            if data.pop(f"{name}_{bank}", None) != values:
+                errors.append(f"CROWN_{table}: {target} differs from the original (check 1)")
+    if data.keys() != {"MYACTS"} or data["MYACTS"] != "81":
+        errors.append(f"CROWN: DATA without an original: {sorted(data)}")
+    text = (ROOT / FAMILIES["CROWN"][0]).read_text()
+    if "CRMULT(MAXSP) = 1.0, CRDLOW(MAXSP) = 0.0, CRDHI(MAXSP) = 99.0" not in text \
+            or "ICRFLG(MAXSP) = 0" not in text:
+        errors.append("CROWN: the CRNMULT defaults changed")
+    if any(t in ("EM", "KT") for t, _, _ in tables) and "real, parameter :: CRSD = 6.35" not in text:
+        errors.append("CROWN: the EM and KT crown ratio deviation changed")
+    return errors
+
+
+CROWN_FIXTURES = """\
+module CROWN_FIXTURE_MOD
+  ! Fixture: record each call that CROWN makes, with the bits of its arguments.
+  implicit none
+  integer, parameter :: MXTRACE = 100000
+  integer :: TRACE(MXTRACE), NTRACE = 0, SEED = 1, NACTS = 0
+  real :: ACTS(5,3) = 0.0
+  logical :: DEBUG_ON = .false.
+contains
+  subroutine RECORD(WORDS)
+    integer, intent(in) :: WORDS(:)
+    if (NTRACE + size(WORDS) > MXTRACE) error stop 'trace'
+    TRACE(NTRACE+1:NTRACE+size(WORDS)) = WORDS
+    NTRACE = NTRACE + size(WORDS)
+  end subroutine RECORD
+
+  function DRAW() result(X)
+    ! Uniform values that depend on the number of recorded words.
+    real :: X
+    X = real(mod(7919*(mod(NTRACE,5000)+3)+SEED,9973))/9973.0
+  end function DRAW
+end module CROWN_FIXTURE_MOD
+
+module DBCHK_MOD
+  use CROWN_FIXTURE_MOD
+contains
+  subroutine DBCHK(LDEBG,SUBIN,NC,ICYC)
+    logical :: LDEBG
+    character(len=*) :: SUBIN
+    integer :: NC,ICYC
+    if (SUBIN /= 'CROWN' .or. NC /= 5) error stop 'debug name'
+    LDEBG = DEBUG_ON
+  end subroutine DBCHK
+end module DBCHK_MOD
+
+module OPFIND_MOD
+  use CROWN_FIXTURE_MOD
+contains
+  subroutine OPFIND(N,MYACTS,NTODO)
+    integer :: N,MYACTS(N),NTODO
+    call RECORD([1,N,MYACTS])
+    NTODO = NACTS
+  end subroutine OPFIND
+  subroutine OPGET(I,MAXP,IDATE,IACTK,NP,PRM)
+    integer :: I,MAXP,IDATE,IACTK,NP
+    real :: PRM(MAXP)
+    call RECORD([2,I,MAXP])
+    IDATE = 2000 + I
+    IACTK = 81
+    NP = 5
+    PRM = ACTS(:,I)
+  end subroutine OPGET
+  subroutine OPDONE(I,IDT)
+    integer :: I,IDT
+    call RECORD([3,I,IDT])
+  end subroutine OPDONE
+end module OPFIND_MOD
+
+module RANN_MOD
+  use CROWN_FIXTURE_MOD
+contains
+  subroutine RANN(SEL)
+    real, intent(out) :: SEL
+    SEL = DRAW()
+    call RECORD([4])
+  end subroutine RANN
+end module RANN_MOD
+
+module BRATIO_MOD
+  use CROWN_FIXTURE_MOD
+contains
+  function BRATIO(IS,D,H)
+    integer :: IS
+    real :: D,H,BRATIO
+    call RECORD([5,IS,transfer([D,H],[0])])
+    BRATIO = 0.95 - 0.01*IS
+  end function BRATIO
+end module BRATIO_MOD
+
+module DUBSCR_MOD
+  use CROWN_FIXTURE_MOD
+  interface DUBSCR
+    module procedure DUB2, DUB5, DUB6, DUB8
+  end interface DUBSCR
+contains
+  subroutine DUB2(D,CR)
+    real :: D,CR
+    call RECORD([6,transfer([D],[0])])
+    CR = 1.2*DRAW()
+  end subroutine DUB2
+  subroutine DUB5(ISPC,D,H,BA,CR)
+    integer :: ISPC
+    real :: D,H,BA,CR
+    call RECORD([7,ISPC,transfer([D,H,BA],[0])])
+    CR = 1.2*DRAW()
+  end subroutine DUB5
+  subroutine DUB6(ISPC,D,H,CR,TPCT,TPCCF)
+    integer :: ISPC
+    real :: D,H,CR,TPCT,TPCCF
+    call RECORD([8,ISPC,transfer([D,H,TPCT,TPCCF],[0])])
+    CR = 1.2*DRAW()
+  end subroutine DUB6
+  subroutine DUB8(ISPC,D,H,PRD,QMDPLT,CR,TPCT,TPCCF)
+    integer :: ISPC
+    real :: D,H,PRD,QMDPLT,CR,TPCT,TPCCF
+    call RECORD([9,ISPC,transfer([D,H,PRD,QMDPLT,TPCT,TPCCF],[0])])
+    CR = 1.2*DRAW()
+  end subroutine DUB8
+end module DUBSCR_MOD
+
+module SDICAL_MOD
+  use CROWN_FIXTURE_MOD
+contains
+  subroutine SDICAL(IWHO,XMAX)
+    integer :: IWHO
+    real :: XMAX
+    call RECORD([10,IWHO])
+    XMAX = 400.0
+  end subroutine SDICAL
+  subroutine SDICLS(ISPC,DLO,DHI,IWHO,SDICS,SDICZ,A,B,JPNUM)
+    integer :: ISPC,IWHO,JPNUM
+    real :: DLO,DHI,SDICS,SDICZ,A,B
+    call RECORD([11,ISPC,IWHO,JPNUM,transfer([DLO,DHI],[0])])
+    SDICS = 0.0
+    SDICZ = 600.0*DRAW()
+    A = 0.0
+    B = 0.0
+  end subroutine SDICLS
+end module SDICAL_MOD
+"""
+
+
+def crown_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    sources, imports, calls = [CROWN_FIXTURES], [], []
+    for table, path, variants in tables:
+        for variant in variants:
+            # The originals keep their own CRNMULT state, so a routine that
+            # served several variants is compiled once for each.
+            sources.append(git_show(revision, path).replace(f"CROWN_{table}_MOD", f"OLD_{variant}_MOD"))
+            imports.append(f"  use OLD_{variant}_MOD, only: CROWN_OLD_{variant} => CROWN_{table}, "
+                           f"CRCONS_OLD_{variant} => CRCONS_{table}")
+            calls.append(f"  call COMPARE('{variant}', MAXSP_{variant}, CROWN_OLD_{variant}, CRCONS_OLD_{variant})")
+    driver = """\
+program CHECK_CROWN
+  use CROWN_FIXTURE_MOD
+  use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
+  use DISPATCH_MOD, only: UNBOUND_CALLS
+  use NATIVE_EXTENTS_MOD
+  use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT, OLDPCT, PCT
+  use PLOT_MOD, only: BA, FINT, ITYPE, OLDBA, ORMSQD, PI, RELDEN, RELDM1, SDIAC, SDIDEF, TPROB
+  use CONTRL_MOD, only: DGSD, ICYC, IREC2, ISCT, ISPGRP, ITRN, JOSTND, LSTART
+  use PDEN_MOD, only: PCCF, PTPA
+  use VARCOM_MOD, only: PTBAA, XMAXPT
+  use OUTCOM_MOD, only: ONTREM
+  use CALCOM_MOD, only: ICRHAB
+  use COEFFS_MOD, only: CRCON
+  use ORGANON_MOD, only: CR2, IORG, LORGANON
+  use CROWN_FAMILY_MOD, only: CROWN_FAMILY, CRCONS_FAMILY, CRMULT, CRDLOW, CRDHI, ICRFLG
+@IMPORTS@
+  implicit none
+  integer, parameter :: CASES = 360, POINTS = 5
+  integer :: CALLS = 0, FAILED = 0, STATE
+  integer :: LIVE(0:1) = 0, DEAD = 0
+
+  CFG_MAXTRE = 1500
+  CFG_MAXTP1 = CFG_MAXTRE + 1
+@CALLS@
+  CFG_VARIANTCD = 'AK'
+  ITRN = 1
+  TPROB = 1.0
+  IREC2 = CFG_MAXTP1
+  NACTS = 0
+  DEBUG_ON = .false.
+  call CROWN_FAMILY()
+  if (UNBOUND_CALLS /= 1) FAILED = FAILED + 1
+  print '(a,i0,a,i0,a,i0,a,i0,a,i0)', 'CROWN calls ', CALLS, ' live inventory ', LIVE(1), &
+       ' live growth ', LIVE(0), ' dead ', DEAD, ' failures ', FAILED
+  if (FAILED /= 0) error stop 1
+
+contains
+
+  function U() result(X)
+    real :: X
+    STATE = mod(STATE*1103 + 12289, 65536)
+    X = real(STATE)/65536.0
+  end function U
+
+  integer function PICK(N)
+    integer, intent(in) :: N
+    PICK = 1 + int(U()*N)
+  end function PICK
+
+  subroutine SETUP(VARIANT, CASE)
+    ! The stand depends only on the variant and case, so both routines get it.
+    character(len=2), intent(in) :: VARIANT
+    integer, intent(in) :: CASE
+    real, parameter :: SIZES(9) = [-1.0, 0.1, 0.6, 1.0, 2.5, 3.2, 7.0, 24.0, 60.0]
+    real, parameter :: MULTS(5) = [-1.0, 0.0, 0.5, 1.0, 1.3]
+    integer :: I, J, K, N, NDEAD, SWAP
+    logical :: REDWOOD
+    STATE = mod(977*CASE + 31*ichar(VARIANT(1:1)) + 7*ichar(VARIANT(2:2)), 65536)
+    SEED = CASE
+    NTRACE = 0
+    ICYC = mod(CASE, 4)
+    LSTART = mod(CASE, 3) == 0
+    DEBUG_ON = mod(CASE, 5) < 2
+    ! Every habitat type follows every other stand state.
+    ITYPE = 1 + mod(CASE, 30)
+    ICRHAB = -9
+    CRCON = -9.0
+    ! The diameter limits equal some trees' diameters.
+    NACTS = max(0, PICK(8) - 5)
+    do I = 1, 3
+       ACTS(:,I) = [real(PICK(CFG_MAXSP + 4) - 4), MULTS(PICK(5)), merge(3.2, 0.0, U() < 0.3), &
+            merge(24.0, 0.0, U() < 0.3), merge(1.0, 0.0, U() < 0.4)]
+       if (ACTS(1,I) < -1.0) ACTS(1,I) = 0.0
+       if (ACTS(1,I) == 0.0) ACTS(2,I) = 1.0
+    end do
+    ! The same group and species can be changed again by a later activity.
+    ISPGRP = 0
+    ISPGRP(1,1:4) = [3, PICK(CFG_MAXSP), PICK(CFG_MAXSP), CFG_MAXSP]
+    PI = real(POINTS)
+    BA = 1.0 + 299.0*U()
+    OLDBA = 1.0 + 299.0*U()
+    if (VARIANT == 'EM' .and. mod(CASE, 7) == 0) OLDBA = 0.0
+    RELDEN = 10.0 + 500.0*U()
+    RELDM1 = 50.0 + 300.0*U()
+    if (VARIANT == 'EM' .and. mod(CASE, 11) == 0) RELDEN = 5.0
+    SDIAC = 900.0*U()
+    ORMSQD = 1.0 + 20.0*U()
+    FINT = real(5*PICK(2))
+    DGSD = merge(0.0, 2.0, U() < 0.3)
+    ONTREM = 0.0
+    if (U() < 0.5) ONTREM(7) = 10.0
+    LORGANON = U() < 0.6
+    do I = 1, POINTS
+       PCCF(I) = 300.0*U()
+       PTBAA(I) = 300.0*U()
+       PTPA(I) = merge(0.0, 10.0 + 2000.0*U(), U() < 0.15)
+       XMAXPT(I) = merge(0.0, 200.0 + 600.0*U(), U() < 0.15)
+    end do
+    ISCT = 0
+    ITRN = 0
+    do I = 1, CFG_MAXSP
+       SDIDEF(I) = merge(0.0, 200.0 + 600.0*U(), U() < 0.1)
+       N = PICK(6) - 2
+       if (VARIANT == 'UT' .and. I == 18) N = max(N, 1)
+       if (N <= 0) cycle
+       ISCT(I,:) = [ITRN + 1, ITRN + N]
+       ISP(ITRN+1:ITRN+N) = I
+       ITRN = ITRN + N
+    end do
+    TPROB = merge(0.0, 100.0, mod(CASE, 37) == 5)
+    NDEAD = merge(0, 25, U() < 0.3)
+    if (mod(CASE, 29) == 3) then
+       ITRN = 0
+       ISCT = 0
+       NDEAD = merge(0, 25, mod(CASE, 2) == 0)
+    end if
+    IREC2 = CFG_MAXTP1 - NDEAD
+    do J = 1, ITRN + NDEAD
+       I = J
+       if (J > ITRN) then
+          I = IREC2 + J - ITRN - 1
+          ISP(I) = PICK(CFG_MAXSP)
+          ! Bug 109: UT reports an unset HF if no live tree set it.
+          if (VARIANT == 'UT' .and. DEBUG_ON .and. ITRN == 0) ISP(I) = 1
+       end if
+       DBH(I) = SIZES(PICK(9))
+       REDWOOD = (VARIANT == 'NC' .and. ISP(I) == 12) .or. &
+            (any(VARIANT == ['CA','OC']) .and. any(ISP(I) == [23,50])) .or. &
+            (any(VARIANT == ['OP','PN','WC']) .and. ISP(I) == 17)
+       if (REDWOOD) DBH(I) = abs(DBH(I))
+       HT(I) = 2.0 + 150.0*U()**2
+       HTG(I) = merge(40.0, 8.0, U() < 0.1)*U()
+       DG(I) = merge(60.0, 2.0, U() < 0.1)*U()
+       ITRE(I) = PICK(POINTS)
+       PCT(I) = merge(0.0, 100.0*U(), U() < 0.1)
+       OLDPCT(I) = merge(0.0, 100.0*U(), U() < 0.1)
+       NORMHT(I) = int(HT(I)*130.0)
+       ITRUNC(I) = merge(int(HT(I)*(10.0 + 90.0*U())), 0, U() < 0.4)
+       IORG(I) = PICK(2) - 1
+       CR2(I) = U()
+       ICR(I) = merge(PICK(99), 0, U() < 0.3)
+       if (.not.LSTART .and. J <= ITRN) ICR(I) = merge(PICK(6), PICK(99), U() < 0.2)
+       if (J <= ITRN .and. U() < 0.15) ICR(I) = -PICK(90)
+       if (.not.LSTART .and. U() < 0.1) ICR(I) = 0
+       ! Bug 110: ON's debug report of a top-killed inventory tree stops the run.
+       if (VARIANT == 'ON' .and. LSTART .and. DEBUG_ON .and. J <= ITRN) ITRUNC(I) = 0
+       IND(J) = J
+       IND1(J) = J
+    end do
+    if (VARIANT == 'UT' .and. ITRN > 0) ICR(ISCT(18,1)) = merge(0, 50, LSTART)
+    do J = ITRN, 2, -1
+       K = PICK(J)
+       SWAP = IND(J)
+       IND(J) = IND(K)
+       IND(K) = SWAP
+    end do
+  end subroutine SETUP
+
+  subroutine RUN(VARIANT, CASE, CROWNS, CONSTANTS, BITS, REPORT)
+    character(len=2), intent(in) :: VARIANT
+    integer, intent(in) :: CASE
+    external :: CROWNS, CONSTANTS
+    integer, allocatable, intent(out) :: BITS(:)
+    character(len=:), allocatable, intent(out) :: REPORT
+    call SETUP(VARIANT, CASE)
+    open(newunit=JOSTND, file='report.txt', status='replace', form='formatted')
+    call CONSTANTS()
+    call CROWNS()
+    close(JOSTND)
+    REPORT = READ_BACK('report.txt')
+    BITS = [TRACE(:NTRACE), ICR(:CFG_MAXTRE), transfer(OLDPCT(:CFG_MAXTRE), [0]), ICRHAB, transfer(CRCON, [0]), &
+         transfer(DBH(:CFG_MAXTRE), [0]), transfer(HT(:CFG_MAXTRE), [0]), ITRUNC(:CFG_MAXTRE), IND(:CFG_MAXTRE)]
+  end subroutine RUN
+
+  subroutine COMPARE(VARIANT, NATIVE_SPECIES, OLD_CROWN, OLD_CRCONS)
+    character(len=2), intent(in) :: VARIANT
+    integer, intent(in) :: NATIVE_SPECIES
+    external :: OLD_CROWN, OLD_CRCONS
+    integer, allocatable :: OLD_BITS(:), NEW_BITS(:)
+    character(len=:), allocatable :: OLD_REPORT, NEW_REPORT
+    integer :: CASE
+    logical :: SAME
+    CFG_VARIANTCD = VARIANT
+    CFG_MAXSP = NATIVE_SPECIES
+    ! Each variant starts with the settings a new process has. After that
+    ! both routines carry their CRNMULT settings from case to case.
+    CRMULT = 1.0
+    CRDLOW = 0.0
+    CRDHI = 99.0
+    ICRFLG = 0
+    do CASE = 1, CASES
+       call RUN(VARIANT, CASE, OLD_CROWN, OLD_CRCONS, OLD_BITS, OLD_REPORT)
+       call RUN(VARIANT, CASE, CROWN_FAMILY, CRCONS_FAMILY, NEW_BITS, NEW_REPORT)
+       CALLS = CALLS + 1
+       LIVE(merge(1, 0, LSTART)) = LIVE(merge(1, 0, LSTART)) + ITRN
+       DEAD = DEAD + CFG_MAXTP1 - IREC2
+       SAME = size(OLD_BITS) == size(NEW_BITS) .and. len(OLD_REPORT) == len(NEW_REPORT)
+       if (SAME) SAME = all(OLD_BITS == NEW_BITS) .and. OLD_REPORT == NEW_REPORT
+       if (.not.SAME) then
+          FAILED = FAILED + 1
+          if (FAILED < 20) print *, VARIANT, CASE, LSTART, DEBUG_ON, ' results or diagnostics differ'
+       end if
+    end do
+  end subroutine COMPARE
+
+@READ_BACK@
+end program CHECK_CROWN
+"""
+    for name, text in (("IMPORTS", "\n".join(imports)), ("CALLS", "\n".join(calls)), ("READ_BACK", read_back_source())):
+        driver = driver.replace(f"@{name}@", text)
+    return sources, driver
+
+
 FIXTURES = """\
 module VARCFG_MOD
   ! Fixture: the probe sets the selected variant directly.
   implicit none
   character(len=2) :: CFG_VARIANTCD = '  '
-  integer :: CFG_MAXSP = 0, CFG_MAXPLT = 0, CFG_MAXTP1 = 0, CFG_NSPSPE = 0
+  integer :: CFG_MAXSP = 0, CFG_MAXPLT = 0, CFG_MAXTP1 = 0, CFG_MAXTRE = 0, CFG_NSPSPE = 0
   logical :: CFG_LMETRICVAR = .false.
 end module VARCFG_MOD
 
@@ -6154,6 +6929,7 @@ end program CHECK_{family}
 
 
 STATIC_CHECKS = {
+    "CROWN": crown_static,
     "INITRE": initre_static,
     "FMVINIT": fmvinit_static,
     "ESIN": esin_static,
@@ -6188,6 +6964,7 @@ STATIC_CHECKS = {
     "FMCROW": fmcrow_static,
 }
 PROBES = {
+    "CROWN": crown_probe,
     "FMVINIT": fmvinit_probe,
     "ESIN": esin_probe,
     "MISPRT": misprt_probe,
@@ -6246,6 +7023,19 @@ PROBE_INCLUDES = {
 }
 FIRE_PROPERTIES = ("base/native_extents_mod.f90", "fire/base/fmprop_mod.f90")
 PROBE_DEPENDENCIES = {
+    "CROWN": (
+        "base/native_extents_mod.f90",
+        "base/arrays_mod.f90",
+        "base/bachlo_mod.f90",
+        "base/calcom_mod.f90",
+        "base/coeffs_mod.f90",
+        "base/contrl_mod.f90",
+        "base/outcom_mod.f90",
+        "base/pden_mod.f90",
+        "base/plot_mod.f90",
+        "base/varcom_mod.f90",
+        "vorganon/organon_mod.f90",
+    ),
     "FMVINIT": (
         "base/native_extents_mod.f90",
         "base/contrl_mod.f90",
@@ -6390,9 +7180,10 @@ def run_probe(family: str, tables, revision: str, work: Path) -> list[str]:
         (probe / f"original_{index}.f90").write_text(text)
         order.append(f"original_{index}.f90")
     family_text = (ROOT / FAMILIES[family][0]).read_text()
-    if family in ("ECOCLS", "PVREF1"):
-        # The probe reads the private tables: export them in the probe's copy
-        # only. The line count is unchanged, so gcov lines match the source.
+    if family in ("CROWN", "ECOCLS", "PVREF1"):
+        # The probe reads the private tables, or resets CROWN's CRNMULT
+        # settings: export them in the probe's copy only. The line count is
+        # unchanged, so gcov lines match the source.
         family_text = family_text.replace("\n  private\n", "\n  public\n", 1)
     if family == "ESOUT":
         family_text = esout_test_io(family_text)

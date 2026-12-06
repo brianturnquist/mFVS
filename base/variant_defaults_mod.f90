@@ -76,25 +76,12 @@ module VARIANT_DEFAULTS_MOD
   use CLPUT_BASE_MOD, only: CLACTV_BASE, CLGET_BASE, CLPUT_BASE, CLSETACTV_BASE
   use CROWN_AK_MOD, only: CRCONS_AK, CROWN_AK
   use CROWN_BC_MOD, only: CRCONS_BC, CROWN_BC
-  use CROWN_BM_MOD, only: CRCONS_BM, CROWN_BM
-  use CROWN_CA_MOD, only: CRCONS_CA, CROWN_CA
   use CROWN_CI_MOD, only: CRCONS_CI, CROWN_CI
   use CROWN_CR_MOD, only: CRCONS_CR, CROWN_CR
-  use CROWN_CS_MOD, only: CRCONS_CS, CROWN_CS
-  use CROWN_EC_MOD, only: CRCONS_EC, CROWN_EC
-  use CROWN_EM_MOD, only: CRCONS_EM, CROWN_EM
+  use CROWN_FAMILY_MOD, only: CRCONS_FAMILY, CROWN_FAMILY
   use CROWN_IE_MOD, only: CRCONS_IE, CROWN_IE
-  use CROWN_KT_MOD, only: CRCONS_KT, CROWN_KT
-  use CROWN_LS_MOD, only: CRCONS_LS, CROWN_LS
   use CROWN_MOD, only: CRCONS_BIND, CRCONS_IFACE, CROWN_BIND, CROWN_IFACE
-  use CROWN_NC_MOD, only: CRCONS_NC, CROWN_NC
-  use CROWN_NE_MOD, only: CRCONS_NE, CROWN_NE
-  use CROWN_ON_MOD, only: CRCONS_ON, CROWN_ON
-  use CROWN_PN_MOD, only: CRCONS_PN, CROWN_PN
-  use CROWN_SN_MOD, only: CRCONS_SN, CROWN_SN
-  use CROWN_SO_MOD, only: CRCONS_SO, CROWN_SO
   use CROWN_TT_MOD, only: CRCONS_TT, CROWN_TT
-  use CROWN_UT_MOD, only: CRCONS_UT, CROWN_UT
   use CROWN_WS_MOD, only: CRCONS_WS, CROWN_WS
   use CUTSTK_CR_MOD, only: AUTSTK_CR, CLSSTK_CR, CUTSTK_CR
   use CUTSTK_CS_MOD, only: AUTSTK_CS, CLSSTK_CS, CUTSTK_CS
@@ -1353,8 +1340,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_BM, &
-           &CROWN=CROWN_BM, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -1528,8 +1515,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_CA, &
-           &CROWN=CROWN_CA, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -2064,8 +2051,8 @@ contains
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
            &CLSSTK=CLSSTK_CS, &
-           &CRCONS=CRCONS_CS, &
-           &CROWN=CROWN_CS, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_CS, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
@@ -2236,8 +2223,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_EC, &
-           &CROWN=CROWN_EC, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -2414,8 +2401,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_EM, &
-           &CROWN=CROWN_EM, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -2781,8 +2768,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_KT, &
-           &CROWN=CROWN_KT, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -2963,8 +2950,8 @@ contains
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
            &CLSSTK=CLSSTK_LS, &
-           &CRCONS=CRCONS_LS, &
-           &CROWN=CROWN_LS, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_LS, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
@@ -3135,8 +3122,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_NC, &
-           &CROWN=CROWN_NC, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -3313,8 +3300,8 @@ contains
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
            &CLSSTK=CLSSTK_NE, &
-           &CRCONS=CRCONS_NE, &
-           &CROWN=CROWN_NE, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_NE, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
@@ -3485,8 +3472,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_CA, &
-           &CROWN=CROWN_CA, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -3664,8 +3651,8 @@ contains
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
            &CLSSTK=CLSSTK_ON, &
-           &CRCONS=CRCONS_ON, &
-           &CROWN=CROWN_ON, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_ON, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
@@ -3835,8 +3822,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_PN, &
-           &CROWN=CROWN_PN, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -4012,8 +3999,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_PN, &
-           &CROWN=CROWN_PN, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -4189,8 +4176,8 @@ contains
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_SN, &
-           &CROWN=CROWN_SN, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
@@ -4362,8 +4349,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_SO, &
-           &CROWN=CROWN_SO, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -4715,8 +4702,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_UT, &
-           &CROWN=CROWN_UT, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
@@ -4888,8 +4875,8 @@ contains
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
            &CLSSTK=CLSSTK_IE, &
-           &CRCONS=CRCONS_PN, &
-           &CROWN=CROWN_PN, &
+           &CRCONS=CRCONS_FAMILY, &
+           &CROWN=CROWN_FAMILY, &
            &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &

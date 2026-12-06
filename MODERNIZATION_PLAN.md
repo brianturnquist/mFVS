@@ -4693,11 +4693,11 @@ component-owned coefficients.
 
   *Remaining batches, 6 December 2026.* Of the 43 original families,
   29 have completed merges and 11 have recorded family-wide
-  dispositions. INITRE's direct coverage is complete (MRG03a–c). CROWN and
-  FMCBA still use their native bindings. Split their migrations by
-  equation form or input path. Re-run the similarity inventory at the
-  start of each migration batch and verify each subset against the
-  preceding batch before moving on. Keep the MRG01 literal, direct
+  dispositions. INITRE's direct coverage is complete (MRG03a–c). CROWN's
+  eligible implementations are merged (MRG03d–g). FMCBA still uses its
+  native bindings. Split its migration by equation form or input path.
+  Re-run the similarity inventory at the start of each migration batch
+  and verify each subset against the preceding batch before moving on. Keep the MRG01 literal, direct
   parity and program checks and record the statement and file counts
   for each migration. Use rule 4 for a reproduced legacy defect.
 
@@ -4782,24 +4782,85 @@ component-owned coefficients.
   original NC case. Re-establish a passing native baseline for each
   subset before changing its binding.
 
-  - [ ] **MRG03d — CROWN basal-area equations.** Merge CS, LS, NE and
+  *CROWN, 6 December 2026.* MRG03d–g replaced 14 files (6,510 lines,
+  3,529 statements) with `vbase/crown_family_mod.f90` (2,456 lines, 1,180
+  statements). One routine holds the setup, the CRNMULT keyword, the
+  dead-tree pass and the debug report, and calls one live-tree routine for
+  each equation form. The coefficient DATA keep their native text.
+
+  - The static check projects the module for each of the 17 defaults and
+    inlines its helpers. Statements, FORMAT text and the statement each
+    GO TO reaches all match the original.
+  - The direct check makes 360 paired calls for each default and carries the
+    CRNMULT settings from call to call. Crown ratios, OLDPCT, CRCON, the
+    arguments passed to each collaborator and the debug report matched at
+    `-O2`, at `-O0` with bounds checks and under gcov, which ran all 666
+    executable lines. The collaborators are fixtures. Program parity uses
+    the live ones.
+  - The prototype's NC timeout came from its fixture. Its SDICLS set the
+    caller's DO index to zero.
+  - The 14 private copies of the CRNMULT settings became one, because a
+    process can select only one variant. The arrays have new names because
+    AK's CRCOEF_MOD owns the old ones and the state-image check rejects
+    duplicates.
+  - Ten planted faults were caught: a coefficient, a bank, a habitat
+    index, a diameter limit, the ORGANON guard, a branch target, a debug
+    blank, the CRNMULT reset, the order of two clamps and a respelled
+    literal. The last two cannot change a result, and only the static
+    check sees them.
+  - Two inherited defects in the debug report are kept (bugs 109 and 110).
+    Neither affects a run without DEBUG. The direct check leaves out the
+    two cases.
+
+  After each batch, Make and CMake matched SP17 and `d856d0c5` for all 24
+  defaults, Make matched the preceding batch, and all 14,585 state
+  checkpoints matched with the same guard and mask. SP15 bindings and
+  first-call images, API and memory-table clients, all 835 donor
+  configurations, the module inventory and generated tables also passed.
+  After MRG03g the checks of all merged families passed, and touching the
+  module recompiled only that module. All checks ran on macOS arm64.
+
+  - [x] **MRG03d — CROWN basal-area equations.** Merge CS, LS, NE and
     ON. Check the native logistic coefficient rows, empty stands and
     inventory and growth calls.
 
-  - [ ] **MRG03e — CROWN stand-density equations.** Merge BM, EC, SO,
+    *Done 6 December 2026.* Four files and 709 statements became 260
+    statements. CS keeps its positive rate coefficients and the sign change
+    in its exponent. The probe covers every native species, empty and
+    dead-only stands, and inventory and growth calls.
+
+  - [x] **MRG03e — CROWN stand-density equations.** Merge BM, EC, SO,
     UT and SN. Keep random draws, small-tree fallback behavior and
     SN's species-specific equation selection. Compare the debug
     formats and the arguments passed to the crown routines.
 
-  - [ ] **MRG03f — CROWN plot-density equations.** Merge CA/OC, NC and
+    *Done 6 December 2026.* Five files and 1,266 statements joined the
+    module, which grew from 260 to 618 statements. SN keeps its five mean
+    crown ratio equations and has no small-tree fallback. UT keeps its
+    woodland crown lengths.
+
+  - [x] **MRG03f — CROWN plot-density equations.** Merge CA/OC, NC and
     OP/PN/WC. Exercise each variant's species map, multi-point input,
     plot density and QMD calculations and the ORGANON path where
     supported. Use the original NC baseline to qualify the fixture.
 
-  - [ ] **MRG03g — CROWN habitat equations.** Merge EM and KT. Preserve
+    *Done 6 December 2026.* Three files and 932 statements joined the
+    module, which grew from 618 to 872 statements. PN's combined
+    coefficient bank is now separate PN and WC banks. The probe uses five
+    points, some without live trees or a maximum SDI, and turns ORGANON on
+    and off in OC and OP. The original NC routine passed.
+
+  - [x] **MRG03g — CROWN habitat equations.** Merge EM and KT. Preserve
     the CRCONS habitat-to-coefficient initialization and exercise
     its native habitat and species indices, including successive
     stands with different habitat codes.
+
+    *Done 6 December 2026.* Two files and 622 statements joined the
+    module, which grew from 872 to 1,180 statements. One logistic equation
+    serves KT's species and EM's subalpine larch. The probe loads CRCONS for
+    all 30 habitat types in turn, 12 times, with a new stand each time. EM's
+    branch from the small-tree code for CR species was unreachable and is
+    not carried over.
 
   FMCBA has 16 eligible implementations for 20 defaults. Keep CA/OC,
   SN and SO for MRG04. For each FMCBA batch, test the opening and

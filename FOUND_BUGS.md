@@ -3360,3 +3360,40 @@ were not run. The original F77 at `c2105365` has the same echo.
 
 **Status.** Unfixed. The shared reader keeps the handler. A repair would
 reject a negative member with the existing species warning.
+
+## 109. UT's crown debug report prints an unset height for dead trees
+
+**Variant.** UT, with DEBUG for CROWN.
+
+**Location.** `vbase/crown_family_mod.f90`, dead-tree pass, species 17–19
+and 22. The line labelled `I,H,BA,CL,ICRI=` writes HF, the height after
+growth of a live tree, instead of H. HF is unset if no live woodland tree
+was processed in that call.
+
+**Confirmation.** With one live Douglas-fir and two dead trees 55 and 45
+feet tall, the UT program built before the single-program change, the
+program before MRG02 and the current program all printed a height of 0.0
+for both dead trees. The original F77 at `c2105365` has the same WRITE. The
+crown ratios use H and are not affected.
+
+**Status.** Unfixed. MRG03e keeps the statement. HF is now a module
+variable, so the value printed is that of the last live woodland tree,
+or zero. A repair would write H.
+
+## 110. ON stops when debugging the crown of a top-killed inventory tree
+
+**Variant.** ON, with DEBUG for CROWN.
+
+**Location.** `vbase/crown_family_mod.f90`, format 9030. ON's format has
+`2I5,3F10.3` where the other variants have `3I5,2F10.3`, so the integer
+NORMHT meets an F field.
+
+**Confirmation.** A two-tree ON stand with one top-killed tree and no
+recorded crown ratios stopped with "Expected REAL for item 3 in formatted
+transfer, got INTEGER". This happened in the ON program built before the
+single-program change, the program before MRG02 and the current program.
+The same deck completed without DEBUG. The original F77 at `c2105365` has
+the same FORMAT.
+
+**Status.** Unfixed. MRG03d keeps the format. A repair would use
+`3I5,2F10.3`.

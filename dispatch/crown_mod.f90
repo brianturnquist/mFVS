@@ -4,13 +4,12 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for CROWN, CRCONS (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant table binds at selection. Implementations: CROWN_AK (AK); CROWN_BC (BC); CROWN_BM (BM); CROWN_CA
-! (CA, OC); CROWN_CI (CI); CROWN_CR (CR); CROWN_CS (CS); CROWN_EC (EC);
-! CROWN_EM (EM); CROWN_IE (IE); CROWN_KT (KT); CROWN_LS (LS); CROWN_NC (NC);
-! CROWN_NE (NE); CROWN_ON (ON); CROWN_PN (OP, PN, WC); CROWN_SN (SN); CROWN_SO
-! (SO); CROWN_TT (TT); CROWN_UT (UT); CROWN_WS (WS). dispatch/crown_ext.f90
-! keeps the legacy external symbols (CROWN, CRCONS) for callers outside the
-! model.
+! goes to the implementation that the variant table binds at selection.
+! Implementations: CROWN_FAMILY (vbase/crown_family_mod.f90) for BM, CA, CS,
+! EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT and WC; CROWN_AK (AK);
+! CROWN_BC (BC); CROWN_CI (CI); CROWN_CR (CR); CROWN_IE (IE); CROWN_TT (TT);
+! CROWN_WS (WS). dispatch/crown_ext.f90 keeps the legacy external symbols
+! (CROWN, CRCONS) for callers outside the model.
 module CROWN_MOD
   implicit none
   private
