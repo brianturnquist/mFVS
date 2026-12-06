@@ -3298,3 +3298,65 @@ finding is at the C bridge in the isolated fixture.
 
 **Status.** Unfixed. MRG03 retains the native DBSSTANDIN readers under
 rule 4.
+
+## 106. SETPTHIN with a point group reads the wrong name length and stops BC and ON
+
+**Variants.** All. The run stops only in BC and ON.
+
+**Location.** `vbase/initre_family_mod.f90`, SETPTHIN (option 128). For a
+point group, PTGDECD returns a negative group number. The handler reads
+the name length from IPTGRP(ITHNPN,52) without changing the sign, so the
+first group uses row −1. The BC and ON echo then uses a FORMAT with no
+comma between I3 and the text that follows. gfortran compiles it and
+rejects it when the record is written. The U.S. FORMAT has the comma.
+
+**Confirmation.** A deck with PTGROUP PTG and SETPTHIN for that group ran
+in the current program and in the BC and ON programs built before the
+merge. BC and ON stopped with "Missing comma between descriptors". IE
+continued and printed `POINT=  -1` without the group name. With bounds
+checks, the original and shared readers both stop at the IPTGRP index in
+all 24 defaults. With NOECHO, BC and ON complete. The original F77 at
+`c2105365` has the same index and FORMAT.
+
+**Status.** Unfixed. The shared reader keeps both statements. A repair
+would use IPTGRP(-ITHNPN,52) and add the comma.
+
+## 107. AK stops on a dated VOLUME keyword for a species group
+
+**Variant.** AK.
+
+**Location.** `vbase/initre_family_mod.f90`, VOLUME (option 43). For a
+species group with a date, the AK branch writes ARRAY(3) to ARRAY(10)
+with FORMAT 4544, which has five numeric fields after the species code.
+The sixth value starts the FORMAT again and reaches the integer date field.
+The AK branch for one species writes ARRAY(3) to ARRAY(7).
+
+**Confirmation.** VOLUME with cycle 1 and a species group stopped the
+current AK program and the AK program built before the merge with
+"Expected INTEGER or UNSIGNED for item 11 in formatted transfer, got
+REAL". The same deck completed in IE and CS, and in AK with NOECHO. The
+original F77 at `c2105365` has the same WRITE and FORMAT.
+
+**Status.** Unfixed. The shared reader keeps the statement. A repair
+would write ARRAY(3) to ARRAY(7).
+
+## 108. A species group can contain another group's negative number
+
+**Variants.** All.
+
+**Location.** `vbase/initre_family_mod.f90`, SPGROUP (option 125). When a
+member of the list is the name of an earlier group, SPDECD returns that
+group's negative number. The handler rejects only −999 and zero, so it
+stores the negative number as a species. The echo then reads NSP at that
+index. Keywords that loop over the group, such as SDIMAX and SITECODE,
+would use it as an array index for writing.
+
+**Confirmation.** After group GRP was defined, a group with the members
+`GRP 4` was accepted by the current IE program and by the IE and AK
+programs built before the merge. IE listed its members as `-1 =  ;   4 =GF`.
+With bounds checks, the original and shared readers both stop at NSP(-1,1)
+in all 24 defaults. The later writes were found by reading the code and
+were not run. The original F77 at `c2105365` has the same echo.
+
+**Status.** Unfixed. The shared reader keeps the handler. A repair would
+reject a negative member with the existing species warning.

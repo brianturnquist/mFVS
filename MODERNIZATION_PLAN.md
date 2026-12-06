@@ -4688,12 +4688,12 @@ component-owned coefficients.
   exercised 572 of 3,593 executable lines. Make and CMake matched SP17
   and `69c50936` for all 24 defaults. Make also matched FMVINIT. All
   14,585 state checkpoints, SP15 checks, API and memory-table clients,
-  component checks, inventory and generated tables passed. The shared
-  reader is in the tree, with direct coverage still open in MRG03a–c.
+  component checks, inventory and generated tables passed. MRG03a–c
+  below completed the direct coverage.
 
   *Remaining batches, 6 December 2026.* Of the 43 original families,
   29 have completed merges and 11 have recorded family-wide
-  dispositions. INITRE needs additional direct coverage. CROWN and
+  dispositions. INITRE's direct coverage is complete (MRG03a–c). CROWN and
   FMCBA still use their native bindings. Split their migrations by
   equation form or input path. Re-run the similarity inventory at the
   start of each migration batch and verify each subset against the
@@ -4701,24 +4701,77 @@ component-owned coefficients.
   parity and program checks and record the statement and file counts
   for each migration. Use rule 4 for a reproduced legacy defect.
 
-  - [ ] **MRG03a — INITRE input and control-flow coverage.** Extend
+  - [x] **MRG03a — INITRE input and control-flow coverage.** Extend
     `tests/parity/check_initre_family.py` for keyword packet boundaries,
     additional files, supplemental records, `PARMS`, event blocks,
     recoverable keyword errors and the start, process and stop
     transitions. Compare return codes, diagnostic bytes and the state
     left by each path using the original reader on the same library.
 
-  - [ ] **MRG03b — INITRE inventory and management coverage.** Exercise
+    *Done 6 December 2026.* The `input` packet has 2,616 cases over the
+    24 defaults. It gives 41 keywords valid, misplaced and truncated
+    `PARMS`, ends the file inside 28 keywords that read further records,
+    and covers event blocks, additional files, `CLOSE` to another unit,
+    successive stands, `STOP` and end of file. One deck fills the
+    activity storage before each scheduled keyword.
+
+  - [x] **MRG03b — INITRE inventory and management coverage.** Exercise
     the stand and tree input, plot design, site and species data,
     thinning and harvest handlers. Include BC and ON metric inputs
     and the corresponding U.S. cases. Check stand state, scheduled
     activity payloads and reports after each targeted packet.
 
-  - [ ] **MRG03c — INITRE extension and report coverage.** Exercise the
+    *Done 6 December 2026.* The `management` packet has 1,440 cases.
+    Species fields take all species, one species, a group and an unknown
+    code. Tree decks cover screening, site trees, plot-count conflicts,
+    nonstocked plots and full tree storage. BC and ON read the same
+    numbers as metric input.
+
+  - [x] **MRG03c — INITRE extension and report coverage.** Exercise the
     fire, establishment, other extension, database, volume and report
     handlers, including disabled keyword paths and the U.S.-only FIAVBC
     handler. Reconcile gcov with MRG03a–b against the original paths.
     Record which paths are unreachable and the evidence for each.
+
+    *Done 6 December 2026.* The `extensions` packet has 1,684 cases. All
+    5,740 cases in the three packets matched at `-O2`, at `-O0` with
+    bounds checks and under gcov. The comparison covers the exit status,
+    return codes, output files and 2,542 library storage symbols after
+    each reader call. Every reachable line ran in the shared reader and
+    in the three originals:
+
+    | Reader | Lines run | Unreachable |
+    |---|---:|---:|
+    | Shared | 3,132 | 261 |
+    | U.S. | 2,371 | 7 |
+    | BC | 2,324 | 177 |
+    | ON | 2,324 | 244 |
+
+    Of the 261 unreachable lines in the shared reader, 241 are branches
+    for a variant that does not use that schema, such as AK and SN under
+    the metric readers. The other 20 are:
+    - options 118 and 120 (14 lines), because FNDKEY stops at the first
+      blank table entry, 114;
+    - the read-error branch (2), because KEYRDR never returns code 1;
+    - option 30 (2), because KEYRDR upper-cases the name and the table
+      has `xSALVAGE`;
+    - the second record count in PROCESS (1), because a PROCESS record
+      always follows its NOECHO;
+    - a BC VOLUME branch that repeats the preceding test (1).
+
+    In the BC and ON originals, the two statements for a stand without a
+    site species are also unreachable. BC's GRINIT and ON's SITSET set
+    species 3.
+
+    Line coverage does not show the clock-based seed of `RANNSEED 0`,
+    which no deck uses because it changes between runs. Planted errors
+    in a return code, an activity payload, a metric conversion, species
+    group values, a limit test and the `CLOSE` unit were each caught.
+    Removing a deck failed the coverage check.
+
+    The decks found three inherited defects, which the shared reader
+    keeps (bugs 106–108). MRG03a–c changed no model source, so the
+    program suites were not repeated. The checks ran on macOS arm64.
 
   CROWN has 14 eligible implementations for 17 defaults after the
   TT deferral. Keep AK, BC, CI, CR, IE and WS for MRG04. For each

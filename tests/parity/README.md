@@ -295,16 +295,28 @@ GNU Fortran and its matching `gcov`. Add a family to `FAMILIES` with its
 reference revision and add the SP15 fields it replaces to
 `DISPATCH_FIELDS` when they apply.
 
-INITRE's direct probe uses the real FVS keyword parser and its state
-owners. It checks both readers against the same GNU Make library:
+INITRE's direct probe links the original and shared keyword readers to the
+same GNU Make library and gives both the decks in `initre_decks.py`:
 
 ```sh
 python3 -B tests/parity/check_initre_family.py /path/to/build/bin
+python3 -B tests/parity/check_initre_family.py /path/to/build/bin --packet input --setting O2 --variants ie bc
 ```
 
-The probe reports coverage for its 120 cases. The static check projects
-the entire shared parser onto each original, including all keyword
-handlers and report formats.
+The decks form three packets: `input` (MRG03a), `management` (MRG03b) and
+`extensions` (MRG03c). Most also run with NOECHO. The exit status, output
+files, return codes and library storage after each reader call must match.
+The storage check hashes each module variable and saved local that the
+symbol table lists. It leaves out symbols that change between runs of the
+original reader, such as procedure pointers. Decks for bugs 106 to 108
+expect both readers to stop with the same error.
+
+A full gcov run also requires every executable line of the four readers to
+run, or to be unreachable for a reason that the script prints. It works out
+the branches for other variants from the source and lists the remaining
+reasons in `UNREACHABLE`. The full check takes about three minutes. The
+static check projects the entire shared parser onto each original,
+including all keyword handlers and report formats.
 
 ## State images (MOD25)
 
