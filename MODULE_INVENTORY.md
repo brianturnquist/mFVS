@@ -615,7 +615,7 @@ and retired PLTCHR. All users reach the fields through `PLOT_MOD`.
 | Stream and owner | Initialization, reset and restart |
 |---|---|
 | Base, `RANN_MOD` (formerly RANCOM) | The 24 BLKDAT routines still set `S0` and `SS`. RANSED retains the last supplied starting seed in `SS`. RANNGET and RANNPUT access `S0`. PUTSTD and GETSTD transfer `S0` through `RSEED(2)` at the same point in the stream. |
-| Establishment, `ESRANN_MOD` (formerly ESRNCM) | ESBLKD_ESTB and ESBLKD_STRP set `ESS0` and `ESSS`. The stand initializers reset from `ESSS` through ESRNSD. An explicit reseed changes `ESS0` and leaves the default `ESSS` available for the next reset. `ESSEED(2)` is the restart view of `ESS0`. |
+| Establishment, `ESRANN_MOD` (formerly ESRNCM) | ESBLKD_FAMILY sets `ESS0` and `ESSS`. The stand initializers reset from `ESSS` through ESRNSD. An explicit reseed changes `ESS0` and leaves the default `ESSS` available for the next reset. `ESSEED(2)` is the restart view of `ESS0`. |
 | BC NISI, `DMRANN_MOD` (formerly DMRNCM) | DMINITBC supplies `DMS0` and `DMSS`. The DMSED keyword reseeds this stream through DMRNSD. No restart routine saves this stream or the rest of the NISI state; the mistletoe pair carries only the older `JRAN` field. [Bug 93](FOUND_BUGS.md#93-a-bc-restart-loses-the-nisi-dwarf-mistletoe-model-state) |
 | Root disease, `RDRANN_MOD` (formerly RRANN) | RDINIT supplies the stand defaults and RDRANI applies the selected seed. RDPPPT and RDPPGT keep `SS` in real scalar slot 5 and transfer `SEED0(2)` and `SEED1(2)` in their legacy order. |
 | Visualization, `SVS_STATE_MOD` (migrated in MOD19) | SVRANN and its ENTRY points continue to use `SVS0`, `SVS1` and `SVSS`, with the existing word views in the stand restart files. |
@@ -650,7 +650,7 @@ python3 -B tests/parity/check_state_images.py --owners
 
 | Owner | Former blocks | Load-time DATA | Variant selection | Stand initialization | Restart readers | Other writers |
 |---|---|---|---|---|---|---:|
-| `ARRAYS_MOD` | ARRAYS |  |  | INITRE_VBASE, INITRE_xx (2) |  | 168 |
+| `ARRAYS_MOD` | ARRAYS |  |  | INITRE_VBASE, INITRE_xx (2) |  | 166 |
 | `BCPLOT_MOD` | BCPLT1, BCPLT2, CRCOEFFS, DGCOEFFS, V23DUB, V2PLOT |  | BLKDAT_xx (1) | GRINIT_xx (1) | VARCHGET | 8 |
 | `BECSET_MOD` | BECREF |  |  |  |  | 1 |
 | `CALCOM_MOD` | CALCOM |  |  | GRINIT_VBASE, GRINIT_xx (20) | GETSTD | 26 |
@@ -658,7 +658,7 @@ python3 -B tests/parity/check_state_images.py --owners
 | `CICOM_MOD` | CICOM |  | BLKDAT_xx (1) | GRINIT_xx (1) |  | 2 |
 | `CLIMATE_MOD` | CLIMATE, CLIMCHR |  |  | CLINIT_BASE | CLGET_BASE | 7 |
 | `COEFFS_MOD` | COEFFS |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 73 |
-| `CONTRL_MOD` | CONCHR, CONTRL |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 114 |
+| `CONTRL_MOD` | CONCHR, CONTRL |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20), INITRE_VBASE, INITRE_xx (2) | GETSTD | 112 |
 | `CRCOEF_MOD` | CRCOM | 8 |  |  |  | 1 |
 | `CUTQFA_MOD` | QFACOM |  |  |  |  | 1 |
 | `CVCOM_MOD` | CVCOM |  |  | CVINIT_COVR | CVGET_xx (1) | 10 |
@@ -671,19 +671,19 @@ python3 -B tests/parity/check_state_images.py --owners
 | `ECNCOM_MOD` | ECON1 |  |  | ECINIT_ECON | ECNGET_xx (1) | 10 |
 | `ECON_MOD` | ECON |  | BLKDAT_xx (24) | GRINIT_VBASE, GRINIT_xx (20) | GETSTD | 1 |
 | `EMCOM_MOD` | EMCOM |  |  |  |  | 2 |
-| `ESCOM2_MOD` | ESCOM2 |  | ESBLKD_ESTB |  |  | 13 |
-| `ESCOMN_MOD` | ESCOMN |  | BLKDAT_xx (24) |  | GETSTD | 10 |
-| `ESHAP2_MOD` | ESHAP2 |  |  | ESINIT_ESTB, ESINIT_xx (1) | GETSTD | 5 |
-| `ESHAP_MOD` | ESHAP |  | ESBLKD_ESTB, ESBLKD_STRP | ESINIT_ESTB, ESINIT_STRP, ESINIT_xx (1) | GETSTD | 18 |
+| `ESCOM2_MOD` | ESCOM2 |  | ESBLKD_FAMILY |  |  | 13 |
+| `ESCOMN_MOD` | ESCOMN |  | BLKDAT_xx (24) |  | GETSTD | 8 |
+| `ESHAP2_MOD` | ESHAP2 |  |  | INIT_ESTABLISHMENT | GETSTD | 5 |
+| `ESHAP_MOD` | ESHAP |  | ESBLKD_FAMILY | INIT_ESTABLISHMENT | GETSTD | 19 |
 | `ESHOOT_MOD` | ESHOOT |  |  |  |  | 2 |
-| `ESRANN_MOD` | ESRNCM |  | ESBLKD_ESTB, ESBLKD_STRP |  |  | 1 |
+| `ESRANN_MOD` | ESRNCM |  | ESBLKD_FAMILY |  |  | 1 |
 | `ESTCOR_MOD` | ESTCOR |  |  |  |  | 21 |
 | `ESTREE_MOD` | ESTREE |  |  |  |  | 18 |
-| `ESWSBW_MOD` | ESWSBW |  |  | ESINIT_ESTB, ESINIT_STRP, ESINIT_xx (1) |  | 2 |
+| `ESWSBW_MOD` | ESWSBW |  |  | INIT_ESTABLISHMENT |  | 2 |
 | `FFERT_BASE_MOD` | FFCOM |  |  |  |  | 1 |
 | `FMCOM_MOD` | FMCOM |  |  | FMINIT, FMVINIT_BASE, FMVINIT_xx (19) | FMPPGET | 93 |
 | `FMFCOM_MOD` | CFIMCOM, CRBCOM, FMFCOM |  |  | FMINIT, FMVINIT_BASE, FMVINIT_xx (19) | FMPPGET | 69 |
-| `FMPROP_MOD` | FMBLK2 |  | FMBIOGRP_xx (3), FMCBLK_BASE, FMCBLK_xx (20) |  |  | 0 |
+| `FMPROP_MOD` | FMBLK2 |  | FMBIOGRP_FAMILY, FMCBLK_FAMILY |  |  | 0 |
 | `FMSVCM_MOD` | FMSVCM |  |  |  | FMPPGET | 4 |
 | `FVSSTD_STATE_MOD` | FVSSTDCM |  | BLKDAT_xx (24) |  | GETSTD | 2 |
 | `FVSVOL_VVOLUME_MOD` | FVSVOLCOM |  |  |  |  | 1 |

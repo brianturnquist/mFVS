@@ -73,9 +73,11 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     manifests = git(ROOT, "ls-tree", "--name-only", f"{SP14}:bin")
     variants = sorted(code.upper() for code in re.findall(r"(?m)^FVS([a-z]{2})_sourceList\.txt$", manifests))
     assert len(variants) == 24 and sorted(rows) == variants
-    from check_merged_families import FAMILIES, provenance
-    merged = {(f"{family}_{table}", variant): f"{family}_FAMILY"
+    from check_merged_families import DISPATCH_FIELDS, FAMILIES, merged_symbol, provenance
+    merged = {(f"{routine}_{table}", variant): merged_symbol(routine, table)
               for family, (source, _) in FAMILIES.items()
+              for field in DISPATCH_FIELDS.get(family, ())
+              for routine in (field.split("_ARGS", 1)[0],)
               for table, _, served in provenance(family, source) for variant in served}
     for code, row in rows.items():
         lower = code.lower()

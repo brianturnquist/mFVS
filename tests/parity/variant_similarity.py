@@ -13,7 +13,8 @@ Implementations and families
   than all 24 defaults reach it (fire/sn/fmcblk_mod.f90). Its family is the
   file stem without that tag and without `_mod`; families whose files bind
   the same dispatched name are joined (FORMCL_BASE and FORMCL_FVS_BM).
-  Dispatchers, stubs and legacy `_CHECKED` wrappers are not candidates: a
+  Dispatchers, stubs, native initializer wrappers and legacy `_CHECKED`
+  wrappers are not candidates: a
   stub is the absence of an extension, and a wrapper only forwards to the
   module beside it. A `<name>_family_mod.f90` is an already merged family
   (MRG02 onwards); it is listed, not measured.
@@ -26,6 +27,8 @@ Variants served
   followed, since it names every implementation. Calls inside shared code that
   are guarded by a variant test are followed for every default, so a variant
   set may be larger than the one that runs, never smaller.
+  A family module with a default binding reports the variants that bind
+  it. Donor procedures imported by other defaults are optional.
 
 Normalization
   Each statement comes from module_inventory.statements(): comments and
@@ -249,6 +252,8 @@ def build_report(index: dict | None = None) -> dict:
         units_in[unit["source"]].append(unit)
     wrappers = {path for path, found in units_in.items()
                 if all(any(re.search(r"\w+_CHECKED\s*=>", use, re.I) for use in u["uses"]) for u in found)}
+    wrappers.update(path for path, found in units_in.items()
+                    if all(u["name"] in initializers and u["parent"] is None for u in found))
 
     candidates, merged = [], []
     for path, record in sorted(index["files"].items()):
@@ -257,8 +262,10 @@ def build_report(index: dict | None = None) -> dict:
             continue
         key, tag = family_key(path)
         if key.endswith("_family"):
+            defaults = {variant for variant, row in rows.items()
+                        if any(value.upper() in defined[path] for value in row.values())}
             merged.append({"family": key.removesuffix("_family"), "path": path,
-                           "variants": sorted(served.get(path, ()))})
+                           "variants": sorted(defaults or served.get(path, ()))})
             continue
         if key.endswith("_stub") or path in wrappers:
             continue

@@ -258,9 +258,9 @@ end subroutine BLKDAT_CR
 
 subroutine BLKINIT_CR()
   use CUBRDS_FAMILY_MOD, only: CUBRDS_FAMILY
-  use FMCBLK_CR_MOD, only: FMCBLK_CR
+  use FMCBLK_FAMILY_MOD, only: FMCBLK_FAMILY
   use RDBLK1CR_MOD, only: RDBLK1_CR
-  use ESBLKD_STRP_MOD, only: ESBLKD_STRP
+  use ESBLKD_FAMILY_MOD, only: ESBLKD_FAMILY
   implicit none
 
   ! Check the native initializer without changing its external linkage.
@@ -271,7 +271,7 @@ subroutine BLKINIT_CR()
 
   call BLKDAT_CR
   call CUBRDS_FAMILY
-  call FMCBLK_CR
+  call FMCBLK_FAMILY
   call RDBLK1_CR
-  call ESBLKD_STRP
+  call ESBLKD_FAMILY
 end subroutine BLKINIT_CR

@@ -3098,3 +3098,203 @@ the other-tree index 39 and FIA `202` returned the Douglas-fir index 16.
 **Status.** Unfixed. Decide the intended OP mappings for `PB` and `WA`
 and guard the assignment when a translation has no valid index. SP21
 reports these rows as unresolved when it finds no native donor match.
+
+## 96. NE red spruce coefficients persist after one poor-site call
+
+**Variant.** NE, when NBOLT is called for red spruce (species 4) with a
+site index below 35.
+
+**Location.** NBOLT_NE replaced the six species-4 height coefficients with
+the black spruce values in its DATA-initialized arrays. Those arrays are
+saved, so every later call for species 4 used the black spruce
+coefficients, whatever its site index. Since MRG03 the arrays are the
+module tables `NBOLT_B1_NE` to `NBOLT_B6_NE` in
+`vbase/nbolt_family_mod.f90`, with the same behavior.
+
+**Confirmation.** A GNU Fortran probe of NBOLT_NE at `69c50936` called it
+for a 14-inch, 60-foot red spruce at site index 65, then 30, then 65
+again (basal area 110). The first call gave 5 pulpwood bolts and the
+third gave 6. The MRG03 NBOLT probe runs the original and the family in
+both site orders, so the persisted tables are compared as well.
+
+**Status.** Unfixed and retained by MRG03. The likely intent is local
+copies of the coefficients for the one call.
+
+## 97. EM board-foot volume reads an unset VT for METHB 2 and 7
+
+**Variant.** EM, when a species' board-foot method (`METHB`, set by the
+BFVOLUME keyword) is 2 or 7.
+
+**Location.** BFVOL_EM skips the `VT = 0.0` that the IE, BM, NC and SO
+versions run before the METHB 2 and 7 branch to label 15. It then adds
+the unset local `VT` to the equation volume.
+
+**Confirmation.** A GNU Fortran probe of BFVOL_EM at `69c50936` with
+METHB 2 for a 12-inch, 70-foot tree returned NaN board feet, both with
+`-finit-real=nan` and in a plain `-O0` build, where the value is
+whatever the stack holds.
+
+**Status.** Unfixed. MRG03 retains `em/bfvol_em_mod.f90` and its
+original binding under rule 4. The likely fix is the `VT = 0.0` of
+the other versions.
+
+## 98. CR's forest-specific crown map for species 13 persists
+
+**Variant.** CR, in a run whose stands include forest 203 or 207 and a
+later stand in another forest.
+
+**Location.** FMCROW_CR set `ISPMAP(13) = 25` (Black Hills ponderosa
+pine crown equations) in forests 203 and 207 by assigning into its
+DATA-initialized, and therefore saved, species map. Nothing restored
+the default 13, so later stands kept equation 25. Since MRG03 the map
+is the module table `FMCROW_ISPMAP_CR` in `vbase/fmcrow_family_mod.f90`,
+with the same behavior.
+
+**Confirmation.** A GNU Fortran probe of FMCROW_CR at `69c50936`, with
+fixtures for the crown equations, ran one species-13 tree in forests
+110, 203 and 110. The western crown routine received equation 13, then
+25, then 25.
+
+**Status.** Unfixed and retained by MRG03. The likely fix sets
+`ISPMAP(13)` from the forest on every call.
+
+## 99. The CUTSTK parent writes the absent AUTSTK result
+
+**Variants.** CS, LS and ON confirmed. The zero-argument `CUTSTK`
+dispatcher binds these parent routines. Thinning code calls the
+`AUTSTK` and `CLSSTK` entries through their own dispatchers.
+
+**Location.** `cs/cutstk_cs_mod.f90`, `ls/cutstk_ls_mod.f90` and
+`canada/on/cutstk_on_mod.f90`. A call to the parent falls through the
+`AUTSTK` entry and reaches `FSTOCK = STTPA` without receiving `FSTOCK`.
+
+**Confirmation.** A single-tree GNU Fortran probe used species 1, a
+12-inch DBH and RMSQD, and 100 trees per acre. The valid `AUTSTK` entry
+returned finite stocking for each variant. The parent call terminated
+with an invalid memory reference for all three at `-O2` and `-O0`.
+
+**Status.** Unfixed. MRG03 leaves the entry groups together. Establish
+the intended behavior of the zero-argument binding before moving it.
+
+## 100. Automatic regeneration tallies print an unset activity date
+
+**Variants.** All 24 defaults. Both ESNUTR_ESTB and ESNUTR_STRP print IDT
+at label 220.
+
+**Location.** `estb/esnutr_estb_mod.f90` and `strp/esnutr_strp_mod.f90`.
+When a subsequent tally is due because NTALLY is positive and the
+disturbance was within 19 years, ESNUTR schedules the tally with a
+defined KDT and goes to label 200. With no earlier option to read,
+IDT has not been assigned. The full establishment model's AUTAL path
+also goes to label 200 without assigning IDT.
+
+**Confirmation.** With a disturbance in 2014, a cycle ending in 2019,
+NTALLY set to one and no options returned by OPFIND, the original
+bodies scheduled the same tally and called ESTAB with 2019. GNU
+Fortran probes at `-O0` and `-O2` printed IDT=11111 or IDT=22222
+according to the initialization sentinel. The scheduling arguments
+were identical. The demonstrated difference is in debug output.
+
+**Status.** Unfixed. MRG03 defers the two ESNUTR bodies. Define the
+activity date to report for an automatically scheduled tally separately.
+
+## 101. Metric FVSSTAND reads an unset diameter-growth option
+
+**Variants.** BC and ON use `metric/vbase/fvsstd_metric_mod.f90`.
+
+**Location.** In the cycle-zero output loop for dead inventory trees,
+FVSSTD_METRIC tests TEM(6) to choose WORK1 or DG. OPGET gets at most
+two values for this keyword. The imperial writer initializes all six
+positions before calling OPGET. The metric writer omits that loop.
+
+**Confirmation.** A direct BC FVSSTD_METRIC probe used one dead inventory
+record at the last active tree slot, cycle zero and an FVSSTAND activity
+with one parameter. WORK1 was 1.25 inches and DG was 0.75 inches. The
+original routine printed 3.17 cm with GNU Fortran's zero-real sentinel
+and 1.90 cm with the infinity sentinel at both `-O0` and `-O2`. The
+probe used the original writer with fixtures for scheduling and clock
+services. It did not measure occurrences in production stands.
+
+**Status.** Unfixed. MRG03 defers the two FVSSTD writers until the
+choice of initial diameter growth is defined.
+
+## 102. CS and SN potential-fire reports pass unset crown-fire types
+
+**Variants.** CS and SN, which intentionally skip the crown-fire
+calculation in `fire/vbase/fmpofl_vbase_mod.f90`.
+
+**Location.** FMPOFL_VBASE fills OINIT1 and OACT1 with −1 on that path.
+It does not set CFTYPE. The routine still checks CFTYPE to set the
+potential-fire event monitor field POTTYP and passes both strings to
+DBSFMPF for the severe and moderate scenarios.
+
+**Confirmation.** The original routine received defined inputs for both
+scenarios and a database-only report request. A GNU Fortran probe at
+`-O0` and `-O2` captured two AAAAAAAA fields with the character
+sentinel set to A and two BBBBBBBB fields with it set to B, in both CS
+and SN. Both POTTYP elements retained the test's prior values. An IE
+control ran the crown-fire fixture, passed SURFACE for both scenarios
+and assigned POTTYP to 1. The probe used the original report body and
+captured database arguments before SQL.
+
+**Status.** Unfixed. MRG03 retains the FMPOFL groups under rule 4.
+Define the report fields for variants that omit crown-fire calculation
+before moving the groups.
+
+## 103. DEFULMOD with a blank model number reads an unset index
+
+**Variants.** Both the imperial and metric fire keyword readers.
+
+**Location.** `fire/base/fmin_base_mod.f90` and
+`metric/fire/base/fmin_metric_mod.f90`. Both set LOK true before checking
+field 2. If this field is blank, neither branch sets IFMD or clears LOK.
+Omitted fuel parameters then read SURFVL and FMLOAD with the unset IFMD.
+PRMS(1) is still the missing-value sentinel of −1.
+
+**Confirmation.** The original IE and BC executables read a DEFULMOD
+keyword with a blank model number and a blank supplemental record. Both
+reported changes to model −1 and scheduled activity 2539. The omitted
+parameters came from the undefined lookup. The probe established the
+keyword and scheduling behavior for these inputs.
+
+**Status.** Unfixed. MRG03 retains the two FMIN groups under rule 4.
+
+## 104. TT dead-tree crown ratios can use the wrong point
+
+**Variant.** TT.
+
+**Location.** `tt/crown_tt_mod.f90`. In the dead-tree branch for species
+other than 15 and 18, CROWN reads PCCF(IITRE) before loading IITRE from
+ITRE(I). The first applicable tree can use an unset value and a later
+tree can use the preceding tree's point.
+
+**Confirmation.** The original CROWN ran with two dead species-1 trees
+on points with PCCF values 10 and 80 and no live trees. At `-O0` the
+bounds check trapped at the first PCCF read with index zero. At `-O2`,
+setting the index sentinel to 1 or 2 changed the first DUBSCR fixture
+call to 10 or 80. The second call always passed 10. The probe intercepted
+DUBSCR to capture the point argument.
+
+**Status.** Unfixed. MRG03 retains the TT CROWN and CRCONS entries under
+rule 4.
+
+## 105. SQLite text that fills the destination can cause an out-of-bounds read
+
+**Variants.** Both DBSSTANDIN readers use the affected SQLite adapter.
+
+**Location.** `dbsqlite/fvsqlite3.c`, fsql3_coltext. For a nonempty
+SQLite text result, strncpy copies up to the supplied field length. If
+the result fills the field, no null byte is appended. The subsequent
+strlen can read past the destination. The imperial stand reader uses a
+10-character ECOREGION field and the metric reader uses 30 characters.
+
+**Confirmation.** The stock adapter read ECOREGION text from an
+in-memory SQLite database into buffers using those field lengths.
+AddressSanitizer reported a read beyond each buffer when the text
+exactly filled it, at both `-O0` and `-O2`. With one fewer character,
+the adapter returned the correct length. The original IE and ON
+executables completed equivalent queries on macOS arm64. The sanitizer
+finding is at the C bridge in the isolated fixture.
+
+**Status.** Unfixed. MRG03 retains the native DBSSTANDIN readers under
+rule 4.

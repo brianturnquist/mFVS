@@ -5,8 +5,7 @@
 ! Per-variant dispatcher for ESIN, ESNOAU, ESKEY (SP09 + MOD14). Callers import
 ! the names from this module, so the compiler checks their arguments. Each call
 ! goes to the implementation that the variant table binds at selection.
-! Implementations: ESIN_ESTB (AK, CI, EM, IE, KT); ESIN_STRP (BC, BM, CA, CR,
-! CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS).
+! The ESIN family handles the full establishment and stripped readers.
 ! dispatch/esin_ext.f90 keeps the legacy external symbols (ESIN, ESNOAU, ESKEY)
 ! for callers outside the model.
 module ESIN_MOD

@@ -2,9 +2,9 @@
 !   fire/base : species fire and snag tables  !
 !=============================================!
 ! FIRE-BASE $Id$
-! One species row of the tables that FMVINIT sets (SP23). A converted
-! FMVINIT_XX computes each row with FMVINIT_XX_SPECIES and stores it. The fire
-! and snag donors in COMPONENT_CONFIG_MOD compute donor rows the same way.
+! One species row of the tables that FMVINIT sets (SP23). The shared
+! initializer and the fire and snag donors use the same native row
+! values. COMPONENT_CONFIG_MOD maps the donor rows into receiving species.
 module FMSPECIES_MOD
   use FMCOM_MOD, only: ALLDWN, DECAYX, DKRCLS, FALLX, HTX, LEAFLF, PSOFT, TFALL, V2T
   use FMFCOM_MOD, only: LSW

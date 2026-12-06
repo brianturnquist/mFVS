@@ -212,8 +212,8 @@ class ModuleInventoryChecks(unittest.TestCase):
         dm = self.unit("canada/newmist/dmcom_mod.f90", "DMCOM_MOD")
         targets = [re.match(r"DATA\s*\(?\s*(\w+)", d["code"].upper())[1] for d in dm["data"]]
         self.assertEqual(targets, ["SHD1"] * 13 + ["SHDPTR"])
-        # SP11 + MOD14: BC, IE and KT also run FMBIOGRP_XX, their biomass
-        # groups, which FMCBLK_BASE used to take from an include.
+        # BC, IE and KT also run FMBIOGRP, whose native biomass groups
+        # were originally supplied as DATA alongside the carbon tables.
         former = re.compile(r"(BLKDAT|CUBRDS|FMCBLK|FMBIOGRP|RDBLK1|ESBLKD)_\w+$")
         units = self.index["units"]
         called = set()
@@ -222,7 +222,7 @@ class ModuleInventoryChecks(unittest.TestCase):
                 code = variant.upper()
                 root, = [u for u in units if u["name"] == f"BLKINIT_{code}"]
                 initializers = [call["name"] for call in root["calls"]]
-                self.assertEqual(initializers[0], f"BLKDAT_{code}")
+                self.assertEqual(initializers[0], "BLKDAT_CR" if code == "CR" else "BLKDAT_FAMILY")
                 self.assertTrue(all(former.fullmatch(name) for name in initializers))
                 families = {name.split("_")[0] for name in initializers}
                 self.assertEqual(len(initializers), len(families))
@@ -326,13 +326,18 @@ class ModuleInventoryChecks(unittest.TestCase):
             self.assertIn(f"SUBROUTINE {name}()", interfaces)
             unit, = [unit for unit in self.units if unit["name"] == name]
             self.assertEqual(unit["arguments"], [])
-            initializer = f"BLKDAT_{code}"
+            initializer = "BLKDAT_CR" if code == "CR" else "BLKDAT_FAMILY"
             actual = [call for call in unit["calls"] if call["name"] == initializer]
             self.assertEqual([call["arguments"] for call in actual], [[]], unit["id"])
-            definition = self.unit(unit["source"], initializer)
+            source = unit["source"] if code == "CR" else "vbase/blkdat_family_mod.f90"
+            definition = self.unit(source, initializer)
             self.assertEqual(definition["arguments"], [], definition["id"])
-            self.assertIn(f"SUBROUTINE {initializer}()",
-                          {item["code"].upper() for item in unit["interfaces"]}, unit["id"])
+            if code == "CR":
+                self.assertIn(f"SUBROUTINE {initializer}()",
+                              {item["code"].upper() for item in unit["interfaces"]}, unit["id"])
+            else:
+                self.assertIn("USE BLKDAT_FAMILY_MOD, ONLY: BLKDAT_FAMILY",
+                              {use.upper() for use in unit["uses"]}, unit["id"])
 
 if __name__ == "__main__":
     unittest.main()

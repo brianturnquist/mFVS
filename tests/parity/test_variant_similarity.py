@@ -89,17 +89,25 @@ class LiveReport(unittest.TestCase):
         self.assertIn("formcl+formcl_fvs", families)
         self.assertIn("fvsvol+varvol", families)
 
-    def test_initializer_tables_are_data(self) -> None:
-        fmcblk = next(f for f in self.report["families"] if f["family"] == "fmcblk")
-        self.assertEqual(fmcblk["tier"], "<=5%")
-        self.assertTrue(all(m["role"] == "initializer" for m in fmcblk["implementations"]))
-
     def test_merged_families_are_listed_not_measured(self) -> None:
         merged = {m["family"]: m for m in self.report["merged"]}
         self.assertEqual(len(merged["ecocls"]["variants"]), 9)
         self.assertEqual(len(merged["cubrds"]["variants"]), 23)
-        measured = {f["family"] for f in self.report["families"]} | {s["family"] for s in self.report["singletons"]}
-        self.assertFalse({"ecocls", "cubrds", "ecocls_family", "cubrds_family"} & measured)
+        self.assertEqual(merged["fmbiogrp"]["variants"], ["BC", "IE", "KT"])
+        self.assertEqual(len(merged["fmcblk"]["variants"]), 24)
+        self.assertEqual(len(merged["blkdat"]["variants"]), 23)
+        measured = self.report["families"] + self.report["singletons"]
+        blkdat = next(m for m in self.report["singletons"] if m["family"] == "blkdat")
+        self.assertEqual(blkdat["variants"], ["CR"])
+        self.assertFalse({f"{name}_family" for name in merged} & {f["family"] for f in measured})
+        # MRG03 merges only the implementations within the 15% limit. The
+        # others (PVREF1_IE, MISINT_CR) stay measured for MRG04, but never
+        # for a variant that the merged module serves.
+        for found in measured:
+            for name in found["family"].split("+"):
+                if name in merged:
+                    served = {v for m in found.get("implementations", [found]) for v in m["variants"]}
+                    self.assertFalse(served & set(merged[name]["variants"]), name)
 
 if __name__ == "__main__":
     unittest.main()

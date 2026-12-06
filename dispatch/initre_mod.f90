@@ -5,8 +5,7 @@
 ! Per-variant dispatcher for INITRE (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: INITRE_BC (BC); INITRE_ON (ON); INITRE_VBASE (AK, BM, CA,
-! CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS).
+! All defaults bind the shared INITRE keyword reader.
 ! dispatch/initre_ext.f90 keeps the legacy external symbols (INITRE) for
 ! callers outside the model.
 module INITRE_MOD

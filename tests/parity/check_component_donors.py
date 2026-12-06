@@ -243,6 +243,8 @@ def report_sections(stdout: str) -> dict[str, list[dict]]:
 
 
 def check(build: Path, reference: Path) -> None:
+    from check_merged_families import FAMILIES, provenance
+
     rows, _ = binding_report()
     hd_donors, cw_donors = fortran_list("HEIGHT_DIAMETER_DONORS"), fortran_list("CROWN_WIDTH_DONORS")
     table_donors = fortran_list("TABLE_DONORS")
@@ -251,12 +253,13 @@ def check(build: Path, reference: Path) -> None:
     # The qualification lists follow the binding table and the sources.
     assert stub_bases == sorted(v for v in VARIANTS if rows[v].get("HTDBH", "HTDBH_STUB") == "HTDBH_STUB")
     assert sorted(cw_donors) == sorted(v for v in VARIANTS if v not in ("CA", "OC", "NC", "SO", "WS")), cw_donors
-    assert sorted(eastern) == sorted(v for v in VARIANTS if rows[v]["FMVINIT"] in ("FMVINIT_CS", "FMVINIT_LS",
-                                                                                     "FMVINIT_NE", "FMVINIT_SN"))
-    sources = "".join(p.read_text() for p in ROOT.glob("**/fmvinit_*_mod.f90"))
+    family_path, _ = FAMILIES["FMVINIT"]
+    origins = {v: tag for tag, _, variants in provenance("FMVINIT", family_path) for v in variants}
+    assert sorted(eastern) == sorted(v for v in VARIANTS if origins.get(v) in ("CS", "LS", "NE", "SN"))
+    source = (ROOT / family_path).read_text()
     for donor in table_donors:
-        assert rows[donor]["FMVINIT"] == f"FMVINIT_{donor}", donor
-        assert re.search(rf"subroutine FMVINIT_{donor}_SPECIES\(I,ROW\)", sources), donor
+        assert origins[donor] == donor and rows[donor]["FMVINIT"] == "FMVINIT_FAMILY", donor
+        assert re.search(rf"subroutine FMVINIT_{donor}_SPECIES\(I,ROW\)", source), donor
     assert set(forest_tables()) == {"BM", "PN", "SO", "WC"}
 
     with tempfile.TemporaryDirectory(prefix="mfvs-donors-") as directory:

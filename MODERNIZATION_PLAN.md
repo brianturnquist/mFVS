@@ -4153,6 +4153,643 @@ component-owned coefficients.
   porting that fix is a separate model change. Acceptance per batch: as MRG02.
   Record each family's statement and file counts before and after.
 
+  *Decision, 5 December 2026: proceed in individually verified batches.*
+  The pilot removed duplicated logic while retaining the native tables
+  and their comments. Static transcription handles the bulk of the diff,
+  leaving about 250 lines of logic and wiring to review across both pilot
+  families. The direct checks ran in about ten seconds. Each new family
+  needs its own transcription and direct coverage before the program
+  checks. The inventory at `69c50936` lists 43 remaining families in the
+  two tiers. Start with FMBIOGRP (0.0%, three files for BC, IE and KT).
+
+  *FMBIOGRP, 5 December 2026.* Three files and 39 statements became
+  one file and 32 statements. The shared worker copies each original
+  native table into the same prefix of `FMPROP_MOD%BIOGRP`. The BC, IE
+  and KT BLKINITs call it at the original position after their fire
+  carbon tables are set. Direct probes at `-O2`, `-O0` and under gcov
+  matched all 324 integer slots, including the inactive species, and
+  reached the unbound case. GNU Make and CMake each matched SP17
+  (`3ecc8af7`) and `69c50936` for all 24 defaults. State images matched
+  SP17 at all 14,585 checkpoints with only CASEID masked and the existing
+  bug 92 reference guard. The SP15 first-call images, API boundary,
+  memory tables, component configuration, crosswalks, all 835 donor
+  configurations, module inventory and generated component tables passed
+  on macOS arm64.
+
+  *FMCBLK, 5 December 2026.* The next inventory ranked FMCBLK at 0.4%,
+  with every implementation individually eligible. Twenty-one files
+  and 559 statements became one file and 113 statements. Each region's
+  carbon data retains the original year, fate, product and wood ordering
+  and its source commentary. All 24 BLKINITs call the shared initializer
+  at the original point. BC, IE and KT still call FMBIOGRP immediately
+  afterward. Direct probes at `-O2`, `-O0` and under gcov matched 60,768
+  state elements, including the inactive regions and species. GNU Make
+  and CMake matched SP17 and `69c50936` for all 24 defaults. GNU Make
+  also matched the preceding FMBIOGRP batch. State images matched at
+  all 14,585 checkpoints with the same guard and mask. SP15 first-call
+  images, API and memory-table clients, component checks, the module
+  inventory and component tables passed on macOS arm64.
+
+  *ESBLKD, 5 December 2026.* The next inventory ranked ESBLKD at 3.2%.
+  Two files and 51 statements became one file and 50 statements.
+  Both models still initialize the report unit and the two seed values
+  in their original kinds. Only the five full establishment variants
+  copy the habitat and site-preparation tables. The contiguous habitat
+  sections were joined in column order. Direct probes at `-O2`, `-O0`
+  and under gcov matched 15,456 state words, including the untouched
+  tables in STRP variants. Make and CMake each matched SP17 and
+  `69c50936` for all 24 defaults. Make also matched the preceding FMCBLK
+  batch. The 14,585 state images matched the two verified SP17 traces
+  with the same guard and mask. The SP15 first-call images, module
+  inventory, API and memory-table clients, component checks and
+  generated component tables passed on macOS arm64.
+
+  *ESMSGS, 5 December 2026.* The next inventory ranked ESMSGS at 7.7%.
+  Two files and 26 statements became one file and 29 statements. One
+  write uses the selected format. The formats share the heading and
+  keep each original's slash descriptors and habitat-group text. Direct
+  probes at `-O2`, `-O0` and under gcov matched 48 reports byte for byte
+  on the fixed report unit and a `NEWUNIT` connection. Make and CMake
+  each matched SP17 and `69c50936` for all 24 defaults. Make also matched
+  the preceding ESBLKD batch. All 14,585 state checkpoints matched with
+  the same guard and mask. The SP15 bindings and first-call images,
+  API and memory-table clients, module inventory, component checks and
+  regenerated component tables passed on macOS arm64.
+
+  *ESFIXH, 5 December 2026.* The next inventory ranked ESFIXH at 5.3%.
+  Two files and 38 statements became one file and 36 statements. CI
+  and IE retain their native CASE lists and the shared write preserves
+  `HHT` for unmatched species. Direct probes at `-O2`, `-O0` and with
+  gcov matched all 48 calls over both native species ranges and their
+  boundaries. Make and CMake each matched SP17 and `69c50936` for all
+  24 defaults. Make also matched the preceding ESMSGS batch. State
+  images matched at all 14,585 checkpoints with the same guard and
+  mask. The SP15 binding and first-call images, API and memory-table
+  clients, module inventory and regenerated component tables passed on
+  macOS arm64.
+
+  *ESGENT, 5 December 2026.* The next inventory ranked ESGENT at 2.0%.
+  Three files and 151 statements became one file and 73 statements.
+  STRP still scales diameter when computing DG, and only full ESTB
+  resets diameter when height is capped. The static check restores each
+  original body from the corresponding branches and compares the
+  statements in order. Direct probes matched 48 calls and 7,832 tree
+  records at `-O2`, `-O0` and under gcov. The probes exercise each
+  native species with debug output on and off, and check the order and
+  arguments of the three collaborator calls with fixtures. Program
+  parity uses the live collaborators. Make and CMake each matched SP17
+  and `69c50936` for all 24 defaults. Make also matched the preceding
+  ESFIXH batch. State images matched all 14,585 checkpoints with the
+  same guard and mask. SP15 bindings, first-call images, API and
+  memory-table clients, component checks, the module inventory and
+  regenerated component tables passed on macOS arm64.
+
+  *ESOUT, 5 December 2026.* The next inventory ranked ESOUT at 2.2%.
+  Two files and 92 statements became one file and 66 statements. The
+  shared worker retains the two blank-record formats and retry delays.
+  The 192 direct comparisons matched report bytes, file state and
+  retry arguments at `-O2`, `-O0` and under gcov. The retry probes
+  inject close failures and record the delay instead of sleeping.
+  Make and CMake each matched SP17 and `69c50936` for all 24 defaults.
+  Make also matched the preceding ESGENT batch. All 14,585 state
+  checkpoints matched with the same guard and mask. SP15 bindings and
+  first-call images, API and memory-table clients, component checks,
+  the module inventory and generated tables passed on macOS arm64.
+
+  *ESINIT, 5 December 2026.* The next inventory ranked ESINIT at 3.8%.
+  Three files and 208 statements became one file and 101 statements.
+  The worker retains each model's stocking word, initial settings,
+  report-name length, open policy and retry delay. The former ESEZCR
+  entry point becomes a routine in the same module and keeps its own
+  SP15 binding. Direct probes at `-O2`, `-O0` and under gcov matched 96
+  initializations and 48 ESEZCR calls. The probes use the real seed
+  reset and a file-open fixture to compare filenames and retry arguments.
+  Make and CMake each matched SP17 and `69c50936` for all 24 defaults.
+  State images matched at all 14,585 checkpoints with the same guard and
+  mask. SP15 bindings and first-call images, API and memory-table
+  clients, component checks, the module inventory and regenerated
+  component tables passed on macOS arm64.
+
+  *CFTOPK, 5 December 2026.* The next inventory ranked CFTOPK at 7.9%.
+  Two files and 152 statements became one file and 104 statements. The
+  KT reduction-factor branch and the other variants' volume clamps
+  retain their original equations, order and kinds. Direct probes at
+  `-O2`, `-O0` and under gcov matched 352,440 calls spanning every
+  default's native species, cones and taper forms, truncation heights
+  and volume cases. Make and CMake each matched SP17 and `69c50936`
+  for all 24 defaults. Make also matched the preceding ESINIT batch.
+  All 14,585 state checkpoints matched with the same guard and mask.
+  SP15 bindings and first-call images, API and memory-table clients,
+  component checks and generated tables passed on macOS arm64.
+
+  *PVREF1, 5 December 2026.* The next inventory ranked the whole
+  family at 12.0%. The EM and KT implementations had 0.0% absent logic.
+  Their two files and 163 statements became one file and 57 statements.
+  Direct probes matched all 1,683 rows and 20,212 calls at `-O2`,
+  `-O0` and under gcov, including duplicate keys, unmatched codes and
+  references, and the original returned flags. The IE implementation
+  has 30.6% absent logic and retains its six-argument binding for MRG04
+  review. Make and CMake each matched SP17 and `69c50936` for all 24
+  defaults. Make also matched the preceding CFTOPK batch. All 14,585
+  state checkpoints matched with the same guard and mask. SP15 bindings
+  and first-call images, API and memory-table clients, component checks,
+  the module inventory and generated component tables passed on macOS arm64.
+
+  *Families with one eligible implementation, 5 December 2026.* The
+  refreshed inventory gives each family below only one implementation
+  at or below the individual 15% limit. Their other implementations
+  are candidates for MRG04 under the rule in MRG01. These four batches
+  retain their existing source files and statement counts.
+
+  | Family | Files | Statements | Implementations above 15% absent logic |
+  |---|---:|---:|---|
+  | DISPLY | 2 | 586 | metric 15.756% |
+  | FMCONS | 3 | 694 | BC 17.110%, SO 20.961% |
+  | FMSOUT | 2 | 274 | metric 15.172% |
+  | MISDAM | 2 | 69 | BC 15.152% |
+
+  *MISINT, 5 December 2026.* The next inventory ranked MISINT at 5.8%.
+  Sixteen implementations were within the limit. CR's has 33.3% absent
+  logic and keeps its own binding for MRG04. Sixteen files and 696
+  statements became one file and 178 statements. Each native table
+  keeps its species order, kinds and comments. BC still leaves `HGPDMR`
+  unset, and OC and OP keep their species-code changes to the shared
+  CA and PN tables. Bug 4 is retained: CA, OC and WS keep the first
+  `ADGP` initialization and the zero height-growth defaults that the
+  original build produced. The ignored DATA statements remain as
+  comments for the upstream port. Direct probes at `-O2`, `-O0` and
+  under gcov matched 36 initializations for all 18 variants, with debug
+  output on and off: 69,984 state words and the debug report. They also
+  reached the unbound case. A planted coefficient change failed both
+  the transcription check and the probe. Make and CMake each matched
+  SP17 and `69c50936` for all 24 defaults. Make also matched the
+  preceding PVREF1 batch. All 14,585 state checkpoints matched with the
+  same guard and mask. SP15 bindings and first-call images, API and
+  memory-table clients, component checks, the module inventory and
+  regenerated component tables passed on macOS arm64. The family
+  checker now also requires that the bindings of variants outside a
+  family do not change.
+
+  *FMCROWW, 5 December 2026.* The next inventory ranked FMCROWW at
+  1.5%. Two files and 1,632 statements became one file and 843
+  statements. The two implementations differed only in the aspen stem
+  volume: BC calls CFVOL, and the other 18 variants call NATCRS with
+  zeroed dummy outputs. The shared worker keeps both calls in their
+  original order and arguments behind a flag that only BC sets. Direct
+  probes at `-O2`, `-O0` and under gcov matched 14,592,000 calls: all 25
+  crown species, diameters at and around every breakpoint, heights from
+  zero to 160 feet, crown ratios, height percentiles and both specific
+  gravities. Fixtures for CFVOL and NATCRS recorded every argument, and
+  the records matched. Eight lines are unreachable in both originals:
+  diameter is capped at 40 inches before the tests that would reach
+  them, and the pinyon and juniper branch biomass is positive above the
+  small-tree limit. The checker now accepts a declared list of such
+  lines only if gcov reports exactly that list. A planted change to one
+  NATCRS dummy failed both checks. Make and CMake each matched SP17 and
+  `69c50936` for all 24 defaults. Make also matched the preceding MISINT
+  batch. All 14,585 state checkpoints matched with the same guard and
+  mask. SP15 bindings and first-call images, API and memory-table
+  clients, component checks, the module inventory and generated
+  component tables passed on macOS arm64.
+
+  *MISTOE, 5 December 2026.* The next inventory ranked MISTOE at 3.8%.
+  Two files and 437 statements became one file and 239 statements. BC
+  differed in one respect: when the NISI model is in effect and MISTOFF
+  is not, it skips the MISTMULT multipliers and runs DMTREG and DMMDMR
+  instead of the interim spread and intensification model. The shared
+  worker keeps that branch behind a flag that only BC sets, so the
+  other 18 variants never take it. Direct probes at `-O2`, `-O0` and
+  under gcov matched 1,216 runs and 368,928 tree records: every
+  combination of NISI, MISTOFF, mortality and debug flags, both cycle
+  lengths, MISTMULT for one species and for all, ratings 0 to 6, stands
+  with and without mistletoe, and an empty tree list. Fixtures replaced
+  the options, the random numbers, DMTREG, MISINF and MISMRT, and
+  recorded each call. DMMDMR ran as is. A planted change to the NISI
+  test failed both checks. Make and CMake each matched SP17 and
+  `69c50936` for all 24 defaults. Make also matched the preceding
+  FMCROWW batch. All 14,585 state checkpoints matched with the same
+  guard and mask. SP15 bindings and first-call images, API and
+  memory-table clients, component checks, the module inventory and
+  generated component tables passed on macOS arm64.
+
+  *SUMOUT, 5 December 2026.* The next inventory ranked SUMOUT at 7.1%.
+  Two files and 154 statements became one file and 110 statements. BC
+  and ON keep their metric headings and the unit conversions of their
+  database rows. The other variants keep the imperial heading and row.
+  The shared worker selects each of the two regions with one flag, and
+  the metric default heading moved from label 14 to label 24. The
+  static check maps the label back when it compares the statements.
+  Direct probes at `-O2`, `-O0` and under gcov matched 9,216 runs: every
+  heading of either table, printed and disk output on and off, the
+  database call on and off, and the disk copy connected, opened from
+  the keyword file name, or written to an unconnected unit. The probes
+  compared the message, printed and disk files byte for byte and the
+  arguments of every record and database call. A planted change to the
+  ON heading failed both checks. Make and CMake each matched SP17 and
+  `69c50936` for all 24 defaults. Make also matched the preceding
+  MISTOE batch. All 14,585 state checkpoints matched with the same
+  guard and mask. SP15 bindings and first-call images, API and
+  memory-table clients, component checks, the module inventory and
+  generated component tables passed on macOS arm64.
+
+  *MAICAL, 5 December 2026.* The next inventory ranked MAICAL at 12.6%.
+  Five implementations were within the limit: EM, IE, SO and UT, and
+  KT's empty routine, which 15 variants used. AK, BM (with TT) and CR
+  keep their own bindings for MRG04. Five files and 136 statements
+  became one file and 63 statements. The four ADJMAI forms share one
+  worker. Each passes its table of proxy FIA codes, kept as written,
+  including leading zeros. IE also reports the site species and index
+  on entry, and SO converts DF and hemlock site indices before the
+  lookup; flags select both. The 15 former KT variants still do
+  nothing. Direct probes at `-O2`, `-O0` and under gcov matched 7,012
+  calls: every native species and site species 0, four site indices
+  including zero and indices that reach the 128 cap, and debug output
+  on and off. IE's entry report reads `SITEAR(ISISP)` before a zero
+  site species is replaced, which is out of bounds in the original as
+  well, so species 0 runs with debug off only. A fixture for ADJMAI
+  recorded every argument. A planted change to one IE proxy code
+  failed both checks. Make and CMake each matched SP17 and `69c50936`
+  for all 24 defaults. Make also matched the preceding SUMOUT batch.
+  All 14,585 state checkpoints matched with the same guard and mask.
+  SP15 bindings and first-call images, API and memory-table clients,
+  component checks, the module inventory and generated component
+  tables passed on macOS arm64.
+
+  *ESPADV, 5 December 2026.* The next inventory ranked ESPADV at 14.5%.
+  EM, IE and KT were within the limit. AK and CI keep their own
+  bindings for MRG04. Three files and 214 statements became one file
+  and 109 statements. IE and KT differed only in which species they
+  clear: KT has eleven, IE twenty-three. EM replaces the grand fir,
+  western hemlock and redcedar equations of species 4 to 6 with its
+  limber pine, subalpine larch and juniper proxies, and clears 19
+  species. One flag selects EM's three equations and two flags select
+  the cleared ranges. Direct probes at `-O2`, `-O0` and under gcov
+  matched 4,608 calls: every site preparation, eight forest types that
+  reach each forest adjustment, habitat and physiographic classes, and
+  overstory above and below the threshold. A planted change to one EM
+  coefficient failed both checks. A change below single precision
+  failed only the transcription check, as in MRG02. Make and CMake
+  each matched SP17 and `69c50936` for all 24 defaults. Make also
+  matched the preceding MAICAL batch. All 14,585 state checkpoints
+  matched with the same guard and mask. SP15 bindings and first-call
+  images, API and memory-table clients, component checks, the module
+  inventory and generated component tables passed on macOS arm64.
+
+  *NBOLT, 5 December 2026.* The next inventory ranked NBOLT at 10.0%.
+  CS, LS, NE and ON were within the limit. SN keeps its own binding
+  for MRG04. Four files and 252 statements became one file and 114
+  statements. The four shared the bolt equations and differed in their
+  six coefficient tables, which keep their DATA statements, repeat
+  counts included. NE replaces its red spruce coefficients with black
+  spruce ones on poor sites by assigning into its saved table, so the
+  change outlasts the call (bug 96). The tables are therefore saved
+  module variables, and NE's override runs behind a flag only NE sets.
+  Direct probes at `-O2`, `-O0` and under gcov matched 49,536 calls:
+  every native species, diameters around both merchantability limits,
+  site indices on both sides of 35 in both orders, both top diameters,
+  and debug output on and off. Three lines repeat a test that already
+  left the routine and are declared unreachable. A planted change to
+  NE's override failed both checks. Make and CMake each matched SP17
+  and `69c50936` for all 24 defaults. Make also matched the preceding
+  ESPADV batch. All 14,585 state checkpoints matched with the same
+  guard and mask. SP15 bindings and first-call images, API and
+  memory-table clients, component checks, the module inventory and
+  generated component tables passed on macOS arm64.
+
+  *FMSFALL, 5 December 2026.* The next inventory ranked FMSFALL at
+  12.5%. BASE (ten variants), EM, LS (with ON), NE and PN (six
+  variants) were within the limit. SO and VUT (CR, TT, UT) keep their
+  own bindings for MRG04. Five files and 323 statements became one file
+  and 204 statements. All five share the post-fire rates RSOFT and
+  RSMAL. They differ in the fall rate itself: the linear base equation
+  with its CS, SN and CI rules, EM's 12-inch break, LS's newer
+  equation, NE's interpolated rates and the R6 routines with debug
+  output. These are five named forms, `FALL_BASE` to `FALL_R6`, each
+  keeping its original statements in a SELECT CASE; only the R6 form
+  checks for debugging. The checker resolves that SELECT CASE as it
+  does the flags. Direct probes at `-O2`, `-O0` and under gcov matched
+  322,560 calls: every rule's species, diameters at each break,
+  remaining densities around the 5% limit, post-fire years inside and
+  after the period with each PBSOFT and PBSMAL case, fall-rate
+  multipliers above and below 1, and debug output on and off. Fixtures
+  replaced FMR6SDCY and FMR6FALL and recorded their arguments. A
+  planted change to LS's equation failed both checks. Make and CMake
+  each matched SP17 and `69c50936` for all 24 defaults. Make also
+  matched the preceding NBOLT batch. All 14,585 state checkpoints
+  matched with the same guard and mask. SP15 bindings and first-call
+  images, API and memory-table clients, component checks, the module
+  inventory and generated component tables passed on macOS arm64.
+
+  *BFVOL, 5 December 2026.* The refreshed inventory ranked BFVOL at
+  6.8%. Six eligible files and 741 statements became one file and 187
+  statements for 13 defaults. EM's 128-statement implementation remains
+  separately bound under rule 4 because METHB 2 and 7 read unset top-wood
+  volume (bug 97). LS and VBASE stay separate for MRG04. IE, BM, NC
+  and SO keep their original Behre top-wood coefficients. UT and WC
+  use the equations alone, and WC keeps zero volume at zero. NC's
+  ten-argument LOGS remains distinct. The static check allows BM's
+  one omission of an assignment to an unread local. Probes matched
+  1,841,616 calls at `-O2`, `-O0` and under gcov and ran all 106
+  executable lines. Make and CMake matched SP17 and `69c50936` for
+  all 24 defaults after restoring the original EM binding. Make also
+  matched the preceding FMFOUT batch. All 14,585 state checkpoints,
+  SP15 checks, API clients, component checks, inventory and generated
+  tables passed.
+
+  *FMCROW, 5 December 2026.* The next inventory ranked FMCROW at 5.3%.
+  Sixteen implementations, serving 18 variants, were within the limit.
+  BASE (KT, NC) and VBASE (CS, LS, NE, ON) keep their own bindings for
+  MRG04. Sixteen files and 922 statements became one file and 167
+  statements. Each variant keeps its species map, as written in its
+  DATA statement, and a list of the species that use the eastern crown
+  equations. The list replaces the variant's CASE labels, ranges
+  expanded, and the checker compares it with the expanded labels. SN
+  uses the eastern equations for every species, so it skips the height
+  percentiles. Flags keep three single-variant statements: CR's map of
+  species 13 to Black Hills ponderosa pine in forests 203 and 207,
+  which assigns into its saved map (bug 98), PN's exclusion of WC's
+  western juniper, and SO's debug total. Some originals read the
+  species again where the others use `SPIW`, which holds the same
+  value; the static check maps these. Direct probes at `-O2`, `-O0` and
+  under gcov matched 360 stand runs: every native species, crowns that
+  can and cannot grow, empty stands, forests 203 and 207 between other
+  forests, and debug output on and off. Fixtures replaced the sort,
+  percentiles and both crown routines and recorded their arguments. A
+  planted change to BM's eastern species failed both checks. Make and
+  CMake each matched SP17 and `69c50936` for all 24 defaults. Make also
+  matched the preceding BFVOL batch. All 14,585 state checkpoints
+  matched with the same guard and mask. SP15 bindings and first-call
+  images, API and memory-table clients, component checks, the module
+  inventory and generated component tables passed on macOS arm64.
+
+  *CUTSTK, 5 December 2026.* The refreshed inventory ranked the six-file,
+  496-statement family at 13.5%. CS, LS and ON are individually eligible.
+  The bound parent falls through the AUTSTK entry and writes its absent
+  result (bug 99). The original parent failed for all three variants at
+  both optimization levels in the same single-tree probe that returned
+  finite stocking from AUTSTK. Rule 4 defers moving these entry groups
+  until the parent contract is resolved. All six files and their
+  statements are retained.
+
+  *DBSFMPF, 5 December 2026.* The refreshed inventory ranked DBSFMPF at
+  8.6%. Two files and 306 statements became one file and 178 statements.
+  The shared writer keeps the original table names, SQL text and
+  bindings, including ON's eastern schema. Direct probes at `-O2`,
+  `-O0` and under gcov matched 1,728 calls for the table-exists, create,
+  prepare, step and finalize paths. The fixture compares SQL bytes,
+  numeric bind payloads and call order with the real fuel-binding
+  helper. All 24 defaults matched SP17 and `69c50936` with Make and
+  CMake. All 14,585 state checkpoints matched with the same guard and
+  mask. GNU Make also matched the preceding FMCROW batch. SP15
+  bindings and first-call library images, both API clients, all
+  component checks, the module inventory and generated tables passed.
+  FMCROW also passed the inventory test after its contained helper was
+  given a distinct name from FMCROWW's.
+
+  *VARMRT, 5 December 2026.* The refreshed inventory ranked VARMRT at
+  7.5%. The six eligible files and 600 statements became one file and
+  115 statements for nine defaults. ON's 138-statement four-argument
+  implementation stays separate (16.3%). The shared worker keeps all
+  eight native tolerance banks and the four original equation forms,
+  including CR's crown-ratio cap and WS's species-21 equation. The
+  allocation loop already in MORTALLOC is identical to the four
+  inlined copies, including labels, arithmetic and debug formats.
+  Direct probes at `-O2`, `-O0` and under gcov matched 216 calls and
+  covered all 51 executable lines. Make and CMake matched SP17 and
+  `69c50936` for all 24 defaults. Make also matched the DBSFMPF batch.
+  All 14,585 state checkpoints, SP15 checks, API and memory-table
+  clients, component checks, inventory and generated tables passed.
+
+  *ESUCKR, 5 December 2026.* All three copies are individually eligible.
+  Their report tails still have the undefined zero-total or invalid
+  total-row arguments recorded in bug 29. The STRP zero-total guard
+  does not cover its post-loop species index. Rule 4 defers the merge
+  until the report tails have defined behavior under bounds and
+  floating-point checks. The three files and 747 statements are retained.
+
+  *FMFOUT, 5 December 2026.* The two files and 450 statements became
+  one file and 326 statements for all defaults (11.3% similarity
+  tier measurement). The common reporting loops keep the historical
+  year gates, unit conversions, volume fields, report formats and SQL
+  arguments. Direct probes compared 960 calls at both optimization
+  levels and under gcov. The seven unrun lines are the retained first-row
+  aggregate branch, which requires a positive aggregate before any
+  contributing species row has printed. Make and CMake matched SP17
+  and `69c50936` for all 24 defaults. Make also matched VARMRT.
+  All 14,585 state checkpoints, SP15 checks, API and memory-table
+  clients, component checks, inventory and generated tables passed.
+
+  *ESNUTR, 5 December 2026.* The two eligible files and 454 statements
+  are retained. The original automatic tally sequence can reach the
+  debug write without assigning the activity date in either copy
+  (bug 100). Rule 4 defers the merge until the diagnostic is defined.
+
+  *FVSSTD, 5 December 2026.* The two eligible files and 481 statements
+  are retained. The metric cycle-zero dead-tree writer reads an
+  unset TEM(6) and can report either input or calculated diameter
+  growth for the same record (bug 101). Rule 4 defers the merge.
+
+  *FMPOFL, 5 December 2026.* The two files and 831 statements are
+  retained. CS and SN skip crown-fire modeling but the original report
+  still reads and passes unset CFTYPE strings (bug 102). Rule 4 defers
+  the parent and its two bound helpers.
+
+  *ESSUBH, 5 December 2026.* The 12 eligible files and 714 statements
+  became one 219-statement file serving 13 defaults. Eight files and
+  455 statements remain in the individually more divergent forms.
+  The two calling signatures keep the original small-tree growth
+  interfaces, Carmean reference ages, and habitat and fixed-height
+  equations. The direct probes at `-O2`, `-O0` and under gcov matched
+  3,210 calls, covering all 115 executable lines. Make and CMake
+  matched SP17 and `69c50936` for all 24 defaults. Make also matched
+  the preceding BFVOL batch. All 14,585 state checkpoints, SP15
+  checks, API and memory-table clients, component checks, inventory
+  and generated tables passed.
+
+  *GRINIT, 5 December 2026.* The 21 files and 6,329 statements became
+  one file and 806 statements serving all defaults. The shared initializer
+  retains the native writes, omitted writes, domains of the coefficient
+  tables, and sequencing of linkage and database calls. ON's minimum
+  diameter lookup is kept as a named native zero table. Two direct
+  seeds per default matched 10,167,072 bytes at each optimization level
+  and under gcov, covering all 483 executable lines. Make and CMake
+  matched SP17 and `69c50936` for all 24 defaults. Make also matched
+  ESSUBH. All 14,585 state checkpoints, SP15 checks, API and memory-table
+  clients, component checks, inventory and generated tables passed.
+
+  *BLKDAT, 5 December 2026.* The 23 eligible files and 1,737 statements
+  became an 801-statement initializer module and a 285-statement file
+  of checked BLKINIT wrappers. CR's 82-statement outlier keeps its
+  native routine and wrapper. Each wrapper retains its original call
+  sequence. The shared initializer copies each native table and active
+  slice in order, including the original whole-storage assignments.
+  Two direct seeds for each merged default matched 2,037,064 bytes at
+  both optimization levels and under gcov, covering all 181 executable
+  lines. Make and CMake matched SP17 and `69c50936` for all 24 defaults.
+  Make also matched GRINIT. All 14,585 state checkpoints, SP15 checks,
+  API and memory-table clients, component checks, inventory and generated
+  tables passed.
+
+  *FMIN, 5 December 2026.* The two eligible files and 1,748 statements
+  are retained. A blank DEFULMOD model number leaves the index of the
+  fuel tables unset in both implementations (bug 103). Rule 4 defers
+  the parent and its bound helpers.
+
+  *CROWN TT, 5 December 2026.* The TT CROWN and CRCONS entries stay
+  together in their native module under rule 4. The default dead-tree
+  calculation reads PCCF before assigning its point index (bug 104).
+
+  *MISPRT, 5 December 2026.* The two files and 878 statements became
+  one 567-statement file for 19 defaults. The shared report keeps the
+  native diameter-class and layout tables, metric conversion, BC
+  spatial summaries and SQL call sequence. Direct probes matched 114
+  two-call sequences at both optimization levels and under gcov,
+  covering all 418 executable lines. Make and CMake matched SP17
+  and `69c50936` for all 24 defaults. Make also matched BLKDAT.
+  All 14,585 state checkpoints, SP15 checks, API and memory-table
+  clients, component checks, inventory and generated tables passed.
+
+  *DBSSTANDIN, 5 December 2026.* The two eligible readers and 1,632
+  statements are retained. Both pass fixed-length ecoregion fields
+  to a SQLite adapter that can read beyond the Fortran field when a
+  result fills it (bug 105). Rule 4 defers moving those fields into
+  a shared reader.
+
+  *ESIN, 5 December 2026.* The two files and 1,074 statements became
+  one 657-statement file serving all defaults. The full and stripped
+  readers share the keyword sequence, with their original plot storage,
+  metric conversions and report formats. ESNOAU and ESKEY are checked
+  module procedures. The direct probes matched 11,904 cases at both
+  optimization levels and under gcov, covering all 436 executable
+  lines. Make and CMake matched SP17 and `69c50936` for all 24 defaults.
+  Make also matched MISPRT. All 14,585 state checkpoints, SP15 checks,
+  API and memory-table clients, component checks, inventory and
+  generated tables passed.
+
+  *FMVINIT, 5 December 2026.* The 19 eligible files and 8,058 statements
+  became one 264-statement file serving 23 defaults. SO keeps its
+  181-statement outlier (56.4%). The stand settings and native species
+  rows preserve the decay adjustments, the crown-fall constraints and
+  the density conversion. The 13 SP23 donors use the same native row
+  data as their original defaults. At both optimization levels and
+  under gcov, 46 initializations and 295 donor rows matched 104,164
+  state words and covered all 128 executable lines. Make and CMake
+  matched SP17 and `69c50936` for all 24 defaults. Make also matched
+  ESIN. All 14,585 state checkpoints, SP15 checks, API and memory-table
+  clients, all 835 donor configurations, inventory and generated
+  tables passed.
+
+  *INITRE, 6 December 2026.* The three files and 9,829 statements
+  became one 5,016-statement reader serving all 24 defaults. It shares
+  the keyword sequence while retaining BC, ON and U.S. conventions.
+  Static projection matched the ordered statements and report formats
+  of all three originals. The live-library probe matched 120 cases
+  at `-O2`, at `-O0` with bounds checks and under gcov. That probe
+  exercised 572 of 3,593 executable lines. Make and CMake matched SP17
+  and `69c50936` for all 24 defaults. Make also matched FMVINIT. All
+  14,585 state checkpoints, SP15 checks, API and memory-table clients,
+  component checks, inventory and generated tables passed. The shared
+  reader is in the tree, with direct coverage still open in MRG03a–c.
+
+  *Remaining batches, 6 December 2026.* Of the 43 original families,
+  29 have completed merges and 11 have recorded family-wide
+  dispositions. INITRE needs additional direct coverage. CROWN and
+  FMCBA still use their native bindings. Split their migrations by
+  equation form or input path. Re-run the similarity inventory at the
+  start of each migration batch and verify each subset against the
+  preceding batch before moving on. Keep the MRG01 literal, direct
+  parity and program checks and record the statement and file counts
+  for each migration. Use rule 4 for a reproduced legacy defect.
+
+  - [ ] **MRG03a — INITRE input and control-flow coverage.** Extend
+    `tests/parity/check_initre_family.py` for keyword packet boundaries,
+    additional files, supplemental records, `PARMS`, event blocks,
+    recoverable keyword errors and the start, process and stop
+    transitions. Compare return codes, diagnostic bytes and the state
+    left by each path using the original reader on the same library.
+
+  - [ ] **MRG03b — INITRE inventory and management coverage.** Exercise
+    the stand and tree input, plot design, site and species data,
+    thinning and harvest handlers. Include BC and ON metric inputs
+    and the corresponding U.S. cases. Check stand state, scheduled
+    activity payloads and reports after each targeted packet.
+
+  - [ ] **MRG03c — INITRE extension and report coverage.** Exercise the
+    fire, establishment, other extension, database, volume and report
+    handlers, including disabled keyword paths and the U.S.-only FIAVBC
+    handler. Reconcile gcov with MRG03a–b against the original paths.
+    Record which paths are unreachable and the evidence for each.
+
+  CROWN has 14 eligible implementations for 17 defaults after the
+  TT deferral. Keep AK, BC, CI, CR, IE and WS for MRG04. For each
+  CROWN batch, keep CROWN and CRCONS together and verify saved
+  CRNMULT activity state across calls, initial and subsequent crowns,
+  supplied ratios, and dead-tree and top-kill cases. A scratch
+  prototype compiled, but its direct fixture timed out in the
+  original NC case. Re-establish a passing native baseline for each
+  subset before changing its binding.
+
+  - [ ] **MRG03d — CROWN basal-area equations.** Merge CS, LS, NE and
+    ON. Check the native logistic coefficient rows, empty stands and
+    inventory and growth calls.
+
+  - [ ] **MRG03e — CROWN stand-density equations.** Merge BM, EC, SO,
+    UT and SN. Keep random draws, small-tree fallback behavior and
+    SN's species-specific equation selection. Compare the debug
+    formats and the arguments passed to the crown routines.
+
+  - [ ] **MRG03f — CROWN plot-density equations.** Merge CA/OC, NC and
+    OP/PN/WC. Exercise each variant's species map, multi-point input,
+    plot density and QMD calculations and the ORGANON path where
+    supported. Use the original NC baseline to qualify the fixture.
+
+  - [ ] **MRG03g — CROWN habitat equations.** Merge EM and KT. Preserve
+    the CRCONS habitat-to-coefficient initialization and exercise
+    its native habitat and species indices, including successive
+    stands with different habitat codes.
+
+  FMCBA has 16 eligible implementations for 20 defaults. Keep CA/OC,
+  SN and SO for MRG04. For each FMCBA batch, test the opening and
+  subsequent fire years, initial and established fuels, and the
+  fuel-loading and photo activities. Compare the affected state and
+  scheduled operations. Check every entry point moved with its body.
+
+  - [ ] **MRG03h — FMCBA eastern fuel classes.** Merge CS, LS/ON and
+    NE. Check the native cover-type and diameter-class lookups, bare
+    stands and the SNGCOE binding.
+
+  - [ ] **MRG03i — FMCBA interior fuels for CR, TT and UT.** Start the
+    shared interior worker with TT and UT, whose statement forms
+    are closest, and migrate CR against the same direct checks.
+    Compare the native fuel loadings and the decay adjustments.
+
+  - [ ] **MRG03j — FMCBA interior fuels for BM, CI and EC.** Extend
+    the worker where the equations agree. Verify each habitat,
+    moisture and dry-site table with its original storage kind.
+
+  - [ ] **MRG03k — FMCBA Pacific Northwest fuels.** Merge OP/PN and WC.
+    Verify PNFGS and PNWET with the original habitat-indexed tables
+    as well as the main fuel initializer and SNGCOE.
+
+  - [ ] **MRG03l — FMCBA NC and WS fuels.** Extract their shared fuel
+    initialization while retaining the native stand cover and decay
+    paths. Test the vegetation code limits and their fallback rows.
+
+  - [ ] **MRG03m — FMCBA inland habitat fuels.** Merge BASE (BC, IE,
+    KT) and EM. Keep the original bank offsets and habitat categories.
+    Verify the checked NIFMHAB caller in IE's fuel-model selection.
+
+  - [ ] **MRG03n — FMCBA Alaska fuels.** Bring AK into the shared
+    worker where the operation sequence agrees. Verify AK's native
+    fuel rows, location and cover selection, and opening-year behavior.
+
+  - [ ] **MRG03o — Reconcile and close MRG03.** Check every source
+    in the 43-family inventory against its migration or recorded
+    disposition. Re-run the direct and structural checks, GNU Make
+    and CMake suites for all 24 defaults, and the SP17 state-image
+    comparison. Check SP15 bindings, the API and memory-table clients,
+    component donors and generated tables before marking MRG03 done.
+
 - [ ] **MRG04 — Assess the 15–30% and >30% families individually.**
   Depends on MRG03. For each family, merge only if the merged routine is
   shorter than its implementations together and no harder to follow, with

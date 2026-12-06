@@ -6,13 +6,8 @@
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection. SP23 can then
 ! replace the species fire or snag table rows with mapped donor rows.
-! Implementations: FMVINIT_AK (AK); FMVINIT_BASE (OP, PN, WC); FMVINIT_BC (BC);
-! FMVINIT_BM (BM); FMVINIT_CA (CA, OC); FMVINIT_CI (CI); FMVINIT_CR (CR);
-! FMVINIT_CS (CS); FMVINIT_EC (EC); FMVINIT_EM (EM); FMVINIT_IE (IE);
-! FMVINIT_KT (KT); FMVINIT_LS (LS, ON); FMVINIT_NC (NC); FMVINIT_NE (NE);
-! FMVINIT_SN (SN); FMVINIT_SO (SO); FMVINIT_TT (TT); FMVINIT_UT (UT);
-! FMVINIT_WS (WS). dispatch/fmvinit_ext.f90 keeps the legacy external symbols
-! (FMVINIT) for callers outside the model.
+! SO binds FMVINIT_SO. The other defaults bind the shared initializer.
+! dispatch/fmvinit_ext.f90 keeps the external FMVINIT entry point.
 module FMVINIT_MOD
   use FMSPECIES_MOD, only: FIRE_SPECIES_ROW
   implicit none
