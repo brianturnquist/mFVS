@@ -2,13 +2,12 @@
 !   dbsqlite : dbsinit   !
 !========================!
 ! DBSQLITE $Id$
-! Checked home of DBSINIT and DBSACTV (MOD11d). Internal callers import them
-! from this module, so the compiler checks their arguments;
-! dbsqlite/dbsinit.f90 keeps the legacy external procedures.
+! Checked home of DBSINIT (MOD11d). Callers import it from this module
+! so the compiler checks its interface.
 module DBSINIT_MOD
   implicit none
   private
-  public :: DBSINIT, DBSACTV
+  public :: DBSINIT
 
 contains
 
@@ -123,12 +122,5 @@ contains
     IREG5 = 0
     return
   end subroutine DBSINIT
-
-  subroutine DBSACTV(LACTV)
-    ! Variables
-    logical :: LACTV
-    LACTV = .true.
-    return
-  end subroutine DBSACTV
 
 end module DBSINIT_MOD

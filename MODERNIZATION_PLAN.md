@@ -4872,7 +4872,40 @@ Tasks:
   library export comparison found the four retired GNU Fortran module
   procedure symbols and matched the other 5,424 exported names and kinds.
 
-- [ ] **DOR03 — Decide the other dormant procedures.** RGNTSW, RGNTHW and NATCRZ (682 lines) after ON and BC coverage is measured; CLCWD with CLHAB (333); SEAMRT (219); RDDBUG and RDSPL1 (272); FMHIDE (87); SVNTR (25); DBSACTV (6). Acceptance: a decision per routine, with removals in batches that are bit-identical for all 24 defaults.
+- [x] **DOR03 — Decide the other dormant procedures.** RGNTSW, RGNTHW and NATCRZ (682 lines) after ON and BC coverage is measured; CLCWD with CLHAB (333); SEAMRT (219); RDDBUG and RDSPL1 (272); FMHIDE (87); SVNTR (25); DBSACTV (6). Acceptance: a decision per routine, with removals in batches that are bit-identical for all 24 defaults.
+
+  Result, 6 December 2026 (macOS arm64, GNU Fortran 15.2.0). Removed the
+  eleven routines below, totaling 1,617 procedure lines at `1082f5ad`.
+  Searches of the selected mFVS code, upstream Canadian sources, NVEL,
+  and the documented client interfaces found no supported consumer of
+  the retired symbols. [FVS API](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API)
+
+  Before removal, a targeted coverage build ran the existing BC and ON
+  decks, 13 invocations each. `RGNTSW`, `RGNTHW` and `NATCRZ` each recorded
+  zero function executions and zero executed blocks in both runs. The
+  site-setup controls ran 29 times for BC and 12 times for ON. Both
+  instrumented runs matched the uninstrumented outputs.
+
+  | Removed routine | Evidence for removal |
+  |---|---|
+  | `RGNTSW` | ON regeneration goes through `REGENT_MOD` to `REGON`. |
+  | `RGNTHW` | Its legacy external compatibility wrapper was retired in `cbbd63f6`. |
+  | `NATCRZ` | The cruise-file integration was retired in 2021. The call in the alternate upstream Ontario `cuts.f` is outside the selected ON build. [2021 change note](changeNotes/2021.07.28_ldavid.txt) |
+  | `CLCWD` | The climate-dependent decay prototype's fire-side call in `FMCRBOUT` was already disabled. |
+  | `CLHAB` | Its sole caller was `CLCWD`. The two are removed together. |
+  | `SEAMRT` | The active Alaska mortality binding is `MORTS_AK`. |
+  | `RDDBUG` | The debug call in `RDEND` was already commented out. |
+  | `RDSPL1` | The active stump-infection call in `RDSPOR` goes to `RDSPL2`. |
+  | `FMHIDE` | The snag and debris debug routine was mentioned in `FMSVOL` comments. |
+  | `SVNTR` | The active stand-visualization sampling routines call `SVRANN` directly. |
+  | `DBSACTV` | The stub always returned `.true.` through its argument. `DBSINIT` initializes the SQLite output flags. |
+
+  Seven removal batches and the final clean Make build each matched
+  **24/24** against corrected SP17 `3ecc8af7` and immediate `1082f5ad`,
+  including restart comparisons. Each batch also matched its predecessor.
+  Canadian deck and shared-library checks and the SQLite memory-table
+  check passed. The clean library's export difference consisted of the
+  eleven retired module symbols, with 5,413 other exports matching.
 
 - [ ] **DOR04 — Decide the 16 unreferenced ENTRY names.** Each name is either an external entry that stays with its MOD09 consumer, or it is removed with its host's entry table. Acceptance: a recorded decision for each name, using the boundary list in MOD09.
 
