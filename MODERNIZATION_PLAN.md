@@ -4845,7 +4845,32 @@ Tasks:
   mFVS procedures, 122 in NVEL and 13 in ORGANON, with the same 16 ENTRY
   candidates.
 
-- [ ] **DOR02 — Decide the volume/voleqdef_bc group.** FIAVOLEQDEF_BC, R5_PNWEQN_BC, R6_PNWEQN_BC and R8_BEQN_BC (585 lines). Check each public name against external consumers, including the volume library and the Canadian volume tables. Acceptance: each routine is kept with a named consumer, or removed in its own batch with bit-identical results for all 24 defaults.
+- [x] **DOR02 — Decide the volume/voleqdef_bc group.** FIAVOLEQDEF_BC, R5_PNWEQN_BC, R6_PNWEQN_BC and R8_BEQN_BC (585 lines). Check each public name against external consumers, including the volume library and the Canadian volume tables. Acceptance: each routine is kept with a named consumer, or removed in its own batch with bit-identical results for all 24 defaults.
+
+  Result, 6 December 2026 (macOS arm64, GNU Fortran 15.2.0). Removed all four
+  routines in separate batches after checking the Canadian table loaders,
+  the pinned and upstream NVEL sources, and the documented client interfaces.
+  [FVS API](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API) ·
+  [rFVS reference](https://github.com/USDAForestService/ForestVegetationSimulator-Interface/wiki/rFVS)
+
+  | Removed routine | Consumer check |
+  |---|---|
+  | `FIAVOLEQDEF_BC` (126 lines) | NVEL's `GETFIAVOLEQ` calls the unsuffixed `FIAVOLEQDEF` in its own source. |
+  | `R5_PNWEQN_BC` (87 lines) | Its sole caller was `FIAVOLEQDEF_BC`. NVEL calls its own `R5_PNWEQN`. |
+  | `R6_PNWEQN_BC` (157 lines) | Its sole caller was `FIAVOLEQDEF_BC`. NVEL calls its own `R6_PNWEQN`. |
+  | `R8_BEQN_BC` (215 lines) | The older product-`01` branch was commented out. The active Region 8 branch calls `R8_CEQN_BC`. |
+
+  BC and ON populate their volume-equation tables through `VOLEQDEF_MOD`.
+  BC selects `VOLEQDEF_BC`, and ON selects the NVEL adapter. The Canadian
+  upstream `SITSET` sources at `5d725206` and `c85cbf43` also use the
+  default volume-equation lookup.
+
+  Each batch passed **24/24** against corrected SP17 `3ecc8af7` and **24/24**
+  against immediate `dc1fdf35` with the current decks and the standard
+  exact comparisons, including restart files. The Canadian deck checks,
+  BC API check, and 560 direct BC and NVEL table lookups passed. The
+  library export comparison found the four retired GNU Fortran module
+  procedure symbols and matched the other 5,424 exported names and kinds.
 
 - [ ] **DOR03 — Decide the other dormant procedures.** RGNTSW, RGNTHW and NATCRZ (682 lines) after ON and BC coverage is measured; CLCWD with CLHAB (333); SEAMRT (219); RDDBUG and RDSPL1 (272); FMHIDE (87); SVNTR (25); DBSACTV (6). Acceptance: a decision per routine, with removals in batches that are bit-identical for all 24 defaults.
 
