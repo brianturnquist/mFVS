@@ -185,26 +185,22 @@ contains
       use PLOT_MOD, only: BA
       implicit none
 
-      real, intent(inout) :: B1(:),B2(:),B3(:),B4(:),B5(:),B6(:)
+      real, intent(in) :: B1(:),B2(:),B3(:),B4(:),B5(:),B6(:)
       logical, intent(in) :: RED_SPRUCE_SITE
       real    :: FACTOR,ESTTHT,ESTCHT,PULBOL
-      real    :: ESTSHT,SAWBOL
+      real    :: ESTSHT,SAWBOL,C(6)
 
       if (DEBUG) write(JOSTND,10)
       10 format(' ENTERING NBOLT ')
 
+      C = [B1(ISPC),B2(ISPC),B3(ISPC),B4(ISPC),B5(ISPC),B6(ISPC)]
       if (RED_SPRUCE_SITE) then
          !  IF SPECIES IS RED SPRUCE AND SITE INDEX IS LESS THAN 35 THEN
          !  PREDICT HEIGHT WITH BLACK SPRUCE COEFFICIENTS INSTEAD OF WHITE
          !  SPRUCE.
 
          if (ISPC .eq.4.and. SINDX .lt.35) then
-            B1(4) = 20.03800
-            B2(4) = 0.18981
-            B3(4) = 1.2909
-            B4(4) = 0.17836
-            B5(4) = 0.57343
-            B6(4) = 0.10159
+            C = [20.03800,0.18981,1.2909,0.17836,0.57343,0.10159]
          end if
       end if
 
@@ -216,12 +212,12 @@ contains
          go to 100
       else
          FACTOR = 0.0
-         ESTTHT = 4.5+B1(ISPC)*(1.0-EXP(-1.0*B2(ISPC)*D))&
-              &**B3(ISPC)*SINDX**B4(ISPC)*(1.00001-FACTOR)&
-              &**B5(ISPC)*BA**B6(ISPC)
+         ESTTHT = 4.5+C(1)*(1.0-EXP(-1.0*C(2)*D))&
+              &**C(3)*SINDX**C(4)*(1.00001-FACTOR)&
+              &**C(5)*BA**C(6)
          if (DEBUG)write(JOSTND,*)' ESTTHT=',ESTTHT,' ISPC=',ISPC,&
-              &' B1=',B1(ISPC),' B2=',B2(ISPC),' B3=',B3(ISPC),' B4=',&
-              &B4(ISPC),' B5=',B5(ISPC),' B6=',B6(ISPC),' D=',D,' H=',H,&
+              &' B1=',C(1),' B2=',C(2),' B3=',C(3),' B4=',&
+              &C(4),' B5=',C(5),' B6=',C(6),' D=',D,' H=',H,&
               &' SINDX=',SINDX,' TOP/D=',TOPDOB/D,' BA=',BA,&
               &' TOPDOB=',TOPDOB
       end if
@@ -235,12 +231,12 @@ contains
       else
          FACTOR = TOPDOB/D
          if (FACTOR .gt.1.0) FACTOR = 1.0
-         ESTCHT = 4.5+B1(ISPC)*(1.0-EXP(-1.0*B2(ISPC)*D))&
-              &**B3(ISPC)*SINDX**B4(ISPC)*(1.00001-FACTOR)&
-              &**B5(ISPC)*BA**B6(ISPC)
+         ESTCHT = 4.5+C(1)*(1.0-EXP(-1.0*C(2)*D))&
+              &**C(3)*SINDX**C(4)*(1.00001-FACTOR)&
+              &**C(5)*BA**C(6)
          if (DEBUG)write(JOSTND,*)' ESTCHT=',ESTCHT,' ISPC=',ISPC,&
-              &' B1=',B1(ISPC),' B2=',B2(ISPC),' B3=',B3(ISPC),' B4=',&
-              &B4(ISPC),' B5=',B5(ISPC),' B6=',B6(ISPC),' D=',D,' H=',H,&
+              &' B1=',C(1),' B2=',C(2),' B3=',C(3),' B4=',&
+              &C(4),' B5=',C(5),' B6=',C(6),' D=',D,' H=',H,&
               &' SINDX=',SINDX,' TOP/D=',TOPDOB/D,' BA=',BA,&
               &' TOPDOB=',TOPDOB
          PULBOL = ESTCHT*(H/ESTTHT)
@@ -257,12 +253,12 @@ contains
       else
          FACTOR = BFTDOB/D
          if (FACTOR .gt.1.0) FACTOR = 1.0
-         ESTSHT = 4.5+B1(ISPC)*(1.0-EXP(-1.0*B2(ISPC)*D))&
-              &**B3(ISPC)*SINDX**B4(ISPC)*(1.00001-FACTOR)&
-              &**B5(ISPC)*BA**B6(ISPC)
-         if (DEBUG)write(JOSTND,*)' B1=',B1(ISPC),' B2=',B2(ISPC),&
-              &' B3=',B3(ISPC),' B4=',B4(ISPC),' B5=',B5(ISPC),' B6=',&
-              &B6(ISPC),' ISPC=',ISPC,' BA=',BA,' SINDX=',SINDX,&
+         ESTSHT = 4.5+C(1)*(1.0-EXP(-1.0*C(2)*D))&
+              &**C(3)*SINDX**C(4)*(1.00001-FACTOR)&
+              &**C(5)*BA**C(6)
+         if (DEBUG)write(JOSTND,*)' B1=',C(1),' B2=',C(2),&
+              &' B3=',C(3),' B4=',C(4),' B5=',C(5),' B6=',&
+              &C(6),' ISPC=',ISPC,' BA=',BA,' SINDX=',SINDX,&
               &' BFT/D=',BFTDOB/D,' D=',D,' H=',H,' ESTSHT=',ESTSHT
          SAWBOL = ESTSHT*(H/ESTTHT)
          IHT1 = INT(SAWBOL/8.333333)

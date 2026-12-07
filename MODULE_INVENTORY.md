@@ -119,7 +119,7 @@ names before ENTRY names; that is not a claim that each is a documented API.
 | Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces; since MOD13 the FVS and ERRGRO bodies are in FVS_MOD and ERRGRO_MOD, and the external FVS and fvsGetICCode are their wrappers. |
 | R, C and other shared-library clients | `Cfvs*` character-pointer adapters and matching Fortran `BIND(C)` entries declared in `base/apisubsc.h`. Fortran callers retain the original external routines and character, array and by-reference conventions. |
 | File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
-| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. The only named COMMON export is ORGANON's SITEFPRM. |
+| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. No named COMMON export remains. |
 
 `CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
 setup, restart and stop-point operations and imports the checked file and
@@ -333,9 +333,8 @@ Keep the existing overlays together until their owning batch has a
 checked equivalent. OUTCOM_MOD owns the IOSUM prefix view, and MOD22
 moved the STATS, compression, establishment and SVS views beside their
 backing arrays. STATS still splits its work arrays at `MAXPLT+1` and
-`MAXSP+1`. MOD21 resolved BC's TAPER views in LOG_MOD. Keep SITEFPRM's
-differently typed ORGANON views together
-pending bug 90 and defer the remaining local equivalences to their owners.
+`MAXSP+1`. MOD21 resolved BC's TAPER views in LOG_MOD, and the bug 90
+repair removed SITEFPRM's differently typed ORGANON views. Defer the remaining local equivalences to their owners.
 Keep current stream gaps, including RDPR's omitted LYAREA (bug 60),
 the IE/BC/ON differences from continuous
 projections, and the economics prefix (bug 72). Compare resumed runs
@@ -559,8 +558,7 @@ TAPER. BC's restart still writes derived-type fields separately and uses
 the same active counts. GETSTD/PUTSTD, CHGET/CHPUT and the numeric and
 character pairs in VARGET/VARPUT retain their transfers and order.
 The library's INFO stayed at the ORGANON boundary until DOR07 removed it.
-SITEFPRM stays shared
-with its integer and real views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients).
+FIX05 removed SITEFPRM with the repair of [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients).
 AK's active CRNMULT settings remain outside the restart payload, as
 documented in [bug 91](FOUND_BUGS.md#91-an-ak-restart-loses-active-crown-ratio-multipliers).
 
@@ -805,7 +803,7 @@ library. The named COMMON blocks still in the selection are:
 | Block | Owner | Reason |
 |---|---|---|
 | PLTCHR | `PLOT_MOD` | MOD26 retained the layout because the validator could write before ECOREG. Phase 9 retired it after the FIAVBC fix. [Bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits) |
-| INFO, SITEFPRM | ORGANON library | Library boundary. DOR07 later removed INFO, which nothing referenced. SITEFPRM keeps its differently typed views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients). |
+| INFO, SITEFPRM | ORGANON library | Library boundary. DOR07 later removed INFO, which nothing referenced. FIX05 removed SITEFPRM with the repair of [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients). |
 
 The documented API and in-tree clients access these model fields through
 their owners. The only exported COMMON symbol is ORGANON's `sitefprm_`.
@@ -875,7 +873,7 @@ external procedures, covering the API, load roots and `fvs*` family. The
 diagnostic build has 15 model-side implicit call sites at the documented
 foreign boundaries, down from 52 at the initial review. The two remaining
 named COMMON blocks are ORGANON's INFO and SITEFPRM, with five source layouts.
-DOR07 later removed INFO, leaving SITEFPRM's four layouts.
+DOR07 later removed INFO, and FIX05 SITEFPRM (bug 90).
 The FIAVBC guard retired `pltchr_` and preserves the existing owners of its
 character fields. With the same guard applied to the disposable SP17
 reference, the state audit compared all 1,817 members and 14,585 checkpoints

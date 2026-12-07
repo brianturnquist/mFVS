@@ -1,5 +1,5 @@
 
-all : crt01 crt02 CalibStats climdb CR_FFE_Reg_db
+all : crt01 crt02 CalibStats climdb CR_FFE_Reg_db CRFix05
 
 crt01 : 
 	@echo Test crt01, basic functionality 
@@ -88,6 +88,12 @@ CR_FFE_Reg_db :
 	@sqlite3 CR_FFE_Reg_db_Out.db "Select Count(*) from FVS_TreeList ;" >> CR_FFE_Reg_db_Out.txt
 	-diff -w CR_FFE_Reg_db_Out.txt CR_FFE_Reg_db_Out.txt.save
 	@echo Test CR_FFE_Reg_db ended
+
+CRFix05 :
+	@echo "Test CRFix05 (FIX05: bug 98)"
+	rm -f CRFix05.db CRFix05.out CRFix05.sum CRFix05.trl
+	-../../bin/FVS --variant=cr --keywordfile=CRFix05.key
+	@echo "Test CRFix05 ended"
 
 clean : 
 	rm -rfv CalibStats_dump.txt CalibStats.db CalibStats.out CalibStats.sum

@@ -1,5 +1,5 @@
 
-all : emt01 emt02 EMRegen
+all : emt01 emt02 EMRegen EMFix05
 
 emt01 : 
 	@echo Test emt01, basic functionality 
@@ -25,6 +25,12 @@ EMRegen :
 	rm -f EMRegen.out EMRegen.sum
 	-../../bin/FVS --variant=em --keywordfile=EMRegen.key
 	@echo "Test EMRegen ended"
+
+EMFix05 :
+	@echo "Test EMFix05 (FIX05: bug 15)"
+	rm -f EMFix05.db EMFix05.out EMFix05.sum EMFix05.trl
+	-../../bin/FVS --variant=em --keywordfile=EMFix05.key
+	@echo "Test EMFix05 ended"
 
 clean : 
 	rm -rfv emt.stop emt01.out emt01.sng emt01.sum FVS_Data.db FVSOut.db

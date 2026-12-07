@@ -368,12 +368,12 @@ contains
        do I = 1,ITRN
           X = FMPROB(I) * DBH(I) * DBH(I) * 0.0054542
           STNDBA = STNDBA + X
-          !  RETAIN THE NATIVE TEST: ON'S PLANTED-PINE EXCLUSION IS BUG 43.
-          if ((ISP(I) .ge.3) .and. (ISP(I) .le.5)) then
+          select case (LSSPECIES(ISP(I),.true.))
+          case (3:5) ! red and white pine
              CWIDTH = CRWDTH(I)
              CAREA = 3.1415927*CWIDTH*CWIDTH/4.0
              PINECRA = PINECRA + CAREA*FMPROB(I)
-          end if
+          end select
           select case (LSSPECIES(ISP(I),.true.))
           case (3,4) ! red pine
              RPBA = RPBA + X

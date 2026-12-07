@@ -383,10 +383,12 @@ mortality from 12 to 59 cubic feet per acre per year.
 ### 18. WS does not apply its upper diameter-growth limit
 
 **Variants:** WS, species 1-3, 5-8, 11, 13, 18, 22, 24, 28-33, 40, 42, 43.
-**Evidence:** Routine. **Fix:** Proposed. **mFVS:** 35.
+**Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 35.
 
 `ws/dgf.f:761-779`. `WK2(I)=DDS` is stored before `DDS` is limited to `DDSMAX`,
 and is not stored again. In one test, WK2 was 5.206 against a limit of 4.915.
+With the fix, the first stand of `wst01.key` loses 0.5 percent of its cubic
+volume by 2090.
 
 ```fortran
         IF(DDS .GT. DDSMAX) THEN
@@ -396,12 +398,14 @@ and is not stored again. In one test, WK2 was 5.206 against a limit of 4.915.
 
 ### 19. OP, PN and WC store calibration counts under the wrong index
 
-**Variants:** OP, PN, WC. **Evidence:** Routine. **Fix:** Proposed. **mFVS:** 33.
+**Variants:** OP, PN, WC. **Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 33.
 
 `op/dgf.f:543`, `pn/dgf.f:537`, `wc/dgf.f:522`. DGCONS stores `ATTEN(JSPC)`, by
 equation number. DGDRIV reads `ATTEN(ISPC)`, by species (`wc/dgdriv.f:364`).
 In each variant, 20 of the 39 species never get a value, and some others get
-another species' count.
+another species' count. The count weights the variance of the growth error. In a
+test with six measured red alders, the fix changed cubic volume after 30 years
+by +5 percent in WC and -1 percent in PN.
 
 ```fortran
       ATTEN(ISPC)=OBSERV(JSPC)
@@ -410,7 +414,7 @@ another species' count.
 ### 20. Tripled records skip the one-third growth limit
 
 **Variants:** CI (species 17, 19), UT (17-19, 22), EM (11, 13-16, 19),
-IE (19, 22). **Evidence:** Source. **Fix:** Proposed. **mFVS:** 15.
+IE (19, 22). **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 15.
 
 The limit is tested on the parent record instead of the triple. CI and UT also
 write the result to the parent. CR, where the code came from, is correct.
@@ -423,15 +427,18 @@ write the result to the parent. CR, where the code came from, is correct.
 | `ie/dgdriv.f` | 284 (test only) | 301 (test only) |
 
 **Suggested fix:** use `DG(ITRIPU)` and `DG(ITRIPL)`, as in
-`cr/dgdriv.f:270-286`.
+`cr/dgdriv.f:270-286`. In cottonwood test stands, cubic volume after 30 years
+fell by 0.2 percent or less.
 
 ### 21. WC and PN overwrite a bounded diameter increment
 
-**Variants:** WC, PN. **Evidence:** Source. **Fix:** Proposed. **mFVS:** 16.
+**Variants:** WC, PN. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 16.
 
 `wc/dgdriv.f:728-734`. A missing increment is calculated, limited to the
 inside-bark diameter and passed to DGBND. The next statement recalculates it
-with `SCALE` and applies no limit.
+with `SCALE` and applies no limit. With a 20-year measurement period, a 3-inch
+Douglas-fir was listed with 5.36 inches of growth, and has 2.68 with the fix.
+The projection did not change.
 
 **Suggested fix:** calculate the scaled value first, then apply both limits.
 Please confirm that the limits are meant for the scaled value.
@@ -471,8 +478,8 @@ height of 15.7 feet instead of 19.9.
 
 ### 25. EC's small-tree diameter check compares a variable with itself
 
-**Variants:** EC, species 11, 13-15, 17-30 and 32. **Evidence:** Source.
-**Fix:** Proposed. **mFVS:** 115.
+**Variants:** EC, species 11, 13-15, 17-30 and 32. **Evidence:** mFVS.
+**Fix:** Used in mFVS. **mFVS:** 115.
 
 `ec/regent.f:416-417`:
 
@@ -488,16 +495,20 @@ height of 15.7 feet instead of 19.9.
           IF(DK .LT. DKK) DK=DKK+.01
 ```
 
-This may change EC small-tree growth, and the effect has not been measured.
+This matters when NOHTDREG calibrates the height-diameter curve and a seedling
+passes 4.5 feet in one cycle. In one test, 1-foot hemlocks that grew to 9.7 feet
+reached 1.8 inches, while a 2-foot hemlock reached 2.7. With SO's code, the
+1-foot trees reach 2.8.
 
 ### 26. Redcedar height in CS and SN fuel selection is not weighted
 
-**Variants:** CS, SN. **Evidence:** Routine. **Fix:** Proposed. **mFVS:** 41.
+**Variants:** CS, SN. **Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 41.
 
 `fire/cs/fmcfmd.f` and `fire/sn/fmcfmd.f`, lines 169-181. The code adds
 unweighted heights and divides by trees per acre. Fuel-model choice therefore
 depends on density, and on how the stand is divided into records. SN also
-divides by zero when there are no redcedar records.
+divides by zero when there are no redcedar records. In one test, 30-foot
+redcedars got fuel model 6 instead of 4.
 
 ```fortran
               RCHT = RCHT + X*Y
@@ -507,8 +518,8 @@ Use CS's guard, `IF (RCTPA .GT. 0)`, in SN too.
 
 ### 27. NE THINAUTO calculates implausible full stocking
 
-**Variants:** NE. **Evidence:** mFVS (unset totals); Source (the rest).
-**Fix:** The zeroing is used in mFVS; the rest is proposed. **mFVS:** 64.
+**Variants:** NE. **Evidence:** mFVS.
+**Fix:** Used in mFVS. **mFVS:** 64.
 
 `ne/cutstk.f:71-115`:
 
@@ -521,21 +532,23 @@ After zeroing the totals, one test stand still had a full stocking of 76,344
 trees per acre, so THINAUTO never thinned.
 
 **Suggested fix:** zero the totals, use `TPRED(4)` and `1.0/RSD`, and
-distribute miscellaneous trees once.
+distribute miscellaneous trees once. A test stand of 849 trees per acre then had
+a full stocking of 825, and THINAUTO thinned it.
 
 ### 28. NE red spruce keeps its poor-site coefficients
 
-**Variants:** NE. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 96.
+**Variants:** NE. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 96.
 
 `ne/nbolt.f:75-82`. For red spruce with a site index below 35, the code
 overwrites the saved `B1`-`B6` tables with black spruce values. Every later red
-spruce then uses them, whatever its site.
+spruce then uses them, whatever its site. NE projections are not affected,
+because VOLUME replaces the method that counts bolts (1) with method 6.
 
 **Suggested fix:** copy the six values into local variables and change those.
 
 ### 29. CR's Black Hills crown setting carries over to later stands
 
-**Variants:** CR. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 98.
+**Variants:** CR. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 98.
 
 `fire/cr/fmcrow.f:106`. Forests 203 and 207 set `ISPMAP(13) = 25` in a saved
 table. Later stands in other forests keep it.
@@ -547,34 +560,36 @@ table. Later stands in other forests keep it.
 
 ### 30. ORGANON's hemlock curves overwrite each other's coefficients
 
-**Variants:** OC, OP. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 90.
+**Variants:** OC, OP. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 90.
 
 `organon/start2.f:723-798`, `organon/whphg.f:16-88`. `SITECV_F_EDIT` and
 `SITECV_F` each remember their last site index but share coefficients in
 `/SITEFPRM/`. Alternating calls use the other's values. In one test, a height
 changed from 24.87 m to 26.74 m. H1 is also an integer in one file and a real
-in the other. The effect on a full projection was not measured.
+in the other. Test projections did not change.
 
-**Suggested fix:** give each curve its own COMMON block.
+**Suggested fix:** give each curve its own COMMON block, or save the coefficients
+in each height routine, as mFVS does.
 
 ### 31. Aspen stem volume uses the wrong species index
 
 **Variants:** western variants that use `fmcroww.f`. **Evidence:** Compiler
-(live/dead code); Source (species). **Fix:** The live/dead code is used in
-mFVS; the species index is proposed. **mFVS:** 82.
+(live/dead code); Source (species). **Fix:** Used in mFVS. **mFVS:** 82.
 
 `fire/base/fmcroww.f:424`. NATCRS expects the variant's species number but
 receives `SPI`, the crown-equation group. Aspen is group 2, so its volume comes
 from whichever species is number 2. The call also passes a LOGICAL (`LDDUM`)
 for the one-character live/dead code.
 
+No variant assigns a species to group 2 now, so results are not affected.
+`canada/fire/bc/fmcroww.f` passes `SPI` to CFVOL in the same way.
+
 **Suggested fix:** pass the tree's own species number and `'L'`.
 
 ### 32. ADDTREES exports the wrong species and can use unset values
 
 **Variants:** AK, CI, EM, IE, KT for the species. All for the rest.
-**Evidence:** Source. **Fix:** Used in mFVS for the unset values; proposed for
-the species. **mFVS:** 3, 8, 124.
+**Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 3, 8, 124.
 
 - `estb/esaddt.f:148-166` counts seedlings by fixed species numbers. The
   Douglas-fir field uses 5 (western hemlock in IE); Douglas-fir is 3. EM and AK
@@ -905,9 +920,9 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 
 | # | Variants | Where | Problem and suggested fix | Evidence | Fix status | mFVS |
 |---|---|---|---|---|---|---|
-| 60 | ON | `canada/on/dgf.f:362, 562` | Every tree's growth is converted with the last tree's bark ratio. Keep each tree's `BARK` in an array | Routine | Proposed | 34 |
+| 60 | ON | `canada/on/dgf.f:362, 562` | Every tree's growth is converted with the last tree's bark ratio. Keep each tree's `BARK` in an array | Routine | Used in mFVS | 34 |
 | 61 | ON | `canada/on/crown.f:118` | CRNMULT never sets `ISPCC`, so its species field is ignored and memory can be overwritten. Add `ISPCC=IFIX(PRM(1))` after OPDONE | mFVS | Used in mFVS | 44 |
-| 62 | ON | `canada/fire/on/fmcfmd.f:372` | Planted white pine (70) counts in basal area but not in crown cover. Include it in the crown-cover test | Routine | Proposed | 43 |
+| 62 | ON | `canada/fire/on/fmcfmd.f:372` | Planted white pine (70) counts in basal area but not in crown cover. Include it in the crown-cover test | Routine | Used in mFVS | 43 |
 | 63 | ON | `fire/ls/fmvinit.f:171-780` | Species 69-72 have no snag classes. Use the values of species 1, 5, 6 and 9 | mFVS | Used in mFVS | 73 |
 | 64 | ON | `fire/base/fmsvol.f:141-142` | Snag reports stop with a math error, because `SCF` is unset and trees below minimum DBH have placeholder volumes. For Canadian variants, set `SCF=0`, and `MCF=0` below minimum DBH | mFVS | Used in mFVS | 46 |
 | 65 | BC | `canada/newmist/dmnb.f:141` | `NB(0,1)` is used without being set. Add `NB(0,1) = 0.0` | mFVS | Used in mFVS | 59 |

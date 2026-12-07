@@ -17,9 +17,10 @@ module FMCROWW_MOD
   public :: FMCROWW_IFACE
 
   abstract interface
-    subroutine FMCROWW_IFACE(SPI,D,H,ITRNC,IC,HP,SG,XV)
+    subroutine FMCROWW_IFACE(SPI,ISPC,D,H,ITRNC,IC,HP,SG,XV)
       implicit none
       integer :: SPI
+      integer :: ISPC
       real :: D
       real :: H
       integer :: ITRNC
@@ -39,10 +40,11 @@ contains
     FMCROWW_IMPL => IMPL
   end subroutine FMCROWW_BIND
 
-  subroutine FMCROWW(SPI,D,H,ITRNC,IC,HP,SG,XV)
+  subroutine FMCROWW(SPI,ISPC,D,H,ITRNC,IC,HP,SG,XV)
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
     integer :: SPI
+    integer :: ISPC
     real :: D
     real :: H
     integer :: ITRNC
@@ -51,7 +53,7 @@ contains
     real :: SG
     real :: XV(0:5)
     if (.not.associated(FMCROWW_IMPL)) call DISPATCH_UNBOUND('FMCROWW')
-    call FMCROWW_IMPL(SPI,D,H,ITRNC,IC,HP,SG,XV)
+    call FMCROWW_IMPL(SPI,ISPC,D,H,ITRNC,IC,HP,SG,XV)
   end subroutine FMCROWW
 
 end module FMCROWW_MOD

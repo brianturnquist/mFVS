@@ -179,19 +179,12 @@ contains
           Y = FMPROB(I)
           !  CS COUNTS BOTH CEDARS; SN COUNTS EASTERN REDCEDAR ONLY.
           if (ISP(I).eq.2.or.(CFG_VARIANTCD.eq.'CS'.and.ISP(I).eq.1)) then
-             RCHT = RCHT + X
+             RCHT = RCHT + X*Y
              RCTPA = RCTPA + Y
           end if
        end do
 
-       !  RETAIN CS'S ZERO-DENSITY GUARD AND SN'S UNCONDITIONAL DIVIDE.
-       !  THE HEIGHT AVERAGING AND MOISTURE-WEIGHT DEFECTS ARE TRACKED
-       !  SEPARATELY AS BUGS 40-41; THIS SHARED ROUTINE PRESERVES THEM.
-       if (CFG_VARIANTCD.eq.'CS') then
-          if (RCTPA .gt.0) RCHT = RCHT/RCTPA
-       else
-          RCHT = RCHT/RCTPA
-       end if
+       if (RCTPA .gt.0) RCHT = RCHT/RCTPA
 
        if (RCHT .gt.7.5) then
           EQWT(4) = 1.0

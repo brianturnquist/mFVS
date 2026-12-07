@@ -683,17 +683,16 @@ subroutine SITECV_F_EDIT(si,age,htop)
   real*4  :: SI,AGE,HTOP,OLD_SI,SI_2,yk,alpha,beta,c,b1,xk,psi,x,z
   integer*4 :: h1
 
-  save OLD_SI
-
-  common /sitefprm/xk, b1, c , beta,alpha, h1, yk, SI_2
+  !     The coefficients for OLD_SI are kept between calls.
+  save OLD_SI, xk, b1, c, beta, alpha, h1, yk, SI_2
 
   !                           determine if coefficients for this SI are
-  !                          already in siteprm. If not, get them.
+  !                          already saved. If not, get them.
 
   if (SI.ne. old_si) then
      old_si = si
      call sitef_si_EDIT( si, psi)
-     call sitef_C_EDIT ( psi)
+     call sitef_C_EDIT ( psi, xk, b1, c, beta, alpha, h1, yk, SI_2)
   end if
 
   !                                         apply height-age equation.
@@ -709,10 +708,10 @@ subroutine SITECV_F_EDIT(si,age,htop)
   return
 end
 
-subroutine SITEF_C_EDIT(psi)
+subroutine SITEF_C_EDIT(psi, xk, b1, c, beta, alpha, h1, yk, SI_2)
 
   !     Purpose:  For a specified psi, calculates all of the height-age
-  !               model parameters, and stores them in /sitefprm/
+  !               model parameters, and returns them
 
   !     Current Date: FEB 2, 1994    J. FLEWELLING
 
@@ -722,7 +721,6 @@ subroutine SITEF_C_EDIT(psi)
   real*4  :: psi,fp,SI_2,yk,alpha,beta,c,b1,xk
   integer*4 :: i,h1
   dimension fp(10)
-  common /sitefprm/xk, b1, c ,  beta,alpha, h1, yk, SI_2
   !                                                   R24 Coefficients
   data (fp(i),i = 1,5),fp(9)  /    128.326    ,    -2.54871 ,&
        &5.33208, -9.00622 , 1.2, 52.7948 /

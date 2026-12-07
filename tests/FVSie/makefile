@@ -1,7 +1,7 @@
 
 all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
 	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag IEStubOnly \
-	IECoreOptions IEFireTables IEFix03 IEFix04
+	IECoreOptions IEFireTables IEFix03 IEFix04 IEFix05
 
 iet01 :
 	@echo Test iet01, basic functionality
@@ -189,6 +189,12 @@ IEFix04 :
 	rm -f IEFix04.db IEFix04.out IEFix04.sum
 	-../../bin/FVS --variant=ie --keywordfile=IEFix04.key
 	@echo "Test IEFix04 ended"
+
+IEFix05 :
+	@echo "Test IEFix05 (FIX05: bug 15)"
+	rm -f IEFix05.db IEFix05.out IEFix05.sum IEFix05.trl
+	-../../bin/FVS --variant=ie --keywordfile=IEFix05.key
+	@echo "Test IEFix05 ended"
 
 clean : 
 #	remove calibStats files

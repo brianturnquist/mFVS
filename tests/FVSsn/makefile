@@ -1,5 +1,5 @@
 
-all : snt01 snt02 sndb SNFix04
+all : snt01 snt02 sndb SNFix04 SNFix05
 
 snt01 : 
 	@echo Test snt01, basic functionality 
@@ -32,6 +32,12 @@ SNFix04 :
 	rm -f SNFix04.db SNFix04.out SNFix04.sum
 	-../../bin/FVS --variant=sn --keywordfile=SNFix04.key
 	@echo "Test SNFix04 ended"
+
+SNFix05 :
+	@echo "Test SNFix05 (FIX05: bug 41)"
+	rm -f SNFix05.db SNFix05.out SNFix05.sum SNFix05.trl
+	-../../bin/FVS --variant=sn --keywordfile=SNFix05.key
+	@echo "Test SNFix05 ended"
 
 clean : 
 	rm -rfv sn.out sn.sng snout.db snout.db.sum snout.txt

@@ -118,7 +118,9 @@ Douglas-fir is index 3 in IE, CI, KT and EM. In all of them, the PSME field ther
 
 C10 centralizes all 24 variants in `estb/esaddt.f90`. Compile-time `IDF` preserves index 5 for the five variants above and index 3 for former STRP consumers; every other hard-coded bin is unchanged. Actual original/current/candidate `.es1` exports match for all variants. This relocation does not extend the confirmed scope above to every new consumer of the shared filename, or establish that the former STRP indices are scientifically correct. No species-bin correction was applied.
 
-**Suggested fix:** select species by code (`JSP` or `FIAJSP`) rather than by index, and decide whether the external model applies to AK at all.
+**Repaired 7 December 2026 (FIX05).** Every variant counts seedlings by FIA
+code, and a species it lacks is reported as zero (D5). AK now exports subalpine
+fir and lodgepole pine only. `check_bug_repairs.py` covers AK, EM, IE and PN.
 
 ---
 
@@ -450,9 +452,13 @@ and writes the triple itself. Consequently the documented one-third limit
 can be bypassed: with `WKI=1`, parent `DG(I)=1` and triple growth 2, the test
 is `0 > 0.33` and the triple remains 2 rather than being limited to 1.33.
 This is a source-level/synthetic confirmation, not a measured regression-suite
-impact. L05 preserves all original indices. A separate model fix should use
-the relevant triple in both the test and assignment, with affected-species
-and tripling regressions.
+impact. L05 preserved all original indices.
+
+**Repaired 7 December 2026 (FIX05).** All five variants test and limit the
+triple itself, as CR did. The new decks `CIFix05`, `EMFix05`, `IEFix05` and
+`UTFix05` grow cottonwoods whose measured growth varies widely. Cubic volume
+after 30 years falls by 0.1 to 0.2 percent in CI, EM and IE and does not change
+in UT. No earlier deck changes.
 
 ---
 
@@ -468,8 +474,13 @@ The same sequence is present in `c2105365:wc/dgdriv.f`. For example, `D=10`,
 `EXP(WK2+OLDRN)=100`, `SCALE=4` gives an initial increment of about 4.14 but
 an overwrite of about 12.36, exceeding even `D`. This confirms a possible
 bound violation synthetically; its footprint in real stands is unmeasured.
-L05 preserves the overwrite. A separate fix should establish the intended
-scaling order and then apply the appropriate bounds to the final value.
+L05 preserved the overwrite.
+
+**Repaired 7 December 2026 (FIX05).** The scaled increment is calculated first
+and then bounded (D6), as in the other variants. In the second stand of
+`WCFix05`, a 3-inch Douglas-fir with a 20-year measurement period was listed
+with 5.36 inches of growth and now has 2.68, its diameter inside bark. The
+projections of that stand in WC and PN do not change.
 
 ---
 
@@ -1052,7 +1063,7 @@ diagnostic change separate from M20a's sampling-field extraction.
 `op/dgf.f90:523`, `pn/dgf.f90:516` and `wc/dgf.f90:498`.
 **Status:** reproduced during the complete L04 audit on 15 November 2026
 with actual original F77 and current DGCONS routines. Present in `c2105365`;
-deliberately unfixed. No integrated growth-impact measurement is claimed.
+repaired by FIX05. No integrated growth-impact measurement is claimed.
 
 DGCONS loops over native species ISPC but stores ATTEN at the mapped growth
 equation index JSPC. OP/PN have 39 native species and a 20-row equation bank
@@ -1076,6 +1087,12 @@ model run starts with -999. Existing initialization or earlier state can
 mask the omission. DGDSQ is also equation-indexed in these routines, but
 DGF reads it by equation index, so that assignment is a different contract.
 
+**Repaired 7 December 2026 (FIX05)** with the suggested fix. ATTEN weights the
+variance of the growth error, so only species with enough growth measurements to
+calibrate are affected. For six red alders (`WCFix05`, `PNFix05`), cubic volume
+after 30 years rises from 1,572 to 1,657 in WC and falls from 2,080 to 2,057 in
+PN. No earlier deck changes.
+
 **Suggested fix:** assign `ATTEN(ISPC)=OBSERV(JSPC)`, leaving native
 observation types and the equation-indexed DGDSQ behavior intact. Verify
 all 39 native slots and calibration results in a separate model-changing
@@ -1090,7 +1107,7 @@ repair; do not include this correction in DGF consolidation.
 `canada/on/dgf.f90:360`), followed by the separate final loop's use at
 line 9797.
 **Status:** reproduced during L04 with actual original/current DGF and
-Ontario BRATIO. Present in `c2105365`; deliberately unfixed. The direct
+Ontario BRATIO. Present in `c2105365`; repaired by FIX05. The direct
 routine comparison does not establish Canadian integrated simulation parity.
 
 The first tree loop calculates each tree's grown diameter, calls BRATIO
@@ -1116,6 +1133,10 @@ The changed final-loop multiplier accounts for the earlier tree's different
 result. This controlled state demonstrates the data-flow defect, not its
 frequency or total effect in field inventories.
 
+**Repaired 7 December 2026 (FIX05)** with the suggested fix. Every ON deck that
+grows trees changes slightly. In the Hardwood test, 2024 has 719 trees per
+hectare instead of 716, and 252 cubic metres instead of 253.
+
 **Suggested fix:** retain each tree's bark ratio from the original grown-
 diameter call and use that ratio in the final conversion. Recomputing it
 at the original diameter is a different change because some Ontario bark
@@ -1131,7 +1152,7 @@ structural DGF sharing.
 when the calculated DDS exceeds DDSMAX and ICR is positive.
 **Location:** `vbase/dgf.f90:7290–7313` (DGFWS; was `ws/dgf.f90:732–755`).
 **Status:** reproduced during L04 with actual original/current DGF and
-native WS bark. Present in `c2105365`; deliberately unfixed. No field-case
+native WS bark. Present in `c2105365`; repaired by FIX05. No field-case
 prevalence or integrated projection effect was measured.
 
 DGF applies its lower clamp, stores DDS in WK2 at line 7290, then calculates
@@ -1145,6 +1166,12 @@ controlled, and the actual DGF/BRATIO routines are unchanged. Original and
 current both store WK2=5.2058067, above the calculated bound
 `-3.91+1.42*ALOG(50*10)=4.9147434`. This is a controlled routine case, not
 a claim that its correction factor represents a particular production run.
+
+**Repaired 7 December 2026 (FIX05)** with the suggested fix. In `wst01`, the
+bound also lowers the growth predicted for the measurement period, so sugar
+pine's scale factor rises from 0.24 to 0.27. The unthinned stand gains 0.5
+percent in cubic volume by 2000 and loses 0.5 percent by 2090 (15,927 to
+15,842).
 
 **Suggested fix:** store the final bounded value after the upper-limit
 logic, while preserving the existing skipped-diameter behavior. Verify
@@ -1336,7 +1363,7 @@ F13. Former locations: `fire/cs/fmcfmd.f90:154-175` and
 `fire/sn/fmcfmd.f90:154-175` at `6943c310`.
 
 **Status:** reproduced during the fresh audit on 15 November 2026 at
-`1cf093f3`. Present in original F77 `c2105365`; deliberately unfixed.
+`1cf093f3`. Present in original F77 `c2105365`; repaired by FIX05.
 
 The eastern-redcedar branch adds each record's height to `RCHT`, adds its
 trees per acre (`FMPROB`) to `RCTPA`, and divides the first sum by the
@@ -1353,6 +1380,11 @@ weights `(0.16667,0.83333)`, while two identical records representing
 1 tree/acre each gave `(1,0)`. All four original/current variant runs
 agreed. These are direct fuel-candidate checks, not an integrated measure
 of fire-output impact.
+
+**Repaired 7 December 2026 (FIX05).** Heights are weighted by trees per acre,
+and SN has CS's guard. In `CSFix05` and `SNFix05`, 30-foot redcedars now get
+fuel model 4 instead of 6. The severe potential flame length rises from 4.6 feet
+to 12.2 in CS and 10.5 in SN.
 
 **Suggested fix:** confirm the intended average-height definition, then
 accumulate `HT(I)*FMPROB(I)` before dividing by total density. Review the
@@ -1408,7 +1440,7 @@ remain under section 54.
 `canada/fire/on/fmcfmd.f90:345-379` at `6943c310`.
 
 **Status:** reproduced during F12 consolidation on 15 November 2026.
-Present in original F77 `c2105365`; deliberately unfixed.
+Present in original F77 `c2105365`; repaired by FIX05.
 
 The red/white-pine cover group includes planted white pine (species 70)
 in its basal area, but its `PINECRA` calculation counts only species 3–5.
@@ -1427,6 +1459,12 @@ both with 20-foot crown widths. With stand cover 59.4045%, average height
 species 5 produced `(EQWT(8),EQWT(9))=(0,1)` while species 70 produced
 `(1,0)`. All three implementations agreed. This confirms a difference in
 fuel-candidate weights; integrated fire-output impact was not measured.
+
+**Repaired 7 December 2026 (FIX05).** Planted white pine counts as pine crown
+cover. In `ONFix05`, its fire uses fuel model 9 instead of 8, as natural white
+pine does, and the flame length rises from 0.4 to 0.6 metres. The understory
+counts of white pine and conifers still leave out the planted species (69 to
+72). That is a separate model decision.
 
 **Suggested fix:** review the plantation-species treatment in the crown
 cover and understory tests, then include the appropriate native aliases
@@ -2114,10 +2152,16 @@ is 76,344 for both.
 
 These values are implausibly large: RSD sums density ratios as a fraction,
 but `TPAPRD = (100.0/RSD)*OLDTPA` treats it as a percentage. In that deck
-THINAUTO therefore never thins, even at 10–20% limits. Two further
-deterministic defects remain unfixed. Group 4 is divided by group 3's
-predicted density, `SPTPA(4)/TPRED(3)`. Miscellaneous trees are also
-distributed twice: proportionally, and then again by one seventh each.
+THINAUTO therefore never thinned, even at 10–20% limits. Two further defects
+remained. Group 4 was divided by group 3's predicted density,
+`SPTPA(4)/TPRED(3)`. Miscellaneous trees were also distributed twice:
+proportionally, and then again by one seventh each.
+
+**Repaired 7 December 2026 (FIX05)** as D7 proposes. RSD is a fraction, group 4
+uses its own density, and miscellaneous trees are distributed once: in
+proportion, or evenly if there are no others. In `NEFix05`, full stocking is 825
+trees per acre. THINAUTO with limits of 60 and 80 percent now cuts the stand
+from 849 to 495 trees in 1990.
 
 ## 65. DBSREFERENCE orphans one prepared statement per species row
 
@@ -2778,12 +2822,18 @@ FMCROWW can import NATCRS from NATCRS_MOD. Decide the species index
 separately, as a model correction with its own comparison.
 
 **Repair, 4 December 2026.** FMCROWW declares `LDDUM` as `character(len=1)`,
-sets it to `'L'` before the call and imports NATCRS from NATCRS_MOD. Both
-NATCRS paths pass the code to VOLINITNVB, which replaces any value other than
-`'D'` with `'L'` before reading it; NATCRS reads it only together with
-`TKILL`, which FMCROWW passes as `.false.`. Only NATCRS's debug output can
-show the difference. `dispatch/natcrs_ext.f90` was removed. The species
-index question is unchanged. All 24 defaults matched SP17 and `3ae58670`.
+sets it to `'L'` before the call and imports NATCRS from NATCRS_MOD. Both NATCRS
+paths pass the code to VOLINITNVB, which replaces any value other than `'D'`
+with `'L'` before reading it; NATCRS reads it only together with `TKILL`, which
+FMCROWW passes as `.false.`. Only NATCRS's debug output can show the difference.
+`dispatch/natcrs_ext.f90` was removed. The species index question was left open.
+All 24 defaults matched SP17 and `3ae58670`.
+
+**Species index, 7 December 2026 (FIX05).** FMCROWW receives the tree's species
+as well as its crown group and uses it for the stem volume (D8). BC's CFVOL call
+had the same defect. Results cannot change: no variant assigns a species to
+crown group 2, because aspen uses the eastern equations (group 41).
+`check_bug_repairs.py` calls the routine directly.
 
 ## 83. OPINCR declares the cycle-year array with one element and passes it as 41
 
@@ -2998,10 +3048,11 @@ The edit result changes from 24.87480 m to 26.73940 m, the value from the
 intervening growth call. This reproduced in the `2c85aaf6` and MOD21 GNU
 libraries. The effect on a full projection was not measured.
 
-**Status:** found during MOD21. Keep the existing COMMON and both typed
-views until the height curves can be corrected separately. Give each curve
-its own coefficient cache with its native H1 type, then test interleaved
-calls at ages on both sides of XK and compare OC and OP projections.
+**Status:** found during MOD21. Repaired 7 December 2026 (FIX05): each height
+routine saves its own coefficients, with its own H1 type, and the COMMON block
+is gone. `check_bug_repairs.py` interleaves the two curves at ten ages. All OC
+and OP decks are unchanged, and so are trial stands of western hemlock at two
+site indexes.
 
 ## 91. An AK restart loses active crown-ratio multipliers
 
@@ -3163,8 +3214,9 @@ again (basal area 110). The first call gave 5 pulpwood bolts and the
 third gave 6. The MRG03 NBOLT probe runs the original and the family in
 both site orders, so the persisted tables are compared as well.
 
-**Status.** Unfixed and retained by MRG03. The likely intent is local
-copies of the coefficients for the one call.
+**Status.** Repaired 7 December 2026 (FIX05) with local copies of the
+coefficients. `check_bug_repairs.py` repeats the probe. NE projections cannot
+change: VOLUME replaces the method that counts bolts (1) with method 6.
 
 ## 97. EM board-foot volume reads an unset VT for METHB 2 and 7
 
@@ -3203,8 +3255,10 @@ fixtures for the crown equations, ran one species-13 tree in forests
 110, 203 and 110. The western crown routine received equation 13, then
 25, then 25.
 
-**Status.** Unfixed and retained by MRG03. The likely fix sets
-`ISPMAP(13)` from the forest on every call.
+**Status.** Repaired 7 December 2026 (FIX05). The forest is tested for each tree
+and the map is no longer changed. `CRFix05` runs the same ponderosa pine stand
+in forests 303, 203 and 303. The third stand had 3.6 tons per acre of foliage
+and now has 2.9, as the first does.
 
 ## 99. The CUTSTK parent writes the absent AUTSTK result
 
@@ -3565,8 +3619,13 @@ never be true, and GNU Fortran emits no code for it. The line before it,
 `c2105365` has the same two lines in `ec/regent.f`. The effect on growth was not
 measured.
 
-**Status.** Unfixed. Found during DOR08. Using SO's form could change EC
-small-tree growth, so it needs a separate model decision.
+**Status.** Repaired 7 December 2026 (FIX05) with SO's form (D12). Found during
+DOR08. It matters only when the height-diameter curve is calibrated (NOHTDREG)
+and a seedling under 1.4 to 2.9 feet, depending on species, passes 4.5 feet in
+one cycle. In `ECFix05`, 1-foot hemlocks that grow to 9.7 feet now reach 2.8
+inches instead of 1.8. The 2-foot hemlock beside them reaches 2.7 both before
+and after. Stand basal area in 2020 rises from 167 to 193. No earlier deck
+changes.
 
 ## 116. BC and ON print no potential-fire report
 
@@ -3620,7 +3679,9 @@ the same values:
 | WH, then YC | 515 | 349 |
 | YC, then WH | 449 | 349 |
 
-**Status.** Unfixed. Found 7 December 2026 while preparing
+**Status.** Repaired 7 December 2026 (FIX05) with the fix below. `AKFix05`
+applies 0.9 to WH and then YC: 114 trees per acre remain in 2000, instead of
+321. Found 7 December 2026 while preparing
 [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md), entry 16, which gives the fix: end the
 loop after the code that applies each FIXMORT.
 

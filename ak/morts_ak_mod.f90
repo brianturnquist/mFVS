@@ -445,7 +445,7 @@ contains
        if (DEBUG) write(JOSTND,*)'FIXMORT PROCESSING, ITODO= ',ITODO
        do ITODO = 1,NTODO
           call OPGET (ITODO,6,IDATE,IACTK,NP,PRM)
-          if (IACTK.lt.0) goto 300
+          if (IACTK.lt.0) goto 295
           call OPDONE(ITODO,IY(ICYC))
           ISPCC = IFIX(PRM(1))
           if (NP .le. 4) then
@@ -494,128 +494,20 @@ contains
                 KBIG = 2
              end if
           end if
-       end do
-    else
 
-       !  NO FIXMORT IS SCHEDULED, SO THERE IS NOTHING TO APPLY OR REALLOCATE.
-       !  ONLY A PROCESSED ACTIVITY SETS THE FLAGS, SPECIES AND OPTION READ
-       !  BELOW (FOUND_BUGS 37).
+          if (ITRN.gt.0 .and. (KBIG .ne.0 .or. KPOINT.ne. 0)) then
 
-       goto 300
-    end if
+             ! IF CONCENTRATING MORTALITY ON A POINT, AND/OR BY SIZE TREES IS IN
+             ! EFFECT, DETERMINE EFFECT OF THIS FIXMORT AND REALLOCATE BY POINT:
+             !   REALLOCATE ALL MORTALITY IF REPLACE OPTION OR MULTIPLY OPTION
+             !   ARE IN EFFECT.
+             !   ONLY REALLOCATE ADDITIONAL MORTALITY IF "ADD" OPTION IS IN EFFECT
+             !   ONLY REALLOCATE ADDITIONAL MORTALITY IF "MAX" OPTION IS IN EFFECT
+             !   (I.E. MORTALITY OVER AND ABOVE WHAT WAS PREVIOUSLY PREDICTED.
 
-    ! END OF FIXMORT ACTIVITY PROCESS
-
-    if (ITRN.gt.0 .and. (KBIG .ne.0 .or. KPOINT.ne. 0)) then
-
-       ! IF CONCENTRATING MORTALITY ON A POINT, AND/OR BY SIZE TREES IS IN
-       ! EFFECT, DETERMINE EFFECT OF THIS FIXMORT AND REALLOCATE BY POINT:
-       !   REALLOCATE ALL MORTALITY IF REPLACE OPTION OR MULTIPLY OPTION
-       !   ARE IN EFFECT.
-       !   ONLY REALLOCATE ADDITIONAL MORTALITY IF "ADD" OPTION IS IN EFFECT
-       !   ONLY REALLOCATE ADDITIONAL MORTALITY IF "MAX" OPTION IS IN EFFECT
-       !   (I.E. MORTALITY OVER AND ABOVE WHAT WAS PREVIOUSLY PREDICTED.
-
-       if (KBIG.ge.1 .or. (KPOINT.eq.1 .and. IPTINV.gt.1)) then
-          XMORE = 0.0
-          do I = 1,ITRN
-             LINCL = .false.
-             if (ISPCC.eq.0 .or. ISPCC.eq.ISP(I)) then
-                LINCL = .true.
-             else if (ISPCC.lt.0) then
-                IGRP = -ISPCC
-                IULIM = ISPGRP(IGRP,1)+1
-                do IG = 2,IULIM
-                   if (ISP(I) .eq. ISPGRP(IGRP,IG)) then
-                      LINCL = .true.
-                      goto 91
-                   end if
-                end do
-             end if
-             91 continue
-             if (LINCL .and. &
-                  & (PRM(3).le.DBH(I) .and. DBH(I).lt.PRM(4))) then
-
-                select case (IP)
-                case (1)
-                   XMORE = XMORE+PROB(I)*PRM(2)
-                   WK2(I) = 0.
-                case (2)
-                   XMORE = XMORE+(AMAX1(0.0,PROB(I)-WK2(I))*PRM(2))
-                case (3)
-                   TEMP = AMAX1(WK2(I),(PROB(I)*PRM(2)))
-                   if (TEMP .gt. WK2(I)) then
-                      XMORE = XMORE+TEMP-WK2(I)
-                   end if
-                case (4)
-                   XMORE = XMORE+WK2(I)*PRM(2)
-                   WK2(I) = 0.
-                end select
-             end if
-
-          end do
-          if (DEBUG) write(JOSTND,*)'KPOINT,KBIG,ITRN,XMORE= ', &
-               & KPOINT,KBIG,ITRN,XMORE
-          CREDIT = 0.
-          do I = 1,ITRN
-             IWORK1(I) = IND1(I)
-             if (KBIG .eq. 1) then
-                WORK3(I) = (-1.0)* &
-                     & (DBH(I)+DG(I)/BRATIO(ISP(I),DBH(I),HT(I)))
-             else
-                WORK3(I) = DBH(I)+DG(I)/BRATIO(ISP(I),DBH(I),HT(I))
-             end if
-          end do
-          call RDPSRT(ITRN,WORK3,IWORK1,.false.)
-          if (DEBUG) then
-             write(JOSTND,*)'DBH= ',(DBH(IG),IG = 1,ITRN)
-             write(JOSTND,*)'IWORK1= ',(IWORK1(IG),IG = 1,ITRN)
-             write(JOSTND,*)'WK2= ',(WK2(IG),IG = 1,ITRN)
-          end if
-
-          if (KBIG.ge.1 .and. KPOINT.eq.0) then
-
-             !           CONCENTRATION BY SIZE ONLY
-
-             do I = 1,ITRN
-                IX = IWORK1(I)
-                LINCL = .false.
-                if (ISPCC.eq.0 .or. ISPCC.eq.ISP(IX)) then
-                   LINCL = .true.
-                else if (ISPCC.lt.0) then
-                   IGRP = -ISPCC
-                   IULIM = ISPGRP(IGRP,1)+1
-                   do IG = 2,IULIM
-                      if (ISP(IX) .eq. ISPGRP(IGRP,IG)) then
-                         LINCL = .true.
-                         goto 93
-                      end if
-                   end do
-                end if
-                93 continue
-                if (LINCL .and. &
-                     & (PRM(3).le.DBH(IX) .and. DBH(IX).lt.PRM(4))) then
-                   TEMP = CREDIT+PROB(IX)-WK2(IX)
-                   if ((TEMP .le. XMORE).or. &
-                        & (ABS(TEMP-XMORE).lt.0.0001)) then
-                      CREDIT = CREDIT+PROB(IX)-WK2(IX)
-                      WK2(IX) = PROB(IX)
-                   else
-                      WK2(IX) = WK2(IX)+XMORE-CREDIT
-                      CREDIT = XMORE
-                      goto 295
-                   end if
-                end if
-             end do
-             goto 295
-
-          else if (KPOINT.eq.1 .and. KBIG.eq.0) then
-
-             !           CONCENTRATION ON POINTS ONLY
-
-             do J = 1,IPTINV
+             if (KBIG.ge.1 .or. (KPOINT.eq.1 .and. IPTINV.gt.1)) then
+                XMORE = 0.0
                 do I = 1,ITRN
-                   if (ITRE(I) .ne. J) goto 204
                    LINCL = .false.
                    if (ISPCC.eq.0 .or. ISPCC.eq.ISP(I)) then
                       LINCL = .true.
@@ -625,111 +517,212 @@ contains
                       do IG = 2,IULIM
                          if (ISP(I) .eq. ISPGRP(IGRP,IG)) then
                             LINCL = .true.
-                            goto 95
+                            goto 91
                          end if
                       end do
                    end if
-                   95 continue
+                   91 continue
                    if (LINCL .and. &
                         & (PRM(3).le.DBH(I) .and. DBH(I).lt.PRM(4))) then
-                      TEMP = CREDIT+PROB(I)-WK2(I)
-                      if ((TEMP .le. XMORE).or. &
-                           & (ABS(TEMP-XMORE).lt.0.0001)) then
-                         CREDIT = CREDIT+PROB(I)-WK2(I)
-                         WK2(I) = PROB(I)
-                      else
-                         WK2(I) = WK2(I)+XMORE-CREDIT
-                         CREDIT = XMORE
-                         goto 295
-                      end if
-                   end if
-                   204 continue
-                end do
-             end do
-             goto 295
 
-          else
-
-             !           CONCENTRATION BY SIZE ON POINTS (POINTS HAVE PRIORITY, SO TREES
-             !           WILL BE KILLED BY SIZE ON ONE POINT BEFORE MOVING TO THE NEXT
-             !           POINT TO START WITH THE BIGGEST/SMALLEST TREES ON THAT POINT.
-
-             do J = 1,IPTINV
-                do I = 1,ITRN
-                   IX = IWORK1(I)
-                   if (ITRE(IX) .ne. J) goto 311
-                   LINCL = .false.
-                   if (ISPCC.eq.0 .or. ISPCC.eq.ISP(IX)) then
-                      LINCL = .true.
-                   else if (ISPCC.lt.0) then
-                      IGRP = -ISPCC
-                      IULIM = ISPGRP(IGRP,1)+1
-                      do IG = 2,IULIM
-                         if (ISP(IX) .eq. ISPGRP(IGRP,IG)) then
-                            LINCL = .true.
-                            goto 97
+                      select case (IP)
+                      case (1)
+                         XMORE = XMORE+PROB(I)*PRM(2)
+                         WK2(I) = 0.
+                      case (2)
+                         XMORE = XMORE+(AMAX1(0.0,PROB(I)-WK2(I))*PRM(2))
+                      case (3)
+                         TEMP = AMAX1(WK2(I),(PROB(I)*PRM(2)))
+                         if (TEMP .gt. WK2(I)) then
+                            XMORE = XMORE+TEMP-WK2(I)
                          end if
-                      end do
-                      97 continue
+                      case (4)
+                         XMORE = XMORE+WK2(I)*PRM(2)
+                         WK2(I) = 0.
+                      end select
                    end if
-                   if (LINCL .and. &
-                        & (PRM(3).le.DBH(IX) .and. DBH(IX).lt.PRM(4))) then
-                      TEMP = CREDIT+PROB(IX)-WK2(IX)
-                      if ((TEMP .le. XMORE).or. &
-                           & (ABS(TEMP-XMORE).lt.0.0001)) then
-                         CREDIT = CREDIT+PROB(IX)-WK2(IX)
-                         WK2(IX) = PROB(IX)
-                      else
-                         WK2(IX) = WK2(IX)+XMORE-CREDIT
-                         CREDIT = XMORE
-                         goto 295
-                      end if
-                   end if
-                   311 continue
+
                 end do
-             end do
-             goto 295
-          end if
+                if (DEBUG) write(JOSTND,*)'KPOINT,KBIG,ITRN,XMORE= ', &
+                     & KPOINT,KBIG,ITRN,XMORE
+                CREDIT = 0.
+                do I = 1,ITRN
+                   IWORK1(I) = IND1(I)
+                   if (KBIG .eq. 1) then
+                      WORK3(I) = (-1.0)* &
+                           & (DBH(I)+DG(I)/BRATIO(ISP(I),DBH(I),HT(I)))
+                   else
+                      WORK3(I) = DBH(I)+DG(I)/BRATIO(ISP(I),DBH(I),HT(I))
+                   end if
+                end do
+                call RDPSRT(ITRN,WORK3,IWORK1,.false.)
+                if (DEBUG) then
+                   write(JOSTND,*)'DBH= ',(DBH(IG),IG = 1,ITRN)
+                   write(JOSTND,*)'IWORK1= ',(IWORK1(IG),IG = 1,ITRN)
+                   write(JOSTND,*)'WK2= ',(WK2(IG),IG = 1,ITRN)
+                end if
 
-       end if
-    else if (ITRN .gt. 0 .and. KBIG .eq. 0 .and. KPOINT .eq. 0) then
+                if (KBIG.ge.1 .and. KPOINT.eq.0) then
 
-       !  NORMAL FIXMORT PROCESSING WHEN POINT OR SIZE CONCENTRATION
-       !  IS NOT IN EFFECT.
+                   !           CONCENTRATION BY SIZE ONLY
 
-       do I = 1,ITRN
-          LINCL = .false.
-          if (ISPCC.eq.0 .or. ISPCC.eq.ISP(I)) then
-             LINCL = .true.
-          else if (ISPCC.lt.0) then
-             IGRP = -ISPCC
-             IULIM = ISPGRP(IGRP,1)+1
-             do IG = 2,IULIM
-                if (ISP(I) .eq. ISPGRP(IGRP,IG)) then
+                   do I = 1,ITRN
+                      IX = IWORK1(I)
+                      LINCL = .false.
+                      if (ISPCC.eq.0 .or. ISPCC.eq.ISP(IX)) then
+                         LINCL = .true.
+                      else if (ISPCC.lt.0) then
+                         IGRP = -ISPCC
+                         IULIM = ISPGRP(IGRP,1)+1
+                         do IG = 2,IULIM
+                            if (ISP(IX) .eq. ISPGRP(IGRP,IG)) then
+                               LINCL = .true.
+                               goto 93
+                            end if
+                         end do
+                      end if
+                      93 continue
+                      if (LINCL .and. &
+                           & (PRM(3).le.DBH(IX) .and. DBH(IX).lt.PRM(4))) then
+                         TEMP = CREDIT+PROB(IX)-WK2(IX)
+                         if ((TEMP .le. XMORE).or. &
+                              & (ABS(TEMP-XMORE).lt.0.0001)) then
+                            CREDIT = CREDIT+PROB(IX)-WK2(IX)
+                            WK2(IX) = PROB(IX)
+                         else
+                            WK2(IX) = WK2(IX)+XMORE-CREDIT
+                            CREDIT = XMORE
+                            goto 295
+                         end if
+                      end if
+                   end do
+                   goto 295
+
+                else if (KPOINT.eq.1 .and. KBIG.eq.0) then
+
+                   !           CONCENTRATION ON POINTS ONLY
+
+                   do J = 1,IPTINV
+                      do I = 1,ITRN
+                         if (ITRE(I) .ne. J) goto 204
+                         LINCL = .false.
+                         if (ISPCC.eq.0 .or. ISPCC.eq.ISP(I)) then
+                            LINCL = .true.
+                         else if (ISPCC.lt.0) then
+                            IGRP = -ISPCC
+                            IULIM = ISPGRP(IGRP,1)+1
+                            do IG = 2,IULIM
+                               if (ISP(I) .eq. ISPGRP(IGRP,IG)) then
+                                  LINCL = .true.
+                                  goto 95
+                               end if
+                            end do
+                         end if
+                         95 continue
+                         if (LINCL .and. &
+                              & (PRM(3).le.DBH(I) .and. DBH(I).lt.PRM(4))) then
+                            TEMP = CREDIT+PROB(I)-WK2(I)
+                            if ((TEMP .le. XMORE).or. &
+                                 & (ABS(TEMP-XMORE).lt.0.0001)) then
+                               CREDIT = CREDIT+PROB(I)-WK2(I)
+                               WK2(I) = PROB(I)
+                            else
+                               WK2(I) = WK2(I)+XMORE-CREDIT
+                               CREDIT = XMORE
+                               goto 295
+                            end if
+                         end if
+                         204 continue
+                      end do
+                   end do
+                   goto 295
+
+                else
+
+                   !           CONCENTRATION BY SIZE ON POINTS (POINTS HAVE PRIORITY, SO TREES
+                   !           WILL BE KILLED BY SIZE ON ONE POINT BEFORE MOVING TO THE NEXT
+                   !           POINT TO START WITH THE BIGGEST/SMALLEST TREES ON THAT POINT.
+
+                   do J = 1,IPTINV
+                      do I = 1,ITRN
+                         IX = IWORK1(I)
+                         if (ITRE(IX) .ne. J) goto 311
+                         LINCL = .false.
+                         if (ISPCC.eq.0 .or. ISPCC.eq.ISP(IX)) then
+                            LINCL = .true.
+                         else if (ISPCC.lt.0) then
+                            IGRP = -ISPCC
+                            IULIM = ISPGRP(IGRP,1)+1
+                            do IG = 2,IULIM
+                               if (ISP(IX) .eq. ISPGRP(IGRP,IG)) then
+                                  LINCL = .true.
+                                  goto 97
+                               end if
+                            end do
+                            97 continue
+                         end if
+                         if (LINCL .and. &
+                              & (PRM(3).le.DBH(IX) .and. DBH(IX).lt.PRM(4))) then
+                            TEMP = CREDIT+PROB(IX)-WK2(IX)
+                            if ((TEMP .le. XMORE).or. &
+                                 & (ABS(TEMP-XMORE).lt.0.0001)) then
+                               CREDIT = CREDIT+PROB(IX)-WK2(IX)
+                               WK2(IX) = PROB(IX)
+                            else
+                               WK2(IX) = WK2(IX)+XMORE-CREDIT
+                               CREDIT = XMORE
+                               goto 295
+                            end if
+                         end if
+                         311 continue
+                      end do
+                   end do
+                   goto 295
+                end if
+
+             end if
+          else if (ITRN .gt. 0 .and. KBIG .eq. 0 .and. KPOINT .eq. 0) then
+
+             !  NORMAL FIXMORT PROCESSING WHEN POINT OR SIZE CONCENTRATION
+             !  IS NOT IN EFFECT.
+
+             do I = 1,ITRN
+                LINCL = .false.
+                if (ISPCC.eq.0 .or. ISPCC.eq.ISP(I)) then
                    LINCL = .true.
-                   goto 99
+                else if (ISPCC.lt.0) then
+                   IGRP = -ISPCC
+                   IULIM = ISPGRP(IGRP,1)+1
+                   do IG = 2,IULIM
+                      if (ISP(I) .eq. ISPGRP(IGRP,IG)) then
+                         LINCL = .true.
+                         goto 99
+                      end if
+                   end do
+                end if
+                99 continue
+                if (LINCL .and. &
+                     & (PRM(3).le.DBH(I) .and. DBH(I).lt.PRM(4))) then
+
+                   select case (IP)
+                   case (1)
+                      WK2(I) = PROB(I)*PRM(2)
+                   case (2)
+                      WK2(I) = WK2(I)+(AMAX1(0.0,PROB(I)-WK2(I))*PRM(2))
+                   case (3)
+                      WK2(I) = AMAX1(WK2(I),(PROB(I)*PRM(2)))
+                   case (4)
+                      WK2(I) = AMIN1(PROB(I),WK2(I)*PRM(2))
+                   end select
                 end if
              end do
           end if
-          99 continue
-          if (LINCL .and. &
-               & (PRM(3).le.DBH(I) .and. DBH(I).lt.PRM(4))) then
-
-             select case (IP)
-             case (1)
-                WK2(I) = PROB(I)*PRM(2)
-             case (2)
-                WK2(I) = WK2(I)+(AMAX1(0.0,PROB(I)-WK2(I))*PRM(2))
-             case (3)
-                WK2(I) = AMAX1(WK2(I),(PROB(I)*PRM(2)))
-             case (4)
-                WK2(I) = AMIN1(PROB(I),WK2(I)*PRM(2))
-             end select
-          end if
+          295 continue
        end do
     end if
-    295 continue
-    300 continue
+
+    ! END OF FIXMORT ACTIVITY PROCESS
+
     if (DEBUG)write(JOSTND,*) &
          & 'ITODO,WK2= ',ITODO,(WK2(IG),IG = 1,ITRN)
 

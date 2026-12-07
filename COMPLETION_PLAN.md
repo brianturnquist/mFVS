@@ -215,27 +215,55 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   - `/=` works in IF expressions (121).
 
   The comparison tool now ignores the run time in FVSSTAND headers, which
-  FIX03's decks were the first to write. NVEL has changes too, so commit
-  `volume/NVEL` first. After the commits, set `CORRECTED_REFERENCE` and
-  `CORRECTED_REFERENCE_NVEL` to them.
+  FIX03's decks were the first to write. `CORRECTED_REFERENCE` has been
+  FIX04's commit, `234b8a16`, since FIX05 began.
 
-- [ ] **FIX05: fix growth, mortality and fuel calculations.** These change
+- [x] **FIX05: fix growth, mortality and fuel calculations.** These change
   results. Report the effect on a representative stand for each one.
-  - [ ] 3: choose ADDTREES species by code (D5).
-  - [ ] 15 (CI, UT, EM, IE): apply the growth limit to the triple itself.
-  - [ ] 16 (WC, PN): bound the final increment (D6).
-  - [ ] 33 (OP, PN, WC): store attenuation by species.
-  - [ ] 34 (ON): use each tree's own bark ratio.
-  - [ ] 35 (WS): store the diameter growth after its upper bound is applied.
-  - [ ] 41 (CS, SN): weight redcedar height by density, with CS's zero guard.
-  - [ ] 43 (ON): count planted white pine in pine crown cover.
-  - [ ] 64 (NE): correct THINAUTO stocking (D7).
-  - [ ] 82: use the tree's own species for aspen stem volume (D8).
-  - [ ] 90 (OC, OP): give each hemlock height curve its own coefficients.
-  - [ ] 96 (NE): apply the poor-site spruce coefficients to one call only.
-  - [ ] 98 (CR): set the species 13 crown map from the forest on every call.
-  - [ ] 115 (EC): correct the small-tree diameter check (D12).
-  - [ ] 118 (AK): apply every FIXMORT scheduled in a cycle.
+  - [x] 3: choose ADDTREES species by code (D5).
+  - [x] 15 (CI, UT, EM, IE): apply the growth limit to the triple itself.
+  - [x] 16 (WC, PN): bound the final increment (D6).
+  - [x] 33 (OP, PN, WC): store attenuation by species.
+  - [x] 34 (ON): use each tree's own bark ratio.
+  - [x] 35 (WS): store the diameter growth after its upper bound is applied.
+  - [x] 41 (CS, SN): weight redcedar height by density, with CS's zero guard.
+  - [x] 43 (ON): count planted white pine in pine crown cover.
+  - [x] 64 (NE): correct THINAUTO stocking (D7).
+  - [x] 82: use the tree's own species for aspen stem volume (D8).
+  - [x] 90 (OC, OP): give each hemlock height curve its own coefficients.
+  - [x] 96 (NE): apply the poor-site spruce coefficients to one call only.
+  - [x] 98 (CR): set the species 13 crown map from the forest on every call.
+  - [x] 115 (EC): correct the small-tree diameter check (D12).
+  - [x] 118 (AK): apply every FIXMORT scheduled in a cycle.
+
+  *Done 7 December 2026.* On the existing decks, results change only in ON (34)
+  and WS (35). The other 22 defaults match `234b8a16`, except that OP, PN and WC
+  restart files hold the corrected calibration counts (33). `wst01.sum.save` was
+  updated. Thirteen new decks (`AKFix05` to `WCFix05`) and
+  `check_bug_repairs.py` (3, 82, 90 and 96) cover the fixes. Effects on the test
+  stands:
+
+  | Bug | Variants | Before | After |
+  |---|---|---|---|
+  | 3 | AK, CI, EM, IE, KT | Douglas-fir seedlings exported as 0 | Exported by FIA code |
+  | 15 | CI, EM, IE, UT | 30-year cubic volume, cottonwood | 0 to 0.2 percent lower |
+  | 16 | PN, WC | Listed growth of a 3-inch tree: 5.36 inches | 2.68 inches; same projection |
+  | 33 | OP, PN, WC | 30-year cubic volume, red alder: WC 1,572, PN 2,080 | 1,657 and 2,057 |
+  | 34 | ON | Hardwood test in 2024: 716 trees/ha, 253 m3/ha | 719 and 252 |
+  | 35 | WS | `wst01` in 2090: 15,927 cubic feet/acre | 15,842 |
+  | 41 | CS, SN | 30-foot redcedar: fuel model 6, 4.6-foot flames | Model 4; 12.2 feet (CS), 10.5 (SN) |
+  | 43 | ON | Planted white pine fire: fuel model 8 | Model 9, as for natural white pine |
+  | 64 | NE | THINAUTO never thins | Cuts 849 trees/acre to 495 |
+  | 98 | CR | Stand after a Black Hills stand: 3.6 tons/acre of foliage | 2.9, as when run first |
+  | 115 | EC | 1-foot hemlocks that reach 9.7 feet: 1.8 inches | 2.8 inches |
+  | 118 | AK | Two FIXMORTs of 0.9: 321 trees/acre left | 114 |
+
+  82, 90 and 96 changed no projection. No species uses the crown equation of 82,
+  and no NE keyword selects the volume method of 96. Fixing 90 removed the last
+  named COMMON block outside NVEL. 115 matters only when NOHTDREG calibrates the
+  height-diameter curve. After 43, ON's understory counts still leave out planted
+  species, which needs its own decision. After the commit, set
+  `CORRECTED_REFERENCE` to it.
 
 - [ ] **FIX06: fix BC and ON units, classes and reports.**
   - [ ] 2: apply the decay-code correction to metric tree input.

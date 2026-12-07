@@ -8618,8 +8618,8 @@ contains
 
                   end select
 
-                  if (DKK .lt.0.0) DK = D
-                  if (DK .lt. DK) DKK = DK+.01
+                  if (DKK .lt.0.0) DKK = D
+                  if (DK .lt. DKK) DK = DKK+.01
                   if (DEBUG)write(JOSTND,*)'I,ISPC,DBH,H,HK,DKK,DK= ',&
                        &I,ISPC,DBH(I),H,HK,DKK,DK
 

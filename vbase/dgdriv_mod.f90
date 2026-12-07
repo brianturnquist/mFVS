@@ -670,7 +670,6 @@ contains
     do ISPC = 1,CFG_MAXSP
 
        !  ONLY THESE SPECIES APPLY THE ORIGINAL ONE-THIRD GROWTH LIMIT.
-       !  THE LIMIT ITSELF IS SHARED; THE TRIPLE INDICES BELOW ARE NOT.
 
        select case (VARACD)
        case ('CI')
@@ -890,20 +889,9 @@ contains
           DG(ITRIPU) = (SQRT(DSQ+DDS*EXP(FRMT))-D)
 
           if (LLIMIT) then
-             !  CR TESTS EACH TRIPLE; EM/IE TEST THE PARENT'S GROWTH.
-             !  CI/UT ALSO WRITE THE PARENT, AS IN THE ORIGINAL ROUTINES.
-
-             if (VARACD.eq.'CR') then
-                GDIF = DG(ITRIPU)-WKI
-             else
-                GDIF = DG(I)-WKI
-             end if
+             GDIF = DG(ITRIPU)-WKI
              GLIM = WKI*0.33
-             if (VARACD.eq.'CI'.or.VARACD.eq.'UT') then
-                if (GDIF.gt.GLIM) DG(I) = WKI+GLIM
-             else
-                if (GDIF.gt.GLIM) DG(ITRIPU) = WKI+GLIM
-             end if
+             if (GDIF.gt.GLIM) DG(ITRIPU) = WKI+GLIM
           end if
 
           !  DWARF MISTLETOE EFFECTS.
@@ -919,20 +907,9 @@ contains
           DG(ITRIPL) = (SQRT(DSQ+DDS*EXP(FRMT))-D)
 
           if (LLIMIT) then
-             !  CR TESTS EACH TRIPLE; EM/IE TEST THE PARENT'S GROWTH.
-             !  CI/UT ALSO WRITE THE PARENT, AS IN THE ORIGINAL ROUTINES.
-
-             if (VARACD.eq.'CR') then
-                GDIF = DG(ITRIPL)-WKI
-             else
-                GDIF = DG(I)-WKI
-             end if
+             GDIF = DG(ITRIPL)-WKI
              GLIM = WKI*0.33
-             if (VARACD.eq.'CI'.or.VARACD.eq.'UT') then
-                if (GDIF.gt.GLIM) DG(I) = WKI+GLIM
-             else
-                if (GDIF.gt.GLIM) DG(ITRIPL) = WKI+GLIM
-             end if
+             if (GDIF.gt.GLIM) DG(ITRIPL) = WKI+GLIM
           end if
 
           !  DWARF MISTLETOE EFFECTS.
@@ -1646,22 +1623,12 @@ contains
           if (HT(I).le.4.5) then
              DG(I) = 0.0
           else
-             !  WC/PN APPLY THE UNSCALED BOUNDS FIRST, THEN OVERWRITE DG.
-             !  KEEP THAT ORIGINAL ORDER; DO NOT TURN THIS INTO A MODEL FIX.
-
-             if (VARACD.eq.'WC'.or.VARACD.eq.'PN') then
-                DG(I) = SQRT(D*D+EXP(WK2(I)+OLDRN(I)))-D
-             else
-                DG(I) = SQRT(D*D+EXP((WK2(I)+OLDRN(I)))*SCALE)-D
-             end if
+             DG(I) = SQRT(D*D+EXP((WK2(I)+OLDRN(I)))*SCALE)-D
              if (DG(I) .gt. D) DG(I) = D
 
              !   CALL DGBND TO SET BOUNDS ON VALUE OF DG.
 
              call DGBND (ISPC,DBH(I),DG(I))
-             if (VARACD.eq.'WC'.or.VARACD.eq.'PN') then
-                DG(I) = SQRT(D*D+EXP((WK2(I)+OLDRN(I)))*SCALE)-D
-             end if
           end if
           WORK1(I) = 0.
        end if

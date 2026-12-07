@@ -11,7 +11,6 @@
   !       SITEF_SI   calculates an approximate psi for a given site
   !       Note: Flewelling's curves are metric.
   !             Site Index is not adjusted for stump height.
-  !             These subroutines contain unique commons not in the include file.
 
 subroutine SITECV_F(SI,AGE,HTOP)
 
@@ -29,15 +28,15 @@ subroutine SITECV_F(SI,AGE,HTOP)
   real*4  :: OLD_SI,XK,B1,C,BETA,ALPHA,H1,YK,PPSI
   real*4  :: PSI,X,Z
 
-  save OLD_SI
-  common /SITEFPRM/XK,B1,C,BETA,ALPHA,H1,YK,PPSI
+  !     The coefficients for OLD_SI are kept between calls.
+  save OLD_SI,XK,B1,C,BETA,ALPHA,H1,YK,PPSI
 
   !                           determine if coefficients for this SI are
-  !                          already in siteprm. If not, get them.
+  !                          already saved. If not, get them.
   if (SI.ne. OLD_SI) then
      OLD_SI = SI
      call SITEF_SI(SI,PSI)
-     call SITEF_C (PSI)
+     call SITEF_C (PSI,XK,B1,C,BETA,ALPHA,H1,YK,PPSI)
   end if
   !                                         apply height-age equation.
   X = AGE-1.0
@@ -51,10 +50,10 @@ subroutine SITECV_F(SI,AGE,HTOP)
   return
 end
 
-subroutine SITEF_C(PSI)
+subroutine SITEF_C(PSI,XK,B1,C,BETA,ALPHA,H1,YK,PPSI)
 
   !     Purpose:  For a specified psi, calculates all of the height-age
-  !               model parameters, and stores them in /sitefprm/
+  !               model parameters, and returns them
 
   !     Current Date: FEB 2, 1994    J. FLEWELLING
 
@@ -66,7 +65,6 @@ subroutine SITEF_C(PSI)
   real*4  :: XK,B1,C,BETA,ALPHA,H1,YK,PPSI
   real*4  :: FP(10)
   integer*4 :: I
-  common /SITEFPRM/XK,B1,C,BETA,ALPHA,H1,YK,PPSI
   !                                                   R24 Coefficients
   data (FP(I),I = 1,5),FP(9)  /128.326, -2.54871, 5.33208, -9.00622,&
        &1.2, 52.7948/

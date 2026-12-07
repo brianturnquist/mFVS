@@ -16,12 +16,12 @@ module FMCROWW_FAMILY_MOD
 
 contains
 
-  subroutine FMCROWW_FAMILY (SPI,D,H,ITRNC,IC,HP,SG,XV)
+  subroutine FMCROWW_FAMILY (SPI,ISPC,D,H,ITRNC,IC,HP,SG,XV)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
 
-    integer :: SPI,IC,ITRNC
+    integer :: SPI,ISPC,IC,ITRNC
     real    :: D,H,HP,SG,XV(0:5)
 
     select case (CFG_VARIANTCD)
@@ -445,7 +445,7 @@ contains
          if (USE_CFVOL) then
            ! BC
 
-           call CFVOL (SPI,D,H,D*D*H,V,VM,XDUM3,.false.,.false.,XDUM2,&
+           call CFVOL (ISPC,D,H,D*D*H,V,VM,XDUM3,.false.,.false.,XDUM2,&
                 &ITRNC,LDUM1)
          else
            SCFDUM = 0
@@ -462,7 +462,7 @@ contains
            CTKFDUM = .false.
            BTKDUM = .false.
 
-           call NATCRS (V,VM,SCFDUM,BFDUM,SPI,D,H,.false.,&
+           call NATCRS (V,VM,SCFDUM,BFDUM,ISPC,D,H,.false.,&
                 &CRDUM,BRKDUM,ITRNC,VMDUM,BFVDUM,&
                 &RCDUM,DCYDUM,WDSTDUM,BIODUM,&
                 &LDDUM,CTKFDUM,BTKDUM,-1)

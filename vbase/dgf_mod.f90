@@ -109,8 +109,8 @@ contains
       !  PACIFIC FAMILY (CA, OC, OP, PN, WC).  COEFFICIENT BANK IB:
       !    1 = CA/OC (13 EQUATIONS), 2 = OP/PN (20), 3 = WC (19).
       !  OC AND OP PREDICT 10-YEAR GROWTH AND HALVE IT IN REAL SCALE.
-      !  CA/OC INDEX DGDSQ AND ATTEN BY SPECIES; OP/PN/WC INDEX THEM BY
-      !  EQUATION (FOUND_BUGS 33).  ONLY OP/PN/WC SET ISPDSQ (CALCOM).
+      !  CA/OC INDEX DGDSQ BY SPECIES; OP/PN/WC INDEX IT BY EQUATION.
+      !  ONLY OP/PN/WC SET ISPDSQ (CALCOM).
 
       ! SPECIES ORDER IN CA AND OC (OC CALLS SPECIES 4 GF):
       !  1=PC  2=IC  3=RC  4=WF  5=RF  6=SH  7=DF  8=WH  9=MH 10=WB
@@ -898,7 +898,7 @@ contains
                  &+ SASP
             DGDSQ(KSP) = DGDS(IDSQ,JSPC,IB)
          end if
-         ATTEN(KSP) = OBSERV(JSPC,IB)
+         ATTEN(ISPC) = OBSERV(JSPC,IB)
          SMCON(ISPC) = 0.
 
          if (DEBUG) then
@@ -7325,6 +7325,7 @@ contains
                DDSMAX = DDSMX1(ISPC) + DDSMX2(ISPC)*ALOG(ICR(I)*DBH(I))
                if (DDS .gt. DDSMAX) then
                   DDS = DDSMAX
+                  WK2(I) = DDS
                   if (DEBUG)write(JOSTND,8)I,ISPC
                   8 format(' ******WARNING DDS BOUND BEING INVOKED TREE,SPECIES=',&
                        &2I5)
@@ -9313,7 +9314,7 @@ contains
 
       logical :: DEBUG,LQUAL(72)
       logical :: LHYBRID,LMBLEAD
-      real    :: TEMD(MAXTRE),BAMSP(72,2)
+      real    :: TEMD(MAXTRE),BARKS(MAXTRE),BAMSP(72,2)
       real    :: B0(MAXEQ),B1(MAXEQ),B2(MAXEQ)
       real    :: BBAL(MAXEQ),BHT(MAXEQ),BSI(MAXEQ),BBA(MAXEQ)
       real    :: BDBHQ(MAXEQ),BAGS(MAXEQ),B95(MAXEQ)
@@ -9487,6 +9488,7 @@ contains
 
       do I = 1,CFG_MAXTRE
          TEMD(I) = DIAM(I)
+         BARKS(I) = 1.0
          4 continue
       end do
 
@@ -9626,6 +9628,7 @@ contains
             BARK = BRATIO(ISPC,D,HT(I))
             DIAGR = (D-DIAM(I))*BARK
             TEMD(I) = DIAGR
+            BARKS(I) = BARK
 
             !     FINAL ASSIGNMENT OF DDS AND WK2() IS NOW DONE AT THE END, TO ALLOW
             !     FOR MODIFICATION OF DIAMETER GROWTH PREDCITION (DIAGR) FOR THE HYBRID
@@ -9798,6 +9801,7 @@ contains
          do I3 = I1,I2
             I = IND1(I3)
             DIAGR = TEMD(I)
+            BARK = BARKS(I)
             if (DEBUG)&
                  &write(JOSTND,*)' I,DIAM,DIAGR,BARK= ',&
                  &I,DIAM(I),DIAGR,BARK

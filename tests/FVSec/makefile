@@ -1,5 +1,5 @@
 
-all : ect01 ect02 ECRegen
+all : ect01 ect02 ECRegen ECFix05
 
 ect01 : 
 	@echo Test ect01, basic functionality 
@@ -25,6 +25,12 @@ ECRegen :
 	rm -f ECRegen.out ECRegen.sum
 	-../../bin/FVS --variant=ec --keywordfile=ECRegen.key
 	@echo "Test ECRegen ended"
+
+ECFix05 :
+	@echo "Test ECFix05 (FIX05: bug 115)"
+	rm -f ECFix05.db ECFix05.out ECFix05.sum ECFix05.trl
+	-../../bin/FVS --variant=ec --keywordfile=ECFix05.key
+	@echo "Test ECFix05 ended"
 
 clean : 
 	rm -rfv ect.stop ect01.out ect01.sng ect01.sum FVS_Data.db FVSOut.db

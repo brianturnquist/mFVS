@@ -1,5 +1,5 @@
 
-all : wct01 wct02 WCRegen
+all : wct01 wct02 WCRegen WCFix05
 
 wct01 : 
 	@echo Test wct01, basic functionality 
@@ -25,6 +25,12 @@ WCRegen :
 	rm -f WCRegen.out WCRegen.sum
 	-../../bin/FVS --variant=wc --keywordfile=WCRegen.key
 	@echo "Test WCRegen ended"
+
+WCFix05 :
+	@echo "Test WCFix05 (FIX05: bugs 16 and 33)"
+	rm -f WCFix05.db WCFix05.out WCFix05.sum WCFix05.trl
+	-../../bin/FVS --variant=wc --keywordfile=WCFix05.key
+	@echo "Test WCFix05 ended"
 
 clean:
 	rm -rfv wct.stop wct01.out wct01.sng wct01.sum FVS_Data.db FVSOut.db

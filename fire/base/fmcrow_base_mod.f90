@@ -154,7 +154,7 @@ contains
           XV(J) = 0.0
        end do
 
-       call FMCROWW(SPI,D,H,ITR,IC,HP,SG,XV)
+       call FMCROWW(SPI,ISP(I),D,H,ITR,IC,HP,SG,XV)
 
        !       COPY TEMPORARY VALUES TO FFE ARRAY
 

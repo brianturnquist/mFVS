@@ -175,6 +175,40 @@ def repair_crown(text: str) -> str:
     return replace_once(text, "2I5,3F10.3,I5,F10.3", "3I5,2F10.3,I5,F10.3")
 
 
+def repair_nbolt(text: str) -> str:
+    """Bug 96: the poor-site red spruce coefficients apply to one call."""
+    text = re.sub(r"\bB([1-6])\(ISPC\)", r"C(\1)", text)
+    text = replace_once(text, "    real    :: ESTSHT,SAWBOL", "    real    :: C(6),ESTSHT,SAWBOL")
+    text = replace_once(text, "10 format(' ENTERING NBOLT ')\n", "10 format(' ENTERING NBOLT ')\n"
+                        "    C = [B1(ISPC),B2(ISPC),B3(ISPC),B4(ISPC),B5(ISPC),B6(ISPC)]\n")
+    poor = r"B1\(4\) = (\S+)\s+B2\(4\) = (\S+)\s+B3\(4\) = (\S+)\s+B4\(4\) = (\S+)\s+B5\(4\) = (\S+)\s+B6\(4\) = (\S+)"
+    return re.sub(poor, r"C = [\1,\2,\3,\4,\5,\6]", text)
+
+
+def repair_fmcrow(text: str) -> str:
+    """Bug 82: FMCROWW also receives the tree's species."""
+    return replace_once(text, "call FMCROWW(SPIE,D,", "call FMCROWW(SPIE,SPIW,D,")
+
+
+def repair_fmcrow_cr(text: str) -> str:
+    """Bug 98: the Black Hills crown equations apply to this stand only."""
+    text = replace_once(text, "    if ((KODFOR .eq.203) .or. (KODFOR .eq.207)) ISPMAP(13) = 25\n", "")
+    text = replace_once(text, "SPIE = ISPMAP(SPIW)\n", "SPIE = ISPMAP(SPIW)\n"
+                        "       if (SPIW .eq.13.and. (KODFOR .eq.203.or. KODFOR .eq.207)) SPIE = 25\n")
+    return repair_fmcrow(text)
+
+
+def repair_fmcroww(text: str) -> str:
+    """Bug 82: aspen stem volume uses the tree's own species."""
+    text, count = re.subn(r"(subroutine FMCROWW_\w+ *\(SPI,)", r"\1ISPC,", text, count=1)
+    assert count == 1
+    text, count = re.subn(r"(integer :: )(SPI,)", r"\1ISPC,\2", text, count=1)
+    assert count == 1
+    text, count = re.subn(r"(call CFVOL \(|call NATCRS \(V,VM,SCFDUM,BFDUM,)SPI,", r"\1ISPC,", text)
+    assert count == 1
+    return text
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
@@ -186,6 +220,13 @@ REPAIRS = {
     "canada/bc/initre_bc_mod.f90": repair_initre,
     "metric/vbase/initre_on_mod.f90": repair_initre,
     "canada/on/crown_on_mod.f90": repair_crown,
+    **{f"{path}/nbolt_{path[-2:]}_mod.f90": repair_nbolt for path in ("cs", "ls", "ne", "canada/on")},
+    "fire/cr/fmcrow_cr_mod.f90": repair_fmcrow_cr,
+    "canada/fire/bc/fmcrow_bc_mod.f90": repair_fmcrow,
+    **{f"fire/{v}/fmcrow_{v}_mod.f90": repair_fmcrow
+       for v in ("ak", "bm", "ca", "ci", "ec", "em", "ie", "op", "pn", "so", "tt", "ut", "ws")},
+    "canada/fire/bc/fmcroww_bc_mod.f90": repair_fmcroww,
+    "fire/base/fmcroww_base_mod.f90": repair_fmcroww,
 }
 
 
@@ -1993,7 +2034,7 @@ program CHECK_FMCROWW
 {calls}
   CFG_VARIANTCD = 'CS'
   XV = -9.0; D = 5.0; NLOG = 0
-  call FMCROWW_FAMILY(3,D,30.0,0,40,50.0,0.4,XV)
+  call FMCROWW_FAMILY(3,4,D,30.0,0,40,50.0,0.4,XV)
   if (UNBOUND_CALLS /= 1 .or. any(XV /= -9.0) .or. D /= 5.0 .or. NLOG /= 0) FAILED = FAILED + 1
   print '(a,i0,a,i0)', 'FMCROWW calls ', CALLS, ' failures ', FAILED
   if (FAILED /= 0) error stop 1
@@ -2041,10 +2082,10 @@ contains
     SPI2 = SPI1; D2 = D1; H2 = H1; IT2 = IT1; IC2 = IC1; HP2 = HP1; SG2 = SG1
     XV1 = -9.0; XV2 = -9.0
     NLOG = 0
-    call OLD(SPI1,D1,H1,IT1,IC1,HP1,SG1,XV1)
+    call OLD(SPI1,SPECIES + 1,D1,H1,IT1,IC1,HP1,SG1,XV1)
     N1 = NLOG; LOG1(:N1) = CALL_LOG(:N1)
     NLOG = 0
-    call FMCROWW_FAMILY(SPI2,D2,H2,IT2,IC2,HP2,SG2,XV2)
+    call FMCROWW_FAMILY(SPI2,SPECIES + 1,D2,H2,IT2,IC2,HP2,SG2,XV2)
     CALLS = CALLS + 1
     if (any(transfer(XV1,[0]) /= transfer(XV2,[0])) .or. transfer(D1,0) /= transfer(D2,0) .or. &
         transfer(H1,0) /= transfer(H2,0) .or. transfer(HP1,0) /= transfer(HP2,0) .or. &
@@ -2974,7 +3015,7 @@ contains
     DBHMIN = 5.0; BFMIND = 9.0
     BA = 110.0
     ! Both orders of site index for species 4 run in sequence, so the NE
-    ! table changes (bug 96) are compared as they persist between calls.
+    ! poor-site coefficients (bug 96) cannot persist between calls unseen.
     do ORDER = 1, 2
       do ISPC = 1, NATIVE_SPECIES
         do I = 1, size(DS)
@@ -3444,10 +3485,10 @@ def fmcrow_static(tables, revision: str, work: Path) -> list[str]:
     module = file_statements(work, "fmcrow_family_mod.f90", (ROOT / FAMILIES["FMCROW"][0]).read_text())
     declarations = list(map(squeeze, module))
     native = (ROOT / "base/native_extents_mod.f90").read_text()
-    start = module.index("if (CR_FOREST_MAP) then")
+    start = module.index("call DBCHK (DEBUG,'FMCROW',6,ICYC)")
     worker = list(map(squeeze, module[start:module.index("end subroutine COMPUTE_CROWN_WEIGHTS")]))
     east_test = ["if(any(EAST==SPIW))then", "callFMCROWE(SPIE,SPIW,D,H,IC,SG,XV)", "else",
-                 "callFMCROWW(SPIE,D,H,ITR,IC,HP,SG,XV)", "endif"]
+                 "callFMCROWW(SPIE,SPIW,D,H,ITR,IC,HP,SG,XV)", "endif"]
     cases = ["select case (CFG_VARIANTCD)"]
     for table, original, variants in tables:
         source = file_statements(work, f"old/{original}", git_show(revision, original))
@@ -3463,8 +3504,7 @@ def fmcrow_static(tables, revision: str, work: Path) -> list[str]:
         projected = resolve_flags(worker, flags)
         at = projected.index(east_test[0])
         projected[at:at + len(east_test)] = ["callFMCROWE(SPIE,SPIW,D,H,IC,SG,XV)"] if table == "SN" else ["<EAST>"]
-        first = next(i for i, s in enumerate(source) if s.startswith("if ((KODFOR") or
-                     s == "call DBCHK (DEBUG,'FMCROW',6,ICYC)")
+        first = source.index("call DBCHK (DEBUG,'FMCROW',6,ICYC)")
         body = [squeeze(s) for s in source[first:source.index(f"end subroutine FMCROW_{table}")]]
         # SPIW was just set to ISP(I); SN computes the same map index in one step.
         body = ["SG=V2T(SPIW)" if s == "SG=V2T(ISP(I))" else s for s in body]
@@ -3476,7 +3516,7 @@ def fmcrow_static(tables, revision: str, work: Path) -> list[str]:
         else:
             at = next(i for i, s in enumerate(body) if s in ("selectcase(SPIW)", "selectcase(ISP(I))"))
             expected = ["callFMCROWE(SPIE,SPIW,D,H,IC,SG,XV)", "casedefault",
-                        "callFMCROWW(SPIE,D,H,ITR,IC,HP,SG,XV)", "endselect"]
+                        "callFMCROWW(SPIE,SPIW,D,H,ITR,IC,HP,SG,XV)", "endselect"]
             if body[at + 2:at + 6] != expected:
                 errors.append(f"FMCROW_{table}: the crown equation calls differ (check 3)")
             body[at:at + 6] = ["<EAST>"]
@@ -3548,10 +3588,10 @@ module FMCROWW_MOD
   use PROBE_LOG_MOD, only: RECORD
   implicit none
 contains
-  subroutine FMCROWW(SPI, D, H, ITRNC, IC, HP, SG, XV)
-    integer :: SPI, ITRNC, IC, J
+  subroutine FMCROWW(SPI, ISPC, D, H, ITRNC, IC, HP, SG, XV)
+    integer :: SPI, ISPC, ITRNC, IC, J
     real :: D, H, HP, SG, XV(0:5)
-    call RECORD([83, SPI, transfer(D, 0), transfer(H, 0), ITRNC, IC, transfer(HP, 0), transfer(SG, 0)])
+    call RECORD([83, SPI, ISPC, transfer(D, 0), transfer(H, 0), ITRNC, IC, transfer(HP, 0), transfer(SG, 0)])
     XV = [(0.125 * J + 0.01 * SPI + 0.001 * D, J = 0, 5)]
   end subroutine FMCROWW
 end module FMCROWW_MOD

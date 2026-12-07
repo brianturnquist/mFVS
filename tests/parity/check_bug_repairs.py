@@ -2,10 +2,16 @@
 
   python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
 
+Bug 3: the seedlings that ADDTREES exports must be counted by FIA code.
 Bug 8: an ADDTREES activity with one parameter and no reply from its program
 must use that parameter and delete the empty reply file. The check adds the
 activity itself, because no keyword can. ESADDT is compiled with its unset integers made 1.
 Bug 14: FMMODSEL must return fuel model 8 when no model has any weight.
+Bug 82: an aspen's stem volume must come from the tree's own species. No
+variant uses that crown equation, so the check calls the routine.
+Bug 90: ORGANON's two western hemlock curves must not change each other.
+Bug 96: one poor-site red spruce must not change later bolt counts. No NE
+keyword selects the volume method that counts bolts.
 Bug 97: EM board-foot methods 2 and 7 must return their equation. Only the API
 can select them. Before the repair, the result included an unset local, so
 the check compiles the routine with unset locals made NaN. It uses the module
@@ -150,6 +156,117 @@ ESADDT_DRIVER = """program ESADDT_CHECK
 end program ESADDT_CHECK
 """
 
+# Every species of a variant as one seedling record, its number as its trees per acre.
+SEEDLING_DRIVER = """program SEEDLING_CHECK
+  use ESADDT_MOD, only: ESADDT
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
+  use OPCACT_MOD, only: OPCACT
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  use VARCFG_MOD, only: CFG_MAXSP
+  use ARRAYS_MOD, only: DBH, ISP, PROB
+  use CONTRL_MOD, only: ITRN
+  implicit none
+  character(len=80) :: LINE
+  integer :: I,KODE
+  real :: FIELD(20)
+
+  call FVS_SELECT_VARIANT('@VARIANT@',KODE)
+  LINE = '--keywordfile=addt.key --stoppoint=1,1990'
+  call fvsSetCmdLine(LINE,len_trim(LINE),KODE)
+  call FVS(KODE)
+  ITRN = CFG_MAXSP
+  do I = 1,ITRN
+    ISP(I) = I
+    DBH(I) = 0.5
+    PROB(I) = I
+  end do
+  call fvsAddActivity(1990,432,[3.d0],1,KODE)
+  call OPCACT(KODE,'echo')
+  call ESADDT(1)
+  open(50,file='addt_ADDT_1999_@UPPER@.es1',status='old')
+  read(50,*)
+  read(50,*) FIELD(2:20)
+  print '(8I4)', nint(FIELD(13:20))
+end program SEEDLING_CHECK
+"""
+# Species numbers of grand fir, subalpine fir, larch, lodgepole pine, white pine,
+# Engelmann spruce, ponderosa pine and Douglas-fir. Zero: not in the variant.
+SEEDLINGS = {"ak": [0, 2, 0, 9, 0, 0, 0, 0], "em": [0, 9, 2, 7, 0, 8, 10, 3], "ie": [4, 9, 2, 7, 1, 8, 10, 3],
+             "pn": [3, 4, 0, 11, 14, 10, 15, 16]}
+
+ASPEN_DRIVER = """program ASPEN_CHECK
+  use FMCROWW_MOD, only: FMCROWW
+  use NATCRS_MOD, only: NATCRS
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  implicit none
+  integer, parameter :: ASPEN = 18
+  character(len=80) :: LINE
+  character(len=1) :: LIVE
+  integer :: KODE,SPECIES(2),I
+  real :: D,FOLIAGE(2),XV(0:5),V(2),VM,SCF,BF,VMAX,BFMAX,BIO(15)
+  logical :: CTK,BTK
+
+  call FVS_SELECT_VARIANT('ie',KODE)
+  LINE = '--keywordfile=addt.key --stoppoint=1,1990'
+  call fvsSetCmdLine(LINE,len_trim(LINE),KODE)
+  call FVS(KODE)
+  SPECIES = [ASPEN,2]
+  do I = 1,2
+    D = 12.
+    BIO = 0.
+    LIVE = 'L'
+    call NATCRS(V(I),VM,SCF,BF,SPECIES(I),D,60.,.false.,0,0.,0,VMAX,BFMAX,0.,0,0,BIO,LIVE,CTK,BTK,-1)
+    D = 12.
+    XV = 0.
+    call FMCROWW(2,SPECIES(I),D,60.,0,50,80.,20.,XV)
+    FOLIAGE(I) = XV(0)
+  end do
+  ! Foliage is 0.5 + 0.2*V + 89.2*D*D kilograms, with V in cubic metres.
+  if (abs(V(1)-V(2)).lt.0.5) stop 1
+  if (.not.abs((FOLIAGE(1)-FOLIAGE(2))-0.2*0.028317*(V(1)-V(2))*2.2046).le.2.e-3) then
+    write(*,*) V,FOLIAGE
+    stop 2
+  end if
+end program ASPEN_CHECK
+"""
+
+HEMLOCK_DRIVER = """program HEMLOCK_CHECK
+  implicit none
+  real :: AGE,EDIT(2),GROW(2)
+  integer :: I
+
+  do I = 1,10
+    AGE = 10.*I
+    call SITECV_F_EDIT(30.,AGE,EDIT(1))
+    call SITECV_F(31.3716,AGE,GROW(1))
+    call SITECV_F_EDIT(30.,AGE,EDIT(2))
+    call SITECV_F(31.3716,AGE,GROW(2))
+    if (EDIT(1).ne.EDIT(2).or.GROW(1).ne.GROW(2)) stop 1
+  end do
+end program HEMLOCK_CHECK
+"""
+
+NBOLT_DRIVER = """program NBOLT_CHECK
+  use NBOLT_FAMILY_MOD, only: NBOLT_FAMILY
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  use PLOT_MOD, only: BA
+  implicit none
+  include 'PRGPRM.f90'
+  real :: LIMIT(MAXSP),SITE(3)
+  integer :: I,SAW,PULP(3),KODE
+
+  call FVS_SELECT_VARIANT('ne',KODE)
+  BA = 110.
+  LIMIT = 5.
+  SITE = [65.,30.,65.]
+  do I = 1,3
+    call NBOLT_FAMILY(4,60.,14.,LIMIT,LIMIT,SITE(I),4.,9.,6,.false.,SAW,PULP(I))
+  end do
+  if (PULP(1).ne.5.or.PULP(3).ne.5) stop 1
+end program NBOLT_CHECK
+"""
+
 FMMODSEL_DRIVER = """program FMMODSEL_CHECK
   use FMMODSEL_MOD, only: FMMODSEL
   use FMFCOM_MOD, only: FMOD, FWT, NFMODS
@@ -166,15 +283,15 @@ end program FMMODSEL_CHECK
 """
 
 
-def run_driver(tree: Path, bug: str, source: str, driver: str, *flags: str, files: dict[str, str] | None = None) -> str:
-    """Compile one module again with FLAGS, link a driver to the tree's library and run it."""
+def run_driver(tree: Path, bug: str, source: str | None, driver: str, *flags: str, files: dict[str, str] | None = None) -> str:
+    """Compile SOURCE, if any, again with FLAGS, link a driver to the tree's library and run it."""
     with tempfile.TemporaryDirectory(prefix="mfvs-repair-") as name:
         work = Path(name)
         for file, text in {"driver.f90": driver, **(files or {})}.items():
             (work / file).write_text(text)
         library = next(path for path in (tree / "bin/FVS.so", tree / "bin/FVS.dll") if path.is_file())
         subprocess.run(["gfortran", "-O0", "-cpp", "-DCMPgcc", "-w", *flags, "-ffpe-trap=",
-                        f"-I{tree / 'bin/FVS_buildDir'}", str(tree / source), "driver.f90",
+                        f"-I{tree / 'bin/FVS_buildDir'}", *([str(tree / source)] if source else []), "driver.f90",
                         str(library), "-o", "driver"], cwd=work, check=True)
         run = subprocess.run([work / "driver"], cwd=work, capture_output=True, text=True,
                              env={**os.environ, "DYLD_LIBRARY_PATH": str(tree / "bin"),
@@ -186,6 +303,30 @@ def run_driver(tree: Path, bug: str, source: str, driver: str, *flags: str, file
 def check_addtrees(tree: Path) -> None:
     run_driver(tree, "8", "estb/esaddt_mod.f90", ESADDT_DRIVER, "-finit-integer=1", files={"addt.key": ESADDT_KEYWORDS})
     print("PASS bug 8: ADDTREES with one parameter and no reply")
+
+
+def check_seedlings(tree: Path) -> None:
+    for variant, expected in SEEDLINGS.items():
+        driver = SEEDLING_DRIVER.replace("@VARIANT@", variant).replace("@UPPER@", variant.upper())
+        output = run_driver(tree, "3", "estb/esaddt_mod.f90", driver, files={"addt.key": ESADDT_KEYWORDS})
+        found = [int(value) for value in output.splitlines()[-1].split()]
+        assert found == expected, f"bug 3: {variant} exports {found}, not {expected}"
+    print(f"PASS bug 3: ADDTREES seedlings in {len(SEEDLINGS)} variants")
+
+
+def check_aspen(tree: Path) -> None:
+    run_driver(tree, "82", "vbase/fmcroww_family_mod.f90", ASPEN_DRIVER, files={"addt.key": ESADDT_KEYWORDS})
+    print("PASS bug 82: aspen crown weights use the tree's own species")
+
+
+def check_hemlock(tree: Path) -> None:
+    run_driver(tree, "90", None, HEMLOCK_DRIVER)
+    print("PASS bug 90: interleaved western hemlock curves")
+
+
+def check_red_spruce(tree: Path) -> None:
+    run_driver(tree, "96", "vbase/nbolt_family_mod.f90", NBOLT_DRIVER)
+    print("PASS bug 96: red spruce bolts after a poor site")
 
 
 def check_fuel_failsafe(tree: Path) -> None:
@@ -222,7 +363,8 @@ def main() -> None:
     parser.add_argument("tree", type=Path, help="source tree with a finished Make build in its bin folder")
     tree = parser.parse_args().tree.resolve()
     failures = []
-    for check in (check_addtrees, check_fuel_failsafe, check_em_board_feet, check_coltext):
+    for check in (check_seedlings, check_addtrees, check_fuel_failsafe, check_aspen, check_hemlock, check_red_spruce,
+                   check_em_board_feet, check_coltext):
         try:
             check(tree)
         except AssertionError as error:

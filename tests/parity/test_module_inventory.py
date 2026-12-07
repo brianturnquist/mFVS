@@ -42,7 +42,7 @@ class ModuleInventoryChecks(unittest.TestCase):
 
     def test_former_common_state_has_one_module_owner(self) -> None:
         # MOD26: every former COMMON block has one owner module with state;
-        # only the documented layouts remain named COMMON.
+        # no named COMMON remains outside NVEL.
         live = {b["name"] for b in self.index["common_layouts"]}
         self.assertEqual(live, LIVE_COMMON)
         grouped = set(" ".join(OWNERS.values()).split())
@@ -75,12 +75,10 @@ class ModuleInventoryChecks(unittest.TestCase):
 
     def test_common_blocks_have_one_layout_in_the_union(self) -> None:
         # SP12: one program links every variant's sources, so each named
-        # COMMON must have one storage layout across the union. The inline blocks
-        # each belong to one file set.
-        # SITEFPRM (ORGANON) is declared more than once, with other member names
-        # and H1 INTEGER*4 where WHPHG has REAL*4, but the same storage. MOD21
-        # made TAPER (BC's LOG and VLM), BECREF, VOLMET and FVSVOLCOM module
-        # variables of their routines' modules.
+        # COMMON must have one storage layout across the union. None is left
+        # since the bug 90 repair removed ORGANON's SITEFPRM. MOD21 made TAPER
+        # (BC's LOG and VLM), BECREF, VOLMET and FVSVOLCOM module variables of
+        # their routines' modules.
         size = {"real": 4, "integer": 4, "logical": 4, "real*8": 8, "doubleprecision": 8}
 
         def shape(block: dict, member: str) -> tuple:
@@ -104,14 +102,13 @@ class ModuleInventoryChecks(unittest.TestCase):
             with self.subTest(common=name):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
-        self.assertEqual(inline, STATE_BOUNDARY)
+        self.assertEqual(inline, LIVE_COMMON)
         validator = self.unit("fiavbc/nvb_region_check_mod.f90", "NVB_REGION_CHECK")["id"]
         plot = next(m for m in self.index["module_state"] if m["module"] == "PLOT_MOD")
         self.assertLessEqual({"CPVREF", "DBCN", "ECOREG", "FIAJSP", "JSP", "MGMID", "NPLT", "NSP", "PLNJSP"},
                              set(plot["declarations"]))
         access = next(user for user in plot["users"] if user["unit"] == validator)
         self.assertEqual(access["assignments"], ["ECOREG"])
-        self.assertEqual({n for n, f in layouts.items() if len(f) > 1}, {"SITEFPRM"})
 
     def test_native_entry_contracts_remain_separate(self) -> None:
         # SP12: one DGF for every variant. EM's entry, which receives IDTYPE,

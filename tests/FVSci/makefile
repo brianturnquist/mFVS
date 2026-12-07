@@ -1,5 +1,5 @@
 
-all : cit01 cit02 CIRegen
+all : cit01 cit02 CIRegen CIFix05
 
 cit01 : 
 	@echo Test cit01, basic functionality 
@@ -25,6 +25,12 @@ CIRegen :
 	rm -f CIRegen.out CIRegen.sum
 	-../../bin/FVS --variant=ci --keywordfile=CIRegen.key
 	@echo "Test CIRegen ended"
+
+CIFix05 :
+	@echo "Test CIFix05 (FIX05: bug 15)"
+	rm -f CIFix05.db CIFix05.out CIFix05.sum CIFix05.trl
+	-../../bin/FVS --variant=ci --keywordfile=CIFix05.key
+	@echo "Test CIFix05 ended"
 
 clean : 
 	rm -rfv cit.stop cit01.out cit01.sng cit01.sum FVS_Data.db FVSOut.db

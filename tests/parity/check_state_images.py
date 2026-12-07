@@ -63,7 +63,7 @@ import sys
 sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 
 from check_suite import make_command, repair_bug_114, snapshot, variants_in
-from module_inventory import STATE_BOUNDARY, STATE_OWNERS
+from module_inventory import LIVE_COMMON, STATE_BOUNDARY, STATE_OWNERS
 from prepare_builds import CORRECTED_REFERENCE, ROOT, git
 
 PROBE = "mfvs_state_probe/state_probe.f90"
@@ -401,7 +401,7 @@ def static_checks(reference: dict, candidate: dict, plan: dict, problems: list[s
     # are __<module>_MOD_<name> and EQUIVALENCE storage contains a dot.
     exported = sorted(symbol for symbol, (_, external, data) in owner_symbols(library).items()
                       if external and data and re.fullmatch(r"[a-z][a-z0-9_]*_", symbol))
-    allowed = {name.lower() + "_" for name in STATE_BOUNDARY}
+    allowed = {name.lower() + "_" for name in LIVE_COMMON}
     failures += [f"exported COMMON block {symbol}" for symbol in exported if symbol not in allowed]
     return failures
 

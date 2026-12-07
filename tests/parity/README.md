@@ -476,8 +476,8 @@ pre-repair build all four deck checks fail.
 python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
 ```
 
-These direct checks cover bugs 8, 14, 97, 105 and 122, which depend on unset or
-neighbouring memory or that no known deck reaches. The tree needs a finished Make build. The check uses GNU
+These direct checks cover bugs 3, 8, 14, 82, 90, 96, 97, 105 and 122, which
+depend on unset or neighbouring memory or which no known deck shows. The tree needs a finished Make build. The check uses GNU
 Fortran and AddressSanitizer (Apple's `clang` on macOS, otherwise `gcc`).
 
 ## Focused NVEL correctness repairs

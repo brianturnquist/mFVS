@@ -921,17 +921,13 @@ contains
       include 'FMPARM.f90'
 
       ! Variables
-      integer, intent(inout) :: ISPMAP(:)
+      integer, intent(in) :: ISPMAP(:)
       integer, intent(in) :: EAST(:)
       logical, intent(in) :: PERCENTILES,CR_FOREST_MAP,WC_JUNIPER,REPORT_TOTAL
       logical :: DEBUG
       integer :: I,J,IC,HPOINT(MAXTRE)
       integer :: ITR,SPIW,SPIE
       real    :: D,H,HPCT(MAXTRE),HP,SG,JUNK,XV(0:5),CRTOT
-
-      if (CR_FOREST_MAP) then
-         if ((KODFOR .eq.203) .or. (KODFOR .eq.207)) ISPMAP(13) = 25
-      end if
 
       !     CHECK FOR DEBUG
 
@@ -971,6 +967,9 @@ contains
 
          SPIW = ISP(I)
          SPIE = ISPMAP(SPIW)
+         if (CR_FOREST_MAP) then
+            if (SPIW .eq.13.and. (KODFOR .eq.203.or. KODFOR .eq.207)) SPIE = 25
+         end if
          if (WC_JUNIPER) then
             if (VARACD .eq. 'WC' .and. SPIW .eq. 6) SPIE = 0
          end if
@@ -994,7 +993,7 @@ contains
          if (any(EAST == SPIW)) then
             call FMCROWE(SPIE,SPIW,D,H,IC,SG,XV)
          else
-            call FMCROWW(SPIE,D,H,ITR,IC,HP,SG,XV)
+            call FMCROWW(SPIE,SPIW,D,H,ITR,IC,HP,SG,XV)
          end if
 
          !       COPY TEMPORARY VALUES TO FFE ARRAY

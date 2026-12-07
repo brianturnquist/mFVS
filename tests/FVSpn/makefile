@@ -1,5 +1,5 @@
 
-all : pnt01 pnt02 PNRegen
+all : pnt01 pnt02 PNRegen PNFix05
 
 pnt01 : 
 	@echo Test pnt01, basic functionality 
@@ -25,6 +25,12 @@ PNRegen :
 	rm -f PNRegen.out PNRegen.sum
 	-../../bin/FVS --variant=pn --keywordfile=PNRegen.key
 	@echo "Test PNRegen ended"
+
+PNFix05 :
+	@echo "Test PNFix05 (FIX05: bugs 16 and 33)"
+	rm -f PNFix05.db PNFix05.out PNFix05.sum PNFix05.trl
+	-../../bin/FVS --variant=pn --keywordfile=PNFix05.key
+	@echo "Test PNFix05 ended"
 
 clean : 
 	rm -rfv pnt.stop pnt01.out pnt01.sng pnt01.sum FVS_Data.db FVSOut.db

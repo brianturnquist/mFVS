@@ -92,11 +92,11 @@ STATE_OWNERS = {
     "KEYCOM": "KEYCOM_MOD", "CKEYFN": "KEYRDR_MOD", "INTREECOM": "INTREE_MOD", "QFACOM": "CUTQFA_MOD",
     "RANCOM": "RANN_MOD", "ESRNCM": "ESRANN_MOD", "DMRNCM": "DMRANN_MOD", "RRANN": "RDRANN_MOD",
 }
-# Named COMMON that stays at the ORGANON library boundary. DOR07 removed
-# ORGANON's INFO, whose members nothing referenced.
+# ORGANON's COMMON, which older reference commits still have. DOR07 removed
+# INFO, whose members nothing referenced, and the bug 90 repair SITEFPRM.
 STATE_BOUNDARY = {"SITEFPRM"}
-# The FIAVBC repair retired the last internal named COMMON, PLTCHR.
-LIVE_COMMON = STATE_BOUNDARY
+# No named COMMON remains outside NVEL.
+LIVE_COMMON = set()
 # MOD26: the Fortran includes that remain in the selection outside NVEL. They
 # declare named constants only; shared state belongs in modules.
 PARAMETER_INCLUDES = {"common/PRGPRM.f90", "fire/base/common/FMPARM.f90", "rd/RDPARM.f90"}

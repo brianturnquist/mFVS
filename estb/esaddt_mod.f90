@@ -14,12 +14,11 @@ contains
 
   subroutine ESADDT(ICALL)
     use MYOPEN_MOD, only: MYOPEN
-    use VARCFG_MOD, only: CFG_VARIANTCD
     use DBCHK_MOD, only: DBCHK
     use OPFIND_MOD, only: OPFIND, OPGET, OPGETC, OPDONE, OPDEL1
     use OPRDAT_MOD, only: OPRDAT
     use ARRAYS_MOD, only: DBH, ISP, PROB
-    use PLOT_MOD, only: NPLT, IASPEC, ISLOP, KODTYP, ATBA, ELEV, GROSPC, OLDBA, SDIAC, SDIBC
+    use PLOT_MOD, only: FIAJSP, NPLT, IASPEC, ISLOP, KODTYP, ATBA, ELEV, GROSPC, OLDBA, SDIAC, SDIBC
     use CONTRL_MOD, only: VARACD, KWDFIL, ICYC, ITRN, JOSTND, IY
     implicit none
 
@@ -40,10 +39,6 @@ contains
     integer :: FNO
     real    :: PRMS(2),SUM,SUMSP(8)
     integer :: IDANUW
-    integer :: IDF
-
-    !     KEEP THE FORMER ESTB/STRP SEEDLING BINS, INCLUDING THEIR KNOWN
-    !     SPECIES-INDEX DEFECTS. A SCIENTIFIC CORRECTION IS A SEPARATE TASK.
 
     !     ADDTREES CODE = 432
 
@@ -52,9 +47,6 @@ contains
 
     !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
 
-    !     IDF IS THE PSME SEEDLING BIN (SP04: A RUNTIME VALUE, NOT A PARAMETER).
-    IDF = MERGE(5,3,CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'CI'.or.&
-         &CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'IE'.or.CFG_VARIANTCD.eq.'KT')
     IDANUW = ICALL
 
     !     SET THE DEBUG OPTION
@@ -166,30 +158,29 @@ contains
              write(FNO,'(F30.1)',ERR = 101) OLDBA/GROSPC !ba       (10)
              write(FNO,'(F30.1)',ERR = 101) ATBA/GROSPC !aba      (11)
              SUM = 0.0
-             do I = 1,8
-                SUMSP = 0.0
-             end do
+             SUMSP = 0.0
              do I = 1,ITRN
                 if (DBH(I) .gt.1.0) then
                    SUM = SUM + PROB(I)
                 else
-                   select case (ISP(I))
-                   case (4) ! ABGR
+                   ! A species that the variant lacks stays at zero.
+                   select case (FIAJSP(ISP(I)))
+                   case ('017') ! ABGR
                       SUMSP(1) = SUMSP(1) + PROB(I)
-                   case (9) ! ABLA
+                   case ('019') ! ABLA
                       SUMSP(2) = SUMSP(2) + PROB(I)
-                   case (2) ! LAOC
+                   case ('073') ! LAOC
                       SUMSP(3) = SUMSP(3) + PROB(I)
-                   case (7) ! PICO
+                   case ('108') ! PICO
                       SUMSP(4) = SUMSP(4) + PROB(I)
-                   case (1) ! PIMO
+                   case ('119') ! PIMO
                       SUMSP(5) = SUMSP(5) + PROB(I)
-                   case (8) ! PIEN
+                   case ('093') ! PIEN
                       SUMSP(6) = SUMSP(6) + PROB(I)
-                   case (10) ! PIPO
+                   case ('122') ! PIPO
                       SUMSP(7) = SUMSP(7) + PROB(I)
-                   case default ! PSME (IDF): FORMER ESTB = 5, FORMER STRP = 3
-                      if (ISP(I).eq.IDF) SUMSP(8) = SUMSP(8) + PROB(I)
+                   case ('202') ! PSME
+                      SUMSP(8) = SUMSP(8) + PROB(I)
                    end select
                 end if
              end do
