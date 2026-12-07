@@ -1,0 +1,385 @@
+# mFVS completion plan: bug fixes, final merges and file names
+
+Created 7 December 2026 at `48de2325`. It replaces `MODERNIZATION_PLAN.md`,
+which stays readable with `git show 48de2325:MODERNIZATION_PLAN.md`.
+
+The work runs in three phases:
+
+1. **FIX**: fix every open bug in [FOUND_BUGS.md](FOUND_BUGS.md).
+2. **MRG**: finish the ten merges that bugs held up, then MRG04 in subtasks.
+3. **NAM**: remove `_mod` and `_family` from file names, keeping Git history.
+
+Renaming comes last so that files about to be merged away are not renamed
+first. Until then, new merged modules keep the `name_family_mod.f90` form,
+because the test tools recognize it.
+
+## Decisions
+
+D2 and D3 were accepted on 7 December 2026. Each task uses the other
+recommendations below unless you change them here before the task starts.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| D1 | Port all of upstream `5315d09e` and `5d725206`, or only the parts that fix recorded bugs? | Port all of it, bug fixes first (FIX02). The rest adds symbolic operators in expressions, API volume settings and table-column functions. |
+| D2 | Several fixes change U.S. results, so mFVS will no longer match USFS FVS in those cases. Accept this? | **Accepted.** Give the before and after results in each commit. [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md) reports the defects to USFS. |
+| D3 | Bugs 60, 72, 91, 93 and possibly 70 and 94 change the restart file. How are old `.stop` files handled? | **Accepted.** Make one layout change with a version number. Refuse older files with a clear message. |
+| D4 | Bugs 21 and 23: which metric units? | Report SDI per hectare before and after thinning. Leave CCF and relative density unconverted. Convert the newer variables like their older counterparts. Store in `BoardM` the merchantable volume that the report prints. |
+| D5 | Bug 3: does the external ADDTREES model apply to AK? | Choose species by FIA code in every variant. Report zero for species the variant lacks. |
+| D6 | Bug 16 (WC, PN): which value do the diameter-growth bounds apply to? | The final, scaled increment. |
+| D7 | Bug 64 (NE THINAUTO): what is intended? | Treat RSD as a fraction, divide group 4 by its own density and distribute miscellaneous trees once. |
+| D8 | Bug 82: which species gives an aspen's stem volume? | The tree's own species, not crown group 2. |
+| D9 | Bug 95 (OP): what do `PB` and `WA` map to? | `WA` to red alder (`RA`), `PB` to other (`OT`). |
+| D10 | Bug 102 (CS, SN): what do potential-fire reports show without a crown-fire calculation? | A blank fire type, and 0 for POTTYP. |
+| D11 | Bug 113 (BC): drop the unused height-growth table from the listing, or apply it? | Drop it. Growth does not change. |
+| D12 | Bug 115 (EC): use SO's form of the check? | Yes, after measuring the effect on EC growth. |
+| D13 | Keep `check_merged_families.py` after the last merge? | Retire it in MRG04r. It compares merged routines with frozen originals, so every later fix needs an exception. Keep the INITRE decks. |
+| D14 | What replaces `_family` where other implementations remain? | `_shared`, for the reason given in phase 3. |
+
+## Rules
+
+1. **One bug per commit.** Show what changed and confirm that nothing else did.
+   Never combine a fix with a merge or a rename.
+2. **Merges and renames change no results.** All 24 defaults must match the
+   preceding commit exactly.
+3. **Reproduce before fixing.** Add a small deck or direct check that fails
+   before the fix and passes after it. Many entries were confirmed only by
+   reading the source.
+4. **Update the bug entry** in FOUND_BUGS.md with the repair and its date. Give
+   new defects the next number (119 onwards) and add them to a FIX task. If the
+   defect is also in official FVS, update FVS_BUG_REPORT.md too.
+5. **The build may use nothing the original F77 build did not.** Python is for
+   test tools only. Keep test output and build copies out of the repository.
+6. **NVEL fixes** go in the `volume/NVEL` repository first. Then update the
+   submodule commit here.
+7. **Record results briefly.** Add a short dated line under each finished task.
+
+### Checking a change
+
+```sh
+python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
+  --immediate PREVIOUS_COMMIT --cache-dir /private/tmp/mfvs-suite
+```
+
+- **During a fix:** use `--variants` to limit the run to affected defaults.
+  Explain every difference from the previous commit.
+- **At the end of each FIX task:** run all 24 defaults. Then set
+  `CORRECTED_REFERENCE` (and its NVEL commit) in
+  `tests/parity/prepare_builds.py` to the task's last commit. The next task
+  then starts from a clean comparison.
+- **For each merge and for NAM06:** also run with `--build-system cmake`.
+
+## Phase 1: bug fixes
+
+### Where each bug is
+
+FOUND_BUGS.md has 115 entries. The tasks below cover the 70 that still need
+work or a closing decision. The other 45 are already repaired, so they have no
+task:
+
+> 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
+> 54, 55, 57, 59, 61, 62, 65, 67, 68, 69, 71, 73, 74, 75, 77, 78, 79, 80, 81,
+> 83, 84, 86, 89, 92, 114
+
+Some entries in the tasks are partly repaired, and only the remaining part is
+listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
+
+### Tasks
+
+- [ ] **FIX01: prepare.**
+  - Replace the links to `MODERNIZATION_PLAN.md` in README, Contributing,
+    COMPONENTS, MODULE_INVENTORY, `bin/CMakeLists.txt`,
+    `tests/parity/check_merged_families.py` and the headers of
+    `vbase/cubrds_family_mod.f90` and `vbase/ecocls_family_mod.f90`.
+  - Run the original-F77 comparison and the full merged-family check once
+    more. These are the last runs before results start to change.
+  - `check_state_images.py` can only compare with SP17's COMMON storage. Let it
+    read module storage from both commits, so it still works after a fix.
+  - Add three defects found while writing this plan and the USFS report:
+    - 116: POTFIRE prints nothing in BC and ON when the inventory year is
+      above zero (`metric/fire/vbase/fmpofl_metric_mod.f90:315`). Found by
+      reading the source. Same cause as bugs 24 and 25.
+    - 117: IE's MAICAL debug line reads `SITEAR(0)` when no site species is
+      set. Noted during MRG03.
+    - 118: AK applies only the last FIXMORT scheduled in a cycle. Reproduced
+      with official FVS, where the suggested fix also worked.
+  - Correct three entries. 88 affects all 22 U.S. variants, not three. 97 can
+    only be reached through the API, because BFVOLUME now replaces methods 2
+    and 7 with 6. 109 also affects TT.
+  - Close bug 7. The table is right and the old comment is gone.
+
+- [ ] **FIX02: port the upstream fixes.** Fetch upstream first, and check
+  whether anything newer fixes another open bug.
+  - [ ] 4 (CA, OC, WS): restore the mistletoe height-growth defaults. Infected
+    trees of the affected species currently stop growing in height.
+  - [ ] 24, 25, 116 (BC, ON): remove the report-year tests that suppress the
+    all-fuels, burn-conditions and potential-fire reports. Upstream removed
+    them for every variant.
+  - [ ] 107 (AK): upstream ignores the date on VOLUME with a warning, which
+    removes the failing statement. This changes dated VOLUME and BFVOLUME
+    keywords in every variant.
+  - [ ] The rest of both upstream merges (D1).
+  - [ ] Update the upstream commit recorded in each affected merged module.
+
+- [ ] **FIX03: fix the bugs that blocked merges.** Each one unlocks the merge
+  in brackets.
+  - [ ] 29: report a zero mean when there are no sprouts, and pass valid
+    elements for the total row. [MRG03p]
+  - [ ] 97 (EM): set `VT = 0.0` before board-foot methods 2 and 7. [MRG03q]
+  - [ ] 99 (CS, LS, ON): remove the zero-argument CUTSTK binding. No model
+    code calls it. [MRG03r]
+  - [ ] 100: print the scheduled tally date. [MRG03s]
+  - [ ] 101 (BC, ON): initialize the FVSSTAND options as the U.S. writer does.
+    [MRG03t]
+  - [ ] 102 (CS, SN): define the crown-fire type (D10). [MRG03u]
+  - [ ] 26 (BC, ON): test each row's own moisture override. Bug 116 hides this
+    one until FIX02. [MRG03u]
+  - [ ] 103: reject DEFULMOD without a model number. [MRG03v]
+  - [ ] 104 (TT): load the point index before reading its crown competition.
+    [MRG03w]
+  - [ ] 105: stop the SQLite text adapter reading past a full field. [MRG03x]
+  - [ ] 111 (NE): use the nonstocked fuel row for size class 5. [MRG03y]
+
+- [ ] **FIX04: fix crashes and invalid memory access.**
+  - [ ] 6 (NVEL): guard R9DIB's power as R9HT's is guarded.
+  - [ ] 8: define `IPYR` and `IKEEP` on ESADDT's short-option and error paths.
+  - [ ] 14: return fuel model 8 consistently from the failsafe.
+  - [ ] 52 (NVEL): define the outputs for species codes below 10.
+  - [ ] 53 (NVEL): set `NONSAW` to 0.
+  - [ ] 76: stop reading after an invalid COMPUTE name.
+  - [ ] 88 (U.S. variants): allow FERTILIZ on a stand without trees.
+  - [ ] 95 (OP): map `PB` and `WA`, and guard the zero index (D9).
+  - [ ] 106: use the group's positive index, and add the missing comma to the
+    BC/ON format.
+  - [ ] 108: reject a species group inside another group.
+  - [ ] 110 (ON): correct the crown debug format.
+  - [ ] 112 (OP, OC): apply the lower limit before taking the logarithm.
+
+- [ ] **FIX05: fix growth, mortality and fuel calculations.** These change
+  results. Report the effect on a representative stand for each one.
+  - [ ] 3: choose ADDTREES species by code (D5).
+  - [ ] 15 (CI, UT, EM, IE): apply the growth limit to the triple itself.
+  - [ ] 16 (WC, PN): bound the final increment (D6).
+  - [ ] 33 (OP, PN, WC): store attenuation by species.
+  - [ ] 34 (ON): use each tree's own bark ratio.
+  - [ ] 35 (WS): store the diameter growth after its upper bound is applied.
+  - [ ] 41 (CS, SN): weight redcedar height by density, with CS's zero guard.
+  - [ ] 43 (ON): count planted white pine in pine crown cover.
+  - [ ] 64 (NE): correct THINAUTO stocking (D7).
+  - [ ] 82: use the tree's own species for aspen stem volume (D8).
+  - [ ] 90 (OC, OP): give each hemlock height curve its own coefficients.
+  - [ ] 96 (NE): apply the poor-site spruce coefficients to one call only.
+  - [ ] 98 (CR): set the species 13 crown map from the forest on every call.
+  - [ ] 115 (EC): correct the small-tree diameter check (D12).
+  - [ ] 118 (AK): apply every FIXMORT scheduled in a cycle.
+
+- [ ] **FIX06: fix BC and ON units, classes and reports.**
+  - [ ] 2: apply the decay-code correction to metric tree input.
+  - [ ] 21: correct the units of event-monitor variables (D4).
+  - [ ] 23: convert the sampling error in units, not the percentage (D4).
+  - [ ] 27 (BC): use 5 cm mistletoe diameter classes that increase with size.
+  - [ ] 32: echo positive basal-area factors with the right conversion.
+  - [ ] 48 (ON): correct the MCDEFECT species-group label.
+  - [ ] 113 (BC): remove the unused height-growth table (D11).
+
+- [ ] **FIX07: fix restarts.** Diagnose all of these before changing the
+  layout, so that it changes only once (D3). A resumed run must match the
+  uninterrupted run.
+  - [ ] 70 (ON): find the cause. BC's part is bug 93.
+  - [ ] 60: save the previous diseased area. Also explain why IE's
+    `DBReportTest` differs in six tables after a restart.
+  - [ ] 72: save the logs of live trees, or nothing if ECVOLS always
+    recalculates them.
+  - [ ] 91 (AK): save the active crown-ratio multipliers.
+  - [ ] 93 (BC): save the NISI mistletoe state. Audit all of `DMCOM_MOD`.
+  - [ ] 94: restore the snag fall rates when SVS runs without the fire model.
+  - [ ] 87: reopen the FVSSTAND file and append to it.
+
+- [ ] **FIX08: fix diagnostics and database handling.** Model results must not
+  change.
+  - [ ] Debug output that prints unset or wrong values: 18, 19, 36, 37, 39,
+    45, 56, 109 and 117. These can share one commit.
+  - [ ] 17 (BC): initialize `LTEM`, or remove the unused marker.
+  - [ ] 28 (BC): add the missing name for activity 2010. The rest is repaired.
+  - [ ] 58: check whether the compiler crash remains. If so, declare or import
+    BRATIO explicitly in `vbase/morts_vbase_mod.f90`.
+  - [ ] 66: bind stand IDs in SQL, and stop the remaining writers from
+    committing a caller's transaction.
+
+- [ ] **FIX09: close the phase.**
+  - Confirm that every entry in FOUND_BUGS.md is repaired or has a recorded
+    reason to stay open. Two should stay open: 63 (a compiler limit on test
+    coverage) and 85 (a Windows runtime defect with a workaround).
+  - Update README and Contributing. They say results match official FVS and
+    that bugs are not being fixed yet.
+  - Run all 24 defaults with Make and CMake, the API and memory-table clients,
+    and the donor checks. Set the reference commit for phase 2.
+
+## Phase 2: finish the merges
+
+**Method.** Write one routine per family, with each variant's coefficients in
+named tables. Keep literals, kinds and expression order as they are. Express
+differences as named equation forms or species tables, not scattered variant
+tests. The full method and its bit-identity checks are under MRG01 in the old
+plan.
+
+**History.** To start a new merged module, rename its closest implementation
+in a commit of its own, then edit it. Git can then follow the file back.
+
+**Acceptance.** Direct checks pass against the pre-merge routines. All 24
+defaults match with Make and CMake. State images, bindings, inventory and
+component tables pass. The old files are deleted.
+
+### Merges held up by bugs
+
+Each needs its FIX03 bug fixed first. These ten replace 19 files.
+
+- [ ] **MRG03p: ESUCKR.** Three files into one, for all 24 defaults (29).
+- [ ] **MRG03q: EM BFVOL.** Move it into the merged BFVOL (97).
+- [ ] **MRG03r: CUTSTK for CS, LS and ON** (99).
+- [ ] **MRG03s: ESNUTR.** Two files into one, all defaults (100).
+- [ ] **MRG03t: FVSSTD.** Two files into one, all defaults (101).
+- [ ] **MRG03u: FMPOFL.** Two files into one, all defaults (102, 26, 116).
+- [ ] **MRG03v: FMIN.** Two files into one, all defaults (103). It is the
+  largest keyword reader left, so write its decks first, as for INITRE.
+- [ ] **MRG03w: TT CROWN.** Move it into the merged CROWN (104).
+- [ ] **MRG03x: DBSSTANDIN.** Two files into one, all defaults (105).
+- [ ] **MRG03y: NE FMCBA.** Move it into the merged FMCBA (111).
+
+### MRG04: the remaining families
+
+This covers 61 families, plus six single files left out of earlier merges.
+Merge a group only if the result is shorter than its files together and no
+harder to follow. Part of a family can be merged. Otherwise leave it alone and
+record why in one line. Leaving a family separate is an acceptable result,
+most likely where over 30% of the logic differs.
+
+Counts are from `variant_similarity.py` at `48de2325`. They still include the
+CUTSTK, BFVOL, CROWN and FMCBA files that MRG03 will merge, and leave out the
+six single files.
+
+- [ ] **MRG04a: screen every family.** Change no code. Rerun the inventory and
+  record "merge", "merge part" or "leave" for each family below. Subtasks with
+  nothing to merge close here.
+
+| Subtask | Families | Files | Statements |
+|---|---|---:|---:|
+| MRG04b: metric and U.S. reports | DISPLY, FMSOUT, DBSSUMRY | 6 | 1,474 |
+| MRG04c: mistletoe | MISDAM, MISIN0, MISIN, MISPUTZ; CR MISINT | 8 | 1,277 |
+| MRG04d: volume | VOLS, CFVOL, BFVOL, LOGS, FORMCL, FVSVOL/VARVOL, VOLEQDEF; SN NBOLT | 31 | 3,389 |
+| MRG04e: location and habitat codes | HABTYP, FORKOD, SICHG, DUNN, PVREF4, SPCTRN; IE PVREF1 | 59 | 5,725 |
+| MRG04f: site setup | SITSET | 24 | 5,316 |
+| MRG04g: height, age and yield curves | FINDAG, FNDAG, HTCALC, MAICAL | 36 | 2,344 |
+| MRG04h: tree dimensions | BRATIO, HTDBH, CCFCAL, CWCALC, R6CRWD | 52 | 5,620 |
+| MRG04i: small-tree and diameter-growth helpers | SMHTGF, SMDGF, DGBND, RCON, BALMOD, BADIST | 23 | 1,053 |
+| MRG04j: height growth | HTGF | 21 | 4,770 |
+| MRG04k: crowns | CROWN, DUBSCR | 24 | 2,909 |
+| MRG04l: establishment helpers | ESADVH, ESXCSH, ESDLAY, ESPREP, ESPSUB, ESPXCS, ESTPP, ESTIME, ESNSPE, ESTOCK, ESPADV, ESSUBH, ESSPRT | 42 | 3,351 |
+| MRG04m: establishment driver | ESTAB | 4 | 4,270 |
+| MRG04n: fire effects and fuels | FMCONS, FMSFALL, FMCBA, FMCROW, FMSVOL; SO FMVINIT | 13 | 2,343 |
+| MRG04o: fuel-model selection | FMCFMD | 14 | 3,739 |
+| MRG04p: mortality and stocking | MORTS, CUTSTK; ON VARMRT | 8 | 3,202 |
+| MRG04q: species defaults | CR BLKDAT | 1 | 82 |
+
+- [ ] MRG04b
+- [ ] MRG04c
+- [ ] MRG04d
+- [ ] MRG04e
+- [ ] MRG04f
+- [ ] MRG04g
+- [ ] MRG04h (BRATIO, HTDBH and CWCALC supply component donors, so rerun the
+  donor checks)
+- [ ] MRG04i
+- [ ] MRG04j
+- [ ] MRG04k
+- [ ] MRG04l
+- [ ] MRG04m
+- [ ] MRG04n
+- [ ] MRG04o
+- [ ] MRG04p
+- [ ] MRG04q
+- [ ] **MRG04r: close the phase.** Check that every family has a merge or a
+  recorded reason. Run every check from empty caches, then retire
+  `check_merged_families.py` (D13).
+
+## Phase 3: file names
+
+### Naming rule
+
+**A file is named after its module, without `_MOD`.** `HTGF_IE_MOD` is in
+`ie/htgf_ie.f90`, and `INTREE_MOD` is in `base/intree.f90`.
+
+| File | Now | After |
+|---|---|---|
+| Ordinary module | `base/intree_mod.f90` | `base/intree.f90` |
+| Variant implementation | `ie/htgf_ie_mod.f90` | `ie/htgf_ie.f90` |
+| Dispatcher | `dispatch/crown_mod.f90` | `dispatch/crown.f90` |
+| Merged, the only implementation | `vbase/sumout_family_mod.f90` | `vbase/sumout.f90` |
+| Merged, with others remaining | `vbase/crown_family_mod.f90` | `vbase/crown_shared.f90` |
+| External wrapper | `base/fvs.f90` | `base/fvs_ext.f90` |
+
+- **Module names keep `_MOD`.** Fortran does not allow a module and a procedure
+  inside it to share a name, and 1,007 of the 1,148 modules contain a procedure
+  with their own base name.
+- **`_family` disappears where one routine serves every variant**, because its
+  dispatcher is no longer needed. That covers 16 of today's 34 merged modules,
+  and six more after MRG03p–y.
+- **The other 18 need a distinguishing word.** The dispatcher already has the
+  plain name, and the build puts all objects in one folder, so two files cannot
+  both be `crown.f90`.
+- **One exception:** `dispatch/voleqdef_mod.f90` becomes
+  `dispatch/voleqdef_dispatch.f90`, because NVEL has a `voleqdef.f90`.
+- **NVEL's five `_mod.f90` files stay.** Four names come from upstream NVEL,
+  and the makefile uses the suffix to find NVEL's modules.
+
+### Keeping Git history
+
+Git does not store renames. It recognizes them by comparing file contents, so:
+
+- Rename files without changing a byte. Edit contents in other commits.
+- Ten new names are already used by external wrappers. Move those wrappers in
+  an earlier commit. If both moves share a commit, Git sees an edited file
+  instead of a rename.
+- Do not squash these commits together.
+
+*Trial, 7 December 2026, in a disposable clone.* Git recorded all 10 wrapper
+moves and all 1,147 renames as exact (R100). `git log --follow` and `git blame`
+crossed the rename in the files sampled, and the renamed tree built with Make.
+
+`git log --follow` already stops at the module conversions of November and
+December 2026, which added new files beside the old ones. Renaming cannot
+repair that. For older history, ask for the old path, for example
+`git log -- ie/htgf.f90`. For shared routines such as `base/intree.f90`, the
+new name is the old path, so one command shows both periods.
+
+### Tasks
+
+- [ ] **NAM01: remove dispatchers that have one implementation.** Today these
+  are CFTOPK, DBSFMPF, ESGENT, ESIN, ESINIT, ESMSGS, ESOUT, FMFOUT, GRINIT,
+  INITRE and SUMOUT. MRG03p–y and MRG04 will add more. Give the merged routine
+  the dispatcher's module and procedure names, so callers do not change. Remove
+  its bindings from the variant table. A check of USE statements found no
+  circular dependency for these 11; repeat it for the rest.
+- [ ] **NAM02: remove `_FAMILY` from the code.** Rename the remaining
+  procedures and modules. BLKDAT, CUBRDS, ESBLKD, FMBIOGRP and FMCBLK have no
+  dispatcher and take their plain names. The others become `_SHARED`. Update
+  the test tools that recognize `_family`.
+- [ ] **NAM03: move the ten external wrappers to `_ext.f90`.** They are
+  `apisubs`, `cmdline`, `errgro` and `fvs` in `base/`, and `fvsbrucedemars`,
+  `fvshannbare`, `fvsoldfst`, `fvsoldgro`, `fvsoldsec` and `fvssierralog` in
+  `volume/`. Update only `bin/FVS_common_sources.txt`. **Commit.**
+- [ ] **NAM04: rename every `_mod.f90` file outside NVEL.** Use one script that
+  first checks that all names are unique, ignoring case and including NVEL.
+  Update only `bin/FVS_common_sources.txt`. Build, confirm that
+  `git diff --cached -M100% --summary` lists only exact renames, then
+  **commit**. Test tools that name files will fail until NAM05.
+- [ ] **NAM05: update references to the old names.** About 590 lines in 470
+  Fortran files mention a `_mod.f90` path, mostly in comments. The test tools,
+  Contributing, COMPONENTS and MODULE_INVENTORY do too. Rename
+  `check_initre_family.py` to `check_initre.py`. Tools that read older commits
+  must still find the old names there. Leave historical paths in FOUND_BUGS.md,
+  with a note on how to translate them. Replace Contributing's advice to use
+  `_mod.f90` with the naming rule.
+- [ ] **NAM06: verify and close.** Run all 24 defaults with clean Make and
+  CMake builds, an incremental build, the API clients and the inventory tests.
+  Confirm that no `_mod.f90` or `_family` file name remains outside NVEL, and
+  that `git log --follow` crosses the rename for every renamed file.
