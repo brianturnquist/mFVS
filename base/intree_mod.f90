@@ -52,9 +52,8 @@ contains
     !  CENTIMETERS AND HEIGHTS IN METERS AND CONVERT THEM HERE. THEY ALSO
     !  BEHAVE AS THEIR FORMER COPY OF THIS ROUTINE DID, WHICH PREDATES
     !  SEVERAL CHANGES MADE FOR THE OTHER VARIANTS:
-    !    - NO DECAY CODE CORRECTION AND NO WOODLAND STEM COUNT; CULL,
-    !      DECAYCD AND WDLDSTEM ARE SET ONLY BY **DBSTREESIN** AND ARE NOT
-    !      MOVED WITH DEAD TREES.
+    !    - NO WOODLAND STEM COUNT; CULL AND WDLDSTEM ARE SET ONLY BY
+    !      **DBSTREESIN** AND ARE NOT MOVED WITH DEAD TREES.
     !    - A BLANK SPECIES CODE IS NOT REPLACED BY 'OT'.
     !    - WITH ONE INVENTORY PLOT, EVERY RECORD IS GIVEN PLOT ID 1.
     !    - THREE MESSAGES DIFFER BY ONE BLANK.
@@ -216,7 +215,7 @@ contains
        !     &        ,CULL(I),DECAYCD(I),WDLDSTEM(I)
        !  A TREE FILE RECORD HAS NO DECAY CODE; DO NOT KEEP THE CODE OF AN
        !  EARLIER RECORD STORED AT THIS POSITION (FOUND_BUGS 12).
-       if (.not.CFG_LMETRICVAR) DECAYCD(I) = 0
+       DECAYCD(I) = 0
        if (ABIRTH(I).le.0) then
           ABIRTH(I) = 0
           LBIRTH(I) = .false.
@@ -229,12 +228,10 @@ contains
     !  MAKE CORRECTIONS TO DECAY CODE IF NECESSARY. THIS FOLLOWS THE READ
     !  FROM EITHER SOURCE, SO THAT ITH IS THIS RECORD'S HISTORY CODE
     !  (FOUND_BUGS 12).
-    if (.not.CFG_LMETRICVAR) then
-       if (ITH.gt.5.and.(DECAYCD(I).lt.1.or.DECAYCD(I).gt.5)) then
-          DECAYCD(I) = 3
-       else if (ITH .le. 5 .and. DECAYCD(I) .ne. 0) then
-          DECAYCD(I) = 0
-       end if
+    if (ITH.gt.5.and.(DECAYCD(I).lt.1.or.DECAYCD(I).gt.5)) then
+       DECAYCD(I) = 3
+    else if (ITH .le. 5 .and. DECAYCD(I) .ne. 0) then
+       DECAYCD(I) = 0
     end if
     if (NPNVRS.eq.1) then
        do IK = 1,5
@@ -599,9 +596,10 @@ contains
 
     LBIRTH(IREC2) = LBIRTH(I)
     LBIRTH(I) = .false.
+    DECAYCD(IREC2) = DECAYCD(I)
+    DECAYCD(I) = 0
     if (.not.CFG_LMETRICVAR) then
        CULL(IREC2) = CULL(I)
-       DECAYCD(IREC2) = DECAYCD(I)
 
        read(FIAJSP(ISP(I)), '(I4)')FIASPCD
        select case (FIASPCD)
@@ -617,7 +615,6 @@ contains
        end select
 
        CULL(I) = 0
-       DECAYCD(I) = 0
        WDLDSTEM(I) = 0
     end if
 

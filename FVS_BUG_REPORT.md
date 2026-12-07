@@ -909,7 +909,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 
 | # | Variants | Where | Problem and suggested fix | Evidence | Fix status | mFVS |
 |---|---|---|---|---|---|---|
-| 54 | BC, ON | `metric/base/intree.f:152` | DBSTREESIN is called with 30 of its 33 arguments. ON crashes reading trees from a database. Add `CULL(I),DECAYCD(I),WDLDSTEM(I)`, and consider the decay-code correction in `base/intree.f` | mFVS | Arguments used in mFVS; correction proposed | 2 |
+| 54 | BC, ON | `metric/base/intree.f:152` | DBSTREESIN is called with 30 of its 33 arguments. ON crashes reading trees from a database. Add `CULL(I),DECAYCD(I),WDLDSTEM(I)`, and apply the decay-code correction in `base/intree.f` | mFVS | Used in mFVS | 2 |
 | 55 | BC, ON | `canada/fire/bc/fmsvol.f:67`, `metric/fire/base/fmdout.f:224` | FMSVL2 has 8 arguments in BC and 10 elsewhere, and both variants mix the two. Use the 10-argument form everywhere | Source | Used in mFVS | 1 |
 | 56 | BC, ON | `canada/fire/bc/fmsvol.f:118`, `canada/bc/vols.f:163`, `canada/on/vols.f:160` | CFTOPK is called with 9 of its 10 arguments. Pass a separate zero for the missing `SCF` | Compiler | Used in mFVS | 42, 54 |
 | 57 | ON | `fire/base/fmsvol.f:130`, `canada/on/varvol.f:73` | The snag code calls NATCRS with 21 arguments, but ON's version has 13. Call ON's version with its own list | Compiler | Used in mFVS | 55 |
@@ -928,28 +928,29 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 65 | BC | `canada/newmist/dmnb.f:141` | `NB(0,1)` is used without being set. Add `NB(0,1) = 0.0` | mFVS | Used in mFVS | 59 |
 | 66 | BC | `canada/newmist/dmtreg.f:205` | Work arrays are added to before being set. Zero `SprFld` and `IntFld` at entry | mFVS | Used in mFVS | 62 |
 | 67 | BC | `metric/newmist/misin.f:1361, 1381, 1384` | DMBCI's WRITE lacks the species code and stops. DMBCA schedules activity 2004 instead of 2010 and tests an unset `IPRMPT`. Add `ISPL`, use 2010 and set `IPRMPT=0` | mFVS | Used in mFVS | 28 |
-| 68 | BC | `metric/newmist/misprt.f:492` | `IVAL/5 + MOD(IVAL,5)` does not give 5 cm classes: 4.25 cm goes to class 4 and 5.25 cm to class 1. Use `IVAL/5 + 1`, after confirming the class limits | Routine | Proposed | 27 |
+| 68 | BC | `metric/newmist/misprt.f:492` | `IVAL/5 + MOD(IVAL,5)` does not give 5 cm classes: 4.25 cm goes to class 4 and 5.25 cm to class 1. Use `IFIX((DBH*INtoCM + 0.001)/5.0) + 1`. The 0.001 keeps a tree entered as 5.0 cm in the 5-10 class | Routine | Used in mFVS | 27 |
 | 69 | BC | `mistoe/mspppt.f` | The restart file omits the NISI mistletoe state (`DMCOM`), so a resumed run uses the older model. Save `NEWMOD`, the random-number state and other carried values | mFVS | Proposed | 93 |
 | 70 | ON | Restart | A resumed Hardwood test differs from the full run: 706 instead of 716 trees per hectare in 2024. Cause unknown | mFVS | None yet | 70 |
-| 71 | BC | `canada/bc/becset.f:1537, 1676` | The output lists height-growth breakpoints, but nothing calls SEILTHG, which applies them. Remove the listing or apply them | Source | Proposed | 113 |
+| 71 | BC | `canada/bc/becset.f:1537, 1676` | The output lists height-growth breakpoints, but nothing calls SEILTHG, which applies them. Remove the listing, as mFVS does, or apply them | mFVS | Used in mFVS | 113 |
 
 ### Units, reports and keywords
 
 | # | Variants | Where | Problem and suggested fix | Evidence | Fix status | mFVS |
 |---|---|---|---|---|---|---|
 | 72 | BC, ON | `metric/base/evldx.f:77` | Expressions containing numbers fail, because the limit is 7000 while `MAXPRM` is 7999. Use 9000, as `base/evldx.f` does | mFVS | Used in mFVS | 20 |
-| 73 | BC, ON | `metric/base/evldx.f:92` onwards | Several event-monitor variables get the wrong unit conversion. [Details below](#entry-73-event-monitor-units) | Source | Proposed | 21 |
-| 74 | BC, ON | `metric/base/stats.f:207, 252, 342` | The percent sampling error is converted, and the error in units is not. Apply the factor to `SEU` instead of `SEP` | Source | Proposed | 23 |
+| 73 | BC, ON | `metric/base/evldx.f:92` onwards | Several event-monitor variables get the wrong unit conversion. [Details below](#entry-73-event-monitor-units) | mFVS | Used in mFVS | 21 |
+| 74 | BC, ON | `metric/base/stats.f:207, 252, 342` | The percent sampling error is converted, and the error in units is not. Apply the factor to `SEU` instead of `SEP` | mFVS | Used in mFVS | 23 |
 | 75 | BC, ON | `metric/vbase/disply.f:543` | SUMOUT is given 20 rows for a 22-row array, so every cycle after the first is wrong. Pass 22 | Routine | Used in mFVS | 30 |
 | 76 | ON | `metric/vdbsqlite/dbssumry.f:114-120, 187` | CREATE and INSERT use different column names, so no summary rows are written. Use one set of names | Routine | Used in mFVS | 31 |
-| 77 | BC, ON | `metric/vdbsqlite/dbsstandin.f:749` | A positive basal-area factor is printed with the wrong conversion (4.5 prints as 48.4). Multiply by `FT2pACRtoM2pHA` when it is positive | Routine | Proposed | 32 |
+| 77 | BC, ON | `metric/vdbsqlite/dbsstandin.f:749` | A positive basal-area factor is printed with the wrong conversion (4.5 prints as 48.4). Multiply by `FT2pACRtoM2pHA` when it is positive | Routine | Used in mFVS | 32 |
 | 78 | BC, ON | `metric/fire/vbase/fmpofl.f:324` | Both database rows use the moderate moisture flag. Test `PRESVL(IDPM,1)` | mFVS | Used in mFVS | 26 |
 | 79 | BC, ON | `metric/vbase/fvsstd.f:391` | `TEM(6)` is tested but never set. Zero `TEM` first, as `vbase/fvsstd.f:74` does | mFVS | Used in mFVS | 101 |
 | 80 | BC | `canada/bc/sitset.f:306, 311` | After an invalid VOLEQNUM, undefined characters are printed. Set `VOLEQ = '---'` before each VOLEQDEF call | mFVS | Used in mFVS | 47 |
 | 81 | ON | `canada/on/sitset.f:589-609` | The last character of `VOLEQ` is undefined, so FVS_InvReference can be empty. Blank `VOLEQ` before setting it | mFVS | Used in mFVS | 114 |
-| 82 | ON | `metric/vbase/initre.f:1543, 1615` | MCDEFECT for a species group is labeled "PULPWOOD". Use ON's "GROSS TOTAL VOLUME" wording | mFVS | Proposed | 48 |
+| 82 | ON | `metric/vbase/initre.f:1543, 1615` | MCDEFECT for a species group is labeled "PULPWOOD". Use ON's "GROSS TOTAL VOLUME" wording | mFVS | Used in mFVS | 48 |
 | 83 | ON | `canada/on/crown.f:234` | Debug output stops on a format error. Change `2I5,3F10.3` to `3I5,2F10.3` | mFVS | Used in mFVS | 110 |
-| 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Tested in mFVS | 120 |
+| 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Used in mFVS | 120 |
+| 107 | BC, ON | `canada/bc/vols.f:221`, `canada/on/vols.f:317` | Merchantable volume is zero in summaries and removals, because shared code now reads `MCFV` and these routines set only `WK1`. Set `MCFV(I)=WK1(I)` after the defect correction, and zero `MCFV` for new trees in `metric/strp/estab.f` and `esuckr.f` | mFVS | Used in mFVS | 125 |
 
 #### Entry 73: event-monitor units
 
@@ -967,8 +968,12 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 - `BCCF`, `BSDIMAX`, `BSDI`, `BRDEN` and `BRDEN2` are converted, but their
   after-thinning versions are not.
 - These newer variables are not converted at all: `MAI`, `BDBHWTBA`, `BSDI2`,
-  `BGMD`, `ADBHWTBA`, `ASDI2`, `AHTWTBA`, `ASCUFT`, `RSCUFT`, `AGMD`, `CRBASEHT`
-  and the stratum heights.
+  `BGMD`, `ADBHWTBA`, `ASDI2`, `AHTWTBA`, `ASCUFT`, `RSCUFT`, `AGMD`, `CRBASEHT`,
+  `TORCHIDX` and the stratum heights.
+- ON's board-foot variables hold merchantable cubic feet and are not converted.
+
+mFVS reports stand density index per hectare before and after thinning. It does
+not convert CCF or relative density.
 
 ---
 

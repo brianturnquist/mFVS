@@ -29,7 +29,7 @@ contains
     use OUTCOM_MOD, only: IOSUM, OACC, OBFCUR, OBFREM, OCVCUR, OCVREM, OMCCUR, OMCREM, OMORT, &
          &ONTCUR, ONTREM, ONTRES, OSCCUR, OSCREM
     use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2TOM2, ACRTOHA, LBTOKG, &
-         &TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA, BTUTOKJ
+         &TITOTM, MITOKM, FT2PACRTOM2PHA, FT3PACRTOM3PHA, BTUTOKJ
     use STDSTK_MOD, only: PMRBFV, PMRCFV, PTOCFV, PSCFV
     use SSTGMC_MOD, only: LCALC, OSTRST
     use WORKCM_MOD, only: WORK1
@@ -72,14 +72,13 @@ contains
     real    :: CLSD2,CLSTPA,XCRD,CRDTFAC,CRDDFAC
     real    :: X
     integer :: IUNIT
-    integer :: IUTST1(40),IUTST2(25),IUTST3(20),IUTST4(25),IUSPMC(14),IUSUMS(17)
+    integer :: IUTST1(60),IUTST2(40),IUTST3(20),IUTST4(50),IUSPMC(14),IUSUMS(17)
+    integer :: IUDBHD(11),IUSNAG(3)
     integer :: NSPMCA,NDBHDA,NSUMCL
 
     !     THE METRIC VARIANTS (LMETRICVAR: BC AND ON) KEEP THE LIMITS OF THEIR
     !     FORMER COPY OF THIS ROUTINE: NSPMCA SPMCDBH ATTRIBUTES, NDBHDA
-    !     DBHDIST ATTRIBUTES AND NSUMCL SUMSTAT COLUMNS. THESE LIMITS AND SOME
-    !     OF THE UNIT CODES BELOW REMAIN UNDER FOUND_BUGS.md 21.
-
+    !     DBHDIST ATTRIBUTES AND NSUMCL SUMSTAT COLUMNS.
 
     !     THE METRIC VARIANTS TAKE DIAMETER AND HEIGHT LIMITS IN CM AND M AND
     !     RETURN METRIC VALUES.  THE MODEL HOLDS IMPERIAL VALUES, SO A LOADED
@@ -87,18 +86,29 @@ contains
     !        0 = NO CONVERSION           3 = SQ FT/ACRE TO SQ M/HA
     !        1 = PER ACRE TO PER HA      4 = FEET TO M
     !        2 = CU FT/ACRE TO CU M/HA   5 = INCHES TO CM
+    !                                    6 = MILES/HOUR TO KM/HOUR
     !     IUTST1-IUTST4 HOLD THE CODES OF SAVED-VARIABLE GROUPS 1-4, IUSPMC
-    !     THOSE OF THE SPMCDBH ATTRIBUTES AND IUSUMS THOSE OF THE SUMSTAT
-    !     COLUMNS.  A SAVED VARIABLE NUMBERED BEYOND ITS TABLE IS NOT
-    !     CONVERTED.  FUNCTIONS WITH OTHER UNITS CONVERT IN PLACE.
+    !     THOSE OF THE SPMCDBH ATTRIBUTES, IUSUMS THOSE OF THE SUMSTAT
+    !     COLUMNS, IUDBHD THOSE OF THE DBHDIST TOTALS AND IUSNAG THOSE OF THE
+    !     SNAGS ATTRIBUTES.  FUNCTIONS WITH OTHER UNITS CONVERT IN PLACE.
 
-    data IUTST1 /0,0,1,2,2,0,3,1,4,5, 0,0,0,0,1,1,1,1,1,1,&
-         &1,1,1,1,1,0,0,0,4,0, 0,0,0,0,4,0,1,0,0,0/
-    data IUTST2 /1,2,2,0,3,0,4,5,1,2, 2,0,0,0,0,0,0,0,0,0, 0,0,0,1,0/
+    !     STAND DENSITY INDEX IS PER HA. CCF AND RELATIVE DENSITY ARE NOT
+    !     CONVERTED. BC AND ON DO NOT COMPUTE THE BIOMASS AND CARBON VARIABLES.
+    !     THE BOARD-FOOT VARIABLES USE CODE 2: ON KEEPS MERCHANTABLE CUBIC FEET
+    !     THERE, OR BOARD FEET SCALED FOR THIS FACTOR (**VOLS**); BC KEEPS ZERO.
+
+    data IUTST1 /0,0,1,2,2,2,3,0,4,5, 0,0,0,0,1,1,0,0,4,2,&
+         &0,0,0,0,0,0,0,0,4,0, 0,0,0,0,4,0,0,0,0,0,&
+         &0,0,0,0,2,0,5,0,0,1, 0,0,0,0,0,0,0,0,5,0/
+    data IUTST2 /1,2,2,2,3,0,4,5,1,2, 2,2,1,1,0,5,0,1,4,2,&
+         &2,0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,5,0,0/
     data IUTST3 /2,2,2,2,1,0,3,0,0,0, 0,0,0,0,0,0,0,0,0,0/
-    data IUTST4 /0,0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,5,5,0, 0,4,0,0,0/
-    data IUSPMC /1,3,2,0,5,4,0,0,2,5, 1,1,1,1/
-    data IUSUMS /0,0,1,2,2,0,1,2,2,0, 3,0,4,0,2,2,0/
+    data IUTST4 /0,0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,5,5,0,&
+         &0,6,0,0,0,4,6,0,0,0, 0,0,0,0,0,0,0,0,0,4, 4,4,4,0,0,0,0,0,0,0/
+    data IUSPMC /1,3,2,2,5,4,0,0,2,5, 1,0,1,0/
+    data IUSUMS /0,0,1,2,2,2,1,2,2,2, 3,0,4,0,2,2,0/
+    data IUDBHD /2,2,1,2,2,2,1,2,2,2, 1/
+    data IUSNAG /1,3,2/
 
     NSPMCA = MERGE(14,15,CFG_LMETRICVAR)
     NDBHDA = MERGE(11,13,CFG_LMETRICVAR)
@@ -130,12 +140,12 @@ contains
        goto (1001,11,12,13,14,15,16,17,18,19,1001),(J+1)
        11 continue
        XLDREG(1) = TSTV1(I)
-       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.40) IUNIT = IUTST1(I)
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.60) IUNIT = IUTST1(I)
        goto 900
        12 continue
        if (IPHASE.lt.2) goto 1001
        XLDREG(1) = TSTV2(I)
-       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.25) IUNIT = IUTST2(I)
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.40) IUNIT = IUTST2(I)
        goto 900
        13 continue
        if (ICYC.lt.2) goto 1001
@@ -145,7 +155,9 @@ contains
        14 continue
        if (.not.LTSTV4(I)) goto 1001
        XLDREG(1) = TSTV4(I)
-       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.25) IUNIT = IUTST4(I)
+       !        -1 MEANS NO CROWNING INDEX, TORCHING INDEX OR CROWN BASE
+       if (CFG_LMETRICVAR .and. I.ge.1 .and. I.le.50 .and. XLDREG(1).ge.0.) &
+            & IUNIT = IUTST4(I)
        goto 900
        15 continue ! OPCODE 501 to 599
        if (.not.LTSTV5(I)) goto 1001
@@ -556,7 +568,10 @@ contains
        if (I.le.0 .or. I.gt.NDBHDA) goto 1002
        if (I.ge.7 .and. IPHASE.eq.1) goto 1001
        if (J.le.0 .or. J.gt. 7) goto 1002
-       if (CFG_LMETRICVAR) IUNIT = 5
+       if (CFG_LMETRICVAR) then
+          IUNIT = 5 ! DIAMETER AT A PERCENTILE
+          if (J.eq.7) IUNIT = IUDBHD(I) ! TOTAL OF THE ATTRIBUTE
+       end if
        goto (201,202,203,204,205,206,207,208,209,210,211,212,213),I
        201 continue
        XLDREG(1) = OACC(J)
@@ -701,9 +716,9 @@ contains
        call FMEVSNG(RVAL, L, J, K, XLDBH, XHDBH, XLHT, XHHT, I)
        if (I.eq.1) goto 1001
        XLDREG(1) = RVAL
-       if (CFG_LMETRICVAR) XLDREG(1) = RVAL * FT3pACRtoM3pHA
+       if (CFG_LMETRICVAR) IUNIT = IUSNAG(L)
 
-       goto 1000
+       goto 900
     end if
 
     !     DECODE INSTRUCTION AND EXECUTE.    POTFLEN:
@@ -1274,9 +1289,12 @@ contains
              450 continue
           end do
 
-          !       LB/ACRE TO KG/HA
+          !       NUMBER/ACRE TO NUMBER/HA, OR LB/ACRE TO KG/HA
 
-          if (CFG_LMETRICVAR) XLDREG(1) = XLDREG(1) * LBtoKG / ACRtoHA
+          if (CFG_LMETRICVAR) then
+             if (L.eq.2) XLDREG(1) = XLDREG(1) * LBtoKG
+             XLDREG(1) = XLDREG(1) / ACRtoHA
+          end if
        end if
 
        goto 1000
@@ -1322,6 +1340,8 @@ contains
        XLDREG(1) = XLDREG(1) * FTtoM
     case (5)
        XLDREG(1) = XLDREG(1) * INtoCM
+    case (6)
+       XLDREG(1) = XLDREG(1) * MItoKM
     end select
 
     1000 continue

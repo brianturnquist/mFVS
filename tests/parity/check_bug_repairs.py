@@ -2,6 +2,9 @@
 
   python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
 
+Bug 2: BC and ON tree input must correct decay codes, as the other variants do:
+0 for a live tree, and 3 for a dead tree without a valid code. No BC or ON
+output shows the code.
 Bug 3: the seedlings that ADDTREES exports must be counted by FIA code.
 Bug 8: an ADDTREES activity with one parameter and no reply from its program
 must use that parameter and delete the empty reply file. The check adds the
@@ -121,6 +124,43 @@ ADDT
 INVYEAR       1990.0
 NUMCYCLE         1.0
 NOTREES
+PROCESS
+STOP
+"""
+
+DECAY_DRIVER = """program DECAY_CHECK
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  use ARRAYS_MOD, only: DECAYCD
+  use CONTRL_MOD, only: IREC1
+  use VARCFG_MOD, only: CFG_MAXTRE
+  implicit none
+  character(len=80) :: LINE
+  integer :: KODE
+
+  call FVS_SELECT_VARIANT('@VARIANT@',KODE)
+  LINE = '--keywordfile=decay.key --stoppoint=1,1990'
+  call fvsSetCmdLine(LINE,len_trim(LINE),KODE)
+  DECAYCD = 4
+  call FVS(KODE)
+  if (IREC1.ne.2) stop 1
+  print '(3I2)', DECAYCD(1:2),DECAYCD(CFG_MAXTRE)
+end program DECAY_CHECK
+"""
+# A live, a dead and a live tree.
+DECAY_KEYWORDS = """STDIDENT
+DECAY
+DESIGN                                         1.0       0.0
+INVYEAR       1990.0
+NUMCYCLE         1.0
+TREEFMT
+(T24,I4,T1,I4,T31,F2.0,I1,A3,F3.1,F2.1,T45,F3.0,T63,F3.0,T60,F3.1,T48,I1,
+T52,I2,T66,5I1,T54,7I1,T75,F3.0)
+TREEDATA        15.0
+   1                   0101   011@SP@ 300      205
+   2                   0101   016@SP@ 300      205
+   3                   0101   011@SP@ 300      205
+-999
 PROCESS
 STOP
 """
@@ -300,6 +340,15 @@ def run_driver(tree: Path, bug: str, source: str | None, driver: str, *flags: st
     return run.stdout.strip()
 
 
+def check_decay(tree: Path) -> None:
+    for variant, species in (("bc", "PL"), ("on", "PW")):
+        output = run_driver(tree, "2", None, DECAY_DRIVER.replace("@VARIANT@", variant),
+                            files={"decay.key": DECAY_KEYWORDS.replace("@SP@", species)})
+        codes = output.splitlines()[-1].split()
+        assert codes == ["0", "0", "3"], f"bug 2: {variant} decay codes {codes}"
+    print("PASS bug 2: BC and ON decay codes")
+
+
 def check_addtrees(tree: Path) -> None:
     run_driver(tree, "8", "estb/esaddt_mod.f90", ESADDT_DRIVER, "-finit-integer=1", files={"addt.key": ESADDT_KEYWORDS})
     print("PASS bug 8: ADDTREES with one parameter and no reply")
@@ -363,7 +412,7 @@ def main() -> None:
     parser.add_argument("tree", type=Path, help="source tree with a finished Make build in its bin folder")
     tree = parser.parse_args().tree.resolve()
     failures = []
-    for check in (check_seedlings, check_addtrees, check_fuel_failsafe, check_aspen, check_hemlock, check_red_spruce,
+    for check in (check_decay, check_seedlings, check_addtrees, check_fuel_failsafe, check_aspen, check_hemlock, check_red_spruce,
                    check_em_board_feet, check_coltext):
         try:
             check(tree)

@@ -41,7 +41,7 @@ contains
 
   subroutine DBSSTANDDESIGN(VALUES,Basal_LI,PlotArea_LI,BPDBH_LI,&
        &NullInt,JOSTND,LKECHO,BAF,FPA,BRK)
-    use METRIC_MOD, only: INTOCM, ACRTOHA
+    use METRIC_MOD, only: INTOCM, ACRTOHA, FT2PACRTOM2PHA
     implicit none
 
     include 'PRGPRM.f90'
@@ -53,8 +53,10 @@ contains
 
     if (Basal_LI.ne.NullInt) then
       BAF = VALUES(1)
-      ! Preserve the original positive-BAF metric echo error (bug 32).
-      if (CFG_LMETRICVAR) then
+      ! A negative factor is an inverse plot area, as in DBSSTANDDESIGN_READ.
+      if (CFG_LMETRICVAR .and. BAF.ge.0.0) then
+        if (LKECHO)write(JOSTND,'(T12,''BASAL_AREA_FACTOR: '',T34,F6.1)') BAF * FT2pACRtoM2pHA
+      else if (CFG_LMETRICVAR) then
         if (LKECHO)write(JOSTND,'(T12,''BASAL_AREA_FACTOR: '',T34,F6.1)') BAF / ACRtoHA
       else
         if (LKECHO)write(JOSTND,'(T12,''BASAL_AREA_FACTOR: '',T34,F6.1)') BAF

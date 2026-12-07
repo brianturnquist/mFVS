@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 124 entries. The tasks below cover 78. The other 46 were
+FOUND_BUGS.md has 126 entries. The tasks below cover 80. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -262,18 +262,45 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   and no NE keyword selects the volume method of 96. Fixing 90 removed the last
   named COMMON block outside NVEL. 115 matters only when NOHTDREG calibrates the
   height-diameter curve. After 43, ON's understory counts still leave out planted
-  species, which needs its own decision. After the commit, set
-  `CORRECTED_REFERENCE` to it.
+  species, which needs its own decision. `CORRECTED_REFERENCE` has been FIX05's
+  commit, `746b25b0`, since FIX06 began.
 
-- [ ] **FIX06: fix BC and ON units, classes and reports.**
-  - [ ] 2: apply the decay-code correction to metric tree input.
-  - [ ] 21: correct the units of event-monitor variables (D4).
-  - [ ] 23: convert the sampling error in units, not the percentage (D4).
-  - [ ] 27 (BC): use 5 cm mistletoe diameter classes that increase with size.
-  - [ ] 32: echo positive basal-area factors with the right conversion.
-  - [ ] 48 (ON): correct the MCDEFECT species-group label.
-  - [ ] 113 (BC): remove the unused height-growth table (D11).
-  - [ ] 120 (ON): select fuel models for potential fires.
+- [x] **FIX06: fix BC and ON units, classes and reports.**
+  - [x] 2: apply the decay-code correction to metric tree input.
+  - [x] 21: correct the units of event-monitor variables (D4).
+  - [x] 23: convert the sampling error in units, not the percentage (D4).
+  - [x] 27 (BC): use 5 cm mistletoe diameter classes that increase with size.
+  - [x] 32: echo positive basal-area factors with the right conversion.
+  - [x] 48 (ON): correct the MCDEFECT species-group label.
+  - [x] 113 (BC): remove the unused height-growth table (D11).
+  - [x] 120 (ON): select fuel models for potential fires.
+  - [x] 125: restore merchantable cubic volume.
+  - [x] 126: restore the full names of the tree, cut and treatment list tables.
+
+  *Done 7 December 2026.* All 22 U.S. defaults match `746b25b0` exactly.
+  In BC and ON, only the reports below differ, and restart files hold the restored
+  volumes and decay codes. Two new decks (`BCFix06` and `ONFix06`) and
+  `check_bug_repairs.py` (2) cover the fixes. Trees grow and die as before. These
+  outputs change:
+
+  | Bug | Variants | Before | After |
+  |---|---|---|---|
+  | 21 | BC, ON | ON test: SDI 485 before thinning, 196 after, in a year without thinning | 485 and 485 |
+  | 23 | BC, ON | Sampling error of 691 trees/ha: 67.7 percent, 76.6 trees | 27.4 percent, 189.4 trees |
+  | 27 | BC | 5 cm trees counted in the 15-20 cm class | Counted in the 5-10 cm class |
+  | 32 | BC, ON | Basal-area factor 4.5 printed as 48.4 | 4.5 |
+  | 48 | ON | MCDEFECT group labeled pulpwood | Gross total volume |
+  | 113 | BC | Height-growth breakpoints listed but not used | Not listed |
+  | 120 | ON | Potential flame length of 0 in years without a fire | 0.6 to 1.1 m |
+  | 125 | BC, ON | Merchantable volume of 0 | Hardwood test in 2004: 178 m3/ha |
+  | 126 | BC, ON | `FVS_CutList_East_` | `FVS_CutList_East_Metric` |
+
+  Bugs 125 and 126 were found during this task. 125 is also in official FVS. mFVS
+  introduced 126. With 125 fixed, `StandStructure.sum` matches its saved file again,
+  and MINHARV can be met by merchantable volume, so thinnings that use it can now
+  happen. Keyword files that test BC or ON event-monitor variables may need new
+  thresholds (21). ON's last mean annual increment still uses total volume, which
+  needs a decision. After the commit, set `CORRECTED_REFERENCE` to it.
 
 - [ ] **FIX07: fix restarts.** Diagnose all of these before changing the
   layout, so that it changes only once (D3). A resumed run must match the

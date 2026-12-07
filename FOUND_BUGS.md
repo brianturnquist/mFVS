@@ -80,9 +80,8 @@ The twin was kept until the BC interface was repaired, then removed under M07a.
 **Status:** missing arguments resolved 15 November 2026 under M02a. All
 variants now use `base/intree.f90` and its 33-argument call. Real SQLite
 input in both BC and ON verifies cull, decay/stem fields and metric units.
-The absent metric decay-code correction is still retained behind
-`LMETRICVAR`; it needs a separate model correction. The description below
-records the old interface defect.
+FIX06 added the decay-code correction (below). The description records the old
+interface defect.
 
 `dbsqlite/dbstreesin.f90:5` gained three trailing arguments for cull, decay code and woodland stems: `RCULL`, `IDECAY`, `IWDLDSTMS`. `base/intree.f90:135` passes them as `CULL(I)`, `DECAYCD(I)`, `WDLDSTEM(I)`, but the metric copy at `metric/base/intree.f90:136` still passes only the original 30.
 
@@ -92,8 +91,10 @@ The metric copy also lacked the decay-code correction that the imperial reader a
 
 P03 source tracing on 13 November 2026 confirmed 33 versus 30 arguments in both the original `c2105365` source and mFVS before M02a. Earlier documentation counted 31 versus 28, omitting `ABIRTH` and `LBIRTH` from both totals.
 
-**Remaining correction:** decide and port the metric decay-code correction.
-Passing `CULL(I)`, `DECAYCD(I)` and `WDLDSTEM(I)` and merging the twin are complete.
+**Repaired 7 December 2026 (FIX06).** BC and ON now correct decay codes as the
+other variants do: 0 for a live tree, and 3 for a dead tree without a valid code.
+Dead trees keep their code, and new trees start at 0. No BC or ON output shows
+the code, so `check_bug_repairs.py` reads it from memory.
 
 ---
 
@@ -595,8 +596,7 @@ in every variant.
 **Location:** unit-code tables (`IUTST1`–`IUTST4`) and in-place conversions
 in `base/evldx.f90` (before the M01a merge, `metric/base/evldx.f90`)
 **Status:** confirmed by source tracing against `base/algkey.f90` and the
-routines that set each value; all present in `c2105365`. Unfixed. Which unit
-each value should have is for the maintainer to settle.
+routines that set each value; all present in `c2105365`. Repaired by FIX06.
 
 BC and ON convert results by position in fixed tables. Some positions hold
 a different kind of value from the one the factor suits:
@@ -625,6 +625,21 @@ units: `MAI` (145), `BDBHWTBA` (147), `BSDI2` (150), `BGMD` (159),
 the newer variables, give `DBHDIST`, `SNAGS` and `ACORNS` a factor per
 attribute, and decide the unit of each density index once for both the
 before- and after-thinning forms.
+
+**Repaired 7 December 2026 (FIX06)** as D4 proposes. Every value in the table and
+lists above now has the right unit. Stand density index is per hectare before and
+after thinning, and CCF and relative density are not converted, also in SPMCDBH.
+Three related cases were corrected too:
+
+- `TORCHIDX` is in km/h, like `CROWNIDX`. The value -1, which means that there is
+  no index or crown base, is no longer converted.
+- ON's board-foot variables (`BBDFT`, `ABDFT`, `RBDFT`, SPMCDBH 4, SUMSTAT 6 and
+  10) hold merchantable cubic volume and were returned per acre in cubic feet.
+  They now match the summary. BC has no board feet.
+- `AMERBIO` is not converted. BC and ON do not calculate biomass or carbon.
+
+In `ONFix06`, before- and after-thinning values agree in cycles without a thinning.
+Keyword files that allowed for the old units need new thresholds.
 
 ---
 
@@ -694,8 +709,7 @@ the imperial file (M05a, M07a) removes its sites as well.
 **Location:** `base/stats.f90`, the metric trees, cubic-volume and basal-area
 blocks
 **Status:** found 15 November 2026 during the M04 audit by reading the
-source; present in `c2105365:metric/base/stats.f`. Unfixed; M04a retains it
-in the shared routine's metric branches.
+source; present in `c2105365:metric/base/stats.f`. Repaired by FIX06.
 
 The last two columns of the sample-point table are the sampling error in
 percent (`SEP`) and in units (`SEU`). The metric copy multiplies or divides
@@ -719,6 +733,11 @@ Two smaller points in the same routine:
 **Suggested fix:** apply the factor to `SEU` and not to `SEP`; decide whether
 `BoardM` should carry the merchantable volume the report shows; pass a fixed
 element for the unused arguments.
+
+**Repaired 7 December 2026 (FIX06)** with the suggested fix, and `BoardM` carries
+the merchantable volume (D4). In `ONFix06`, the sampling error of 691 trees per
+hectare was printed as 67.7 percent and 76.6 trees. It is 27.4 percent and 189.4
+trees, which matches the confidence limits.
 
 ---
 
@@ -836,7 +855,7 @@ the old selection during M11a; apply this correction separately.
 **Location:** the metric class-index branch in `mistoe/misclass_mod.f90`,
 called by `metric/newmist/misprt.f90` after M13a.
 **Status:** reproduced during M13 in current code and
-`c2105365:metric/newmist/misprt.f`. Unfixed.
+`c2105365:metric/newmist/misprt.f`. Repaired by FIX06.
 
 The routine converts DBH to integer centimetres and computes:
 
@@ -862,6 +881,11 @@ no integrated BC stand-output footprint has been measured. The subsequent
 **Suggested fix:** define the exact interval endpoints and use monotonic
 five-centimetre binning, testing every boundary and both summary/detail
 tables. Keep the existing formula during M13a's structural extraction.
+
+**Repaired 7 December 2026 (FIX06).** The classes are 0-5 cm, 5-10 cm and so on,
+with the lower limit included. A tolerance of 0.001 cm keeps a tree entered as
+5.0 cm in the second class, because the conversion to inches and back loses two
+parts in a million. `BCFix06` has trees at every limit from 5 to 50 cm.
 
 ---
 
@@ -1033,7 +1057,7 @@ change separate from M21a's common binding-prefix extraction.
 **Location:** sampling-field conversion and echo in
 `vdbsqlite/dbsstanddesign_mod.f90`, called by metric DBSSTANDIN after M20a.
 **Status:** confirmed during M20 using the original/current blocks with
-real SQLite input, including NULL controls. Present in `c2105365`. Unfixed;
+real SQLite input, including NULL controls. Present in `c2105365`. Repaired by FIX06;
 this is an echo defect, not a demonstrated change in stored sampling state.
 
 The reader correctly converts nonnegative BASAL_AREA_FACTOR from m2/ha to
@@ -1052,6 +1076,9 @@ BAF sign, using FT2pACRtoM2pHA for the nonnegative case.
 **Suggested fix:** use the same sign-dependent BAF echo conversion as
 DESIGN, with positive/negative/zero/NULL and echo-off tests. Keep the
 diagnostic change separate from M20a's sampling-field extraction.
+
+**Repaired 7 December 2026 (FIX06)** with the suggested fix. `BCFix06` and
+`ONFix06` print 4.5 instead of 48.4. Negative factors print as before.
 
 ---
 
@@ -1618,7 +1645,7 @@ MCDEFECT handler in `metric/vbase/initre.f90`.
 
 **Status:** reproduced during F21b verification on 16 November 2026 against
 baseline `c12c9be1`. The same branch and FORMAT are present in original F77
-`c2105365:metric/vbase/initre.f`. Deliberately unfixed.
+`c2105365:metric/vbase/initre.f`. Repaired by FIX06.
 
 An immediate MCDEFECT request for a species group includes ON in the
 `CS/LS/NE/SN` branch and uses FORMAT 4332, which calls the result
@@ -1630,6 +1657,8 @@ a diagnostic inconsistency; no changed calculation was demonstrated.
 
 **Suggested fix:** give ON's species-group echo the same gross-total-volume
 wording as its other MCDEFECT forms in a separate diagnostic change.
+
+**Repaired 7 December 2026 (FIX06)** with the suggested fix. `ONFix06` covers it.
 
 ## 49. R8PREPCOEF skips a fresh coefficient record using undefined previous keys
 
@@ -3579,9 +3608,11 @@ nothing called it.
 **Confirmation.** By source inspection only; no test deck prints the table. The
 original F77 at `c2105365` has the same table and no call to SEILTHG.
 
-**Status.** Unfixed. DOR04 removed SEILTHG and left the listing unchanged. A
-repair would either drop the table or restore the multiplier, which would
-change BC height growth.
+**Status.** Repaired 7 December 2026 (FIX06) by dropping the table (D11). DOR04 had
+removed SEILTHG. Growth does not change. For subzones without breakpoints, the
+listing printed the height-growth message twice, the second time for mortality.
+It now prints one message that names mortality. `BCFix06` uses MSdk, which has
+breakpoints.
 
 ## 114. ON writes no FVS_InvReference rows when it uses NVEL volume equations
 
@@ -3713,7 +3744,9 @@ years. Adding `'ON'` to the list gives fuel model 186 in all six years, with
 severe flame lengths of 0.6 to 0.8 m. Nothing else in the listing or summary
 changed. USFS `5d725206` has the same list in `metric/fire/vbase/fmpofl.f:157`.
 
-**Status.** Unfixed. Found 7 December 2026 during FIX02. Assigned to FIX06.
+**Status.** Repaired 7 December 2026 (FIX06) by adding ON to the list. Found during
+FIX02. Four existing ON decks and `ONFix06` now show fuel models and flame lengths
+in every year.
 
 ## 121. The `/=` operator is not recognized in expressions
 
@@ -3780,3 +3813,42 @@ same statements.
 
 **Status.** Repaired 7 December 2026 (FIX04), when it was found. A request that
 does not fit is canceled, like other failed requests.
+
+## 125. BC and ON report no merchantable cubic volume
+
+**Variants.** BC, ON.
+
+**Location.** `canada/bc/vols_bc_mod.f90` and `canada/on/vols_on_mod.f90`. Since
+the FIA volume update of August 2025, the shared routines read merchantable volume
+from `MCFV`. The BC and ON VOLS routines still stored it in `WK1` only.
+
+**Effect.** Merchantable volume was zero in the summary, removals and stand totals,
+and so was mean annual increment, except in ON's last row. By the source, a thinning
+with a minimum merchantable harvest (MINHARV) could not meet it. SPMCDBH and the
+database tree lists were correct, because they read `WK1`.
+
+**Confirmation.** `YSM-SkyRanch` and `StandStructure` ended with 0 where their
+saved summaries have volumes. USFS `5d725206` has the same statements, but its BC
+and ON do not run (bug 5).
+
+**Status.** Repaired 7 December 2026 (FIX06), when it was found. VOLS sets `MCFV`,
+and new trees and sprouts start at zero. `StandStructure.sum` now matches its saved
+file exactly. `YSM-SkyRanch.sum` differs from its saved file in 5 of 375 lines, by
+up to 3 trees or 1 m of height, instead of 339. `Hardwood.sum.save` was updated.
+
+ON's mean annual increment uses merchantable volume, as EVTSTV does for every
+variant, but DISPLY still uses total volume for the last row. That needs a decision.
+
+## 126. BC and ON tree, cut and treatment list tables have cut-off names
+
+**Variants.** BC, ON. Introduced by mFVS when the metric and U.S. writers were
+merged in November 2026. Official FVS is not affected.
+
+**Location.** `TBLNAME` in `dbsqlite/dbstrls_mod.f90`, `dbscuts_mod.f90` and
+`dbsatrtls_mod.f90`. It had 17 characters, and the metric names need up to 24.
+
+**Confirmation.** The Hardwood test wrote `FVS_TreeList_East` and
+`FVS_CutList_East_` instead of `FVS_TreeList_East_Metric` and
+`FVS_CutList_East_Metric`, so its database dump found no such tables.
+
+**Status.** Repaired 7 December 2026 (FIX06), when it was found.

@@ -29,7 +29,7 @@ contains
     use COEFFS_MOD, only: CFDEFT, CFLA0, CFLA1
     use VOLSTD_MOD, only: BFMIND, BFTOPD, LOGDIA, LOGVOL
     use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HT2TD, IMC, IND, ISP, ITRUNC, NORMHT, &
-         &PROB, WK1, WK3, WK5
+         &PROB, WK1, WK3, WK5, MCFV
     use PLOT_MOD, only: FINT
     use CONTRL_MOD, only: LCVOLS, LSTART, ICYC, IREC2, ITRN, JOSTND, METHC
     implicit none
@@ -229,6 +229,7 @@ contains
        else
           WK1(I) = 0.
        end if
+       MCFV(I) = WK1(I) ! READ BY THE SHARED CUTTING AND REPORT ROUTINES
        if (IPASS .eq.1) SPCMC(ISPC,IM) = SPCMC(ISPC,IM)+WK1(I)*P
 
        !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION

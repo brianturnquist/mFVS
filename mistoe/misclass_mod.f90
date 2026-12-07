@@ -27,11 +27,10 @@ contains
 
     ! The caller supplies species selection and retains all summary folding,
     ! report gates and BC spatial writers. Accumulate in the original order.
-    ! Keep the legacy five-centimetre remainder formula (bug 27).
-    ! Correcting these bins would change model reports, not just structure.
+    ! Metric classes are 0-5 cm, 5-10 cm and so on, lower limit included. The
+    ! 0.001 cm keeps a tree entered as 5.0 cm in 5-10: CMtoIN*INtoCM is below 1.
     if (CFG_LMETRICVAR) then
-       IVAL = IFIX(DBH(ITREE)*INtoCM)
-       IDBH = IVAL / 5 + MOD(IVAL,5)
+       IDBH = IFIX((DBH(ITREE)*INtoCM + 0.001)/5.0) + 1
     else
        IVAL = IFIX(DBH(ITREE))
        IDBH = IVAL / 2 + MOD(IVAL,2)

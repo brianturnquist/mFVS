@@ -32,7 +32,8 @@ contains
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV
     use VARCOM_MOD, only: PTBALT
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
-         &ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND
+         &ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND, &
+         &MCFV, DECAYCD
     use PLOT_MOD, only: MGMID, NPLT, NSP
     use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, ISPGRP, IY
     implicit none
@@ -262,6 +263,8 @@ contains
           ISP(ITRN) = ISSP
           ITRE(ITRN) = IPLOT
           CFV(ITRN) = 0.0
+          MCFV(ITRN) = 0.0
+          DECAYCD(ITRN) = 0
           ITRUNC(ITRN) = 0
           NORMHT(ITRN) = 0
 

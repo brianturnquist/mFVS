@@ -48,7 +48,6 @@ FORMATS = [
     ("canada/bc/becset_mod.f90", "31", 1241, "canada/bc/becset.f", "31"),
     ("canada/bc/becset_mod.f90", "34", 1253, "canada/bc/becset.f", "34"),
     ("canada/bc/becset_mod.f90", "41", 1472, "canada/bc/becset.f", "41"),
-    ("canada/bc/becset_mod.f90", "61", 1532, "canada/bc/becset.f", "61"),
     ("canada/bc/becset_mod.f90", "71", 1591, "canada/bc/becset.f", "71"),
     ("canada/bc/sitset_bc_mod.f90", "57", 262, "canada/bc/sitset.f", "57"),
     ("clim/base/clin_base_mod.f90", "9106", 113, "metric/clim/clin.f", "106"),
@@ -200,8 +199,8 @@ def check_decks(tree: Path) -> list[str]:
         with sqlite3.connect(on / "ONCrnmult.db") as connection:
             connection.execute(f"ATTACH '{(on / 'ONCrnmultBase.db').as_posix()}' AS b")
             changed = dict(connection.execute(
-                "SELECT t.SpeciesFVS, SUM(t.PctCr <> u.PctCr) FROM FVS_TreeList_East t "
-                "JOIN b.FVS_TreeList_East u ON t.Year = u.Year AND t.TreeId = u.TreeId "
+                "SELECT t.SpeciesFVS, SUM(t.PctCr <> u.PctCr) FROM FVS_TreeList_East_Metric t "
+                "JOIN b.FVS_TreeList_East_Metric u ON t.Year = u.Year AND t.TreeId = u.TreeId "
                 "WHERE t.Year = 2004 GROUP BY t.SpeciesFVS").fetchall())
         connection.close()
         only_mh = changed.get("MH", 0) > 0 and all(v == 0 for k, v in changed.items() if k != "MH")

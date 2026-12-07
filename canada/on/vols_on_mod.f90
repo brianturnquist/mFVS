@@ -34,7 +34,7 @@ contains
     use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
     use VOLSTD_MOD, only: BFMIND, BFTOPD
     use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HT2TD, IMC, IND, ISP, ITRUNC, NORMHT, &
-         &PROB, WK1, WK3, WK5
+         &PROB, WK1, WK3, WK5, MCFV
     use PLOT_MOD, only: KODFOR, FINT
     use CONTRL_MOD, only: VARACD, LBVOLS, LCVOLS, LSTART, ICYC, IREC2, ITRN, JOSTND, METHB, &
          &METHC, DBHMIN
@@ -348,6 +348,7 @@ contains
        !     AND COMPUTE ACCRETION
 
        CFV(I) = PULPV+WK1(I)
+       MCFV(I) = WK1(I) ! READ BY THE SHARED CUTTING AND REPORT ROUTINES
        if (.not.LSTART) then
           if (TEMCFI.gt.CFV(I)) then
              WK5(I) = 0.

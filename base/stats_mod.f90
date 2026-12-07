@@ -38,9 +38,6 @@ contains
     !      AS CUBIC METERS), GROSS VOLUME, TREES, BASAL AREA.
     !    - SAMPLE POINT TABLE: TREES, CUBIC METERS, BOARD FEET (EVERY
     !      VALUE MULTIPLIED BY ZERO), BASAL AREA.
-    !  THEIR SAMPLE POINT TABLE CONVERTS THE SAMPLING ERROR IN PERCENT AND
-    !  NOT THE SAMPLING ERROR IN UNITS. THIS IS KEPT AS IT WAS IN THE FORMER
-    !  METRIC COPY OF THIS ROUTINE; SEE FOUND_BUGS.md SECTION 23.
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -281,7 +278,7 @@ contains
        if (CFG_LMETRICVAR) then
           TPA(CNT) = ITPA(I)/ACRtoHA
           BAREA(CNT) = IBA(I)*FT2pACRtoM2pHA
-          BFVOL(CNT) = IBF(I)*0.
+          BFVOL(CNT) = IBF(I)*FT3pACRtoM3pHA
           CFVOL(CNT) = ICF(I)*FT3pACRtoM3pHA
        else
           TPA(CNT) = ITPA(I)
@@ -307,13 +304,14 @@ contains
             & IDIST(8,I),LABELS(I),2,IYEAR)
     end do
 
-    !     DATABASE OUPUT FOR GENERAL SPECIES SUMMARY
+    !     DATABASE OUPUT FOR GENERAL SPECIES SUMMARY. DBSSTATS DOES NOT USE
+    !     THE IDIST AND LABELS ARGUMENTS HERE.
 
     160 do I = 1,ROWS
        call DBSSTATS(SP(I),TPA(I),BAREA(I),CFVOL(I),BFVOL(I), &
-            & AGBIO(I),AGCARB(I),IDIST(1,I),IDIST(2,I),IDIST(3,I), &
-            & IDIST(4,I),SIGLEVEL,IDIST(5,I),IDIST(6,I),IDIST(7,I), &
-            & IDIST(8,I),LABELS(I),1,IYEAR)
+            & AGBIO(I),AGCARB(I),IDIST(1,1),IDIST(2,1),IDIST(3,1), &
+            & IDIST(4,1),SIGLEVEL,IDIST(5,1),IDIST(6,1),IDIST(7,1), &
+            & IDIST(8,1),LABELS(1),1,IYEAR)
     end do
 
     return
@@ -329,7 +327,7 @@ contains
       !  K    -- ROW OF THE PRINTED TABLE: INDEX TO LABELS AND IDIST
       !  MODE -- UNIT CONVERSION OF THE PRINTED AND STORED VALUES:
       !          0 = NONE
-      !          1 = MEAN, DEVIATION, LIMITS AND PERCENT ERROR DIVIDED BY FAC
+      !          1 = MEAN, DEVIATION, LIMITS AND ERROR IN UNITS DIVIDED BY FAC
       !          2 = THE SAME FIVE VALUES MULTIPLIED BY FAC
       !          3 = ALL SEVEN REAL VALUES MULTIPLIED BY ZERO
       !  LPOS -- RETURNED FALSE IF THE ATTRIBUTE SUMS TO ZERO OR LESS, IN
@@ -369,13 +367,13 @@ contains
          S = S/FAC
          UL = UL/FAC
          UU = UU/FAC
-         SEP = SEP/FAC
+         SEU = SEU/FAC
       case (2)
          XBAR = XBAR*FAC
          S = S*FAC
          UL = UL*FAC
          UU = UU*FAC
-         SEP = SEP*FAC
+         SEU = SEU*FAC
       case (3)
          XBAR = XBAR*0.
          S = S*0.

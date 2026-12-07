@@ -45,7 +45,7 @@ contains
     character(len=8) :: CSPECIE1
     character(len=8) :: CSPECIE2
     character(len=8) :: CSPECIE3
-    character(len=17) :: TBLNAME
+    character(len=24) :: TBLNAME
     character(len=5) :: NTCUFT
     character(len=5) :: NMCUFT
     character(len=5) :: NSCUFT

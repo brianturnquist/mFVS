@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly ONGevorkiantz ONNatcrs ONFix03 ONFix04 ONFix05
+all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly ONGevorkiantz ONNatcrs ONFix03 ONFix04 ONFix05 ONFix06
 
 Hardwood :
 	@echo "Test Hardwood (1 stands)"
@@ -122,3 +122,10 @@ ONFix05 :
 	rm -f ONFix05.db ONFix05.out ONFix05.sum ONFix05.trl
 	-../../bin/FVS --variant=on --keywordfile=ONFix05.key
 	@echo "Test ONFix05 ended"
+
+ONFix06 :
+	@echo "Test ONFix06 (FIX06: bugs 21, 23, 32, 48, 120 and 125)"
+	rm -f ONFix06In.db ONFix06.db ONFix06.out ONFix06.sum ONFix06.sng
+	sqlite3 ONFix06In.db "ATTACH 'FVSDataHardwood.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'LD3001'; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE Stand_ID = 'LD3001'; UPDATE FVS_StandInit SET Basal_Area_Factor = 4.5, Num_Plots = 8; UPDATE FVS_TreeInit SET Plot_ID = 1 + rowid % 8, Tree_Count = 1;"
+	-../../bin/FVS --variant=on --keywordfile=ONFix06.key
+	@echo "Test ONFix06 ended"

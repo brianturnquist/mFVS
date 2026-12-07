@@ -647,22 +647,20 @@ contains
                    IMC(ITRN) = 1
                    ISP(ITRN) = I
                    CFV(ITRN) = 0.
-                   if (.not. CFG_LMETRICVAR) then
-                      MCFV(ITRN) = 0.
-                      SCFV(ITRN) = 0.
-                      CULL(ITRN) = 0.
-                      DECAYCD(ITRN) = 0
-                      WDLDSTEM(ITRN) = 0
-                      ABVGRD_BIO(ITRN) = 0.
-                      ABVGRD_CARB(ITRN) = 0.
-                      MERCH_BIO(ITRN) = 0.
-                      MERCH_CARB(ITRN) = 0.
-                      CUBSAW_BIO(ITRN) = 0.
-                      CUBSAW_CARB(ITRN) = 0.
-                      FOLI_BIO(ITRN) = 0.
-                      FOLI_CARB(ITRN) = 0.
-                      CARB_FRAC(ITRN) = 0.
-                   end if
+                   MCFV(ITRN) = 0.
+                   SCFV(ITRN) = 0.
+                   CULL(ITRN) = 0.
+                   DECAYCD(ITRN) = 0
+                   WDLDSTEM(ITRN) = 0
+                   ABVGRD_BIO(ITRN) = 0.
+                   ABVGRD_CARB(ITRN) = 0.
+                   MERCH_BIO(ITRN) = 0.
+                   MERCH_CARB(ITRN) = 0.
+                   CUBSAW_BIO(ITRN) = 0.
+                   CUBSAW_CARB(ITRN) = 0.
+                   FOLI_BIO(ITRN) = 0.
+                   FOLI_CARB(ITRN) = 0.
+                   CARB_FRAC(ITRN) = 0.
 
                    ITRUNC(ITRN) = 0
                    NORMHT(ITRN) = 0

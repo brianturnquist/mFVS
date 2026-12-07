@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -195,6 +195,13 @@ BCFix03 :
 	rm -f BCFix03.db BCFix03.fst BCFix03.out BCFix03.sum
 	-../../bin/FVS --variant=bc --keywordfile=BCFix03.key
 	@echo "Test BCFix03 ended"
+
+BCFix06 :
+	@echo "Test BCFix06 (FIX06: bugs 27, 32, 113 and 125)"
+	rm -f BCFix06In.db BCFix06.db BCFix06.out BCFix06.sum BCFix06.sng
+	sqlite3 BCFix06In.db "ATTACH 'FVS-BC.YSM-SkyRanch.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-264'; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE Stand_ID = 'YSM029-264'; UPDATE FVS_StandInit SET Ecoregion = 'NEL-MSdk/01', Basal_Area_Factor = 4.5, Num_Plots = 5; UPDATE FVS_TreeInit SET Plot_ID = 1 + rowid % 5, DBH = 5.0 * (1 + rowid % 10), Ht = NULL, DG = NULL, HTG = NULL, Tree_Count = 1;"
+	-../../bin/FVS --variant=bc --keywordfile=BCFix06.key
+	@echo "Test BCFix06 ended"
 
 clean:
 # Do nothing, no rule

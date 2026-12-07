@@ -166,13 +166,13 @@ contains
 
        BURNSEAS = POTSEAS(IDPL)
 
-       !  CALL FIRE MODEL CALCULATIONS AGAIN FOR UT, CR, LS, CS AND SN VARIANTS
+       !  CALL FIRE MODEL CALCULATIONS AGAIN FOR UT, CR, LS, CS, SN AND ON VARIANTS
        !  TT ADDED 06/03/10 SINCE THE EXPANDED VERSION NOW MODELS JUNIPER
 
        if (IFLOGIC .eq.0) then
           select case (VARACD)
 
-          case ('CR','CS','LS','SN','TT','UT')
+          case ('CR','CS','LS','ON','SN','TT','UT')
              call FMCFMD (IYR, FMD)
 
           case default

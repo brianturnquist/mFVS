@@ -177,7 +177,6 @@ contains
     equivalence (NOC, NCOEF(1,14)), (KOC, KCOEF(1,14))
     equivalence (NOH, NCOEF(1,15)), (KOH, KCOEF(1,15))
 
-    TYPE (LTHG_STR) LTHGMOD(ACNT2)
     TYPE (LTHG_STR) MORTMOD(ACNT2)
 
     !     PARAMETERS TO SHIFT (SET TO CONSTANT VALUES): THE
@@ -743,55 +742,6 @@ contains
     data KOH  /  KCNT * 0.0 /
     data LKOH /  KCNT2 * .false. /
 
-    !     THIS STRUCTURE INITIALIZES THE HEIGHT GROWTH REPARAMETERIZATION
-    !     THE FIRST ELEMENT IS THE SUBZONE (WITHOUT REFERENCE TO THE KAM
-    !     OR NEL REGION); THE 2ND ITEM STATES WHETHER THERE IS A REPARAM-
-    !     ETERIZATION WITHIN THE SUBZONE; THE PAIR OF VECTORS CONTAINS
-    !     THE BREAKPOINTS (M HEIGHT )FOR THE REPARAMETERIZATION, GIVEN THAT
-    !     THE 2ND ITEM IS .TRUE. DECIDUOUS NOT ORIGINALLY INCLUDED IN v2 -
-    !     SPP 12,13,15 (AT,AC,OH) - USE THE SPP 11 VALUE (EP); SPP 14 (OC)
-    !     NOT IN v2 USES THE SPP 3 VALUE (FD).
-
-    data LTHGMOD /&
-
-         &LTHG_STR ('ESSFdc1', .false., MAXSP * 0, MAXSP * 0),&
-
-         &LTHG_STR ('ESSFdk', .true.,&
-         &(/ 0,31,31, 0, 0, 0,25,28,26, 0,25,25,25,31,25/),&
-         &(/ 5,35,35, 5, 5, 5,32,37,32, 5,32,32,32,35,32/)),&
-
-         &LTHG_STR ('ESSFwc1', .false., MAXSP * 0, MAXSP * 0),&
-
-         &LTHG_STR ('ESSFwc4', .true.,&
-         &(/ 0, 0, 0, 0, 0, 0,23,37,29, 0,23,23,23, 0,23/),&
-         &(/ 5, 5, 5, 5, 5, 5,30,49,36, 5,30,30,30, 5,30/)),&
-
-         &LTHG_STR ('ESSFwm', .true.,&
-         &(/31,31,32, 0,35, 0,24,35,30, 0,24,24,24,32,24/),&
-         &(/35,35,36, 5,41, 5,27,47,41, 5,27,27,27,36,27/)),&
-
-         &LTHG_STR ('MSdk', .true.,&
-         &(/ 0,36,27, 0, 0, 0,25,31,31, 0,25,25,25,27,25/),&
-         &(/ 5,41,33, 5, 5, 5,30,35,35, 5,30,30,30,33,30/)),&
-
-         &LTHG_STR ('MSdm1', .true.,&
-         &(/ 0,36,31, 0, 0, 0,23,31,28, 0,23,23,23,31,23/),&
-         &(/ 5,45,37, 5, 5, 5,29,35,33, 5,29,29,29,37,29/)),&
-
-         &LTHG_STR ('MSxk', .false., MAXSP * 0, MAXSP * 0),&
-
-         &LTHG_STR ('PPdh1', .false., MAXSP * 0, MAXSP * 0),&
-
-         &LTHG_STR ('PPdh2', .true.,&
-         &(/0,24,24, 0, 0, 0,24,36, 0,25,33,33,33,24,33/),&
-         &(/5,24,24, 5, 5, 5,24,46, 5,31,42,42,42,24,42/)),&
-
-         &LTHG_STR ('PPxh1', .false., MAXSP * 0, MAXSP * 0),&
-
-         &LTHG_STR ('PPxh2', .true.,&
-         &(/ 0, 0,28, 0, 0, 0, 0, 0, 0,25,33,33,33,28,33/),&
-         &(/ 5, 5,34, 5, 5, 5, 5, 5, 5,31,42,42,42,34,42/))/
-
     !     THIS STRUCTURE INITIALIZES THE MORTALITY REPARAMETERIZATION
     !     THE FIRST ELEMENT IS THE SUBZONE (WITHOUT REFERENCE TO THE KAM
     !     OR NEL REGION); THE 2ND ITEM STATES WHETHER THERE IS A REPARAM-
@@ -1043,16 +993,14 @@ contains
        end select
     end if
 
-    !     HEIGHT GROWTH, MORTALITY MODEL ADJUSTMENT
+    !     MORTALITY MODEL ADJUSTMENT
     !     FIND INDEX TO ALL-REGIONS SUBZONE. NO MATCH OR NO
-    !     PARAMETERIZATION GIVES JBECY=0. NOTE THAT LTHGMOD IS USED
-    !     IN THE TEST, BUT THAT IT APPLIES TO MORTMOD AS WELL, SINCE
-    !     THEY ARE IDENTICAL W.R.T. TO BECszn AND OK ELEMENTS.
+    !     PARAMETERIZATION GIVES JBECY=0.
 
     JBECY = 0
     do I = 1,ACNT2
-       if (INDEX(BEC%FullName,LTHGMOD(I)%BECszn) .gt.0.and.&
-            &LTHGMOD(I)%OK) then
+       if (INDEX(BEC%FullName,MORTMOD(I)%BECszn) .gt.0.and.&
+            &MORTMOD(I)%OK) then
           JBECY = I
           goto 24
        end if
@@ -1065,9 +1013,8 @@ contains
     WRITE (JOSTND, "(                                                 &
          &  /T12,'BC VERSION 2 CALIBRATION OF LARGE-TREE ',                 &
          &   'DIAMETER-GROWTH, LARGE TREE HEIGHT-DIAMETER,',                &
-         &  /T12,'SMALL TREE HEIGHT-GROWTH, MAXIMUM BASAL AREA, ',          &
-         &   'HEIGHT GROWTH MODIFICATION',                                  &
-         &  /T12,'AND MORTALITY MODIFICATION MODELS')")
+         &  /T12,'SMALL TREE HEIGHT-GROWTH, MAXIMUM BASAL AREA ',           &
+         &   'AND MORTALITY MODIFICATION MODELS')")
 
     !     IF IBEC IS ZERO, THE USER HAS PROVIDED A BEC/SS WHICH CURRENTLY
     !     HAS NO MATCH AND THE DEFAULT HABITAT CODE IS APPLIED. OTHERWISE,
@@ -1435,69 +1382,10 @@ contains
     !     MODIFICATIONS WERE FOR SPECIES IN THE IDF. THESE SPECIES
     !     ARE ALL HANDLED UNDER V3
 
-    !     VERSION 2 - REPARAMETERIZATION OF HEIGHT GROWTH MODEL
-
-    if (JBECY .eq.0) then
-       WRITE(JOSTND, "(/T12,'LARGE-TREE HEIGHT-GROWTH ',               &
-            &    'ADJUSTMENT IS NOT CURRENTLY AVAILABLE FOR'/T12,              &
-            &    'THIS BEC/SUBZONE.')")
-    else
-
-       !     SEE IF THERE ARE ANY SPECIES FOR WHICH A PARAMETERIZATION IS
-       !     NOT AVAILABLE. THESE ALWAYS HAVE LO=0 AND HI=5.
-
-       do I = 1,44
-          SPLST(I:I) = ' '
-       end do
-       INOSPP = 0
-       IP = 1
-       do I = 1,CFG_MAXSP
-          LOK2 = ((LTHGMOD(JBECY)%LO(I) .eq.0) .and.&
-               &(LTHGMOD(JBECY)%HI(I) .eq.5))
-          if (LOK2) then
-             if (INOSPP .gt.0) then
-                SPLST(IP:IP) = ',' ! INSERT COMMAS IF MORE THAN 1 SPP
-                IP = IP+1
-             end if
-             INOSPP = INOSPP + 1
-             do J = 1,3
-                if (JSP(I)(J:J) .ne. ' ') then
-                   SPLST(IP:IP) = JSP(I)(J:J)
-                   IP = IP+1
-                end if
-             end do
-          end if
-       end do
-
-       if (INOSPP .gt.0)&
-            &  WRITE(JOSTND, "(/T12,'LARGE TREE HEIGHT GROWTH ',               &
-            &    'ADJUSTMENT IS NOT AVAILABLE FOR'/T12,                        &
-            &    'THE FOLLOWING SPECIES:',2(/1X),T13,A)")&
-            &SPLST(1:(IP-1))
-
-       if (INOSPP .lt. CFG_MAXSP) then
-          write (JOSTND, 61)
-          61 format (/1X,T12,'THE FOLLOWING BREAKPOINTS ',&
-               &'WILL BE USED FOR ADJUSTING HEIGHT GROWTH',&
-               &2(/1X),T13,'SPP',T17,'  LOW (M)',T27,' HIGH (M)',&
-               &/1X,T13,3("-"),T17,9("-"),T27,9("-"))
-
-          do I = 1,CFG_MAXSP
-             LOK2 = ((LTHGMOD(JBECY)%LO(I) .eq.0) .and.&
-                  &(LTHGMOD(JBECY)%HI(I) .eq.5))
-             if (.not.LOK2) then
-                write (JOSTND, 62) JSP(I),&
-                     &LTHGMOD(JBECY)%LO(I),LTHGMOD(JBECY)%HI(I)
-                62 format(T13,A3,T17,I9,T27,I9)
-             end if
-          end do
-       end if
-    end if
-
     !     VERSION 2 - REPARAMETERIZATION OF MORTALITY MODEL
 
     if (JBECY .eq.0) then
-       WRITE(JOSTND, "(/T12,'LARGE-TREE HEIGHT-GROWTH ',               &
+       WRITE(JOSTND, "(/T12,'MORTALITY ',                              &
             &    'ADJUSTMENT IS NOT CURRENTLY AVAILABLE FOR'/T12,              &
             &    'THIS BEC/SUBZONE.')")
     else

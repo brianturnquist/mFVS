@@ -760,7 +760,7 @@ contains
 
        select case (VARACD)
 
-       case ('CS','LS','NE','SN','ON')
+       case ('CS','LS','NE','SN')
           if (.not. CFG_LMETRICVAR) then
              if (LKECHO)write(JOSTND,14332) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
@@ -771,6 +771,10 @@ contains
              if (LKECHO)write(JOSTND,4332) KEYWRD,KARD(2)(1:ILEN),IS,&
                   &(ARRAY(I),I = 3,7)
           end if
+
+       case ('ON')
+          if (LKECHO)write(JOSTND,4333) KEYWRD,KARD(2)(1:ILEN),IS,&
+               &(ARRAY(I),I = 3,7)
 
        case default
           if (.not. CFG_LMETRICVAR) then
