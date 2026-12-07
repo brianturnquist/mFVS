@@ -64,6 +64,9 @@ DARWIN = sys.platform == "darwin"
 # SP17 COMMON blocks that no scope included, so no library had their storage.
 # MOD26 retired their includes.
 NO_STORAGE = {"FMOPCM", "HVDNCM"}
+# SP17 storage that no statement referenced, removed by DOR07.
+RETIRED_BLOCKS = {"INFO"}
+RETIRED_MEMBERS = {"DBSCOM": {"RTREEDATA"}, "VOLMET": {"HMERC"}}
 # A second view of the same SP17 COMMON (BC's VLM names LOG's HH as HT).
 SECOND_VIEWS = {("TAPER", "canada/bc/log_mod.f90:338:VLM")}
 # Private members stored only through a public EQUIVALENCE view of the same
@@ -94,11 +97,12 @@ def reference_layouts(data: dict) -> list[dict]:
     """SP17 COMMON layouts with storage, in source order, one view each."""
     layouts = []
     for layout in data["common_layouts"]:
-        if layout["name"] in STATE_BOUNDARY | NO_STORAGE:
+        if layout["name"] in STATE_BOUNDARY | NO_STORAGE | RETIRED_BLOCKS:
             continue
         if (layout["name"], layout["scope"]) in SECOND_VIEWS:
             continue
-        layouts.append(layout)
+        retired = RETIRED_MEMBERS.get(layout["name"], set())
+        layouts.append({**layout, "members": [name for name in layout["members"] if name.upper() not in retired]})
     names = [layout["name"] for layout in layouts]
     duplicates = {name for name in names if names.count(name) > 1}
     if duplicates:

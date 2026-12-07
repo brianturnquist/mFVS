@@ -119,7 +119,7 @@ names before ENTRY names; that is not a claim that each is a documented API.
 | Executable `MAIN` and embedders | `FVS`, `fvsGetICCode`, command-line and stop/restart entries, and the version/build-info calls. MAIN imports checked interfaces; since MOD13 the FVS and ERRGRO bodies are in FVS_MOD and ERRGRO_MOD, and the external FVS and fvsGetICCode are their wrappers. |
 | R, C and other shared-library clients | `Cfvs*` character-pointer adapters and matching Fortran `BIND(C)` entries declared in `base/apisubsc.h`. Fortran callers retain the original external routines and character, array and by-reference conventions. |
 | File and in-memory SQLite clients | `fvsSetMemoryTables` and `fvsTable*` exports. The table helpers already have `BIND(C)` interfaces for their SQLite calls. `fvsSetMemoryTables` now imports a checked DBSCLOSE interface. |
-| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. The only named COMMON exports after Phase 9 are ORGANON's INFO and SITEFPRM. |
+| Exported data and supporting libraries | The version entries, SQLite and FOFEM/CFIM exports, and the NVEL/ORGANON boundary. The simulator adapters moved with the database, fire and volume families. The only named COMMON export is ORGANON's SITEFPRM. |
 
 `CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
 setup, restart and stop-point operations and imports the checked file and
@@ -167,8 +167,9 @@ each block batch must resolve member-level resets before moving declarations.
 | MOD20 economics (migrated) | ECON, ECON1, ECONSAVE |
 | MOD20 other extensions (migrated) | EMCOM, FFCOM, TWIGCOM |
 | MOD24 separate RNG streams (migrated) | RANCOM, ESRNCM, DMRNCM, RRANN |
-| ORGANON library boundary | INFO, SITEFPRM |
+| ORGANON library boundary | SITEFPRM |
 | Retired in MOD26 (no includer, no storage) | FMOPCM, HVDNCM |
+| Retired in DOR07 (no member referenced) | INFO |
 
 METRIC holds only `LMTRIC`, the root-disease model's metric flag. SP04
 deferred it to SP07 as a configuration value, but RDINIT sets it from
@@ -414,7 +415,7 @@ Make and CMake selections.
 | Reports | FVSSTDCM | `FVSSTD_STATE_MOD` (`base/fvsstd_state_mod.f90`) | KOLIST and FSTOPEN. The selected BLKDAT still assigns 27 and false. |
 | Reports | GENRCM (inline) | `GENRPT_MOD` | JOSCRT, NRPTS and IFOPN are saved module variables. Only the GENRPT entries use them. |
 | Visualization | SVDATA, SVDEAD, SVRCOM | `SVS_STATE_MOD` (`base/svs_state_mod.f90`) | Also owns SVSED0 and SVSED1, the two-real views of the SVS seeds. `DATA NIMAGE/0/` replaces SVBLKD. |
-| Database | DBSCOM, DBSCHR | `DB_STATE_MOD` (`dbsqlite/db_state_mod.f90`) | Connection indices, report switches, filenames, string lengths, tree-input buffer and CASEID. DBSBLKD's five DATA values moved with them. |
+| Database | DBSCOM, DBSCHR | `DB_STATE_MOD` (`dbsqlite/db_state_mod.f90`) | Connection indices, report switches, filenames, string lengths and CASEID. DBSBLKD's five DATA values moved with them. DOR07 removed the unused tree-input buffer. |
 | Database | DBSTK, DBCHR | `DB_STACK_MOD` (`dbsqlite/db_stack_mod.f90`) | Subfile names and traversal limits for database stand input. |
 
 Each scope imports only the members it references, including references from
@@ -557,7 +558,8 @@ BC's VLM uses LOG's saved HH, which it formerly declared as HT through
 TAPER. BC's restart still writes derived-type fields separately and uses
 the same active counts. GETSTD/PUTSTD, CHGET/CHPUT and the numeric and
 character pairs in VARGET/VARPUT retain their transfers and order.
-The library's INFO stays at the ORGANON boundary. SITEFPRM stays shared
+The library's INFO stayed at the ORGANON boundary until DOR07 removed it.
+SITEFPRM stays shared
 with its integer and real views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients).
 AK's active CRNMULT settings remain outside the restart payload, as
 documented in [bug 91](FOUND_BUGS.md#91-an-ak-restart-loses-active-crown-ratio-multipliers).
@@ -803,10 +805,10 @@ library. The named COMMON blocks still in the selection are:
 | Block | Owner | Reason |
 |---|---|---|
 | PLTCHR | `PLOT_MOD` | MOD26 retained the layout because the validator could write before ECOREG. Phase 9 retired it after the FIAVBC fix. [Bug 92](FOUND_BUGS.md#92-fiavbc-writes-before-an-ecodivision-field-that-contains-no-digits) |
-| INFO, SITEFPRM | ORGANON library | Library boundary. SITEFPRM keeps its differently typed views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients). |
+| INFO, SITEFPRM | ORGANON library | Library boundary. DOR07 later removed INFO, which nothing referenced. SITEFPRM keeps its differently typed views pending [bug 90](FOUND_BUGS.md#90-organons-western-hemlock-curves-overwrite-each-others-cached-coefficients). |
 
 The documented API and in-tree clients access these model fields through
-their owners. After Phase 9, only the ORGANON COMMON symbols are exported.
+their owners. The only exported COMMON symbol is ORGANON's `sitefprm_`.
 `test_module_inventory.py` fails if another named COMMON appears, if a
 selected include outside NVEL declares a variable, or if a former block's
 owner module loses its state. The parity fixtures that compile frozen
@@ -873,6 +875,7 @@ external procedures, covering the API, load roots and `fvs*` family. The
 diagnostic build has 15 model-side implicit call sites at the documented
 foreign boundaries, down from 52 at the initial review. The two remaining
 named COMMON blocks are ORGANON's INFO and SITEFPRM, with five source layouts.
+DOR07 later removed INFO, leaving SITEFPRM's four layouts.
 The FIAVBC guard retired `pltchr_` and preserves the existing owners of its
 character fields. With the same guard applied to the disposable SP17
 reference, the state audit compared all 1,817 members and 14,585 checkpoints

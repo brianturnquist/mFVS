@@ -243,7 +243,8 @@ python3 -B tests/parity/dormant_code.py --json
 Run from an mFVS checkout with NVEL initialized. The report uses the
 source index and the common build selection. It shows unreached routines
 and their callers, unreferenced ENTRY names, commented-code candidates,
-tracked orphan sources and unused module state by inventory family.
+tracked orphan sources, and unused module variables and COMMON members by
+inventory family.
 `--family` includes the candidate comment line numbers for one family,
 and `--json` includes them for every family. Review the comment matches
 in context before using them for DOR05.
@@ -255,6 +256,10 @@ a lower bound under the listed roots. Orphan counts cover Fortran and
 C/C++ translation units and C/C++ headers outside the model selection.
 The report identifies the separately built helper and tallies the
 historical change notes on their own. No build is needed.
+
+A module variable is unused if no executable statement names it. Its
+module's PUBLIC and PRIVATE lists and its initial value do not count as
+uses. DATA implied-DO indices and EQUIVALENCE members are never reported.
 
 ## Variant similarity (MRG01)
 
@@ -332,7 +337,8 @@ makefiles through a traced process. The trace hashes each member when the
 library loads, after variant selection, after the command line is set and
 after every return from FVS. Invocations without restart options stop at
 every stop point. SP17 runs twice, and members that differ between those two
-runs are masked and listed; at present that is only the run's CASEID. The
+runs are masked and listed; at present that is only the run's CASEID. The two
+unused members that DOR07 removed are left out (`RETIRED_MEMBERS`). The
 static checks require each member to be declared by its owner in
 `module_inventory.STATE_OWNERS`, with the SP17 size, no new address overlap
 and no other exported COMMON block. `--variants` restricts a batch check, and

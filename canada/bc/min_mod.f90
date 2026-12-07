@@ -13,7 +13,7 @@ module MIN_MOD
 
   ! Log volumes and diameters from LOG (formerly COMMON /VOLMET/, which
   ! only MIN declared).
-  real, save :: GROS,VLOG(50),TDL(50),HLL,DBT,TVOL,BAR,HMERC
+  real, save :: GROS,VLOG(50),TDL(50),HLL,DBT,TVOL,BAR
 
 contains
 
@@ -77,8 +77,6 @@ contains
     !C    ***  GOL    = log length in m.
     !C    ***  HTRUNC = Height to point of top kill in feet
     !C    ***  HTM    = Height to point of top kill in metres
-    !C    ***  HMERC  = Merchantable height in metres    ! not used
-    !C    ***  HMRIMP = Merchantable height in feet      ! not used
 
     real    :: DBH,DBHMET,HTMET,HT,SHMET,SH,TDMET,TD,GOL
     real    :: HTRUNC,HTM
@@ -164,7 +162,6 @@ contains
     if (debug) write (jostnd,'('' Called LOG...'')' )
     GROSIMP = GROS * M3toFT3
     TVOLIMP = TVOL * M3toFT3
-    !     HMRIMP  = HMERC * MtoFT
     if (debug) write (jostnd,'('' Leaving MIN'')' )
     return
   end subroutine MIN

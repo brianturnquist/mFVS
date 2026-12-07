@@ -57,7 +57,7 @@ OWNERS = {
     "MOD20:economics": "ECON ECON1 ECONSAVE",
     "MOD20:other-extensions": "EMCOM FFCOM TWIGCOM",
     "MOD24:random-streams": "RANCOM ESRNCM DMRNCM RRANN",
-    "boundary:ORGANON-state": "INFO SITEFPRM",
+    "boundary:ORGANON-state": "SITEFPRM",
 }
 # MOD18-MOD24 result: the one module that owns each former COMMON block's
 # storage. check_state_images.py compares every member with SP17 through it.
@@ -92,8 +92,9 @@ STATE_OWNERS = {
     "KEYCOM": "KEYCOM_MOD", "CKEYFN": "KEYRDR_MOD", "INTREECOM": "INTREE_MOD", "QFACOM": "CUTQFA_MOD",
     "RANCOM": "RANN_MOD", "ESRNCM": "ESRANN_MOD", "DMRNCM": "DMRANN_MOD", "RRANN": "RDRANN_MOD",
 }
-# Named COMMON that stays at the ORGANON library boundary.
-STATE_BOUNDARY = {"INFO", "SITEFPRM"}
+# Named COMMON that stays at the ORGANON library boundary. DOR07 removed
+# ORGANON's INFO, whose members nothing referenced.
+STATE_BOUNDARY = {"SITEFPRM"}
 # The FIAVBC repair retired the last internal named COMMON, PLTCHR.
 LIVE_COMMON = STATE_BOUNDARY
 # MOD26: the Fortran includes that remain in the selection outside NVEL. They

@@ -39,6 +39,7 @@ C_NONCODE = re.compile(
 )
 BIND_C = re.compile(r"\bbind\s*\(\s*c\b", re.I)
 ENTRY = re.compile(r"^entry\b", re.I)
+DATA_INDEX = re.compile(r"\b(\w+)\s*=")
 RENAME = re.compile(r"\b(\w+)\s*=>\s*(\w+)", re.I)
 # Fixed-form remnants in free-form files often retain six columns after !.
 # Requiring visible statement syntax avoids flagging most prose in those blocks.
@@ -150,18 +151,44 @@ def module_report(index: dict) -> tuple[int, list[dict]]:
     for state in index["module_state"]:
         module = modules[state["source"], state["module"]]
         # The index resolves module-state visibility for executable references.
-        # DATA objects and implied-DO indices also take part in initialization.
+        # The module's own scope has no executable code, only PUBLIC/PRIVATE lists.
+        # Initialization is not a use, but DATA needs its implied-DO indices.
+        # EQUIVALENCE members stay because another name can use their storage.
         members = set(module["persistent_locals"])
         total += len(members)
         for user in state["users"]:
-            members.difference_update(user["references"])
+            if user["unit"] != module["id"]:
+                members.difference_update(user["references"])
         for initializer in module["data"]:
-            members.difference_update(identifiers(initializer["code"]))
+            objects = " ".join(STRINGS.sub(" ", initializer["code"]).upper().split("/")[::2])
+            members.difference_update(DATA_INDEX.findall(objects))
+        for alias in module["equivalence"]:
+            members.difference_update(identifiers(alias["code"]))
         for name in sorted(members):
             declaration = state["declarations"][name]
             line = next((line for line, code in module["code"] if code == declaration), module["line"])
             unused.append({"name": name, "module": module["name"], "source": module["source"],
                            "family": module["family"], "line": line, "declaration": declaration})
+    return total, unused
+
+
+def common_report(index: dict) -> tuple[int, list[dict]]:
+    """COMMON members that no scope references, under any scope's name for them."""
+    units = {unit["id"]: unit for unit in index["units"]}
+    blocks = defaultdict(list)
+    for layout in index["common_layouts"]:
+        blocks[layout["name"]].append(layout)
+    total, unused = 0, []
+    for name, layouts in blocks.items():
+        # test_module_inventory.py requires the same storage in every layout,
+        # so a position is the same member in each of them.
+        used = {position for layout in layouts for position, member in enumerate(layout["members"])
+                if any(member in units[uid]["common_references"] for uid in layout["consumers"])}
+        first = layouts[0]
+        total += len(first["members"])
+        unused.extend({"name": member, "common": name, "source": first["source"],
+                       "family": family(first["source"]), "line": first["statements"][0]["line"]}
+                      for position, member in enumerate(first["members"]) if position not in used)
     return total, unused
 
 
@@ -232,14 +259,17 @@ def build_report() -> dict:
     index = build_index(include_code=True)
     procedures, entries, roots = procedure_report(index)
     module_names, unused = module_report(index)
+    common_names, unused_common = common_report(index)
     selected = set(index["files"])
     comment_lines, comments = comment_report(selected)
     orphans, auxiliary, history = orphan_report(selected)
     groups = defaultdict(lambda: {"unreached": [], "entries": [], "commented_code": [],
-                                 "orphans": [], "unused_module_names": []})
+                                 "orphans": [], "unused_module_names": [],
+                                 "unused_common_members": []})
     for category, records in (("unreached", procedures), ("entries", entries),
                               ("commented_code", comments), ("orphans", orphans),
-                              ("unused_module_names", unused)):
+                              ("unused_module_names", unused),
+                              ("unused_common_members", unused_common)):
         for record in records:
             groups[record["family"]][category].append(record)
     return {
@@ -247,6 +277,7 @@ def build_report() -> dict:
         "indexed_units": dict(Counter(unit["kind"] for unit in index["units"])),
         "entry_names": sum(len(unit["entries"]) for unit in index["units"]),
         "module_names": module_names,
+        "common_members": common_names,
         "comment_lines": comment_lines,
         "families": dict(sorted(groups.items())),
         "roots": roots,
@@ -263,7 +294,8 @@ def print_report(report: dict, selected_family: str | None) -> None:
     history = report["change_notes"]
     print(f"Indexed {procedures:,} procedures, {unit_counts.get('program', 0)} programs, "
           f"{unit_counts.get('block data', 0)} BLOCK DATA units, {report['entry_names']:,} ENTRY names, "
-          f"{report['module_names']:,} module state names and {report['comment_lines']:,} comment lines.")
+          f"{report['module_names']:,} module state names, {report['common_members']} COMMON members "
+          f"and {report['comment_lines']:,} comment lines.")
     print(f"Excluded changeNotes: {history['files']:,} files / {history['lines']:,} lines.")
     print("Auxiliary build sources: " + ", ".join(report["auxiliary_sources"]))
     print("Commented-code matches require review. Orphans are tracked sources outside the FVS build selection.")
@@ -279,7 +311,8 @@ def print_report(report: dict, selected_family: str | None) -> None:
               f"{len(group['entries'])} ENTRY without outside reference, "
               f"{sum(len(r['lines']) for r in comments):,} commented-code candidates "
               f"in {len(comments)} files, {len(group['orphans'])} orphan files, "
-              f"{len(group['unused_module_names'])} unused module names")
+              f"{len(group['unused_module_names'])} unused module names, "
+              f"{len(group['unused_common_members'])} unused COMMON members")
         for record in unreached:
             callers = ", ".join(record["referenced_by"]) or "no outside reference"
             print(f"  {record['name']} {record['source']}:{record['line']} ({callers})")
@@ -289,6 +322,8 @@ def print_report(report: dict, selected_family: str | None) -> None:
             print(f"  Orphan {record['source']} ({record['lines']:,} lines)")
         for record in group["unused_module_names"]:
             print(f"  Unused {record['module']}::{record['name']} {record['source']}:{record['line']}")
+        for record in group["unused_common_members"]:
+            print(f"  Unused /{record['common']}/ {record['name']} {record['source']}:{record['line']}")
         if selected_family:
             for record in comments:
                 lines = ", ".join(str(line) for line in record["lines"])

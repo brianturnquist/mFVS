@@ -5276,7 +5276,43 @@ Tasks:
   the working tree. `dormant_code.py` now reports no orphan files outside
   NVEL, and the inventory tests passed.
 
-- [ ] **DOR07 — Remove the unused module variables.** LUOUT and VEDBG in DEBUG_MOD, and check common-block members with the same method. Acceptance: bit-identical results for all 24 defaults.
+- [x] **DOR07 — Remove the unused module variables.** LUOUT and VEDBG in DEBUG_MOD, and check common-block members with the same method. Acceptance: bit-identical results for all 24 defaults.
+
+  Result, 7 December 2026 (macOS arm64, GNU Fortran 15.2.0). Removed the two
+  DEBUG_MOD variables, two former COMMON members and one COMMON block. No
+  executable statement used any of them.
+
+  | Removed | Location | Evidence for removal |
+  |---|---|---|
+  | `LUOUT`, `VEDBG` | `volume/NVEL/debug_mod.f90` | Unit numbers for debug files. VEDBG appears only in commented-out code in `getvoleq.f90`. LUOUT is also named in `files_not_in_vollib/volfor.fvvv`, which no build compiles. |
+  | `RTREEDATA` | `dbsqlite/db_state_mod.f90` (former DBSCOM) | A tree-input buffer that nothing reads or writes. |
+  | `HMERC` | `canada/bc/min_mod.f90` (former VOLMET) | Its own comment said "not used". |
+  | `/INFO/`, nine members | `organon/start2.f90`, F_H40 | F_H40 declared the block but used none of it, and no other routine declares it. |
+
+  Most former COMMON members are now module variables, and DOR01's tool
+  missed unused ones because it counted a module's own PUBLIC list as a use.
+  `dormant_code.py` no longer does that, does not count a DATA value as a
+  use, and also checks the members of the remaining COMMON blocks. Run on
+  `9946a9e7`, it found the names above and one more out of 2,131 module
+  variables and 17 COMMON members. All eight members of ORGANON's SITEFPRM,
+  now the only named COMMON block, are used.
+
+  The one more is `ATMP1` in NVEL's `r8vlist.f90`, which stays. It is a copy
+  of the table in `r8vlist.inc`, which R8VOL1 includes instead, and it is the
+  only content of its module. The Visual Studio project compiles that file,
+  so DOR06's reason for keeping official NVEL files applies.
+
+  The suite, built from an empty cache, matched **24/24** against corrected
+  SP17 `3ecc8af7` and **24/24** against immediate `9946a9e7`, including
+  restart comparisons. The library lost four exported symbols (`luout`,
+  `vedbg`, `rtreedata` and `info_`), and its other 5,503 exports match.
+  HMERC was private. The state-image check matched the other 1,815 former
+  COMMON members at all 14,585 checkpoints, with the bug 92 guard and only
+  CASEID masked. The IE, BC and OC API checks, the memory-table client and
+  the inventory tests passed.
+
+  The DEBUG_MOD edit is in the NVEL repository and needs its own commit
+  there before mFVS moves its pin from `764c8a3`.
 
 - [ ] **DOR08 — Measure unreachable branches in live code.** Build the 24 defaults with coverage and run the existing decks, adding none. Report branches and routines never executed, per family. Report only: removal waits for DOR02–DOR07. Acceptance: the report, and a recorded decision on whether a removal task follows.
 
