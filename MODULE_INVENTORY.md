@@ -1081,7 +1081,8 @@ does not receive it is flagged. Paths from an entry nothing calls, usually a
 host name whose body is the first ENTRY's code, are listed separately (20
 groups) as dormant. 45 ENTRY and host names have no internal caller (SVRSED,
 GRSTOP, OPDEL2 and OPDEL3 among them); like every external name they stay
-until MOD09 accounts for their consumers.
+until MOD09 accounts for their consumers. DOR04 later removed 16 ENTRY names
+with no reference, including these four.
 
 | Owner | Groups | ENTRY points | Contents |
 |---|---:|---:|---|
@@ -1419,8 +1420,8 @@ dispatched.
   SVBLKD do; its values initialize DMCOM and move with it in MOD20. (MOD20
   moved them into DMCOM_MOD.)
 - BGC's keyword slot (114) in the keyword table is blank, so ON's BGCIN
-  option is unreachable; the stub's BGCGO, BGCGRO and BGCFVS have no
-  callers.
+  option is unreachable; the stub's BGCGO, BGCGRO and BGCFVS had no
+  callers, and DOR04 removed them.
 
 `module_inventory.py --entries` reports the six moved groups, and EXBM's,
 as `MOD14 (stub-only extensions)`.

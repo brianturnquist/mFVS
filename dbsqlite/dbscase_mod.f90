@@ -2,13 +2,13 @@
 !   dbsqlite : dbscase   !
 !========================!
 ! DBSQLITE $Id$
-! Checked home of DBSCASE, DBSVKFN, DBSWW2 and REMOVEQUOTES (MOD11d). Internal
+! Checked home of DBSCASE, DBSVKFN and REMOVEQUOTES (MOD11d). Internal
 ! callers import them from this module, so the compiler checks their
 ! arguments; dbsqlite/dbscase.f90 keeps the legacy external procedures.
 module DBSCASE_MOD
   implicit none
   private
-  public :: DBSCASE, DBSVKFN, DBSWW2, REMOVEQUOTES
+  public :: DBSCASE, DBSVKFN, REMOVEQUOTES
 
 contains
 
@@ -96,7 +96,6 @@ contains
     character(len=*) :: CFN
     character(len=MaxStringLen) :: TIMESTAMP
     integer :: IFORSURE,IFORSR,I,KODE,IRCODE
-    character(len=36) :: CID
 
     !     If output DB is active, indicated by presence of a nonblank CASEID,
     !     update the SamplingWt and Groups in cases table that has been
@@ -299,14 +298,6 @@ contains
     else
        KEYFNAME = CFN
     end if
-    return
-
-    !     ENTRY FOR WWPBM, FETCHING CASEID
-    !    (NOTE: THE WWPBM NEEDS TO KNOW AND SAVE (INTERNALLY) CASEID, BECAUSE
-    !     IT IS DOING ITS DB-WRITING FROM WITHIN ITS OWN INTERNAL STAND LOOP
-
-    entry DBSWW2(CID)
-    CID = CASEID
     return
 
   end subroutine DBSCASE

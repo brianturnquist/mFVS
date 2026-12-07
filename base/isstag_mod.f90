@@ -2,13 +2,12 @@
 !   Initialize structural stage classification   !
 !================================================!
 ! BASE $Id$
-! Checked home of ISSTAG and RQSSTG (MOD13e). Internal callers import them from
-! this module, so the compiler checks their arguments; base/isstag.f90 keeps
-! the legacy external procedures.
+! Checked home of ISSTAG (MOD13e). Callers import it from this module, so the
+! compiler checks their arguments.
 module ISSTAG_MOD
   implicit none
   private
-  public :: ISSTAG, RQSSTG
+  public :: ISSTAG
 
 contains
 
@@ -27,7 +26,6 @@ contains
     include 'PRGPRM.f90'
 
     ! Variables
-    logical :: LON,LPRT
     integer :: I,J
 
     !     INITIALIZE THE STAND STRUCTURAL STAGE ROUTINE.
@@ -48,14 +46,6 @@ contains
        end do
     end do
     return
-
-    entry RQSSTG (LON,LPRT)
-
-    !     ENTRY USED TO REQUEST STRUCTURE CLASSIFICATION WITHOUT KEYWORDS
-
-    LCALC = LON
-    LPRNT = LPRT
-
   end subroutine ISSTAG
 
 end module ISSTAG_MOD

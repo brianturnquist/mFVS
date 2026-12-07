@@ -83,12 +83,8 @@ SEQUENCE = """subroutine {name}(TAG)
   SEED = -1.
   call ESRNSD(.false., SEED)
   call SHOW('ESRNSD restart', SEED, ESS0)
-  SEED = 777.
-  call SVRSED(.true., SEED)
-  call SHOW('SVRSED odd', SEED, SVS0)
-  SEED = -1.
-  call SVRSED(.false., SEED)
-  call SHOW('SVRSED restart', SEED, SVS0)
+  ! DOR04 removed SVRSED, so both builds set the visualization seed directly.
+  SVS0 = 777D0
 
   ! Long runs of each stream.
   do I = 1, 20000
@@ -158,11 +154,11 @@ end subroutine SHOW
 MODULE_USES = """  use BACHLO_MOD, only: BACHLO
   use ESRANN_MOD, only: ESRANN, ESRNSD, ESS0, ESSS
   use RANN_MOD, only: RANN, RANSED, RANNGET, RANNPUT, S0, SS
-  use SVRANN_MOD, only: SVRANN, SVRSED, SVRANNGET, SVRANNPUT
+  use SVRANN_MOD, only: SVRANN, SVRANNGET, SVRANNPUT
   use SVS_STATE_MOD, only: SVS0, SVS1, SVSS
 """
 EXTERNAL_DECLS = """  external RANN, RANSED, RANNGET, RANNPUT, ESRANN, ESRNSD
-  external SVRANN, SVRSED, SVRANNGET, SVRANNPUT
+  external SVRANN, SVRANNGET, SVRANNPUT
   real, external :: BACHLO
 """
 

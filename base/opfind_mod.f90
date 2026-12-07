@@ -2,15 +2,15 @@
 !   Find scheduled activities   !
 !===============================!
 ! BASE $Id$
-! Checked home of OPFIND, OPGET, OPGETC, OPCHPR, OPDONE, OPDEL1, OPDEL2 and
-! OPDEL3 (MOD13b). Internal callers import them from this module, so the
+! Checked home of OPFIND, OPGET, OPGETC, OPCHPR, OPDONE and OPDEL1
+! (MOD13b). Internal callers import them from this module, so the
 ! compiler checks their arguments; base/opfind.f90 keeps the legacy external
 ! procedures.
 module OPFIND_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
-  public :: OPFIND, OPGET, OPGETC, OPCHPR, OPDONE, OPDEL1, OPDEL2, OPDEL3
+  public :: OPFIND, OPGET, OPGETC, OPCHPR, OPDONE, OPDEL1
 
 contains
 
@@ -19,8 +19,8 @@ contains
     use OPEVAL_MOD, only: OPEVAL
     use MCNVRT_MOD, only: MCNVRT
     use METRIC_MOD, only: N_METRIC_PRMS
-    use OPCOM_MOD, only: MAXACT, MXCACT, CACT, IEPT, IMGL, IMPL, ISEQDN, ITOPRM, KTODO, IACT, &
-         &IDATE, IOPSRT, IPTODO, ISEQ, PARMS
+    use OPCOM_MOD, only: MXCACT, CACT, IMPL, ISEQDN, ITOPRM, KTODO, IACT, &
+         &IDATE, IPTODO, ISEQ, PARMS
     implicit none
 
     !     OPTION PROCESSING ROUTINE - NL CROOKSTON - JAN 1981 - MOSCOW
@@ -42,8 +42,7 @@ contains
     real    :: PRMS(*)
     integer :: MYACTS(*)
     integer :: NTODO,NMYA,NPRMS,IACTK,IDT,MXPM,ITODO1,IREFN,IRC,J1,J2,J
-    integer :: ITODO5,ILEN,I,NPRMS1,ITODO2,IDT4,ITODO3,ITODO4,ISQNUM
-    integer :: IYR2,IYR1,I2,II,I3,IDT3
+    integer :: ITODO5,ILEN,I,NPRMS1,ITODO2,IDT4,ITODO3,ITODO4
     character(len=*) :: STR
 
     integer :: IX
@@ -245,75 +244,6 @@ contains
     if (ITODO4 .gt. KTODO) return
     IREFN = IPTODO(ITODO4)
     IACT(IREFN,4) = -1
-    return
-
-    entry OPDEL2 (IYR1,IYR2,IACTK,ISQNUM)
-
-    !     OPDEL2 IS USED TO DELETE ALL OF THE OCCURACES OF ACTIVITY
-    !     IACTK FROM THE ACTIVITY SCHEDULE IF IT MEETS THE FOLLOWING
-    !     SEARCH RESTRICTIONS:
-
-    !             A.  NOT YET ACCOMPLISHED
-    !             B.  IS SCHEDULED TO OCCUR ON OR AFTER IYR1 AND
-    !                 ON OR BEFORE IYR2,
-    !             C.  MEETS 'ISQNUM' RESTRICTIONS:
-    !                 ISQNUM=0, DELETE ALL OCCURANCES
-    !                 ISQNUM>0, DELETE OCCURANCE ISQNUM
-    !                 ISQNUM<0, DELETE ALL EXCEPT IABS(ISQNUM) TIMES
-    !                           THE ACTIVITY IS SCHEDULED.
-
-    !     J1=COUNTER, STORES THE NUMBER OF OCCURANCES FOUND.
-
-    J1 = 0
-    I2 = IMGL-1
-    do II = 1,I2
-       I3 = IOPSRT(II)
-       IDT3 = IDATE(I3)
-       if (.not.(IDT3.ge.IYR1.and.IDT3.le.IYR2.and.IACT(I3,4).eq.0 &
-            & .and.IACT(I3,1).eq.IACTK)) goto 50
-       if (ISQNUM.eq.0) goto 40
-       J1 = J1+1
-       if (J1.ne.ISQNUM) goto 50
-       40 continue
-       IACT(I3,4) = -1
-       if (ISQNUM .gt. 0) return
-       50 continue
-    end do
-    if (ISQNUM .ge. 0) return
-    if (-ISQNUM .ge. J1) return
-
-    !     NOTE: ISQNUM < 0, AND THERE ARE MORE OCCURANCES THAN -ISQNUM;
-    !     THEREFORE, WE MUST DELETE ALL EXCEPT -ISQNUM TIMES THE ACTIVITY
-    !     OCCURES BETWEEN IYR1 AND IYR2.
-
-    !     J2 IS USED TO COUNT THE NUMBER OF DELETIONS, AND
-    !     J1 IS HOLDS THE NUMBER OF DELETIONS WHICH MUST BE ACCOMPLISHED.
-
-    J2 = 0
-    J1 = J1+ISQNUM
-    do II = 1,I2
-       I3 = IOPSRT(II)
-       IDT3 = IDATE(I3)
-       if (.not.(IDT3.ge.IYR1.and.IDT3.le.IYR2.and.IACT(I3,4).eq.0 &
-            & .and.IACT(I3,1).eq.IACTK)) goto 60
-       IACT (I3,4) = -1
-       J2 = J2+1
-       if (J2 .ge. J1) return
-       60 continue
-    end do
-    return
-
-    entry OPDEL3 (IACTK)
-
-    !     OPDEL3 IS USED TO DELETE AN ACTIVITY IF IT OCCURS AS ONE
-    !     OF THE ACTIVITIES TO BE SCHEDULED WHEN ANY EVENT OCCURS.
-
-    I2 = IEPT+1
-    if (I2.gt.MAXACT) return
-    do I = I2,MAXACT
-       if (IACT(I,1).eq.IACTK) IACT(I,4) = -1
-       80 continue
-    end do
     return
   end subroutine OPFIND
 

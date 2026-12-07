@@ -2,13 +2,13 @@
 !   vbase : evtstv   !
 !====================!
 ! VBASE $Id$
-! Checked home of EVTSTV, EVSET4, EVUST4 and EVGET4 (MOD11b). Internal callers
+! Checked home of EVTSTV, EVSET4 and EVUST4 (MOD11b). Internal callers
 ! import them from this module, so the compiler checks their arguments;
 ! vbase/evtstv.f90 keeps the legacy external procedures.
 module EVTSTV_MOD
   implicit none
   private
-  public :: EVTSTV, EVSET4, EVUST4, EVGET4
+  public :: EVTSTV, EVSET4, EVUST4
 
 contains
 
@@ -52,18 +52,17 @@ contains
     !     EVSET4 CALLED BY VARIOUS ROUTINES TO SAVE SPECIFIC VARIABLES.
     !     EVUST4 CALLED BY VARIOUS ROUTINES TO SET THE STATUS OF A
     !            VARIABLE TO UNSET.
-    !     EVGET4 CALLED TO GET THE VALUE OF A STORED VARIABLE.
 
     ! Common blocks
     include 'PRGPRM.f90'
 
     ! Variables
-    logical :: LDEB,LDEB2,LSET
+    logical :: LDEB,LDEB2
     integer :: MYACT(3)
     real    :: PRM(3)
     integer :: IUSERV,I,IDMR,NTODO,ITODO,NP,IACTK,IDAT,ITS5,LOCOD,IRC
-    integer :: ISET,IVAL
-    real    :: VSET,VALUE,X,TADWBA,CURVOL,ZERO,AGE,DMRSUM,PRBSUM,FINDX,CRD
+    integer :: ISET
+    real    :: VALUE,X,TADWBA,CURVOL,ZERO,AGE,DMRSUM,PRBSUM,FINDX,CRD
     real    :: TAHWBA,VALUE2
 
     data MYACT/33,101,102/
@@ -663,11 +662,6 @@ contains
 
     entry EVUST4 (ISET)
     LTSTV4(ISET) = .false.
-    return
-
-    entry EVGET4 (IVAL,VSET,LSET)
-    VSET = TSTV4(IVAL)
-    LSET = LTSTV4(IVAL)
     return
   end subroutine EVTSTV
 

@@ -7,7 +7,7 @@
 module EXBM_MOD
   implicit none
   private
-  public :: BMIN, BMPPIN, BMSLSH, BMTRIP, BMKEY, BMDAM, BMLNKD
+  public :: BMIN, BMSLSH, BMTRIP, BMKEY, BMDAM, BMLNKD
 
 contains
 
@@ -18,7 +18,7 @@ contains
     !     EXTERNAL REFERENCES FOR THE Westwide Pine Beetle model
 
     ! Variables
-    integer :: I3(6),JOPPRT,IRECNT,IREAD,I2,I1,KEY
+    integer :: I3(6),JOPPRT,IRECNT,I2,I1,KEY
 
     character(len=8) :: NOBM
     character(len=8) :: KEYWRD
@@ -30,19 +30,6 @@ contains
     data NOBM/'**NO BM '/
 
     ! The primary EXBM call remains a no-op after removing its first ENTRY.
-    return
-
-    ! BMPPIN CALLED FROM PPIN
-
-    entry BMPPIN(IREAD,IRECNT,JOPPRT)
-    write(JOPPRT,10) NOBM,IRECNT
-    call ERRGRO (.true.,11)
-    10 format (/1X,A8,'RECORD: ', I6)
-
-    !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
-
-    if (.true.)return
-    IDANUW = IREAD
     return
 
     ! BMSLSH CALLED FROM CUTS
@@ -97,6 +84,7 @@ contains
     entry BMIN(LKECHO,JOPPRT,IRECNT)
     if (LKECHO)write(JOPPRT,10) NOBM,IRECNT
     call ERRGRO (.true.,11)
+    10 format (/1X,A8,'RECORD: ', I6)
     return
 
     ! BMLNKD  CALLED FROM DBSIN

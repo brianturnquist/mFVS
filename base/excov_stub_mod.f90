@@ -10,13 +10,12 @@
 ! dispatch/excov_mod.f90 when the program is loaded; callers use the
 ! dispatcher. The stub bodies are unchanged, except that XDUM, the restart
 ! buffer of CVGET and CVPUT, is declared WK3(MAXTRE) as in the real routines,
-! which needs PRGPRM. EXCOV and CVACTV keep their names: base/excov.f90 keeps
-! the legacy external procedures.
+! which needs PRGPRM. EXCOV keeps its name.
 module EXCOV_STUB_MOD
   implicit none
   private
   public :: EXCOV, CVINIT_STUB, CVIN_STUB, CVGO_STUB, CVCNOP_STUB, CVBROW_STUB
-  public :: CVOUT_STUB, CVKEY_STUB, CVGET_STUB, CVPUT_STUB, CVACTV
+  public :: CVOUT_STUB, CVKEY_STUB, CVGET_STUB, CVPUT_STUB
 
 contains
 
@@ -130,12 +129,6 @@ contains
     IDANUW = J
     IDANUW = II
     IDANUW = JJ
-    return
-
-    !  ENTRY CVACTV
-
-    entry CVACTV (LACTV)
-    LACTV = .false.
     return
 
   end subroutine EXCOV

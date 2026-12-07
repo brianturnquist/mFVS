@@ -2,9 +2,8 @@
 !   Process simulator errors   !
 !==============================!
 ! BASE $Id$
-! External compatibility wrappers for ERRGRO_MOD's ERRGRO, GRSTOP and
-! fvsGetICCode (MOD13a). They keep the legacy external symbols and argument
-! types for API clients and any caller not yet using the module.
+! External compatibility wrapper for ERRGRO_MOD's fvsGetICCode (MOD13a). It keeps
+! the legacy external symbol and argument type for API clients.
 
 
 subroutine FVSGETICCODE(I)

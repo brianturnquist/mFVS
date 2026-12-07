@@ -5166,7 +5166,39 @@ Tasks:
   check passed. The clean library's export difference consisted of the
   eleven retired module symbols, with 5,413 other exports matching.
 
-- [ ] **DOR04 — Decide the 16 unreferenced ENTRY names.** Each name is either an external entry that stays with its MOD09 consumer, or it is removed with its host's entry table. Acceptance: a recorded decision for each name, using the boundary list in MOD09.
+- [x] **DOR04 — Decide the 16 unreferenced ENTRY names.** Each name is either an external entry that stays with its MOD09 consumer, or it is removed with its host's entry table. Acceptance: a recorded decision for each name, using the boundary list in MOD09.
+
+  Result, 6 December 2026 (macOS arm64, GNU Fortran 15.2.0). Removed all 16
+  names, with the local variables and imports that only they used. None is
+  in [MOD09's boundary list](MODULE_INVENTORY.md#mod09-api-and-library-boundaries)
+  or the [retained wrappers](MODULE_INVENTORY.md#sp18a-retained-external-wrappers),
+  and NVEL names none of them. Their host routines and other ENTRY points
+  stay. "Original" below is the F77 tree at `c2105365`.
+
+  | Batch | Removed name | Host | Evidence for removal |
+  |---|---|---|---|
+  | a | `BMPPIN` | EXBM | Original callers are in the parallel processor (`metric/ppbase/ppin.f`), which mFVS does not build. BMIN keeps the FORMAT the two shared. |
+  | a | `DBSWW`, `DBSWW2` | DBSIN, DBSCASE | Called only by the pine beetle model (`wwpb/bmsdit.f`), which mFVS does not build. |
+  | a | `BGCGO`, `BGCGRO`, `BGCFVS` | EXBGC | The calls in GRINCR and GRADD were retired in 2021. [2021 change note](changeNotes/2021.07.28_ldavid.txt) |
+  | a | `CVACTV` | EXCOV | No caller in the original. The cover model itself has no such entry. |
+  | b | `GRSTOP` | ERRGRO | Its one original call is in `metric/ppbase/ppin.f`. |
+  | b | `OPDEL2` | OPFIND | Called only by the tussock moth model (`dftm/dftmgo.f`), which mFVS does not build. |
+  | b | `OPDEL3`, `ECACTV`, `RQSSTG`, `EVGET4` | OPFIND, ECVOLS, ISSTAG, EVTSTV | No caller in the original. |
+  | b | `SVRSED` | SVRANN | No caller in the original. `check_rng_callbacks.py` was its only user and now sets the seed directly. |
+  | c | `SEILTHG` | BECSET | No caller in the original. BECSET still lists the breakpoints it read ([bug 113](FOUND_BUGS.md#113-bc-lists-a-height-growth-adjustment-that-it-does-not-apply)). |
+  | d | `CWD2` | FMCWD | FMSNAG, its only caller, uses `CWD2V`. |
+
+  Each batch matched **24/24** against corrected SP17 `3ecc8af7` and **24/24**
+  against immediate `a54ba177`, including restart comparisons. The library
+  lost exactly the 16 module symbols, and its other 5,341 exports match.
+  The IE, BC and ON API checks, the memory-table client, the Canadian deck
+  checks, the random-number driver and the inventory tests passed. With
+  `BMIN` added to the IE, BC and ON stub decks, the old and new programs
+  wrote the same record line and FVS11 error and returned exit status 30.
+
+  `dormant_code.py` now reports one unreferenced ENTRY name, `ONHTDBH` in
+  `canada/on/htont_mod.f90`. Its last caller was RGNTSW, removed in DOR03.
+  It is not one of the 16, so it stays until a task decides it.
 
 - [ ] **DOR05 — Remove commented-out code from mFVS files.** Use DOR01's classifier, review each candidate by hand, and remove one file family per batch. Removing comments cannot change compiled code, but each batch must still give bit-identical results for all 24 defaults. Do not open a file while a MOD21–MOD27 batch is in progress on it. Acceptance: candidates reviewed, and removals recorded per batch.
 

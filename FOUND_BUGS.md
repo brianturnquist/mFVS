@@ -3439,3 +3439,20 @@ original F77 at `c2105365` has the same statement in `op/dgdriv.f` and
 
 **Status.** Unfixed. Found while testing MRG03k, which does not change DGDRIV.
 A repair would set DDS to -9.21 when the argument is not positive.
+
+## 113. BC lists a height-growth adjustment that it does not apply
+
+**Variant.** BC, for BEC subzones that use the version 2 calibration and have
+height-growth breakpoints.
+
+**Location.** `canada/bc/becset_mod.f90`. BECSET prints "THE FOLLOWING
+BREAKPOINTS WILL BE USED FOR ADJUSTING HEIGHT GROWTH" and the LTHGMOD values.
+Only the SEILTHG entry turned those values into a growth multiplier, and
+nothing called it.
+
+**Confirmation.** By source inspection only; no test deck prints the table. The
+original F77 at `c2105365` has the same table and no call to SEILTHG.
+
+**Status.** Unfixed. DOR04 removed SEILTHG and left the listing unchanged. A
+repair would either drop the table or restore the multiplier, which would
+change BC height growth.

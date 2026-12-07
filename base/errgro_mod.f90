@@ -2,14 +2,14 @@
 !   Process simulator errors   !
 !==============================!
 ! BASE $Id$
-! Checked home of ERRGRO, GRSTOP and fvsGetICCode (MOD13a). Internal callers
+! Checked home of ERRGRO and fvsGetICCode (MOD13a). Internal callers
 ! import them from this module, so the compiler checks their arguments;
 ! base/errgro.f90 keeps the legacy external procedures.
 ! The !DEC$ export attributes are on those wrappers.
 module ERRGRO_MOD
   implicit none
   private
-  public :: ERRGRO, GRSTOP, fvsGetICCode
+  public :: ERRGRO, fvsGetICCode
 
 contains
 
@@ -652,10 +652,6 @@ contains
     9000 continue
     call DBSERROR(NPLT,CMSG)
     if (LRETRN) return
-    call fvsSetRtnCode(ICCODE)
-    return
-
-    entry GRSTOP
     call fvsSetRtnCode(ICCODE)
     return
 

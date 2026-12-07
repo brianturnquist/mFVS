@@ -2,13 +2,13 @@
 !   fire/base : fmcwd   !
 !=======================!
 ! FIRE-BASE $Id$
-! Checked home of FMCWD, CWD1, CWD1V, CWD2, CWD2V, CWD3 (SP11 + MOD14).
+! Checked home of FMCWD, CWD1, CWD1V, CWD2V, CWD3 (SP11 + MOD14).
 ! Internal callers import them from this module, so the compiler checks their
 ! arguments; fire/base/fmcwd.f90 keeps the legacy external procedures.
 module FMCWD_MOD
   implicit none
   private
-  public :: FMCWD, CWD1, CWD1V, CWD2, CWD2V, CWD3
+  public :: FMCWD, CWD1, CWD1V, CWD2V, CWD3
 
 contains
 
@@ -28,7 +28,7 @@ contains
     !     CALLS:       FMSVL2
     !                  FMSVOL
 
-    !     This routine contains CWD1, CWD2, and CWD3
+    !     This routine contains CWD1, CWD2V, and CWD3
 
     !  Purpose:
     !     This subroutine calculates annual changes in each coarse woody
@@ -246,7 +246,7 @@ contains
 
     goto 1000
 
-    !     CWD2:
+    !     CWD2V:
 
     !     CALLED FROM FMSNAG
 
@@ -256,13 +256,8 @@ contains
     !     OLDHTS  = HEIGHT (FT) BEFORE BREAKAGE OF INITIALLY-SOFT SNAGS
     !     OLDHTH  = HEIGHT (FT) BEFORE BREAKAGE OF INITIALLY-HARD SNAGS
 
-    entry CWD2(ISNG, DIH, DISIN, OLDHTH, OLDHTS)
-
-    LREUSE = .false.
-    goto 1020
-
     !     Consume only the same FMSNAG operation's CWD1V result. No entry has
-    !     saved cache state, and the original CWD2 always computes its volume.
+    !     saved cache state.
 
     entry CWD2V(ISNG, DIH, DISIN, OLDHTH, OLDHTS, PAIRVOL, PAIRREADY)
 
@@ -270,7 +265,6 @@ contains
     if (VARACD.ne.'BC') LREUSE = LREUSE.and..not.ANY_DEBUG.and.&
          &.not.NVEL_DEBUG%MODEL.and..not.NVEL_DEBUG%VOLEQ
     PAIRREADY = .false.
-    1020 continue
 
     call DBCHK (DEBUG,'FMCWD',5,ICYC)
 

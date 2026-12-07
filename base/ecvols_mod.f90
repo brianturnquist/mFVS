@@ -2,13 +2,13 @@
 !   Compute economic volume values   !
 !====================================!
 ! BASE $Id$
-! Checked home of ECVOLS, ECREMS, ECOUT, ECEND, ECACTV, ECAVAL and ECLBL
+! Checked home of ECVOLS, ECREMS, ECOUT, ECEND, ECAVAL and ECLBL
 ! (MOD13e). Internal callers import them from this module, so the compiler
 ! checks their arguments; base/ecvols.f90 keeps the legacy external procedures.
 module ECVOLS_MOD
   implicit none
   private
-  public :: ECVOLS, ECREMS, ECOUT, ECEND, ECACTV, ECAVAL, ECLBL
+  public :: ECVOLS, ECREMS, ECOUT, ECEND, ECAVAL, ECLBL
 
 contains
 
@@ -34,7 +34,7 @@ contains
     real    :: P,D
     integer :: I,ICLASS,IOAGE,IYEAR,II,ISPC,J,K,IDBH
     character(len=10) :: REV
-    logical :: LREMOV,LACTV,LLAST
+    logical :: LREMOV,LLAST
 
     !  DIMENSIONS FOR INTERNAL VARIABLES.
 
@@ -153,9 +153,6 @@ contains
     LLAST = .true.
     LREMOV = .false.
     goto 10
-    entry ECACTV (LACTV)
-    LACTV = LECON
-    return
     entry ECAVAL
     return
     entry ECLBL

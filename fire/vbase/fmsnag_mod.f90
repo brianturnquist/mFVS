@@ -33,7 +33,7 @@ contains
     !             FMSFALL
     !             CWD1 (entry in FMCWD)
     !             FMSNGHT
-    !             CWD2 (entry in FMCWD)
+    !             CWD2V (entry in FMCWD)
     !             FMSNGDK
 
     !  Purpose:

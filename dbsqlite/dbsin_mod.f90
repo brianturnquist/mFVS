@@ -2,14 +2,14 @@
 !   dbsqlite : dbsin   !
 !======================!
 ! DBSQLITE $Id$
-! Checked home of DBSIN, DBSKEY, DBSWW and DBSIN_GETCMD (MOD11d). Internal
+! Checked home of DBSIN, DBSKEY and DBSIN_GETCMD (MOD11d). Internal
 ! callers import them from this module, so the compiler checks their
 ! arguments; dbsqlite/dbsin.f90 keeps the legacy external procedures.
 module DBSIN_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
-  public :: DBSIN, DBSKEY, DBSWW, DBSIN_GETCMD
+  public :: DBSIN, DBSKEY, DBSIN_GETCMD
 
 contains
 
@@ -75,7 +75,6 @@ contains
 
     logical :: LNOTBK(*),LACT,LKECHO
     integer :: KEY,I,J,IRTNCD
-    integer :: I1,I2,I3,I4
     integer :: KODE,IPRMPT,NUMBER
     real    :: ARRAY(*),SDLO,SDHI
 
@@ -935,16 +934,6 @@ contains
 
     entry DBSKEY (KEY,PASKEY)
     PASKEY = TABLEME(KEY)
-    return
-
-    !     ENTRY TO FETCH WWPBM OUTPUT TABLE FLAGS
-    !     CALLED FROM BMSDIT
-
-    entry DBSWW(I1,I2,I3,I4)
-    I1 = IBMMAIN
-    I2 = IBMTREE
-    I3 = IBMBKP
-    I4 = IBMVOL
     return
 
   end subroutine DBSIN

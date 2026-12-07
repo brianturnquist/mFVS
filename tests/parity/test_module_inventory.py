@@ -13,7 +13,7 @@ from poison_storage import ESTABLISHMENT_STORAGE, STORAGE, native_values
 # MOD08a: the random-number groups and BACHLO, by module and legacy wrapper file.
 RNG_GROUPS = {"RANN_MOD": ("base/rann.f90", ("RANN", "RANSED", "RANNGET", "RANNPUT")),
               "ESRANN_MOD": ("estb/esrann.f90", ("ESRANN", "ESRNSD")),
-              "SVRANN_MOD": ("base/svrann.f90", ("SVRANN", "SVRSED", "SVRANNGET", "SVRANNPUT")),
+              "SVRANN_MOD": ("base/svrann.f90", ("SVRANN", "SVRANNGET", "SVRANNPUT")),
               "BACHLO_MOD": ("base/bachlo.f90", ("BACHLO",))}
 
 

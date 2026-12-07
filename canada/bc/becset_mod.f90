@@ -2,14 +2,14 @@
 !   canada/bc : becset   !
 !========================!
 ! CANADA-BC $Id$
-! Checked home of BECSET, SEILTDG, SEISTHG, SEILTHG, SEIMORT (MOD12f).
+! Checked home of BECSET, SEILTDG, SEISTHG, SEIMORT (MOD12f).
 ! Callers import them from this module, so the compiler checks their
 ! arguments.
 module BECSET_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
-  public :: BECSET, SEILTDG, SEISTHG, SEILTHG, SEIMORT
+  public :: BECSET, SEILTDG, SEISTHG, SEIMORT
 
   ! The BEC row that BECSET found, read later by the SEI* entries
   ! (formerly COMMON /BECREF/, which only BECSET declared).
@@ -21,7 +21,7 @@ contains
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
     use ERRGRO_MOD, only: ERRGRO
-    use METRIC_MOD, only: MTOFT, INTOCM, FTTOM
+    use METRIC_MOD, only: MTOFT, INTOCM
     use COEFFS_MOD, only: HT1, HT2
     use BCPLOT_MOD, only: BEC, LV2ATV, LV2HTCP, LV2HDR, LLTDGOK, LMHTDUB, SEICON, XHT1B, XHT2B
     use PLOT_MOD, only: JSP, ITYPE, KODTYP
@@ -113,10 +113,6 @@ contains
     integer :: ISP1
     real    :: X01,X11,X21,X31,X41,X51,X61
 
-    !     ENTRY SEILTHG VARS
-    integer :: ISP2
-    real    :: X02,XHT22
-
     !     ENTRY SEIMORT VARS
     integer :: ISP3
     real    :: X03,XDIA3
@@ -128,7 +124,7 @@ contains
          &XBEC5(MAXSP_TABLE),XBEC6(MAXSP_TABLE),XBEC7(MAXSP_TABLE)
     real    :: BECADJ(3),XBEC0(3)
     real    :: XHT1(MAXSP),XHT2(MAXSP)
-    real    :: XLTHG(4),YLTHG(4),XMORT(4),YMORT(4)
+    real    :: XMORT(4),YMORT(4)
 
     !     LOGICAL ARRAYS FOR SPECIES/REGION. FOR THE LARGE
     !     TREE DIAMETER GROWTH MODEL. IF .FALSE. NO
@@ -798,12 +794,6 @@ contains
          &LTHG_STR ('PPxh2', .true.,&
          &(/ 0, 0,28, 0, 0, 0, 0, 0, 0,25,33,33,33,28,33/),&
          &(/ 5, 5,34, 5, 5, 5, 5, 5, 5,31,42,42,42,34,42/))/
-
-    !     DEFAULT X AND Y BREAKPOINTS FOR THE LARGE TREE HEIGHT GROWTH
-    !     ADJUSTMENT INTERPOLATION
-
-    data XLTHG / 0., 0., 5.,999. /
-    data YLTHG / 1., 1., 0.,  0. /
 
     !     THIS STRUCTURE INITIALIZES THE MORTALITY REPARAMETERIZATION
     !     THE FIRST ELEMENT IS THE SUBZONE (WITHOUT REFERENCE TO THE KAM
@@ -1659,30 +1649,6 @@ contains
 
     entry SEISTHG (ISP1,X01,X11,X21,X31,X41,X51,X61,LOK1)
     LOK1 = .false.
-    return
-
-    !     COPY TERMS REQUIRED TO ADJUST LARGE TREE HEIGHT
-    !     GROWTH MODEL (CALLED BY SUBROUTINE **UPDATE**). IF THE
-    !     SS IS NOT SUPPORTED FOR A SUBZONE, RETURN 1.0 AS THE
-    !     MODIFIER; IF THE SPECIES IS NOT SUPPORTED, USE 0,5 M
-    !     BREAKPOINTS TO SUPRESS GROWTH. THE BREAKPOINTS FOR
-    !     THE YLTHG(4) VECTOR AND THE XLTHG(1,4) ARE CONSTANT
-    !     AND ARE DECLARED PREVIOUSLY. THE RETURNED VALUE, X0
-    !     IS MULTIPLIED BY THE PREDICTED HEIGHT GROWTH TO GIVE
-    !     AN ADJUSTED HEIGHT GROWTH.
-
-    entry SEILTHG (ISP2,XHT22,X02)
-
-    if (JBECY .eq.0.or. ISP2.lt.1.or. ISP2.gt. CFG_MAXSP) then
-       X02 = 1.
-       return
-    end if
-
-    XLTHG(2) = LTHGMOD(JBECY)%Lo(ISP2)
-    XLTHG(3) = LTHGMOD(JBECY)%Hi(ISP2)
-
-    X02 = ALGSLP((XHT22*FTtoM),XLTHG,YLTHG,4)
-
     return
 
     !     COPY TERMS REQUIRED TO ADJUST MORTALITY MODEL
