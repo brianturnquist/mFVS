@@ -4143,7 +4143,7 @@ component-owned coefficients.
   the section assignments for CUBRDS. MRG03's families will need similar
   extractors.
 
-- [ ] **MRG03 — Merge the remaining ≤15% families.**
+- [x] **MRG03 — Merge the remaining ≤15% families.**
   Depends on MRG02 and a recorded decision to continue after the pilot.
   One family per batch, from the ≤15% tiers of `variant_similarity.py`
   run at the start of the batch; `PRGPRM`
@@ -4691,11 +4691,10 @@ component-owned coefficients.
   component checks, inventory and generated tables passed. MRG03a–c
   below completed the direct coverage.
 
-  *Remaining batches, 6 December 2026.* Of the 43 original families,
-  29 have completed merges and 11 have recorded family-wide
-  dispositions. INITRE's direct coverage is complete (MRG03a–c). CROWN's
-  eligible implementations are merged (MRG03d–g). FMCBA's are merged for
-  19 defaults (MRG03h–n). Only MRG03o remains.
+  *Last batches, 6 December 2026.* When these subtasks were added, 29 of
+  the 43 original families had completed merges and 11 had recorded
+  family-wide dispositions. MRG03a–n finished the other three: INITRE's
+  direct coverage (a–c), CROWN (d–g) and FMCBA (h–n). MRG03o closed the task.
   Re-run the similarity inventory at the start of each migration batch
   and verify each subset against the preceding batch before moving on. Keep the MRG01 literal, direct
   parity and program checks and record the statement and file counts
@@ -5001,12 +5000,54 @@ component-owned coefficients.
     which grew from 961 to 1,018 statements. AK shares the live fuels and the
     sorted cover type. It keeps its own dead-fuel table by forest type.
 
-  - [ ] **MRG03o — Reconcile and close MRG03.** Check every source
+  - [x] **MRG03o — Reconcile and close MRG03.** Check every source
     in the 43-family inventory against its migration or recorded
     disposition. Re-run the direct and structural checks, GNU Make
     and CMake suites for all 24 defaults, and the SP17 state-image
     comparison. Check SP15 bindings, the API and memory-table clients,
     component donors and generated tables before marking MRG03 done.
+
+    *Done 6 December 2026.* The inventory at `69c50936` lists 289 files in
+    the 43 families. Every file is either merged or still in the tree with
+    a recorded reason:
+
+    | Outcome | Files | Statements |
+    |---|---:|---:|
+    | Merged, in 32 families | 224 | 43,760 |
+    | Kept, above the 15% limit (MRG04) | 42 | 5,927 |
+    | Kept, within the limit but deferred by a bug | 19 | 6,720 |
+    | Kept, the only eligible file in its family (MRG04) | 4 | 632 |
+
+    The 224 merged files (91,100 lines) became 32 family modules and
+    `base/variant_initializers.f90`, with 14,307 statements in 45,171 lines.
+    Most of the remaining lines are native tables and their comments. The
+    11 families still at or below 15% are the 11 with family-wide
+    dispositions.
+
+    These merges can resume once a separate model change settles the bug:
+
+    | Bug | Kept implementations |
+    |---|---|
+    | 29 | ESUCKR (3 files) |
+    | 97 | EM BFVOL |
+    | 99 | CUTSTK for CS, LS and ON |
+    | 100 | ESNUTR (2 files) |
+    | 101 | FVSSTD (2 files) |
+    | 102 | FMPOFL (2 files) |
+    | 103 | FMIN (2 files) |
+    | 104 | TT CROWN |
+    | 105 | DBSSTANDIN (2 files) |
+    | 111 | NE FMCBA |
+
+    The closing checks ran on `7626982a` from empty caches, with the SP17
+    state traces generated again. Make and CMake each matched SP17 and
+    `69c50936`, the commit before MRG03, for all 24 defaults. All 14,585
+    state checkpoints matched with the bug 92 guard and only CASEID masked.
+    The static and direct checks of all 34 merged families passed, including
+    the full INITRE decks. SP15 bindings and first-call images, API and
+    memory-table clients, species crosswalks, all 835 donor configurations,
+    the module inventory and generated tables also passed. All checks ran on
+    macOS arm64.
 
 - [ ] **MRG04 — Assess the 15–30% and >30% families individually.**
   Depends on MRG03. For each family, merge only if the merged routine is
