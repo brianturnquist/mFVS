@@ -1037,7 +1037,6 @@
 ../ut/dgfasp_mod.f90
 ../vbase/essubh_family_mod.f90
 ../strp/esuckr_strp_mod.f90
-../fire/bm/fmcba_bm_mod.f90
 ../fire/bm/fmcfmd_bm_mod.f90
 ../rd/rdblk1bm_mod.f90
 ../ca/bratio_ca_mod.f90
@@ -1093,7 +1092,6 @@
 ../estb/estab_estb_mod.f90
 ../estb/estock_estb_mod.f90
 ../estb/estpp_estb_mod.f90
-../fire/ci/fmcba_ci_mod.f90
 ../fire/ci/fmcfmd_ci_mod.f90
 ../rd/rdblk1ci_mod.f90
 ../cr/badist_cr_mod.f90
@@ -1115,7 +1113,6 @@
 ../cr/pvref2_mod.f90
 ../cr/pvref3_mod.f90
 ../cr/sitset_cr_mod.f90
-../fire/cr/fmcba_cr_mod.f90
 ../fire/vut/fmcfmd_vut_mod.f90
 ../fire/vut/fmsfall_vut_mod.f90
 ../mistoe/misint_cr_mod.f90
@@ -1140,7 +1137,7 @@
 ../vls/spctrn_vls_mod.f90
 ../base/exmist_stub_mod.f90
 ../ls/estab_ls_mod.f90
-../fire/cs/fmcba_cs_mod.f90
+../vbase/fmcba_family_mod.f90
 ../fire/vbase/fmcfmd_cs_mod.f90
 ../fire/vbase/fmcrow_vbase_mod.f90
 ../fire/base/fmsnft_mod.f90
@@ -1157,7 +1154,6 @@
 ../ec/sichg_ec_mod.f90
 ../ec/sitset_ec_mod.f90
 ../ec/smhtgf_ec_mod.f90
-../fire/ec/fmcba_ec_mod.f90
 ../fire/ec/fmcfmd_ec_mod.f90
 ../rd/rdblk1ec_mod.f90
 ../em/bfvol_em_mod.f90
@@ -1218,7 +1214,6 @@
 ../vbase/htdbh_ls_mod.f90
 ../ls/pvref9_mod.f90
 ../ls/sitset_ls_mod.f90
-../fire/ls/fmcba_ls_mod.f90
 ../fire/vbase/fmcfmd_ls_mod.f90
 ../fire/ls/fmlsft_mod.f90
 ../nc/bratio_nc_mod.f90
@@ -1360,7 +1355,6 @@
 ../ut/fndag_ut_mod.f90
 ../ut/habtyp_ut_mod.f90
 ../ut/pvref4_ut_mod.f90
-../fire/tt/fmcba_tt_mod.f90
 ../rd/rdblk1tt_mod.f90
 ../ut/bratio_ut_mod.f90
 ../ut/ccfcal_ut_mod.f90
@@ -1371,7 +1365,6 @@
 ../ut/logs_ut_mod.f90
 ../ut/sitset_ut_mod.f90
 ../ut/utmrt_mod.f90
-../fire/ut/fmcba_ut_mod.f90
 ../rd/rdblk1ut_mod.f90
 ../wc/bratio_wc_mod.f90
 ../wc/ccfcal_wc_mod.f90

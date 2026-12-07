@@ -4,13 +4,13 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMCBA, SNGCOE, PNFGS, PNWET (SP11 + MOD14).
 ! Callers import the names from this module, so the compiler checks their
-! arguments. Each call goes to the implementation that the variant table binds at selection. Implementations: FMCBA_AK (AK); FMCBA_BASE (BC, IE,
-! KT); FMCBA_BM (BM); FMCBA_CA (CA, OC); FMCBA_CI (CI); FMCBA_CR (CR); FMCBA_CS
-! (CS); FMCBA_EC (EC); FMCBA_EM (EM); FMCBA_LS (LS, ON); FMCBA_NC (NC);
-! FMCBA_NE (NE); FMCBA_PN (OP, PN); FMCBA_SN (SN); FMCBA_SO (SO); FMCBA_TT
-! (TT); FMCBA_UT (UT); FMCBA_WC (WC); FMCBA_WS (WS). dispatch/fmcba_ext.f90
-! keeps the legacy external symbols (FMCBA, SNGCOE, PNFGS, PNWET) for callers
-! outside the model.
+! arguments. Each call goes to the implementation that the variant table binds
+! at selection. Implementations: FMCBA_FAMILY (vbase/fmcba_family_mod.f90) for
+! BM, CI, CR, CS, EC, LS, ON, TT and UT; FMCBA_AK (AK); FMCBA_BASE (BC, IE,
+! KT); FMCBA_CA (CA, OC); FMCBA_EM (EM); FMCBA_NC (NC); FMCBA_NE (NE);
+! FMCBA_PN (OP, PN); FMCBA_SN (SN); FMCBA_SO (SO); FMCBA_WC (WC); FMCBA_WS
+! (WS). dispatch/fmcba_ext.f90 keeps the legacy external symbols (FMCBA,
+! SNGCOE, PNFGS, PNWET) for callers outside the model.
 module FMCBA_MOD
   implicit none
   private

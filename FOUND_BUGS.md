@@ -3397,3 +3397,25 @@ the same FORMAT.
 
 **Status.** Unfixed. MRG03d keeps the format. A repair would use
 `3I5,2F10.3`.
+
+## 111. NE can read past its initial fuel table
+
+**Variant.** NE, with the fire model and a forest type fixed for all cycles
+by MODTYPE.
+
+**Location.** `fire/ne/fmcba_ne_mod.f90`. The dead-fuel row is
+`(IFFEFT-1)*3 + ISZCL`, and only forest type 999 has its own nonstocked row.
+A stand with too little stocking has size class 5. If its type is fixed,
+FORTYP keeps that type instead of 999. Aspen-birch (901–904) then reads row
+32 of 31. The other types read a row of the next forest type.
+
+**Confirmation.** A bare NE stand with `MODTYPE` field 3 set to 1901 gave
+1.0 tons/acre of dead fuel over 3 inches in the NE program built before the
+single-program change, and 1.6 in the program before MRG02. The program at
+`a595dfe5` stopped in FMCBA_NE with a floating-point trap. With 1801
+(maple-beech-birch) all three loaded the aspen-birch row. The original F77
+at `c2105365` has the same index.
+
+**Status.** Unfixed. MRG03h keeps NE's FMCBA and SNGCOE bindings under
+rule 4. A repair would use row 31 when ISZCL is 5. That also changes the
+fuels of the other fixed types.

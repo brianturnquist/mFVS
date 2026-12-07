@@ -4694,8 +4694,9 @@ component-owned coefficients.
   *Remaining batches, 6 December 2026.* Of the 43 original families,
   29 have completed merges and 11 have recorded family-wide
   dispositions. INITRE's direct coverage is complete (MRG03a–c). CROWN's
-  eligible implementations are merged (MRG03d–g). FMCBA still uses its
-  native bindings. Split its migration by equation form or input path.
+  eligible implementations are merged (MRG03d–g). FMCBA's are merged for
+  nine defaults (MRG03h–j) and MRG03k–n remain. Split its migration by
+  equation form or input path.
   Re-run the similarity inventory at the start of each migration batch
   and verify each subset against the preceding batch before moving on. Keep the MRG01 literal, direct
   parity and program checks and record the statement and file counts
@@ -4868,18 +4869,70 @@ component-owned coefficients.
   fuel-loading and photo activities. Compare the affected state and
   scheduled operations. Check every entry point moved with its body.
 
-  - [ ] **MRG03h — FMCBA eastern fuel classes.** Merge CS, LS/ON and
+  *FMCBA, 6 December 2026.* MRG03h–j replaced eight files (4,151 lines,
+  1,703 statements) with `vbase/fmcba_family_mod.f90` (2,078 lines, 591
+  statements), which serves nine defaults. One form loads fuels by forest
+  type and the other by cover species. They share the tree pass, the
+  bare-stand warning, the fuel keywords and the division into decay
+  classes. The tables keep their native text, comments and storage kinds.
+
+  - NE keeps its own implementation under rule 4. With a forest type fixed
+    by MODTYPE, a stand with too little stocking can read past NE's fuel
+    table (bug 111). That leaves 15 implementations eligible, for 19
+    defaults.
+  - The static check projects the module for each default and inlines its
+    helpers. The statements and DATA match the originals after these
+    changes: the unread largest diameter and the repeated interpolation
+    limits are gone, LS's size-class branches are one row offset, locals
+    that held one expression are replaced by it, and percent cover has one
+    spelling.
+  - The direct check makes 5,000 paired calls for each default with the live
+    FMSNFT, FMLSFT and ALGSLP. They cover every forest type with every size
+    class, every vegetation code, opening and later years, calls from
+    SVSTART, bare stands, the fuel keywords and fixed decay rates. Fuels,
+    cover, decay rates, the calls made and the reports matched at `-O2`, at
+    `-O0` with bounds checks and under gcov, which ran all 256 executable
+    lines.
+  - The standard decks have no fuel keywords. Another 137 scratch decks add
+    FUELINIT, FUELSOFT, FUELFOTO, FUELDCAY, SVS and bare stands. Their
+    reports, SVS files and databases matched the program from before MRG03h.
+  - Twelve planted faults were caught, including a respelled literal and a
+    changed storage kind that only the static check can see.
+
+  After each batch, Make and CMake matched SP17 and `a595dfe5` for all 24
+  defaults, Make matched the preceding batch, and all 14,585 state
+  checkpoints matched with the same guard and mask. SP15 bindings and
+  first-call images, API and memory-table clients, all 835 donor
+  configurations, the module inventory and generated tables also passed.
+  After MRG03j the checks of all merged families passed. All checks ran on
+  macOS arm64.
+
+  - [x] **MRG03h — FMCBA eastern fuel classes.** Merge CS, LS/ON and
     NE. Check the native cover-type and diameter-class lookups, bare
     stands and the SNGCOE binding.
 
-  - [ ] **MRG03i — FMCBA interior fuels for CR, TT and UT.** Start the
+    *Done 6 December 2026, without NE (bug 111).* Two files and 449
+    statements became 303 statements. CS keeps its own basal-area equation
+    and still leaves FMTBA unset. SNGCOE does nothing in these variants.
+
+  - [x] **MRG03i — FMCBA interior fuels for CR, TT and UT.** Start the
     shared interior worker with TT and UT, whose statement forms
     are closest, and migrate CR against the same direct checks.
     Compare the native fuel loadings and the decay adjustments.
 
-  - [ ] **MRG03j — FMCBA interior fuels for BM, CI and EC.** Extend
+    *Done 6 December 2026.* Three files and 582 statements joined the
+    module, which grew from 303 to 429 statements. CR keeps its separate
+    Region 2 and Region 3 cover maps. None of the three adjusts decay rates.
+
+  - [x] **MRG03j — FMCBA interior fuels for BM, CI and EC.** Extend
     the worker where the equations agree. Verify each habitat,
     moisture and dry-site table with its original storage kind.
+
+    *Done 6 December 2026.* Three files and 672 statements joined the
+    module, which grew from 429 to 591 statements. BM and EC share one decay
+    adjustment by habitat temperature and moisture. CI keeps its own. CI's
+    and EC's FMCFMD now import CIPVG, CIS9B and ECMOIST from the module, and
+    the direct check compares them for every index.
 
   - [ ] **MRG03k — FMCBA Pacific Northwest fuels.** Merge OP/PN and WC.
     Verify PNFGS and PNWET with the original habitat-indexed tables
@@ -4896,6 +4949,8 @@ component-owned coefficients.
   - [ ] **MRG03n — FMCBA Alaska fuels.** Bring AK into the shared
     worker where the operation sequence agrees. Verify AK's native
     fuel rows, location and cover selection, and opening-year behavior.
+    The inventory now puts AK at 16.2%, because its closest match, LS, is
+    in the merged module. It was below 15% at the start of MRG03h.
 
   - [ ] **MRG03o — Reconcile and close MRG03.** Check every source
     in the 43-family inventory against its migration or recorded
