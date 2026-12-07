@@ -5249,7 +5249,32 @@ Tasks:
   are the budworm calls in `pg/putstd_mod.f90` and the year tests in
   `fire/vbase/fmburn_mod.f90`.
 
-- [ ] **DOR06 — Remove `organon/orgfert.f` and settle the NVEL orphans.** Remove `orgfert.f` after confirming that no build list or document depends on it. The NVEL orphans belong to the VolumeLibrary repository; record their decision there, and change the pinned NVEL commit only in its own task. Acceptance: `orgfert.f` removed, and the NVEL decision recorded.
+- [x] **DOR06 — Remove `organon/orgfert.f` and settle the NVEL orphans.** Remove `orgfert.f` after confirming that no build list or document depends on it. The NVEL orphans belong to the VolumeLibrary repository; record their decision there, and change the pinned NVEL commit only in its own task. Acceptance: `orgfert.f` removed, and the NVEL decision recorded.
+
+  Result, 7 December 2026 (macOS arm64, GNU Fortran 15.2.0). Removed
+  `organon/orgfert.f`. No build list, source file, test or document outside
+  this plan and `changeNotes/` names it. It was a design note with a code
+  fragment, not a compilable routine. It explained why OC and OP apply the
+  `FERTILIZ` keyword through FVS's own FFERT and not through ORGANON. That is
+  still the case: GRINIT sets ORGANON's fertilizer flag `INDS(8)` to 0, and
+  nothing sets it to 1. The note's ideas for an ORGANON fertilizer response
+  remain in git at `11e7ac50`.
+
+  All 22 NVEL files stay. They come from the official library, and keeping
+  them makes later official changes easier to port. Finding 5 called them
+  stale, but the Visual Studio project compiles `r8dib.f90`, and `volMT` is a
+  separate program with its own solution. The decision and the use of each
+  file are recorded in the "Files that mFVS does not compile" section of
+  `volume/NVEL/README.md`. The pinned NVEL commit is still `2503c0de`. Moving
+  it to include that README section is a separate task.
+
+  Clean Make builds of `11e7ac50` with and without the file gave the same
+  `FVS` and `FVS.so`, apart from debug symbols, the code signature and the
+  linker's build ID. The suite reported **24/24** against corrected SP17
+  `3ecc8af7` and **24/24** against immediate `11e7ac50`. Because the build
+  inputs are unchanged, it used the immediate version's fresh results for
+  the working tree. `dormant_code.py` now reports no orphan files outside
+  NVEL, and the inventory tests passed.
 
 - [ ] **DOR07 — Remove the unused module variables.** LUOUT and VEDBG in DEBUG_MOD, and check common-block members with the same method. Acceptance: bit-identical results for all 24 defaults.
 
