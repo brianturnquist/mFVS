@@ -7,7 +7,8 @@ The work runs in three phases:
 
 1. **FIX**: fix every open bug in [FOUND_BUGS.md](FOUND_BUGS.md).
 2. **MRG**: finish the ten merges that bugs held up, then MRG04 in subtasks.
-3. **NAM**: remove `_mod` and `_family` from file names, keeping Git history.
+3. **NAM**: remove `_mod` and `_family` from file names, keeping Git history,
+   then delete empty folders.
 
 Renaming comes last so that files about to be merged away are not renamed
 first. Until then, new merged modules keep the `name_family_mod.f90` form,
@@ -391,3 +392,13 @@ new name is the old path, so one command shows both periods.
   CMake builds, an incremental build, the API clients and the inventory tests.
   Confirm that no `_mod.f90` or `_family` file name remains outside NVEL, and
   that `git log --follow` crosses the rename for every renamed file.
+- [ ] **NAM07: delete empty folders.** Do this last, because the merges may
+  empty more. On 7 December 2026 there were 34, mostly the variants' old
+  `common/` folders and some under `fire/`. Git does not track empty folders,
+  so this cleans the local checkout and needs no commit. List them, check the
+  list, then delete them and confirm that Make and CMake still build:
+
+  ```sh
+  find . \( -name .git -o -path ./bin \) -prune -o -type d -empty -print
+  find . -depth -type d -empty -not -path '*/.git/*' -not -path './bin/*' -delete
+  ```
