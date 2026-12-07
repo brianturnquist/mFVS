@@ -83,14 +83,12 @@ contains
     if (JTODO .le.0) return
     do JDO = 1,JTODO
        call OPGET(JDO,5,JYR,IACTK,NPRM,PRMS)
-       !        IF (JYR .EQ. IYR) THEN
        AFFECT = PRMS(2) / 100.0
        ATREAT = PRMS(3) / 100.0
        FULCON = PRMS(4) / 100.0
        TRMORT = MIN(MAX(0.,PRMS(5) / 100.0),1.)
        LFLBRN = .true.
        call OPDONE(JDO,IYR)
-       !        ENDIF
     end do
 
     if (.not. LFLBRN) return

@@ -120,7 +120,6 @@ contains
 
        BACKGD = WK2(I) / PROB(I)
        TDIEN = AMAX1(RRKILL(I), BACKGD*(PROBIT(I)+RRKILL(I)))
-       !        TDIUN = AMIN1(PROBIU(I) * 0.95, BACKGD*PROBIU(I))
 
        !....    Uninfected trees may not have any mortality during the root
        !....    disease model.
@@ -129,8 +128,6 @@ contains
 
        !....    Calculate density of trees dying outside infected area.
        !....    Root disease model may not predict any mortality here.
-
-       !        PMORT = AMIN1(FPROB(I)*0.95, BACKGD*FPROB(I))
 
        DIFF = SAREA - PAREA(IDI)
        TEST = 0.0
@@ -172,7 +169,6 @@ contains
 
        DIE = TDIUN
        NATIU = 0.0
-       !        OUTNAT = 0.0
        UNAPP = 0.0
 
        if (WMESS .lt. WK2(I)) then
@@ -184,7 +180,6 @@ contains
 
           !....       some of it will be applied to trees on the outside
 
-          !           OUNAT = BACKGD * FPROB(I) * DIFF - TDIEOU
           UNAPP = UNAPP - (BACKGD * FPROB(I) * DIFF - TDIEOU)
 
           !....       figure out how much natural mortality could be applied to

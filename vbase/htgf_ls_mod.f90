@@ -131,7 +131,6 @@ contains
           else
              if (DEBUG)write(16,*)' AFTER BALMOD GMOD,HT,AVH= ',GMOD,HT(I),AVH
           end if
-          !      GMOD = (GMOD+1.0)/2.0
           RELHTA = 0.
           if (AVH .gt.0.)RELHTA = MIN((HT(I)/AVH),1.0)
           GMOD = (1.0-((1.0-GMOD)*(1.0-RELHTA)))*0.8

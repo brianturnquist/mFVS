@@ -220,8 +220,6 @@ contains
              call FMSVOL(I, HTIS(I), ISOFTV,DEBUG,0)
              call FMSVL2(SPS(I),DBHS(I),HTDEAD(I),HTIS(I),ISOFTV2,0,&
                   &'D',LMERCH,DEBUG,JOSTND)
-             !            CALL FMSVL2(SPS(I),DBHS(I),HTIS(I),XNEG1,ISOFTV2,
-             !     >        LMERCH,DEBUG,JOSTND)
           end if
 
           XNEG1 = -1.0
@@ -231,8 +229,6 @@ contains
              call FMSVOL(I, HTIH(I), IHARDV,DEBUG,0)
              call FMSVL2(SPS(I),DBHS(I),HTDEAD(I),HTIH(I),IHARDV2,0,&
                   &'D',LMERCH,DEBUG,JOSTND)
-             !            CALL FMSVL2(SPS(I),DBHS(I),HTIH(I),XNEG1,IHARDV2,
-             !     >        LMERCH,DEBUG,JOSTND)
           end if
 
           !         Target some of the initially-hard snags, if there are any.

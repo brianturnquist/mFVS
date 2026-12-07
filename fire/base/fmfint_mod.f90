@@ -462,12 +462,10 @@ contains
        if (MDCSA(1) .gt.0.0) then
 
           !         BULK DENSITY
-          !         RHOP1 = SUM4 / (SUM1 + 1E-9)
 
           RHOP1 = SUM1 / DEPTH
 
           !         PACKING RATIO
-          !         BETA1 = SUM2 * RHOP1 / (SUM1 + 1E-9)
 
           BETA1 = SUM2 / DEPTH
 

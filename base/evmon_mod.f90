@@ -350,17 +350,8 @@ contains
 
     300 continue
 
-    !     IF CCADJ IS CONDITIONALLY SCHEDULED, CALL SSTAGE FROM HERE
-
-    !     Commented out as this causes replicate records written to
-    !     associated DB output table, FVS_StrClass table. LD - 2/21/2023
-    !      CCCT=0
-    !      DO ACTF=1,MAXACT
-    !        IF((IACT(ACTF,1).EQ.444))THEN
-    !          CCCT=CCCT+1
-    !        ENDIF
-    !      END DO
-    !      IF(CCCT.GE.1)CALL SSTAGE(1,ICYC,.TRUE.)
+    !     SSTAGE IS NOT CALLED HERE WHEN CCADJ IS CONDITIONALLY SCHEDULED. THE
+    !     CALL WROTE REPLICATE RECORDS TO THE FVS_StrClass TABLE. LD - 2/21/2023
 
     return
   end subroutine EVMON

@@ -834,7 +834,6 @@ contains
     else
        VOLEQ = EQNUM(DONE)
     end if
-    !      ENDIF
 
     return
   end subroutine R5_EQN_BC
@@ -1022,8 +1021,6 @@ contains
     DONEI = 0
     DONEF = 0
 
-    !      WRITE(ASPEC,'(I3)')SPEC
-    !      IF(ASPEC(1:1).EQ.' ')ASPEC(1:1) = '0'
     !     Westside Variants
     if (VAR.eq.'PN' .or. VAR.eq.'WC' .or. VAR.eq.'NC' .or.&
          &VAR.eq.'CA' .or. VAR.eq.'OC' .or. VAR.eq.'OP') then
@@ -1788,21 +1785,6 @@ contains
     VOLEQ(1:1) = '8'
     VOLEQ(2:2) = GEOAREA
     !     Changed to use New Clark equation 8*1CLKE*** (YW 20210719)
-    !      IF(PROD.EQ.'01')THEN
-    !         IF(SPEC.LT.300) THEN
-    !           7 INCH TOP
-    !            VOLEQ(3:3) = '7'
-    !          ELSE
-    !           9 INCH TOP
-    !            VOLEQ(3:3) = '9'
-    !          ENDIF
-    !       ELSEIF (PROD.EQ.'08') THEN
-    !           USE PRODUCT 08 LOGIC
-    !          VOLEQ(3:3) = '8'
-    !       ELSE
-    !           4 INCH TOP
-    !         VOLEQ(3:3) = '4'
-    !       ENDIF
     if (PROD.eq.'08') then
        !           USE PRODUCT 08 LOGIC
        VOLEQ(3:3) = '8'

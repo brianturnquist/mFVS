@@ -126,7 +126,6 @@ contains
       inquire (UNIT = JOREGT,OPENED = LTEMP)
       if (REOPEN_REPORT .or. .not.LTEMP) then
          CNAME = TRIM(KWDFIL)//'_RegenRpt.txt'
-         !        CALL MYOPEN (JOREGT,CNAME,4,133, 0,1,1,0,KODE)
          call MYOPEN (JOREGT,CNAME,1,133, 0,1,1,0,KODE)
          do while (KODE /= 0)
             ICOUNT = ICOUNT + 1

@@ -104,7 +104,6 @@ contains
        write(ISDOUT,2099) JYR,CHTYPE(IRRSP),NINSIM,AVG,SD,UINUM,&
             &(ANUINF(IRRSP,J),J = 1,MAXSIM)
        write(ISDOUT,2199) (INFISD(IRRSP,J),J = 1,MAXSIM)
-       !         WRITE(ISDOUT,2200) (SPRQMD(IRRSP,J),J=1,MAXSIM)
 
        5000 continue
     end do

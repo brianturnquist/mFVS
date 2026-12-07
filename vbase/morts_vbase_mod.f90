@@ -2236,7 +2236,6 @@ contains
                   !             CONVERTED TO MORTALITY: (1.0 - SURVIVAL)
 
                   BAL = (1.0 - (PCT(I)/100.)) * BAX
-                  !             IF (MORT%FIT(ISPC) .AND. LLTDGOK(ISPC)) THEN
                   if (MORT%FIT(ISPC)) then
                      RIP = MORT%CON(ISPC)&
                           &+ (MORT%INVDBH(ISPC)  / DX)&

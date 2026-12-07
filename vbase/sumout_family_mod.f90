@@ -246,25 +246,6 @@ contains
          else
            select case (VARACD)
 
-              !  WRITE HEADER FOR CS, LS, NE, SN
-
-              !       CASE ('CS','LS','NE','SN')
-              !       WRITE (JSTND2,12)
-              !   12  FORMAT(//32X,'SUMMARY STATISTICS (PER ACRE OR STAND BASED ON TOTAL
-              !      & STAND AREA)',/,
-              !      &  134(1H-),/15X,'START OF SIMULATION PERIOD',21X,'REMOVALS',13X,
-              !      &  'AFTER TREATMENT',4X,'GROWTH THIS PERIOD',/9X,45(1H-),1X,
-              !      &  23(1H-),1X,21(1H-),2X,18(1H-),3X,'MAI  ------',/9X,
-              !      &  'NO OF',14X,'TOP',
-              !      &  6X,'MERCH SAWLG SAWLG NO OF MERCH SAWLG SAWLG',14X,'TOP  RES  ',
-              !      &  'PERIOD ACCRE MORT   MERCH FOR SS',/,
-              !      &  'YEAR AGE TREES  BA  SDI CCF ',
-              !      &  'HT  QMD  CU FT CU FT BD FT TREES CU FT CU FT BD FT  BA  SDI ',
-              !      &  'CCF HT   QMD  YEARS   PER  YEAR   CU FT TYP ZT',
-              !      &  /'---- --- ----- ',
-              !      &  '--- ---- --- --- ---- ',7('----- '),'--- ---- --- --- ----  ',
-              !      &  '------ ---- -----   ----- ------')
-
               !  WRITE HEADER FOR ALL OTHER VARIANTS
 
            case default

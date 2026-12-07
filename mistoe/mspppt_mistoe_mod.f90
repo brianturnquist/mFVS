@@ -187,8 +187,6 @@ contains
     character(len=1) :: CBUFF(LNCBUF)
     integer :: I,IPNT,J
 
-    !      write(*,*) 'in MSCHPUT:', IPNT
-
     do J = 1,CFG_MAXSP
        do I = 1,2
           call CHWRIT(CBUFF,IPNT,LNCBUF,CSPARR(J)(I:I),2)
@@ -196,8 +194,6 @@ contains
        end do
        102 continue
     end do
-    !      write(*,*) 'CSPARR=',CSPARR
-    !      write(*,*) 'in MSCHPUT:', IPNT
 
     return
   end subroutine MSCHPUT_MISTOE

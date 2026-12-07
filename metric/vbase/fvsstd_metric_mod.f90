@@ -144,7 +144,6 @@ contains
           if (IWHO .eq.1) then
              call OPDONE (ITODO,JYR-1)
           else
-             !         CALL OPDONE(ITODO,JYR)
           end if
        end if
 

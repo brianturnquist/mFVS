@@ -166,26 +166,6 @@ contains
           HGUESS = HGUESS * 0.80
           if (DEBUG)write(JOSTND,*)' SINDX,AG,HGUESS= ',SINDX,AG,HGUESS
 
-          ! KING DOUGLAS-FIR, WEYERHAUSER FOR PAP 8, 1966.
-          ! **NOT USED ANY MORE IN THIS VARIANT**
-
-          !       CASE(none)
-          !         Z = 2500./(SINDX - 4.5)
-          !         A = -0.954038  + 0.109757*Z
-          !         B =  0.055818  + 0.0079224*Z
-          !         C = -0.0007338 + 0.0001977*Z
-          !         HGUESS = ((AG*AG)/(A + B*AG + C*AG*AG)) + 4.5
-
-          ! DOLPH WHITE FIR, RES PAP PSW-185, FEB 1987
-          ! **NOT USED ANY MORE IN THIS VARIANT**
-
-          !       CASE(none)
-          !         X1 = (38.0202*AG**(-1.05213)*EXP(0.009557*AG))
-          !         X2 = 101.842894*(1.0 - EXP(-0.001442*AG**1.679259))
-          !         HGUESS = (SINDX - 69.91 + X1*X2)/X1 + 4.5
-          !         IF(DEBUG)WRITE(JOSTND,*)' X1,X2,SINDX,AG,HGUESS= ',
-          !    &    X1,X2,SINDX,AG,HGUESS
-
           ! FUTURE SPECIES
 
        case default

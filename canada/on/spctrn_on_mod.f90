@@ -166,10 +166,7 @@ contains
        ISPC1 = 63
     case ("WI")
        ISPC1 = 64
-       !       CASE ("WI")   ! 3 willow species... so
-       !          ISPC1 = 65 ! 65-66 are not really
-       !       CASE ("WI")   ! used at all
-       !          ISPC1 = 66
+       ! 3 willow species (64-66); 65-66 are not really used at all
     case ("SS")
        ISPC1 = 67
     case ("AM")

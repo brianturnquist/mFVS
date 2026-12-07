@@ -388,15 +388,6 @@ contains
        goto 900
     end if
 
-    !LS-NEW (not used in ON)
-    !C-----------
-    !C  HEIGHT GROWTH EQUATION, USING NC128 TREE HEIGHT COEFFS.
-    !C  EVALUATED FOR EACH TREE EACH CYCLE (YRS YEARS STANDARD CYCLE LENGTH)
-    !C-----------
-    !      HTG0=  BH + B1*SI**B2*(1.-EXP(B3*AGET))**(B4*SI**B5)
-    !      HTGP5= BH + B1*SI**B2*(1.-EXP(B3*(AGET+YRS)))**(B4*SI**B5)
-    !      HTG1= HTGP5 - HTG0
-
     !... replace the LS height growth calculation method with Penner 2010
     !... this is identical to small tree height growth done in RGNTSW for
     !... regenerating trees. HTG1 is annual height growh (ft)

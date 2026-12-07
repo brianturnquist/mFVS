@@ -110,9 +110,6 @@ contains
     D2H = D * D * H
     IHT = INT(XHT * 100.0)
 
-    !      This call was replaced by the code below (NATCRS, etc.).
-    !      CALL CFVOL (JS,D,H,D2H,VOL2HT,VM,VMAX,LTKIL,LC,BARK,IHT,LDUM)
-
     !     Actually do the call to calculate the volumes. Note that this
     !     section of the code may have to change if there are any changes
     !     made within the base model routine VOLS or CFVOL
@@ -129,13 +126,6 @@ contains
     !        THE CALL TO CFVOL.
     !           NOTE: THIS CALL TO CFVOL DOES NOT SET VMAX, SO IF
     !                 WE NEED IT, THEN WE WILL JUST SET IT TO VN
-    !     IF(METHC(ISPC).EQ.6) THEN
-    !         CALL NATCRS (VN,VM,BBFV,ISPC,D,H,LTKIL,BARK,IHT,VMAX,
-    !    1        CTKFLG,BTKFLG,-1)
-    !     ELSEIF ((METHC(ISPC).EQ.8).OR.(METHC(ISPC).EQ.5)) THEN
-    !         CALL OCFVOL (VN,VM,ISPC,D,H,LTKIL,BARK,IHT,VMAX,LCONE,
-    !    1        CTKFLG,IT)
-    !     ELSE
     call CFVOL (ISPC,D,H,D2H,VN,VM,VMAX,LTKIL,LCONE,BARK,IHT,&
          &CTKFLG)
     if (CTKFLG .and. LTKIL) then

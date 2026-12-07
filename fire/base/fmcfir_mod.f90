@@ -104,12 +104,6 @@ contains
     end if
 
     INIT1 = 0.0
-    !      IF (ACTCBH .NE. -1) INIT1 = (4.078 * ACTCBH)**(3.0/2.0)  ! original line
-    !      IF (ACTCBH .NE. -1) INIT1 = (4.065 * ACTCBH)**(3.0/2.0)  ! new coefficient
-    !      IF (ACTCBH .NE. -1) THEN
-    !        INIT1 = (0.3048*(460+25.9*FOLMC))/100*(0.2891)**(2/3)  ! with FMC
-    !        INIT1 = (INIT1 * ACTCBH)**(3.0/2.0)
-    !      ENDIF
     if (ACTCBH .ne. -1) then
        INIT1 = ((460+25.9*FOLMC))*.001333 ! with FMC simplified
        INIT1 = (INIT1 * ACTCBH)**(3.0/2.0)
@@ -291,36 +285,6 @@ contains
     end if
 
     FWIND = SAVWND
-
-    !  THIS BLOCK OF OLD CODE IS HERE FOR DOCUMENTATION
-
-    !     FIRE TYPE
-
-    !      RACT1 = 9.84249/CBD ! critical spread rate for active crown fire (ft/min)
-
-    !      IF (RACT .GE. RACT1) THEN
-    !        IF (SFRATE(FMOIS) .GE. RINIT1) THEN
-    !          CFTMP = 'ACTIVE'
-    !          CRBURN = 1.0
-    !          FIRTYPE = 1
-    !          RFINAL = RACT
-    !        ELSE
-    !          CFTMP = 'COND_CRN'
-    !          CRBURN = 1.0
-    !          FIRTYPE = 1
-    !          RFINAL = RACT
-    !        ENDIF
-    !      ELSEIF (SFRATE(FMOIS) .GE. RINIT1) THEN
-    !        CFTMP = 'PASSIVE'
-    !        FIRTYPE = 2
-    !      ELSE
-    !        CFTMP = 'SURFACE'
-    !        CRBURN = 0.0
-    !        FIRTYPE = 3
-    !        RFINAL = SFRATE(FMOIS)
-    !      ENDIF
-
-    !  END BLOCK OF OLD CODE
 
     if (OINIT1(FMOIS) .gt. SWIND) then
        if (OACT1(FMOIS) .gt. SWIND) then

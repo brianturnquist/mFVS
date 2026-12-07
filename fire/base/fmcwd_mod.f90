@@ -219,7 +219,6 @@ contains
     DUMHT = -1.0
     call FMSVL2(SP,DIAM,HTD,DUMHT,TVOLI,0,&
          &'D',.false.,.false.,JOSTND)
-    !      CALL FMSVOL(I,HTD,TVOLI,.false.,JOSTND)
     if (LPAIR) then
        PAIRVOL = TVOLI
        ! Preserve every diagnostic call. Legacy U.S. providers can also issue
@@ -304,7 +303,6 @@ contains
        call FMSVL2(SP,DIAM,HTD,DUMHT,TVOLI,0,&
             &'D',.false.,.false.,JOSTND)
     end if
-    !      CALL FMSVOL(I,HTD,TVOLI,.false.,JOSTND)
 
     goto 1000
 
@@ -354,8 +352,6 @@ contains
     !     tree (uncorrected for topkill, so far). X is the diameter of the large end
     !     of the fragment or the base of the tipped snag, depending on context. Use
     !     that value to find the size class.
-
-    !      X = (HIHTH - LOHTH) * 12. * DBHS(I) / ((LOHTH * 12.) - 54.)
 
     !     RADIUS/HEIGHT RATIO FOR TRIANGLE (CONE MODEL OF TREE)
 
@@ -435,17 +431,6 @@ contains
           !         volume between them - i.e., the vol. in the current size category -
           !         and convert it to volume-per-acre.
 
-          !cccccccccc This block can be deleted if the new code is used
-          !          IF (LCUTS) THEN
-          !            LMERCH = .FALSE.
-          !            CALL FMSVL2(SP,DIAM,HTD,HICUT,VHI(K),LMERCH,.false.,JOSTND)
-          !            CALL FMSVL2(SP,DIAM,HTD,LOCUT,VLO(K),LMERCH,.false.,JOSTND)
-          !          ELSE
-          !            CALL FMSVOL(I,HICUT,VHI(K),.false.,JOSTND)
-          !            CALL FMSVOL(I,LOCUT,VLO(K),.false.,JOSTND)
-          !          ENDIF
-          !cccccccccc above .........
-
           R2SQ = R1 * (1. - (HICUT/HTD))
           R2SQ = R2SQ * R2SQ
           P1 = (R2SQ*(HTD-HICUT))/(R1SQ*HTD)
@@ -458,8 +443,6 @@ contains
           if (DEBUG) write (JOSTND,*) 'R2=',R2SQ**.5,'P1=',&
                &P1,'P2=',P2,' DIF=',DIF,&
                &' OLDDIF=',VHI(K) - VLO(K),' SDIFF=',SDIFF,' S2=',S2
-
-          !***uncomment to use old DIF:          DIF = VHI(K) - VLO(K)
 
           if (K .eq.1) then
              DIF = DIF * DIS

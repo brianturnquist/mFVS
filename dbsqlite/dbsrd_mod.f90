@@ -75,7 +75,6 @@ contains
          &DABAD,NEWIND,NEWEXPD,NEWTOTD
 
     !     If RD Summary not selected for DB output, return.
-    !      WRITE(23,*) "IN DBSRD1: IRD1 = ",IRD1               ! DEBUG
 
     if (IRD1.eq.0) return
 

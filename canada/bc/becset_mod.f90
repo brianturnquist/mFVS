@@ -101,9 +101,6 @@ contains
     character(len=44) :: SPLST
     character(len=15) :: COLDBEC
 
-    !      CHARACTER*10 KAMCODE(KCNT),  NELCODE(NCNT)
-    !      CHARACTER*7 KAMCOD2(KCNT2), NELCOD2(NCNT2)
-    !      INTEGER     KAMINDX(KCNT), NELINDX(NCNT)
     integer :: I,J,IP
     integer :: IREGN,IBEC,INOSPP,IBECX,IBECY
 
@@ -1046,27 +1043,6 @@ contains
        end select
     end if
 
-    !     ** LARGE TREE ADJUSTMENT **
-    !     IBECY IS THE INDEX TO THE ADJUSTMENT PARAMETER AT THE
-    !     SUBZONE. NO MATCH GIVES IBECY=0
-
-    !22 IBECY = 0
-    !   IF (IREGN .EQ. 1) THEN
-    !     DO I = 1, KCNT2
-    !       IF (INDEX(BEC%FullName,KAMCOD2(I)) .GT. 0) THEN
-    !         IBECY = I
-    !         GOTO 23
-    !       ENDIF
-    !     ENDDO
-    !   ELSEIF (IREGN .EQ. 2) THEN
-    !     DO I = 1, NCNT2
-    !       IF (INDEX(BEC%FullName,NELCOD2(I)) .GT. 0) THEN
-    !         IBECY = I
-    !         GOTO 23
-    !       ENDIF
-    !     ENDDO
-    !   ENDIF
-
     !     HEIGHT GROWTH, MORTALITY MODEL ADJUSTMENT
     !     FIND INDEX TO ALL-REGIONS SUBZONE. NO MATCH OR NO
     !     PARAMETERIZATION GIVES JBECY=0. NOTE THAT LTHGMOD IS USED
@@ -1151,34 +1127,6 @@ contains
        !KOTTYP = 660, MTYPE=, JTYP=63, Itype= 21
        !KOTTYP = 670, MTYPE=, JTYP=64, Itype= 22
        !KOTTYP = 730, MTYPE=, JTYP=73, Itype= 27
-
-       !     DATA KTYPE/
-       !    &  5*1, 4*2, 4, 3*1, 3,4,5,6,7,8,9,8,8,9,7,3, 3*10, 4,11,20,29,11,      !33
-       !    &    11,13,14,17, 4*12, 3*13, 14,15,14,16,14,16, 3*17, 24,12,24,18,     !57
-       !    &    19,21,19,20,20,21,22,19,23,19,24,27,25,25,26,27,22,24,27,24,
-       !    &    27,28,28,29,28,28, 4*29, 27,9,20,24,21,27,24,30/
-       !     DATA MTYPE/
-       !    &            130,170,250,260,280,290,310,320,330,420,
-       !    &            470,510,520,530,540,550,570,610,620,640,
-       !    &            660,670,680,690,710,720,730,830,850,999/
-       !     DATA JTYPE / 10,100,110,130,140,160,170,180,190,200,
-       !    &            210,220,230,250,260,280,290,310,320,330,
-       !    &            340,350,360,370,380,400,410,420,430,440,
-       !    &            450,460,470,480,500,501,502,505,506,510,
-       !    &            515,516,520,529,530,540,545,550,555,560,
-       !    &            565,570,575,579,590,600,610,620,630,635,
-       !    &            640,650,660,670,675,680,685,690,700,701,
-       !    &            710,720,730,740,750,770,780,790,800,810,
-       !    &            820,830,840,850,860,870,890,900,910,920,
-       !    &            925,930,940,950,999,27*0 /
-
-       !          DO 100 K=1,95
-       !          IF (KODTYP .LT. JTYPE(K)) GO TO 110
-       ! 100      CONTINUE
-       !          K=96
-       ! 110      CONTINUE
-       !          ITYPE=KTYPE(K-1)
-       !      ENDIF
 
     end if
 

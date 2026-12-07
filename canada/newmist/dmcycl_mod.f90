@@ -530,15 +530,6 @@ contains
                 if (DEBUG) write(JOSTND,6) tf1, tf2
                 6 format('DMCYCL-6; tf1= ', L6, ' tf2= ', L6)
 
-                !              tf1 = isnan(New/xNow)
-                !              IF(DEBUG) WRITE(JOSTND,7) tf1
-                !    7         FORMAT('DMCYCL-7; tf1= ', L6)
-
-                !              x = New/xNow
-                !              tf2 = isnan(x)
-                !              IF(DEBUG) WRITE(JOSTND,8) tf2
-                !    8         FORMAT('DMCYCL-8 isnan= ', L6)
-
                 if (xNow > DMTINY) then
                    x = New/xNow
                 else
@@ -574,9 +565,6 @@ contains
                       x = 1.0
                    end if
 
-                   !                if (isnan(x)) then
-                   !                  x = 1.0
-                   !                endif
                 end if
 
                 !             WRITE THE TEMPORARY VALUES BACK TO PERMANENT VARIABLES

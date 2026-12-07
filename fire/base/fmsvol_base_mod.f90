@@ -129,9 +129,6 @@ contains
     D2H = D * D * H
     IHT = INT(XHT * 100.0)
 
-    !      This call was replaced by the code below (NATCRS, etc.).
-    !      CALL CFVOL (JS,D,H,D2H,VOL2HT,VM,VMAX,LTKIL,LC,BARK,IHT,LDUM)
-
     !     Actually do the call to calculate the volumes. Note that this
     !     section of the code may have to change if there are any changes
     !     made within the base model routine VOLS or CFVOL

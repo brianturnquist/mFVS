@@ -376,13 +376,6 @@ contains
              if (HTGMOD .ge.2.0) HTGMOD = 2.0
              if (HTGMOD .le.0.0) HTGMOD = 0.1
 
-             !     XMOD=1.0
-             !      CRATIO=ICR(I)/100.0
-             !      RELHT=H/AVH
-             !      IF(RELHT .GT. 1.0)RELHT=1.0
-             !      IF(PCCF(ITRE(I)) .LT. 100.0)RELHT=1.0
-             !      XMOD = 1.117148 * (1.0-EXP(-4.26558 * CRATIO))
-             !     &        *(EXP(2.54119 * (RELHT**0.250537 -1.0)))
              HTG(I) = POTHTG * HTGMOD
 
              if (DEBUG)write(JOSTND,901)ICR(I),PCT(I),BA,DG(I),HT(I),&

@@ -244,8 +244,6 @@ contains
     u = LSZInd
     do i = LFZInd, HFZInd
 
-       !        IF (Shd(i) .GT. 0.0) THEN
-
        v = LSXInd
        do j = LFXInd, HFXInd
 
@@ -354,7 +352,6 @@ contains
           v = v + 1
        end do
 
-       !       END IF
        u = u + 1
 
     end do

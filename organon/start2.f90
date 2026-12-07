@@ -55,14 +55,6 @@ subroutine HDCALIB(VERSION,IB,NSPN,NTREES,NPTS,TAGE,BHAGE,TDATAI,&
   logical*2 :: EVEN
   integer*4 :: I,ISPGRP
   real*4  :: X,YXS(18),XSS(18),Y,WT,YSS(18),BETA,PDF,PTF,PPP,PWH,PRA,HT40,D40,AGE1,DBH,PDEN,SI_UC,AGE2
-  !      INTEGER*4 IANS,IYN
-  !      IF (J .EQ. 1) THEN
-  !         WRITE(*,*) ' GROWTH = ',GROWTH(J),' PDG = ',PDG
-  !C         WRITE(*,*) ' BAL1(1) = ',BAL1(1)
-  !         WRITE(*,1600)
-  ! 1600    FORMAT(1X,' '\)
-  !         IANS = IYN(2)
-  !      ENDIF
 
   !     DETERMINE CALIBRATION RATIO FOR SPECIES GROUPS
 
@@ -350,8 +342,6 @@ subroutine CRCALIB(VERSION,IB,NSPN,NTREES,NPTS,TDATAI,&
      XSI_1 = SI_1-4.5
      XSI_2 = SI_2-4.5
      call GET_CCFL(DBH,CCFLL,CCFL,SCCFL)
-     !         WRITE(44,2002) HT,DBH,SCCFL,SBA,SI_1
-     ! 2002    FORMAT(F16.6,1X,F16.6,1X,F16.6,1X,F16.6,1X,F16.6)
      select case(VERSION)
      case(1)
         call A_HCB_SWO(ISPGRP,HT,DBH,SCCFL,SBA,XSI_1,XSI_2,OG,&
@@ -372,8 +362,6 @@ subroutine CRCALIB(VERSION,IB,NSPN,NTREES,NPTS,TDATAI,&
      end select
      X = PCR(I)
      Y = TDATAR(I,3)
-     !         WRITE(44,2000) X,Y
-     ! 2000    FORMAT(F8.4,1X,F8.4)
      YXS(ISPGRP) = YXS(ISPGRP)+X*Y
      XSS(ISPGRP) = XSS(ISPGRP)+X*X
      YSS(ISPGRP) = YSS(ISPGRP)+Y*Y
@@ -385,9 +373,6 @@ subroutine CRCALIB(VERSION,IB,NSPN,NTREES,NPTS,TDATAI,&
      call CALTST(YXS(I),XSS(I),YSS(I),ENTCR(I),BETA)
      CALIB(2,I) = BETA
   end do
-  !      WRITE(44,2001) YXS(1),XSS(1),YSS(1),BETA
-  ! 2001 FORMAT(F16.6,1X,F16.6,1X,F16.6,1X,F16.6)
-  !      CLOSE(44)
   return
 end
 
@@ -670,18 +655,6 @@ subroutine F_H40(HT40,AGE,SI)
   HT40 = HTOP*3.2808
   return
 end
-
-  !      SUBROUTINE NCH40(H40,AGE,SI)
-  !C
-  !C     NIGH AND COURTIN (1998) RED ALDER
-  !C
-  !      IMPLICIT NONE
-  !      REAL*4 SI,AGE,H40,MSI,MH40
-  !      MSI=SI/3.28
-  !      MH40=1.3+((1.693*(MSI-1.3))/(1.0+EXP(3.600-1.240*ALOG(AGE-0.5))))
-  !      H40=3.28*MH40
-  !      RETURN
-  !      END
 
 subroutine WHHLB_SI_UC_EDIT(SI_C,PDEN,SI_UC)
 

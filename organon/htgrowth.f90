@@ -49,7 +49,6 @@ subroutine HTGRO1(K,M,ON,VERSION,CYCLG,IB,TDATAI,TDATAR,SI_1,SI_2,&
   integer*4 :: K,M,ON,VERSION,CYCLG,IB,TDATAI(2000,3),ISPGRP,I,ISISP
   real*4  :: TDATAR(2000,8),SI_1,SI_2,CCH(41),CALIB(6,18),PN(5),YF(5),BABT,BART(5),YT(5),OLD,&
        &GROWTH(2000,4),CR,DBH,H,XI,XXI,TCCH,SITE,GEAGE,GP,PHTGRO,IDXAGE,HG,FERTADJ,THINADJ,PDEN
-  !      INTEGER*4 IANS,IYN
   real*4  :: RDANUW
 
   !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
@@ -145,9 +144,6 @@ subroutine HTGRO1(K,M,ON,VERSION,CYCLG,IB,TDATAI,TDATAR,SI_1,SI_2,&
            SITE = SI_1+4.5
            call WHHLB_HG(SITE,PDEN,TDATAR(K,2),GP,GEAGE,&
                 &PHTGRO)
-           !                 WRITE(60,1000) SITE,PDEN,TDATAR(K,2),GP,GEAGE,PHTGRO,
-           !     1                          DBH,H,CR,TCCH
-           ! 1000            FORMAT(10F12.6)
         else if (TDATAI(K,2) .eq.3) then
 
            !                    POTENTIAL HEIGHT GROWTH FROM FLEWELLING'S WESTERN HEMLOCK
@@ -166,8 +162,6 @@ subroutine HTGRO1(K,M,ON,VERSION,CYCLG,IB,TDATAI,TDATAR,SI_1,SI_2,&
         end if
         IDXAGE = 30.0
         call HG_RAP(ISPGRP,PHTGRO,CR,TCCH,HG)
-        !                 WRITE(60,1000) SITE,GEAGE,PHTGRO,DBH,H,CR,TCCH,HG
-        ! 1000            FORMAT(2F7.2,F10.7,2F10.5,2F10.6,F10.7)
      end select
      if (TDATAI(K,2).le.IB.and.GEAGE.gt.IDXAGE) then
         OLD = OLD+1.
@@ -175,14 +169,6 @@ subroutine HTGRO1(K,M,ON,VERSION,CYCLG,IB,TDATAI,TDATAR,SI_1,SI_2,&
      end if
      call HG_FERT(CYCLG,VERSION,ISPGRP,SI_1,PN,YF,FERTADJ)
      call HG_THIN(CYCLG,VERSION,ISPGRP,BABT,BART,YT,THINADJ)
-     !      IF(K.EQ.161) THEN
-     !        WRITE(*,*) ' PHTGRO = ',PHTGRO
-     !        WRITE(*,*) ' HG=',HG,' THINADJ=',THINADJ,' FERTADJ=',FERTADJ
-     !        WRITE(*,*) ' CR=',CR,' TCCH=',TCCH
-     !        WRITE(*,1600)
-     ! 1600   FORMAT(1X,' '\)
-     !        IANS = IYN(2)
-     !      ENDIF
      GROWTH(K,1) = HG*THINADJ*FERTADJ
      !           GROWTH(K,1)=HG
      call LIMIT(VERSION,TDATAI(K,1),TDATAR(K,1),TDATAR(K,2),&
@@ -201,7 +187,6 @@ subroutine HTGRO2(K,VERSION,IB,TDATAI,TDATAR,RASI,CALIB,&
 
   ! Variables
   integer*4 :: K,VERSION,IB,TDATAI(2000,3),ISPGRP
-  !      INTEGER*4 IANS,IYN
   real*4  :: TDATAR(2000,8),RASI,CALIB(6,18),GROWTH(2000,4),CR,DBH,PDBH,PRDHT1,PRDHT2,PRDHT,GEARA,&
        &RAH1,RAH2,RAHG
 
@@ -210,13 +195,6 @@ subroutine HTGRO2(K,VERSION,IB,TDATAI,TDATAR,RASI,CALIB,&
   CR = TDATAR(K,3)
   DBH = TDATAR(K,1)
   ISPGRP = TDATAI(K,2)
-  !      IF(K .GE. 50) THEN
-  !      WRITE(*,*) ' ISPGRP = ',ISPGRP,' RASI = ',RASI,' GEARA = ',GEARA
-  !      WRITE(*,*) ' CR = ',CR,' DBH = ',DBH,' EXPAN = ',TDATAR(K,4)
-  !      WRITE(*,1600)
-  ! 1600 FORMAT(1X,' '\)
-  !      IANS = IYN(2)
-  !      ENDIF
   if (TDATAI(K,2) .gt. IB) then
      PDBH = DBH-GROWTH(K,2)
      select case(VERSION)
@@ -241,11 +219,6 @@ subroutine HTGRO2(K,VERSION,IB,TDATAI,TDATAR,RASI,CALIB,&
 
      if (TDATAI(K,1) .eq.351.and. VERSION .le.3) then
         call RAGEA(TDATAR(K,2),RASI,GEARA)
-        !      WRITE(*,*) ' HT = ',TDATAR(K,2),' RASI = ',RASI,' GEARA = ',GEARA
-        !      WRITE(*,*) ' HG = ',HG,' THINADJ = ',THINADJ,' FERTADJ = ',FERTADJ
-        !      WRITE(*,1600)
-        ! 1600 FORMAT(1X,' '\)
-        !       IANS = IYN(2)
         if (GEARA .le.0.0) then
            GROWTH(K,1) = 0.0
         else
@@ -360,25 +333,6 @@ subroutine F_HG(SI,HT,GP,GEAGE,PHTGRO)
   PHTGRO = PHT - HT
   return
 end
-
-  !      SUBROUTINE NC_HG(SI,HT,GEAGE,PHTGRO)
-  !C
-  !C     NIGH AND COURTIN (1998) RED ALDER
-  !C
-  !      IMPLICIT NONE
-  !      REAL*4 SI,HT,GEAGE,PHTGRO,MSI,MHT,X1,X2,AGE,FMHT
-  !      MSI=SI/3.28
-  !      MHT=HT/3.28
-  !      X1=1.693*(MSI-1.3)/(MHT-1.3)
-  !      IF(X1 .LT. 1.0001) X1=1.0001
-  !      X2=(3.600-ALOG(X1-1.0))/1.240
-  !      GEAGE=EXP(X2)+0.5
-  !      IF(GEAGE .GT. 150.0) GEAGE=150.0
-  !      AGE=GEAGE+1.0
-  !      FMHT=1.3+((1.693*(MSI-1.3))/(1.0+EXP(3.600-1.240*ALOG(AGE-0.5))))
-  !      PHTGRO=3.28*(FMHT-MHT)
-  !      RETURN
-  !      END
 
 subroutine WHHLB_HG(SI_C,PDEN,HT,GP,GEA,POTHGRO)
 
@@ -917,7 +871,6 @@ subroutine HG_THIN(CYCLG,VERSION,ISPGRP,BABT,BART,YT,THINADJ)
         PT2 = 1.0
         PT3 = -0.443824038
      else if (ISPGRP .eq.2) then
-        !            PT1=-0.3197415492
         PT1 = -0.47842928 ! ANNUALIZED PARAMETER
         PT2 = 0.7528887377
         PT3 = -0.2268800162

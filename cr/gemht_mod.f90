@@ -142,22 +142,6 @@ contains
        HHE = H + HGE
        3005 continue
 
-       !  COMPUTE EVEN-AGED ASPEN ESTIMATE FOR ASPEN
-
-       !       IF(IS .EQ. 20) THEN
-       !         AGETEM=AP
-       !         IF(AGETEM .LT. 20.) AGETEM=20.
-       !         HHE = 4.5 + 2.07151*(SI-4.5)
-       !    &          * ((1.0 - EXP(-0.007719*AGETEM))**0.93972)
-       !         IF(AP .LT. AGETEM) HHE = ((HHE-4.5)/AGETEM)*AP + 4.5
-       !         RATIO = 1.0 - BAUTBA
-       !         IF(RATIO .LT. 0.75) RATIO=0.75
-       !         PHG = HHE - TEMHT
-       !         IF(PHG .LT. 0.0) PHG = 0.0
-       !         HGE = PHG * RATIO
-       !         HHE = H + HGE
-       !       ENDIF
-
        ! SPRUCE-FIR TYPE
 
     else if (IMODTY .eq.4) then

@@ -64,10 +64,8 @@ contains
        DSHI(I) = DST(I)+.00001
        if (H.gt.0.01)go to 428
        R = (HEST-HH(1))/(HEST-4.5)
-       !      CALL PROF1(R,D,HEST,DD2MI)
        DS(I) = PROF1(R,D,HEST)
        RXL = .9*R
-       !      CALL PROF1(RXL,D,HEST,DD2MI)
        DXL = PROF1(RXL,D,HEST)
        TAPER = (DS(I)-DXL)/(.1*R)
        go to 429
@@ -75,13 +73,11 @@ contains
        428 continue
        HH(I) = H*XLL(I)
        R = (H-HH(I))/(H-4.5)
-       !      CALL PROF1(R,D,H,DD2MI)
        DS(I) = PROF1(R,D,H)
 
        !      ESTIMATE TAPER NEAR R
 
        RXL = .9*R
-       !      CALL PROF1(RXL,D,H,DD2MI)
        DXL = PROF1(RXL,D,H)
        TAPER = (DS(I)-DXL)/(.1*R)
        429 continue
@@ -91,11 +87,9 @@ contains
           R = RXL
           if (H.gt.0.01)go to 246
           HEST = (HH(I)-4.5*R)/(1.-R)
-          !      CALL PROF1(R,D,HEST,DD2MI)
           DS(I) = PROF1(R,D,HEST)
           go to 245
           246 continue
-          !      CALL PROF1(R,D,H,DD2MI)
           DS(I) = PROF1(R,D,H)
           245 continue
        end do
@@ -146,7 +140,6 @@ contains
     FV = .005454154*D**2*(H-4.5)*BK
     do JJ = 1,NNN
        R = (H-SH(JJ))/(H-4.5)
-       !      CALL PROF1(R,D,H,DD2MI)
        DIB(JJ) = PROF1(R,D,H)
        if (DEBUG)write(JOSTND,800)R,D,H,DD2MI,BK
        800 format(' IN OLDGRO 800 FMT R,D,H,DD2MI,BK= ',5F10.4)

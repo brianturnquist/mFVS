@@ -40,9 +40,6 @@ contains
 
     continue
 
-    !      WRITE(JOSTND,*) ' IN DAMPRO: IRECRD=',IRECRD,' ITRN=',ITRN,
-    !     > ' IREC1=',IREC1,' IREC2=',IREC2
-
     !     Set looping indices to process live tree records.
     !     Indices for dead trees will be set and processed next.
 
@@ -50,7 +47,6 @@ contains
     I2 = IREC1
 
     100 continue
-    !      WRITE(JOSTND,*) ' IN DAMPRO: I1=',I1,' I2=',I2
 
     do II = I1, I2
        do I = 1,6
@@ -60,10 +56,6 @@ contains
        do I = 1,5,2
           if (ICODES(I).eq.54) ISPECL(II) = ICODES(I+1)
        end do
-
-       !        WRITE(JOSTND,*) 'IN DAMPRO: ICODES(I) =    ',(ICODES(I),I=1,6),
-       !     &  ' IDTREE, ISP, DBH =',IDTREE(II),ISP(II),DBH(II),
-       !     &  ' IMC = ',IMC(II)
 
        call MISDAM (II,ICODES)
        call RDDAM  (II,ICODES)

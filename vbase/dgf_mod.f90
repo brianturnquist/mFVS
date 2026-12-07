@@ -5902,23 +5902,6 @@ contains
                  &+DGBA(ISPC)*BA + DUMMY
             if (ISPC.eq.8)DDS = DDS+0.49649*HOAVH
 
-            !      IF(DEBUG)THEN
-            !      WRITE(JOSTND,*)' DGLDS*ALD= ',DGLDS*ALD
-            !      WRITE(JOSTND,*)' DGBALS*BAL= ', DGBALS*BAL
-            !      WRITE(JOSTND,*)' CR*DGCRS+= ',CR*DGCRS
-            !      WRITE(JOSTND,*)' CR*CR*DGCRS2= ',CR*CR*DGCRS2
-            !      WRITE(JOSTND,*)' DGDSQS*D*D= ',DGDSQS*D*D
-            !      WRITE(JOSTND,*)' DGDBLS*BAL/(ALOG(D)= ',DGDBLS*BAL/(ALOG(D+1.0))
-            !      WRITE(JOSTND,*)' DGPCCF(ISPC)*PCCF(I= ',DGPCCF(ISPC)*PCCF(IPCCF)
-            !      WRITE(JOSTND,*)' IPCCF,PCCF(IPCCF) ',IPCCF,PCCF(IPCCF)
-            !      WRITE(JOSTND,*)' DGLCCF * ALCCF= ',DGLCCF * ALCCF
-            !      WRITE(JOSTND,*)' DGPCF2 * (PCCF**2)= ',DGPCF2 * (PCCF(IPCCF)**2)
-            !      WRITE(JOSTND,*)' DGHAH(ISPC)*RELHT= ',DGHAH(ISPC)*RELHT
-            !      WRITE(JOSTND,*)' DGLBA(ISPC)*ALOG(BA)= ',DGLBA(ISPC)*ALOG(BA)
-            !      WRITE(JOSTND,*)' DGBA(ISPC)*BA + DUMMY= ',DGBA(ISPC)*BA + DUMMY
-            !      WRITE(JOSTND,*)' DDS= ', DDS
-            !      ENDIF
-
             if (DEBUG)write(JOSTND,*)' DGCON,COR,DGCCF,RELDEN,DGMACC,RMAI,',&
                  &'CONSPP,DGLDS,ALD,DGBALS,BAL,CR,DGCRS,DGCRS2,DGDSQS,D,DGDBLS,',&
                  &'DGPCCF,PCCF,DDS,DGLCCF,ALCCF,DGPCF2'
@@ -6144,20 +6127,6 @@ contains
               &+ DGSIC(ISPC)*XSITE&
               &+ DGSITE(ISPC)*ALOG(SITEAR(ISPC))&
               &+ SASP
-
-         !      IF(DEBUG)THEN
-         !      WRITE(JOSTND,*)' DGFOR(ISPFOR,ISPC)= ',       DGFOR(ISPFOR,ISPC)
-         !      WRITE(JOSTND,*)' DGEL(ISPC) * TEMEL= ',        DGEL(ISPC) * TEMEL
-         !      WRITE(JOSTND,*)' DGEL2(ISPC)*TEMEL*TEMEL= ',DGEL2(ISPC)*TEMEL*TEMEL
-         !      WRITE(JOSTND,*)' DGMAI(ISPC)*RMAI= ',         DGMAI(ISPC)*RMAI
-         !      WRITE(JOSTND,*)' DGSIC(ISPC)*XSITE= ',        DGSIC(ISPC)*XSITE
-         !      WRITE(JOSTND,*)' DGSITE*ALOG(SI)=',DGSITE(ISPC)*ALOG(SITEAR(ISPC))
-         !      WRITE(JOSTND,*)' SASP         = ',                SASP
-         !      WRITE(JOSTND,*)'DGSASP(ISPC) * SIN= ', DGSASP(ISPC) * SIN(ASPTEM)
-         !      WRITE(JOSTND,*)'DGCASP(ISPC) * COS= ', DGCASP(ISPC) * COS(ASPTEM)
-         !      WRITE(JOSTND,*)'DGSLOP(ISPC)) * XSLOPE= ',DGSLOP(ISPC) * XSLOPE
-         !      WRITE(JOSTND,*)'DGSLSQ*XSLOPE2= ',DGSLSQ(ISPC) * XSLOPE * XSLOPE
-         !      ENDIF
 
          if (ISPC.eq.8)&
               &DGCON(ISPC) = DGCON(ISPC)+.86756*ALOG(SITEAR(ISPC))
@@ -9661,23 +9630,6 @@ contains
             !     FINAL ASSIGNMENT OF DDS AND WK2() IS NOW DONE AT THE END, TO ALLOW
             !     FOR MODIFICATION OF DIAMETER GROWTH PREDCITION (DIAGR) FOR THE HYBRID
             !     HARDWOOD GROWTH MODEL.
-
-            !          IF(DEBUG)
-            !     &      WRITE(JOSTND,*)' I,DIAM,DIAGR,BARK= ',
-            !     &      I,DIAM(I),DIAGR,BARK
-
-            !          IF(LDCOR2 .AND. COR2(ISPC) .GT. 0.0)DIAGR= DIAGR*COR2(ISPC)
-            !          IF(DIAGR.LE. .0001) DIAGR=.0001
-            !          TEMD(I) = DIAGR
-
-            !          IF(DEBUG)WRITE(JOSTND,*)' I,ISPC,COR2,DIAGR,LDCOR2= ',
-            !     &      I,ISPC,COR2(ISPC),DIAGR,LDCOR2
-
-            !          DDS=DIAGR*(2.0*DIAM(I)*BARK+DIAGR)
-            !          IF(DEBUG)WRITE(JOSTND,*)' I,DIAGR,DIAM(I),BARK,DDS= ',
-            !     &      I,DIAGR,DIAM(I),BARK,DDS
-
-            !          IF (DDS .GT. 0.0) WK2(I)=ALOG(DDS)+COR(ISPC)
 
             10 continue
          end do

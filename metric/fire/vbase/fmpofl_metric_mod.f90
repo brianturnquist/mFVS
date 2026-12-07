@@ -551,25 +551,6 @@ contains
             &1X,A1,2X,A1,2(1X,F3.1),2(1X,I4),2(1X,I1),1X,I3,2X,F5.3,&
             &2(2X,I3),2X,I4,1X,I4,2X,F4.2,1X,F4.2,2X,8(1X,I3))
 
-       !C       TEMPORARY CFIM WRITE STATEMENTS
-       !        WRITE (JPOTFL,69) IDPFLM, IYR,
-       !     &      INT((PFLAM(1)*FTtoM)+.5), INT((PFLAM(3)*FTtoM)+.5),
-       !     &      CFTYPE(1)(1:1),CFTYPE(3)(1:1),
-       !     &      PROS(1), PROS(3), POTFSR(3)*FTtoM, POTFSR(4)*FTtoM,
-       !     &      INT(PBYRAM(1)), INT(PBYRAM(3)),
-       !     &      PFCLS(1), PFCLS(3),
-       !     &      INT(ACTCBH*FTtoM), CBD,
-       !     &      INT(POKILL(1)*100.),INT(POKILL(3)*100.),
-       !     &      INT(POVOLK(1)*FT3pACRtoM3pHA),INT(POVOLK(2)*FT3pACRtoM3pHA),
-       !     &      PSMOKE(1)*P2T*CONV,PSMOKE(2)*P2T*CONV,
-       !     &      (FMOD(I),INT((FWT(I)*100.)+0.5),I=1,2),INT(CRB(1)*100.),
-       !     &      INT(CRB(3)*100.),POTCONS(1,1), POTCONS(1,2), POTCONS(1,3)
-       !C     &      POTCONS(3,1), POTCONS(3,2), POTCONS(3,3)
-       !   69   FORMAT (1X,I5,1X,I4,2(1X,I2),1X,A1,2X,A1,2(1X,F3.1),
-       !     &       2(1X,F3.0),2(1X,I4),2(2X,I1),1X,I3,2X,F5.3,
-       !     &       2(2X,I3),2X,I4,1X,I4,2X,F4.2,1X,F4.2,2X,4(1X,I3),2(1X,I3),
-       !     &       3(1X,F5.3))
-
     else ! write like usual
        write (JPOTFL,49) IDPFLM, IYR, PFLAM(2)*FTtoM, PFLAM(4)*FTtoM,&
             &INT((PFLAM(1)*FTtoM)+.5), INT((PFLAM(3)*FTtoM)+.5),&

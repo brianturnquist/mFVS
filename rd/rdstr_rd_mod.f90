@@ -92,18 +92,6 @@ contains
     IDI = MAXRR
     if (MAXRR .lt.3) IDI = IDITYP(IRTSPC(JJ))
 
-    !     This block of code is replaced below. Why array that is suppose
-    !     to hold root radius for all each tree records is only calculated
-    !     when spore infection is active does not make sense.
-    !     lrd 01-jul-02
-    !      IF (ROOTL(IT) .GT. 0.0 .OR. SPINF(IDI) .LE. 0.0) GOTO 300
-
-    !          CALL RDROOT(JJ,DBH(IT),ANS,PROOT(IRTSPC(JJ)),
-    !     &                RSLOP(IRTSPC(JJ)),HT(IT))
-    !          ROOTL(IT) = ANS
-
-    !  300 CONTINUE
-
     if (ROOTL(IT) .eq.0.0) then
        call RDROOT(JJ,DBH(IT),ANS,PROOT(IRTSPC(JJ)),&
             &RSLOP(IRTSPC(JJ)),HT(IT))
@@ -117,8 +105,6 @@ contains
          &ROOTL(IT) * XXX) / (XXX + WK22(IT) + 0.0001)
 
     !     CALL THE SPORE MODEL.
-
-    !      IF (SPINF(IDI) .GT. 0.0) THEN
 
     !     Only call spore model if both IDI > 0, and SPINF(IDI) > 0
     !     (RNH June98)

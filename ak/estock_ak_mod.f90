@@ -93,17 +93,6 @@ contains
     !      SET COEFFICIENTS FOR COMPUTING PN
     !      LP,YC,RC FOREST TYPES: USE WESTERN HEMLOCK FOREST TYPE
     !      COEFFICIENTS.
-
-    !      B1 = PNFT(IFT)
-    !      B2 = PNBA
-    !      B3 = PNQMD
-    !      B4 = PNSLO
-    !      B5 = PNELEV
-    !      B6 = PNELEVSQ
-    !      B7 = PNXCOS
-    !      B8 = PNBAQMD
-
-    !     SET COEFFICIENTS FOR COMPUTING PN
     B1 = PNFT(IFT)
     B2 = PNSBA
     B3 = PNQMD

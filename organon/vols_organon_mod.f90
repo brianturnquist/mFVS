@@ -461,7 +461,6 @@ contains
        !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION
 
        if (MCFV(I) .gt.0.0) call ECVOL(IT,CFLDIA,CFLVOL,.true.)
-       !      CALL ECVOL(ISPC,IT,LOGDIA,LOGVOL,.TRUE.)
 
        !           BOARD VOLUME SECTION                  *
 
@@ -543,7 +542,6 @@ contains
        !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION
 
        if (BFV(I) .gt.0.0) call ECVOL(IT,BFLDIA,BFLVOL,.false.)
-       !      CALL ECVOL(ISPC,IT,LOGDIA,LOGVOL,.FALSE.)
 
        !  RESET NEGATIVE VOLUMES TO ZERO AND COMPILE TOTAL.
 

@@ -74,27 +74,7 @@ contains
     ! Initialize the volume estimate
     BV = 0.0
 
-    !   VOLUMES FOR SPECIES 5 AND 7 ARE CALCULATED FROM FORMULA.
-
-    !     IF (ISP .EQ. 5) THEN
-
-    !       GIANT SEQUOIA FROM WENSEL AND SCHOENHEIDE
-
-    !       BVL=-5.66831 + 2.21035*ALOG(DBH) + 0.91921*ALOG(HT)
-    !       BV=EXP(BVL)
-    !       RETURN
-    !     ENDIF
-    !     IF (ISP .EQ. 7) THEN
-
-    !       BLACK OAK EQ FROM PNW 414
-    !       EQN IS IN CUBIC FEET, APPLY BF/CF RATIO   R.JOHNSON
-
-    !       BV = .00124 * DBH**2.68 * HT**0.424
-    !       BV = BV * 5.0
-    !       RETURN
-    !     ENDIF
-
-    !  VOLUME FOR OTHER SPECIES IS COMPUTED FROM LOG RULE.  JSP MAPS
+    !  VOLUME IS COMPUTED FROM LOG RULE.  JSP MAPS
     !  SPECIES ONTO A TAPER MODEL.
 
     JSP = IMAP(ISP)

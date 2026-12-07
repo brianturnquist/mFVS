@@ -572,14 +572,9 @@ contains
     NORMHT(I) = -1
     if (THT.le.0.0) go to 90
     ITRUNC(I) = INT(THT*100.0+0.5)
-    !      write(*,*) 'at 82: I=',i,' NORMHT=',normht(i),' HT=',ht(i),
-    !     & ' THT=',tht,
-    !     & ' ITRUNC=',(itrunc(i)/100.0),' ITH=',ith,' IDAMCD=',idamcd
     if (HT(I) .le. THT) then
        HT(I) = 0.0
     end if
-    !      write(*,*) ' NORMHT=',normht(i),' HT=',ht(i),' THT=',tht,
-    !     & ' ITRUNC=',itrunc(i)
     90 continue
 
     !  IF THE TREE HEIGHT IS ZERO (MISSING), THEN INSURE THAT THE HEIGHT

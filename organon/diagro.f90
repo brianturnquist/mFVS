@@ -226,8 +226,6 @@ subroutine DG_SWO(ISPGRP,DBH,CR,SITE,SBAL1,SBA1,DG)
      ADJ = 0.7928
   else if (ISPGRP .eq.10) then
      ADJ = 0.7259
-     !      ELSEIF(ISPGRP .EQ. 14) THEN
-     !         ADJ=0.7608
   else if (ISPGRP .eq.14) then
      ADJ = 1.0
   else if (ISPGRP .eq.15) then

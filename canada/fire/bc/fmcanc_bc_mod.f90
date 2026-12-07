@@ -116,7 +116,6 @@ contains
        RFINAL = CROSA * MtoFT
        FIRTYPE = 1
        CRBURN = 1.0
-       !        INTSTY =  18600*CROSA* TOTLOAD
        !       calculate intensity from surface fuel and crown consumption instead of load
        INTSTY = 300*CROSA*  (CFIM_INPUT(25) + TCLOAD*TA2KGM2*CRBURN)
     else
@@ -125,7 +124,6 @@ contains
        FIRTYPE = 2
        CFB = 1 - EXP(-.23*(CROSA - (ROS*FTtoM)))
        CRBURN = CFB
-       !        INTSTY =  18600*ROSP* TOTLOAD
        INTSTY = 300*ROSP* (CFIM_INPUT(25) + TCLOAD*TA2KGM2*CRBURN)
     end if
     !     Change from KJ/min/m to Kw/m

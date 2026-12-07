@@ -185,14 +185,6 @@ contains
     if (MODE.eq.2) then
        CRWDTH = 0.
 
-       !        SELECT CASE (ISPC)
-       !        CASE(1:5,7:11,13:15,17:18)
-       !          CALL R6CRWD (ISPC,D,H,CRWDTH)
-       !        CASE(6,12,16)
-       !          CRWDTH = SQRT(CCFT/0.001803)
-       !        END SELECT
-       !        IF(CRWDTH .GT. 99.9) CRWDTH=99.9
-
     end if
 
     return

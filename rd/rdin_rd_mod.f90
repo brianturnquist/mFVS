@@ -602,14 +602,6 @@ contains
     IDI = MINRR
     if (LNOTBK(7)) IDI = INT(ARRAY(7))
 
-    !     Modification April 17, 1998 (RNH APR98) to correct setting of
-    !     root disease type and number of centers (ie. RRMAX and RRMIN
-    !     when RRINIT keyword is used without the RRTYPE keyword.
-
-    !      MAXRR= IDI
-
-    !     end modification (RNH APR98)
-
     RRMAN = .true.
     if (ARRAY(1) .lt.1.0) goto 520
 

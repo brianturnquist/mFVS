@@ -112,12 +112,8 @@ subroutine WQ_FILL(JCALC,EVEN,BHAGE,STAGE,IB2,NTREES,NWQT,TDATAI,&
      case(4)
         SITE = SI_1+4.5
         call WHHLB_SI_UC_WOOD(SITE,PDEN,SITE2)
-        !             IF(EVEN .AND. WQINIT.LT.0) THEN
         if (WQINIT.lt.0) then
            WQAGE = STAGE
-           !             ELSE
-           !                CALL WHHLB_GEA(TDATAR(II,2),SITE2,XAGE)
-           !                WQAGE=NINT(XAGE)
         end if
      end select
      if (VERSION .eq.4) then
@@ -130,7 +126,6 @@ subroutine WQ_FILL(JCALC,EVEN,BHAGE,STAGE,IB2,NTREES,NWQT,TDATAI,&
      !                            A MULTIPLE OF 5
 
      if (VERSION .eq.4) then
-        !            JLAG = MOD(WQAGE,1)
         JLAG = 0
         BRCNT(III,1) = INT(WQAGE)
      else
@@ -139,7 +134,6 @@ subroutine WQ_FILL(JCALC,EVEN,BHAGE,STAGE,IB2,NTREES,NWQT,TDATAI,&
      end if
      TOHT = TDATAR(II,2)
      BDBH = TDATAR(II,1)
-     !         HTCB=(1.0-TDATAR(II,3))*TOHT
      if (SCR(II,1) .gt.0.0) then
         HTCB = (1.0-SCR(II,1))*TOHT
      else
@@ -374,8 +368,6 @@ subroutine WQ_CALC(JCALC,EVEN,BHAGE,STAGE,IB2,NTREES,VERSION,&
 
      TOHT = TDATAR(II,2) - GROWTH(II,1)
      BDBH = TDATAR(II,1) - GROWTH(II,2)
-     !        HTCB=TOHT*(1-TDATAR(II,7))
-     !        FHCB=TDATAR(II,2)*(1.-TDATAR(II,3))
      if (SCR(II,3) .gt.0.0) then
         HTCB = (1.0-SCR(II,3))*TOHT
      else
@@ -391,7 +383,6 @@ subroutine WQ_CALC(JCALC,EVEN,BHAGE,STAGE,IB2,NTREES,VERSION,&
 
      if (EVEN) then
         if (VERSION .eq.4) then
-           !             JLAG=MOD(STAGE,1)
            JLAG = 0
            GP = 1
         else
@@ -649,7 +640,6 @@ subroutine WQ_END(FINAL,JCALC,NEXT,IB2,NTREES,VERSION,&
 
      TOHT = TDATAR(LL,2)
      BDBH = TDATAR(LL,1)
-     !        HTCB=(1-TDATAR(LL,3))*TOHT
      if (SCR(LL,1) .gt.0.0) then
         HTCB = (1.0-SCR(LL,1))*TOHT
      else

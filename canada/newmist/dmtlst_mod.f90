@@ -109,12 +109,8 @@ contains
        do i = Ptr(Sp, tDMR, FST), Ptr(Sp, tDMR, LST)
           j = Index(i)
           if (P(j) .gt.0.) then
-             !            x = DMGAME / (P(j) * StndArea) /* see 'Purpose' for the
-             !            CALL DMRANN(RND)                  explanation about this
-             !            IF (RND .LE. x) THEN              this */
              k = k + 1
              TLst(k) = j
-             !            END IF
           end if
           100 continue
        end do

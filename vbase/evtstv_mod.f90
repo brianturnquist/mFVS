@@ -413,12 +413,6 @@ contains
        !  CYCLES REMOVALS IN THE MAI CALCULATION.
 
        select case (VARACD)
-          !           CASE ('CS','LS','NE','SN','ON')
-          !             CURVOL=IOSUM(4,ICYC)
-          !             IF(AGE .GT. AGELST)TOTREM=IOSUM(8,ICYC-1)+TOTREM
-          !             BCYMAI(ICYC)=(TOTREM + CURVOL )/AGE
-          !             IF(LDEB)WRITE(JOSTND,*)' CURVOL,TOTREM,AGE,BCYMAI= ',
-          !      &      CURVOL,TOTREM,AGE,BCYMAI(ICYC)
        case default
           CURVOL = IOSUM(5,ICYC)
           if (AGE .gt. AGELST)TOTREM = IOSUM(9,ICYC-1)+TOTREM

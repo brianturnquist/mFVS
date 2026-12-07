@@ -224,12 +224,6 @@ contains
        end do
     end if
 
-    !      IF (IFOR .GE. 6) THEN
-    !        CWHRFMD => LOC(FMD_R6)
-    !      ELSE
-    !        CWHRFMD => LOC(FMD_R5)
-    !      ENDIF
-
     !     COMPUTE TOTAL STAND BASAL AREA AND PERCENTAGE IN EACH SPECIES
 
     STNDBA = 0.0

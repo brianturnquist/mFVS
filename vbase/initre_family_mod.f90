@@ -746,11 +746,6 @@ contains
     !  CALL TRNASP TO TRANSFORM ASPECT TO RADIANS.
 
     call TRNASP
-    !C----------
-    !C  CALL SDICAL TO CALCULATE MAX SDI FOR STAND AND PLOTS
-    !C     RECENT MORTALITY IS INCLUDED FOR THIS ONE.
-    !C----------
-    !      CALL SDICAL(1,SDIMAX)
 
     !     CALL ESTAB PLOT-SPECIFIC PROCESSING.
 
@@ -1021,8 +1016,6 @@ contains
     select case(SCHEMA)
     case(SCHEMA_US)
 
-       !      IF(LNOTBK(2).AND.ARRAY(2).GT.0.) IFINT = IFIX(ARRAY(2))
-       !      FINT = FLOAT(IFINT)
        if (LNOTBK(2).and.ARRAY(2).gt.0.) FINT = ARRAY(2)
     case(SCHEMA_BC,SCHEMA_ON)
        if (LNOTBK(2).and.ARRAY(2).gt.0.) IFINT = IFIX(ARRAY(2))
@@ -1032,27 +1025,16 @@ contains
     if (LNOTBK(3)) IHTG = IFIX(ARRAY(3))
     select case(SCHEMA)
     case(SCHEMA_US)
-       !      IF(LNOTBK(4).AND.ARRAY(4).GT.0.) IFINTH = IFIX(ARRAY(4))
-       !      FINTH = FLOAT(IFINTH)
        if (LNOTBK(4).and.ARRAY(4).gt.0.) FINTH = ARRAY(4)
     case(SCHEMA_BC,SCHEMA_ON)
        if (LNOTBK(4).and.ARRAY(4).gt.0.) IFINTH = IFIX(ARRAY(4))
        FINTH = FLOAT(IFINTH)
     end select
 
-    !      IF(LNOTBK(5).AND.ARRAY(5).GT.0.) FINTM=ARRAY(5)
-    !      I=IFIX(FINTM)
-
     if (LNOTBK(5).and.ARRAY(5).gt.0.) FINTM = ARRAY(5)
     select case(SCHEMA)
     case(SCHEMA_US)
 
-       !      IF(LKECHO)WRITE(JOSTND,2310) KEYWRD,IDG,IFINT,IHTG,IFINTH,I
-       ! 2310 FORMAT (/A8,'   DIAMETER GROWTH DATA TYPE CODE= ',I1,
-       !     >        ', ',I3,' YEAR MEASUREMENT PERIOD;' /
-       !     >        T12,'HEIGHT GROWTH DATA TYPE CODE  = ',I1,
-       !     >        ', ',I3,' YEAR MEASUREMENT PERIOD;'/
-       !     >        T12,'MORTALITY MEASUREMENT PERIOD  =',I2)
        if (LKECHO)write(JOSTND,2310) KEYWRD,IDG,FINT,IHTG,FINTH,FINTM
     case(SCHEMA_BC,SCHEMA_ON)
        I = IFIX(FINTM)
@@ -3796,77 +3778,6 @@ contains
        if (LKECHO)write(JOSTND,9925) ITC,TC,(WK6(I),I = 1,14)
     end select
 
-    !     READ COEFFICIENTS FROM 2 SUPPLEMENTAL RECORDS.
-
-    !       READ(IREAD,9901,END=80) (WK6(I),I=1,14)
-    !  9901 FORMAT(7F10.0/7F10.0)
-    !       IRECNT=IRECNT+2
-    !       LCVOLS=.TRUE.
-    ! C
-    ! C   SPECIES CODE PROCESSING.
-    ! C
-    !       CALL SPDECD (1,ISPC,NSP(1,1),JOSTND,IRECNT,KEYWRD,
-    !      &             ARRAY,KARD)
-    !       IF(ISPC.EQ.-999) GO TO 10
-    !       ITC=IFIX(ARRAY(2))
-    !       TC=ARRAY(3)
-    ! C----------
-    ! C     IF (ISPC<0) CHANGE ALL SPECIES IN THE GROUP
-    ! C----------
-    !       IF(ISPC .LT. 0) THEN
-    !         IGRP = -ISPC
-    !         IULIM = ISPGRP(IGRP,1)+1
-    !         DO 9905 IG=2,IULIM
-    !         IGSP = ISPGRP(IGRP,IG)
-    !         ICTRAN(IGSP)=ITC
-    !         CTRAN(IGSP)=TC
-    !         DO 9904 K=1,7
-    !         J=K+7
-    !         CFVEQS(K,IGSP)=WK6(K)
-    !         CFVEQL(K,IGSP)=WK6(J)
-    !  9904   CONTINUE
-    !  9905   CONTINUE
-    !         ILEN=ISPGRP(-ISPC,92)
-    !         IF(LKECHO)WRITE(JOSTND,9968) KEYWRD,KARD(1)(1:ILEN),ISPC
-    ! C----------
-    ! C     IF (ISPC=0) ALL SPECIES WILL BE CHANGED IN FOLLOWING CODE:
-    ! C----------
-    !       ELSEIF(ISPC .EQ. 0) THEN
-    !         DO 9907 I=1,MAXSP
-    !         ICTRAN(I)=ITC
-    !         CTRAN(I)=TC
-    !         DO 9906 K=1,7
-    !         J=K+7
-    !         CFVEQS(K,I)=WK6(K)
-    !         CFVEQL(K,I)=WK6(J)
-    !  9906   CONTINUE
-    !  9907   CONTINUE
-    !         IF(LKECHO)WRITE(JOSTND,9908) KEYWRD
-    !  9908   FORMAT(/A8,T12,'DEFAULT COEFFICIENTS FOR CUBIC FOOT VOLUME'/
-    !      &              T12,'EQUATIONS REPLACED FOR ALL SPECIES.')
-    ! C----------
-    ! C     SPECIES CODE IS SPECIFIED (ISPC>0).
-    ! C----------
-    !       ELSE
-    !         ICTRAN(ISPC)=ITC
-    !         CTRAN(ISPC)=TC
-    !         DO 9915 K=1,7
-    !         J=K+7
-    !         CFVEQS(K,ISPC)=WK6(K)
-    !         CFVEQL(K,ISPC)=WK6(J)
-    !  9915   CONTINUE
-    !         ILEN=3
-    !         IF(LKECHO)WRITE(JOSTND,9918) KEYWRD,KARD(1)(1:ILEN),ISPC
-    !  9918   FORMAT(/A8,T12,'DEFAULT COEFFICIENTS FOR CUBIC FOOT VOLUME'/
-    !      &    T12,'EQUATIONS REPLACED FOR SPECIES= ',A,' (CODE= ',I3,').' )
-    !       ENDIF
-    ! C
-    !       IF(LKECHO)WRITE(JOSTND,9925) ITC,TC,(WK6(I),I=1,14)
-    !  9925 FORMAT(T12,'TRANSITION SIZE CODE = ',I4,';   TRANSITION SIZE = ',
-    !      &  F10.2/T12,'COEFFICIENTS FOR TREE THAT IS SMALLER THAN',
-    !      &  ' TRANSITION SIZE:'/T12,7F12.5/
-    !      &        T12,'COEFFICIENTS FOR TREE THAT IS LARGER THAN',
-    !      &  ' TRANSITION SIZE:'/T12,7F12.5)
     go to 10
 
     !  ==========  OPTION NUMBER 98: BFVOLEQU   =========================BFVOLEQU
@@ -3961,78 +3872,6 @@ contains
 
        if (LKECHO)write(JOSTND,9972) ITB,TB,(WK6(I),I = 1,14)
     end select
-    ! C
-    ! C     READ COEFFICIENTS FROM 2 SUPPLEMENTAL RECORDS.
-    ! C
-    !       READ(IREAD,9901,END=80) (WK6(I),I=1,14)
-    !       IRECNT=IRECNT+2
-    !       LBVOLS=.TRUE.
-    ! C
-    ! C   SPECIES CODE PROCESSING.
-    ! C
-    !       CALL SPDECD (1,ISPC,NSP(1,1),JOSTND,IRECNT,KEYWRD,
-    !      &             ARRAY,KARD)
-    !       IF(ISPC.EQ.-999) GO TO 10
-    !       ITB=IFIX(ARRAY(2))
-    !       TB=ARRAY(3)
-    ! C----------
-    ! C     IF (ISPC<0) CHANGE ALL SPECIES IN THE GROUP
-    ! C----------
-    !       IF(ISPC .LT. 0) THEN
-    !         IGRP = -ISPC
-    !         IULIM = ISPGRP(IGRP,1)+1
-    !         DO 9955 IG=2,IULIM
-    !         IGSP = ISPGRP(IGRP,IG)
-    !         IBTRAN(IGSP)=ITB
-    !         BTRAN(IGSP)=TB
-    !         DO 9954 K=1,7
-    !         J=K+7
-    !         BFVEQS(K,IGSP)=WK6(K)
-    !         BFVEQL(K,IGSP)=WK6(J)
-    !  9954   CONTINUE
-    !  9955   CONTINUE
-    !         ILEN=ISPGRP(-ISPC,92)
-    !         IF(LKECHO)WRITE(JOSTND,9968) KEYWRD,KARD(1)(1:ILEN),ISPC
-    ! C----------
-    ! C     IF (ISPC=0) ALL SPECIES WILL BE CHANGED IN FOLLOWING CODE:
-    ! C----------
-    !       ELSEIF(ISPC .EQ. 0) THEN
-    !         DO 9957 I=1,MAXSP
-    !         IBTRAN(I)=ITB
-    !         BTRAN(I)=TB
-    !         DO 9956 K=1,7
-    !         J=K+7
-    !         BFVEQS(K,I)=WK6(K)
-    !         BFVEQL(K,I)=WK6(J)
-    !  9956   CONTINUE
-    !  9957   CONTINUE
-    !         IF(LKECHO)WRITE(JOSTND,9958) KEYWRD
-    !  9958   FORMAT(/A8,T12,'DEFAULT COEFFICIENTS FOR BOARD FOOT VOLUME'/
-    !      &              T12,'EQUATIONS REPLACED FOR ALL SPECIES.')
-    ! C----------
-    ! C     SPECIES CODE IS SPECIFIED (ISPC>0).
-    ! C----------
-    !       ELSE
-    !         IBTRAN(ISPC)=ITB
-    !         BTRAN(ISPC)=TB
-    !         DO 9965 K=1,7
-    !         J=K+7
-    !         BFVEQS(K,ISPC)=WK6(K)
-    !         BFVEQL(K,ISPC)=WK6(J)
-    !  9965   CONTINUE
-    !         ILEN=3
-    !         IF(LKECHO)WRITE(JOSTND,9968) KEYWRD,KARD(1)(1:ILEN),ISPC
-    !  9968   FORMAT(/A8,T12,'DEFAULT COEFFICIENTS FOR BOARD FOOT VOLUME'/
-    !      &    T12,'EQUATIONS REPLACED FOR SPECIES= ',A,' (CODE= ',I3,').' )
-    !       ENDIF
-    ! C
-    !       IF(LKECHO)WRITE(JOSTND,9972) ITB,TB,(WK6(I),I=1,14)
-    !  9972 FORMAT(T12,'TRANSITION SIZE CODE = ',I4,';   TRANSITION SIZE = ',
-    !      &  F10.2/T12,'COEFFICIENTS FOR TREE THAT IS SMALLER THAN',
-
-    !      &  ' TRANSITION SIZE:'/T12,7F12.5/
-    !      &        T12,'COEFFICIENTS FOR TREE THAT IS LARGER THAN',
-    !      &  ' TRANSITION SIZE:'/T12,7F12.5)
     go to 10
 
     !  ==========  OPTION NUMBER 99: ANIN      ==========================ANIN
@@ -6428,7 +6267,6 @@ contains
        end if
        if (RECORD(I:I).eq.'&') goto 14230 ! read another record
        if (J.eq.0) J = I
-       !        CALL UPCASE(RECORD(I:I))
        if (RECORD(I:I).eq.' '.or.I.eq.ILEN) then ! end of token (a blank or end of record)
           INUM = INUM+1 ! so, we have a token.
 

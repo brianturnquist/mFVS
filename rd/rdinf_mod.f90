@@ -107,10 +107,6 @@ contains
           NUINSD = AREANU(IRRSP) * FPROB(I)
           ADDINF = NUINSD * PNSP
 
-          !           IF (ICYC .GT. 1) THEN
-          !              PROPI(I,ISTEP) = .001
-          !           ENDIF
-
           !....       Get a random proportion of roots infected based around a
           !....       mean proportion of roots infected for a new infection
           !....       mean = 0.001 (Annosus), 0.05 (Armillaria, Phellinus)

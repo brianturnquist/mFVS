@@ -136,17 +136,11 @@ contains
     !        AND REGENT MAY CHANGE IT IN THE NI VARIANT.
     !         NOTE: cycle-boundary version no longer needs to check year
 
-    !         IF (IYR.EQ.IFMYR1) THEN
     do I = 1,ITRN
        FMPROB(I) = PROB(I)
        FMICR(I) = ICR(I)
        FIRKIL(I) = 0.0
     end do
-    !         ELSE
-    !            TONRMS=0.0
-    !            TONRMH=0.0
-    !            TONRMC=0.0
-    !         ENDIF
 
     !        Initialize some Key variables. (R&C 07/09/96)
 

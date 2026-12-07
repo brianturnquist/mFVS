@@ -104,8 +104,6 @@ contains
     !     is not active (no case record to update) and just return.
     !     The call is from INITRE in the PROCESS keyword section.
 
-    !      write(*,*) 'in DBSCASE TOP - IFORESURE, CASEID',IFORSURE,CASEID
-
     if (IFORSURE.eq.2.and. CASEID.ne.' ') then
        if (LENSLS.eq.-1) then
           SLSET = ""
@@ -114,8 +112,6 @@ contains
             &", Groups = '", TRIM(ADJUSTL(SLSET)),"'",&
             &", StandID = '", TRIM(ADJUSTL(NPLT)),"'",&
             &" WHERE CaseID = '",CASEID,"';"
-
-       !        write(*,*) 'in DBSCASE - ',SQLStmtStr
 
        IRCODE = fsql3_exec(IoutDBref,trim(SQLStmtStr)//CHAR(0))
 
@@ -277,8 +273,6 @@ contains
          &TRIM(ADJUSTL(REV)),"','",&
          &TRIM(ADJUSTL(SLSET)),"','",&
          &TRIM(ADJUSTL(TIMESTAMP)),"');"
-
-    !      write(*,*) 'in DBSCASE - ',SQLStmtStr
 
     IRCODE = fsql3_exec(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (IRCODE.ne.0) then

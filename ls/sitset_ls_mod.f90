@@ -422,8 +422,6 @@ contains
           end if
           call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
           VEQNNC(ISPC) = VOLEQ
-          !      WRITE(16,*)'PROD,IFIASP,ISPC,VEQNNC(ISPC)= ',PROD,IFIASP,ISPC,
-          !     &VEQNNC(ISPC)
        else if (METHC(ISPC).eq.8) then
           METHC8 = METHC8+1
        else if (METHC(ISPC).eq.10.and. VEQNNC(ISPC).eq.'           ') then

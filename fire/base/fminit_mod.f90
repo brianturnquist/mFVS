@@ -983,25 +983,6 @@ contains
     FLIVE(1) = 0.0
     FLIVE(2) = 0.0
 
-    !     *** CL-FFE *** stub
-    !     Initialize CWD decay rate sensitivy. No keyword control yet.
-    !     Array dimensions are MXFLCL+1 from FMPARM.F77
-    !     Array storage in FMCOM.F77
-    !     Decay rates are modified by calls to CLCWD in FMCWD and FMCRBOUT
-    !     Set Q10 and reference decay temperature for each of size category.
-    !     Ref: Kurz et al. 2009. Ecol. Mod. 220:480-504
-
-    !DO I = 1, 9
-    !  Q10CWD(I) = 2.0  ! snag stems, branches
-    !ENDDO
-    !Q10CWD(10)  = 2.65 ! litter - Kurz Table 4: AG very fast
-    !Q10CWD(11)  = 1.0  ! duff
-    !Q10CWD(12)  = 2.0  ! roots
-
-    !DO I = 1,(MXFLCL+1)
-    !  REFMATCWD(I) = 10.0
-    !ENDDO
-
     !  INITIALIZE FLAG INDICATING REMOVAL OF STAND BIOMASS
     !  EVENT MONITOR FUNCTION TREEBIO IN **FMEVMON**
 

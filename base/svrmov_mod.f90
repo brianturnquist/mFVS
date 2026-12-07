@@ -377,10 +377,6 @@ contains
 
           II = NTRPLT(K+IDEL)
 
-          !            II = I+IDEL
-          !            IF (DEBUG) WRITE (JOSTND,*) 'I=',I,' IDEL=',IDEL,
-          !     >                 ' II=',II
-
           !           RMV IS THE NUMBER OF TREES TO SUBTRACT FROM PROB...
           !           NEEDED HERE TO INSURE THAT THE CANIDATE TREE HAS A
           !           SURPLUS OF OBJECTS...

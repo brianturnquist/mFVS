@@ -119,9 +119,6 @@ contains
       !     PUT THE INTEGER SCALARS
       !     CALL IFWRIT (WK3, IPNT, ILIMIT, INTS, MXI, 2) ! NONE
 
-      !     PUT THE INTEGER ARRAYS
-      !      CALL IFWRIT (WK3, IPNT, ILIMIT, JDST, 3, 2)
-
       !     PUT THE LOGICAL SCALARS
       LOGICS(1) = LV2ATV
       LOGICS(2) = LV2HTCP

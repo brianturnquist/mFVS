@@ -216,13 +216,6 @@ contains
                   & B5 * ADJSLO + B6 * TLAT
              PADV(J) = (EXP(PN)/(1 + EXP(PN))) * OCURFT(J,IFT) * XESMLT(J)
 
-             !           WRITE STATEMENT IS USED FOR DEBUG PURPOSES HERE. UNCOMMENT TO
-             !           SEE OUTPUT.
-             !            WRITE(16,*)' IN ESPADV',' IFT=',IFT,' ISPC=',J,' XPRD=',
-             !     &      XPRD,' BAPER=',BAPER,' ADJELV=',ADJELV,' ADJSLO=',ADJSLO,
-             !     &      ' TLAT=',TLAT,' OCCURFT=',OCURFT(J,IFT),' XESMLT=',
-             !     &      XESMLT(J),' PN=',PN,' PADV=',PADV(J)
-
              !           MAKE SURE SPECIES PROBABILITIES ARE BETWEEN 0 AND 1.
              if (PADV(J) .lt. 0.0) PADV(J) = 0.0
              if (PADV(J) .gt. 1.0) PADV(J) = 1.0

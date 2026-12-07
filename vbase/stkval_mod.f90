@@ -376,7 +376,6 @@ contains
     if (ITRN.le.0) return
 
     ! --- FIND DBH OF LARGEST TREE IN THE STAND
-    !      IF (ICYC.LE.1) THEN
     DMXSTD = 0.0
     DMXSS = 0.0
     do ISPC = 1,CFG_MAXSP

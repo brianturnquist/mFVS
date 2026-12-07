@@ -238,9 +238,6 @@ contains
           77 continue
        end do
 
-       !         WRITE (*,*) 'IN RDBOUT: SP, IDI, PAREA, SAREA',  ! Debug
-       !     &                           SP,IDI,PAREA(IDI),SAREA  ! Debug
-
        if (PAREA(IDI) .lt. SAREA) then
           SUMLIV(1,SP) = SUMLIV(1,SP) / (SAREA-PAREA(IDI))
           ROWSUM(1,SP) = ROWSUM(1,SP) / (SAREA-PAREA(IDI))

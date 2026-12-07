@@ -66,11 +66,6 @@ contains
     integer :: YRLAST,JYR,II
     real    :: SNVOLS,SNVOLH,TEMPV
 
-    !      REAL     TOTDH(MAXSP,100,6), TOTDS(MAXSP,100,6)
-    !      REAL     TOTHTH(MAXSP,100,6), TOTHTS(MAXSP,100,6)
-    !      REAL     TOTVLS(MAXSP,100,6), TOTVLH(MAXSP,100,6)
-    !      REAL     TOTDBH(MAXSP,100,6)
-
     real,ALLOCATABLE:: TOTDH(:,:,:)
     real,ALLOCATABLE:: TOTDS(:,:,:)
     real,ALLOCATABLE:: TOTHTH(:,:,:)

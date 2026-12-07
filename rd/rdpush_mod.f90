@@ -74,10 +74,6 @@ contains
 
                 !                 PUSH STUMPS
 
-                !                 WRITE (IRUNIT,999) IDI, I, J, K, PROBDA(IDI,I,J,K),
-                !    &                  DBHDA(IDI,I,J,K),DIAM,PROP
-                ! 999             FORMAT ('PUSHSTUMPS: ',4I5,2F10.5,2F10.5)
-
                 if (DBHDA(IDI,I,J,K) .ge. DIAM)&
                      &PROBDA(IDI,I,J,K) = PROBDA(IDI,I,J,K) * (1 - PROP)
                 if (PROBDA(IDI,I,J,K) .ne.0.0) goto 115

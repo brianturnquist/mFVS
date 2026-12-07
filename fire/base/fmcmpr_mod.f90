@@ -65,8 +65,6 @@ contains
 
        !        CREATE CUMULATIVE GROUPS. THOSE NOT IN #/ACRE ARE WEIGHTED
 
-       !         XP   = PROB(IREC1)
-
        XP = FMPROB(IREC1)
        TXP = XP
        K = I1 + 1
@@ -83,7 +81,6 @@ contains
 
        do I = K, I2
           IREC = IND(I)
-          !            XP   = PROB(IREC)
           XP = FMPROB(IREC)
           TXP = TXP + XP
           TXP4 = TXP4 + OLDHT(IREC)  * XP

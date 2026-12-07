@@ -95,9 +95,6 @@ contains
 
        IREC1 = IND(I1)
 
-       !        WRITE(JOSTND,333) I1,ICL,I2,IREC1
-       !  333    FORMAT(' RDCMPR I1,ICL,I2,IREC1',4I5)
-
        if (I1.eq. I2) goto 480
 
        !        CREATE A COMULATIVE PROB FOR ALL THE TREES IN THE CLASS.
@@ -136,8 +133,6 @@ contains
 
        do I = K,I2
           IREC = IND(I)
-          !           WRITE(JOSTND,334) IREC
-          !  334       FORMAT(' IREC',I5)
           XP = PROB(IREC)
           TXP = TXP + XP
           TXP1 = TXP1 + FPROB(IREC)

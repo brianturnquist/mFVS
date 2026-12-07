@@ -103,20 +103,16 @@ contains
             &(KODTYP.lt.10.or.KODTYP.gt.999).and.(KARD2.eq.'          ')) then
           call ERRGRO(.true.,34)
           LPVXXX = .true.
-          !          K=96
        else if ((.not.LPVCOD).and.(.not.LPVREF)) then
           call ERRGRO(.true.,33)
           call ERRGRO(.true.,32)
           LPVXXX = .true.
-          !          K=96
        else if ((.not.LPVREF).and.LPVCOD) then
           call ERRGRO(.true.,32)
           LPVXXX = .true.
-          !          K=96
        else if ((.not.LPVCOD).and.LPVREF) then
           call ERRGRO(.true.,33)
           LPVXXX = .true.
-          !          K=96
        end if
     end if
 

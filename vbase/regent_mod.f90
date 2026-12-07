@@ -910,7 +910,6 @@ contains
             else
                if (DEBUG)write(16,*)'AFTER BALMOD GMOD,HT,AVH= ',GMOD,HT(I),AVH
             end if
-            !      GMOD = (GMOD+1.0)/2.0
             RELHTA = 0.
             if (AVH .gt.0.)RELHTA = MIN((HT(I)/AVH),1.0)
             GMOD = 1.0-((1.0-GMOD)*(1.0-RELHTA))
@@ -1173,7 +1172,6 @@ contains
                call NEBALM(ISPC,DBH(I),GMOD)
             end if
             if (DEBUG)write(16,*)'AFTER BALMOD GMOD,HT,AVH= ',GMOD,HT(I),AVH
-            !      GMOD = (GMOD+1.0)/2.0
             RELHTA = 0.
             if (AVH .gt.0.)RELHTA = MIN((HT(I)/AVH),1.0)
             GMOD = 1.0-((1.0-GMOD)*(1.0-RELHTA))
@@ -5650,7 +5648,6 @@ contains
             call BALMOD(ISPC,D,BA,RMSQD,GMOD,DEBUG)
             if (DEBUG)write(JOSTND,*)' AFTER BALMOD GMOD,HT,AVH= ',&
                  &GMOD,HT(I),AVH
-            !      GMOD = (GMOD+1.0)/2.0
             RELHTA = 0.
             if (AVH .gt.0.)RELHTA = MIN((HT(I)/AVH),1.0)
             GMOD = 1.0-((1.0-GMOD)*(1.0-RELHTA))
@@ -5909,7 +5906,6 @@ contains
             call BALMOD(ISPC,D,BA,RMSQD,GMOD,DEBUG)
             if (DEBUG)write(JOSTND,*)' AFTER BALMOD GMOD,HT,AVH= ',GMOD,HT(I),&
                  &AVH
-            !      GMOD = (GMOD+1.0)/2.0
             RELHTA = 0.
             if (AVH .gt.0.)RELHTA = MIN((HT(I)/AVH),1.0)
             GMOD = 1.0-((1.0-GMOD)*(1.0-RELHTA))
@@ -7150,7 +7146,6 @@ contains
                         DKK = 0.000231*HLESS4*CRI - 0.00005*HLESS4*RD&
                              &+ 0.001711*CRI + 0.17023*HLESS4 + 0.3
                      case(13)
-                        !             DKK = -0.41227 + 0.16944*HT(I) + 0.003191*CRI - 0.00220*RD
                         if (DEBUG)write(16,*)'I,H,D= ',I,H,D
                         BX = HT2(ISPC)
                         if (IABFLG(ISPC).eq.1) then
@@ -16280,7 +16275,6 @@ contains
                !  SPECIES WITH SURROGATE EQUATIONS FROM THE SO VARIANT
 
             case(20,21)
-               !        POTHTG = ((1.47043 + 0.23317*SJ)/(31.56252 - 0.05586*SJ))*10.
                POTHTG = ((SJ/5.0)*(SJ*1.5-H)/(SJ*1.5))* 0.83
 
             end select
@@ -16678,7 +16672,6 @@ contains
                !  SPECIES WITH SURROGATE EQUATIONS FROM THE SO VARIANT
 
             case(20,21)
-               !        POTHTG = ((1.47043 + 0.23317*SJ)/(31.56252 - 0.05586*SJ))*10.
                POTHTG = ((SJ/5.0)*(SJ*1.5-H)/(SJ*1.5))* 0.83
                EDH = POTHTG*PCTRED*VIGOR*RHCON(ISPC)
 

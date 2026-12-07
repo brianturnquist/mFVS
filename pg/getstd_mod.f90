@@ -122,7 +122,6 @@ contains
     parameter (MXR = size(REALS),MXL = size(LOGICS),MXI = size(INTS),IRECLN = 1024)
     character(len=40) :: CNAME
     integer :: ILIMIT,IPNT,K,I,II,KODE
-    !      LOGICAL LBWE,LRR1,LRR2
     logical :: LCVGO,LMORED,LFM,LCLM,LWRD,LCONN
 
     ILIMIT = IRECLN

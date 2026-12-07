@@ -247,7 +247,6 @@ contains
     call getlun (jrout)
 
     if (isheatb.lt.0) then
-       !         isheatb=-isheatb
        write (jrout,30) idsheat,idsheat,idsheat,idsheat,nplt,&
             &mgmid,idsheat,idsheat,(i,i = 0,13),idsheat
        30 format (1x,i5/1x,i5,1x, 75('-')/1x,i5,t21,&

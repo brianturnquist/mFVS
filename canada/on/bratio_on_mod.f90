@@ -93,7 +93,6 @@ contains
     else if (IS .eq.9.or. IS .eq.72) then
        !       (BLACK SPRUCE)
        !        Note: equation goes negative at HDRAT>14.8679)
-       !        IF (HDRAT .LT. 14.8) THEN
        if (HDRAT .lt.14.0) then
           BRATIO = 1.0 - 0.067259 * HDRAT
        else
@@ -102,7 +101,6 @@ contains
     else if (IS .eq.11.or. IS .eq.14) then
        !       (WHITE CEDAR, ALSO USED FOR NORTHERN RED CEDAR)
        !        Note: equation goes negative at HDRAT>7.31797)
-       !        IF (HDRAT .LT. 7.3) THEN
        if (HDRAT .lt.7.0) then
           BRATIO = 1.0 - 0.13665 * HDRAT
        else
@@ -117,18 +115,11 @@ contains
          &IS .eq.65.or. IS .eq.66.or. IS .eq.67) then
        !       SUGAR/RED MAPLE (ONT SP: 30,32)
        !           Note: equation goes negative at HDRAT>8.954)
-       !        IF (HDRAT .LT. 8.9) THEN
        if (HDRAT .lt.8.0) then
           BRATIO = 1.0 - 0.111681 * HDRAT
        else
           BRATIO = 1.0 - 0.111681 * 8.0
        end if
-
-       !--SARAH TEMP FOR DEBUGGING
-
-       !      WRITE(16,9023) D,H,HDRAT, BRATIO
-       ! 9023 FORMAT(' IN BRATIO, DBH=',F7.2,
-       !     &       ', HEIGHT=',F7.2,', HDRAT=',F7.4,',BRATIO.=',F7.4)
 
     end if
 

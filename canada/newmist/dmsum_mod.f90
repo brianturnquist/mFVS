@@ -260,17 +260,10 @@ contains
           RAD1 = PAREA / (H2 * 2)
           RAD2 = SQRT(FRUST / (PIE * H2))
 
-          !     if (j .gt. 4) then
-          !        jjj=0
-          !      endif
-
           DMRDMX(I, J, RADIUS) = RAD2 / MSCL
           DMRDMX(I, J, VOLUME) = FRUST / MSCL**3
 
           !  DEBUG OUTPUT
-
-          !      WRITE(*, 4000) I, IDMSHP(I), RAD1, RAD2
-          ! 4000 FORMAT (I4, I4, 2F10.1)
 
           if (DEBUG) write (JOSTND, 7000) I, J1, UPLIM, LOWLIM, H1, H2,&
                &BASE

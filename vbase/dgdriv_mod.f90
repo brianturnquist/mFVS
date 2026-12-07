@@ -456,7 +456,6 @@ contains
        !  MANAGE THE THINNING VARIABLES
        !  MOVE THE VARIABLES FROM THE PREVIOUS THINNINGS, IF THERE ARE ANY
 
-       !      IF( OLDBA .NE. BA ) THEN   !THIS WAS JEFF'S ORIGINAL
        if ( OLDBA .gt. BA ) then
           do I = 5,2,-1
              YST(I) = YST(I-1)

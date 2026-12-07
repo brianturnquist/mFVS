@@ -444,8 +444,6 @@ contains
 
          if (USE_CFVOL) then
            ! BC
-           !            CALL NATCRS (V,VM,XDUM1,SPI,D,H,.FALSE.,XDUM2,ITRNC,
-           !     &          XDUM3,LDUM1,LDUM2,-1)
 
            call CFVOL (SPI,D,H,D*D*H,V,VM,XDUM3,.false.,.false.,XDUM2,&
                 &ITRNC,LDUM1)
@@ -909,8 +907,7 @@ contains
          !           CATEGORY IS SPLIT SO 25% GOES INTO DBR3; REMAINDER
          !           ASSUMED TO BE COUNTED BY FVS BASE EQNS (>1.5" BRANCH).
 
-         !           LINE BELOW IS NOT NEEDED SINCE USERS ENTER DRC--SAR 4/03
-         !           DRC = 2.54 * (D + 1.1841) / 0.9823
+         !           NO DBH-TO-DRC CONVERSION IS NEEDED SINCE USERS ENTER DRC--SAR 4/03
          !           STILL CONVERT TO CM --SAR 10/13
          DRC = D*2.54
 
@@ -1034,8 +1031,7 @@ contains
          !         (CHOJNACKY PERS. COMM.) - DROBINSON OCT/2000
          !         SOME DOUBLE COUNTING IS PROBABLY PRESENT HERE
 
-         !           LINE BELOW IS NOT NEEDED SINCE USERS ENTER DRC--SAR 4/03
-         !           DRC = (D + 0.5766) / 0.8841
+         !           NO DBH-TO-DRC CONVERSION IS NEEDED SINCE USERS ENTER DRC--SAR 4/03
          DRC = D
          X = DRC * DRC * H / 1000.
 

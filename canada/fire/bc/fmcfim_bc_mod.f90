@@ -139,8 +139,6 @@ contains
        if (FMOD(INB).eq.0.or. FWT(INB) .le.0.0) goto 800
 
        !       LOAD UP THE FUEL MODEL VARIABLES
-       !        FOR NOW, JUST USE THE MAIN FUEL MODEL - WE WILL NEED TO CHANGE THIS LATER
-       !        CALL FMGFMV(IYR, FMD)
        call FMGFMV(IYR, FMOD(INB))
 
        !       FUEL LOADING (convert from LB/FT2 to T/A)
@@ -185,8 +183,6 @@ contains
        !       CFIM_output[7] = FlameLength;
 
        !       CHECK UNITS. IS THIS BTU\M\MIN?
-       !          IBYRAM = CFIM_OUTPUT(3) / MtoFT
-       !          FLAMEHT = CFIM_OUTPUT(7) * MtoFT
        !       FLAG > 0 MEANS THAT THE CANOPY INGITED
        !         DON'T USE WEIGHTING FOR THIS ONE - IF ANY FUEL
        !         MODEL INGITES THE CANOPY, THEN SET THAT.

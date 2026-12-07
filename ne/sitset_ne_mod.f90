@@ -595,8 +595,6 @@ contains
           PROD = '02'
           call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
           VEQNNC(ISPC) = VOLEQ
-          !      WRITE(16,*)'PROD,IFIASP,ISPC,VEQNNC(ISPC)= ',PROD,IFIASP,ISPC,
-          !     &VEQNNC(ISPC)
        else if (METHC(ISPC).eq.10) then
           call NVBEQDEF(IFIASP, VOLEQ)
           VEQNNC(ISPC) = VOLEQ

@@ -234,7 +234,6 @@ contains
        PROD = '01'
     end if
 
-    !      I1=0     ! no longer in use a.o. 10/28/2022 to prevent address space pollution
     I3 = 3 ! second dimension of LOGDIA(,x) array
     I7 = 7 ! first dimension of LOGVOL(x,) array
     I15 = 15 ! Dimension of VOL(x) array
@@ -388,12 +387,6 @@ contains
        TVOL7 = TVOL(7)
        VOLEQ = VEQNNB(ISPC)
 
-       !       Region 8 Clark equation needs saw timber top diameter spec
-       !       inserted into equation identification.
-       !        IF(IREGN.EQ.8 .AND. VOLEQ(4:6).EQ.'CLK')THEN
-       !          WRITE(BFTOP,'(I1)')NINT(BFTOPD(ISPC))
-       !          VOLEQ(3:3)=BFTOP
-       !        ENDIF
        do IZERO = 1,15
           TVOL(IZERO) = 0.
        end do
@@ -401,7 +394,6 @@ contains
        STUMP = BFSTMP(ISPC)
        MTOPP = BFTOPD(ISPC)
        PROD = '01'
-       !       I1=0 ! no longer in use a.o. 10/28/2022 to prevent address space pollution
        I3 = 3
        I7 = 7
        I15 = 15

@@ -110,10 +110,6 @@ contains
           422 continue
        end do
     end if
-    ! This is an inecessary call to have the fire reports printed for the PILEBURN keyword. M.S. 2/4/20
-    !      IF ((ICOND .EQ. 0 .OR. COVTYP .LE. 0) .AND. (LFLBRN)) THEN
-    !      CALL FMFOUT(IYR,0.0,0, 0,'FUELBURN')
-    !      ENDIF
 
     !  CHECK TO SEE IF THERE IS A DROUGHT STATE; THIS
     !  AFFECTS THE FUEL MODEL IN SOME VARIANTS (UT/CR/LS)
@@ -122,12 +118,10 @@ contains
     if (ITODO.eq.0) goto 406
     do JDO = 1,ITODO
        call OPGET(JDO,1,JYR,IACTK,NPRM,DPRMS)
-       !        IF (JYR .EQ. IYR) THEN
        call OPDONE(JDO,IYR)
        IDRYB = JYR
        IDRYE = INT(real(JYR) + DPRMS(1) - 1.)
        goto 406
-       !        ENDIF
     end do
     406 continue
 
@@ -141,7 +135,6 @@ contains
     if (ITODO.eq.0) goto 399
     do JDO = 1,ITODO
        call OPGET(JDO,13,JYR,IACTK,NPRM,PRMS)
-       !        IF (JYR .EQ. IYR) THEN
        LOK = .true.
        SUMPS = 0.0
        INL = 0
@@ -248,7 +241,6 @@ contains
           call OPDEL1(JDO)
        end if
 
-       !        ENDIF
     end do
     399 continue
 
@@ -266,16 +258,10 @@ contains
     !  CANOPY LOAD; RESULTS IN **FMFCOM** ACTCBH,CBD,TCLOAD
 
     !sb: moved to fmcfmd3
-    !      CALL FMPOCR(IYR)
-
-    !sb: moved to fmcfmd3
-    !     &    VARACD .EQ. 'SN')) CALL FMCFMD (IYR, FMD)
-    !        CALL FMCFMD2 (IYR, FMD)
 
     !  CALCULATE AND PRINT THE POTENTIAL FLAME LENGTH REPORT
 
     !sb: move to end of routine
-    !      CALL FMPOFL (IYR, FMD, LNMOUT)
 
     !  CHECK WHETHER A FIRE IS SCHEDULED FOR THIS YEAR (KEYWORD SIMFIRE)
     !  IF NOT, OR IF THE COVER TYPE IS 0 (NO TREES IN THE STAND), THEN

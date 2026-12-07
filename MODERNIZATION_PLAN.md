@@ -5200,7 +5200,54 @@ Tasks:
   `canada/on/htont_mod.f90`. Its last caller was RGNTSW, removed in DOR03.
   It is not one of the 16, so it stays until a task decides it.
 
-- [ ] **DOR05 — Remove commented-out code from mFVS files.** Use DOR01's classifier, review each candidate by hand, and remove one file family per batch. Removing comments cannot change compiled code, but each batch must still give bit-identical results for all 24 defaults. Do not open a file while a MOD21–MOD27 batch is in progress on it. Acceptance: candidates reviewed, and removals recorded per batch.
+- [x] **DOR05 — Remove commented-out code from mFVS files.** Use DOR01's classifier, review each candidate by hand, and remove one file family per batch. Removing comments cannot change compiled code, but each batch must still give bit-identical results for all 24 defaults. Do not open a file while a MOD21–MOD27 batch is in progress on it. Acceptance: candidates reviewed, and removals recorded per batch.
+
+  Result, 7 December 2026 (macOS arm64, GNU Fortran 15.2.0). Reviewed all
+  1,466 candidates outside NVEL and removed 452 of them, in 97 files. A
+  disabled statement went with its continuation lines, FORMAT, related
+  disabled statements and any note that only described it. ORGANON is
+  included because finding 4 counted it with the mFVS code.
+
+  | Batch | Files | Candidates reviewed | Candidates removed | Lines deleted |
+  |---|---:|---:|---:|---:|
+  | MOD11 database | 3 | 8 | 6 | 10 |
+  | MOD11 input, report and expression | 7 | 81 | 46 | 205 |
+  | MOD12 equations | 25 | 296 | 104 | 260 |
+  | MOD13 core | 12 | 722 | 56 | 103 |
+  | MOD13 restart | 2 | 4 | 4 | 14 |
+  | MOD14 climate | 1 | 2 | 2 | 5 |
+  | MOD14 fire | 23 | 202 | 104 | 204 |
+  | MOD14 mistletoe | 2 | 6 | 6 | 8 |
+  | MOD14 newmist | 5 | 22 | 16 | 28 |
+  | MOD14 root disease | 9 | 18 | 16 | 51 |
+  | ORGANON | 8 | 101 | 92 | 149 |
+  | MOD09 API and MOD14 cover | 0 | 4 | 0 | 0 |
+  | Total | 97 | 1,466 | 452 | 1,037 |
+
+  Eight comment lines were added. They keep the reason for a removed block
+  (EVMON, CUTS, FMCROWW, ON SPCTRN) or correct a heading (UT LOGS).
+
+  The other 1,014 candidates stay:
+
+  | Kept | Candidates | Reason |
+  |---|---:|---|
+  | `vbase/fmcblk_family_mod.f90` | 576 | Headings that identify each data table. |
+  | `fire/ws/cwhr_mod.f90` | 78 | The Visual Basic source of the CWHR algorithm, beside its Fortran translation. It was never FVS code. |
+  | `canada/bc/crown_bc_mod.f90` | 10 | Crown-change limits disabled under a 2021 note that says a bug there is still to be solved. |
+  | `base/mcnvrt_mod.f90` | 9 | Placeholders that name the extension for each keyword slot. |
+  | `fire/so/fmcfmd_so_mod.f90` | 6 | Fuel-model rules, with the reason they never apply. |
+  | Other files | 335 | Variable definitions, equations, revision notes and prose. |
+
+  Every batch matched **24/24** against corrected SP17 `3ecc8af7` and
+  **24/24** against immediate `2fbc5185`, including restart comparisons. In
+  each changed file, the lines other than blank and comment lines are
+  byte-identical to `2fbc5185`. The static checks of the merged families, the
+  inventory tests and the component tables passed.
+
+  Some commented-out code remains, because the classifier does not match
+  one-line IF statements or text indented fewer than six columns. Examples
+  are the budworm calls in `pg/putstd_mod.f90` and the year tests in
+  `fire/vbase/fmburn_mod.f90`.
 
 - [ ] **DOR06 — Remove `organon/orgfert.f` and settle the NVEL orphans.** Remove `orgfert.f` after confirming that no build list or document depends on it. The NVEL orphans belong to the VolumeLibrary repository; record their decision there, and change the pinned NVEL commit only in its own task. Acceptance: `orgfert.f` removed, and the NVEL decision recorded.
 

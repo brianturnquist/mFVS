@@ -145,9 +145,6 @@ contains
        return
     end if
 
-    !      ColNumber=1
-    !      iRet = fsql3_bind_double(IoutDBref,ColNumber,FCOND)
-
     ColNumber = 1
     iRet = fsql3_bind_double(IoutDBref,ColNumber,DWINDSP)
 

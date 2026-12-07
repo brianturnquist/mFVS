@@ -195,15 +195,7 @@ contains
             &H,LOGDIA,BOLTHT,LOGLEN,LOGVOL,VOL,I01,I1,I1,I01,I1,PROD,IERR,&
             &CTYPE,UPSHT1,TLOGS,NUMLOGP,NUMLOGS)
 
-       !  THE NEXT VERSION OF CRUISE PROCESSING WILL USE THE FOLLOWING CONDITIONAL
-       !  LOGIC. THE LOGIC APPEARS IN 4 PLACES (10/27/2011)
-
-       !        IF((KODFOR.EQ.903).OR.(KODFOR.EQ.909).OR.(KODFOR.EQ.913).OR.
-       !     &     (KODFOR.EQ.907).OR.(KODFOR.EQ.910))THEN
        SAWBF = VOL(2)
-       !        ELSE
-       !          SAWBF=VOL(10)
-       !        ENDIF
 
        SAWCU = VOL(4)
        TOTCU = SAWCU+VOL(7)
@@ -217,12 +209,7 @@ contains
           call R9CLARK(VEQNNB(ISPC),X01,BFTOPD(ISPC),TOPD(ISPC),D,X02,&
                &X03,H,LOGDIA,BOLTHT,LOGLEN,LOGVOL,VOL,I01,I1,I1,I01,&
                &I1,PROD,IERR,CTYPE,UPSHT1,TLOGS,NUMLOGP,NUMLOGS)
-          !          IF((KODFOR.EQ.903).OR.(KODFOR.EQ.909).OR.(KODFOR.EQ.913).OR.
-          !     &       (KODFOR.EQ.907).OR.(KODFOR.EQ.910))THEN
           SAWBF = VOL(2)
-          !          ELSE
-          !            SAWBF=VOL(10)
-          !          ENDIF
           DONE = .true.
           if (DEBUG)write(JOSTND,*)' AFTER CASE 3 (CALL 2)TCVOL IERR,',&
                &'VOL= ',IERR,VOL
@@ -269,24 +256,14 @@ contains
             &IERR,VOL
 
        SAWCU = VOL(4)
-       !        IF((KODFOR.EQ.903).OR.(KODFOR.EQ.909).OR.(KODFOR.EQ.913).OR.
-       !     &     (KODFOR.EQ.907).OR.(KODFOR.EQ.910))THEN
        SAWBF = VOL(2)
-       !        ELSE
-       !          SAWBF=VOL(10)
-       !        ENDIF
        if (VEQNNB(ISPC).ne.VEQNNC(ISPC)) then
           if (DEBUG)write(JOSTND,*)' IT,CASE 5 R9VOL VEQNNB(ISPC),D= ',&
                &IT,VEQNNB(ISPC),D
           call R9CLARK(VEQNNB(ISPC),X01,BFTOPD(ISPC),TOPD(ISPC),D,X02,&
                &X03,H,LOGDIA,BOLTHT,LOGLEN,LOGVOL,VOL,I01,I1,I1,I01,I01,PROD,&
                &IERR,CTYPE,UPSHT1,TLOGS,NUMLOGP,NUMLOGS)
-          !        IF((KODFOR.EQ.903).OR.(KODFOR.EQ.909).OR.(KODFOR.EQ.913).OR.
-          !     &     (KODFOR.EQ.907).OR.(KODFOR.EQ.910))THEN
           SAWBF = VOL(2)
-          !        ELSE
-          !          SAWBF=VOL(10)
-          !        ENDIF
           if (DEBUG)write(JOSTND,*)' AFTER CASE 5 (CALL 2)R9VOL IERR,VOL=',&
                &IERR,VOL
        end if

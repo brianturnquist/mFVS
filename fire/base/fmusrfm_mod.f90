@@ -93,7 +93,6 @@ contains
              PRMS(I) = 0
           end do
           call OPGET(ITODO,8,JYR,IACTK,NPRM,PRMS)
-          !            IF (JYR .EQ. IYR) THEN
           if (NPRM.le.0) then
              LUSRFM = .false.
              call OPDONE(ITODO,IYR)
@@ -155,7 +154,6 @@ contains
                 end select
              end select
           end if
-          !            ENDIF
        end do
     end if
 
@@ -238,7 +236,6 @@ contains
     if (NTODO.gt.0) then
        do JDO = 1,NTODO
           call OPGET(JDO,3,JYR,IACTK,NPRM,PRMS)
-          !          IF (JYR .EQ. IYR) THEN
 
           LOK = .true.
           if (PRMS(1) .lt.0.0) LOK = .false.
@@ -257,7 +254,6 @@ contains
              call OPDEL1(JDO)
           end if
 
-          !          ENDIF
        end do
     end if
     if (IFTYR .gt.0) then

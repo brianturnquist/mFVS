@@ -145,8 +145,6 @@ contains
              ! COMPUTE HEIGHT TO BASE OF CROWN (I1) AND TOP OF CROWN (I2)
 
              CRBOT = HT(I) * (1.0 - (FLOAT(FMICR(I)) * 0.01))
-             !            WRITE(20,*) 'LCR,CRBIO,CRBOT,'
-             !            WRITE(20,*) LCR,',',CRBIO,',',CRBOT
 
              if (CRBOT.lt.0.) CRBOT = 0.0
 
@@ -156,8 +154,6 @@ contains
 
              if (I1.gt.400) I1 = 400
              if (I2.gt.400) I2 = 400
-             !            WRITE(20,*) 'I1 ,', I1
-             !            WRITE(20,*) 'I2 ,', I2
 
              if (I1.le.I2.and. CRBIO .gt.0.0) then
 
@@ -173,9 +169,6 @@ contains
                 ! DETERMINE THE ADJUSTMENT FOR THE WEIBULL TRUNCATION
 
                 WTRADJ = 1 - EXP(-((10/WEIBB)**WEIBC))
-                !              WRITE(20,*) 'WEIBB ,', WEIBB
-                !              WRITE(20,*) 'WEIBC ,', WEIBC
-                !              WRITE(20,*) 'WTRADJ ,', WTRADJ
 
                 ! DETERMINE THE AMOUNT OF FOLIAGE IN EACH 1 FOOT SECTION OF CROWN.
                 ! SCALE FEET TO A CONTIOUS X VARIABLE FROM 1 TO 10 FOR WEIBULL.
@@ -198,8 +191,6 @@ contains
                 ADCRWN = 0
                 SECBND = 0
                 K = 1
-                !              WRITE(20,*) 'TSCL ,', TSCL
-                !              WRITE(20,*) 'SECINT ,', SECINT
 
                 ! COMPUTE BIOMASS FOR EACH FOOT OF TREE CROWN
 
@@ -211,17 +202,11 @@ contains
                       WPROP(J) = (1 - EXP(-((SECBND/WEIBB)**WEIBC))) -&
                            &(1 - EXP(-(((SECBND-SECINT)/WEIBB)**WEIBC)))
                    end if
-                   !                WRITE(20,*) 'K ,', K
                    K = K + 1
                    ADCRN(J) = (((CROWNW(I,0) + CROWNW(I,1) * 0.5) *&
                         &FMPROB(I)) * WPROP(J)) / WTRADJ
                    ADCRWN = ADCRWN + ADCRN(J)
-                   !                WRITE(20,*) 'J ,', J
-                   !                WRITE(20,*) 'SECBND ,', SECBND
-                   !                WRITE(20,*) 'WPROP ,', WPROP(J)
-                   !                WRITE(20,*) 'ADCRN ,', ADCRN(J)
                 end do
-                !                WRITE(20,*) 'ADCRWN,', ADCRWN
 
                 ! ADD TREE CROWN/FOOT TO STAND TOTAL
 
@@ -341,7 +326,6 @@ contains
        !         RARE CASE THAT THE CROWN PROFILE IS UNIFORM OVER A RANGE
        !         OF HEIGHTS).
 
-       !         IF (ABOT .GT. ABOTMX) THEN
        if (ABOT .gt. (ABOTMX+0.1)) then
           ABOTMX = ABOT
           MXJ = J

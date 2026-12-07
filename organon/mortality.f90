@@ -35,7 +35,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
        &OG1,DBH,HT,FERTADJ,SBAL1,CR,PM,PS,QMDA,RDA,A1MAX,PA1MAX,XA3,NO,QMDP,CRADJ,NK,NAA,BAAA,QUAD1,QUAD2,&
        &POW(2000),XPM,PDEN
   logical*2 :: POST,MORT
-  !      INTEGER*4 IANS,IYN
   do I = 1,NTREES
      POW(I) = 1.0
      if (VERSION .eq.4.and. TDATAI(I,1) .ne.351) then
@@ -100,12 +99,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
         CR = TDATAR(I,3)
      end if
 
-     !      IF (I .EQ. 15) THEN
-     !         WRITE(*,*) ' SBAL1 = ',SBAL1,' BAL1(1) = ',BAL1(1)
-     !         WRITE(*,1600)
-     ! 1600    FORMAT(1X,' '\)
-     !         IANS = IYN(2)
-     !      ENDIF
      select case(VERSION)
      case(1)
         call PM_SWO(ISPGRP,DBH,CR,SI_1,SBAL1,OG1,POW(I),PMK(I))
@@ -130,7 +123,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
      else
         CR = TDATAR(I,3)
      end if
-     !         CRADJ=1.0-EXP(-(10.0*CR)**5.0)
      CRADJ = 1.0
      if (CR.le.0.17) CRADJ = 1.0-EXP(-(25.0*CR)**2)
      XPM = 1.0/(1.0+EXP(-PMK(I)))
@@ -222,7 +214,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
            else
               CR = TDATAR(I,3)
            end if
-           !                   CRADJ=1.0-EXP(-(10.0*CR)**5.0)
            CRADJ = 1.0
            if (CR.le.0.17) CRADJ = 1.0-EXP(-(25.0*CR)**2)
            XPM = 1.0/(1.0+EXP(-PMK(I)))
@@ -248,7 +239,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
               else
                  CR = TDATAR(I,3)
               end if
-              !                      CRADJ=1.0-EXP(-(10.0*CR)**5.0)
               CRADJ = 1.0
               if (CR.le.0.17) CRADJ = 1.0-EXP(-(25.0*CR)**2)
               XPM = 1.0/(1.0+EXP(-(KR1+PMK(I))))
@@ -284,7 +274,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
               else
                  CR = TDATAR(I,3)
               end if
-              !                     CRADJ=1.0-EXP(-(10.0*CR)**5.0)
               CRADJ = 1.0
               if (CR.le.0.17) CRADJ = 1.0-EXP(-(25.0*CR)**2)
               XPM = 1.0/(1.0+EXP(-(KR1+PMK(I))))
@@ -302,7 +291,6 @@ subroutine MORTAL_RUN(VERSION,CYCLG,NTREES,IB,TDATAI,POST,MORT,&
         else
            CR = TDATAR(I,3)
         end if
-        !                   CRADJ=1.0-EXP(-(10.0*CR)**5.0)
         CRADJ = 1.0
         if (CR.le.0.17) CRADJ = 1.0-EXP(-(25.0*CR)**2)
         XPM = 1.0/(1.0+EXP(-PMK(I)))
@@ -598,7 +586,6 @@ subroutine PM_NWO(ISPGRP,DBH,CR,SI_1,SI_2,BAL,POW,PM)
   if (ISPGRP .eq.1) then ! Douglas fir
      PM = B0+B1*SQDBH+B3*CR25+B4*(SI_1+4.5)+B5*BAL
   else if (ISPGRP .eq.2) then ! Grand Fir
-     !      IF(ISPGRP .EQ. 2)THEN                          ! Grand Fir
      PM = B0+B1*DBH+B4*(SI_1+4.5)+B5*(BAL/DBH)
   else if (ISPGRP .eq.3.or. ISPGRP .eq.4) then ! Western Hemlock and Western Red Cedar
      PM = B0+B1*DBH+B2*DBH**2+B3*CR+B4*(SI_2+4.5)+B5*BAL
@@ -746,7 +733,6 @@ subroutine OLDGRO(NTREES,IB,TDATAI,TDATAR,GROWTH,DEADEXP,&
   integer*4 :: NTREES,IB,TDATAI(2000,3),I,ID
   real*4  :: TDATAR(2000,8),GROWTH(2000,4),DEADEXP(2000),TOTHT,TOTD,TOTTR,HTCL(100),DCL(100),&
        &TRCL(100),HT5,DBH5,TRDIFF,HT,DBH,EXPAN,XIND,OG
-  !      INTEGER*4 IANS,IYN
 
   TOTHT = 0.0
   TOTD = 0.0
@@ -761,11 +747,6 @@ subroutine OLDGRO(NTREES,IB,TDATAI,TDATAR,GROWTH,DEADEXP,&
         HT = TDATAR(I,2)+XIND*GROWTH(I,1)
         DBH = TDATAR(I,1)+XIND*GROWTH(I,2)
         EXPAN = TDATAR(I,4)-XIND*DEADEXP(I)
-        !      WRITE(*,*) ' HG= ',GROWTH(I,1),' DG= ',GROWTH(I,2)
-        !      WRITE(*,*) ' DEAD= ',DEADEXP(I),' I= ',I
-        !      WRITE(*,1600)
-        ! 1600 FORMAT(1X,' '\)
-        !      IANS = IYN(2)
         ID = IFIX(DBH)+1
         if (ID.gt.100) ID = 100
         HTCL(ID) = HTCL(ID)+HT*EXPAN
@@ -786,10 +767,6 @@ subroutine OLDGRO(NTREES,IB,TDATAI,TDATAR,GROWTH,DEADEXP,&
      end if
   end do
   20 if (TOTTR.gt.0.0) then
-     !      WRITE(*,*) ' TOTHT= ',TOTHT,' TOTD= ',TOTD,' TOTTR= ',TOTTR
-     !      WRITE(*,1600)
-     ! 1600 FORMAT(1X,' '\)
-     !      IANS = IYN(2)
      HT5 = TOTHT/TOTTR
      DBH5 = TOTD/TOTTR
      OG = DBH5*HT5/10000.0

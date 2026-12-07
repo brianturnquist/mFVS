@@ -345,11 +345,6 @@ contains
        end if
     end if
 
-    !     TURN ON CLIMATE ESTAB AND TURN OFF BASE ESTAB.
-
-    !      LAESTB=.TRUE.
-    !      CALL ESNOAU ('********',LKECHO)
-
     goto 10
     296 continue
     write (JOSTND,297)

@@ -519,11 +519,6 @@ contains
 
           HTNOW = HT(I)+POTHTG
           HTNOWMOD = HT(I)+HTG(I)
-          !      IF(IOPENX.EQ.0)THEN
-          !        OPEN(89,FILE='HTNOW.OUT',STATUS='UNKNOWN')
-          !        IOPENX=1
-          !      ENDIF
-          !      WRITE(89,*)' ISPC,ICYC,HTNOW,HTNOWMOD= ',ISPC,ICYC,HTNOW,HTNOWMOD
           if (DEBUG)write(JOSTND,901)ICR(I),PCT(I),BA,DG(I),HT(I),&
                &POTHTG,BAL,AVH,HTG(I),DBH(I),RMAI,HGUESS
           901 format(' HTGF',I5,13F9.2)
