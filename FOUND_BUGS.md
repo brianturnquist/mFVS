@@ -3456,3 +3456,39 @@ original F77 at `c2105365` has the same table and no call to SEILTHG.
 **Status.** Unfixed. DOR04 removed SEILTHG and left the listing unchanged. A
 repair would either drop the table or restore the multiplier, which would
 change BC height growth.
+
+## 114. ON writes no FVS_InvReference rows when it uses NVEL volume equations
+
+**Variant.** ON, for species with cubic or board-foot method 5, 6 or 9.
+
+**Location.** `canada/on/sitset_on_mod.f90`. VOLEQ holds 11 characters, but
+VOLEQDEF sets only the first 10, so VEQNNC and VEQNNB store whatever the last
+byte held. DBSREFERENCE puts both into its INSERT statement. The other variants
+that call VOLEQDEF blank VOLEQ first.
+
+**Confirmation.** The ordinary build creates an empty FVS_InvReference table in
+the ONGevorkiantz and ONNatcrs decks. An `-O0` build writes 72 rows, with a
+stray control character after each equation number. With `VOLEQ = ' '` added
+before the species loop, the ordinary build writes 72 clean rows in each deck,
+and the `.out` and `.sum` files change only in their run identifiers. The
+original F77 at `c2105365` also leaves the byte unset.
+
+**Status.** Unfixed. Found during DOR08. A repair would blank VOLEQ before both
+calls, as LS does. SP17 has the same defect, so the comparison with SP17 would
+then differ in these two tables.
+
+## 115. EC's small-tree diameter check compares DK with itself
+
+**Variant.** EC, species that use the WC equations (11, 13-15, 17-30 and 32).
+
+**Location.** `vbase/regent_mod.f90`, REGEC. `if (DK .lt. DK) DKK = DK+.01` can
+never be true, and GNU Fortran emits no code for it. The line before it,
+`if (DKK .lt. 0.0) DK = D`, also differs from SO, which has
+`IF(DKK .LT. 0.0) DKK=D` and then `IF(DK .LT. DKK) DK=DKK+.01`.
+
+**Confirmation.** By source inspection and the missing code. The original F77 at
+`c2105365` has the same two lines in `ec/regent.f`. The effect on growth was not
+measured.
+
+**Status.** Unfixed. Found during DOR08. Using SO's form could change EC
+small-tree growth, so it needs a separate model decision.

@@ -261,6 +261,34 @@ A module variable is unused if no executable statement names it. Its
 module's PUBLIC and PRIVATE lists and its initial value do not count as
 uses. DATA implied-DO indices and EQUIVALENCE members are never reported.
 
+## Code the decks never run (DOR08)
+
+```sh
+python3 -B tests/parity/branch_coverage.py --work /private/tmp/mfvs-coverage
+python3 -B tests/parity/branch_coverage.py --work /private/tmp/mfvs-coverage --family MOD14:fire
+```
+
+The first command builds the working tree as usual and again at `-O0` with
+gcov, then runs every `tests/FVSxx` deck with both. It takes about two minutes
+with 12 workers. The outputs must match, apart from the differences listed in
+`EXPECTED` for a recorded bug. Later commands reuse the finished run in
+`--work`; use a new directory after a source change. `--family` lists the
+routines and lines of one family, and `--json FILE` writes all of them.
+
+The counts combine all variants. The columns are:
+
+| Column | Meaning |
+|---|---|
+| routines, not run, no path | Fortran procedures, those that no deck ran, and those of them that `dormant_code.py` cannot reach |
+| ENTRYs, not called | ENTRY points, and those that no deck called |
+| statements, in unrun, in run | Executable statements, those in routines that never ran, and those not run in routines that did |
+| debug | The part of "in run" inside a block that tests a debug switch |
+| no code | Statements in run routines for which GNU Fortran emitted nothing, because nothing can reach them or they have no effect |
+| outcomes, missed | Outcomes of the IF, SELECT CASE, DO WHILE and computed GO TO statements that ran, and those never taken |
+
+Code that the decks do not run is not necessarily unreachable. Only the "no
+code" column shows that. C and C++ sources are not measured.
+
 ## Variant similarity (MRG01)
 
 ```sh

@@ -5314,9 +5314,87 @@ Tasks:
   The DEBUG_MOD edit is in the NVEL repository and needs its own commit
   there before mFVS moves its pin from `764c8a3`.
 
-- [ ] **DOR08 — Measure unreachable branches in live code.** Build the 24 defaults with coverage and run the existing decks, adding none. Report branches and routines never executed, per family. Report only: removal waits for DOR02–DOR07. Acceptance: the report, and a recorded decision on whether a removal task follows.
+- [x] **DOR08 — Measure unreachable branches in live code.** Build the 24 defaults with coverage and run the existing decks, adding none. Report branches and routines never executed, per family. Report only: removal waits for DOR02–DOR07. Acceptance: the report, and a recorded decision on whether a removal task follows.
+
+  Result, 7 December 2026 (`4db0992c`, NVEL `8b25fef`, macOS arm64, GNU
+  Fortran 15.2.0). **Decision: no general removal task follows.** The decks leave
+  much code unrun, but that alone does not show it to be unreachable. DOR10
+  covers the few items that are.
+
+  The new `tests/parity/branch_coverage.py` builds the program at `-O0` with
+  gcov and runs every deck of the 24 defaults. No deck was added. The outputs
+  match the ordinary build's, including restart files, except for two ON
+  tables affected by [bug 114](FOUND_BUGS.md#114-on-writes-no-fvs_invreference-rows-when-it-uses-nvel-volume-equations),
+  which this comparison found. Code counts as run if any variant ran it.
+
+  | Family | Routines | Not run | ENTRYs not called | Statements | Not run, in unrun routines | Not run, in run routines | Branch outcomes | Not taken |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | MOD09:API | 77 | 68 | 0 | 1,385 | 1,105 | 76 | 158 | 62 |
+  | MOD10:helpers | 23 | 2 | 0 | 495 | 75 | 22 | 174 | 15 |
+  | MOD11:database | 76 | 2 | 0 | 5,935 | 6 | 1,108 | 2,290 | 694 |
+  | MOD11:input-report-expression | 62 | 10 | 1 | 7,096 | 185 | 3,708 | 2,837 | 1,121 |
+  | MOD12:equations | 832 | 82 | 15 | 23,042 | 2,200 | 7,583 | 9,391 | 3,362 |
+  | MOD13:core | 441 | 69 | 39 | 30,372 | 1,863 | 7,510 | 13,402 | 3,886 |
+  | MOD13:restart | 32 | 2 | 0 | 2,578 | 213 | 61 | 130 | 35 |
+  | MOD14:clim | 10 | 1 | 0 | 857 | 10 | 92 | 517 | 150 |
+  | MOD14:covr | 15 | 9 | 1 | 1,227 | 781 | 391 | 22 | 11 |
+  | MOD14:econ | 33 | 7 | 0 | 1,214 | 74 | 582 | 246 | 81 |
+  | MOD14:estb | 23 | 0 | 1 | 2,159 | 0 | 416 | 885 | 195 |
+  | MOD14:fire | 155 | 29 | 19 | 12,565 | 1,405 | 3,727 | 3,714 | 1,149 |
+  | MOD14:mistoe | 20 | 1 | 0 | 544 | 19 | 225 | 156 | 62 |
+  | MOD14:newmist | 36 | 0 | 0 | 1,630 | 0 | 453 | 395 | 122 |
+  | MOD14:organon | 5 | 3 | 0 | 387 | 328 | 13 | 22 | 11 |
+  | MOD14:rd | 86 | 9 | 0 | 5,049 | 943 | 1,522 | 1,329 | 472 |
+  | MOD14:strp | 6 | 0 | 0 | 1,481 | 0 | 571 | 400 | 110 |
+  | NVEL | 416 | 294 | 3 | 19,742 | 11,671 | 3,170 | 3,347 | 942 |
+  | ORGANON | 175 | 101 | 0 | 4,491 | 1,806 | 804 | 908 | 323 |
+  | Total | 2,523 | 689 | 79 | 122,249 | 22,684 | 32,034 | 40,323 | 12,803 |
+
+  Branch outcomes are counted only for decisions that ran. Without the API,
+  NVEL and ORGANON, the decks ran 1,629 of 1,855 routines and 63% of the
+  statements. `--family` lists each routine and line.
+
+  Most of the model routines that never ran are there for input the decks do
+  not contain. Apart from the BC routines below, they were grouped by name and
+  caller, not traced one by one:
+
+  | Group | Examples |
+  |---|---|
+  | Keyword and option handlers | SETCUBICDFLTS, INVBFDEFECT, FMPHOTOVAL, FMPHOTOCODE, the FMK fire keywords, ORIN and ORG_INTREE |
+  | Optional output and extensions | SVCWD and SVGRND (fire in the visualization files), most of the cover model, root disease spore infection |
+  | Component configuration files | READ_COMPONENT_CONFIG and the PREPARE routines, covered by `check_component_donors.py` |
+  | Volume methods the decks do not select | CFVOL for IE, KT and LS, BFVOL, and several LOGS routines |
+  | Event monitor functions | The FMEV entries |
+  | Extension stub entries | ENTRY points such as BMKEY, DFBKEY and MPKEY |
+
+  The API routines serve library clients, which the decks do not use.
+
+  GNU Fortran emitted no code for 239 statements in routines that ran. The
+  measurement itself shows these to be dead:
+
+  | Statements | Location | Decision |
+  |---:|---|---|
+  | 200 | Extension stubs in `base/ex*.f90` | Keep. They follow `if (.true.) return` to suppress unused-argument warnings. |
+  | 36 | NVEL: 35 in R6DIBS, and an empty IF in SCRIB | Keep, as in DOR06. |
+  | 1 | `vbase/regent_mod.f90`, REGEC | Keep. `if (DK .lt. DK)` is a probable typing error, now [bug 115](FOUND_BUGS.md#115-ecs-small-tree-diameter-check-compares-dk-with-itself). |
+  | 2 | An error call in READ_STAND_KEYWORDS and a debug WRITE in HTGF_UT, each after a GO TO | Remove in DOR10. |
+
+  Tracing the largest unrun group showed ten more dead routines, in
+  `volume/voleqdef_bc_mod.f90`: GETVARIANT_BC and the region 2 to 10 routines
+  R2_EQN_BC through R10_EQN_BC (1,984 lines, 849 statements). FORKOD_BC resets
+  BC's forest code to 0 after every keyword or database value, so SITSET asks
+  for region 0 and VOLEQNUM for region 1. Every call passes the variant code,
+  so GETVARIANT_BC is not needed.
+
+  Of the 689 routines that never ran, 138 also have no path from a root in
+  `dormant_code.py`. NVEL has 122 and ORGANON 13. The other three are the
+  `FVSVOL` wrapper and `GETEQN`, known since DOR01, and
+  LOAD_FIRE_SPECIES_ROW (`fire/base/fmspecies_mod.f90`), which lost its last
+  caller in an MRG03 merge.
 
 - [ ] **DOR09 — Decide on `changeNotes/`.** It is 531 files and 37,138 lines outside the build. Whether to move or archive it is a documentation decision, and it stays excluded unless decided here. Acceptance: a recorded decision.
+
+- [ ] **DOR10 — Remove the code that DOR08 showed to be dead.** GETVARIANT_BC and R2_EQN_BC through R10_EQN_BC with their branches in VOLEQDEF_BC; the unreachable error call in READ_STAND_KEYWORDS and debug WRITE in HTGF_UT; and LOAD_FIRE_SPECIES_ROW. Decide GETEQN, the external FVSVOL wrapper, and the ENTRY name ONHTDBH left by DOR04. Confirm first that no external consumer needs the BC routines. Acceptance: a decision per item, and bit-identical results for all 24 defaults.
 
 This follow-on starts after MOD27, so removals do not collide with batches still moving the same lines. Each removal batch is verified by the 24-default corrected-reference suite and recorded as a dated outcome line under the task that made it.
 
