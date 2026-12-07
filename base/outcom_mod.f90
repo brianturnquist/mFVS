@@ -200,8 +200,8 @@ module OUTCOM_MOD
   !              ATTRIBUTE(22)--THE ATTRIBUTES ARE LISTED IN **SUMOUT**
   !    ITITLE -- A 72 CHAR TITLE.
 
-  ! Restart files transfer 20 words per saved cycle from the flat IOSUM prefix.
+  ! Restart files transfer the rows saved so far.
   ! This real view shares those words, including words 21 and 22 of column one.
-  real :: ROSUM(20,MAXCY1)
+  real :: ROSUM(22,MAXCY1)
   equivalence (ROSUM,IOSUM)
 end module OUTCOM_MOD

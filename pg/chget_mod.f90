@@ -17,6 +17,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use EXMIST_MOD, only: MSCHGET
     use PUTGETSUBS_MOD, only: CHREAD
+    use RESTART_STATE_MOD, only: RESTART_TEXT
     use VARGET_MOD, only: VARCHGET
     use OUTCOM_MOD, only: ITITLE, IONSP, IOSPAC, IOSPBR, IOSPBV, IOSPCT, IOSPCV, IOSPMC, &
          &IOSPMO, IOSPMR, IOSPRT, IOSPTT, IOSPTV, IOSPSC, IOSPSR
@@ -59,6 +60,7 @@ contains
     end do
 
     if (LBSETS) then
+       SLSET = ' '
        if (LENSLS.gt.0) then
           do K = 1,LENSLS
              call CHREAD (CBUFF,IPNT,LNCBUF,SLSET(K:K),2)
@@ -69,6 +71,7 @@ contains
           do I = 1,IEVA-1
              J = LENAGL(I)
              if (J.ge.1) then
+                AGLSET(I) = ' '
                 do K = 1,J
                    call CHREAD (CBUFF,IPNT,LNCBUF,AGLSET(I)(K:K),2)
                    30 continue
@@ -188,6 +191,7 @@ contains
     call DBSCHGET(CBUFF,IPNT,LNCBUF)
     call VARCHGET(CBUFF,IPNT,LNCBUF)
     call MSCHGET(CBUFF,IPNT,LNCBUF)
+    call RESTART_TEXT(.false.,CBUFF,IPNT,LNCBUF)
 
     !     Read dummy character as last read and finalize character
     !     variable retrieval, last parameter is 3 to specify.

@@ -15,6 +15,7 @@ module CROWN_TT_MOD
 contains
 
   subroutine CROWN_TT
+    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use RANN_MOD, only: RANN
     use DUBSCR_MOD, only: DUBSCR
@@ -48,11 +49,11 @@ contains
     logical :: DEBUG
     integer :: JJ,NTODO,I,NP,IACTK,IDATE,IDT,ISPCC,IGRP,IULIM,IG,IGSP
     integer :: J1,ISPC,I1,I2,I3,IITRE,ICRI
-    integer :: MYACTS(1),ICFLG(MAXSP),ISORT(MAXTRE)
+    integer :: MYACTS(1),ISORT(MAXTRE)
     real    :: CR,TPCCF,TPCT,CL,HD,HN,CRMAX,CRLN,PDIFPY,CHG
     real    :: RNUMB,X,SCALE,H,D,C,A,B,ACRNEW,RELSDI,HF
     real    :: CRNEW(MAXTRE),WEIBA(MAXSP),WEIBB0(MAXSP),PRM(5),WEIBB1(MAXSP),WEIBC0(MAXSP),&
-         &WEIBC1(MAXSP),C0(MAXSP),C1(MAXSP),CRNMLT(MAXSP),DLOW(MAXSP),DHI(MAXSP)
+         &WEIBC1(MAXSP),C0(MAXSP),C1(MAXSP)
 
     data MYACTS/81/
 
@@ -507,10 +508,6 @@ contains
          &0.0,      0.0, -0.01604, -0.01516,      0.0,&
          &-0.01604, -0.06298,      0.0/
 
-    data CRNMLT/MAXSP*1.0/
-    data ICFLG/MAXSP*0/
-    data DLOW/MAXSP*0.0/
-    data DHI/MAXSP*99.0/
     return
   end subroutine CROWN_TT
 

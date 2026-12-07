@@ -10,6 +10,9 @@ module DBSPPGET_MOD
   private
   public :: DBSPPGET, DBSCHGET
 
+  ! Connections that were open when the stand was stored.
+  logical, save :: REOPEN_IN = .false., REOPEN_OUT = .false.
+
 contains
 
   subroutine DBSPPGET (WK3, IPNT, ILIMIT)
@@ -19,7 +22,7 @@ contains
          &IDM1, IDM2, IDM3, IDM5, IDM6, IFUELC, IBURN, IMORTF, ISSUM, ISDET, ISTRCLAS, IBMMAIN, &
          &IBMBKP, IBMTREE, IBMVOL, IDBSECON, ISPOUT6, ISPOUT17, IDWDVOL, IDWDCOV, IATRTLIST, &
          &IRD1, IRD2, IRD3, ISPOUT21, ISPOUT23, ISPOUT30, ISPOUT31, ICLIM, I_CMPU, IADDCMPU, &
-         &ICMRPT, ICHRPT, ICANPR, IOUTDBREF, IINDBREF, ICALIB, ISTATS1, ISTATS2, IREG1, IREG2, &
+         &ICMRPT, ICHRPT, ICANPR, ICALIB, ISTATS1, ISTATS2, IREG1, IREG2, &
          &IREG3, IREG4, IREG5, IPOTFIREC, IVBCSUM, IVBCTRELST, IVBCCUTLST, IVBCATRLST, IRGIN, &
          &LENSTRINGS
     implicit none
@@ -74,8 +77,8 @@ contains
     IDWDCOV = INTS( 38)
     ! Make sure the databases are closed
     call DBSCLOSE(.true.,.true.)
-    if (INTS(39).eq.1) IinDBref = -1 ! signal to reopen
-    if (INTS(40).eq.1) IoutDBref = -1
+    REOPEN_IN = INTS(39).eq.1
+    REOPEN_OUT = INTS(40).eq.1
     ICLIM = INTS( 41)
     IRD1 = INTS( 42)
     IRD2 = INTS( 43)
@@ -102,7 +105,7 @@ contains
   subroutine DBSCHGET (CBUFF, IPNT, LNCBUF)
     use DBSOPEN_MOD, only: DBSOPEN
     use PUTGETSUBS_MOD, only: CHREAD
-    use DB_STATE_MOD, only: IOUTDBREF, IINDBREF, DSNOUT, DSNIN, KEYFNAME, LENSTRINGS, CASEID
+    use DB_STATE_MOD, only: DSNOUT, DSNIN, KEYFNAME, LENSTRINGS, CASEID
     implicit none
 
     !  **DBSCHGET--DBS DATE OF LAST REVISION: 05/14/2015
@@ -140,15 +143,13 @@ contains
 
     ! reopen connections that were in use.
 
-    if (IinDBref.eq.-1) then
-       IinDBref = 0
+    if (REOPEN_IN) then
        call DBSOPEN(.false.,.true.,KODE)
 
        if (KODE.eq.1) print *,"Reopen DBSIN failed. DSNIN=",&
             &TRIM(DSNIN)
     end if
-    if (IoutDBref.eq.-1) then
-       IoutDBref = 0
+    if (REOPEN_OUT) then
        call DBSOPEN(.true.,.false.,KODE)
 
        if (KODE.eq.1) print *,"Reopen DSNOUT failed. DSNOUT=",&

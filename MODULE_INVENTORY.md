@@ -247,10 +247,8 @@ or prerequisites for their affected batches, not prerequisites for ISTFNB:
   blanket initialization or permissive interfaces to force it through.
 - Bug 63: GNU initialization flags miss locals in procedures with ENTRY;
   ordinary output agreement is not a proof that those locals are defined.
-- Bug 60: RDPR's saved LYAREA is deliberately absent from restart data. The
-  first report in a new process starts from zero. Existing IE restarted and
-  continuous runs also differ in six tables; preserve each reference path
-  rather than claiming those two modes are equivalent.
+- Bug 60 and the other restart gaps were repaired in FIX07. Resumed runs must
+  match full runs (`tests/parity/check_restarts.py`).
 
 Deterministic equation/unit/report defects can remain frozen during an
 independent structural batch. Its affected paths still need defined,
@@ -335,10 +333,8 @@ moved the STATS, compression, establishment and SVS views beside their
 backing arrays. STATS still splits its work arrays at `MAXPLT+1` and
 `MAXSP+1`. MOD21 resolved BC's TAPER views in LOG_MOD, and the bug 90
 repair removed SITEFPRM's differently typed ORGANON views. Defer the remaining local equivalences to their owners.
-Keep current stream gaps, including RDPR's omitted LYAREA (bug 60),
-the IE/BC/ON differences from continuous
-projections, and the economics prefix (bug 72). Compare resumed runs
-with resumed runs. Follow the existing restart comparator's UUID
+FIX07 closed the stream gaps and added `RESTART_STATE_MOD`, whose routines
+both write and read. Resumed runs must match full runs. Follow the existing restart comparator's UUID
 normalization and use exact comparisons with the corrected and immediate
 references.
 

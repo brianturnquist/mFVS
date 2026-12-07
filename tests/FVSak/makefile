@@ -1,5 +1,5 @@
 
-all : akt01 akt02 AKExtStubs AKRegen AKVolumeDate test_symbolic_ops_allfunc test_symbolic_ops_negative AKFix05
+all : akt01 akt02 AKExtStubs AKRegen AKVolumeDate test_symbolic_ops_allfunc test_symbolic_ops_negative AKFix05 AKFix07
 
 akt01 : 
 	@echo Test akt01, basic functionality 
@@ -55,6 +55,20 @@ AKFix05 :
 	rm -f AKFix05.db AKFix05.out AKFix05.sum AKFix05.trl
 	-../../bin/FVS --variant=ak --keywordfile=AKFix05.key
 	@echo "Test AKFix05 ended"
+
+AKFix07 :
+	@echo "Test AKFix07 (FIX07: straight run, then stop in 2020 and restart)"
+	rm -f AKFix07.db AKFix07.out AKFix07.sum AKFix07_full.sum AKFix07_full.out AKFix07.stop
+	-../../bin/FVS --variant=ak --keywordfile=AKFix07.key
+	-grep -v "\-999" AKFix07.sum > AKFix07_full.sum
+	-mv AKFix07.out AKFix07_full.out
+	rm -f AKFix07.db
+	-../../bin/FVS --variant=ak --keywordfile=AKFix07.key --stoppoint=2,2020,AKFix07.stop
+	-../../bin/FVS --variant=ak --restart=AKFix07.stop
+	-grep -v "\-999" AKFix07.sum > AKFix07.tmp
+	-diff -w AKFix07_full.sum AKFix07.tmp
+	rm -f AKFix07.tmp
+	@echo "Test AKFix07 ended"
 
 clean : 
 	rm -rfv akt.stop akt01.out akt01.sng akt01.sum FVS_Data.db FVSOut.db

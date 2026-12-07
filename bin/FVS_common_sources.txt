@@ -501,6 +501,7 @@
 ../pg/putgetsp_mod.f90
 ../pg/putgettr_mod.f90
 ../pg/putgetsubs_mod.f90
+../pg/restart_state_mod.f90
 ../pg/putstd_mod.f90
 ../pg/stash_mod.f90
 ../vbase/varget_mod.f90

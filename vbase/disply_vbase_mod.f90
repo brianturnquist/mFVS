@@ -76,6 +76,9 @@ contains
 
     if (.not.LSTART.or.ITABLE(2).eq.1) go to 10
     IRT = 0
+    !  DISCARD THE SAMPLE TREES OF A STAND THAT STOPPED BEFORE PRINTING THEM.
+
+    rewind JOTREE
     write (JOTREE) IRT,NPLT,MGMID
     10 continue
     if (ICL6.lt.0) go to 34

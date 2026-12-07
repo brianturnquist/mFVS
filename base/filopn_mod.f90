@@ -91,6 +91,14 @@ contains
              open(unit = JOLIST,file = trim(cname),err = 102)
              close(unit = JOLIST, STATUS = 'delete')
           end if
+          ! SUMOUT appends to the summary file, so that a restarted run keeps
+          ! the summaries of the stands that had finished.
+          cname = KWDFIL(:lenkey)//".sum"
+          inquire(unit = JOSUM,opened = LOPEN)
+          if (.not.LOPEN) then
+             open(unit = JOSUM,file = trim(cname),err = 102)
+             close(unit = JOSUM, STATUS = 'delete')
+          end if
           cname = KWDFIL(:lenkey)//".fst"
           inquire(unit = KOLIST,opened = LOPEN)
           if (.not.LOPEN) then

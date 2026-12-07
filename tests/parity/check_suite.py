@@ -42,6 +42,8 @@ PROCESS_STATUS = re.compile(re.escape(STATUS_PREFIX) + r"(-?\d+)")
 # Earlier stores have no per-invocation status and must be rebuilt.
 RUN_RESULT_VERSION = 2
 UUID_BYTES = re.compile(UUID.pattern.encode())
+# The version, revision and run time in a stored report heading (FIX07).
+HEADING_BYTES = re.compile(rb"FOREST VEGETATION SIMULATOR     VERSION [^\n\0]*")
 WINDOWS = sys.platform == "win32"
 
 
@@ -265,10 +267,10 @@ def build_and_run(tree: Path, variant: str, tests: dict[str, str], store: Path,
 
 
 def restart_bytes(path: Path) -> bytes:
-    """Restart files are binary. Replace run identifiers, keeping every offset."""
+    """Restart files are binary. Replace run identifiers and report headings, keeping every offset."""
     seen: dict[bytes, bytes] = {}
     return UUID_BYTES.sub(lambda m: seen.setdefault(m[0], (b"<UUID-%04d>" % len(seen)).ljust(36)),
-                          path.read_bytes())
+                          HEADING_BYTES.sub(lambda m: b"<HEADING>".ljust(len(m[0])), path.read_bytes()))
 
 
 def restart_difference(left: Path, right: Path, variant: str,

@@ -16,6 +16,7 @@ module CROWN_BC_MOD
 contains
 
   subroutine CROWN_BC
+    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN
@@ -91,8 +92,8 @@ contains
 
     logical :: DEBUG
 
-    real    :: CRNMLT(MAXSP),DLOW(MAXSP),DHI(MAXSP),PRM(5),CHG,PDIFPY
-    integer :: MYACTS(1),ICFLG(MAXSP),NTODO,IDATE,IACTK,NP,IDT
+    real    :: PRM(5),CHG,PDIFPY
+    integer :: MYACTS(1),NTODO,IDATE,IACTK,NP,IDT
     integer :: ISPCC,IGRP,IULIM,IG,IGSP
     integer :: IZN,ISPC,I1,I2,I3,I,ICRI,J
     integer :: OLDZN
@@ -670,10 +671,6 @@ contains
 
     !  V3: LOCATE ZONE; DEFAULTS TO ICH (IZN=1) IF NO MATCH
 
-    data CRNMLT /MAXSP*1.0/
-    data ICFLG  /MAXSP*0/
-    data DLOW   /MAXSP*0.0/
-    data DHI    /MAXSP*99.0/
 
     if (LV2ATV) then
        do I = 1,CFG_MAXSP

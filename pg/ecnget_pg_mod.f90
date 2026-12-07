@@ -17,7 +17,6 @@ contains
   subroutine ECNGET_PG (WK3,IPNT,ILIMIT)
     use VARCFG_MOD, only: CFG_MAXSP
     use PUTGETSP_MOD, only: BFRDSP,IFRDSP,LFRDSP
-    use PUTGETTR_MOD, only: BFRDTR
     use PUTGETSUBS_MOD, only: IFREAD, LFREAD, BFREAD
     use ECNCOM_MOD, only: MAX_KEYWORDS, MAX_LOGS, MAX_PLANT_COSTS, MAX_RATES, MAX_REV_UNITS, &
          &TPA, FT3_100, ANNCOSTCNT, ANNREVCNT, ECONSTARTYEAR, FIXHRVCNT, FIXPCTCNT, &
@@ -195,11 +194,13 @@ contains
 
     call BFRDSP (WK3,IPNT,ILIMIT,hrvRevRate,MAX_REV_UNITS*MAX_KEYWORDS*MAX_RATES,2)
 
-    !  SEE ECNPUT: SAME WORDS AS BEFORE AT ANY STORAGE SIZE (SP06); BUG 72.
-    call BFRDTR (WK3,IPNT,ILIMIT,logBfVol,ITRN*MAX_LOGS,         2)
-    call BFRDTR (WK3,IPNT,ILIMIT,logDibBf, ITRN*MAX_LOGS,        2)
-    call BFRDTR (WK3,IPNT,ILIMIT,logFt3Vol,ITRN*MAX_LOGS,        2)
-    call BFRDTR (WK3,IPNT,ILIMIT,logDibFt3,ITRN*MAX_LOGS,        2)
+    !  EVERY LOG OF THE LIVE TREES.
+    do I = 1,MAX_LOGS
+       call BFREAD (WK3,IPNT,ILIMIT,logBfVol(1,I),ITRN,          2)
+       call BFREAD (WK3,IPNT,ILIMIT,logDibBf(1,I),ITRN,          2)
+       call BFREAD (WK3,IPNT,ILIMIT,logFt3Vol(1,I),ITRN,          2)
+       call BFREAD (WK3,IPNT,ILIMIT,logDibFt3(1,I),ITRN,          2)
+    end do
     call BFREAD (WK3,IPNT,ILIMIT,hrvCstAmt,    MAX_COSTS,        2)
     call BFREAD (WK3,IPNT,ILIMIT,hrvRvnAmt,    NHRVSP,           2)
     call BFREAD (WK3,IPNT,ILIMIT,undiscCost,   MAX_YEARS,        2)

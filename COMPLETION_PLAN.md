@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 126 entries. The tasks below cover 80. The other 46 were
+FOUND_BUGS.md has 136 entries. The tasks below cover 90. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -300,20 +300,55 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   and MINHARV can be met by merchantable volume, so thinnings that use it can now
   happen. Keyword files that test BC or ON event-monitor variables may need new
   thresholds (21). ON's last mean annual increment still uses total volume, which
-  needs a decision. After the commit, set `CORRECTED_REFERENCE` to it.
+  needs a decision. `CORRECTED_REFERENCE` has been FIX06's commit, `8f25241b`, since
+  FIX07 began.
 
-- [ ] **FIX07: fix restarts.** Diagnose all of these before changing the
+- [x] **FIX07: fix restarts.** Diagnose all of these before changing the
   layout, so that it changes only once (D3). A resumed run must match the
   uninterrupted run.
-  - [ ] 70 (ON): find the cause. BC's part is bug 93.
-  - [ ] 60: save the previous diseased area. Also explain why IE's
+  - [x] 70 (ON): find the cause. BC's part is bug 93.
+  - [x] 60: save the previous diseased area. Also explain why IE's
     `DBReportTest` differs in six tables after a restart.
-  - [ ] 72: save the logs of live trees, or nothing if ECVOLS always
+  - [x] 72: save the logs of live trees, or nothing if ECVOLS always
     recalculates them.
-  - [ ] 91 (AK): save the active crown-ratio multipliers.
-  - [ ] 93 (BC): save the NISI mistletoe state. Audit all of `DMCOM_MOD`.
-  - [ ] 94: restore the snag fall rates when SVS runs without the fire model.
-  - [ ] 87: reopen the FVSSTAND file and append to it.
+  - [x] 91 (AK): save the active crown-ratio multipliers.
+  - [x] 93 (BC): save the NISI mistletoe state. Audit all of `DMCOM_MOD`.
+  - [x] 94: restore the snag fall rates when SVS runs without the fire model.
+  - [x] 87: reopen the FVSSTAND file and append to it.
+  - [x] 131: save the other state that restarts lost.
+  - [x] 132: save the dead trees at stop point 7.
+  - [x] 133: do not recalculate changed values when a cycle resumes.
+  - [x] 134: rewind the sample-tree file for each stand.
+  - [x] 135: keep the reports and summaries of every stand.
+  - [x] 136: take root-disease merchantable volume from `MCFV`.
+
+  *Done 7 December 2026.* Resumed runs now match full runs at all seven stop points
+  for the 110 decks that can be tested. With the old program, 52 of 108 differed at
+  stop point 2. Two outputs are excluded because one stand changes the next in the full
+  run: `OPFix04` (128) and BC's mistletoe tree list in `YSM-SkyRanch` (129). The new
+  `check_restarts.py` makes this comparison, and `AKFix07` and `IEFix07` are new decks.
+
+  Runs without a restart match `8f25241b`, except for root-disease merchantable volume
+  (136). Examples of resumed runs:
+
+  | Bug | Variants | Full run | Resumed before | Resumed now |
+  |---|---|---|---|---|
+  | 70 | ON | Hardwood test in 2024: 719 trees/ha | 706 | 719 |
+  | 72 | U.S. | IE harvest, one log class: 3,351 board feet | 3,562 | 3,351 |
+  | 93 | BC | `BCRestart`: 126 infected trees/ha | 272 | 126 |
+  | 131 | All | NE stand with sprouts in 2010: 646 trees/acre | 375 | 646 |
+  | 131 | All | SN shrub fuel: 1.4 tons/acre | 0.03 | 1.4 |
+  | 135 | All | Fire reports of later stands | Missing | Printed |
+
+  Stop files now start with a format number (2) and the variant. Older files, and files
+  from another variant, are refused with a message. Change the number whenever the
+  stored fields change. Stop files are about 30 percent larger (IE test) and much larger
+  with BC's `NEWSPRED`. A new run now deletes an old `.sum` file, and a resumed run adds
+  to it. The sample-tree table is still turned off by a stop, as before.
+
+  127 to 130 are new and open. They are not restart defects: one stand or tree affects
+  the next. Repairing all but 129 changes results, so they are in FIX08a. After the
+  commit, set `CORRECTED_REFERENCE` to it.
 
 - [ ] **FIX08: fix diagnostics and database handling.** Model results must not
   change.
@@ -325,6 +360,13 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
     BRATIO explicitly in `vbase/morts_vbase_mod.f90`.
   - [ ] 66: bind stand IDs in SQL, and stop the remaining writers from
     committing a caller's transaction.
+
+- [ ] **FIX08a: stop one stand or tree from changing the next.** These change
+  results.
+  - [ ] 127: start new trees without an old crown or merchantable height.
+  - [ ] 128 (OP): reset ORGANON's growth, mortality and crown arrays.
+  - [ ] 129 (BC): reset the mistletoe values listed for the inventory year.
+  - [ ] 130: reset CRNMULT settings when a stand starts.
 
 - [ ] **FIX09: close the phase.**
   - Confirm that every entry in FOUND_BUGS.md is repaired or has a recorded

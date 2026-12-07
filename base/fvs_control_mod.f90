@@ -12,6 +12,12 @@ module FVS_CONTROL_MOD
   implicit none
   private
 
+  ! A stop file starts with this name, the format number and the variant.
+  ! Change the number whenever the stored fields change (PUTSTD, CHPUT and the
+  ! routines they call).
+  character(len=8), parameter :: STOP_FILE = 'mFVSstop'
+  integer, parameter :: STOP_FORMAT = 2
+
   public :: fvsSetCmdLine, fvsRestart, fvsRestartLastStand
   public :: fvsStopPoint, getAmStopping
 
@@ -36,6 +42,8 @@ contains
     character(len=256) :: arg
     character(len=lenCL) :: theCmdLine
     character(len=1024) :: cmdLcopy
+    character(len=8) :: fileid
+    character(len=2) :: filevar
     character(len=:), allocatable :: CONFIG_PATH,OPTION
     type(COMPONENT_CONFIG) :: CONFIG
 
@@ -196,13 +204,30 @@ contains
        30 continue
        print *,"Restart open error on file=",trim(restartfile)
        fvsRtnCode = 1
+       IRTNCD = fvsRtnCode
        return
        40 continue
+       read (jdstash,iostat = irtn) fileid,n,filevar
+       if (irtn /= 0 .or. fileid /= STOP_FILE .or. n /= STOP_FORMAT) then
+          print *,"Cannot restart: this version of FVS did not write ",trim(restartfile), &
+               & ". Run the simulation again to its stop point."
+          fvsRtnCode = 1
+          IRTNCD = fvsRtnCode
+          return
+       end if
+       if (filevar /= CFG_VARIANTCD) then
+          print *,"Cannot restart: variant ",filevar," wrote ",trim(restartfile), &
+               & ", not variant ",CFG_VARIANTCD,"."
+          fvsRtnCode = 1
+          IRTNCD = fvsRtnCode
+          return
+       end if
        read (jdstash,end = 42) restartcode,oldstopyr,i,keywordfile(:i)
        goto 43
        42 continue
        print *,"Premature end of data on file=",trim(restartfile)
        fvsRtnCode = 1
+       IRTNCD = fvsRtnCode
        return
        43 continue
        write (*,44) restartfile(:len_trim(restartfile)), &
@@ -424,6 +449,7 @@ contains
     if (jstash /= -1) then
        if (firstWrite == 1) then
           i = len_trim(keywordfile)
+          write (jstash) STOP_FILE,STOP_FORMAT,CFG_VARIANTCD
           write (jstash) LOCODE,tmpyr,i,keywordfile(:i)
           call flush(jstash)
           firstWrite = 0

@@ -209,6 +209,13 @@ def repair_fmcroww(text: str) -> str:
     return text
 
 
+def repair_sumout(text: str) -> str:
+    """Bug 135: a resumed run adds to the summary file."""
+    text, count = re.subn(r"STATUS = 'replace'", "POSITION = 'append'", text)
+    assert count == 1
+    return text
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
@@ -227,6 +234,8 @@ REPAIRS = {
        for v in ("ak", "bm", "ca", "ci", "ec", "em", "ie", "op", "pn", "so", "tt", "ut", "ws")},
     "canada/fire/bc/fmcroww_bc_mod.f90": repair_fmcroww,
     "fire/base/fmcroww_base_mod.f90": repair_fmcroww,
+    "vbase/sumout_vbase_mod.f90": repair_sumout,
+    "metric/vbase/sumout_metric_mod.f90": repair_sumout,
 }
 
 

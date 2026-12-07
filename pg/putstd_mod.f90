@@ -25,6 +25,7 @@ contains
     use EXRD_MOD, only: RDATV, RDPPPT
     use EXMIST_MOD, only: MISACT, MSPPPT
     use GENRPT_MOD, only: GETNRPTS
+    use RESTART_STATE_MOD, only: RESTART_STATE
     use PUTGETSUBS_MOD, only: IFWRIT, LFWRIT, BFWRIT
     use VARPUT_MOD, only: VARPUT
     use FMPPPUT_MOD, only: FMPPPUT
@@ -720,7 +721,7 @@ contains
     call BFWRIT (WK3,IPNT,ILIMIT,RHCON,  CFG_MAXSP,     2)
     K = ICYC+1
     do I = 1,K
-       call BFWRIT (WK3,IPNT,ILIMIT,ROSUM(1,I),20,     2)
+       call BFWRIT (WK3,IPNT,ILIMIT,ROSUM(1,I),22,     2)
        20 continue
     end do
     call BFWRIT (WK3,IPNT,ILIMIT,RSEED,   2,        2)
@@ -838,9 +839,9 @@ contains
     !     CALL BWEPPATV (LBWE)
     !     IF (LBWE) CALL BWEPPPT (WK3,IPNT,ILIMIT,1)
 
-    !     WRITE THE FIRE MODEL VARIABLES
+    !     WRITE THE FIRE MODEL VARIABLES. SVS ALSO USES THEM, TO DROP ITS SNAGS.
 
-    if (LFM) call FMPPPUT (WK3,IPNT,ILIMIT)
+    if (LFM .or. JSVOUT.ne.0) call FMPPPUT (WK3,IPNT,ILIMIT)
 
     !     WRITE THE ECONOMIC MODEL VARIABLES
 
@@ -853,6 +854,10 @@ contains
     !     WRITE THE CLIMATE-FVS VARIABLES
 
     call CLPUT (WK3,IPNT,ILIMIT)
+
+    !     WRITE THE STATE ADDED IN FORMAT 2.
+
+    call RESTART_STATE (.true.,WK3,IPNT,ILIMIT)
 
     !     WRITE THE LAST REAL VARIABLE.
 

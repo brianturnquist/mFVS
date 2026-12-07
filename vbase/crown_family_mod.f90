@@ -43,14 +43,15 @@ module CROWN_FAMILY_MOD
        &MAXSP_NE, MAXSP_ON, MAXSP_PN, MAXSP_SN, MAXSP_SO, MAXSP_UT, MAXSP_WC
   implicit none
   private
-  public :: CROWN_FAMILY, CRCONS_FAMILY
+  public :: CROWN_FAMILY, CRCONS_FAMILY, CRMULT, CRDLOW, CRDHI, ICRFLG
 
   include 'PRGPRM.f90'
 
   ! CRNMULT settings by species: multiplier, diameter limits and the flag
   ! that ends the multiplier after the inventory crowns are dubbed. They
   ! persist between calls and stands. A process runs one variant, so the
-  ! variants can share the storage. AK keeps its own copy in CRCOEF_MOD.
+  ! variants can share the storage, as do the separate BC, CI, CR, IE, TT and
+  ! WS routines. AK keeps its own copy in CRCOEF_MOD. Restart files hold them.
   real, save    :: CRMULT(MAXSP) = 1.0, CRDLOW(MAXSP) = 0.0, CRDHI(MAXSP) = 99.0
   integer, save :: ICRFLG(MAXSP) = 0
 

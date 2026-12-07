@@ -278,7 +278,7 @@ contains
     call BFREAD (WK3, IPNT, ILIMIT, CORFAC,        4     , 2)
     do I = 0,5
        call BFREAD (WK3, IPNT, ILIMIT, CROWNW(1,I), ITRN , 2)
-       call BFREAD (WK3, IPNT, ILIMIT, OLDCRW(1,I), ITRN , 2)
+       call BFREAD (WK3, IPNT, ILIMIT, OLDCRW(1,I), CFG_MAXTRE, 2)
     end do
     call BFREAD (WK3, IPNT, ILIMIT, CURKIL, ITRN         , 2)
     call BFREAD (WK3, IPNT, ILIMIT, CWD, 3*MXFLCL*2*5    , 2)
@@ -322,8 +322,10 @@ contains
     call BFREAD (WK3, IPNT, ILIMIT, MOIS, 2*5            , 2)
     call BFREAD (WK3, IPNT, ILIMIT, MOISEX, MXDFMD       , 2)
     call BFREAD (WK3, IPNT, ILIMIT, OFFSET, NFLPTS       , 2)
-    call BFREAD (WK3, IPNT, ILIMIT, OLDCRL, ITRN         , 2)
-    call BFREAD (WK3, IPNT, ILIMIT, OLDHT,  ITRN         , 2)
+    ! Trees established later start with the old crown left in their record
+    ! (bug 127), so all records are kept.
+    call BFREAD (WK3, IPNT, ILIMIT, OLDCRL, CFG_MAXTRE   , 2)
+    call BFREAD (WK3, IPNT, ILIMIT, OLDHT,  CFG_MAXTRE   , 2)
     call BFREAD (WK3, IPNT, ILIMIT, PBFRIH, NSNAGZ       , 2)
     call BFREAD (WK3, IPNT, ILIMIT, PBFRIS, NSNAGZ       , 2)
     call BFREAD (WK3, IPNT, ILIMIT, PFLACR, 4*3          , 2)

@@ -10,7 +10,7 @@
 module FFERT_BASE_MOD
   implicit none
   private
-  public :: FFERT_BASE
+  public :: FFERT_BASE, IFFDAT, FFPRMS
 
   ! Fertilizer treatment date and parameters (former COMMON /FFCOM/), set in
   ! the first cycle and by each scheduled fertilizer activity (code 260).

@@ -14,6 +14,7 @@ module CROWN_CR_MOD
 contains
 
   subroutine CROWN_CR
+    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use BADIST_MOD, only: BADIST
     use BRATIO_MOD, only: BRATIO
@@ -46,8 +47,8 @@ contains
 
 
     ! Variables
-    real    :: CRNMLT(MAXSP),DLOW(MAXSP),DHI(MAXSP),CRNEW(MAXTRE),PRM(5)
-    integer :: ICFLG(MAXSP),MYACTS(1)
+    real    :: CRNEW(MAXTRE),PRM(5)
+    integer :: MYACTS(1)
     integer :: NTODO,I,NP,IACTK,IDATE,IDT,ISPCC,IGRP,IULIM,IG,IGSP,ISPC
     integer :: I1,I2,I3,ICLS,ICRI,JJ
     real    :: D,H,PCTI,TBAU,HF,DF,CR,CHG,PDIFPY,CRLN,CRMAX,HN,HD,CL
@@ -277,10 +278,6 @@ contains
 
     !  ENTRY POINT FOR LOADING CROWN RATIO MODEL COEFFICIENTS
 
-    data CRNMLT/MAXSP*1.0/
-    data ICFLG/MAXSP*0/
-    data DLOW/MAXSP*0.0/
-    data DHI/MAXSP*99.0/
     return
   end subroutine CROWN_CR
 

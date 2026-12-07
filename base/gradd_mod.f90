@@ -79,7 +79,10 @@ contains
     if (DEBUG) write (JOSTND,10) NPLT,ICYC,ISTOPRES
     10 format (/' IN GRADD, NPLT=',A26,'; ICYC=',I2,'; ISTOPRES=',I2)
     if (ISTOPRES.eq.5) goto 57
-    if (ISTOPRES.eq.6) goto 97
+    if (ISTOPRES.eq.6) then
+       call CVGO (LCVATV)
+       goto 97
+    end if
 
     !  CALL **MPBCUP** IF THERE IS A MOUNTAIN PINE BEETLE OUTBREAK THIS
     !  CYCLE. NOTE THAT DG MUST BE ON A YR-PERIOD BASIS FOR MPBMOD.

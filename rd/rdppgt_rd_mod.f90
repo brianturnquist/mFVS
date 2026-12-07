@@ -40,7 +40,8 @@ contains
          &RROBRD, RROBSC, RROBTS, RROOTT, RRPSWT, RRRATE, RRRSET, RRSARE, RRSDBH, RRSFRN, &
          &RRSRAD, RSLOP, SAREA, SDRATE, SHCENT, SPRQMD, SSSFAC, STCUT, STEMSI, STEMSL, TNJUMP, &
          &TSTEMS, TXP12, WINDN, WINDSP, WK22, XDBH, XHT, XMINKL, XMINLF, XMTH, XRRI, XRRS, &
-         &XXINF, YDBH, YHT, YRRI, YRRS, YTKILL, YYINF, OLDPRP, CDF, LBBON, LRTYPE, LXNOTE
+         &XXINF, YDBH, YHT, YRRI, YRRS, YTKILL, YYINF, OLDPRP, CDF, LBBON, LRTYPE, LXNOTE, &
+         &LYAREA
     use RDCRY_MOD, only: CRNSTO, PROBIN
     implicit none
 
@@ -221,6 +222,7 @@ contains
 
     !.... Read double precision scalars (random number seeds) from buffer.
 
+    call BFREAD (WK3, IPNT, ILIMIT, LYAREA, ITOTSP, 2)
     call BFREAD (WK3, IPNT, ILIMIT, SEED0, 2, 2)
     call BFREAD (WK3, IPNT, ILIMIT, SEED1, 2, 2)
 

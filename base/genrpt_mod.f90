@@ -9,7 +9,7 @@
 module GENRPT_MOD
   implicit none
   private
-  public :: GENRPT, GETID, GETLUN, GENPRT, GETNRPTS, SETNRPTS
+  public :: GENRPT, GETID, GETLUN, GENPRT, GETNRPTS, SETNRPTS, GETFILE, SETFILE
 
   ! Shared across the report entries, reset by GENRPT and GENPRT.
   integer, save :: JOSCRT, NRPTS, IFOPN
@@ -122,5 +122,20 @@ contains
     return
 
   end subroutine GENRPT
+
+  ! Restart files hold the text of the report file (RESTART_STATE_MOD). These
+  ! return its unit and whether it is open, and record that it was opened.
+
+  subroutine GETFILE (IUNIT,LOPEN)
+    integer :: IUNIT
+    logical :: LOPEN
+    IUNIT = JOSCRT
+    LOPEN = IFOPN.eq.1
+  end subroutine GETFILE
+
+  subroutine SETFILE (LOPEN)
+    logical :: LOPEN
+    IFOPN = merge(1,0,LOPEN)
+  end subroutine SETFILE
 
 end module GENRPT_MOD

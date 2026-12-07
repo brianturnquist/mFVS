@@ -63,13 +63,13 @@ contains
   contains
 
     subroutine PUTAK
-      use VARCFG_MOD, only: CFG_MAXPLT
+      use CRCOEF_MOD, only: CRNMLT, DHI, DLOW, ICFLG
       use PUTGETSUBS_MOD, only: IFWRIT, BFWRIT
 
       !  AK
 
       use ESCOMN_MOD, only: IFT0, OCURFT
-      use VARCOM_MOD, only: HTT11, HTT12, HTT13, XMAXPT
+      use VARCOM_MOD, only: HTT11, HTT12, HTT13
       use PLOT_MOD, only: IIFORTP
       integer :: MXL,MXI,MXR
       parameter (MXL = 1,MXI = 2,MXR = 5)
@@ -97,7 +97,10 @@ contains
       call BFWRIT (WK3, IPNT, ILIMIT, HTT11,     CFG_MAXSP,    2) ! from ESCOMN.F77
       call BFWRIT (WK3, IPNT, ILIMIT, HTT12,     CFG_MAXSP,    2)
       call BFWRIT (WK3, IPNT, ILIMIT, HTT13,     CFG_MAXSP,    2)
-      call BFWRIT (WK3, IPNT, ILIMIT, XMAXPT,    CFG_MAXPLT,   2)
+      call BFWRIT (WK3, IPNT, ILIMIT, CRNMLT,    CFG_MAXSP,    2) ! from CRCOEF_MOD
+      call BFWRIT (WK3, IPNT, ILIMIT, DLOW,      CFG_MAXSP,    2)
+      call BFWRIT (WK3, IPNT, ILIMIT, DHI,       CFG_MAXSP,    2)
+      call IFWRIT (WK3, IPNT, ILIMIT, ICFLG,     CFG_MAXSP,    2)
     end subroutine PUTAK
 
     subroutine PUTBC

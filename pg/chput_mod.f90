@@ -17,6 +17,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXSP
     use EXMIST_MOD, only: MSCHPUT
     use PUTGETSUBS_MOD, only: CHWRIT
+    use RESTART_STATE_MOD, only: RESTART_TEXT
     use VARPUT_MOD, only: VARCHPUT
     use OUTCOM_MOD, only: ITITLE, IONSP, IOSPAC, IOSPBR, IOSPBV, IOSPCT, IOSPCV, IOSPMC, &
          &IOSPMO, IOSPMR, IOSPRT, IOSPTT, IOSPTV, IOSPSC, IOSPSR
@@ -189,6 +190,7 @@ contains
     call DBSCHPUT(CBUFF,IPNT,LNCBUF)
     call VARCHPUT(CBUFF,IPNT,LNCBUF)
     call MSCHPUT(CBUFF,IPNT,LNCBUF)
+    call RESTART_TEXT(.true.,CBUFF,IPNT,LNCBUF)
 
     !     Store dummy character as last write and finalize character
     !     variable storage, last parameter is 3 to specify.

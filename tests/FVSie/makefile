@@ -1,7 +1,7 @@
 
 all : iet01 iet02 iet03 compress iedb calibStats DBReportTest econdb \
 	firedb climdb climate climatePutGet maxActs ccadj nested IELimit IEDiag IEStubOnly \
-	IECoreOptions IEFireTables IEFix03 IEFix04 IEFix05
+	IECoreOptions IEFireTables IEFix03 IEFix04 IEFix05 IEFix07
 
 iet01 :
 	@echo Test iet01, basic functionality
@@ -195,6 +195,20 @@ IEFix05 :
 	rm -f IEFix05.db IEFix05.out IEFix05.sum IEFix05.trl
 	-../../bin/FVS --variant=ie --keywordfile=IEFix05.key
 	@echo "Test IEFix05 ended"
+
+IEFix07 :
+	@echo "Test IEFix07 (FIX07: straight run, then stop in 2010 and restart)"
+	rm -f IEFix07.db IEFix07.out IEFix07.sum IEFix07_full.sum IEFix07_full.out IEFix07.stop IEFix07.fst
+	-../../bin/FVS --variant=ie --keywordfile=IEFix07.key
+	-grep -v "\-999" IEFix07.sum > IEFix07_full.sum
+	-mv IEFix07.out IEFix07_full.out
+	rm -f IEFix07.db
+	-../../bin/FVS --variant=ie --keywordfile=IEFix07.key --stoppoint=4,2010,IEFix07.stop
+	-../../bin/FVS --variant=ie --restart=IEFix07.stop
+	-grep -v "\-999" IEFix07.sum > IEFix07.tmp
+	-diff -w IEFix07_full.sum IEFix07.tmp
+	rm -f IEFix07.tmp
+	@echo "Test IEFix07 ended"
 
 clean : 
 #	remove calibStats files

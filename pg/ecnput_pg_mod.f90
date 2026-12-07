@@ -17,7 +17,6 @@ contains
   subroutine ECNPUT_PG (WK3,IPNT,ILIMIT)
     use VARCFG_MOD, only: CFG_MAXSP
     use PUTGETSP_MOD, only: BFWRSP,IFWRSP,LFWRSP
-    use PUTGETTR_MOD, only: BFWRTR
     use PUTGETSUBS_MOD, only: IFWRIT, LFWRIT, BFWRIT
     use ECNCOM_MOD, only: MAX_KEYWORDS, MAX_LOGS, MAX_PLANT_COSTS, MAX_RATES, MAX_REV_UNITS, &
          &TPA, FT3_100, ANNCOSTCNT, ANNREVCNT, ECONSTARTYEAR, FIXHRVCNT, FIXPCTCNT, &
@@ -195,13 +194,13 @@ contains
 
     call BFWRSP (WK3,IPNT,ILIMIT,hrvRevRate,MAX_REV_UNITS*MAX_KEYWORDS*MAX_RATES,2)
 
-    !  THE LOG ARRAYS ARE (MAXTRE,MAX_LOGS); BFWRTR MOVES THE SAME WORDS AS
-    !  BEFORE WHATEVER THE STORAGE SIZE (SP06). WHICH WORDS THOSE ARE IS
-    !  BUG 72.
-    call BFWRTR (WK3,IPNT,ILIMIT,logBfVol,ITRN*MAX_LOGS,          2)
-    call BFWRTR (WK3,IPNT,ILIMIT,logDibBf, ITRN*MAX_LOGS,         2)
-    call BFWRTR (WK3,IPNT,ILIMIT,logFt3Vol,ITRN*MAX_LOGS,         2)
-    call BFWRTR (WK3,IPNT,ILIMIT,logDibFt3,ITRN*MAX_LOGS,         2)
+    !  EVERY LOG OF THE LIVE TREES.
+    do I = 1,MAX_LOGS
+       call BFWRIT (WK3,IPNT,ILIMIT,logBfVol(1,I),ITRN,          2)
+       call BFWRIT (WK3,IPNT,ILIMIT,logDibBf(1,I),ITRN,          2)
+       call BFWRIT (WK3,IPNT,ILIMIT,logFt3Vol(1,I),ITRN,          2)
+       call BFWRIT (WK3,IPNT,ILIMIT,logDibFt3(1,I),ITRN,          2)
+    end do
     call BFWRIT (WK3,IPNT,ILIMIT,hrvCstAmt,    MAX_COSTS,         2)
     call BFWRIT (WK3,IPNT,ILIMIT,hrvRvnAmt,    NHRVSP,            2)
     call BFWRIT (WK3,IPNT,ILIMIT,undiscCost,   MAX_YEARS,         2)

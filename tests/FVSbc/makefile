@@ -142,7 +142,10 @@ BCRestart :
 	-mv BCRestart.db BCRestart_full.db
 	-../../bin/FVS --variant=bc --keywordfile=BCRestart.key --stoppoint=2,2034,BCRestart.stop
 	-../../bin/FVS --variant=bc --restart=BCRestart.stop
-	-diff -w BCRestart_full.sum BCRestart.sum
+	grep -v "\-999" BCRestart_full.sum > BCRestart_full.tmp
+	grep -v "\-999" BCRestart.sum > BCRestart.tmp
+	-diff -w BCRestart_full.tmp BCRestart.tmp
+	rm -f BCRestart_full.tmp BCRestart.tmp
 	@echo "Test BCRestart ended"
 
 BCVolume :

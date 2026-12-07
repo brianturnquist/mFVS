@@ -151,7 +151,7 @@ contains
                if (II == 0) II = index(RECORD,".K")
                if (II == 0) II = len_trim(RECORD)
                RECORD = TRIM(RECORD(:II-1))//".sum"
-               open(UNIT = JSUM2,FILE = TRIM(RECORD),STATUS = 'replace')
+               open(UNIT = JSUM2,FILE = TRIM(RECORD),POSITION = 'append')
             end if
          end if
          write (JSUM2,2) LENG,NPLT,MGMID,SAMWT,VARACD,DAT,TIM,&

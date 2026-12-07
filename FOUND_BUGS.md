@@ -2078,6 +2078,12 @@ from continuous runs in six tables both before and after this repair, so the
 restart effect cannot be isolated with it; that difference was not
 investigated.
 
+**Repaired 7 December 2026 (FIX07).** `LYAREA` is now in `RDCOM_MOD` and in the restart file. The six
+DBReportTest tables differed for three other reasons: new trees keep the old crown
+left in their record (bug 127), tree lists lost the flag that shows an age was
+measured (bug 131), and `Live_Merch_CuFt` came from a work array (bug 136). Resumed
+DBReportTest runs now match the full run in every table.
+
 ## 61. FMFOUT leaves the large-fuel consumption percentage undefined at zero fuel
 
 **Variants:** all 24 select the imperial or metric FMFOUT. Runtime confirmation
@@ -2385,10 +2391,10 @@ repair, 432 remaining IE objects compiled and linked in 118 seconds at `-j12`.
 **Status:** found 19 November 2026 by the SP19 restart decks
 `tests/FVSbc/BCRestart` and `tests/FVSon/ONRestart`, at `f17ff270` with the
 SP19 repairs. Original F77 `c2105365` cannot reach this path for BC or ON
-(bug 5). Unfixed. MOD24 traced BC's divergence to
+(bug 5). Repaired (below). MOD24 traced BC's divergence to
 [bug 93](#93-a-bc-restart-loses-the-nisi-dwarf-mistletoe-model-state): the
 restart omits the NISI model state, and without `NEWSPRED` the BC deck's
-fresh resume matches the straight run. The ON cause has not been diagnosed.
+fresh resume matches the straight run.
 
 Each deck runs one stand straight through, then stops it and restarts it
 from the `.stop` file. The restarted projection does not reproduce the
@@ -2409,6 +2415,11 @@ make error in the suite status, so any change to it is detected.
 with what PUTSTD/GETSTD and the extension serializers write, find the value
 that is lost, and verify with these decks that the restarted summary equals
 the straight run. MOD17 and SP06 also depend on these serializers.
+
+**Repaired 7 December 2026 (FIX07).** In ON, the restart lost `IBASP`, the basal
+area class for which MORTS last chose its coefficients. The resumed Hardwood stand
+had 706 trees per hectare in 2024 instead of 719. `IBASP` is now saved. BC's part is
+bug 93. Both decks' resumed summaries now equal their full runs.
 
 ## 71. The build helper gives up when Windows briefly locks a fresh object
 
@@ -2445,8 +2456,8 @@ and ON); reached by `--stoppoint`/`--restart` with ECON active.
 dimensioned `(MAXTRE,MAX_LOGS)`, `MAX_LOGS` = 20).
 
 **Status:** found 29 November 2026 during SP06, by inspection. Present in
-the pinned original F77 reference. Unfixed; the transfer is kept word for
-word, and SP06 made it independent of the storage size.
+the pinned original F77 reference. Repaired (below). SP06 had made the
+transfer independent of the storage size.
 
 Each array is written and read as one run of `ITRN*MAX_LOGS` words starting
 at element `(1,1)`. In storage order that run is the first column (log 1)
@@ -2467,6 +2478,11 @@ projection can differ from the straight run has not been measured.
 at all, if ECVOLS always recomputes them first), then check an ECON
 stop/restart deck against its straight run. This changes the restart file
 layout, so it needs its own decision.
+
+**Repaired 7 December 2026 (FIX07).** The loss did change reports. ECVOLS belongs to
+CHEAPO, so nothing recalculates the logs before a harvest. IE's `EconDB`, stopped at
+the start of 2064, put 3,562 board feet in one Douglas-fir diameter class instead of
+3,351. Restart files now hold every log of the live trees.
 
 ## 73. ON's fire initialization leaves four species' snag classes undefined
 
@@ -2995,7 +3011,7 @@ in immediate `e8edf359` and the MOD19 build, which agree byte for byte.
 The same logic is in pinned original F77: `pg/putstd.f:415` saves FSTOPEN
 in logical slot 37, `pg/getstd.f:410` restores it, and `vbase/fvsstd.f:117`
 opens the file only when FSTOPEN is false. No regression deck requests
-FVSSTAND. Unfixed.
+FVSSTAND. Repaired (below).
 
 The first process opens `<keyword file>.fst` on unit KOLIST (27) and sets
 FSTOPEN. GETSTD restores FSTOPEN as true in the new process, where unit 27
@@ -3008,6 +3024,10 @@ holds each stand's records through 2010, and `fort.27` holds the 2020 and
 not connected, and append to the existing file. Alternatively, leave
 FSTOPEN out of the restored state. Either change alters a resumed run's
 files, so compare it with a restarted reference run.
+
+**Repaired 7 December 2026 (FIX07).** GETSTD reopens the file and appends to it, also
+when another stand created it after this stand stopped. CHEAPO's output file, which
+had the same problem, is appended to as well. `IEFix07` covers FVSSTAND.
 
 ## 88. FERTILIZ on a stand without trees divides zero by zero
 
@@ -3106,6 +3126,11 @@ reading existing restart files before changing the AK payload. Compare
 continuous and resumed projections across a diameter-limited treatment
 and successive stands.
 
+**Repaired 7 December 2026 (FIX07).** The other variants lost these settings too. They
+kept them in local variables. BC, CI, CR, IE, TT and WS now share the arrays in
+`CROWN_FAMILY_MOD`, AK keeps its own, and restart files hold both. `AKFix07` and
+`IEFix07` cover it.
+
 ## 92. FIAVBC writes before an ecodivision field that contains no digits
 
 **Scope.** Any FIAVBC run that sends a blank or other digit-free ecodivision
@@ -3167,11 +3192,16 @@ after MOD24. The library probe used `9d390e17` and the MOD24 build. The
 original F77 MSPPPT and MSPPGT also include only MISCOM, but original BC
 stops during keyword input (bug 5).
 
-**Status.** Unfixed. A repair needs a NISI restart payload: `NEWMOD`, the
+**Status when found.** A repair needs a NISI restart payload: `NEWMOD`, the
 `DMS0`/`DMSS` stream and any other `DMCOM_MOD` state that NISI carries
 between cycles. That other state has not been audited. Define how existing
 restart files without the payload are read. Then check that fresh resumes of
 BCBiocontrol with `DMSED` and of BCRestart reproduce their uninterrupted runs.
+
+**Repaired 7 December 2026 (FIX07).** When `NEWSPRED` is on, restart files hold all of
+`DMCOM_MOD` except its constant shading tables, and the random-number state. Resumed
+runs of BCRestart, and of BCBiocontrol with and without `DMSED`, match their full
+runs, including the mistletoe tables.
 
 ## 94. A resumed SVS stand without the fire model divides by zero in FMSFALL
 
@@ -3198,10 +3228,14 @@ and establishment added, the CMake resume's `.sum` file matched the
 uninterrupted run apart from run times. Adding `FMIN` and `END` to each stand removes the trap. The effect
 on SVS snag output was not measured.
 
-**Status.** Unfixed. Restore or reinitialize the snag fall parameters that
+**Status when found.** Restore or reinitialize the snag fall parameters that
 SVS uses when the fire model is inactive, without changing the payload of
 fire-active restart files. Then compare SVS snag output from the resumed and
 uninterrupted runs.
+
+**Repaired 7 December 2026 (FIX07).** Restart files hold the fire model's state whenever
+SVS is on. Resumed runs write the same pictures as the full run, with and without
+the fire model. `IEFix07` covers it.
 
 ## 95. OP species translation can index JSPIN at zero
 
@@ -3852,3 +3886,158 @@ merged in November 2026. Official FVS is not affected.
 `FVS_CutList_East_Metric`, so its database dump found no such tables.
 
 **Status.** Repaired 7 December 2026 (FIX06), when it was found.
+
+## 127. New trees inherit values from the tree that had their record before
+
+**Variants.** All. Also in official FVS.
+
+**Location.** The establishment and sprouting routines do not reset `OLDHT`,
+`OLDCRL` and `OLDCRW`, which FMSDIT uses to find how far a crown has lifted. AK alone
+resets `HT2TD`, the merchantable heights in the database tree lists.
+
+**Effect.** A new tree can drop crown litter that belongs to an earlier tree. In the
+IE decks this changes fuels in about the sixth digit. A new tree without volume can be
+listed with the merchantable height of an earlier tree.
+
+**Confirmation.** A restart used to clear these values, so resumed runs differed from
+full runs. Writing the old values back removed the difference.
+
+**Status.** Open. Found in FIX07. Restart files keep the old values, so that a resumed
+run matches the full run. A repair changes results slightly.
+
+## 128. OP uses the previous stand's ORGANON growth
+
+**Variants.** OP. OC was not tested. Also in official FVS, by its source.
+
+**Location.** `DGRO`, `HGRO`, `MORTEXP` and `CR2` in `ORGANON_MOD` are not reset
+between stands.
+
+**Confirmation.** The second stand of `OPFix04` plants Douglas-fir, and ORGANON
+predicts no growth for it. Run alone, it has 16 trees per acre in 2005. After the first
+stand, it has 33. Copying these four arrays into the single run gives 33 too.
+
+**Status.** Open. Found in FIX07. A repair changes results.
+
+## 129. BC's mistletoe tree list starts with the previous stand's values
+
+**Variants.** BC with `NEWSPRED`.
+
+**Location.** `canada/newmist/dbsmisdm_mod.f90` writes `BRKPNT`, `NEWSPR` and `NEWINT`
+for the inventory year, before the model has set them for the new stand.
+
+**Confirmation.** In `YSM-SkyRanch`, crown break points and new infections in
+`FVS_DM_TreeList_Metric` depend on the stand that ran before. No other table changes.
+
+**Status.** Open. Found in FIX07.
+
+## 130. CRNMULT settings continue into later stands
+
+**Variants.** All. Also in official FVS.
+
+**Location.** No routine resets the CRNMULT arrays when a stand starts.
+
+**Confirmation.** In IE, a stand without CRNMULT has 6,714 cubic feet per acre in 2060.
+After a stand that uses CRNMULT, it has 6,711.
+
+**Status.** Open. Found in FIX07. A repair changes results.
+
+## 131. Restart files omit other state
+
+**Variants.** All, as listed. Also in official FVS.
+
+**Location.** `PUTSTD`, `GETSTD` and the routines that they call.
+
+**Effect.** A resumed run lost:
+
+- plant community, `PCOM`: in SN, shrub fuel fell from 1.4 to 0.03 tons per acre;
+- stumps that had not sprouted, at stop points 3 to 6: an NE stand had 375 trees per
+  acre in 2010 instead of 646;
+- the later rows of long summary tables, because 20 of 22 columns were counted: in
+  BC's `StandStructure`, the year became 0;
+- merchantable heights, and the flag for measured ages, in database tree lists;
+- biomass and carbon totals, in stands that use FIAVBC;
+- the last fertilizer application, and budworm years for the establishment model;
+- NE basal area by diameter class, at stop points 5 and 6;
+- AK permafrost and point density, BC version 2 mortality constants, species codes set
+  by SPCODES, the ecoregion, and the trees cut this cycle that SPMCDBH reads.
+
+Stand labels were padded with null characters, which broke the SQL for `FVS_Cases`. A
+run without an input database created an empty `FVS_Data.db` when it resumed.
+
+**Confirmation.** The memory of a stopped run was compared with memory after a
+restart, for 108 decks at 7 stop points. Lost values were then put back until the
+resumed run matched. A list of variables that no restart routine writes added the
+fertilizer, budworm, permafrost, SPCODES and BC version 2 items. Of these, no run
+confirmed the BC one.
+
+**Status.** Repaired 7 December 2026 (FIX07), when it was found. `RESTART_STATE_MOD`
+holds the added state. `check_restarts.py` compares resumed and full runs.
+
+## 132. Restarting from stop point 7 loses the dead trees
+
+**Variants.** All. Also in official FVS, by its source.
+
+**Location.** Dead inventory trees are kept at the end of the tree arrays until the
+first cycle, and PUTSTD stored only the live ones.
+
+**Confirmation.** Resumed runs of most decks changed from the first cycle. OP, PN and WC
+decks could stop with an illegal memory access.
+
+**Status.** Repaired 7 December 2026 (FIX07), when it was found.
+
+## 133. Resuming inside a cycle recalculates values that have changed
+
+**Variants.** All. It affects restarts from a file and stops through the API. Also in
+official FVS.
+
+**Location.** `base/grincr_mod.f90` and `base/gradd_mod.f90`.
+
+- In the first cycle, `OLDFNT` was copied from `FINT` again, after `FINT` had been set
+  to the new cycle length.
+- Tripling was decided again after a thinning, so it could be turned on.
+- At stop point 6, the cover model's canopy statistics were skipped.
+
+**Confirmation.** A BC stand with 5-year cycles, stopped in its first cycle, ended with
+a mean diameter of 10.352 cm instead of 10.349. The other two were found in the source.
+
+**Status.** Repaired 7 December 2026 (FIX07), when it was found. Trees added during a
+stop can still turn tripling off.
+
+## 134. A stopped stand can make a later stand fail
+
+**Variants.** All. Also in official FVS, by its source.
+
+**Location.** DISPLY did not rewind the sample-tree scratch file for a new stand.
+
+**Confirmation.** In `emt01`, three stands stop in 2070 and two end earlier. The first
+stand that did not stop read the records of a stopped one. The run ended with FVS19,
+and the remaining stands were lost.
+
+**Status.** Repaired 7 December 2026 (FIX07), when it was found.
+
+## 135. A restart loses the reports of later stands
+
+**Variants.** All. Also in official FVS, by its source.
+
+**Location.** Fire, climate, mistletoe and structure reports wait in one scratch file
+(`_genrpt.txt`), and establishment reports in another (`_RegenRpt.txt`). All stopped
+stands shared them, and the first resumed stand deleted them. Some routines wrote to
+`fort.93` instead. The resumed run also replaced the `.sum` file, which lost the
+summaries of stands that had already finished.
+
+**Status.** Repaired 7 December 2026 (FIX07), when it was found. Each stand's reports
+are in the restart file. A new run deletes an old `.sum` file, and a resumed run adds
+to it, as for `.out`, `.trl` and `.sng`. Resuming twice from one stop file therefore
+repeats the summaries.
+
+## 136. Root-disease reports take merchantable volume from a work array
+
+**Variants.** The 15 with the root disease model. Also in official FVS.
+
+**Location.** `rd/rdpr_rd_mod.f90` read `WK1`, which no longer holds merchantable
+volume.
+
+**Confirmation.** `Live_Merch_CuFt` in `FVS_RD_Sum` changed after a restart, and
+depended on the stand before.
+
+**Status.** Repaired 7 December 2026 (FIX07), when it was found. RDPR reads `MCFV`.

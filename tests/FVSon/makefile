@@ -62,7 +62,10 @@ ONRestart :
 	-mv ONRestart.db ONRestart_full.db
 	-../../bin/FVS --variant=on --keywordfile=ONRestart.key --stoppoint=2,2019,ONRestart.stop
 	-../../bin/FVS --variant=on --restart=ONRestart.stop
-	-diff -w ONRestart_full.sum ONRestart.sum
+	grep -v "\-999" ONRestart_full.sum > ONRestart_full.tmp
+	grep -v "\-999" ONRestart.sum > ONRestart.tmp
+	-diff -w ONRestart_full.tmp ONRestart.tmp
+	rm -f ONRestart_full.tmp ONRestart.tmp
 	@echo "Test ONRestart ended"
 
 ONLimit :

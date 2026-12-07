@@ -17,7 +17,7 @@ contains
     use ESRANN_MOD, only: ESSEED
     use CMDLINE_MOD, only: fvsGetRtnCode
     use DBSPPGET_MOD, only: DBSPPGET
-    use MYOPEN_MOD, only: MYOPEN
+    use FILOPN_MOD, only: openIfClosed
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTRE
     use PUTGETSP_MOD, only: BFRDSP,IFRDSP
     use FMINIT_MOD, only: FMSATV
@@ -27,6 +27,7 @@ contains
     use EXRD_MOD, only: RDPPGT
     use EXMIST_MOD, only: MISACT, MSPPGT
     use GENRPT_MOD, only: SETNRPTS
+    use RESTART_STATE_MOD, only: RESTART_STATE
     use PUTGETSUBS_MOD, only: IFREAD, LFREAD, BFREAD
     use VARGET_MOD, only: VARGET
     use FMPPGET_MOD, only: FMPPGET
@@ -45,9 +46,9 @@ contains
          &CWDDIR, CWDLEN, CWDPIL, CWDWT, FALLDIR, HRATE, ODIA, OLEN, PBFALL, SNGCNWT, SNGDIA, &
          &SNGLEN, SPROBS, YHFHTH, YHFHTS, SVSS, SVSED0, SVSED1
     use DB_STACK_MOD, only: ITOP, MAXLEN, MAXTOP
-    use ECON_MOD, only: LECBUG, LECON
+    use ECON_MOD, only: LECBUG, LECON, JOSUME
     use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, IBLK, IDSDAT, IFO, IHTYPE, INADV, IPINFO, &
-         &IPRINT, ITRNRM, IYRLRM, JOREGT, KDTOLD, LOAD, METH, MINREP, MODE, NPTIDS, NTALLY, &
+         &IPRINT, ITRNRM, IYRLRM, KDTOLD, LOAD, METH, MINREP, MODE, NPTIDS, NTALLY, &
          &IALN, IPHAB, IPHYS, IPPREP, IPTIDS, CONFID, ESA, ESB, ESDRAW, OLDTIM, PBURN, PMECH, &
          &STOADJ, THRES1, THRES2, XTES, ZBURN, ZMECH, HTADJ, PASP, PSLO, SUMPRE, XESMLT
     use ESHAP2_MOD, only: NSTORE, ESB1, PLPROB, PNN, PROB1, SUMPRB, XSTORE
@@ -93,7 +94,7 @@ contains
          &OLDAVH, OLDBA, OLDTPA, ORMSQD, PI, PMSDIL, PMSDIU, RELDEN, RELDM1, RMAI, RMSQD, SAMWT, &
          &SDIAC, SDIAC2, SDIBC, SDIBC2, SDIMAX, SLOPE, STNDSI, TFPA, TLAT, TLONG, TPROB, VMLT, &
          &VMLTYR, BARANK, RELDSP, SDIDEF, SITEAR, SITETR
-    use CONTRL_MOD, only: KWDFIL, LAUTON, LBKDEN, LBVOLS, LCVOLS, LDCOR2, LDUBDG, LFIA, LFIRE, &
+    use CONTRL_MOD, only: KWDFIL, JOSTND, LAUTON, LBKDEN, LBVOLS, LCVOLS, LDCOR2, LDUBDG, LFIA, LFIRE, &
          &LFLAG, LMORT, LRCOR2, LSITE, LSTART, LSUMRY, LTRIP, LZEIDE, MORDAT, NOTRIP, LFIANVB, &
          &LDGCAL, LEAVESP, LHTDRG, ICFLAG, ICL1, ICL2, ICL3, ICL4, ICL5, ICL6, ICYC, IDG, IFST, &
          &IREC1, IREC2, IRECNT, IRECRD, ISTDAT, ITHNPA, ITHNPI, ITHNPN, ITRN, LSTKNT, NCYC, &
@@ -120,7 +121,6 @@ contains
     ! Variables
     integer :: MXL,MXR,MXI,IRECLN
     parameter (MXR = size(REALS),MXL = size(LOGICS),MXI = size(INTS),IRECLN = 1024)
-    character(len=40) :: CNAME
     integer :: ILIMIT,IPNT,K,I,II,KODE
     logical :: LCVGO,LMORED,LFM,LCLM,LWRD,LCONN
 
@@ -707,7 +707,7 @@ contains
     call BFREAD (WK3,IPNT,ILIMIT,RHCON,  CFG_MAXSP,     2)
     K = ICYC+1
     do I = 1,K
-       call BFREAD (WK3,IPNT,ILIMIT,ROSUM(1,I),20,     2)
+       call BFREAD (WK3,IPNT,ILIMIT,ROSUM(1,I),22,     2)
        20 continue
     end do
     call BFREAD (WK3,IPNT,ILIMIT,RSEED,   2,        2)
@@ -837,9 +837,9 @@ contains
     !     CALL BWEPPATV (LBWE)
     !     IF (LBWE) CALL BWEPPGT (WK3,IPNT,ILIMIT,1)
 
-    !     GET THE FIRE MODEL VARIABLES
+    !     GET THE FIRE MODEL VARIABLES. SVS ALSO USES THEM, TO DROP ITS SNAGS.
 
-    if (LFM) call FMPPGET (WK3,IPNT,ILIMIT)
+    if (LFM .or. JSVOUT.ne.0) call FMPPGET (WK3,IPNT,ILIMIT)
 
     !     GET THE ECONOMIC MODEL VARIABLES
 
@@ -853,6 +853,10 @@ contains
 
     call CLGET (WK3,IPNT,ILIMIT)
 
+    !     GET THE STATE ADDED IN FORMAT 2.
+
+    call RESTART_STATE (.false.,WK3,IPNT,ILIMIT)
+
     !     GET THE LAST REAL VARIABLE.
 
     call BFREAD (WK3,IPNT,ILIMIT,XSTORE, CFG_MAXPLT,    3)
@@ -861,20 +865,18 @@ contains
 
     call CHGET
 
-    !     REOPEN ESTABLISHMENT MODEL REPORT FILE IF PRESENT.
+    !     APPEND TO THE FVSSTAND FILE, AND TO THE FILE THAT CHEAPO WRITES WITHOUT
+    !     OPENING IT. THE RUN THAT STOPPED HAS WRITTEN THE EARLIER RECORDS, AND
+    !     ANOTHER STAND CAN HAVE CREATED THE FVSSTAND FILE SINCE THIS ONE STOPPED.
 
-    CNAME = TRIM(KWDFIL)//'_RegenRpt.txt'
-    inquire(FILE = TRIM(CNAME),exist = LCONN)
-    if (LCONN) then
-       call MYOPEN (JOREGT,CNAME,3,133, 0,1,1,0,KODE)
-       if (KODE.gt.0) then
-          write(*,'(''OPEN FAILED FOR '',I4)') JOREGT
-       else
-          do
-             read (JOREGT,*,end = 100)
-          end do
-          100 backspace (JOREGT)
-       end if
+    if (.not.FSTOPEN) inquire(file = TRIM(KWDFIL)//'.fst',exist = FSTOPEN)
+    if (FSTOPEN) then
+       call openIfClosed (KOLIST,"fst",LCONN)
+       if (.not.LCONN) write(JOSTND,*)'FVSSTAND FILE DID NOT OPEN'
+    end if
+    if (LECON) then
+       inquire(unit = JOSUME,opened = LCONN)
+       if (.not.LCONN) open(unit = JOSUME,position = 'append',iostat = KODE)
     end if
 
     return

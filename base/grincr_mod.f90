@@ -83,10 +83,16 @@ contains
 
     !     SET THE CYCLE LENGTH AND OPTION POINTERS FOR THE CYCLE.
 
-    if (ICYC .ge. 2) then
-       OLDFNT = IY(ICYC)-IY(ICYC-1)
-    else
-       OLDFNT = FINT
+    !  A RUN THAT RESUMES FROM STOP POINT 1 TO 4 KEEPS THE VALUE SET BEFORE THE
+    !  STOP. FINT ALREADY HOLDS THE NEW CYCLE LENGTH.
+
+    call fvsGetRestartCode (ISTOPRES)
+    if (ISTOPRES.lt.1 .or. ISTOPRES.gt.4) then
+       if (ICYC .ge. 2) then
+          OLDFNT = IY(ICYC)-IY(ICYC-1)
+       else
+          OLDFNT = FINT
+       end if
     end if
     IFINT = IY(ICYC+1)-IY(ICYC)
     FINT = IFINT
@@ -97,11 +103,18 @@ contains
 
     !     SET CYCLE DEPENDENT SWITCHES
 
-    LTRIP = (ICYC.le.ICL4.and.ITRN.le.(CFG_MAXTRE/3).and..not.NOTRIP)
+    if (ISTOPRES.ge.1 .and. ISTOPRES.le.4) then
 
-    !     GET THE RESTART CODE AND BRANCH ACCORDINGLY
+       !     A THINNING BEFORE THE STOP MUST NOT TURN TRIPLING ON, BUT TREES
+       !     ADDED DURING THE STOP CAN TURN IT OFF.
 
-    call fvsGetRestartCode (ISTOPRES)
+       LTRIP = LTRIP.and.ITRN.le.(CFG_MAXTRE/3)
+    else
+       LTRIP = (ICYC.le.ICL4.and.ITRN.le.(CFG_MAXTRE/3).and..not.NOTRIP)
+    end if
+
+    !     BRANCH ACCORDING TO THE RESTART CODE
+
     if (DEBUG) write (JOSTND,5) ICYC,ISTOPRES,NPLT
     5 format (/' IN GRINCR, ICYC=',I3,'; ISTOPRES=',I3,'; NPLT=',A)
     if (VARACD .eq. 'BC') then

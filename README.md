@@ -129,7 +129,8 @@ donors each base accepts and when a donor is a defensible research choice.
 
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with
 `FVS --variant=ie --keywordfile=stand.key`. Apply the same variant argument
-when resuming a `.stop` file. Load `FVS.so` on Unix or `FVS.dll` on Windows
+when resuming a `.stop` file. Stop files from another variant, or from a version
+before 7 December 2026, are refused. Run those simulations again to their stop point. Load `FVS.so` on Unix or `FVS.dll` on Windows
 and select the legacy filename's two-letter code before using the library.
 R clients use `fvsLoad("FVS", bin = "path/to/bin")` followed by
 `.C("CfvsSelectVariant", "ie", 2L, 0L)` and check that the third value is zero.

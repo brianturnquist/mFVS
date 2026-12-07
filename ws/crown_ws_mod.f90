@@ -15,6 +15,7 @@ module CROWN_WS_MOD
 contains
 
   subroutine CROWN_WS
+    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use RANN_MOD, only: RANN
     use DUBSCR_MOD, only: DUBSCR
@@ -43,11 +44,11 @@ contains
 
     ! Variables
     logical :: DEBUG
-    integer :: MYACTS(1),ICFLG(MAXSP),ISORT(MAXTRE)
+    integer :: MYACTS(1),ISORT(MAXTRE)
     integer :: JJ,NTODO,I,NP,IACTK,IDATE,IDT,ISPCC,IGRP,IULIM,IG,IGSP,J1
     integer :: ISPC,I1,I2,I3,IITRE,ICRI
     real    :: CRNEW(MAXTRE),WEIBA(MAXSP),WEIBB0(MAXSP),WEIBB1(MAXSP),WEIBC0(MAXSP),WEIBC1(MAXSP),&
-         &C0(MAXSP),C1(MAXSP),CRNMLT(MAXSP),DLOW(MAXSP),DHI(MAXSP),PRM(5)
+         &C0(MAXSP),C1(MAXSP),PRM(5)
     real    :: RELSDI,ACRNEW,A,B,C,D,H,SCALE,X,RNUMB,CHG
     real    :: PDIFPY,CRLN,CRMAX,HN,HD,CL,TPCT,TPCCF,CR,HF
     real    :: BAPLT,QMDPLT,TPAPLT,PRD,DBHLO,DBHHI,SDICS,SDICZ,XMAX
@@ -697,10 +698,6 @@ contains
 
     ! LOAD COEFFICIENTS FOR GIANT SEQUIOA (GS) CR EQUATION
 
-    data CRNMLT/MAXSP*1.0/
-    data ICFLG/MAXSP*0/
-    data DLOW/MAXSP*0.0/
-    data DHI/MAXSP*99.0/
 
     return
   end subroutine CROWN_WS

@@ -25,7 +25,8 @@ official program shows the problem.
 | [20](#20-tripled-records-skip-the-one-third-growth-limit) | CI, EM, IE, UT | Tripled records skip a growth limit | Source |
 | [105](#105-every-simulated-fire-prints-a-soil-heating-report) | All | Every simulated fire prints a soil heating report, with or without SOILHEAT | Run |
 | [22](#22-em-can-overwrite-stand-basal-area-with-a-crown-ratio) | EM | A crown ratio can overwrite stand basal area | mFVS |
-| [38](#38-ak-forgets-crnmult-settings-after-a-restart) | AK | CRNMULT settings are lost after a restart | Run |
+| [38](#38-crnmult-settings-are-lost-after-a-restart) | All | CRNMULT settings are lost after a restart | Run (AK), mFVS |
+| [108](#108-restart-files-omit-other-state) | All | Restarts lose stump sprouts, plant community, reports and dead trees, which changes results | mFVS |
 | [47](#47-r9ht-and-r9dib-underflow-and-stop-eastern-variants) | CS, LS, NE, SN | An NVEL underflow stops an SN inventory stand, and stands with short sweetgum, elm or shagbark hickory | Run (SN), mFVS |
 | [52](#52-bc-and-on-do-not-link), [53](#53-bc-and-on-cannot-read-keyword-files) | BC, ON | Neither variant links. Once linked, neither can read a keyword file | Run |
 
@@ -654,7 +655,7 @@ count reads as almost zero. With method 3, a stand's volume was 0 instead of
 
 ### 37. A resumed run writes FVSSTAND output to `fort.27`
 
-**Variants:** all. **Evidence:** Run (IE). **Fix:** Proposed. **mFVS:** 87.
+**Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 87.
 
 `vbase/fvsstd.f:117`, `metric/vbase/fvsstd.f:113`, `pg/getstd.f:410`. The
 restart file restores `FSTOPEN` as true, so the new process never opens the
@@ -663,9 +664,10 @@ restart file restores `FSTOPEN` as true, so the new process never opens the
 **Suggested fix:** if `FSTOPEN` is true but unit `KOLIST` is not connected,
 reopen the file and append.
 
-### 38. AK forgets CRNMULT settings after a restart
+### 38. CRNMULT settings are lost after a restart
 
-**Variants:** AK. **Evidence:** Run. **Fix:** Proposed. **mFVS:** 91.
+**Variants:** all. **Evidence:** Run (AK), mFVS (CR, IE, ON). **Fix:** Used in mFVS.
+**mFVS:** 91.
 
 `ak/crown.f`. The multipliers, diameter limits and flags are kept in memory but
 not in the restart file. The activity is already marked done, so a resumed run
@@ -673,12 +675,15 @@ uses 1.0. With CRNMULT for WH (0.5) and YC (1.5) in 2000, stopping and resuming
 in 2020 changed every summary row from 2040. In 2090 there were 370 trees per
 acre instead of 355.
 
-**Suggested fix:** save these arrays in the restart file. Other variants were
-not tested.
+Other variants keep the settings in local variables in `crown.f`, which are lost
+too.
+
+**Suggested fix:** move these arrays to a common block and save them in the restart
+file.
 
 ### 39. SVS stops after a restart when the fire model is off
 
-**Variants:** reproduced in IE. **Evidence:** Run. **Fix:** Proposed.
+**Variants:** reproduced in IE. **Evidence:** Run. **Fix:** Used in mFVS.
 **mFVS:** 94.
 
 `fire/ie/fmsfall.f:138`, called from `base/svsnage.f:189`. SVS uses the snag
@@ -686,21 +691,21 @@ fall rates in `FALLX`, but PUTSTD and GETSTD save fire data only when the fire
 model is active. `FALLX` is zero after a restart, and the code divides by it.
 Reproduce with `SVS` and no `FMIN`: stop in 2010 and resume.
 
-**Suggested fix:** save or recalculate `FALLX` and the related snag settings
-when SVS is active.
+**Suggested fix:** call FMPPPUT and FMPPGET when SVS is active (`JSVOUT` is not 0),
+as well as when the fire model is.
 
 ### 40. The economics restart saves the wrong part of its log arrays
 
-**Variants:** the 22 U.S. variants. **Evidence:** Source. **Fix:** Proposed.
+**Variants:** the 22 U.S. variants. **Evidence:** mFVS (IE). **Fix:** Used in mFVS.
 **mFVS:** 72.
 
 `pg/ecnput.f:174-177`, `pg/ecnget.f:174-177`. The arrays are dimensioned
 `(MAXTRE,MAX_LOGS)`, but `ITRN*MAX_LOGS` consecutive values are saved. That is
 log 1 for every tree slot, then part of log 2, and so on, not all logs of the
-live trees. The values may always be recalculated before use.
+live trees. Nothing recalculates them before a harvest. The IE economics test, stopped
+and resumed in 2064, put 3,562 board feet in one diameter class instead of 3,351.
 
-**Suggested fix:** save `(1:ITRN)` for each log, or nothing if they are always
-recalculated.
+**Suggested fix:** save `(1:ITRN)` for each log.
 
 ### 41. Root-disease reports rely on an unsaved local array
 
@@ -713,6 +718,87 @@ reported change in area.
 
 **Suggested fix:** add `SAVE LYAREA`. For correct reports after a restart, also
 add it to the restart file.
+
+### 108. Restart files omit other state
+
+**Variants:** all. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 131, 132.
+
+`pg/putstd.f`, `pg/getstd.f`. A resumed run loses:
+
+- `PCOM`. In SN, shrub fuel fell from 1.4 to 0.03 tons per acre.
+- The stumps in ESHOOT, at stop points 3 to 6. An NE stand had 375 trees per acre in
+  2010 instead of 646.
+- Part of `IOSUM`. It has 22 columns, but `pg/putstd.f:734` saves 20 for each cycle.
+- Dead inventory trees, at stop point 7. Most tests changed from the first cycle, and
+  some OP, PN and WC tests crashed.
+- `HT2TD` and `LBIRTH`, which the database tree lists print.
+- The fertilizer settings in `base/ffert.f`, the budworm years in ESWSBW, `LPERM` in
+  AK, `EBAU` in NE, SPCODES labels, `ECOREG`, and the biomass and carbon totals.
+
+`pg/chget.f` leaves the end of `SLSET` as null characters, which breaks the SQL for
+`FVS_Cases`. `dbsqlite/dbsppget.f:62-63` marks a connection for reopening with the
+value that also means closed, so both databases are always opened.
+
+**Suggested fix:** save these values. Blank `SLSET` before reading it. Use separate
+flags for reopening.
+
+### 109. A restart loses the reports of later stands
+
+**Variants:** all. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 135.
+
+`base/genrpt.f:96`, `vbase/sumout.f:104`. Stopped stands share one `_genrpt.txt` file
+and one `_RegenRpt.txt` file. The first stand to finish after the restart deletes
+them, so later stands lose their fire, mistletoe, climate and establishment reports.
+The resumed run also replaces the `.sum` file, which removes the stands that had
+already finished.
+
+**Suggested fix:** store each stand's report text in the restart file. Append to the
+`.sum` file after a restart.
+
+### 110. Resuming inside a cycle recalculates values that have changed
+
+**Variants:** all. **Evidence:** mFVS (BC), otherwise Source. **Fix:** Used in mFVS.
+**mFVS:** 133.
+
+`base/grincr.f:64-77`. This also affects runs that the API stops in memory. In the
+first cycle, `OLDFNT` is copied from `FINT` after `FINT` has changed. After a thinning,
+`LTRIP` is decided again from the smaller tree list. At stop point 6, `base/gradd.f`
+skips the cover model's canopy statistics.
+
+**Suggested fix:** keep `OLDFNT` and `LTRIP` when the restart code is 1 to 4, and call
+CVGO when it is 6.
+
+### 111. A stopped stand can make a later stand fail
+
+**Variants:** all. **Evidence:** mFVS (EM). **Fix:** Used in mFVS. **mFVS:** 134.
+
+`vbase/disply.f:62`, `metric/vbase/disply.f`. If a stand stops and a later stand ends
+before the stop year, the later one reads the first one's sample trees. The run ends
+with FVS19.
+
+**Suggested fix:** rewind `JOTREE` before writing a stand's first record.
+
+### 112. One stand can change the next
+
+**Variants:** as listed. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 127, 128, 130.
+
+- OP: when ORGANON predicts no growth, the growth, mortality and crown arrays still
+  hold the previous stand's values. A planted stand had 33 trees per acre instead of 16.
+- All: CRNMULT settings continue into later stands.
+- All: new trees keep the old crown size (`OLDHT`, `OLDCRL`, `OLDCRW`) of the tree that
+  had their record before, which slightly changes fuels.
+
+**Suggested fix:** reset these values when a stand or tree record starts.
+
+### 113. Root-disease merchantable volume comes from a work array
+
+**Variants:** those in entry 41. **Evidence:** mFVS (IE). **Fix:** Used in mFVS.
+**mFVS:** 136.
+
+`rd/rdpr.f:213` reads `WK1`, which no longer holds merchantable volume.
+`Live_Merch_CuFt` in `FVS_RD_Sum` is wrong.
+
+**Suggested fix:** use `MCFV(I)`.
 
 ---
 
@@ -929,8 +1015,8 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 66 | BC | `canada/newmist/dmtreg.f:205` | Work arrays are added to before being set. Zero `SprFld` and `IntFld` at entry | mFVS | Used in mFVS | 62 |
 | 67 | BC | `metric/newmist/misin.f:1361, 1381, 1384` | DMBCI's WRITE lacks the species code and stops. DMBCA schedules activity 2004 instead of 2010 and tests an unset `IPRMPT`. Add `ISPL`, use 2010 and set `IPRMPT=0` | mFVS | Used in mFVS | 28 |
 | 68 | BC | `metric/newmist/misprt.f:492` | `IVAL/5 + MOD(IVAL,5)` does not give 5 cm classes: 4.25 cm goes to class 4 and 5.25 cm to class 1. Use `IFIX((DBH*INtoCM + 0.001)/5.0) + 1`. The 0.001 keeps a tree entered as 5.0 cm in the 5-10 class | Routine | Used in mFVS | 27 |
-| 69 | BC | `mistoe/mspppt.f` | The restart file omits the NISI mistletoe state (`DMCOM`), so a resumed run uses the older model. Save `NEWMOD`, the random-number state and other carried values | mFVS | Proposed | 93 |
-| 70 | ON | Restart | A resumed Hardwood test differs from the full run: 706 instead of 716 trees per hectare in 2024. Cause unknown | mFVS | None yet | 70 |
+| 69 | BC | `mistoe/mspppt.f` | The restart file omits the NISI mistletoe state (`DMCOM`), so a resumed run uses the older model. Save `NEWMOD`, the random-number state and other carried values | mFVS | Used in mFVS | 93 |
+| 70 | ON | `pg/putstd.f` | The restart file omits `IBASP`, the basal area class for which MORTS last chose its coefficients. A resumed Hardwood test had 706 trees per hectare in 2024 instead of 719. Save `IBASP` | mFVS | Used in mFVS | 70 |
 | 71 | BC | `canada/bc/becset.f:1537, 1676` | The output lists height-growth breakpoints, but nothing calls SEILTHG, which applies them. Remove the listing, as mFVS does, or apply them | mFVS | Used in mFVS | 113 |
 
 ### Units, reports and keywords
