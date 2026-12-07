@@ -6079,8 +6079,6 @@ contains
             &DBHZEIDE*INtoCM
     end select
     go to 10
-    call ERRGRO (.true.,16)
-    go to 10
 
     !  ==========  OPTION NUMBER 141: THINQFA  ===========================THINQFA
 

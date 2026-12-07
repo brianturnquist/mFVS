@@ -609,9 +609,6 @@ contains
 
              go to 192
 
-             if (DEBUG)write(JOSTND,*)' XI1, XI2, DBH, HTI,COF(1,K),',&
-                  &'COF(2,K)= ',XI1, XI2, DBH(I), HT(I),COF(1,K),COF(2,K)
-
              180 continue
 
              !    THE SBB IS UNDEFINED IF CERTAIN INPUT VALUES EXCEED PARAMETERS IN

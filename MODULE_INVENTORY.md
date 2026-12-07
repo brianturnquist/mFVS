@@ -1452,7 +1452,7 @@ table except BLKINIT, in five batches:
   HABTYP is), and ON's thirteen-argument NATCRS under its own name,
   NATCRS_ARGS13, which has no legacy external. ON's VOLS and the bug 55
   adapter in FMSVOL_BASE call NATCRS_ARGS13; a thirteen-argument call to
-  NATCRS is rejected. In ON the legacy external NATCRS now has the U.S.
+  NATCRS is rejected. DOR10 later removed GETEQN, which nothing called. In ON the legacy external NATCRS now has the U.S.
   contract and nothing bound to it; MOD09's inventory lists no outside
   consumer.
 - SP12d dispatched VOLS: VOLS_BC, VOLS_ON, VOLS_IE (20 variants) and
@@ -1461,7 +1461,8 @@ table except BLKINIT, in five batches:
 - SP12e renamed BC's copy of an older NVEL `voleqdef.f90` into
   VOLEQDEF_BC_MOD (`volume/voleqdef_bc_mod.f90`): VOLEQDEF_BC and its 15
   helpers, GETVARIANT_BC to R10_EQN_BC, including the calls among them,
-  which under the old names would reach NVEL's newer routines. Its default
+  which under the old names would reach NVEL's newer routines. (DOR02 and
+  DOR10 later removed every helper except R1_EQN_BC.) Its default
   equations differ from NVEL's in about 400 lines. VOLEQDEF_MOD
   (`dispatch/voleqdef_mod.f90`) dispatches VOLEQDEF and keeps no legacy
   external, since NVEL owns that symbol; FVS's 25 callers (the 24 SITSET

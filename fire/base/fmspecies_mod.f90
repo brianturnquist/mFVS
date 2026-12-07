@@ -27,27 +27,9 @@ module FMSPECIES_MOD
     real :: PSOFT = 0.0
   end type FIRE_SPECIES_ROW
 
-  public :: LOAD_FIRE_SPECIES_ROW, STORE_FIRE_SPECIES_ROW, STORE_FIRE_FIELDS, STORE_SNAG_FIELDS
+  public :: STORE_FIRE_SPECIES_ROW, STORE_FIRE_FIELDS, STORE_SNAG_FIELDS
 
 contains
-
-  function LOAD_FIRE_SPECIES_ROW(I) result(ROW)
-    integer, intent(in) :: I
-    type(FIRE_SPECIES_ROW) :: ROW
-
-    ! Start from the stored values, so a field that the initializer leaves
-    ! unset for a species keeps its previous value, as it did in place.
-    ROW%V2T = V2T(I)
-    ROW%LEAFLF = LEAFLF(I)
-    ROW%TFALL = TFALL(I,:)
-    ROW%DKRCLS = DKRCLS(I)
-    ROW%LSW = LSW(I)
-    ROW%ALLDWN = ALLDWN(I)
-    ROW%DECAYX = DECAYX(I)
-    ROW%FALLX = FALLX(I)
-    ROW%HTX = HTX(I,:)
-    ROW%PSOFT = PSOFT(I)
-  end function LOAD_FIRE_SPECIES_ROW
 
   subroutine STORE_FIRE_SPECIES_ROW(I,ROW)
     integer, intent(in) :: I

@@ -2,33 +2,29 @@
 !   dispatch : natcrs   !
 !=======================!
 ! DISPATCH $Id$
-! Per-variant dispatcher for the volume entries NATCRS, OCFVOL, OBFVOL and
-! GETEQN (SP12). Callers import the names from this module, so the compiler
+! Per-variant dispatcher for the volume entries NATCRS, OCFVOL and OBFVOL
+! (SP12). Callers import the names from this module, so the compiler
 ! checks their arguments. Each call goes to the implementation that the variant table binds at selection. Implementations:
-! NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME and GETEQN_VVOLUME (the 22
-! U.S. variants, vvolume/fvsvol_vvolume_mod.f90); NATCRS_ON, OCFVOL_ON,
-! OBFVOL_ON and GETEQN_ON (ON, canada/on/varvol_on_mod.f90). BC links neither.
+! NATCRS_VVOLUME, OCFVOL_VVOLUME and OBFVOL_VVOLUME (the 22 U.S. variants,
+! vvolume/fvsvol_vvolume_mod.f90); NATCRS_ON, OCFVOL_ON and OBFVOL_ON (ON,
+! canada/on/varvol_on_mod.f90). BC uses neither.
 ! ON's NATCRS takes thirteen arguments with a different contract from the U.S.
 ! twenty-one, so it is not an implementation of NATCRS: it is dispatched under
 ! its own name, NATCRS_ARGS13, which ON's VOLS and the ON adapter in
 ! FMSVOL_BASE (bug 55) call, and a thirteen-argument call to NATCRS is
-! rejected. GETEQN's implementations differ only in the declared length of two
-! character arguments; the dispatcher passes the caller's strings to whichever
-! is bound. No legacy external symbol remains: FMCROWW, the last external
+! rejected. No legacy external symbol remains: FMCROWW, the last external
 ! caller of NATCRS, was corrected for bug 82.
 module NATCRS_MOD
   implicit none
   private
 
   public :: NATCRS, NATCRS_BIND, NATCRS_ARGS13, NATCRS_ARGS13_BIND, OCFVOL, OCFVOL_BIND, OBFVOL
-  public :: OBFVOL_BIND, GETEQN, GETEQN_LEN10_BIND, GETEQN_LEN11_BIND
+  public :: OBFVOL_BIND
 
   public :: NATCRS_IFACE
   public :: NATCRS_ARGS13_IFACE
   public :: OCFVOL_IFACE
   public :: OBFVOL_IFACE
-  public :: GETEQN_LEN10_IFACE
-  public :: GETEQN_LEN11_IFACE
 
   abstract interface
     subroutine NATCRS_IFACE(TCF,MCF,SCF,BBFV,ISPC,D,H,TKILL,CRATIO,BARK,ITRNC,VMAX,BFMAX,RCULL,DECAY,WDSTMS,BIODRYIN,LIVEDEAD,CTKFLG,BTKFLG,IT)
@@ -100,34 +96,12 @@ module NATCRS_MOD
       logical :: BTKFLG
       integer :: IT
     end subroutine OBFVOL_IFACE
-    subroutine GETEQN_LEN10_IFACE(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-      implicit none
-      integer :: ISPC
-      real :: D
-      real :: H
-      character(len=10) :: EQNC
-      character(len=10) :: EQNB
-      real :: TDIBC
-      real :: TDIBB
-    end subroutine GETEQN_LEN10_IFACE
-    subroutine GETEQN_LEN11_IFACE(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-      implicit none
-      integer :: ISPC
-      real :: D
-      real :: H
-      character(len=11) :: EQNC
-      character(len=11) :: EQNB
-      real :: TDIBC
-      real :: TDIBB
-    end subroutine GETEQN_LEN11_IFACE
   end interface
 
   procedure(NATCRS_IFACE), pointer :: NATCRS_IMPL => null()
   procedure(NATCRS_ARGS13_IFACE), pointer :: NATCRS_ARGS13_IMPL => null()
   procedure(OCFVOL_IFACE), pointer :: OCFVOL_IMPL => null()
   procedure(OBFVOL_IFACE), pointer :: OBFVOL_IMPL => null()
-  procedure(GETEQN_LEN10_IFACE), pointer :: GETEQN_LEN10_IMPL => null()
-  procedure(GETEQN_LEN11_IFACE), pointer :: GETEQN_LEN11_IMPL => null()
 
 contains
 
@@ -235,34 +209,5 @@ contains
     if (.not.associated(OBFVOL_IMPL)) call DISPATCH_UNBOUND('OBFVOL')
     call OBFVOL_IMPL(BBFV,ISPC,D,H,TKILL,BARK,ITRNC,VMAX,LCONE,BTKFLG,IT)
   end subroutine OBFVOL
-
-  subroutine GETEQN_LEN10_BIND(IMPL)
-    procedure(GETEQN_LEN10_IFACE) :: IMPL
-    GETEQN_LEN10_IMPL => IMPL
-  end subroutine GETEQN_LEN10_BIND
-
-  subroutine GETEQN_LEN11_BIND(IMPL)
-    procedure(GETEQN_LEN11_IFACE) :: IMPL
-    GETEQN_LEN11_IMPL => IMPL
-  end subroutine GETEQN_LEN11_BIND
-
-  subroutine GETEQN(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-    use DISPATCH_MOD, only: DISPATCH_UNBOUND
-    implicit none
-    integer :: ISPC
-    real :: D
-    real :: H
-    character(len=*) :: EQNC
-    character(len=*) :: EQNB
-    real :: TDIBC
-    real :: TDIBB
-    if (associated(GETEQN_LEN10_IMPL)) then
-      call GETEQN_LEN10_IMPL(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-    else if (associated(GETEQN_LEN11_IMPL)) then
-      call GETEQN_LEN11_IMPL(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-    else
-      call DISPATCH_UNBOUND('GETEQN')
-    end if
-  end subroutine GETEQN
 
 end module NATCRS_MOD

@@ -5831,6 +5831,11 @@ def initre_static(tables, revision: str, work: Path) -> list[str]:
     errors = []
     for tag,path,_ in tables:
         old,old_formats = reader(f"initre-{tag.lower()}.f90",git_show(revision,path))
+        # DOR10 removed the unlabelled error call between the GO TO that ends
+        # option 140 and option 141. Nothing could reach it.
+        at = old.index(("14100","continue"))
+        assert old[at-3:at] == [("","goto10"),("","callerrgro(.true.,16)"),("","goto10")], tag
+        del old[at-2:at]
         schema = "us" if tag == "VBASE" else tag.lower()
         expected = [attach_format(s,old_formats) for s in old]
         projected = [attach_format(s,formats) for s in project(live,schema)]

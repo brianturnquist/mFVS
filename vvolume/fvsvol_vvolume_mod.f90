@@ -3,17 +3,17 @@
 !======================!
 ! VVOLUME $Id$
 ! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
-! UT, WC, WS implementation of the volume entries NATCRS, OCFVOL, OBFVOL and
-! GETEQN (SP12), renamed NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME and
-! GETEQN_VVOLUME. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/natcrs_mod.f90 when the program is loaded; callers use
-! the dispatcher. The bodies are unchanged, except that MOD21 made the former
+! UT, WC, WS implementation of the volume entries NATCRS, OCFVOL and OBFVOL
+! (SP12), renamed NATCRS_VVOLUME, OCFVOL_VVOLUME and OBFVOL_VVOLUME. Each of
+! these variants' BINDIMPL routine binds them to the dispatcher in
+! dispatch/natcrs_mod.f90 when the program is loaded; callers use the
+! dispatcher. The bodies are unchanged, except that MOD21 made the former
 ! COMMON /FVSVOLCOM/ module variables. FVSVOL keeps its name;
 ! vvolume/fvsvol.f90 keeps the legacy external wrapper.
 module FVSVOL_VVOLUME_MOD
   implicit none
   private
-  public :: FVSVOL, NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME, GETEQN_VVOLUME
+  public :: FVSVOL, NATCRS_VVOLUME, OCFVOL_VVOLUME, OBFVOL_VVOLUME
 
   ! Kept between FVSVOL's entries (formerly COMMON /FVSVOLCOM/, which only
   ! FVSVOL declared).
@@ -27,7 +27,6 @@ contains
   subroutine FVSVOL
     use DIGITREAD_MOD
     use MRULES_MOD
-    use BRATIO_MOD, only: BRATIO
     use FORMCL_MOD, only: FORMCL
     use LOGS_MOD, only: LOGS
     use FVSBRUCEDEMARS_MOD, only: FVSBRUCEDEMARS
@@ -60,8 +59,6 @@ contains
     character(len=1) :: LIVEDEAD
     character(len=4) :: CONSPEC
     character(len=4) :: FIASP
-    character(len=11) :: EQNC
-    character(len=11) :: EQNB
     integer :: CUTFLG,BFPFLG,CUPFLG,CDPFLG,SPFLG
     integer :: IT,ITRNC,ISPC,INTFOR,IERR,IZERO,FIASPCD
     integer :: I1,IFC
@@ -69,7 +66,7 @@ contains
     integer :: ITD,BADUM,SIDUM,HTTDUM,IDIST,TLOGS
     integer :: HTLOG,HTREF
     real    :: VMAX,BFMAX,BARK,H,D,BBF,BBFV,BV,VM,VN,VVN
-    real    :: FC,DBTBH,TVOL1,TVOL4,TVOL7,TDIBB,TDIBC
+    real    :: FC,DBTBH,TVOL1,TVOL4,TVOL7
     real    :: NOLOGP,NOLOGS
     real    :: BOLHT(21),LOGLEN(20),TVOL(15)
     real    :: HT1PRD,HT2PRD,STUMP,TOPDIAM
@@ -649,26 +646,6 @@ contains
     end if
     if (DEBUG)write(JOSTND,*)'  OBFVOL OUT: ',&
          &BBFV,ISPC,D,H,TKILL,BARK,ITRNC,VMAX,LCONE,BTKFLG,IT
-    return
-
-    !  ENTRY POINT FOR SENDING VOLUME EQN NUMBER TO THE FVS-TO-NATCRZ ROUTINE
-
-    entry GETEQN_VVOLUME(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-    call DBCHK (DEBUG,'FVSVOL',6,ICYC)
-    if (DEBUG) write(JOSTND,33)ICYC,IFOR
-    33 format(' ENTERING FVSVOL-GETEQN CYCLE,IFOR =',I5,I4)
-    if (DEBUG)write(JOSTND,*)'  ARGUMENTS: ',&
-         &'ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB'
-    if (DEBUG)write(JOSTND,*)'  GETEQN IN:  ',&
-         &ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB
-
-    EQNC = VEQNNC(ISPC)
-    EQNB = VEQNNB(ISPC)
-    TDIBC = TOPD(ISPC)*BRATIO(ISPC,D,H)
-    TDIBB = BFTOPD(ISPC)*BRATIO(ISPC,D,H)
-
-    if (DEBUG)write(JOSTND,*)'  GETEQN OUT: ',&
-         &ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB
     return
 
   end subroutine FVSVOL

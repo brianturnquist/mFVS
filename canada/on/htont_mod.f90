@@ -2,20 +2,19 @@
 !   canada/on : htont   !
 !=======================!
 ! CANADA-ON $Id$
-! Checked home of HTONT, ONHTDBH (MOD12f). Internal callers import them from
-! this module, so the compiler checks their arguments; canada/on/htont.f90
-! keeps the legacy external procedures.
+! Checked home of HTONT (MOD12f). Callers import it from this module, so the
+! compiler checks their arguments.
 module HTONT_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
-  public :: HTONT, ONHTDBH
+  public :: HTONT
 
 contains
 
   subroutine HTONT(ISPC,D_IN,Q_IN,BA_FT,HT_FT)
     use DBCHK_MOD, only: DBCHK
-    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2PACRTOM2PHA
+    use METRIC_MOD, only: MTOFT, INTOCM, FTTOM, HATOACR, FT2PACRTOM2PHA
     use PLOT_MOD, only: ISISP, AVH, TPROB, SITEAR
     use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
@@ -34,15 +33,13 @@ contains
     parameter (MAXEQ_P = 27)
     parameter (MAXEQ_SP = 8)
 
-    integer :: ISPC,ISPC2
+    integer :: ISPC
     real    :: D_IN,Q_IN,BA_FT,HT_FT
-    real    :: D2_IN,Q2_IN,BA2_FT,HT2_FT,NEWDBH_IN
 
-    logical :: DEBUG,LSPOK
+    logical :: DEBUG
     integer :: OSPMAP_P(MAXSP),OSPMAP_SP(MAXSP)
     integer :: KSP
-    real    :: BAM,DBHM,DBHQM,SIM,HTM,SHTM,TPHM,X
-    real    :: NUM,DEN
+    real    :: BAM,DBHM,DBHQM,SIM,HTM,SHTM,TPHM
 
     real    :: B0(MAXEQ_P),B1(MAXEQ_P),B2(MAXEQ_P)
     real    :: BSI(MAXEQ_P),BDBHQ(MAXEQ_P),BBA(MAXEQ_P)
@@ -195,49 +192,6 @@ contains
 
     return
 
-    !     ENTRY POINT TO COMPUTE DIAMETER GIVEN HEIGHT (FROM RGNTSW)
-    !     THIS IS THE INVERSE OF THE USUAL RELATIONSHIP. NOTE THAT
-    !     THE SHARMA-PARTON MODEL IS NOT USED IN CYCLE 1, AVOIDING
-    !     THE NON-DEFINITION OF STAND AVERAGE HEIGHT
-
-    entry ONHTDBH (ISPC2,D2_IN,BA2_FT,HT2_FT,Q2_IN,  NEWDBH_IN)
-
-    DBHM = D2_IN  * INtoCM
-    BAM = BA2_FT * FT2pACRtoM2pHA
-    HTM = HT2_FT * FTtoM
-    DBHQM = Q2_IN  * INtoCM
-
-    SIM = SITEAR(ISISP) * FTtoM
-    TPHM = TPROB * HAtoACR
-    SHTM = AVH   * FTtoM
-
-    !     Pre-compute numerator and denominator terms of inverted Sharma-Parton model.
-    !     If NUM is <0 the equation has broken down; revert to Penner model
-    KSP = OSPMAP_SP(ISPC2)
-    if (KSP.ne.0) then
-       NUM = 1.0-&
-            &((HTM-1.3)/(ALPHA(KSP)*SHTM**DELTA(KSP)))**(1.0/GAMMA(KSP))
-       DEN = (BETA(KSP)*(TPHM/BAM)**PHI(KSP))
-       LSPOK = .true.
-       if (NUM .lt.1.0E-3) LSPOK = .false.
-    end if
-
-    if (ICYC.gt.1.and. KSP.ne.0.and.LSPOK) then ! inverse S-P ht model
-       X = (-LOG(NUM)/DEN) * CMtoIN
-    else ! Penner height model; denominator term constrained to 90%
-       !            of its assymptotic value, to prevent negative diameter prediction
-       KSP = OSPMAP_P(ISPC2)
-       if (KSP.gt.0) then
-          X = 1.0-(HTM-1.3)/MAX(HTM*1.1,(B0(KSP) + BSI(KSP)*SIM +&
-               &BDBHQ(KSP)*DBHQM + BBA(KSP)*BAM))
-          X = (-LOG(X)/B1(KSP))**(1.0/B2(KSP)) * CMtoIN
-       else
-          X = D2_IN + 0.0001
-       end if
-    end if
-    NEWDBH_IN = X
-
-    return
   end subroutine HTONT
 
 end module HTONT_MOD

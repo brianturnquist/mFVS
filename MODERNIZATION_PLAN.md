@@ -5404,7 +5404,32 @@ Tasks:
   repair. Against immediate `8b7a9fa0` it matched 23/24. ON differs only in the
   two tables that the bug 114 repair fills.
 
-- [ ] **DOR10 — Remove the code that DOR08 showed to be dead.** GETVARIANT_BC and R2_EQN_BC through R10_EQN_BC with their branches in VOLEQDEF_BC; the unreachable error call in READ_STAND_KEYWORDS and debug WRITE in HTGF_UT; and LOAD_FIRE_SPECIES_ROW. Decide GETEQN, the external FVSVOL wrapper, and the ENTRY name ONHTDBH left by DOR04. Confirm first that no external consumer needs the BC routines. Acceptance: a decision per item, and bit-identical results for all 24 defaults.
+- [x] **DOR10 — Remove the code that DOR08 showed to be dead.** GETVARIANT_BC and R2_EQN_BC through R10_EQN_BC with their branches in VOLEQDEF_BC; the unreachable error call in READ_STAND_KEYWORDS and debug WRITE in HTGF_UT; and LOAD_FIRE_SPECIES_ROW. Decide GETEQN, the external FVSVOL wrapper, and the ENTRY name ONHTDBH left by DOR04. Confirm first that no external consumer needs the BC routines. Acceptance: a decision per item, and bit-identical results for all 24 defaults.
+
+  Result, 7 December 2026 (macOS arm64, GNU Fortran 15.2.0). Removed every item
+  except the FVSVOL wrapper.
+
+  | Item | Decision | Evidence |
+  |---|---|---|
+  | `GETVARIANT_BC`, `R2_EQN_BC` through `R10_EQN_BC` | Removed, with their branches in VOLEQDEF_BC. R1_EQN_BC is now private. | mFVS created these names in SP12, and NVEL and the documented API do not use them. |
+  | `GETEQN` | Removed: the dispatcher, ENTRY points GETEQN_ON and GETEQN_VVOLUME, and their variant-table entries | Its only original caller was NATCRZ, removed in DOR03. |
+  | `ONHTDBH` | Removed from HTONT | Its callers were RGNTSW, removed in DOR03, and `canada/on/esuckr.f`, which the original ON build did not include. |
+  | `LOAD_FIRE_SPECIES_ROW` | Removed | No caller since MRG03. |
+  | Error call in READ_STAND_KEYWORDS, debug WRITE in HTGF_UT | Removed | Each followed a GO TO and had no label. |
+  | External `FVSVOL` wrapper | Kept | Part of the `fvs*` symbol family in the [retained wrappers](MODULE_INVENTORY.md#sp18a-retained-external-wrappers). |
+
+  The suite, built from an empty cache, matched **24/24** against corrected SP17
+  with the bug 114 repair and **24/24** against immediate `a447f658`, including
+  restart comparisons. The old and new programs also gave the same listings in
+  16 BC runs that combined VOLEQNUM with no forest code or one from region 1, 3,
+  6, 8, 9 or 10. In both, only region 1's equations were accepted.
+
+  The library lost the 18 expected module symbols, and its other 5,485 exports
+  match. The API, memory-table, Canadian deck, merged-family static, inventory
+  and component-table checks passed, as did the full INITRE comparison. The
+  INITRE static check now expects the removed error call to be absent.
+  `dormant_code.py` reports no unreferenced ENTRY name. Outside NVEL and
+  ORGANON, FVSVOL is the only procedure it cannot reach.
 
 This follow-on starts after MOD27, so removals do not collide with batches still moving the same lines. Each removal batch is verified by the 24-default corrected-reference suite and recorded as a dated outcome line under the task that made it.
 

@@ -2,8 +2,8 @@
 !   canada/on : varvol   !
 !========================!
 ! CANADA-ON $Id$
-! ON implementation of the volume entries NATCRS, OCFVOL, OBFVOL and GETEQN
-! (SP12), renamed NATCRS_ON, OCFVOL_ON, OBFVOL_ON and GETEQN_ON. The ON
+! ON implementation of the volume entries NATCRS, OCFVOL and OBFVOL (SP12),
+! renamed NATCRS_ON, OCFVOL_ON and OBFVOL_ON. The ON
 ! BINDIMPL routine binds them to the dispatcher in dispatch/natcrs_mod.f90 when
 ! the program is loaded; callers use the dispatcher. ON's NATCRS takes thirteen
 ! arguments, with a different contract from the U.S. NATCRS's twenty-one, so it
@@ -14,12 +14,11 @@ module VARVOL_ON_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
-  public :: VARVOL, NATCRS_ON, OCFVOL_ON, OBFVOL_ON, GETEQN_ON
+  public :: VARVOL, NATCRS_ON, OCFVOL_ON, OBFVOL_ON
 
 contains
 
   RECURSIVE subroutine VARVOL
-    use BRATIO_MOD, only: BRATIO
     use GVRVOL_MOD, only: GVRVOL
     use VOLONT_MOD, only: HONER, MOWRASKI, ZAKHT, ZAKVOL
     use DBCHK_MOD, only: DBCHK
@@ -66,12 +65,10 @@ contains
     character(len=1) :: HTTYP
     character(len=2) :: PROD
     integer :: I1,I01,I,ISPC,IERR,IT,ITRNC,TLOGS
-    real    :: TDIBC,TDIBB,SAWBF,SAWCU,X01,TOTCU
+    real    :: SAWBF,SAWCU,X01,TOTCU
     real    :: VM,VN,BBFV,H,D,BARK,VMAX,X02,X03
     real    :: VM2,ZHT
     real    :: OVM,OVN,NUMLOGP,NUMLOGS
-    character(len=10) :: EQNC
-    character(len=10) :: EQNB
 
     character(len=3) :: ONEQ(MAXSP)
 
@@ -448,18 +445,6 @@ contains
        BBFV = 0.0
        BTKFLG = .false.
     end if
-    return
-
-    !  ENTRY POINT FOR SENDING VOLUME EQN NUMBER TO THE FVS-TO-NATCRZ ROUTINE
-    !  NOTE: RETURNED EQN NUMBER IS FOR BOARD FOOT SAWTIMBER.
-    !        PULPWOOD PORTIONS USE 911 FOR FIRST THREE CHARACTERS;
-    !        CUBIC FOOT SAWTIMBER USES 912 FOR FIRST THREE CHARACTERS.
-
-    entry GETEQN_ON(ISPC,D,H,EQNC,EQNB,TDIBC,TDIBB)
-    EQNC = VEQNNC(ISPC)
-    EQNB = VEQNNB(ISPC)
-    TDIBC = TOPD(ISPC)*BRATIO(ISPC,D,H)
-    TDIBB = BFTOPD(ISPC)*BRATIO(ISPC,D,H)
     return
 
   end subroutine VARVOL
