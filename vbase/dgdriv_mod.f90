@@ -102,8 +102,7 @@ contains
     !              AND THE ESTIMATES FOR THE INPUT GROWTH SAMPLE TREES.
 
     ! Variables
-    logical :: DEBUG,LLIMIT,LORGSP,STATUS,LTEM(MAXSP)
-    character(len=1) :: CTEM(MAXSP)
+    logical :: DEBUG,LLIMIT,LORGSP
     character(len=10) :: DAT
     character(len=8) :: TIM
     character(len=2) :: SPEC
@@ -533,9 +532,8 @@ contains
        !  PROCESS THE ORGANON ERROR CODES
 
        if (IERROR.eq.1.and. DEBUG) then
-          write(JOSTND,125) ICYC,STATUS,IERROR
-          125 format(' ORGANON ERROR CODE, CYCLE=',I2,' STATUS=',L10,&
-               &' IERROR=',I2 )
+          write(JOSTND,125) ICYC,IERROR
+          125 format(' ORGANON ERROR CODE, CYCLE=',I2,' IERROR=',I2)
           do I = 1,9
              if (SWARNING(I) .eq.1) then
                 write(JOSTND,127) ICYC,I,SWARNING(I)
@@ -1405,13 +1403,7 @@ contains
        end if
        WC = 1.0/(1.0+EXP(-0.5*TEMP)*SQRT(SVAR/PVAR))
        COR(ISPC) = WC * CORI
-       if (VARACD.eq.'BC') then
-          LTEM(ISPC) = .false.
-          if (COR(ISPC).gt.1.38629) then
-             COR(ISPC) = 1.38629
-             LTEM(ISPC) = .true.
-          end if
-       end if
+       if (VARACD.eq.'BC'.and.COR(ISPC).gt.1.38629) COR(ISPC) = 1.38629
        if (VARACD.eq.'SN') then
           if (DEBUG) write(JOSTND,9029) ISPC,COR(ISPC),SVAR,PVAR,TEMP,WC,CORI
           9029 format('IN DGDRIV 9009,ISPC,COR(ISPC),SVAR,PVAR,TEMP,WC,CORI=',/I5,7F10.3)
@@ -1444,10 +1436,6 @@ contains
 
        WCI(IREFI) = WC
        CORTEM(IREFI) = EXP(COR(ISPC))
-       if (VARACD.eq.'BC') then
-          CTEM(IREFI) = ' '
-          if (LTEM(ISPC)) CTEM(IREFI) = '*'
-       end if
 
        !  TRAP CALIBRATION VALUES OUTSIDE 2.5 STANDARD DEVIATIONS FROM THE
        !  MEAN. IF C IS THE CALIBRATION TERM, WITH A DEFAULT OF 1.0, THEN

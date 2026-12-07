@@ -5,6 +5,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbserror.f90 keeps
 ! the legacy external procedure.
 module DBSERROR_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSERROR
@@ -56,7 +57,7 @@ contains
 
     write(SQLStmtStr,*)'INSERT INTO FVS_Error',&
          &' (CaseID,StandID,Message)',&
-         &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',',&
+         &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',',&
          &'''',CMSG,''');'
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
 

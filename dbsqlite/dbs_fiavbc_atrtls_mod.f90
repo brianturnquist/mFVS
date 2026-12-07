@@ -6,6 +6,8 @@
 ! this module, so the compiler checks their arguments;
 ! dbsqlite/dbs_fiavbc_atrtls.f90 keeps the legacy external procedure.
 module DBS_FIAVBC_ATRTLS_MOD
+  use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBS_FIAVBC_ATRTLS
@@ -46,6 +48,7 @@ contains
     real*8  :: P,DP,DCFV,DMCFV,DSCFV,DAGBIO,DMERCHBIO,DSAWBIO,DFOLIBIO,&
          &DAGCARB,DMERCHCARB,DSAWCARB,DFOLICARB
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_step,fsql3_prepare,fsql3_bind_double,&
          &fsql3_bind_text,fsql3_reset,fsql3_finalize
 
@@ -66,7 +69,7 @@ contains
 
     TBLNAME = 'FVS_FIAVBC_ATRTList'
 
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
 
     !     CHECK TO SEE IF THE TREELIST TABLE EXISTS IN DATBASE
     !     IF IT DOESNT THEN WE NEED TO CREATE IT
@@ -108,7 +111,7 @@ contains
             &'FoliCarb real null);'//CHAR(0)
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet .ne.0) then
-          iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+          iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
           IVBCATRLST = 0
           return
        end if
@@ -123,7 +126,7 @@ contains
          &'AbvGrdBio,MerchBio,SawBio,FoliBio,',& !6
          &'AbvGrdCarb,MerchCarb,SawCarb,FoliCarb) ',& !7
          &' VALUES (''',&
-         &CASEID,''',''',TRIM(NPLT),''',?,?,',IY(ICYC),',?,?,',& !1
+         &CASEID,''',''',SQL_TEXT(NPLT),''',?,?,',IY(ICYC),',?,?,',& !1
          &'?,?,?,',& !2
          &'?,?,?,?,?,?,?,',& !3
          &'?,?,?,?,',& !4
@@ -134,7 +137,7 @@ contains
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        IVBCATRLST = 0
-       iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+       iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
        return
     end if
     !     SET THE TREELIST TYPE FLAG (LET IP BE THE RECORD OUTPUT COUNT).
@@ -277,7 +280,7 @@ contains
     ! The following report may prepare on this same connection. Finalize
     ! before returning so it cannot orphan this statement (FOUND_BUGS.md 9).
     iRet = fsql3_finalize(IoutDBref)
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBS_FIAVBC_ATRTLS
 

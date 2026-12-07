@@ -7,6 +7,7 @@
 ! binds them to the dispatcher in dispatch/dbssumry_mod.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module DBSSUMRY_METRIC_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSSUMRY_METRIC, DBSSUMRY2_METRIC
@@ -214,7 +215,7 @@ contains
             &'Year,Age,Tph,BA,SDI,CCF,TopHt,QMD,',TRIM(CVOLS),&
             &'RTph,',TRIM(RVOLS),'ATBA,ATSDI,ATCCF,ATTopHt,',&
             &'ATQMD,PrdLen,Acc,Mort,MAI,ForTyp,SizeCls,StkCls)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,',&
             &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Summary_Metric',&
@@ -222,7 +223,7 @@ contains
             &'Year,Age,Tph,BA,SDI,CCF,TopHt,QMD,TCuM,MCuM,BdNA,',&
             &'RTph,RTCuM,RMCuM,RBdNA,ATBA,ATSDI,ATCCF,ATTopHt,',&
             &'ATQMD,PrdLen,Acc,Mort,MAI,ForTyp,SizeCls,StkCls)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,',&
             &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     end if
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
@@ -532,7 +533,7 @@ contains
                &'CCF,TopHt,QMD,MCuM,TPrdMCuM,SCuM,TPrdSCuM,NCuM,'//&
                &'TPrdNCuM,RTph,RMCuM,RSCuM,RNCuM,'//&
                &'PrdLen,Acc,Mort,MAI,ForTyp,SizeCls,StkCls'//&
-               &")VALUES('"//CASEID//"','"//TRIM(NPLT)//"',?,?,?,?,?,"//&
+               &")VALUES('"//CASEID//"','"//SQL_TEXT(NPLT)//"',?,?,?,?,?,"//&
                &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'&
                &//CHAR(0)
        else
@@ -541,7 +542,7 @@ contains
                &'CCF,TopHt,QMD,TCuM,TPrdTCuM,MCuM,TPrdMCuM,NABdM,'//&
                &'TPrdNABdM,RTph,RTCuM,RMCuM,RNABdM,'//&
                &'PrdLen,Acc,Mort,MAI,ForTyp,SizeCls,StkCls'//&
-               &")VALUES('"//CASEID//"','"//TRIM(NPLT)//"',?,?,?,?,?,"//&
+               &")VALUES('"//CASEID//"','"//SQL_TEXT(NPLT)//"',?,?,?,?,?,"//&
                &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'&
                &//CHAR(0)
        end if
@@ -646,6 +647,7 @@ contains
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,ISTCL)
        iRet = fsql3_step(IoutDBref)
+       iRet = fsql3_finalize(IoutDBref)
        if (IHRVC.eq.0) exit
        IHRVC = 2
        IOSDI = ISDIAT(ICYC)
@@ -662,7 +664,6 @@ contains
        DPRMCUFT = 0.
        DPRBDFT = 0.
     end do
-    iRet = fsql3_finalize(IoutDBref)
 
     if (iRet.ne.0) then
        ISUMARY = 0

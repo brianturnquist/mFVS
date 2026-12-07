@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfuels.f90 keeps
 ! the legacy external procedure.
 module DBSFUELS_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -156,7 +157,7 @@ contains
             &'Standing_Snag_ge76,Standing_Foliage,Standing_Live_lt76,',&
             &'Standing_Live_ge76,Standing_Total,Total_Biomass,',&
             &'Total_Consumed,Biomass_Removed) VALUES(''',CASEID,''',''',&
-            &TRIM(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
+            &SQL_TEXT(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Fuels (CaseID,',&
             &'StandID,Year,Surface_Litter,Surface_Duff,Surface_lt3,',&
@@ -165,7 +166,7 @@ contains
             &'Standing_Snag_ge3,Standing_Foliage,Standing_Live_lt3,',&
             &'Standing_Live_ge3,Standing_Total,Total_Biomass,',&
             &'Total_Consumed,Biomass_Removed) VALUES(''',CASEID,''',''',&
-            &TRIM(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
+            &SQL_TEXT(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     end if
     iRet = fsql3_prepare(IoutDBref, SQLStmtStr)
     if (iRet .ne.0) then

@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbstally.f90 keeps
 ! the legacy external procedure.
 module DBSTALLY_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -113,7 +114,7 @@ contains
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'TphAll,PctOfTotalAll,TphBest,',&
             &'PctOfTotalBest,AverageHt,TphLt76cm,PctOfTotalLt76cm)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,',&
             &'?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Tally',&
@@ -121,7 +122,7 @@ contains
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'TpaAll,PctOfTotalAll,TpaBest,',&
             &'PctOfTotalBest,AverageHt,TpaSmall,PctOfTotalSmall) ',&
-            &'VALUES (''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,',&
+            &'VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,',&
             &'?,?,?,?,?,?,?,?,?);'
     end if
 
@@ -287,7 +288,7 @@ contains
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'TphAll,PctOfTotalAll,TphBest,',&
             &'PctOfTotalBest,AverageHt,TphLt76cm,PctOfTotalLt76cm)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,',&
             &'?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Tally',&
@@ -295,7 +296,7 @@ contains
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'TpaAll,PctOfTotalAll,TpaBest,',&
             &'PctOfTotalBest,AverageHt,TpaSmall,PctOfTotalSmall) ',&
-            &'VALUES (''',CASEID,''',''',TRIM(NPLT),''',?,?,?,',&
+            &'VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,',&
             &'?,?,?,?,?,?,?,?,?);'
     end if
 

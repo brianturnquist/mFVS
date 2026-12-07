@@ -9,6 +9,7 @@
 !   DBSFMPF_METRIC     metric/vdbsqlite/dbsfmpf.f  BC, ON
 !   DBSFMPF_VDBSQLITE  vdbsqlite/dbsfmpf.f         AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 module DBSFMPF_FAMILY_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSFMPF_FAMILY
@@ -292,7 +293,7 @@ contains
                  &'Fuel_Wt3_mod,Fuel_Wt4_mod,Fuel_Mod1_Sev,',&
                  &'Fuel_Mod2_Sev,Fuel_Mod3_Sev,Fuel_Mod4_Sev,',&
                  &'Fuel_Wt1_Sev,Fuel_Wt2_Sev,Fuel_Wt3_Sev,',&
-                 &'Fuel_Wt4_Sev) VALUES (''',CASEID,''',''',TRIM(NPLT),&
+                 &'Fuel_Wt4_Sev) VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),&
                  &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? ',&
                  &',?,?,?,?);'
          else
@@ -305,7 +306,7 @@ contains
                  &'Fuel_Wt3_mod,Fuel_Wt4_mod,Fuel_Mod1_Sev,',&
                  &'Fuel_Mod2_Sev,Fuel_Mod3_Sev,Fuel_Mod4_Sev,',&
                  &'Fuel_Wt1_Sev,Fuel_Wt2_Sev,Fuel_Wt3_Sev,',&
-                 &'Fuel_Wt4_Sev) VALUES (''',CASEID,''',''',TRIM(NPLT),&
+                 &'Fuel_Wt4_Sev) VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),&
                  &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? ',&
                  &',?,?,?,?);'
          end if
@@ -318,7 +319,7 @@ contains
               &'Mortality_BA_Mod,Mortality_VOL_Sev,Mortality_VOL_Mod,',&
               &'Pot_Smoke_Sev,Pot_Smoke_Mod,Fuel_Mod1,Fuel_Mod2,',&
               &'Fuel_Mod3,Fuel_Mod4,Fuel_Wt1,Fuel_Wt2,',&
-              &'Fuel_Wt3,Fuel_Wt4) VALUES (''',CASEID,''',''',TRIM(NPLT),&
+              &'Fuel_Wt3,Fuel_Wt4) VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),&
               &''',?,?,?,?,?,''',TRIM(SFTYPE),''',''',TRIM(MFTYPE),&
               &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
       end if

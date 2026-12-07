@@ -216,6 +216,25 @@ def repair_sumout(text: str) -> str:
     return text
 
 
+def repair_crown_ut(text: str) -> str:
+    """Bug 109: the debug line for dead woodland trees prints H."""
+    return replace_once(text, "&I,HF,BA,CL,ICRI", "&I,H,BA,CL,ICRI")
+
+
+def repair_maical(text: str) -> str:
+    """Bug 117: choose the default site species before the debug line."""
+    default = "    if (ISISP .eq.0) ISISP = 3\n"
+    call = "    call DBCHK (DEBUG,'MAICAL',6,ICYC)\n"
+    return replace_once(replace_once(text, default, ""), call, call + default)
+
+
+def repair_dbsfmpf(text: str) -> str:
+    """Bug 66: the stand ID may hold an apostrophe."""
+    text, count = re.subn(r"TRIM\(NPLT\)", "SQL_TEXT(NPLT)", text)
+    assert count
+    return re.sub(r"(?m)^(module \w+)$", r"\1\n  use DB_TEXT_MOD, only: SQL_TEXT", text, count=1)
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
@@ -234,6 +253,10 @@ REPAIRS = {
        for v in ("ak", "bm", "ca", "ci", "ec", "em", "ie", "op", "pn", "so", "tt", "ut", "ws")},
     "canada/fire/bc/fmcroww_bc_mod.f90": repair_fmcroww,
     "fire/base/fmcroww_base_mod.f90": repair_fmcroww,
+    "ut/crown_ut_mod.f90": repair_crown_ut,
+    **{f"{v}/maical_{v}_mod.f90": repair_maical for v in ("em", "ie", "so", "ut")},
+    "metric/vdbsqlite/dbsfmpf_metric_mod.f90": repair_dbsfmpf,
+    "vdbsqlite/dbsfmpf_vdbsqlite_mod.f90": repair_dbsfmpf,
     "vbase/sumout_vbase_mod.f90": repair_sumout,
     "metric/vbase/sumout_metric_mod.f90": repair_sumout,
 }
@@ -2797,9 +2820,7 @@ contains
     CFG_VARIANTCD = VARIANT
     do DEBUG = 0, 1
       DEBUG_ON = DEBUG == 1
-      ! The debug entry report of IE reads SITEAR(ISISP) before ISISP 0 is
-      ! replaced, so species 0 is probed with debug off only.
-      do SPECIES = DEBUG, NATIVE_SPECIES
+      do SPECIES = 0, NATIVE_SPECIES
         do SITE = 1, size(SITES)
           call RUN(OLD, SPECIES, SITES(SITE), OLD_BITS, OLD_REPORT)
           call RUN(MAICAL_FAMILY, SPECIES, SITES(SITE), NEW_BITS, NEW_REPORT)
@@ -6616,8 +6637,6 @@ contains
        if (J > ITRN) then
           I = IREC2 + J - ITRN - 1
           ISP(I) = PICK(CFG_MAXSP)
-          ! Bug 109: UT reports an unset HF if no live tree set it.
-          if (VARIANT == 'UT' .and. DEBUG_ON .and. ITRN == 0) ISP(I) = 1
        end if
        DBH(I) = SIZES(PICK(9))
        REDWOOD = (VARIANT == 'NC' .and. ISP(I) == 12) .or. &
@@ -7744,6 +7763,7 @@ PROBE_DEPENDENCIES = {
     ),
     "DBSFMPF": (
         "dbsqlite/db_state_mod.f90",
+        "dbsqlite/db_text_mod.f90",
         "base/contrl_mod.f90",
         "vdbsqlite/dbsfmpfbind_mod.f90",
     ),

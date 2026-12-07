@@ -6,6 +6,7 @@
 ! them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbscmpu.f90 keeps the legacy external procedures.
 module DBSCMPU_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSCMPU, INSERTCMPU
@@ -230,7 +231,7 @@ contains
 
     SQLStmt = "insert into FVS_Compute (CaseID,StandID,Year" //&
          &trim(SQLStmt) // ") values ('" // CASEID // "','" //&
-         &TRIM(STANDID) // "',?" // TRIM(VALS) // ");" // CHAR(0)
+         &SQL_TEXT(STANDID) // "',?" // TRIM(VALS) // ");" // CHAR(0)
     IRT = fsql3_prepare(IoutDBref,SQLStmt)
     if (IRT>0) then
        IRT = fsql3_errmsg(IoutDBref,VALS, 200)

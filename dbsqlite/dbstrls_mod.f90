@@ -6,6 +6,8 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbstrls.f90 keeps
 ! the legacy external procedure.
 module DBSTRLS_MOD
+  use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -57,6 +59,7 @@ contains
     real    :: TEM
     real*8  :: CW,P,DGI,DP,ESTHT,TREAGE,DDBH,DHT,DHTG,DPCT,DCFV,DWK1,DSWK,DBFV,DHT2TD2,DHT2TD1
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_step,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize,fsql3_bind_text,fsql3_reset,fsql3_addcolifabsent
     double precision :: XB
@@ -93,7 +96,7 @@ contains
        TBLNAME = 'FVS_TreeList'
     end if
 
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_tableexists(IoutDBref,TRIM(TBLNAME)//CHAR(0))
     if (iRet.eq.0) then
        if (CFG_LMETRICVAR) then
@@ -173,7 +176,7 @@ contains
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet .ne.0) then
           ITREELIST = 0
-          iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+          iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     end if
@@ -191,7 +194,7 @@ contains
             &'HT,HTG,PctCr,CrWidth,MistCD,BAPctile,PtBAL,',NTCUFT,',',&
             &NMCUFT,',',NBDFT,',MDefect,BDefect,TruncHt,',&
             &'EstHt,ActPt,',NAMDCF,',',NAMDBF,',','TreeAge) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),''',',IY(ICYC+1),',',IFINT,&
+            &CASEID,''',''',SQL_TEXT(NPLT),''',',IY(ICYC+1),',',IFINT,&
             &',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     else
        iRet = fsql3_addcolifabsent(IoutDBref,TRIM(TBLNAME)//CHAR(0),&
@@ -205,14 +208,14 @@ contains
             &'TCuFt,MCuFt,SCuFt,BdFt,',&
             &'MDefect,BDefect,TruncHt,',&
             &'EstHt,ActPt,Ht2TDCF,Ht2TDBF,TreeAge) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),''',',IY(ICYC+1),',',IFINT,',',&
+            &CASEID,''',''',SQL_TEXT(NPLT),''',',IY(ICYC+1),',',IFINT,',',&
             &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,',&
             &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     end if
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        ITREELIST = 0
-       iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+       iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -476,7 +479,7 @@ contains
     if ((IREC2.ge.CFG_MAXTP1).or.(ITPLAB.eq.3).or.&
          &(ICYC.ge.1)) then
        iRet = fsql3_finalize(IoutDBref)
-       iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+       iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -708,7 +711,7 @@ contains
        iRet = fsql3_reset(IoutDBref)
     end do
     iRet = fsql3_finalize(IoutDBref)
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
 
     return
   end subroutine DBSTRLS

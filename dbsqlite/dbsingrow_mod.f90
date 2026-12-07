@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsingrow.f90 keeps
 ! the legacy external procedure.
 module DBSINGROW_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -91,12 +92,12 @@ contains
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Ingrow_Metric',&
             &' (CaseID,StandID,Year,IngrowthTotalTph,',&
             &' SpeciesFVS,SpeciesPLANTS,SpeciesFIA,IngrowthTph)',&
-            &' VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,?,?);'
+            &' VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Ingrow',&
             &' (CaseID,StandID,Year,IngrowthTotalTpa,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,IngrowthTpa)',&
-            &' VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,?,?);'
+            &' VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?);'
        iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     end if
     if (iRet .ne.0) then

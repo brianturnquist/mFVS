@@ -5,6 +5,7 @@
 ! module, so the compiler checks their arguments; vdbsqlite/dbsreference.f90
 ! keeps the legacy external procedure.
 module DBSREFERENCE_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSREFERENCE
@@ -119,7 +120,7 @@ contains
             &'CFCruiseType,CFVolEq,CFMinDBH,CFTopDia,CFStump,'//&
             &'CFSawMinDBH,CFSawTopDia,CFSawStump,'//&
             &'BFVolEQ,BFMinDBH,BFTopDia,BFStump)'//&
-            &" VALUES('"//CASEID//"','"//TRIM(NPLT)//"',?,?,'"//&
+            &" VALUES('"//CASEID//"','"//SQL_TEXT(NPLT)//"',?,?,'"//&
             &TRIM(JSP(I))//"','"//TRIM(PLNJSP(I))//"','"//&
             &TRIM(FIAJSP(I))//"','"//&
             &SDITYPE//"',"//'?,?,'//&

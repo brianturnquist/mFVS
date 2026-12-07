@@ -61,7 +61,7 @@ contains
     character(len=4) :: FIASP
     integer :: CUTFLG,BFPFLG,CUPFLG,CDPFLG,SPFLG
     integer :: IT,ITRNC,ISPC,INTFOR,IERR,IZERO,FIASPCD
-    integer :: I1,IFC
+    integer :: IFC
     integer :: I,II,I3,I7,I15,I20,I21
     integer :: ITD,BADUM,SIDUM,HTTDUM,IDIST,TLOGS
     integer :: HTLOG,HTREF
@@ -304,8 +304,8 @@ contains
          &'CALLING VOLINIT CF ISPC,IREGN,FORST,VOLEQ = ',&
          &ISPC,IREGN,FORST,VOLEQ
     if (DEBUG)write(JOSTND,*)&
-         &'  SCFTopD,MCFTopD,STUMP,D,DRCOB,HTTYPE,H,I1 = ',&
-         &TOPDIAM,MTOPS,STUMP,D,DRCOB,HTTYPE,H,I1
+         &'  SCFTopD,MCFTopD,STUMP,D,DRCOB,HTTYPE,H = ',&
+         &TOPDIAM,MTOPS,STUMP,D,DRCOB,HTTYPE,H
     if (DEBUG)write(JOSTND,*)'  HT1PRD,HT2PRD,IFC,DBTBH,BARK = ',&
          &HT1PRD,HT2PRD,IFC,DBTBH,BARK
     if (DEBUG)write(JOSTND,*)'  CUTFLG,BFPFLG,CUPFLG,CDPFLG,SPFLG = ',&
@@ -458,8 +458,8 @@ contains
             &'CALLING VOLINIT BF ISPC,IREGN,FORST,VOLEQ = ',&
             &ISPC,IREGN,FORST,VOLEQ
        if (DEBUG)write(JOSTND,*)&
-            &'  BFTopD,MCFTopD,STUMP,D,DRCOB,HTTYPE,H,I1 = ',&
-            &MTOPP,MTOPS,STUMP,D,DRCOB,HTTYPE,H,I1
+            &'  BFTopD,MCFTopD,STUMP,D,DRCOB,HTTYPE,H = ',&
+            &MTOPP,MTOPS,STUMP,D,DRCOB,HTTYPE,H
        if (DEBUG)write(JOSTND,*)'  HT1PRD,HT2PRD,IFC,DBTBH,BARK = ',&
             &HT1PRD,HT2PRD,IFC,DBTBH,BARK
        if (DEBUG)write(JOSTND,*)'  CUTFLG,BFPFLG,CUPFLG,CDPFLG,SPFLG = '&

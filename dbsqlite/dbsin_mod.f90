@@ -6,6 +6,7 @@
 ! callers import them from this module, so the compiler checks their
 ! arguments; dbsqlite/dbsin.f90 keeps the legacy external procedures.
 module DBSIN_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -315,7 +316,7 @@ contains
        COLNAMES = TMPSTR(:STRLEN-1)
        !CREATE QUERY
        write(STNDSQL,*)'SELECT ',TRIM(COLNAMES),' FROM ',&
-            &'FVS_StandInit WHERE Stand_ID = ',CHAR(39),TRIM(NPLT),&
+            &'FVS_StandInit WHERE Stand_ID = ',CHAR(39),SQL_TEXT(NPLT),&
             &CHAR(39),' AND Inv_Year = ',IY(1)
 
        call DBSSTANDIN(STNDSQL,LKECHO)

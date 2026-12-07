@@ -141,7 +141,7 @@ def build(directory: Path) -> Path:
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in source_entries(manifest)}
     # The checked module routines are the same ones used in the combined build.
-    modules = ("plot_mod.f90", "volstd_mod.f90", "db_state_mod.f90", "db_transaction_mod.f90",
+    modules = ("plot_mod.f90", "volstd_mod.f90", "db_state_mod.f90", "db_text_mod.f90", "db_transaction_mod.f90",
                "dbsreference_mod.f90", "dbsfmcanpr_mod.f90", "dbsecharv_mod.f90")
     for name in ("PRGPRM.f90", "contrl_mod.f90",
                  "native_extents_mod.f90", "varcfg_mod.f90", "sqlite3.c", "fvsqlite3.c",

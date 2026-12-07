@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbsmis.f90 keeps the legacy external procedures.
 module DBSMIS_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -125,14 +126,14 @@ contains
             &' (CaseID,StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'Mean_DMR,Mean_DMI,Inf_TPH,',&
             &'Mort_TPH,Inf_TPH_Pct,Mort_TPH_Pct,Stnd_TPH_Pct) ',&
-            &' VALUES (''',CASEID,''',''',TRIM(CNPLT),&
+            &' VALUES (''',CASEID,''',''',SQL_TEXT(CNPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*) 'INSERT INTO FVS_DM_Spp_Sum ',&
             &' (CaseID,StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'Mean_DMR,Mean_DMI,Inf_TPA,',&
             &'Mort_TPA,Inf_TPA_Pct,Mort_TPA_Pct,Stnd_TPA_Pct) ',&
-            &' VALUES (''',CASEID,''',''',TRIM(CNPLT),&
+            &' VALUES (''',CASEID,''',''',SQL_TEXT(CNPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?);'
     end if
     OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
@@ -362,14 +363,14 @@ contains
             &'StandID,Year,Age,Stnd_TPH,Stnd_BA,Stnd_Vol,Inf_TPH,Inf_BA,',&
             &'Inf_Vol,Mort_TPH,Mort_BA,Mort_Vol,Inf_TPH_Pct,Inf_Vol_Pct,',&
             &'Mort_TPH_Pct,Mort_Vol_Pct,Mean_DMR,Mean_DMI)',&
-            &'VALUES (''',CASEID,''',''',TRIM(NPLT),&
+            &'VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*) 'INSERT INTO FVS_DM_Stnd_Sum (CaseID,',&
             &'StandID,Year,Age,Stnd_TPA,Stnd_BA,Stnd_Vol,Inf_TPA,Inf_BA,',&
             &'Inf_Vol,Mort_TPA,Mort_BA,Mort_Vol,Inf_TPA_Pct,Inf_Vol_Pct,',&
             &'Mort_TPA_Pct,Mort_Vol_Pct,Mean_DMR,Mean_DMI)',&
-            &'VALUES (''',CASEID,''',''',TRIM(NPLT),&
+            &'VALUES (''',CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'
     end if
 
@@ -434,9 +435,6 @@ contains
 
     iRet = fsql3_step(IoutDBref)
     iRet = fsql3_finalize(IoutDBref)
-    if (CFG_LMETRICVAR) then
-       iRet = fsql3_exec(IoutDBref,"Commit;"//CHAR(0))
-    end if
     if (iRet.ne.0) then
        IDM2 = 0
     end if
@@ -570,7 +568,7 @@ contains
             &char(39),'35-40cm', char(39),',',&
             &char(39),'40-45cm', char(39),',',&
             &char(39),'gt45cm',  char(39),') VALUES ',&
-            &'(''',CASEID,''',''',TRIM(NPLT),&
+            &'(''',CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*) 'INSERT INTO FVS_DM_Sz_Sum',&
@@ -585,7 +583,7 @@ contains
             &char(39),'15-17in',char(39),',',&
             &char(39),'17-19in',char(39),',',&
             &char(39),'gt19in', char(39),') VALUES ',&
-            &'(''',CASEID,''',''',TRIM(NPLT),&
+            &'(''',CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
     OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
@@ -624,8 +622,6 @@ contains
              X(J) = DCDMI(J)
           end do
        end select
-
-       iRet = fsql3_prepare(IoutDBref, trim(SQLStmtStr)//CHAR(0))
 
        !       BIND SQL STATEMENT PARAMETERS TO FORTRAN VARIABLES
 

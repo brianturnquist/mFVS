@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsstrclass.f90
 ! keeps the legacy external procedure.
 module DBSSTRCLASS_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -348,7 +349,7 @@ contains
             &'Stratum_3_SpeciesFIA_1,Stratum_3_SpeciesFIA_2,',&
             &'Stratum_3_Status_Code,Number_of_Strata,',&
             &"Total_Cover,Structure_Class) VALUES('",CASEID,"',",&
-            &"'",TRIM(CNPLT),"',?,?,?,?,?,?,?,?,",&
+            &"'",SQL_TEXT(CNPLT),"',?,?,?,?,?,?,?,?,",&
             &"'",TRIM(S1CSP11),"','",TRIM(S1CSP21),"',",&
             &"'",TRIM(S1CSP12),"','",TRIM(S1CSP22),"',",&
             &"'",TRIM(S1CSP13),"','",TRIM(S1CSP23),"',",&
@@ -383,7 +384,7 @@ contains
             &'Stratum_3_SpeciesFIA_1,Stratum_3_SpeciesFIA_2,',&
             &'Stratum_3_Status_Code,Number_of_Strata,',&
             &"Total_Cover,Structure_Class) VALUES('",CASEID,"',",&
-            &"'",TRIM(CNPLT),"',?,?,?,?,?,?,?,?,",&
+            &"'",SQL_TEXT(CNPLT),"',?,?,?,?,?,?,?,?,",&
             &"'",TRIM(S1CSP11),"','",TRIM(S1CSP21),"',",&
             &"'",TRIM(S1CSP12),"','",TRIM(S1CSP22),"',",&
             &"'",TRIM(S1CSP13),"','",TRIM(S1CSP23),"',",&

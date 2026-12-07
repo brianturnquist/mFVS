@@ -8,6 +8,7 @@
 ! routine binds them to the dispatcher in dispatch/dbssumry_mod.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DBSSUMRY_VDBSQLITE_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSSUMRY_VDBSQLITE, DBSSUMRY2_VDBSQLITE
@@ -120,7 +121,7 @@ contains
          &'ATBA,ATSDI,ATCCF,ATTopHt,ATQMD,',& !L9 C5
          &'PrdLen,Acc,Mort,MAI,ForTyp,',& !L10 C5
          &'SizeCls,StkCls)',& !L11 C2
-         &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,',& !L1 = 5
+         &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,',& !L1 = 5
          &'?,?,?,?,?,',& !L2 = 5
          &'?,?,?,?,',& !L3 = 4
          &'?,?,?,?,?,',& !L6 = 5
@@ -402,7 +403,7 @@ contains
             &'SCuFt,TPrdSCuFt,BdFt,'//&
             &'TPrdBdFt,RTpa,RTCuFt,RMCuFt,RSCuFt,RBdFt,'//&
             &'PrdLen,Acc,Mort,MAI,ForTyp,SizeCls,StkCls'//&
-            &")VALUES('"//CASEID//"','"//TRIM(NPLT)//"',?,?,?,?,?,?,?,"//&
+            &")VALUES('"//CASEID//"','"//SQL_TEXT(NPLT)//"',?,?,?,?,?,?,?,"//&
             &'?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'&
             &//CHAR(0)
 
@@ -482,6 +483,7 @@ contains
        ColNumber = ColNumber+1
        iRet = fsql3_bind_int(IoutDBref,ColNumber,ISTCL)
        iRet = fsql3_step(IoutDBref)
+       iRet = fsql3_finalize(IoutDBref)
        if (IHRVC.eq.0) exit
        IHRVC = 2
        IOSDI = ISDIAT(ICYC)
@@ -505,7 +507,6 @@ contains
        SDIX = NINT(ATSDIX)
        DPRELDEN = real(IOSDI)/BTSDIX
     end do
-    iRet = fsql3_finalize(IoutDBref)
 
     if (iRet.ne.0) then
        ISUMARY = 0

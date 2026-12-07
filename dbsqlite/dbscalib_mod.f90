@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbscalib.f90 keeps
 ! the legacy external procedure.
 module DBSCALIB_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSCALIB
@@ -134,7 +135,7 @@ contains
          &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
          &'NumTrees,ScaleFactor,',&
          &'StdErrRatio,WeightToInput,ReadCorMult) ',&
-         &" VALUES ('",CASEID,"','",TRIM(NPLT),"','",TSZ,&
+         &" VALUES ('",CASEID,"','",SQL_TEXT(NPLT),"','",TSZ,&
          &"',?,?,?,?,?,?,?,?,?);"
     OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_prepare(IoutDBref, TRIM(SQLStmtStr)//CHAR(0))

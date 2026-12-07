@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmmort.f90 keeps
 ! the legacy external procedure.
 module DBSFMMORT_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -176,7 +177,7 @@ contains
             &'Total_class2,Killed_class3,Total_class3,Killed_class4,'//&
             &'Total_class4,Killed_class5,Total_class5,Killed_class6,'//&
             &'Total_class6,Killed_class7,Total_class7,Bakill,Volkill)'//&
-            &" VALUES ('"//CASEID//"','"//TRIM(NPLT)//&
+            &" VALUES ('"//CASEID//"','"//SQL_TEXT(NPLT)//&
             &"',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);"//CHAR(0)
     else
        SQLStmtStr = 'INSERT INTO FVS_Mortality (CaseID,'//&
@@ -186,7 +187,7 @@ contains
             &'Total_class2,Killed_class3,Total_class3,Killed_class4,'//&
             &'Total_class4,Killed_class5,Total_class5,Killed_class6,'//&
             &'Total_class6,Killed_class7,Total_class7,Bakill,Volkill)'//&
-            &" VALUES ('"//CASEID//"','"//TRIM(NPLT)//&
+            &" VALUES ('"//CASEID//"','"//SQL_TEXT(NPLT)//&
             &"',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);"//CHAR(0)
     end if
 

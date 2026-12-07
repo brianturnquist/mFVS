@@ -10,6 +10,8 @@ Bug 8: an ADDTREES activity with one parameter and no reply from its program
 must use that parameter and delete the empty reply file. The check adds the
 activity itself, because no keyword can. ESADDT is compiled with its unset integers made 1.
 Bug 14: FMMODSEL must return fuel model 8 when no model has any weight.
+Bugs 66 and 137: the database writers must leave a caller's transaction open and
+release every statement that they prepare.
 Bug 82: an aspen's stem volume must come from the tree's own species. No
 variant uses that crown equation, so the check calls the routine.
 Bug 90: ORGANON's two western hemlock curves must not change each other.
@@ -163,6 +165,91 @@ TREEDATA        15.0
 -999
 PROCESS
 STOP
+"""
+
+TRANSACTION_DRIVER = """program TRANSACTION_CHECK
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  use DBSCASE_MOD, only: DBSCASE
+  use DBSTRLS_MOD, only: DBSTRLS
+  use DBSATRTLS_MOD, only: DBSATRTLS
+  use DBS_FIAVBC_TRLS_MOD, only: DBS_FIAVBC_TRLS
+  use DBS_FIAVBC_CUTLST_MOD, only: DBS_FIAVBC_CUTLST
+  use DBS_FIAVBC_ATRTLS_MOD, only: DBS_FIAVBC_ATRTLS
+  use DBSMIS_MOD, only: DBSMIS2, DBSMIS3
+  use DBSMISDM_MOD, only: DBSMIS5
+  use DBSSUMRY_METRIC_MOD, only: DBSSUMRY2_METRIC
+  use DBSSUMRY_VDBSQLITE_MOD, only: DBSSUMRY2_VDBSQLITE
+  use DBSCARBBIOSUMRY_MOD, only: DBSCARBBIOSUMRY
+  use DB_STATE_MOD
+  use MISCOM_MOD, only: MISFIT
+  use CONTRL_MOD, only: LFIANVB
+  use OUTCOM_MOD, only: ONTREM, OCVREM
+  use PLOT_MOD, only: NPLT
+  implicit none
+  character(len=80) :: LINE
+  character(len=3) :: LABELS(5)
+  real    :: TEM,X(10)
+  integer :: KODE,I,fsql3_exec,fsql3_close
+
+  call FVS_SELECT_VARIANT('bc',KODE)
+  LINE = '--keywordfile=decay.key --stoppoint=1,1990'
+  call fvsSetCmdLine(LINE,len_trim(LINE),KODE)
+  call FVS(KODE)
+  LFIANVB = .true.
+  MISFIT = 1
+  ONTREM = 1.
+  OCVREM = 1.
+  X = 0.
+  TEM = 0.
+  LABELS = 'ABC'
+  call DBSCASE(1)
+  do I = 1,11
+     if (fsql3_exec(IoutDBref,'Begin;'//char(0)).ne.0) stop 100
+     ITREELIST = 1
+     IATRTLIST = 1
+     IVBCTRELST = 1
+     IVBCCUTLST = 1
+     IVBCATRLST = 1
+     IDM2 = 1
+     IDM3 = 1
+     IDM5 = 1
+     ISUMARY = 2
+     IVBCSUM = 1
+     select case (I)
+     case (1)
+        call DBSTRLS(1,KODE,TEM)
+     case (2)
+        call DBSATRTLS(3,KODE,TEM)
+     case (3)
+        call DBS_FIAVBC_TRLS
+     case (4)
+        call DBS_FIAVBC_CUTLST
+     case (5)
+        call DBS_FIAVBC_ATRTLS
+     case (6)
+        call DBSMIS2(1990,NPLT,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.,0.,KODE)
+     case (7)
+        call DBSMIS3(1990,NPLT,LABELS,X,X,X,X,X,KODE)
+     case (8)
+        call DBSMIS5(1990,KODE)
+     case (9)
+        call DBSSUMRY2_METRIC
+     case (10)
+        call DBSSUMRY2_VDBSQLITE
+     case (11)
+        call DBSCARBBIOSUMRY
+     end select
+     if (IVBCCUTLST.ne.1.or.IDM2.ne.1) print '(A,I3)', 'disabled',I
+     ! The caller's rollback works only if the writer left the transaction open.
+     if (fsql3_exec(IoutDBref,'Rollback;'//char(0)).ne.0) print '(A,I3)', 'committed',I
+     ! An abandoned statement keeps the connection busy.
+     if (fsql3_close(IoutDBref).ne.0) print '(A,I3)', 'statements',I
+     IoutDBref = -1
+     CASEID = ' '
+     call DBSCASE(1)
+  end do
+end program TRANSACTION_CHECK
 """
 
 ESADDT_DRIVER = """program ESADDT_CHECK
@@ -363,6 +450,13 @@ def check_seedlings(tree: Path) -> None:
     print(f"PASS bug 3: ADDTREES seedlings in {len(SEEDLINGS)} variants")
 
 
+def check_transactions(tree: Path) -> None:
+    output = run_driver(tree, "66", None, TRANSACTION_DRIVER, files={"decay.key": DECAY_KEYWORDS.replace("@SP@", "PL")})
+    found = [line for line in output.splitlines() if line.startswith(("committed", "disabled", "statements"))]
+    assert not found, f"bugs 66 and 137: {', '.join(found)}"
+    print("PASS bugs 66 and 137: 11 database writers inside a caller's transaction")
+
+
 def check_aspen(tree: Path) -> None:
     run_driver(tree, "82", "vbase/fmcroww_family_mod.f90", ASPEN_DRIVER, files={"addt.key": ESADDT_KEYWORDS})
     print("PASS bug 82: aspen crown weights use the tree's own species")
@@ -412,7 +506,7 @@ def main() -> None:
     parser.add_argument("tree", type=Path, help="source tree with a finished Make build in its bin folder")
     tree = parser.parse_args().tree.resolve()
     failures = []
-    for check in (check_decay, check_seedlings, check_addtrees, check_fuel_failsafe, check_aspen, check_hemlock, check_red_spruce,
+    for check in (check_decay, check_seedlings, check_addtrees, check_fuel_failsafe, check_transactions, check_aspen, check_hemlock, check_red_spruce,
                    check_em_board_feet, check_coltext):
         try:
             check(tree)

@@ -395,7 +395,9 @@ Bug 66 was repaired first, as its own step. `DB_TRANSACTION_MOD`
 (`dbsqlite/db_transaction_mod.f90`) gives the 12 batched writers
 DB_BEGIN, DB_COMMIT and DB_ROLLBACK, through a checked `BIND(C)` interface to
 `fsql3_exec`. A writer commits or rolls back only a transaction its own BEGIN
-opened. Each writer still prepares and finalizes its own statements.
+opened. Each writer still prepares and finalizes its own statements. FIX08 gave
+six more writers the same calls and added `DB_TEXT_MOD`, whose `SQL_TEXT` doubles the
+quotes in stand IDs.
 
 The state then moved in three groups by the MOD17 method. Each owner module
 declares the members of the blocks it replaces, in their original order,

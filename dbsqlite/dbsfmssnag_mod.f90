@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmssnag.f90
 ! keeps the legacy external procedure.
 module DBSFMSSNAG_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -189,7 +190,7 @@ contains
             &'Hard_snags_class6,Hard_snags_total,Soft_snags_class1,',&
             &'Soft_snags_class2,Soft_snags_class3,Soft_snags_class4,',&
             &'Soft_snags_class5,Soft_snags_class6,Soft_snags_total,',&
-            &'Hard_soft_snags_total) VALUES(''',CASEID,''',''',TRIM(NPLT),&
+            &'Hard_soft_snags_total) VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_SnagSum (CaseID,',&
@@ -198,7 +199,7 @@ contains
             &'Hard_snags_class6,Hard_snags_total,Soft_snags_class1,',&
             &'Soft_snags_class2,Soft_snags_class3,Soft_snags_class4,',&
             &'Soft_snags_class5,Soft_snags_class6,Soft_snags_total,',&
-            &'Hard_soft_snags_total) VALUES(''',CASEID,''',''',TRIM(NPLT),&
+            &'Hard_soft_snags_total) VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
 

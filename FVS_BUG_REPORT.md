@@ -298,7 +298,7 @@ when the text fills the field, so the final `strlen(txt)` reads beyond it. A
   return n;
 ```
 
-### 108. Long database column names are read past the end
+### 114. Long database column names are read past the end
 
 **Variants:** all. **Evidence:** mFVS (AddressSanitizer). **Fix:** Used in mFVS.
 **mFVS:** 122.
@@ -309,7 +309,7 @@ upper case continues past the field and can change other memory.
 
 **Suggested fix:** stop the loop, and the returned length, at `*mxlen`.
 
-### 109. A negative species number is accepted without a group
+### 115. A negative species number is accepted without a group
 
 **Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 123.
 
@@ -320,7 +320,7 @@ exists. BAIMULT for species -9 is accepted, and -99 reads outside the table.
 **Suggested fix:** return `IFLAG = 0` when `ISPC` is less than `-NSPGRP`. SPDECD
 then reports an invalid species code.
 
-### 107. The `/=` operator is not recognized
+### 116. The `/=` operator is not recognized
 
 **Variants:** all. **Evidence:** Run (AK). **Fix:** Used in mFVS. **mFVS:** 121.
 
@@ -843,29 +843,36 @@ now runs and the report is printed for every SIMFIRE.
 ### 44. Database statements are not released
 
 **Variants:** all. **Evidence:** Routine (FIAVBC writers); mFVS (DBSREFERENCE).
-**Fix:** Used in mFVS. **mFVS:** 9, 65.
+**Fix:** Used in mFVS. **mFVS:** 9, 65, 137.
 
 - `vdbsqlite/dbsreference.f:110-157` prepares a statement for every species but
   releases only the last. Memory grew by about 0.42 MiB per SN stand.
 - `dbsqlite/dbs_fiavbc_cutlst.f` and `dbs_fiavbc_atrtls.f` never release theirs.
+- `vdbsqlite/dbssumry.f:431` (DBSSUMRY2), its metric copy and DBSCARBBIOSUMRY release only
+  the last of two statements in a cycle with a harvest.
+- `dbsqlite/dbsmis.f:488` (DBSMIS3) and, in `metric/dbsqlite/dbsmis.f`, lines 644 and 913
+  prepare the INSERT again for every row.
 
-**Suggested fix:** call `fsql3_finalize` after each step in DBSREFERENCE, and
-before the final Commit in the two FIAVBC writers.
+**Suggested fix:** call `fsql3_finalize` after each step in DBSREFERENCE and the
+summary writers, and before the final Commit in the two FIAVBC writers. Remove
+the second prepare from the mistletoe writers.
 
 ### 45. A failed database write leaves its transaction open
 
-**Variants:** all. **Evidence:** mFVS. **Fix:** The transaction handling is
-used in mFVS; the stand ID change is proposed. **mFVS:** 66.
+**Variants:** all. **Evidence:** mFVS. **Fix:** Used in mFVS.
+**mFVS:** 66.
 
 Twelve writers return after `Begin;` without ending the transaction:
 `dbscmpu`, `dbscuts`, `dbsfmcanpr`, `dbsfmdsnag`, `dbsfmdwcov`, `dbsfmdwvol`,
 `dbsfmhrpt`, `dbsfmmort`, `dbscalib`, `dbsecharv`, and two in `dbsmis`. For an
 example, see `dbsfmcanpr.f:93-121`. Later rows can be lost when the program
 ends. A stand ID containing an apostrophe triggers this, because IDs are
-inserted into the SQL text without escaping.
+inserted into the SQL text without escaping. DBSCASE blanks apostrophes, but only when
+it writes the case row. If a keyword error or warning writes that row before STDIDENT is read,
+every later row is lost.
 
 **Suggested fix:** roll back before each early return, if the writer began the
-transaction. Bind stand IDs as parameters.
+transaction. Double the apostrophes in stand IDs, or bind the IDs as parameters.
 
 ### 46. TT reads its location code from an empty table
 
@@ -1037,6 +1044,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 83 | ON | `canada/on/crown.f:234` | Debug output stops on a format error. Change `2I5,3F10.3` to `3I5,2F10.3` | mFVS | Used in mFVS | 110 |
 | 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Used in mFVS | 120 |
 | 107 | BC, ON | `canada/bc/vols.f:221`, `canada/on/vols.f:317` | Merchantable volume is zero in summaries and removals, because shared code now reads `MCFV` and these routines set only `WK1`. Set `MCFV(I)=WK1(I)` after the defect correction, and zero `MCFV` for new trees in `metric/strp/estab.f` and `esuckr.f` | mFVS | Used in mFVS | 125 |
+| 117 | BC, ON | `metric/dbsqlite/dbsmis.f:450` | `FVS_DM_Stnd_Sum_Metric` gets one row per stand. DBSMIS2 runs `Commit;` without a `Begin;`, and the error turns the table off. Remove the Commit | mFVS | Used in mFVS | 66 |
 
 #### Entry 73: event-monitor units
 
@@ -1067,7 +1075,7 @@ not convert CCF or relative density.
 
 ### Debug output that prints unset or wrong values
 
-Model results are not affected. The fixes are proposed.
+Model results are not affected. The fixes are used in mFVS.
 
 | # | Variants | Where | Problem | mFVS |
 |---|---|---|---|---|
@@ -1102,5 +1110,5 @@ These calls work today but are not valid Fortran. All are repaired in mFVS.
 | 100 | `bin/makefile:115, 130-135` | Exported `=` variables are re-evaluated for every command, which makes `-j` builds on Windows almost serial. Use `:=` | Used in mFVS | 69 |
 | 101 | `bin/CMakeLists.txt` | Configuring CMake inside `bin/` overwrites `makefile` on Mac and Windows, where file names ignore case. Build in a separate folder | Used in mFVS | 84 |
 | 102 | `tests/APImemTables/memtables_ctypes.py:342` | Column names are put in single quotes, so the test compares names instead of values. Use double quotes | Used in mFVS | 57 |
-| 103 | MORTS files that declare `BRATIO` without `EXTERNAL` | GNU Fortran 15 and 16 crashed on mFVS's MORTS with `-finit-real=snan`. The official files were not tested. Declare `REAL, EXTERNAL :: BRATIO` | Proposed | 58 |
+| 103 | MORTS files that declare `BRATIO` without `EXTERNAL` | GNU Fortran 15 and 16 crashed on mFVS's MORTS with `-finit-real=snan`. The official files were not tested. Declare `REAL, EXTERNAL :: BRATIO`. mFVS now imports BRATIO from a module, which also avoids the crash | Proposed | 58 |
 | 104 | `fire/nc/fmcrow.f:71` | The comment says coast redwood uses equation 3, but the table uses 19, which looks right. Correct the comment | Proposed | 7 |

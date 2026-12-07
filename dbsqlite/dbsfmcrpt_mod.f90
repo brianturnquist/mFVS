@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmcrpt.f90 keeps
 ! the legacy external procedure.
 module DBSFMCRPT_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -171,7 +172,7 @@ contains
             &'Forest_Down_Dead_Wood,Forest_Floor,Forest_Shrub_Herb,',&
             &'Total_Stand_Carbon,Total_Removed_Carbon,',&
             &'Carbon_Released_From_Fire) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Carbon (CaseID,',&
@@ -180,7 +181,7 @@ contains
             &'Forest_Down_Dead_Wood,Forest_Floor,Forest_Shrub_Herb,',&
             &'Total_Stand_Carbon,Total_Removed_Carbon,',&
             &'Carbon_Released_From_Fire) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
 

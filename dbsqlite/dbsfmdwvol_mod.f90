@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmdwvol.f90
 ! keeps the legacy external procedure.
 module DBSFMDWVOL_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -140,7 +141,7 @@ contains
             &'DWD_Volume_152to305_Soft,DWD_Volume_305to508_Soft,',&
             &'DWD_Volume_508to889_Soft,DWD_Volume_889to1270_Soft,',&
             &'DWD_Volume_ge_1270_Soft,DWD_Volume_Total_Soft) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Down_Wood_Vol (CaseID,',&
@@ -152,7 +153,7 @@ contains
             &'DWD_Volume_6to12_Soft,DWD_Volume_12to20_Soft,',&
             &'DWD_Volume_20to35_Soft,DWD_Volume_35to50_Soft,',&
             &'DWD_Volume_ge_50_Soft,DWD_Volume_Total_Soft) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
 

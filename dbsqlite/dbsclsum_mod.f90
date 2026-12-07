@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsclsum.f90 keeps
 ! the legacy external procedure.
 module DBSCLSUM_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -109,7 +110,7 @@ contains
             &'StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,'//&
             &'Viability,BA,TPH,ViabMort,'//&
             &'dClimMort,GrowthMult,SiteMult,MxDenMult '//&
-            &'VALUES(''',CASEID,''',''',TRIM(CNPLT),''',',IYR,',',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(CNPLT),''',',IYR,',',&
             &'''',TRIM(CSP1),''',',&
             &'''',TRIM(CSP2),''',',&
             &'''',TRIM(CSP3),''',',&
@@ -121,7 +122,7 @@ contains
             &'StandID,Year,SpeciesFVS,SpeciesPLANTS,SpeciesFIA,'//&
             &'Viability,BA,TPA,ViabMort,'//&
             &'dClimMort,GrowthMult,SiteMult,MxDenMult,AutoEstbTPA) '//&
-            &'VALUES(''',CASEID,''',''',TRIM(CNPLT),''',',IYR,',',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(CNPLT),''',',IYR,',',&
             &'''',TRIM(CSP1),''',',&
             &'''',TRIM(CSP2),''',',&
             &'''',TRIM(CSP3),''',',&

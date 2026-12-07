@@ -400,6 +400,7 @@
 ../base/upkey_mod.f90
 ../base/volkey_mod.f90
 ../dbsqlite/db_state_mod.f90
+../dbsqlite/db_text_mod.f90
 ../dbsqlite/db_transaction_mod.f90
 ../vdbsqlite/dbsfmpfbind_mod.f90
 ../vdbsqlite/dbsfmpfc_mod.f90

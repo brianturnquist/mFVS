@@ -117,6 +117,7 @@ contains
       ! Check whether debugging is enabled
       call DBCHK (DEBUG,'MAICAL',6,ICYC)
 
+      if (ISISP .eq.0) ISISP = 3
       if (REPORT_SITE) then
          if (DEBUG) write(JOSTND,4)ICYC,ISISP,SITEAR(ISISP)
          4 format(' ENTERING SUBROUTINE MAICAL  CYCLE =',I5,1X,I3,&
@@ -128,7 +129,6 @@ contains
 
       !   RMAI IS FUNCTION TO CALCULATE ADJUSTED MAI.
 
-      if (ISISP .eq.0) ISISP = 3
       SSSI = SITEAR(ISISP)
       if (SSSI .eq.0.) SSSI = 140.0
       if (CONVERT_SITE) then

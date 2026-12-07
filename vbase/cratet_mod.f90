@@ -84,7 +84,6 @@ contains
 
     !  CI/KT KEEP SCALAR AAHT/BBHT SEPARATE FROM THE VARCOM ARRAYS AA/BB.
     !  NATIVE DATA TABLE LENGTHS AND ORGANON LABEL WIDTHS ARE RETAINED.
-    !  KT KEEPS THE CONDITIONAL XN ASSIGNMENT; SEE FOUND_BUGS 19.
     logical :: DEBUG
     logical :: MISSCR
     logical :: TKILL
@@ -1554,6 +1553,7 @@ contains
        !  DUB HEIGHTS USING DEFAULT COEFFICIENTS FOR THIS SPECIES.
 
        KNT(IPTR) = K3
+       XN = real(K1)
        if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
             &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
             &CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'WC'.or.&
@@ -1572,18 +1572,8 @@ contains
              if (K1.lt.3.or..not. LHTDRG(ISPC)) go to 110
           end if
        end if
-       if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
-            &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&
-            &CFG_VARIANTCD.eq.'WC'.or.CFG_VARIANTCD.eq.'PN'.or.CFG_VARIANTCD.eq.'EC'.or.CFG_VARIANTCD.eq.'CR'.or.&
-            &CFG_VARIANTCD.eq.'CI'.or.CFG_VARIANTCD.eq.'KT'.or.CFG_VARIANTCD.eq.'BC'.or.CFG_VARIANTCD.eq.'ON') then
-          XN = FLOAT(K1)
-       end if
        if (CFG_VARIANTCD.eq.'AK') then
           if (K1 .lt. 3 .or. .not. LHTDRG(ISPC)) go to 100
-       end if
-       if (CFG_VARIANTCD.eq.'TT'.or.CFG_VARIANTCD.eq.'UT'.or.CFG_VARIANTCD.eq.'BM'.or.CFG_VARIANTCD.eq.'SO'.or.&
-            &CFG_VARIANTCD.eq.'WS'.or.CFG_VARIANTCD.eq.'AK'.or.CFG_VARIANTCD.eq.'OC'.or.CFG_VARIANTCD.eq.'OP') then
-          XN = real(K1)
        end if
        if (CFG_VARIANTCD.eq.'EM'.or.CFG_VARIANTCD.eq.'CA'.or.CFG_VARIANTCD.eq.'NC'.or.CFG_VARIANTCD.eq.'IE'.or.&
             &CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'NE'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'SN'.or.&

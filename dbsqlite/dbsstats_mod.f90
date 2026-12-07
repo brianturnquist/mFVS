@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsstats.f90 keeps
 ! the legacy external procedure.
 module DBSSTATS_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -112,7 +113,7 @@ contains
             &' (CaseID,StandID,Year,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,',&
             &'BoardM,CubicM,TreesPerHa,BasalArea)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,?,?,?,?);'
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Stats_Species',&
             &' (CaseID,StandID,Year,',&
@@ -120,7 +121,7 @@ contains
             &'TreesPerAcre,BasalArea,',&
             &'CubicFeet,BoardFeet,',&
             &'FIA_AbvGrdBio,FIA_AbvGrdCarb)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,',&
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,',&
             &'?,?,?,?,?,?,?,?,?);'
     end if
 
@@ -228,7 +229,7 @@ contains
          &'Characteristic,Average,Standard_Dev,Coeff_of_Var,',&
          &'Sample_Size,Conf_Level_Percent,CI_LB,CI_UB,',&
          &'Samp_Error_Percent,Samp_Error_Units) VALUES(''',CASEID,&
-         &''',''',TRIM(NPLT),''',?,?,?,?,?,?,?,?,?,?,?);'
+         &''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?,?,?,?,?,?);'
 
     iRet2 = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet2.ne.0) then

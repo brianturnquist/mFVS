@@ -6,6 +6,7 @@
 ! them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbsrd.f90 keeps the legacy external procedures.
 module DBSRD_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -168,7 +169,7 @@ contains
             &'Mort_TPH,Mort_CuM,UnInf_TPH,Inf_TPH,Ave_Pct_Root_Inf,',&
             &'Live_Merch_CuM,Live_BA,',&
             &'New_Inf_Prp_Ins,New_Inf_Prp_Exp,New_Inf_Prp_Tot) ',&
-            &  ' VALUES (''',CASEID,''',''',TRIM(CNPLT),''',                   &
+            &  ' VALUES (''',CASEID,''',''',SQL_TEXT(CNPLT),''',                   &
             &  ?,?,''',DTYPE,''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
     else
        write(SQLStmtStr,*) 'INSERT INTO FVS_RD_Sum',&
@@ -177,7 +178,7 @@ contains
             &'Mort_TPA,Mort_CuFt,UnInf_TPA,Inf_TPA,Ave_Pct_Root_Inf,',&
             &'Live_Merch_CuFt,Live_BA,',&
             &'New_Inf_Prp_Ins,New_Inf_Prp_Exp,New_Inf_Prp_Tot) ',&
-            &  ' VALUES (''',CASEID,''',''',TRIM(CNPLT),''',                   &
+            &  ' VALUES (''',CASEID,''',''',SQL_TEXT(CNPLT),''',                   &
             &  ?,?,''',DTYPE,''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
     end if
 
@@ -413,7 +414,7 @@ contains
             &'Live_50Pctile_DBH,Live_70Pctile_DBH,Live_90Pctile_DBH,',&
             &'Live_100Pctile_DBH,UnInf_TPH_Total,Inf_TPH_Total,',&
             &'Pct_Roots_Inf) ',&
-            &" VALUES ('",CASEID,"','",TRIM(CNPLT),"',?,'",DTYPE,"'",&
+            &" VALUES ('",CASEID,"','",SQL_TEXT(CNPLT),"',?,'",DTYPE,"'",&
             &",?,'",TRIM(CSP1),"','",TRIM(CSP2),"','",TRIM(CSP3),"'",&
             &",?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
     else
@@ -426,7 +427,7 @@ contains
             &'Live_50Pctile_DBH,Live_70Pctile_DBH,Live_90Pctile_DBH,',&
             &'Live_100Pctile_DBH,UnInf_TPA_Total,Inf_TPA_Total,',&
             &'Pct_Roots_Inf) ',&
-            &" VALUES ('",CASEID,"','",TRIM(CNPLT),"',?,'",DTYPE,"'",&
+            &" VALUES ('",CASEID,"','",SQL_TEXT(CNPLT),"',?,'",DTYPE,"'",&
             &",?,'",TRIM(CSP1),"','",TRIM(CSP2),"','",TRIM(CSP3),"'",&
             &",?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
     end if
@@ -697,7 +698,7 @@ contains
             &'Outside_381_508_DBH,Outside_508_635_DBH,Outside_635_762_DBH,',&
             &'Outside_762_DBH,Outside_Mort,Outside_Live_Before,',&
             &'Stand_Mort_Total) ',&
-            &" VALUES (","'",CASEID,"','",TRIM(CNPLT),"',?",&
+            &" VALUES (","'",CASEID,"','",SQL_TEXT(CNPLT),"',?",&
             &",'",TRIM(CSP1),"','",TRIM(CSP2),"','",TRIM(CSP3),"',",&
             &"?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
     else
@@ -713,7 +714,7 @@ contains
             &'Outside_15_20_DBH,Outside_20_25_DBH,Outside_25_30_DBH,',&
             &'Outside_30_DBH,Outside_Mort,Outside_Live_Before,',&
             &'Stand_Mort_Total) ',&
-            &" VALUES (","'",CASEID,"','",TRIM(CNPLT),"',?",&
+            &" VALUES (","'",CASEID,"','",SQL_TEXT(CNPLT),"',?",&
             &",'",TRIM(CSP1),"','",TRIM(CSP2),"','",TRIM(CSP3),"',",&
             &"?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
     end if

@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbscuts.f90 keeps
 ! the legacy external procedure.
 module DBSCUTS_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -289,7 +290,7 @@ contains
                      &'CrWidth,MistCD,BAPctile,PtBAL,',NTCUFT,',',&
                      &NMCUFT,',',NBDFT,',MDefect,BDefect,TruncHt,',&
                      &'EstHt,ActPt,',NAMDCF,',',NAMDBF,',','TreeAge) VALUES (''',&
-                     &CASEID,''',''',TRIM(NPLT),''',',JYR,',',&
+                     &CASEID,''',''',SQL_TEXT(NPLT),''',',JYR,',',&
                      &IFINT,",'",TRIM(ADJUSTL(TID)),"',",I,&
                      &",'",TRIM(CSPECIE1),"'",&
                      &",'",TRIM(CSPECIE2),"'",&
@@ -315,7 +316,7 @@ contains
                      &'MDefect,BDefect,TruncHt,',&
                      &'EstHt,ActPt,',NAMDCF,',',NAMDBF,',','TreeAge)',&
                      &' VALUES (''',&
-                     &CASEID,''',''',TRIM(NPLT),''',',JYR,',',&
+                     &CASEID,''',''',SQL_TEXT(NPLT),''',',JYR,',',&
                      &IFINT,",'",TRIM(ADJUSTL(TID)),"',",I,&
                      &",'",TRIM(CSPECIE1),"'",&
                      &",'",TRIM(CSPECIE2),"'",&

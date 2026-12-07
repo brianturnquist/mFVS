@@ -6,6 +6,7 @@
 ! import them from this module, so the compiler checks their arguments;
 ! dbsqlite/dbsecsum.f90 keeps the legacy external procedures.
 module DBSECSUM_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -119,7 +120,7 @@ contains
             &'Discounted_Cost, Discounted_Revenue, PNV, IRR, BC_Ratio,',&
             &'RRR, SEV, Value_of_Forest, Value_of_Trees,',&
             &'Mrch_Cubic_Volume, Mrch_Board_Volume, Discount_Rate,',&
-            &'Given_SEV)','VALUES (''',CASEID,''',''',TRIM(STDID),&
+            &'Given_SEV)','VALUES (''',CASEID,''',''',SQL_TEXT(STDID),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);' // CHAR(0)
     else
        write(SQLStmtStr, *) 'INSERT INTO ',&
@@ -128,7 +129,7 @@ contains
             &'Discounted_Cost, Discounted_Revenue, PNV, IRR, BC_Ratio,',&
             &'RRR, SEV, Value_of_Forest, Value_of_Trees,',&
             &'Mrch_Cubic_Volume, Mrch_BoardFoot_Volume, Discount_Rate,',&
-            &'Given_SEV)','VALUES (''',CASEID,''',''',TRIM(STDID),&
+            &'Given_SEV)','VALUES (''',CASEID,''',''',SQL_TEXT(STDID),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);' // CHAR(0)
     end if
     iRet = fsql3_prepare(IoutDBref,SQLStmtStr)

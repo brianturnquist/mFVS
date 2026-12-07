@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmburn.f90 keeps
 ! the legacy external procedure.
 module DBSFMBURN_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -200,7 +201,7 @@ contains
             &'Flame_length,Scorch_height,Fire_Type,FuelModl1,',&
             &'Weight1,FuelModl2,Weight2,FuelModl3,Weight3,',&
             &'FuelModl4,Weight4) VALUES(''',CASEID,''',''',&
-            &TRIM(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,''',&
+            &SQL_TEXT(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,''',&
             &TRIM(FTYPE),''',?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_BurnReport (CaseID,',&
@@ -210,7 +211,7 @@ contains
             &'Flame_length,Scorch_height,Fire_Type,FuelModl1,',&
             &'Weight1,FuelModl2,Weight2,FuelModl3,Weight3,',&
             &'FuelModl4,Weight4) VALUES(''',CASEID,''',''',&
-            &TRIM(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,''',&
+            &SQL_TEXT(NPLT),''',?,?,?,?,?,?,?,?,?,?,?,?,''',&
             &TRIM(FTYPE),''',?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
 

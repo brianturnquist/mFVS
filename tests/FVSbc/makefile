@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06 BCFix08
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -205,6 +205,13 @@ BCFix06 :
 	sqlite3 BCFix06In.db "ATTACH 'FVS-BC.YSM-SkyRanch.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-264'; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE Stand_ID = 'YSM029-264'; UPDATE FVS_StandInit SET Ecoregion = 'NEL-MSdk/01', Basal_Area_Factor = 4.5, Num_Plots = 5; UPDATE FVS_TreeInit SET Plot_ID = 1 + rowid % 5, DBH = 5.0 * (1 + rowid % 10), Ht = NULL, DG = NULL, HTG = NULL, Tree_Count = 1;"
 	-../../bin/FVS --variant=bc --keywordfile=BCFix06.key
 	@echo "Test BCFix06 ended"
+
+BCFix08 :
+	@echo "Test BCFix08 (FIX08: bug 66)"
+	rm -f BCFix08In.db BCFix08.db BCFix08.out BCFix08.sum
+	sqlite3 BCFix08In.db "ATTACH 'FVS-BC.YSM-SkyRanch.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-264'; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE Stand_ID = 'YSM029-264'; UPDATE FVS_StandInit SET Stand_ID = 'O''Brien'; UPDATE FVS_TreeInit SET Stand_ID = 'O''Brien';"
+	-../../bin/FVS --variant=bc --keywordfile=BCFix08.key
+	@echo "Test BCFix08 ended"
 
 clean:
 # Do nothing, no rule

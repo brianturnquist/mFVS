@@ -6,6 +6,8 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsatrtls.f90 keeps
 ! the legacy external procedure.
 module DBSATRTLS_MOD
+  use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -59,6 +61,7 @@ contains
     data IDCMP1,IDCMP2/10000000,20000000/
     real    :: CW,P,DGI,DP,TEM,ESTHT,TREAGE
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_addcolifabsent,iRet
 
     !     IF TREEOUT IS NOT TURNED ON OR THE IWHO VARIABLE IS NOT 1
@@ -103,7 +106,7 @@ contains
        NAMDBF = 'Ht2TDBF '
     end if
 
-    IRCODE = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
 
     !     CHECK TO SEE IF THE TREELIST TABLE EXISTS IN DATBASE
     !     IF IT DOESNT THEN WE NEED TO CREATE IT
@@ -186,7 +189,7 @@ contains
        end if
        IRCODE = fsql3_exec(IoutDBref,SQLStmtStr)
        if (IRCODE .ne.0) then
-          IRCODE = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+          IRCODE = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
           IATRTLIST = 0
           return
        end if
@@ -286,7 +289,7 @@ contains
                      &'CrWidth,MistCD,BAPctile,PtBAL,',NTCUFT,',',&
                      &NMCUFT,',',NBDFT,',MDefect,BDefect,TruncHt,',&
                      &'EstHt,ActPt,',NAMDCF,',',NAMDBF,',','TreeAge) VALUES (''',&
-                     &CASEID,''',''',TRIM(NPLT),''',',&
+                     &CASEID,''',''',SQL_TEXT(NPLT),''',',&
                      &JYR,',',IFINT,",'",TRIM(ADJUSTL(TID)),"',",I,&
                      &",'",TRIM(CSPECIE1),"'",&
                      &",'",TRIM(CSPECIE2),"'",&
@@ -311,7 +314,7 @@ contains
                      &'MDefect,BDefect,TruncHt,EstHt,ActPt,',&
                      &NAMDCF,',',NAMDBF,',','TreeAge)',&
                      &' VALUES (''',&
-                     &CASEID,''',''',TRIM(NPLT),''',',&
+                     &CASEID,''',''',SQL_TEXT(NPLT),''',',&
                      &JYR,',',IFINT,",'",TRIM(ADJUSTL(TID)),"',",I,&
                      &",'",TRIM(CSPECIE1),"'",&
                      &",'",TRIM(CSPECIE2),"'",&
@@ -328,13 +331,13 @@ contains
              IRCODE = fsql3_exec(IoutDBref,trim(SQLStmtStr)//CHAR(0))
              if (IRCODE .ne.0) then
                 IATRTLIST = 0
-                IRCODE = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+                IRCODE = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
                 return
              end if
           end do
        end if
     end do
-    IRCODE = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    IRCODE = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
     return
   end subroutine DBSATRTLS
 

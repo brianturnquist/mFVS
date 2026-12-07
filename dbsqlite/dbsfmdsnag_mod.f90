@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmdsnag.f90
 ! keeps the legacy external procedure.
 module DBSFMDSNAG_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -172,7 +173,7 @@ contains
             &'Current_Ht_Hard,Current_Ht_Soft,Current_Vol_Hard,',&
             &'Current_Vol_Soft,Total_Volume,Year_Died,Density_Hard,',&
             &'Density_Soft,Density_Total) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_SnagDet ',&
@@ -181,7 +182,7 @@ contains
             &'Current_Ht_Hard,Current_Ht_Soft,Current_Vol_Hard,',&
             &'Current_Vol_Soft,Total_Volume,Year_Died,Density_Hard,',&
             &'Density_Soft,Density_Total) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
     iRet = fsql3_prepare(IoutDBref,SQLStmtStr)

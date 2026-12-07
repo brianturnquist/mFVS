@@ -1504,10 +1504,10 @@ contains
             DK = D+DGR
             ! PN/WC retain two successive five-year predictions.
             if (CFG_VARIANTCD.eq.'OP') then
-            if (DEBUG) write(JOSTND,*)' AFTER SMHGDG K,ISPC,D,H,HTGR,DGR,',&
-                 &'HK,DK = ',K,ISPC,D,H,HTGR,DGR,HK,DK
+            if (DEBUG) write(JOSTND,*)' AFTER SMHGDG I,ISPC,D,H,HTGR,DGR,',&
+                 &'HK,DK = ',I,ISPC,D,H,HTGR,DGR,HK,DK
             else
-            if (DEBUG) write(JOSTND,*)'1ST-K = ',K,',    ISPC = ',ISPC,&
+            if (DEBUG) write(JOSTND,*)'1ST-I = ',I,',    ISPC = ',ISPC,&
                  &',    HK = ',HK, ',    DK = ',DK, ',    HTGR = ',HTGR,&
                  &',    DGR = ',DGR, ',    FINT = ',FINT
 
@@ -1517,7 +1517,7 @@ contains
             HK = H+HTGR
             DK = D+DGR
 
-            if (DEBUG) write(JOSTND,*)' 2ND-K = ',K,',    ISPC = ',ISPC,&
+            if (DEBUG) write(JOSTND,*)' 2ND-I = ',I,',    ISPC = ',ISPC,&
                  &',    HK = ',HK, ',    DK = ',DK,',    HTGR = ',HTGR,&
                  &',    DGR = ',DGR
 
@@ -1815,7 +1815,7 @@ contains
             HK = H+HTGR
             DK = D+DGR
 
-            if (DEBUG) write(JOSTND,*)'1ST-K = ',K,',    ISPC = ',ISPC,&
+            if (DEBUG) write(JOSTND,*)'1ST-I = ',I,',    ISPC = ',ISPC,&
                  &',    HK = ',HK,',    DK = ',DK,',    HTGR = ',HTGR,&
                  &',    DGR = ',DGR,',    FINT = ',FINT
 
@@ -1825,7 +1825,7 @@ contains
             HK = H+HTGR
             DK = D+DGR
 
-            if (DEBUG) write(JOSTND,*)'2ND-K = ',K,',    ISPC = ',ISPC,&
+            if (DEBUG) write(JOSTND,*)'2ND-I = ',I,',    ISPC = ',ISPC,&
                  &',    HK = ',HK,',    DK = ',DK,',    HTGR = ',HTGR,&
                  &',    DGR = ',DGR,',    SCALE3 = ',SCALE3
 
@@ -16603,9 +16603,9 @@ contains
          X = RELSI*100.0
          SJ = SITEAR(ISPC)
 
-         if (DEBUG)write(JOSTND,9988)SI,RELSI,X,ISPC,J
-         9988 format('IN REGENT SI,RELSI,X,ISPC,J = ',&
-              &F7.2,F10.3,F10.4,2I6)
+         if (DEBUG)write(JOSTND,9988)SI,RELSI,X,ISPC
+         9988 format('IN REGENT SI,RELSI,X,ISPC = ',&
+              &F7.2,F10.3,F10.4,I6)
 
          !  BEGIN TREE LOOP WITHIN SPECIES.  IF MEASURED HEIGHT INCREMENT IS
          !  LESS THAN OR EQUAL TO ZERO, OR DBH IS LESS THAN 5.0, THE RECORD

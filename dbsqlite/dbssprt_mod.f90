@@ -5,6 +5,7 @@
 ! Checked home of DBSSPRT (MOD11g). Callers import it from this module, so the
 ! compiler checks their arguments.
 module DBSSPRT_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -107,12 +108,12 @@ contains
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Sprouts_Metric',&
             &' (CaseID,StandID,Year,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,SprtTph,SprtAveHt)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,?,?);'
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Regen_Sprouts',&
             &' (CaseID,StandID,Year,',&
             &'SpeciesFVS,SpeciesPLANTS,SpeciesFIA,SprtTpa,SprtAveHt)',&
-            &'VALUES(''',CASEID,''',''',TRIM(NPLT),''',?,?,?,?,?,?);'
+            &'VALUES(''',CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?);'
     end if
 
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))

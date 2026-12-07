@@ -1392,6 +1392,7 @@ contains
             RIP = 0.0
             WKI = 0.0
             WK2(I) = 0.0
+            RELDBH1(I) = 0.0
             D = DBH(I)
             BARK = BRATIO(ISPC,D,HT(I))
             if (P.le.0.0) go to 40
@@ -1539,6 +1540,7 @@ contains
             !  "BEST" TREES NOT SUBJECT TO MORTALITY FOR 20 YRS
             !  AFTER DISTURBANCE DATE.
 
+            XCHECK = 0.0
             if (IESTAT(I).le.0) go to 29
             if (IY(ICYC).ge.IESTAT(I)) IESTAT(I) = 0
             XCHECK = FLOAT(IESTAT(I)-IY(ICYC))/FINT
@@ -1639,7 +1641,7 @@ contains
          if (.not.DEBUG) go to 80
          PRES = PROB(I)-WK2(I)
          VLOS = WK2(I)*CFV(I)/FINT
-         write(JOSTND,9000) I,ISPC,DBH(I),G1(I),RELDBH1(I),BA,PROB(I),&
+         write(JOSTND,9000) I,ISP(I),DBH(I),G1(I),RELDBH1(I),BA,PROB(I),&
               &WK2(I),PRES,VLOS
          9000 format('IN MORTS, I=',I4,',  ISPC=',I3,',  DBH=',F7.2,&
               &',  DBH INCREMENT=',F7.4,',  RELDBH=',F7.4,',  BA=',F7.2,&
@@ -3905,9 +3907,8 @@ contains
       implicit none
 
       !  FIXMORT PROCESSING, SHARED BY ALL 23 CONSUMERS.  BC AND ON PRINT
-      !  THESE DIAGNOSTICS WITH A LEADING BLANK (BL(1:LBL)) AND CR PRINTS
-      !  NTODO; BC'S DEFAULT UPPER DBH IS 999 INCHES IN CENTIMETRES.  THE
-      !  FIRST DIAGNOSTIC PRINTS ITODO BEFORE IT IS SET (FOUND_BUGS.md).
+      !  THESE DIAGNOSTICS WITH A LEADING BLANK (BL(1:LBL));
+      !  BC'S DEFAULT UPPER DBH IS 999 INCHES IN CENTIMETRES.
 
       logical :: LINCL
       character(len=1) :: BL
@@ -3925,11 +3926,7 @@ contains
       call OPFIND (1,MYACTS(2),NTODO)
       if (NTODO.gt.0) then
          if (DEBUG) then
-            if (CFG_VARIANTCD.eq.'CR') then
-               write(JOSTND,*)'FIXMORT PROCESSING, NTODO= ',NTODO
-            else
-               write(JOSTND,*)BL(1:LBL)//'FIXMORT PROCESSING, ITODO= ',ITODO
-            end if
+            write(JOSTND,*)BL(1:LBL)//'FIXMORT PROCESSING, NTODO= ',NTODO
          end if
          do ITODO = 1,NTODO
             call OPGET (ITODO,6,IDATE,IACTK,NP,PRM)

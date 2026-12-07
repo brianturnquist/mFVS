@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmdwcov.f90
 ! keeps the legacy external procedure.
 module DBSFMDWCOV_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -135,7 +136,7 @@ contains
             &'DWD_Cover_152to305_Soft,DWD_Cover_305to508_Soft,',&
             &'DWD_Cover_508to889_Soft,DWD_Cover_889to1270_Soft,',&
             &'DWD_Cover_ge_1270_Soft,DWD_Cover_Total_Soft) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_Down_Wood_Cov',&
@@ -147,7 +148,7 @@ contains
             &'DWD_Cover_6to12_Soft,DWD_Cover_12to20_Soft,',&
             &'DWD_Cover_20to35_Soft,DWD_Cover_35to50_Soft,',&
             &'DWD_Cover_ge_50_Soft,DWD_Cover_Total_Soft) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),&
+            &CASEID,''',''',SQL_TEXT(NPLT),&
             &''',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);'//CHAR(0)
     end if
 

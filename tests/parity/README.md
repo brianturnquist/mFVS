@@ -477,7 +477,7 @@ pre-repair build all four deck checks fail.
 python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
 ```
 
-These direct checks cover bugs 2, 3, 8, 14, 82, 90, 96, 97, 105 and 122, which
+These direct checks cover bugs 2, 3, 8, 14, 66, 82, 90, 96, 97, 105, 122 and 137, which
 depend on unset or neighbouring memory or which no known deck shows. The tree needs a finished Make build. The check uses GNU
 Fortran and AddressSanitizer (Apple's `clang` on macOS, otherwise `gcc`).
 
@@ -570,7 +570,7 @@ and the frozen pre-batching routine through nine cases:
 - a species code whose INSERT fails to prepare part-way through the loop;
 - a commit refused because another connection holds a read lock;
 - DBSFMCANPR failing after its BEGIN at the INSERT's prepare (a quoted
-  stand ID) and, separately, at CREATE TABLE (a query-only connection),
+  case ID) and, separately, at CREATE TABLE (a query-only connection),
   then reference rows (bug 66);
 - that INSERT failure and then a successful DBSFMCANPR inside a caller's
   transaction, which the caller rolls back;

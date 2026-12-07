@@ -499,6 +499,8 @@ stops at keyword input (bug 5). L05 retains the assignments and read; a
 separate cleanup should initialize the flag before all paths to its use,
 or establish that the unused marker can be removed.
 
+**Repaired 7 December 2026 (FIX08).** The unused `LTEM` and `CTEM` markers are gone. BC's limit on `COR` is unchanged.
+
 ---
 
 ## 18. OC/OP DGDRIV prints an unassigned ORGANON status flag
@@ -512,6 +514,8 @@ When `IERROR=1` and debugging is enabled, the routine prints local logical
 reliability defect; no model-output effect has been established. L05 retains
 it. A separate change should identify the intended status value or remove
 that diagnostic field, with an ORGANON error-path test.
+
+**Repaired 7 December 2026 (FIX08).** The line no longer prints `STATUS`.
 
 ---
 
@@ -553,6 +557,9 @@ With no common solution, SOLN still keeps the
 preceding species' value or its initial 0; that defined carry-over is unchanged.
 
 **Remaining suggested fix:** provide a defined count for the XN diagnostic.
+
+**The XN part was repaired on 7 December 2026 (FIX08).** `XN` is set for every species
+before the default-equation test.
 
 ---
 
@@ -934,6 +941,9 @@ the missing diagnostic argument, align the application activity with 2010,
 and define PARMS/error dispatch before using IPRMPT. Verify with defined
 twelve-field input, real scheduling consumers and each supported agent.
 
+**Activity name added 7 December 2026 (FIX08).** The activity summary of `BCBiocontrol`
+now prints `MIST     DMBCA`.
+
 ---
 
 ## 29. ESUCKR divides by zero when a sprout report has no generated sprouts
@@ -1217,7 +1227,7 @@ the permafrost group 4–7,13,16–23); debug output only.
 `vbase/dgf.f90:5895` (SO), and the PF MODIFIER write at
 `vbase/dgf.f90:7868` (AK).
 **Status:** found by the L04 old/new routine comparisons on 15 November
-2026 (AK during L04o). Present in `c2105365`; deliberately unfixed.
+2026 (AK during L04o). Present in `c2105365`; repaired 7 December 2026 (FIX08).
 
 These branches compute DDS without assigning the CR/BAL locals that the
 shared diagnostic prints. AK assigns PFCOMP2 only for permafrost species
@@ -1232,6 +1242,11 @@ AK prints `PFCOMP2 NaN` where the original printed `0.00000000`).
 **Suggested fix:** assign CR, BAL and PFCOMP2 (or print only defined
 values) in these branches, in a separate diagnostic-only change. Until then,
 comparisons of DGF debug output must expect these fields to vary.
+
+**Repair:** IE, SO and the coastal variants calculate CR and BAL for every tree. TT
+prints zero when an equation does not use them, as UT does, and AK prints a zero
+PFCOMP2 outside the permafrost species.
+
 
 ## 37. MORTS reads unset FIXMORT flags and diagnostic work values
 
@@ -1285,6 +1300,12 @@ plain FIXMORT decks are unchanged.
 before FIXMORT, and restrict Pacific diagnostics to values assigned on the
 executed path. These reads affect debug output only.
 
+**The diagnostics were repaired on 7 December 2026 (FIX08).** FIXMORT prints `NTODO` in
+every variant, including AK's last line, which printed ITODO without a FIXMORT. Pacific
+`XCHECK` and `RELDBH1` start at zero. The final Pacific line also printed the last
+species for every tree, and now prints the tree's own.
+
+
 ## 38. EM REGENT calls a different DUBSCR argument contract
 
 **Variant:** EM.
@@ -1324,7 +1345,7 @@ would not establish the intended scientific behavior.
 `wc/regent.f90`), and REGUT's `SI,RELSI,X,ISPC,J` diagnostic (formerly
 `ut/regent.f90`).
 **Status:** reproduced in immediate-baseline/shared real-engine comparisons
-with REGENT debugging enabled. Present in pinned original F77; unfixed.
+with REGENT debugging enabled. Present in pinned original F77. Repaired 7 December 2026 (FIX08).
 
 The initial LSTART calibration path selects the tree with I but prints K
 after its two SMHGDG calls. K is assigned in the separate growth path,
@@ -1343,6 +1364,10 @@ initialize this diagnostic local consistently too.
 **Suggested fix:** print the calibration loop's I, or explicitly assign the
 intended index on this path, in a separate diagnostic change. Preserve the
 existing SMHGDG calls, arithmetic, random draws and period conversion.
+
+**Repair:** the coastal lines print I (labels `1ST-I` and `2ND-I`). UT's line no longer
+prints J.
+
 
 ## 40. CS/SN fuel-model selection reads unassigned moisture weights
 
@@ -1541,7 +1566,7 @@ change.
 
 **Status:** reproduced during F18 verification on 16 November 2026.
 Present in original F77 `c2105365` (`wc/htgf.f:51,410` and
-`op/htgf.f:54,435`); deliberately unfixed.
+`op/htgf.f:54,435`); repaired 7 December 2026 (FIX08).
 
 The redwood height-growth diagnostic writes `'MAP=',MAPPHD`, but `MAPPHD` is
 declared and never assigned. The printed value is stack contents, so it
@@ -1938,7 +1963,7 @@ not reuse its output. R02's supported native Canadian paths remain covered.
 
 **Status:** reproduced during O17 on 16 November 2026, including different
 debug records from two fresh runs of the identical immediate-baseline binary.
-Present in pinned original F77. Deliberately unfixed; no model calculation
+Present in pinned original F77. Repaired 7 December 2026 (FIX08); no model calculation
 uses this retired local.
 
 The former I1 arguments were replaced by initialized HTLOG/HTREF in 2022 and
@@ -2010,6 +2035,11 @@ production diagnostic flags are introduced.
 
 **Suggested fix:** make the external attribute explicit in a separate compiler
 compatibility change, or verify a compiler that handles this case correctly.
+
+**Closed 7 December 2026 (FIX08).** The crash is gone. The kernels now import BRATIO from
+`BRATIO_MOD`, and GNU Fortran 15.2.0 compiles `vbase/morts_vbase_mod.f90` with
+`-O0 -finit-real=snan`. No change was needed.
+
 
 ## 59. BC DMNB reads an undefined zero-count probability for its central ring
 
@@ -2296,6 +2326,24 @@ DBSREFERENCE, which commits only a transaction it began.
 using BEGIN's result to decide ownership as DBSREFERENCE now does. Escaping
 or binding stand IDs is a separate change. Decide both together with bug 9's
 statement-ownership review.
+
+**The rest was repaired on 7 December 2026 (FIX08).**
+
+- **Transactions:** DBSATRTLS, DBSTRLS, the three FIA writers and DBSMIS5 end only a
+  transaction that they began. After a failure they still keep the rows already written.
+- **Missing BC rows:** DBSMIS2's COMMIT without a BEGIN always failed outside a caller's
+  transaction, which turned the table off after one row. `YSM-SkyRanch` now has 375 rows
+  in `FVS_DM_Stnd_Sum_Metric`, as in its 2022 saved dump, instead of 15.
+- **Stand IDs:** `SQL_TEXT` (`dbsqlite/db_text_mod.f90`) doubles the quotes in a stand ID
+  wherever it enters SQL text, including `%StandID%` inside single quotes. Binding would
+  have renumbered every parameter for the same result. FVS no longer replaces an
+  apostrophe in the stand ID with a blank when the database opens.
+
+Before the repair, `IEFix08` lost every output row, because its ID arrives after the
+FVS_Cases row. `BCFix08` could not read its stand. `check_bug_repairs.py` covers the
+transactions. Run titles, management IDs, stand CNs, keyword file names and groups still
+lose their apostrophes when the case row is written.
+
 
 ## 67. One incremental Make build compiles a changed unit without relinking
 
@@ -3562,9 +3610,7 @@ program before MRG02 and the current program all printed a height of 0.0
 for both dead trees. The original F77 at `c2105365` has the same WRITE. The
 crown ratios use H and are not affected.
 
-**Status.** Unfixed. MRG03e keeps the statement. In UT, HF is now a module
-variable, so the value printed is that of the last live woodland tree,
-or zero. A repair would write H.
+**Status.** Repaired 7 December 2026 (FIX08). All three lines print H.
 
 ## 110. ON stops when debugging the crown of a top-killed inventory tree
 
@@ -3721,7 +3767,7 @@ repair exposes bugs 26 and 120.
 **Confirmation.** By source inspection, during MRG03. The original F77 at
 `c2105365` has the same order in `ie/maical.f`. Model results are not affected.
 
-**Status.** Unfixed. A repair would set the default species before the WRITE.
+**Status.** Repaired 7 December 2026 (FIX08). The default species is set before the WRITE.
 
 ## 118. AK applies only the last FIXMORT in a cycle
 
@@ -4041,3 +4087,19 @@ volume.
 depended on the stand before.
 
 **Status.** Repaired 7 December 2026 (FIX07), when it was found. RDPR reads `MCFV`.
+
+## 137. Five database writers abandon prepared statements
+
+**Variants.** All for the summary and mistletoe size-class tables, BC for the mistletoe
+tree list. Also in official FVS, by its source.
+
+**Location.** DBSSUMRY2 (both versions) and DBSCARBBIOSUMRY released only the last of two
+statements in a cycle with a harvest. DBSMIS3 and DBSMIS5 prepared their INSERT again for
+every row.
+
+**Confirmation.** With the old program, closing the database after any of these writers
+returns `SQLITE_BUSY`. Table contents are not affected, but memory use grows, as in
+bug 65.
+
+**Status.** Repaired 7 December 2026 (FIX08), when it was found. `check_bug_repairs.py`
+covers it.

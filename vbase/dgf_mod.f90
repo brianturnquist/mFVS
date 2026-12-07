@@ -739,6 +739,10 @@ contains
             D = DIAM(I)
             if (D.le.0.0) goto 10
 
+            CR = ICR(I)*0.01
+            BAL = (1.0 - (PCT(I)/100.)) * BA
+            IPCCF = ITRE(I)
+
             !  OP/PN/WC RED ALDER USES A DIFFERENT EQUATION AND SKIPS THE
             !  TREE VARIABLES BELOW.
 
@@ -748,9 +752,6 @@ contains
                go to 5
             end if
 
-            CR = ICR(I)*0.01
-            BAL = (1.0 - (PCT(I)/100.)) * BA
-            IPCCF = ITRE(I)
             RELHT = 0.0
             if (AVH .gt.0.0) RELHT = HT(I)/AVH
             if (RELHT .gt.1.5)RELHT = 1.5
@@ -1609,10 +1610,8 @@ contains
          !  BEGIN TREE LOOP WITHIN SPECIES ISPC.
 
          do I3 = I1,I2
-            if (IB.eq.2) then
-               BAL = 0.0
-               CR = 0.0
-            end if
+            BAL = 0.0
+            CR = 0.0
             I = IND1(I3)
             D = DIAM(I)
             BARK = BRATIO(ISPC,D,HT(I))
@@ -2654,11 +2653,9 @@ contains
             if (D.le.0.0) goto 10
             ALD = ALOG(D)
             BARK = BRATIO(ISPC,D,HT(I))
-            if (IB.eq.2) then
-               CR = ICR(I)*0.01
-               BAL = (1.0 - (PCT(I)/100.)) * BA
-               IPCCF = ITRE(I)
-            end if
+            CR = ICR(I)*0.01
+            BAL = (1.0 - (PCT(I)/100.)) * BA
+            IPCCF = ITRE(I)
 
             select case (KGR(ISPC,IB))
 
@@ -2694,7 +2691,6 @@ contains
 
                ICLS = IFIX(D + 1.0)
                if (ICLS .gt.41) ICLS = 41
-               if (IB.eq.1) CR = ICR(I)*0.01
                DPP = D
                if (DPP .lt.1.0) DPP = 1.0
                DF = DGFCOA(DPP,BA,SI)
@@ -2713,7 +2709,6 @@ contains
 
                ! ORIGINAL NI SECTION
 
-               if (IB.eq.1) CR = ICR(I)*0.01
                BAL = (1.0-(PCT(I)/100.))*BA100
                DDS = CONSPP + DGLDS*ALD + DGBALS*BAL + CR*(DGCRS+CR*DGCRS2)&
                     &+DGDSQS*D*D  + DGDBLS*BAL/(ALOG(D+1.0))
@@ -5753,6 +5748,8 @@ contains
             RELHT = 0.0
             if (AVH .gt.0.0) RELHT = HT(I)/AVH
             if (RELHT .gt.1.5)RELHT = 1.5
+            CR = ICR(I)*0.01
+            BAL = (1.0 - (PCT(I)/100.)) * BA
 
             !  THE FOLLOWING IS JU(11) FROM THE UT VARIANT
 
@@ -7886,6 +7883,7 @@ contains
                   if (PFMOD.lt.1.0)PFMOD = 1.0
                end if
             case default
+               PFCOMP2 = 0.0
                PFMOD = 1.0
             end select
             if (DEBUG)write(JOSTND,*) &

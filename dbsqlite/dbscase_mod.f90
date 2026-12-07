@@ -6,6 +6,7 @@
 ! callers import them from this module, so the compiler checks their
 ! arguments; dbsqlite/dbscase.f90 keeps the legacy external procedures.
 module DBSCASE_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSCASE, DBSVKFN, REMOVEQUOTES
@@ -109,8 +110,8 @@ contains
           SLSET = ""
        end if
        write(SQLStmtStr,*) "UPDATE FVS_Cases SET SamplingWt = ",SAMWT,&
-            &", Groups = '", TRIM(ADJUSTL(SLSET)),"'",&
-            &", StandID = '", TRIM(ADJUSTL(NPLT)),"'",&
+            &", Groups = '", SQL_TEXT(ADJUSTL(SLSET)),"'",&
+            &", StandID = '", SQL_TEXT(ADJUSTL(NPLT)),"'",&
             &" WHERE CaseID = '",CASEID,"';"
 
        IRCODE = fsql3_exec(IoutDBref,trim(SQLStmtStr)//CHAR(0))
@@ -249,7 +250,6 @@ contains
        call REMOVEQUOTES(SLSET)
     end if
     call REMOVEQUOTES(DBCN)
-    call REMOVEQUOTES(NPLT)
     call REMOVEQUOTES(MGMID)
     call REMOVEQUOTES(ITITLE)
     call REMOVEQUOTES(KEYFNAME)
@@ -264,7 +264,7 @@ contains
          &"SamplingWt,Variant,Version,RV,Groups,RunDateTime) ",&
          &"VALUES('",CASEID,"','",&
          &TRIM(ADJUSTL(DBCN)),"','",&
-         &TRIM(ADJUSTL(NPLT)),"','",&
+         &SQL_TEXT(ADJUSTL(NPLT)),"','",&
          &TRIM(ADJUSTL(MGMID)),"','",&
          &TRIM(ADJUSTL(ITITLE)),"','",&
          &TRIM(ADJUSTL(KEYFNAME)),"',",&

@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; vdbsqlite/dbsfmpfc.f90 keeps
 ! the legacy external procedure.
 module DBSFMPFC_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
@@ -120,7 +121,7 @@ contains
             &'One_Hr_Moisture,Ten_Hr_Moisture,',&
             &'Hundred_Hr_Moisture,Thousand_Hr_Moisture,Duff_Moisture,',&
             &'Live_Woody_Moisture,Live_Herb_Moisture) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),''',''',TRIM(FCOND),&
+            &CASEID,''',''',SQL_TEXT(NPLT),''',''',TRIM(FCOND),&
             &''',?,?,?,?,?,?,?,?,?);'
     else
        write(SQLStmtStr,*)'INSERT INTO FVS_PotFire_Cond (CaseID,',&
@@ -128,7 +129,7 @@ contains
             &'One_Hr_Moisture,Ten_Hr_Moisture,',&
             &'Hundred_Hr_Moisture,Thousand_Hr_Moisture,Duff_Moisture,',&
             &'Live_Woody_Moisture,Live_Herb_Moisture) VALUES (''',&
-            &CASEID,''',''',TRIM(NPLT),''',''',TRIM(FCOND),&
+            &CASEID,''',''',SQL_TEXT(NPLT),''',''',TRIM(FCOND),&
             &''',?,?,?,?,?,?,?,?,?);'
     end if
 

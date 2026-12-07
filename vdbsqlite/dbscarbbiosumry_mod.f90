@@ -5,6 +5,7 @@
 ! this module, so the compiler checks their arguments;
 ! vdbsqlite/dbscarbbiosumry.f90 keeps the legacy external procedure.
 module DBSCARBBIOSUMRY_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSCARBBIOSUMRY
@@ -145,7 +146,7 @@ contains
             &'RTCuFt,RMCuFt,RSCuFt,'//&
             &'RAbvGrdBio,RMerchBio,RSawBio,RFoliBio,'//&
             &'RAbvGrdCarb,RMerchCarb,RSawCarb,RFoliCarb)'//&
-            &" VALUES('"//CASEID//"','"//TRIM(NPLT)//"',?,?,"//&
+            &" VALUES('"//CASEID//"','"//SQL_TEXT(NPLT)//"',?,?,"//&
             &'?,?,?,'//&
             &'?,?,?,?,'//&
             &'?,?,?,?,'//&
@@ -229,6 +230,7 @@ contains
        iRet = fsql3_bind_double(IoutDBref,ColNumber,DPRFOLCRB)
 
        iRet = fsql3_step(IoutDBref)
+       iRet = fsql3_finalize(IoutDBref)
        if (IHRVC.eq.0) exit
        IHRVC = 2
        DPTCUFT = MAX(0.,DPTCUFT - DPRTCUFT)
@@ -254,7 +256,6 @@ contains
        DPRFOLBIO = 0
        DPRFOLCRB = 0
     end do
-    iRet = fsql3_finalize(IoutDBref)
 
     if (iRet.ne.0) return
   end subroutine DBSCARBBIOSUMRY

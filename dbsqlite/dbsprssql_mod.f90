@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsprssql.f90 keeps
 ! the legacy external procedure.
 module DBSPRSSQL_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSPRSSQL
@@ -64,25 +65,13 @@ contains
           !         REPLACE KEYWORD WITH VALUE
           select case(TRIM(TOKEN))
           case ('STANDID')
-             if (NPLT.eq.' ') then
-                NEWSTR = TRIM(NEWSTR)//'NULL'
-             else
-                NEWSTR = TRIM(NEWSTR)//TRIM(NPLT)
-             end if
+             call ADD_TEXT(NPLT)
              KODE = 1
           case ('MGMTID')
-             if (MGMID.eq.' ') then
-                NEWSTR = TRIM(NEWSTR)//'NULL'
-             else
-                NEWSTR = TRIM(NEWSTR)//TRIM(MGMID)
-             end if
+             call ADD_TEXT(MGMID)
              KODE = 1
           case ('STAND_CN')
-             if (DBCN.eq.' ') then
-                NEWSTR = TRIM(NEWSTR)//'NULL'
-             else
-                NEWSTR = TRIM(NEWSTR)//TRIM(DBCN)
-             end if
+             call ADD_TEXT(DBCN)
              KODE = 1
           case('VARIANT')
              NEWSTR = TRIM(NEWSTR)//VARACD
@@ -121,6 +110,27 @@ contains
        STR = ORIGSTR
        call DBSPRS(TOKEN,STR,DELIMSTR)
     end do
+
+  contains
+
+    ! Add a value to NEWSTR. Inside a single-quoted string, its quotes are doubled.
+    subroutine ADD_TEXT(TEXT)
+      character(len=*), intent(in) :: TEXT
+      integer :: J
+      logical :: QUOTED
+
+      QUOTED = .false.
+      do J = 1,LEN_TRIM(NEWSTR)
+         if (NEWSTR(J:J).eq."'") QUOTED = .not.QUOTED
+      end do
+      if (TEXT.eq.' ') then
+         NEWSTR = TRIM(NEWSTR)//'NULL'
+      else if (QUOTED) then
+         NEWSTR = TRIM(NEWSTR)//SQL_TEXT(TEXT)
+      else
+         NEWSTR = TRIM(NEWSTR)//TRIM(TEXT)
+      end if
+    end subroutine ADD_TEXT
   end subroutine DBSPRSSQL
 
 end module DBSPRSSQL_MOD

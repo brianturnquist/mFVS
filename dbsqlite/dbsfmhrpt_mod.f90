@@ -6,6 +6,7 @@
 ! module, so the compiler checks their arguments; dbsqlite/dbsfmhrpt.f90 keeps
 ! the legacy external procedure.
 module DBSFMHRPT_MOD
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBSFMHRPT
@@ -127,7 +128,7 @@ contains
     write(SQLStmtStr,*)'INSERT INTO FVS_Hrv_Carbon (CaseID,',&
          &'StandID,Year,Products,Landfill,Energy,Emissions,',&
          &'Merch_Carbon_Stored,Merch_Carbon_Removed) VALUES(''',&
-         &CASEID,''',''',TRIM(NPLT),''',?,?,?,?,?,?,?)'
+         &CASEID,''',''',SQL_TEXT(NPLT),''',?,?,?,?,?,?,?)'
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        ICHRPT = 0

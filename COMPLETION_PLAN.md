@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 136 entries. The tasks below cover 90. The other 46 were
+FOUND_BUGS.md has 137 entries. The tasks below cover 91. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -347,19 +347,37 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   to it. The sample-tree table is still turned off by a stop, as before.
 
   127 to 130 are new and open. They are not restart defects: one stand or tree affects
-  the next. Repairing all but 129 changes results, so they are in FIX08a. After the
-  commit, set `CORRECTED_REFERENCE` to it.
+  the next. Repairing all but 129 changes results, so they are in FIX08a.
+  `CORRECTED_REFERENCE` has been FIX07's commit, `73279917`, since FIX08 began.
 
-- [ ] **FIX08: fix diagnostics and database handling.** Model results must not
+- [x] **FIX08: fix diagnostics and database handling.** Model results must not
   change.
-  - [ ] Debug output that prints unset or wrong values: 18, 19, 36, 37, 39,
+  - [x] Debug output that prints unset or wrong values: 18, 19, 36, 37, 39,
     45, 56, 109 and 117. These can share one commit.
-  - [ ] 17 (BC): initialize `LTEM`, or remove the unused marker.
-  - [ ] 28 (BC): add the missing name for activity 2010. The rest is repaired.
-  - [ ] 58: check whether the compiler crash remains. If so, declare or import
+  - [x] 17 (BC): initialize `LTEM`, or remove the unused marker.
+  - [x] 28 (BC): add the missing name for activity 2010. The rest is repaired.
+  - [x] 58: check whether the compiler crash remains. If so, declare or import
     BRATIO explicitly in `vbase/morts_vbase_mod.f90`.
-  - [ ] 66: bind stand IDs in SQL, and stop the remaining writers from
+  - [x] 66: bind stand IDs in SQL, and stop the remaining writers from
     committing a caller's transaction.
+  - [x] 137: release every prepared statement.
+
+  *Done 7 December 2026.* Model results do not change. On the existing decks, 23 defaults
+  match `73279917` exactly. BC differs only as listed below, and its restart files in
+  one database switch. Two new decks (`IEFix08` and `BCFix08`) and `check_bug_repairs.py`
+  (66 and 137) cover the database fixes. Debug listings from 15 U.S. variants differ only in
+  the corrected fields.
+
+  | Bug | Variants | Before | After |
+  |---|---|---|---|
+  | 28 | BC | Biocontrol activity listed as `*UNKNOWN` | `DMBCA` |
+  | 66 | BC | `FVS_DM_Stnd_Sum_Metric`: one row per stand | One row per year (375, not 15, in `YSM-SkyRanch`) |
+  | 66 | All | Stand `O'Brien` stored as `O Brien`, or all its rows lost | Stored as `O'Brien` |
+
+  Stand IDs are escaped rather than bound: the result is the same, and no parameter is
+  renumbered. Apostrophes in run titles are still replaced by blanks. 58 needed no
+  change, because the compiler crash is gone. 137 was found during this task. After the
+  commit, set `CORRECTED_REFERENCE` to it.
 
 - [ ] **FIX08a: stop one stand or tree from changing the next.** These change
   results.

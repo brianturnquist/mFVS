@@ -402,7 +402,7 @@ contains
           if (CL .gt. H) CL = H
           ICRI = INT((CL/H)*100. + 0.5)
           if (DEBUG)write(JOSTND,*)' I,H,BA,CL,ICRI= ',&
-               &I,HF,BA,CL,ICRI
+               &I,H,BA,CL,ICRI
 
        case default
           TPCT = PCT(I)

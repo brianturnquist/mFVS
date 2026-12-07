@@ -113,11 +113,11 @@ program DB_TRANSACTION_CASES
      call REPORT('after the read ends')
 
   case ('writer_prepare','writer_create','econ_prepare')
-     ! A quoted stand/case makes the INSERT invalid. Query-only mode instead
+     ! A quoted case ID makes the INSERT invalid. Query-only mode instead
      ! forces the canopy writer's CREATE TABLE to fail after BEGIN succeeds.
      select case (trim(CASENAME))
      case ('writer_prepare')
-        call RUN_CANOPY("STAND'1")
+        call RUN_BAD_CANOPY
         if (ICANPR.ne.0) error stop 'canopy INSERT failure not reached'
      case ('writer_create')
         IRET = fsql3_exec(IoutDBref,'PRAGMA query_only = ON;'//char(0))
@@ -142,7 +142,7 @@ program DB_TRANSACTION_CASES
      ! pending reference rows for the caller to commit or roll back.
      IRET = fsql3_exec(IoutDBref,'Begin;'//char(0))
      call RUN_REFERENCE('STAND 1')
-     call RUN_CANOPY("STAND'1")
+     call RUN_BAD_CANOPY
      if (ICANPR.ne.0) error stop 'canopy INSERT failure not reached'
      call REPORT('after failed writer')
      call RUN_CANOPY('STAND 1')
@@ -172,6 +172,12 @@ program DB_TRANSACTION_CASES
   end select
 
 contains
+
+  subroutine RUN_BAD_CANOPY
+    CASEID = "CASE'1"
+    call RUN_CANOPY('STAND 1')
+    CASEID = '6f1c2a3e-0000-4000-8000-000000000001'
+  end subroutine RUN_BAD_CANOPY
 
   subroutine RUN_CANOPY(STANDID)
     character(len=*), intent(in) :: STANDID

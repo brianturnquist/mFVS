@@ -6,6 +6,8 @@
 ! this module, so the compiler checks their arguments;
 ! dbsqlite/dbs_fiavbc_trls.f90 keeps the legacy external procedure.
 module DBS_FIAVBC_TRLS_MOD
+  use DB_TRANSACTION_MOD, only: DB_BEGIN, DB_COMMIT
+  use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
   public :: DBS_FIAVBC_TRLS
@@ -44,6 +46,7 @@ contains
     real*8  :: P,DP,DCFV,DMCFV,DSCFV,DAGBIO,DMERCHBIO,DSAWBIO,DFOLIBIO,&
          &DAGCARB,DMERCHCARB,DSAWCARB,DFOLICARB
 
+    logical :: OWNS_TRANSACTION
     integer :: fsql3_tableexists,fsql3_exec,fsql3_bind_int,fsql3_step,fsql3_prepare,fsql3_bind_double,&
          &fsql3_finalize,fsql3_bind_text,fsql3_reset
 
@@ -58,7 +61,7 @@ contains
 
     TBLNAME = 'FVS_FIAVBC_TreeList'
 
-    iRet = fsql3_exec (IoutDBref,"Begin;"//Char(0))
+    OWNS_TRANSACTION = DB_BEGIN(IoutDBref)
     iRet = fsql3_tableexists(IoutDBref,TRIM(TBLNAME)//CHAR(0))
     if (iRet.eq.0) then
        SQLStmtStr = 'CREATE TABLE ' // TRIM(TBLNAME) //&
@@ -98,7 +101,7 @@ contains
        iRet = fsql3_exec(IoutDBref,SQLStmtStr)
        if (iRet .ne.0) then
           IVBCTRELST = 0
-          iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+          iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
           return
        end if
     end if
@@ -112,7 +115,7 @@ contains
          &'AbvGrdBio,MerchBio,SawBio,FoliBio,',& !6
          &'AbvGrdCarb,MerchCarb,SawCarb,FoliCarb) ',& !7
          &'VALUES (''',&
-         &CASEID,''',''',TRIM(NPLT),''',?,?,',IY(ICYC+1),',?,?,',& !1
+         &CASEID,''',''',SQL_TEXT(NPLT),''',?,?,',IY(ICYC+1),',?,?,',& !1
          &'?,?,?,',& !2
          &'?,?,?,?,?,?,?,',& !3
          &'?,?,?,?,',& !4
@@ -122,7 +125,7 @@ contains
     iRet = fsql3_prepare(IoutDBref,trim(SQLStmtStr)//CHAR(0))
     if (iRet .ne.0) then
        IVBCTRELST = 0
-       iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+       iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -262,7 +265,7 @@ contains
     if ((IREC2.ge.CFG_MAXTP1).or.(ITPLAB.eq.3).or.&
          &(ICYC.ge.1)) then
        iRet = fsql3_finalize(IoutDBref)
-       iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+       iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
        return
     end if
 
@@ -370,7 +373,7 @@ contains
        iRet = fsql3_reset(IoutDBref)
     end do
     iRet = fsql3_finalize(IoutDBref)
-    iRet = fsql3_exec (IoutDBref,"Commit;"//Char(0))
+    iRet = DB_COMMIT(IoutDBref,OWNS_TRANSACTION)
 
     return
   end subroutine DBS_FIAVBC_TRLS

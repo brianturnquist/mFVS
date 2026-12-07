@@ -46,7 +46,7 @@ contains
 
     ! Variables
     logical :: DEBUG
-    integer :: ITFN,I3,I2,I1,ISPC,I,MAPPHD
+    integer :: ITFN,I3,I2,I1,ISPC,I
     real    :: SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,D2,BARK
     real    :: RHR(MAXSP),RHYXS(MAXSP),RHM(MAXSP),RHB(MAXSP)
     real    :: TEMHTG,HTGMOD,WTRH,WTCR,HGMDRH,FCTRM,FCTRXB,FCTRRB,FCTRKX,RHX
@@ -413,7 +413,7 @@ contains
              if (TEMPH .gt. HTMAX2) HTG(I) = HTMAX2-H
 
              if (DEBUG) write(JOSTND,*)' I=',I,' TEMPH=',TEMPH,&
-                  &'MAP=',MAPPHD,' HTMAX2=',HTMAX2
+                  &' HTMAX2=',HTMAX2
 
           end select
 

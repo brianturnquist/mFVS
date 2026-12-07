@@ -442,7 +442,7 @@ contains
 
     call OPFIND (1,MYACTS(2),NTODO)
     if (NTODO.gt.0) then
-       if (DEBUG) write(JOSTND,*)'FIXMORT PROCESSING, ITODO= ',ITODO
+       if (DEBUG) write(JOSTND,*)'FIXMORT PROCESSING, NTODO= ',NTODO
        do ITODO = 1,NTODO
           call OPGET (ITODO,6,IDATE,IACTK,NP,PRM)
           if (IACTK.lt.0) goto 295
@@ -724,7 +724,7 @@ contains
     ! END OF FIXMORT ACTIVITY PROCESS
 
     if (DEBUG)write(JOSTND,*) &
-         & 'ITODO,WK2= ',ITODO,(WK2(IG),IG = 1,ITRN)
+         & 'NTODO,WK2= ',NTODO,(WK2(IG),IG = 1,ITRN)
 
     return
 

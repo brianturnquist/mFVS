@@ -1067,10 +1067,8 @@ contains
           case(17:19,22)
              call WOODLAND_LENGTH(ISPC.eq.18.or. ISPC.eq.19.or. ISPC.eq.22,H,CL)
              ICRI = INT((CL/H)*100. + 0.5)
-
-             ! Bug 109: HF is the last live woodland tree's height, not H.
              if (DEBUG)write(JOSTND,*)' I,H,BA,CL,ICRI= ',&
-                  &I,HF,BA,CL,ICRI
+                  &I,H,BA,CL,ICRI
           case default
              TPCT = PCT(I)
              IITRE = ITRE(I)
