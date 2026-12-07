@@ -15,7 +15,7 @@ contains
 
   subroutine FMCFMD_IE (IYR, FMD)
     use ALGSLP_MOD, only: ALGSLP
-    use FMCBA_BASE_MOD, only: NIFMHAB
+    use FMCBA_FAMILY_MOD, only: NIFMHAB
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT

@@ -84,7 +84,7 @@ FAMILIES = {
 CUBRDS_ARRAYS = ["CFVEQS", "CFVEQL", "ICTRAN", "CTRAN", "BFVEQS", "BFVEQL", "IBTRAN", "BTRAN"]
 # ESINIT and its former ENTRY point share one family module but two SP15 fields.
 DISPATCH_FIELDS = {
-    "FMCBA": ("FMCBA", "SNGCOE"),
+    "FMCBA": ("FMCBA", "SNGCOE", "PNFGS", "PNWET"),
     "CROWN": ("CROWN", "CRCONS"),
     "INITRE": ("INITRE",),
     "FMVINIT": ("FMVINIT",),
@@ -5988,11 +5988,13 @@ class FlatCode:
                 continue
             dummies, body = self.procedures[match[1]]
             actuals = split_fields(match[2]) if match[2] else []
-            assert len(dummies) == len(actuals), code
+            absent = dummies[len(actuals):]
             names = {d: a.strip() for d, a in zip(dummies, actuals) if d != a.strip()}
             self.inlined += 1
             rows = self.prepare(body, f"{self.inlined}:")
+            assert len(actuals) <= len(dummies) and all(f"present({d})" in str(rows) for d in absent[:1]), code
             for row in rows:
+                row[1] = re.sub(r"\bpresent\((\w+)\)", lambda m: ".false." if m[1] in absent else ".true.", row[1])
                 if names:
                     pattern = re.compile(r"\b(" + "|".join(names) + r")\b")
                     row[1] = self.outside(row[1], lambda t: pattern.sub(lambda m: names[m[1]], t))
@@ -6615,8 +6617,14 @@ end program CHECK_CROWN
 
 # FMCBA's originals are flat routines like CROWN's, so its static check projects
 # the module for one variant in the same way.
-FMCBA_TABLES = "FULIVE|FULIVI|FUINIE|FUINII|FULIV|FUINI|COVINI|MAPDRY|MXVCODE"
-FMCBA_HOOKS = {"CI": ("CIPVG", "CIS9B"), "EC": ("ECMOIST",)}
+FMCBA_TABLES = "FULIVE|FULIVI|FUINIE|FUINII|FULIV|FUINI|COVINI[56]?|MAPDRY|MAPFGS|MXVCODE|MXR[56]CODE|DKRADJ"
+FMCBA_HOOKS = {"BASE": ("NIFMHAB",), "CI": ("CIPVG", "CIS9B"), "EC": ("ECMOIST",), "EM": ("EMMD",),
+               "PN": ("PNFGS", "PNWET"), "WC": ("PNFGS", "PNWET")}
+# These hooks have a dispatcher, so the module's copy is named <hook>_FAMILY.
+FMCBA_DISPATCHED = ("PNFGS", "PNWET")
+FMCBA_TWO_COVERS = ("NC", "WS")
+FMCBA_SORTED = ("AK", "NC", "PN", "WC", "WS")
+FMCBA_BANK = "IBANK=merge(0,merge(23,34,CFG_VARIANTCD.eq.'KT'),CFG_VARIANTCD.eq.'IE')"
 
 
 def fmcba_warning(text: str) -> str:
@@ -6633,6 +6641,7 @@ def fmcba_warning(text: str) -> str:
 def fmcba_original(table: str, variant: str, source: dict) -> tuple[list[str], list[str]]:
     """Canonical statements of the original, and the statements of its other entries."""
     code = FlatCode(source["procedures"][f"FMCBA_{table}"][1], variant)
+    code.edit(lambda t: t.replace("VARACD.eq.", "CFG_VARIANTCD.eq.") if t.startswith("if(VARACD") else t)
     code.resolve()
     rows = [c for _, c in code.rows]
     hooks = rows[rows.index("return"):] if table in FMCBA_HOOKS else []
@@ -6649,7 +6658,7 @@ def fmcba_original(table: str, variant: str, source: dict) -> tuple[list[str], l
         elif text == "PERCOV=1.0-EXP(-TOTCRA/43560.)":
             assert code.rows[index + 1][1] == "PERCOV=PERCOV*100.0"
             code.rows[index][1], code.rows[index + 1][1] = "PERCOV=100.0*(1.0-EXP(-TOTCRA/43560.))", "continue"
-        elif text in ("XCOV(1)=10.", "XCOV(2)=60.") and text in [c for _, c in code.rows[:index]]:
+        elif re.fullmatch(r"XCOV\((1\)=1|2\)=6)0\.0?", text) and text.rstrip("0") in [c for _, c in code.rows[:index]]:
             code.rows[index][1] = "continue"
         elif text == "if(ISZCL.eq.1)then":
             # LS selects three consecutive rows by size class.
@@ -6661,13 +6670,46 @@ def fmcba_original(table: str, variant: str, source: dict) -> tuple[list[str], l
             for row in code.rows[index + 1:index + 7]:
                 row[1] = "continue"
         code.rows[index][1] = fmcba_warning(code.rows[index][1])
+    if table in FMCBA_TWO_COVERS:
+        # The cover weights start at zero after the percent cover is saved.
+        start = [c for _, c in code.rows].index("OPERCOV=PERCOV")
+        zero = code.rows[start - 4:start]
+        assert [c for _, c in zero] == ["doI=1,2", "COVCA(I)=0", "COVCAWT(I)=0.0", "enddo"]
+        assert code.rows[start + 1][1] == "PERCOV=0.0"
+        code.rows[start - 4:start + 2] = code.rows[start:start + 2] + zero
+        # The site index for the Dunning code has a name in both variants.
+        rows = [c for _, c in code.rows]
+        index = next(i for i, c in enumerate(rows) if c.startswith("DCYMLT="))
+        site = [[set(), "TEMSI=SITEAR(ISISP)"]]
+        if table == "WS":
+            assert rows[index - 6:index] == ["selectcase(ISISP)", "case(21,41)", "TEMSI=SITEAR(7)", "casedefault",
+                                             "TEMSI=SITEAR(ISISP)", "endselect"]
+            code.rows[index - 6:index] = site + [[set(), "if(ISISP.eq.21.or.ISISP.eq.41)TEMSI=SITEAR(7)"]]
+        else:
+            assert "ALGSLP(SITEAR(ISISP)," in rows[index]
+            code.rows[index][1] = rows[index].replace("SITEAR(ISISP)", "TEMSI")
+            code.rows[index:index] = site
     # Locals that hold one expression.
-    for name, value in {"CR": (("IREGN", "KODFOR/100"),), "BM": (("TEMP", "BMHMC(ITYPE)"), ("MOIST", "BMWMD(ITYPE)")),
+    for name, value in {"NC": (("X", "OPERCOV"),), "WS": (("X", "OPERCOV"),),
+                        "PN": (("TEMP", "PNWMC(ITYPE)"), ("MOIST", "PNWMD(ITYPE)")),
+                        "WC": (("TEMP", "WCWMC(ITYPE)"), ("MOIST", "WCWMD(ITYPE)")), "CR": (("IREGN", "KODFOR/100"),), "BM": (("TEMP", "BMHMC(ITYPE)"), ("MOIST", "BMWMD(ITYPE)")),
                         "EC": (("TEMP", "ECHMC(ITYPE)"), ("MOIST", "ECWMD(ITYPE)"))}.get(table, ()):
         assert [c for _, c in code.rows].count(f"{name}={value}") == 1
         code.drop(lambda c: c != f"{name}={value}")
         code.edit(lambda t: re.sub(rf"\b{name}\b", value, t))
-    return crown_finish(code), hooks
+    return fmcba_setup(code, table, variant) + crown_finish(code), hooks
+
+
+def fmcba_setup(code: FlatCode, table: str, variant: str) -> list[str]:
+    """Take out the statements that only choose a table. The module runs them later than the original."""
+    setup = [c for _, c in code.rows if c == FMCBA_BANK or re.match(r"FU\w+\(:,24\)=", c)]
+    assert len(setup) == (1 if table == "BASE" else 4 if variant == "OP" else 0), (variant, setup)
+    code.drop(lambda c: c not in setup)
+    if table in FMCBA_SORTED:
+        # The sorted variants never read the highest basal area.
+        code.drop(lambda c: c != "BAMOST=0.0")
+        assert not any("BAMOST" in c for _, c in code.rows)
+    return setup
 
 
 def fmcba_projection(variant: str, table: str, module: dict) -> list[str]:
@@ -6680,15 +6722,31 @@ def fmcba_projection(variant: str, table: str, module: dict) -> list[str]:
         index = rows.index("ISIZE=3")
         assert rows[index + 1] == "if(ISZCL.eq.1.or.ISZCL.eq.2)ISIZE=ISZCL" and rows[index - 1] == "callFMLSFT(IFFEFT)"
         del code.rows[index:index + 2]
+    rows = [c for _, c in code.rows]
+    if "OPERCOV=PERCOV" in rows and table not in FMCBA_TWO_COVERS:
+        assert sum("OPERCOV" in c for c in rows) == 1
+        code.drop(lambda c: c != "OPERCOV=PERCOV")
+    if table in ("AK", "PN", "WC"):
+        # These originals set the interpolation limits in a DATA statement.
+        assert rows.count("XCOV(1)=10.") == rows.count("XCOV(2)=60.") == 1
+        code.drop(lambda c: c not in ("XCOV(1)=10.", "XCOV(2)=60."))
+    if adjust := [c for c in rows if c.startswith("ADJ=")]:
+        (row,) = adjust
+        factor = re.fullmatch(r"ADJ=(DKRADJ\w*\(.*,):\)", row)[1]
+        assert rows.count("DKR(I,J)=DKR(I,J)*ADJ(K)") == 1
+        code.drop(lambda c: c != row)
+        code.edit(lambda t: t.replace("ADJ(K)", f"{factor}K)") if "*ADJ(K)" in t else t)
+    # A section of a bank starts at the row after its offset.
+    code.edit(lambda t: re.sub(r"\(:,IBANK\+1:\)\((\w+),COVTYP\)", r"(\1,COVTYP+IBANK)", t))
 
     def native(match):
         assert match[2] == table, (variant, match[0])
         return match[1]
 
-    code.edit(lambda t: re.sub(rf"\b({FMCBA_TABLES})_([A-Z][A-Z])\b", native, t))
+    code.edit(lambda t: re.sub(rf"\b({FMCBA_TABLES})_(BASE|[A-Z][A-Z])\b", native, t))
     for row in code.rows:
         row[1] = fmcba_warning(re.sub(r"(?<=\))MISSING,", "'BASAL AREA AND NO VALID HABITAT INFORMATION:',", row[1]))
-    return crown_finish(code)
+    return fmcba_setup(code, table, variant) + crown_finish(code)
 
 
 def fmcba_types(path: str) -> dict[str, str]:
@@ -6710,7 +6768,8 @@ def fmcba_static(tables, revision: str, work: Path) -> list[str]:
     path = str(ROOT / FAMILIES["FMCBA"][0])
     module, types = crown_procedures(path), fmcba_types(path)
     data = dict(module["data"])
-    shared = {t: data.pop(t) for t in list(data) if "_" not in t and re.search("MYACT|DKRADJ", t)}
+    shared = {t: data.pop(t) for t in list(data) if re.search(r"DKRADJ|^(MYACT|XCOV|XD|YD|YS)$", t)}
+    matched = {"XCOV"}
     if "'BASAL AREA AND NO VALID HABITAT INFORMATION:'" not in Path(path).read_text() and len(tables) > 2:
         errors.append("FMCBA: the habitat warning changed")
     for table, original, variants in tables:
@@ -6725,17 +6784,25 @@ def fmcba_static(tables, revision: str, work: Path) -> list[str]:
                 errors.append(f"FMCBA_{variant}: statements differ at {first}: {old[first:first + 3]} "
                               f"-> {new[first:first + 3]}")
         for hook in FMCBA_HOOKS.get(table, ()):
-            (dummy,), rows = module["procedures"][hook]
-            at = hooks.index(f"entry{hook}({dummy})")
-            if [hooks[at + 1]] != [re.sub(rf"_{table}\b", "", c) for _, c in rows]:
-                errors.append(f"{hook}: statements differ")
+            dispatched = hook in FMCBA_DISPATCHED
+            dummies, body = module["procedures"][f"{hook}_FAMILY" if dispatched else hook]
+            code = FlatCode(body, variants[-1])
+            code.resolve()
+            code.drop(lambda c: c != "continue")
+            at = hooks.index(f"entry{hook}{f'_{table}' if dispatched else ''}({','.join(dummies)})")
+            if hooks[at + 1:hooks.index("return", at)] != [re.sub(rf"_{table}\b", "", c) for _, c in code.rows]:
+                errors.append(f"FMCBA_{table}: {hook} differs")
         # Each DATA statement, then the storage kind and extent of its array.
         for target, values in source["data"].items():
-            if target in shared:
-                if shared[target] != values:
+            common = target.replace("DKRADJ", f"DKRADJ_{table}") if table in ("PN", "WC") else target
+            if common in shared or target == "XCOV":
+                matched.add(common)
+                if shared.get(common, "10.0,60.0") != values:
                     errors.append(f"FMCBA_{table}: {target} differs from the original (check 1)")
                 continue
-            if match := re.fullmatch(r"\((\w+)\(I\),I=(\d+),(\d+)\)", target):
+            if match := re.fullmatch(r"\(\((\w+)\(IBSZ,IBSP\),IBSZ=1,\w+\),IBSP=(\d+),(\d+)\)", target):
+                name, section = match[1], f"(:,{match[2]}:{match[3]})"
+            elif match := re.fullmatch(r"\((\w+)\(I\),I=(\d+),(\d+)\)", target):
                 name, section = match[1], f"({match[2]}:{match[3]})"
             else:
                 name, section = re.sub(r"\(:,1:MAXSP_TABLE\)$", "", target), ""
@@ -6744,12 +6811,12 @@ def fmcba_static(tables, revision: str, work: Path) -> list[str]:
                 errors.append(f"FMCBA_{table}: {target} differs from the original (check 1)")
             if types.get(new) != old_types[name]:
                 errors.append(f"FMCBA_{table}: {name} is {old_types[name]}, {new} is {types.get(new)}")
-        for name in ("MXVCODE", "NR2", "NR3"):
-            new = f"{name}_{table}" if name == "MXVCODE" else name
+        for name in ("MXVCODE", "MXR5CODE", "MXR6CODE", "NDRY", "NR2", "NR3"):
+            new = f"{name}_{table}" if name.startswith("MX") else name
             if name in old_types and types.get(new) != old_types[name]:
                 errors.append(f"FMCBA_{table}: {name} is {old_types[name]}, {new} is {types.get(new)}")
-    if data:
-        errors.append(f"FMCBA: DATA without an original: {sorted(data)}")
+    if unused := sorted(data) + sorted(set(shared) - matched):
+        errors.append(f"FMCBA: DATA without an original: {unused}")
     return errors
 
 
@@ -6758,7 +6825,7 @@ module FMCBA_FIXTURE_MOD
   ! Fixture: record each call that FMCBA makes, with the bits of its arguments.
   implicit none
   integer :: TRACE(200), NTRACE = 0
-  real :: FUELS(12,3) = 0.0, PHOTO(11) = 0.0, PHOTO_SOFT(9) = 0.0
+  real :: FUELS(12,3) = 0.0, PHOTO(11) = 0.0, PHOTO_SOFT(9) = 0.0, DUNNING(8) = 0.0
   logical :: DEBUG_ON = .false., SCHEDULED(3) = .false.
 contains
   subroutine RECORD(WORDS)
@@ -6815,6 +6882,16 @@ contains
   end subroutine OPDONE
 end module OPFIND_MOD
 
+module DUNN_MOD
+  use FMCBA_FIXTURE_MOD
+contains
+  subroutine GETDUNN(XST2)
+    real :: XST2(8)
+    call RECORD([6])
+    XST2 = DUNNING
+  end subroutine GETDUNN
+end module DUNN_MOD
+
 module FMPHOTOVAL_MOD
   use FMCBA_FIXTURE_MOD
 contains
@@ -6834,15 +6911,22 @@ def fmcba_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
     for table, path, variants in tables:
         sources.append(git_show(revision, path))
         hooks = FMCBA_HOOKS.get(table, ())
+        old = {hook: f"{hook}_{table}" if hook in FMCBA_DISPATCHED else f"OLD_{hook}" for hook in hooks}
+        new = {hook: f"{hook}_FAMILY" if hook in FMCBA_DISPATCHED else hook for hook in hooks}
         imports.append(f"  use FMCBA_{table}_MOD, only: FMCBA_{table}, SNGCOE_{table}"
-                       + "".join(f", OLD_{hook} => {hook}" for hook in hooks))
-        if hooks:
-            imports.append(f"  use FMCBA_FAMILY_MOD, only: {', '.join(hooks)}")
-        calls += [f"  call COMPARE('{v}', MAXSP_{v}, FMCBA_{table}, SNGCOE_{table})" for v in variants]
-        index, extent = ("ICINDX", 130) if table == "CI" else ("ITYPE", 155)
-        for hook in hooks:
-            calls += [f"  do {index} = 1, {extent}", f"     call OLD_{hook}(OLD_CLASS)", f"     call {hook}(NEW_CLASS)",
-                      "     if (OLD_CLASS /= NEW_CLASS) FAILED = FAILED + 1", "     HOOKS = HOOKS + 1", "  end do"]
+                       + "".join(f", {old[h]}" if h in FMCBA_DISPATCHED else f", {old[h]} => {h}" for h in hooks))
+        if own := [hook for hook in hooks if hook not in FMCBA_DISPATCHED]:
+            imports.append(f"  use FMCBA_FAMILY_MOD, only: {', '.join(own)}")
+        # PN runs before OP, which replaces a row of their tables.
+        calls += [f"  call COMPARE('{v}', MAXSP_{v}, FMCBA_{table}, SNGCOE_{table})" for v in reversed(variants)]
+        index, extent = {"BASE": ("IDRYB", 2), "CI": ("ICINDX", 130), "EC": ("ITYPE", 155), "EM": ("IEMTYP", 122),
+                         "PN": ("ITYPE", 75), "WC": ("ITYPE", 139)}.get(table, ("", 0))
+        for hook, variant in [(h, v) for h in hooks for v in variants]:
+            second = {"EMMD": (", OLD_SECOND", ", NEW_SECOND")}.get(hook, ("", ""))
+            calls += [f"  CFG_VARIANTCD = '{variant}'", f"  do {index} = {0 if table == 'BASE' else 1}, {extent}",
+                      f"     call {old[hook]}(OLD_CLASS{second[0]})", f"     call {new[hook]}(NEW_CLASS{second[1]})",
+                      "     if (OLD_CLASS /= NEW_CLASS .or. OLD_SECOND /= NEW_SECOND) FAILED = FAILED + 1",
+                      "     HOOKS = HOOKS + 1", "  end do"]
     driver = """\
 program CHECK_FMCBA
   use FMCBA_FIXTURE_MOD
@@ -6851,21 +6935,26 @@ program CHECK_FMCBA
   use NATIVE_EXTENTS_MOD
   use ARRAYS_MOD, only: CRWDTH, DBH, ISP
   use CICOM_MOD, only: ICINDX
-  use PLOT_MOD, only: ATAVH, IFORTP, ISTCL, ISZCL, ITYPE, KODFOR
-  use CONTRL_MOD, only: ICYC, ITRN, IY, JOSTND
-  use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKR, DKRCLS, FLIVE, FMPROB, FMTBA, OLDCOVTYP, PERCOV, PRDUFF, &
+  use EMCOM_MOD, only: IEMTYP
+  use PLOT_MOD, only: ATAVH, IFORTP, ISISP, ISTCL, ISZCL, ITYPE, KODFOR, SITEAR
+  use CONTRL_MOD, only: ICYC, ITRN, IY, JOSTND, VARACD
+  use FMCOM_MOD, only: COVTYP, CURKIL, CWD, DKR, DKRCLS, FLIVE, FMKOD, FMPROB, FMTBA, OLDCOVTYP, PERCOV, PRDUFF, &
        SETDECAY, TODUFF
-  use FMCBA_FAMILY_MOD, only: FMCBA_FAMILY, SNGCOE_FAMILY
+  use FMFCOM_MOD, only: CCCHNG, ICHABT, IDRYB
+  use FMCBA_FAMILY_MOD, only: FMCBA_FAMILY, PNFGS_FAMILY, PNWET_FAMILY, SNGCOE_FAMILY
 @IMPORTS@
   implicit none
   integer, parameter :: CASES = 5000, TREES = 12
-  integer :: CALLS = 0, FAILED = 0, HOOKS = 0, BARE = 0, OPENING = 0, STATE, OLD_CLASS, NEW_CLASS
+  integer :: CALLS = 0, FAILED = 0, HOOKS = 0, BARE = 0, OPENING = 0, STATE, OLD_CLASS, NEW_CLASS, &
+       OLD_SECOND = 0, NEW_SECOND = 0
 
 @CALLS@
-  CFG_VARIANTCD = 'AK'
+  CFG_VARIANTCD = 'SN'
   DEBUG_ON = .false.
   call FMCBA_FAMILY(2000, 0)
-  if (UNBOUND_CALLS /= 1) FAILED = FAILED + 1
+  call PNFGS_FAMILY(NEW_CLASS)
+  call PNWET_FAMILY(NEW_CLASS)
+  if (UNBOUND_CALLS /= 3) FAILED = FAILED + 1
   print '(5(a,i0))', 'FMCBA calls ', CALLS, ' opening year ', OPENING, ' bare ', BARE, ' habitat classes ', HOOKS, &
        ' failures ', FAILED
   if (FAILED /= 0) error stop 1
@@ -6898,7 +6987,7 @@ contains
     character(len=2), intent(in) :: VARIANT
     integer, intent(in) :: CASE
     integer, intent(out) :: IYR, ISWTCH
-    integer, parameter :: CLASSES(5) = [1, 2, 3, 5, 0]
+    integer, parameter :: CLASSES(5) = [1, 2, 3, 5, 0], NC_FORESTS(6) = [500, 600, 705, 599, 704, 610]
     integer :: I, J, MAIN
     STATE = mod(977*CASE + 31*ichar(VARIANT(1:1)) + 7*ichar(VARIANT(2:2)), 65536)
     NTRACE = 0
@@ -6916,11 +7005,18 @@ contains
     ITYPE = mod(CASE, 380) - 1
     if (VARIANT == 'BM') ITYPE = 1 + mod(CASE, 92)
     if (VARIANT == 'EC') ITYPE = 1 + mod(CASE, 155)
+    if (VARIANT == 'WC') ITYPE = 1 + mod(CASE, 139)
+    if (VARIANT == 'OP' .or. VARIANT == 'PN') ITYPE = 1 + mod(CASE, 75)
+    if (VARIANT == 'BC' .or. VARIANT == 'IE' .or. VARIANT == 'KT') ITYPE = 1 + mod(CASE, 30)
+    if (VARIANT == 'NC' .or. VARIANT == 'WS') ITYPE = mod(CASE, 410) - 1
     ICINDX = 1 + mod(CASE, 130)
     ! Only CI's call from SVSTART leaves its decay class unread, so only that
     ! call can have an invalid index.
     if (ISWTCH == 1) ICINDX = mod(CASE, 132)
     KODFOR = 100*(1 + mod(CASE/380, 4)) + PICK(20)
+    if (VARIANT == 'NC') KODFOR = NC_FORESTS(1 + mod(CASE/410, 6))
+    if (VARIANT == 'BC' .or. VARIANT == 'IE' .or. VARIANT == 'KT') KODFOR = merge(621, 118, mod(CASE, 3) == 0)
+    FMKOD = mod(7*CASE, 1000)
     ITRN = merge(0, PICK(TREES), CASE <= 4*380 .or. U() < 0.1)
     MAIN = 1 + mod(CASE, CFG_MAXSP)
     do I = 1, TREES
@@ -6932,9 +7028,19 @@ contains
        if (mod(CASE, 41) == 0) FMPROB(I) = 0.0
        CURKIL(I) = -9.0
     end do
+    ! Two species, each with too little basal area to be the cover type.
+    if (mod(CASE, 43) == 0) then
+       FMPROB(:TREES) = 0.0
+       ISP(:2) = [1, 2]
+       FMPROB(:2) = 0.0008/(0.0054542*DBH(:2)**2)
+    end if
     COVTYP = -9
     OLDCOVTYP = PICK(CFG_MAXSP)
-    PERCOV = -9.0
+    ! The cover before the call, which NC and WS compare with the new cover.
+    PERCOV = merge(1.0, 100.0*U(), mod(CASE, 6) == 0)
+    CCCHNG = -9.0
+    IDRYB = -9
+    ICHABT = -9
     FLIVE = -9.0
     FMTBA = -9.0
     do I = 1, size(DKRCLS)
@@ -6956,6 +7062,9 @@ contains
     call FILL(9, PHOTO_SOFT, 0.0, 10.0)
     if (U() < 0.3) PHOTO(1) = -1.0
     PHOTO(10) = merge(-1.0, PHOTO(10), U() < 0.5)
+    ISISP = 1 + mod(CASE, CFG_MAXSP)
+    call FILL(size(SITEAR), SITEAR, 10.0, 180.0)
+    call FILL(8, DUNNING, 10.0, 180.0)
   end subroutine SETUP
 
   subroutine RUN(VARIANT, CASE, INITIALIZE, SNAGS, BITS, REPORT)
@@ -6971,7 +7080,8 @@ contains
     call SNAGS()
     close(JOSTND)
     REPORT = READ_BACK('report.txt')
-    BITS = [TRACE(:NTRACE), IYR, ISWTCH, COVTYP, OLDCOVTYP, ITYPE, ICINDX, ISZCL, IFORTP, transfer(PERCOV, [0]), &
+    BITS = [TRACE(:NTRACE), IYR, ISWTCH, COVTYP, OLDCOVTYP, ITYPE, ICINDX, ISZCL, IFORTP, IDRYB, ICHABT, ISISP, &
+         transfer(CCCHNG, [0]), transfer(PERCOV, [0]), &
          transfer(FLIVE, [0]), transfer(FMTBA, [0]), transfer(CURKIL(:TREES), [0]), transfer(CWD, [0]), &
          transfer(DKR, [0]), transfer(TODUFF, [0]), transfer(PRDUFF, [0]), transfer(SETDECAY, [0])]
   end subroutine RUN
@@ -6985,6 +7095,7 @@ contains
     integer :: CASE
     logical :: SAME
     CFG_VARIANTCD = VARIANT
+    VARACD = VARIANT
     CFG_MAXSP = NATIVE_SPECIES
     do CASE = 1, CASES
        call RUN(VARIANT, CASE, OLD_FMCBA, OLD_SNGCOE, OLD_BITS, OLD_REPORT)
@@ -7397,6 +7508,9 @@ PROBES = {
 # Lines of the originals that no input reaches, with the reason. The gcov
 # report must show exactly these lines unrun, so the list stays accurate.
 GCOV_UNREACHABLE = {
+    # HABTYP always sets a valid plant association in OP, PN and WC, and each
+    # one has a cover species.
+    "FMCBA": {"call DEFAULT_COVER(16,MISSING,'DOUGLAS-FIR')": 1},
     # The aggregate class is positive only if a species class already
     # printed a row. At that point LFIRST is false.
     "FMFOUT": {
@@ -7430,8 +7544,11 @@ PROBE_DEPENDENCIES = {
         "base/arrays_mod.f90",
         "base/cicom_mod.f90",
         "base/contrl_mod.f90",
+        "base/emcom_mod.f90",
         "base/plot_mod.f90",
+        "base/rdpsrt_mod.f90",
         "fire/base/fmcom_mod.f90",
+        "fire/base/fmfcom_mod.f90",
         "fire/base/fmsnft_mod.f90",
         "fire/ls/fmlsft_mod.f90",
     ),

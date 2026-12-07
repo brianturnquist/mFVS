@@ -414,7 +414,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `FFIN` | `FFIN_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FFIN_STUB`: BC, ON |
 | `FINDAG` | `FINDAG_AK`: AK; `FINDAG_BM`: BM; `FINDAG_CA`: CA, OC; `FINDAG_CI`: CI; `FINDAG_CR`: CR; `FINDAG_CS`: CS, LS; `FINDAG_EC`: EC; `FINDAG_EM`: EM; `FINDAG_IE`: BC, IE; `FINDAG_KT`: KT; `FINDAG_NC`: NC; `FINDAG_NE`: NE; `FINDAG_ON`: ON; `FINDAG_SN`: SN; `FINDAG_SO`: SO; `FINDAG_TT`: TT; `FINDAG_UT`: UT; `FINDAG_WC`: OP, PN, WC; `FINDAG_WS`: WS |
 | `FMCANC` | `FMCANC_BC`: BC, ON; `FMCANC_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMCBA` | `FMCBA_AK`: AK; `FMCBA_BASE`: BC, IE, KT; `FMCBA_CA`: CA, OC; `FMCBA_EM`: EM; `FMCBA_FAMILY`: BM, CI, CR, CS, EC, LS, ON, TT, UT; `FMCBA_NC`: NC; `FMCBA_NE`: NE; `FMCBA_PN`: OP, PN; `FMCBA_SN`: SN; `FMCBA_SO`: SO; `FMCBA_WC`: WC; `FMCBA_WS`: WS |
+| `FMCBA` | `FMCBA_CA`: CA, OC; `FMCBA_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, ON, OP, PN, TT, UT, WC, WS; `FMCBA_NE`: NE; `FMCBA_SN`: SN; `FMCBA_SO`: SO |
 | `FMCFIM` | `FMCFIM_BC`: BC, ON; `FMCFIM_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMCFMD` | `FMCFMD_AK`: AK, NE; `FMCFMD_BASE`: OP, PN, WC; `FMCFMD_BM`: BM; `FMCFMD_CA`: CA, OC; `FMCFMD_CI`: CI; `FMCFMD_CS`: CS, SN; `FMCFMD_EC`: EC; `FMCFMD_EM`: EM; `FMCFMD_IE`: BC, IE, KT; `FMCFMD_LS`: LS, ON; `FMCFMD_NC`: NC; `FMCFMD_SO`: SO; `FMCFMD_VUT`: CR, TT, UT; `FMCFMD_WS`: WS |
 | `FMCONS` | `FMCONS_BC`: BC, ON; `FMCONS_IE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, TT, UT, WC, WS; `FMCONS_SO`: SO |
@@ -491,8 +491,8 @@ implementation is chosen when the variant is selected. Routines marked
 | `ORGTAB` | `ORGTAB_STUB`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, PN, SN, SO, TT, UT, WC, WS; `ORGTAB_VORGANON`: OC, OP |
 | `ORGTRIP` | `ORGTRIP_ORGANON`: OC, OP; `ORGTRIP_STUB`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, PN, SN, SO, TT, UT, WC, WS |
 | `ORIN` | `ORIN_STUB`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, PN, SN, SO, TT, UT, WC, WS; `ORIN_VORGANON`: OC, OP |
-| `PNFGS` | `PNFGS_PN`: OP, PN; `PNFGS_WC`: WC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, SN, SO, TT, UT, WS |
-| `PNWET` | `PNWET_PN`: OP, PN; `PNWET_WC`: WC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, SN, SO, TT, UT, WS |
+| `PNFGS` | `PNFGS_FAMILY`: OP, PN, WC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, SN, SO, TT, UT, WS |
+| `PNWET` | `PNWET_FAMILY`: OP, PN, WC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, SN, SO, TT, UT, WS |
 | `PVREF1_ARGS3` | `PVREF1_FAMILY`: EM, KT; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, IE, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `PVREF1_ARGS6` | `PVREF1_IE`: IE; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `PVREF4_ARGS3` | `PVREF4_CI`: CI; `unbound`: AK, BC, BM, CA, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -531,7 +531,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `SMHTGF_ARGS8` | `SMHTGF_BM`: BM; `unbound`: AK, BC, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS8_EC` | `SMHTGF_EC`: EC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS9` | `SMHTGF_SO`: SO; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS |
-| `SNGCOE` | `SNGCOE_AK`: AK; `SNGCOE_BASE`: BC, IE, KT; `SNGCOE_CA`: CA, OC; `SNGCOE_EM`: EM; `SNGCOE_FAMILY`: BM, CI, CR, CS, EC, LS, ON, TT, UT; `SNGCOE_NC`: NC; `SNGCOE_NE`: NE; `SNGCOE_PN`: OP, PN; `SNGCOE_SN`: SN; `SNGCOE_SO`: SO; `SNGCOE_WC`: WC; `SNGCOE_WS`: WS |
+| `SNGCOE` | `SNGCOE_CA`: CA, OC; `SNGCOE_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, ON, OP, PN, TT, UT, WC, WS; `SNGCOE_NE`: NE; `SNGCOE_SN`: SN; `SNGCOE_SO`: SO |
 | `SPCTRN` | `SPCTRN_BC`: BC; `SPCTRN_ON`: ON; `SPCTRN_VIE`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `SPCTRN_VLS`: CS, LS, NE, SN |
 | `SPRTHT` | `SPRTHT_VESTB`: AK, CI, EM, IE, KT; `SPRTHT_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SUMOUT` | `SUMOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |

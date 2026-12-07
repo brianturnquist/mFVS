@@ -3419,3 +3419,23 @@ at `c2105365` has the same index.
 **Status.** Unfixed. MRG03h keeps NE's FMCBA and SNGCOE bindings under
 rule 4. A repair would use row 31 when ISZCL is 5. That also changes the
 fuels of the other fixed types.
+
+## 112. OP stops when ORGANON predicts no diameter growth
+
+**Variant.** OP. OC has the same statement.
+
+**Location.** `vbase/dgdriv_mod.f90`, the loop that loads WK2 for valid ORGANON
+trees. It takes the logarithm of the growth in squared diameter before it
+applies the lower limit of -9.21. With zero growth the logarithm is a division
+by zero, which the build flags trap.
+
+**Confirmation.** A bare OP stand with `PLANT` in 1992 of 300 grand fir or
+Douglas-fir stops with a floating-point trap, with or without the fire model.
+The OP program built before the single-program change stops at the same
+statement, where the debugger shows -1/0 inside `logf`. Noble fir, which
+ORGANON does not grow, completes. The same three decks complete in OC. The
+original F77 at `c2105365` has the same statement in `op/dgdriv.f` and
+`oc/dgdriv.f`.
+
+**Status.** Unfixed. Found while testing MRG03k, which does not change DGDRIV.
+A repair would set DDS to -9.21 when the argument is not positive.

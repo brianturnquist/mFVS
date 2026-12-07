@@ -4695,8 +4695,7 @@ component-owned coefficients.
   29 have completed merges and 11 have recorded family-wide
   dispositions. INITRE's direct coverage is complete (MRG03a–c). CROWN's
   eligible implementations are merged (MRG03d–g). FMCBA's are merged for
-  nine defaults (MRG03h–j) and MRG03k–n remain. Split its migration by
-  equation form or input path.
+  19 defaults (MRG03h–n). Only MRG03o remains.
   Re-run the similarity inventory at the start of each migration batch
   and verify each subset against the preceding batch before moving on. Keep the MRG01 literal, direct
   parity and program checks and record the statement and file counts
@@ -4907,6 +4906,37 @@ component-owned coefficients.
   After MRG03j the checks of all merged families passed. All checks ran on
   macOS arm64.
 
+  *FMCBA, second half, 6 December 2026.* MRG03k–n replaced seven more files
+  (4,190 lines, 1,567 statements). The module now serves 19 defaults. Over
+  MRG03h–n, 15 files (8,341 lines, 3,270 statements) became 3,981 lines and
+  1,018 statements. AK, BC, EM, IE, KT, OP, PN and WC use the cover-species
+  form. NC and WS use a new form that weights the fuels of two species. CA/OC,
+  SN and SO are left for MRG04, and NE for bug 111.
+
+  - Every table index that the code does not check was traced to the routine
+    that sets it. None can go out of range.
+  - The static check allows these further changes: the statements that only
+    choose a table run after the debug line, the interpolation limits are
+    assigned instead of set by DATA, and the WS site index choice is an IF.
+    The highest basal area, which the sorted variants never read, is ignored.
+  - The direct check makes 5,000 paired calls for each of the 19 defaults. The
+    new cases cover every plant association, the forest codes on each side of
+    NC's region limits, stands whose largest species has under 0.001 square
+    feet of basal area, every habitat code for EM and the inland dry classes,
+    and the Dunning decay rates. The habitat hooks are compared for every
+    index. All 420 executable lines ran except one that cannot be reached: the
+    default cover warning for OP, PN and WC, where every plant association
+    has a cover species.
+  - Another 200 scratch decks matched the program from before MRG03k. They
+    add the fuel keywords, SVS, bare stands, fires and fuel-model debug output.
+    PN and OP have no fire model in their standard decks.
+  - Sixteen planted faults were caught. Two of them, a respelled literal and a
+    changed storage kind, are visible only to the static check.
+
+  After each batch, Make and CMake matched SP17 and `9ea8d698` for all 24
+  defaults. The other checks listed above for MRG03h–j were repeated and passed.
+  All checks ran on macOS arm64.
+
   - [x] **MRG03h — FMCBA eastern fuel classes.** Merge CS, LS/ON and
     NE. Check the native cover-type and diameter-class lookups, bare
     stands and the SNGCOE binding.
@@ -4934,23 +4964,42 @@ component-owned coefficients.
     and EC's FMCFMD now import CIPVG, CIS9B and ECMOIST from the module, and
     the direct check compares them for every index.
 
-  - [ ] **MRG03k — FMCBA Pacific Northwest fuels.** Merge OP/PN and WC.
+  - [x] **MRG03k — FMCBA Pacific Northwest fuels.** Merge OP/PN and WC.
     Verify PNFGS and PNWET with the original habitat-indexed tables
     as well as the main fuel initializer and SNGCOE.
 
-  - [ ] **MRG03l — FMCBA NC and WS fuels.** Extract their shared fuel
+    *Done 6 December 2026.* Two files and 465 statements joined the module,
+    which grew from 591 to 710 statements. PN and WC keep their own decay
+    multipliers. OP still replaces PN's paper birch row with tanoak. PNFGS and
+    PNWET are bound to the module for OP, PN and WC only.
+
+  - [x] **MRG03l — FMCBA NC and WS fuels.** Extract their shared fuel
     initialization while retaining the native stand cover and decay
     paths. Test the vegetation code limits and their fallback rows.
 
-  - [ ] **MRG03m — FMCBA inland habitat fuels.** Merge BASE (BC, IE,
+    *Done 6 December 2026.* Two files and 506 statements joined the module,
+    which grew from 710 to 863 statements. NC keeps its Region 5 and Region 6
+    cover maps. WS keeps its site index rule for bristlecone pine and curlleaf
+    mountain-mahogany. Both still save the change in percent cover for FMSHRUB.
+
+  - [x] **MRG03m — FMCBA inland habitat fuels.** Merge BASE (BC, IE,
     KT) and EM. Keep the original bank offsets and habitat categories.
     Verify the checked NIFMHAB caller in IE's fuel-model selection.
 
-  - [ ] **MRG03n — FMCBA Alaska fuels.** Bring AK into the shared
+    *Done 6 December 2026.* Two files and 394 statements joined the module,
+    which grew from 863 to 961 statements. These variants still look up a bare
+    stand's habitat in every year and do not set OLDCOVTYP. IE's and EM's
+    FMCFMD now import NIFMHAB and EMMD from the module.
+
+  - [x] **MRG03n — FMCBA Alaska fuels.** Bring AK into the shared
     worker where the operation sequence agrees. Verify AK's native
     fuel rows, location and cover selection, and opening-year behavior.
     The inventory now puts AK at 16.2%, because its closest match, LS, is
     in the merged module. It was below 15% at the start of MRG03h.
+
+    *Done 6 December 2026.* One file and 202 statements joined the module,
+    which grew from 961 to 1,018 statements. AK shares the live fuels and the
+    sorted cover type. It keeps its own dead-fuel table by forest type.
 
   - [ ] **MRG03o — Reconcile and close MRG03.** Check every source
     in the 43-family inventory against its migration or recorded

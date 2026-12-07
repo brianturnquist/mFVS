@@ -307,20 +307,13 @@ module VARIANT_DEFAULTS_MOD
   use FINDAG_WC_MOD, only: FINDAG_WC
   use FINDAG_WS_MOD, only: FINDAG_WS
   use FMCANC_BC_MOD, only: FMCANC_BC
-  use FMCBA_AK_MOD, only: FMCBA_AK, SNGCOE_AK
-  use FMCBA_BASE_MOD, only: FMCBA_BASE, SNGCOE_BASE
   use FMCBA_CA_MOD, only: FMCBA_CA, SNGCOE_CA
-  use FMCBA_EM_MOD, only: FMCBA_EM, SNGCOE_EM
-  use FMCBA_FAMILY_MOD, only: FMCBA_FAMILY, SNGCOE_FAMILY
+  use FMCBA_FAMILY_MOD, only: FMCBA_FAMILY, PNFGS_FAMILY, PNWET_FAMILY, SNGCOE_FAMILY
   use FMCBA_MOD, only: FMCBA_BIND, FMCBA_IFACE, PNFGS_BIND, PNFGS_IFACE, PNWET_BIND, PNWET_IFACE, SNGCOE_BIND, &
        &SNGCOE_IFACE
-  use FMCBA_NC_MOD, only: FMCBA_NC, SNGCOE_NC
   use FMCBA_NE_MOD, only: FMCBA_NE, SNGCOE_NE
-  use FMCBA_PN_MOD, only: FMCBA_PN, PNFGS_PN, PNWET_PN, SNGCOE_PN
   use FMCBA_SN_MOD, only: FMCBA_SN, SNGCOE_SN
   use FMCBA_SO_MOD, only: FMCBA_SO, SNGCOE_SO
-  use FMCBA_WC_MOD, only: FMCBA_WC, PNFGS_WC, PNWET_WC, SNGCOE_WC
-  use FMCBA_WS_MOD, only: FMCBA_WS, SNGCOE_WS
   use FMCFIM_BC_MOD, only: FMCFIM_BC
   use FMCFMD_AK_MOD, only: FMCFMD_AK
   use FMCFMD_BASE_MOD, only: FMCFMD_BASE
@@ -1047,7 +1040,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_AK, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_AK, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_AK, &
            &FMCONS=FMCONS_IE, &
@@ -1136,7 +1129,7 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SITSET=SITSET_AK, &
-           &SNGCOE=SNGCOE_AK, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -1219,7 +1212,7 @@ contains
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_IE, &
            &FMCANC=FMCANC_BC, &
-           &FMCBA=FMCBA_BASE, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_BC, &
            &FMCFMD=FMCFMD_IE, &
            &FMCONS=FMCONS_BC, &
@@ -1300,7 +1293,7 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_BC, &
-           &SNGCOE=SNGCOE_BASE, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_BC, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -2454,7 +2447,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_EM, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_EM, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_EM, &
            &FMCONS=FMCONS_IE, &
@@ -2544,7 +2537,7 @@ contains
            &SITSET=SITSET_EM, &
            &SMDGF=SMDGF_EM, &
            &SMHTGF_ARGS5=SMHTGF_EM, &
-           &SNGCOE=SNGCOE_EM, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -2639,7 +2632,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_IE, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_BASE, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_IE, &
            &FMCONS=FMCONS_IE, &
@@ -2728,7 +2721,7 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_IE, &
-           &SNGCOE=SNGCOE_BASE, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -2821,7 +2814,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_KT, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_BASE, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_IE, &
            &FMCONS=FMCONS_IE, &
@@ -2909,7 +2902,7 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_KT, &
-           &SNGCOE=SNGCOE_BASE, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -3167,7 +3160,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_NC, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_NC, &
            &FMCONS=FMCONS_IE, &
@@ -3258,7 +3251,7 @@ contains
            &RDTRP=RDTRP_RD, &
            &SICHG_ARGS4=SICHG_NC, &
            &SITSET=SITSET_NC, &
-           &SNGCOE=SNGCOE_NC, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -3867,7 +3860,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_PN, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
            &FMCONS=FMCONS_IE, &
@@ -3932,8 +3925,8 @@ contains
            &ORGTAB=ORGTAB_VORGANON, &
            &ORGTRIP=ORGTRIP_ORGANON, &
            &ORIN=ORIN_VORGANON, &
-           &PNFGS=PNFGS_PN, &
-           &PNWET=PNWET_PN, &
+           &PNFGS=PNFGS_FAMILY, &
+           &PNWET=PNWET_FAMILY, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_STUB, &
@@ -3959,7 +3952,7 @@ contains
            &RDTRP=RDTRP_STUB, &
            &SICHG_ARGS3=SICHG_PN, &
            &SITSET=SITSET_OP, &
-           &SNGCOE=SNGCOE_PN, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -4044,7 +4037,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_PN, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
            &FMCONS=FMCONS_IE, &
@@ -4109,8 +4102,8 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &PNFGS=PNFGS_PN, &
-           &PNWET=PNWET_PN, &
+           &PNFGS=PNFGS_FAMILY, &
+           &PNWET=PNWET_FAMILY, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_RD, &
@@ -4136,7 +4129,7 @@ contains
            &RDTRP=RDTRP_RD, &
            &SICHG_ARGS3=SICHG_PN, &
            &SITSET=SITSET_PN, &
-           &SNGCOE=SNGCOE_PN, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -4920,7 +4913,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_WC, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
            &FMCONS=FMCONS_IE, &
@@ -4985,8 +4978,8 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &PNFGS=PNFGS_WC, &
-           &PNWET=PNWET_WC, &
+           &PNFGS=PNFGS_FAMILY, &
+           &PNWET=PNWET_FAMILY, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_RD, &
@@ -5012,7 +5005,7 @@ contains
            &RDTRP=RDTRP_RD, &
            &SICHG_ARGS3=SICHG_WC, &
            &SITSET=SITSET_WC, &
-           &SNGCOE=SNGCOE_WC, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
@@ -5096,7 +5089,7 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WS, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_WS, &
+           &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_WS, &
            &FMCONS=FMCONS_IE, &
@@ -5187,7 +5180,7 @@ contains
            &SICHG_ARGS3=SICHG_WS, &
            &SITSET=SITSET_WS, &
            &SMHTGF_ARGS10=SMHTGF_WS, &
-           &SNGCOE=SNGCOE_WS, &
+           &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
