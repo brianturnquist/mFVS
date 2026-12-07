@@ -588,9 +588,9 @@ contains
        if (((METHC(ISPC).eq.6).or.(METHC(ISPC).eq.9).or.&
             &(METHC(ISPC).eq.5)).and.(VEQNNC(ISPC).eq.'          ')) then
           if (METHC(ISPC).eq.5) then
-             VOLEQ(1:7) = '900DVEE'
+             VOLEQ = '900DVEE'
           else
-             VOLEQ(1:7) = '900CLKE'
+             VOLEQ = '900CLKE'
           end if
           call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
           VEQNNC(ISPC) = VOLEQ
@@ -600,9 +600,9 @@ contains
        if (((METHB(ISPC).eq.6).or.(METHB(ISPC).eq.9).or.&
             &(METHB(ISPC).eq.5)).and.(VEQNNB(ISPC).eq.'           ')) then
           if (METHB(ISPC).eq.5) then
-             VOLEQ(1:7) = '900DVEE'
+             VOLEQ = '900DVEE'
           else
-             VOLEQ(1:7) = '900CLKE'
+             VOLEQ = '900CLKE'
           end if
           PROD = '01'
           call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)

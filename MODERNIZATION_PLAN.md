@@ -5149,7 +5149,7 @@ Tasks:
   |---|---|
   | `RGNTSW` | ON regeneration goes through `REGENT_MOD` to `REGON`. |
   | `RGNTHW` | Its legacy external compatibility wrapper was retired in `cbbd63f6`. |
-  | `NATCRZ` | The cruise-file integration was retired in 2021. The call in the alternate upstream Ontario `cuts.f` is outside the selected ON build. [2021 change note](changeNotes/2021.07.28_ldavid.txt) |
+  | `NATCRZ` | The cruise-file integration was retired in 2021. The call in the alternate upstream Ontario `cuts.f` is outside the selected ON build. [2021 change note](https://github.com/brianturnquist/mFVS/blob/8b7a9fa0/changeNotes/2021.07.28_ldavid.txt) |
   | `CLCWD` | The climate-dependent decay prototype's fire-side call in `FMCRBOUT` was already disabled. |
   | `CLHAB` | Its sole caller was `CLCWD`. The two are removed together. |
   | `SEAMRT` | The active Alaska mortality binding is `MORTS_AK`. |
@@ -5179,7 +5179,7 @@ Tasks:
   |---|---|---|---|
   | a | `BMPPIN` | EXBM | Original callers are in the parallel processor (`metric/ppbase/ppin.f`), which mFVS does not build. BMIN keeps the FORMAT the two shared. |
   | a | `DBSWW`, `DBSWW2` | DBSIN, DBSCASE | Called only by the pine beetle model (`wwpb/bmsdit.f`), which mFVS does not build. |
-  | a | `BGCGO`, `BGCGRO`, `BGCFVS` | EXBGC | The calls in GRINCR and GRADD were retired in 2021. [2021 change note](changeNotes/2021.07.28_ldavid.txt) |
+  | a | `BGCGO`, `BGCGRO`, `BGCFVS` | EXBGC | The calls in GRINCR and GRADD were retired in 2021. [2021 change note](https://github.com/brianturnquist/mFVS/blob/8b7a9fa0/changeNotes/2021.07.28_ldavid.txt) |
   | a | `CVACTV` | EXCOV | No caller in the original. The cover model itself has no such entry. |
   | b | `GRSTOP` | ERRGRO | Its one original call is in `metric/ppbase/ppin.f`. |
   | b | `OPDEL2` | OPFIND | Called only by the tussock moth model (`dftm/dftmgo.f`), which mFVS does not build. |
@@ -5325,7 +5325,8 @@ Tasks:
   gcov and runs every deck of the 24 defaults. No deck was added. The outputs
   match the ordinary build's, including restart files, except for two ON
   tables affected by [bug 114](FOUND_BUGS.md#114-on-writes-no-fvs_invreference-rows-when-it-uses-nvel-volume-equations),
-  which this comparison found. Code counts as run if any variant ran it.
+  which this comparison found. The bug has since been repaired, and all outputs
+  now match. Code counts as run if any variant ran it.
 
   | Family | Routines | Not run | ENTRYs not called | Statements | Not run, in unrun routines | Not run, in run routines | Branch outcomes | Not taken |
   |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -5392,7 +5393,16 @@ Tasks:
   LOAD_FIRE_SPECIES_ROW (`fire/base/fmspecies_mod.f90`), which lost its last
   caller in an MRG03 merge.
 
-- [ ] **DOR09 — Decide on `changeNotes/`.** It is 531 files and 37,138 lines outside the build. Whether to move or archive it is a documentation decision, and it stays excluded unless decided here. Acceptance: a recorded decision.
+- [x] **DOR09 — Decide on `changeNotes/`.** It is 531 files and 37,138 lines outside the build. Whether to move or archive it is a documentation decision, and it stays excluded unless decided here. Acceptance: a recorded decision.
+
+  Result, 7 December 2026. **Decision: remove the folder.** All 531 files are
+  gone from the tree and remain in Git at
+  [`8b7a9fa0:changeNotes/`](https://github.com/brianturnquist/mFVS/tree/8b7a9fa0/changeNotes).
+  No build list, source file or test reads them. The README and the two links in
+  this plan now point to that commit, and `dormant_code.py` no longer counts
+  them. The suite matched **24/24** against corrected SP17 with the bug 114
+  repair. Against immediate `8b7a9fa0` it matched 23/24. ON differs only in the
+  two tables that the bug 114 repair fills.
 
 - [ ] **DOR10 — Remove the code that DOR08 showed to be dead.** GETVARIANT_BC and R2_EQN_BC through R10_EQN_BC with their branches in VOLEQDEF_BC; the unreachable error call in READ_STAND_KEYWORDS and debug WRITE in HTGF_UT; and LOAD_FIRE_SPECIES_ROW. Decide GETEQN, the external FVSVOL wrapper, and the ENTRY name ONHTDBH left by DOR04. Confirm first that no external consumer needs the BC routines. Acceptance: a decision per item, and bit-identical results for all 24 defaults.
 

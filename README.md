@@ -235,7 +235,10 @@ baseline. Use `--reference sp14` to compare the older per-variant builds.
 | `pg/` | Stop and restart support |
 | `dispatch/` | Dispatchers that forward calls to the implementation each variant binds when it is selected |
 | `tests/` | Regression tests |
-| `changeNotes/` | Historical upstream change notes |
+
+The upstream change notes (2003 to 2025) were removed from the tree on
+7 December 2026. They remain in Git history at
+[`8b7a9fa0:changeNotes/`](https://github.com/brianturnquist/mFVS/tree/8b7a9fa0/changeNotes).
 
 The unsupported Acadian sources were retired on 16 November 2026; they
 remain available in Git history. Separate Acadian development is available

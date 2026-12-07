@@ -61,7 +61,9 @@ commit or pull request.
 The corrected pin is main `3ecc8af7f0b57064fff04827e108733cc443d3f1`
 with NVEL `2503c0de71cb07b7d04c4d2edba38a3ff27237fc`. SP17 matched
 SP14 and the independent corrected SP19 build. The current suite uses
-exact comparison rules for all three corrected references. Only
+exact comparison rules for all three corrected references. Their disposable
+copies include the [bug 114](../../FOUND_BUGS.md#114-on-writes-no-fvs_invreference-rows-when-it-uses-nvel-volume-equations)
+repair, so that ON's FVS_InvReference table can be compared exactly. Only
 `--reference original` permits the documented original restart exceptions.
 Original BC and ON stop during keyword input (bug 5). An original comparison
 with both yields the expected 22/24 result when those are the only failures.
@@ -254,8 +256,7 @@ every matching definition. The report includes both preprocessor
 alternatives and every ENTRY path in a reached body. The unreached set is
 a lower bound under the listed roots. Orphan counts cover Fortran and
 C/C++ translation units and C/C++ headers outside the model selection.
-The report identifies the separately built helper and tallies the
-historical change notes on their own. No build is needed.
+The report identifies the separately built helper. No build is needed.
 
 A module variable is unused if no executable statement names it. Its
 module's PUBLIC and PRIVATE lists and its initial value do not count as
@@ -270,8 +271,7 @@ python3 -B tests/parity/branch_coverage.py --work /private/tmp/mfvs-coverage --f
 
 The first command builds the working tree as usual and again at `-O0` with
 gcov, then runs every `tests/FVSxx` deck with both. It takes about two minutes
-with 12 workers. The outputs must match, apart from the differences listed in
-`EXPECTED` for a recorded bug. Later commands reuse the finished run in
+with 12 workers. The outputs must match. Later commands reuse the finished run in
 `--work`; use a new directory after a source change. `--family` lists the
 routines and lines of one family, and `--json FILE` writes all of them.
 

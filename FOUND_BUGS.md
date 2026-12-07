@@ -3473,9 +3473,12 @@ before the species loop, the ordinary build writes 72 clean rows in each deck,
 and the `.out` and `.sum` files change only in their run identifiers. The
 original F77 at `c2105365` also leaves the byte unset.
 
-**Status.** Unfixed. Found during DOR08. A repair would blank VOLEQ before both
-calls, as LS does. SP17 has the same defect, so the comparison with SP17 would
-then differ in these two tables.
+**Status.** Repaired 7 December 2026. Found during DOR08. ON now assigns the
+whole of VOLEQ before both calls, which blanks the rest of it. Against
+`8b7a9fa0`, the only outputs that change are the two FVS_InvReference tables,
+which go from 0 to 72 rows. `check_suite.py` makes the same repair in its
+disposable copies of SP17, SP14 and SP19. All 24 defaults match the repaired
+SP17, and an `-O0` build now matches the ordinary build for all 24.
 
 ## 115. EC's small-tree diameter check compares DK with itself
 

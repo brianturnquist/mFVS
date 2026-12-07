@@ -33,14 +33,8 @@ from dormant_code import SPECIFICATION, procedure_report
 from module_inventory import ROOT, STRINGS, build_index
 
 # ENTRY hosts look to gcov as if they end before they start. That is an error
-# by default, but their counts are correct. Blank local character variables
-# keep the result of bug 114 the same in every coverage run.
-COVERAGE = "-O0 -ffp-contract=off -finit-character=32 --coverage -Wno-error=coverage-invalid-line-number"
-# Outputs that differ from the ordinary build because of a recorded bug.
-EXPECTED = {
-    # Bug 114: ordinary ON writes no FVS_InvReference rows in these decks.
-    "on": ["ONGevorkiantz.db: tables differ: FVS_InvReference", "ONNatcrs.db: tables differ: FVS_InvReference"],
-}
+# by default, but their counts are correct.
+COVERAGE = "-O0 -ffp-contract=off --coverage -Wno-error=coverage-invalid-line-number"
 CASE = re.compile(r"^(\s*)(case\s*(?:\(|default\b)|end\s*select\b)", re.I)
 SELECT = re.compile(r"^(?:\w+\s*:\s*)?select\s*case\b", re.I)
 IF = re.compile(r"^(?:\w+\s*:\s*)?(else\s*)?if\s*\(", re.I)
@@ -296,15 +290,12 @@ def main() -> int:
             run(work / state, work / f"{state}-runs", variants, args.workers, args.jobs, options, env)
         failed = False
         for variant in variants:
-            found = compare(work / "ordinary-runs" / variant, work / "coverage-runs" / variant, variant, False)
-            expected = EXPECTED.get(variant, [])
-            for line in sorted(set(found) ^ set(expected)):
-                print(f"FAIL {variant}: {'missing expected difference: ' if line in expected else ''}{line}")
+            for line in compare(work / "ordinary-runs" / variant, work / "coverage-runs" / variant, variant, False):
+                print(f"FAIL {variant}: {line}")
                 failed = True
         if failed:
             return 1
-        print(f"PASS {len(variants)} variants: the coverage program's outputs match the ordinary program's, "
-              f"apart from {sum(map(len, EXPECTED.values()))} expected differences")
+        print(f"PASS {len(variants)} variants: the coverage program's outputs match the ordinary program's")
         saved.write_text(json.dumps(build_report(work / "coverage", variants, args.jobs)))
     report = json.loads(saved.read_text())
     if args.family and args.family not in report["families"]:

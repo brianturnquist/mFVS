@@ -221,12 +221,12 @@ def tracked_files(directory: Path) -> set[str]:
             if name and (ROOT / directory / name).is_file()}
 
 
-def orphan_report(selected: set[str]) -> tuple[list[dict], list[str], dict]:
+def orphan_report(selected: set[str]) -> tuple[list[dict], list[str]]:
     tracked = tracked_files(Path(".")) | tracked_files(NVEL)
-    # Exclude archived notes and test clients. The historical file tally
-    # covers compilation sources and C headers, excluding include fragments.
+    # Exclude test clients. The historical file tally covers compilation sources
+    # and C headers, excluding include fragments.
     candidates = {path for path in tracked - selected
-                  if Path(path).parts[0] not in {"tests", "changeNotes"}
+                  if Path(path).parts[0] != "tests"
                   and Path(path).suffix.lower() in (FORTRAN - {".inc"}) | C_SOURCE}
     # Make and CMake compile this helper separately from the model manifest.
     auxiliary = sorted(candidates & {"bin/fvsbuild.c"})
@@ -249,10 +249,7 @@ def orphan_report(selected: set[str]) -> tuple[list[dict], list[str], dict]:
                       "aliases": []}
             copies.append((record, content))
             orphans.append(record)
-    # The historical changeNotes tally used newline counts (wc -l).
-    history = [ROOT / path for path in tracked if path.startswith("changeNotes/")]
-    return orphans, auxiliary, {"files": len(history),
-                                "lines": sum(path.read_bytes().count(b"\n") for path in history)}
+    return orphans, auxiliary
 
 
 def build_report() -> dict:
@@ -262,7 +259,7 @@ def build_report() -> dict:
     common_names, unused_common = common_report(index)
     selected = set(index["files"])
     comment_lines, comments = comment_report(selected)
-    orphans, auxiliary, history = orphan_report(selected)
+    orphans, auxiliary = orphan_report(selected)
     groups = defaultdict(lambda: {"unreached": [], "entries": [], "commented_code": [],
                                  "orphans": [], "unused_module_names": [],
                                  "unused_common_members": []})
@@ -282,7 +279,6 @@ def build_report() -> dict:
         "families": dict(sorted(groups.items())),
         "roots": roots,
         "auxiliary_sources": auxiliary,
-        "change_notes": history,
     }
 
 
@@ -291,12 +287,10 @@ def print_report(report: dict, selected_family: str | None) -> None:
     families = report["families"]
     unit_counts = report["indexed_units"]
     procedures = unit_counts.get("subroutine", 0) + unit_counts.get("function", 0)
-    history = report["change_notes"]
     print(f"Indexed {procedures:,} procedures, {unit_counts.get('program', 0)} programs, "
           f"{unit_counts.get('block data', 0)} BLOCK DATA units, {report['entry_names']:,} ENTRY names, "
           f"{report['module_names']:,} module state names, {report['common_members']} COMMON members "
           f"and {report['comment_lines']:,} comment lines.")
-    print(f"Excluded changeNotes: {history['files']:,} files / {history['lines']:,} lines.")
     print("Auxiliary build sources: " + ", ".join(report["auxiliary_sources"]))
     print("Commented-code matches require review. Orphans are tracked sources outside the FVS build selection.")
     print()

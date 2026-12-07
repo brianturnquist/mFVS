@@ -61,6 +61,21 @@ def variants_in(root: Path) -> list[str]:
     return sorted(path.parent.name[3:5] for path in (root / "tests").glob("FVS??/makefile"))
 
 
+def repair_bug_114(tree: Path) -> None:
+    """Blank ON's volume-equation text in a pinned reference, as the repair does.
+
+    The pinned sources leave its last byte unset, which spoils the INSERT for
+    ON's FVS_InvReference table (FOUND_BUGS.md, bug 114).
+    """
+    path = tree / "canada/on/sitset_on_mod.f90"
+    if not path.is_file():
+        path = tree / "canada/on/sitset.f90"
+    text, count = re.subn(rb"VOLEQ\(1:7\)( *= *'900(?:DVEE|CLKE)')", rb"VOLEQ\1", path.read_bytes())
+    if count != 4:
+        raise RuntimeError(f"Cannot identify the bug 114 assignments in {path}")
+    path.write_bytes(text)
+
+
 def snapshot(state: str, revision: str | None, target: Path) -> None:
     """Extract one version, with its own NVEL, into an empty directory."""
     if target.exists():
@@ -83,6 +98,8 @@ def snapshot(state: str, revision: str | None, target: Path) -> None:
         # SP14 is compared against an independent model with the same fix.
         patch = Path(__file__).with_name("corrected-bug73.patch")
         subprocess.run(["git", "apply", str(patch)], cwd=target, check=True)
+    if state in ("corrected", "sp14", "sp19"):
+        repair_bug_114(target)
 
 
 def use_working_decks(tree: Path, variants: list[str]) -> None:
@@ -110,6 +127,8 @@ def inventory(directory: Path) -> dict[str, str]:
 
 DEFAULT_PROGRAM = "FVS --variant={variant}"
 LEGACY_PROGRAM = "FVS{variant}"
+# Model repairs applied to the disposable copy of a pinned reference.
+REPAIRS = {"corrected": " + bug 114", "sp14": " + bug 114", "sp19": " + bugs 73 and 114"}
 REFERENCES = {"corrected": CORRECTED_REFERENCE, "original": REFERENCE,
               "sp14": SP14_REFERENCE, "sp19": SP19_REFERENCE}
 
@@ -390,7 +409,7 @@ def main() -> int:
     for state, revision in references + [("candidate", None)]:
         tree = cache / "trees" / state
         print(f"Preparing {state}" + (f" {revision[:8]}" if revision else " (working tree)")
-              + (" + bug 73" if state == "sp19" else ""), flush=True)
+              + REPAIRS.get(state, ""), flush=True)
         snapshot(state, revision, tree)
         if revision is not None and args.with_new_decks:
             use_working_decks(tree, args.variants)
@@ -451,8 +470,7 @@ def main() -> int:
         failed = []
         label = (f"original F77 {revision[:8]} with R04 squares" if state == "original"
                  else f"{state} {revision[:8]}")
-        if state == "sp19":
-            label += " + bug 73"
+        label += REPAIRS.get(state, "")
         for variant in args.variants:
             reference, candidate = stores[state, variant], stores["candidate", variant]
             differences = compare(reference, candidate, variant, original_defects=state == "original")
