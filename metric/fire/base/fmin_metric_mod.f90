@@ -951,6 +951,8 @@ contains
        else
           LOK = .false.
        end if
+    else
+       LOK = .false.
     end if
 
     !     IF THE MODEL NUMBER IS VALID, READ THE REMAINING 10 PARAMETERS

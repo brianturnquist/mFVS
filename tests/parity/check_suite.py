@@ -1,6 +1,7 @@
 """Compare the single FVS program with pinned historical builds.
 
-The corrected reference is the verified SP17 program. Use --reference sp14
+The corrected reference is the last commit of the latest finished FIX task
+(COMPLETION_PLAN.md). Use --reference sp14
 for the last per-variant builds, sp19 for the pre-module corrected reference
 with the frozen bug 73 patch, or original for F77 with the documented build
 accommodations and comparison rules. The suite compares all generated files,
@@ -30,7 +31,8 @@ sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 from compare_outputs import UUID, compare_directories
 import poison_storage
 from prepare_builds import (CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
-                            REFERENCE, REFERENCE_NVEL, ROOT, SP14_REFERENCE, SP19_REFERENCE, archive,
+                            REFERENCE, REFERENCE_NVEL, ROOT, SP14_REFERENCE, SP19_REFERENCE,
+                            SP19_REFERENCE_NVEL, archive,
                             copy_working_tree, git, reference_accommodations,
                             selected_inputs, sha256)
 from run_fvs import STATUS_PREFIX, crashed
@@ -91,7 +93,8 @@ def snapshot(state: str, revision: str | None, target: Path) -> None:
     nvel = git(ROOT, "ls-tree", revision, "volume/NVEL").split()[2]
     if state == "original" and nvel != REFERENCE_NVEL:
         raise RuntimeError("Original NVEL identity differs from the recorded reference")
-    if state in ("corrected", "sp19") and nvel != CORRECTED_REFERENCE_NVEL:
+    expected = {"corrected": CORRECTED_REFERENCE_NVEL, "sp19": SP19_REFERENCE_NVEL}
+    if nvel != expected.get(state, nvel):
         raise RuntimeError("Corrected NVEL identity differs from the recorded reference")
     archive(ROOT, revision, target, target.with_suffix(".tar"))
     archive(ROOT / "volume/NVEL", nvel, target / "volume/NVEL", target.with_suffix(".nvel.tar"))
@@ -355,7 +358,7 @@ def main() -> int:
     parser.add_argument("--cache-dir", type=Path, required=True,
                         help="Temporary directory outside the repository; reuse it between runs")
     parser.add_argument("--reference", choices=tuple(REFERENCES), default="corrected",
-                        help="Simulation reference (default corrected SP17)")
+                        help="Simulation reference (default corrected)")
     parser.add_argument("--immediate", metavar="REV",
                         help="Immediate pre-change commit for corrected comparisons (default HEAD); "
                              "this does not change the fixed corrected reference")

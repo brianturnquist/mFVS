@@ -2,26 +2,25 @@
 !   ne : cutstk   !
 !=================!
 ! NE $Id$
-! NE implementation of CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10), renamed
-! CUTSTK_NE, AUTSTK_NE, CLSSTK_NE. The NE BINDIMPL routine binds them to the
-! dispatcher in dispatch/cutstk_mod.f90 when the program is loaded; callers
-! use the dispatcher. The bodies are unchanged.
+! NE implementation of AUTSTK and CLSSTK (MOD12 + SP10), renamed AUTSTK_NE and
+! CLSSTK_NE. The variant table binds them to the dispatcher in
+! dispatch/cutstk_mod.f90; callers use the dispatcher. Bug 99 removed the
+! zero-argument CUTSTK that held both as ENTRY points.
 module CUTSTK_NE_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NE
   implicit none
   private
-  public :: CUTSTK_NE, AUTSTK_NE, CLSSTK_NE
+  public :: AUTSTK_NE, CLSSTK_NE
 
 contains
 
-  subroutine CUTSTK_NE
+  subroutine AUTSTK_NE (FSTOCK)
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
     use PLOT_MOD, only: NONSTK, OLDTPA, ORMSQD, PI
     use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
-    !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
-    !  LEVELS FOR VARIOUS THINNING OPTIONS.
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -48,7 +47,7 @@ contains
     data JJSP(1:MAXSP_TABLE)/7*6,4*7,6*6,8*7,7*2,2*4,5*3,2,8*1,5*2,1,12*3,2*5,&
          &2*3,38*8/
 
-    !  ENTRY AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
 
     !  VARIABLE DEFINITIONS:
     !  B0 --  CONSTANT TO PREDICT STOCKING PERCENT.  ONE B0 FOR EACH
@@ -62,7 +61,6 @@ contains
     !           100% STOCKING--INCLUDES ALL SEVEN STOCKING PERCENT
     !           CATEGORIES.
 
-    entry AUTSTK_NE (FSTOCK)
     do I = 1,7
        TPRED(I) = 0.0
        10 continue
@@ -179,6 +177,6 @@ contains
     end do
     return
 
-  end subroutine CUTSTK_NE
+  end subroutine AUTSTK_NE
 
 end module CUTSTK_NE_MOD

@@ -120,6 +120,8 @@ contains
     TSIZE = D
     if (IBTRAN(ISPC).gt.0) TSIZE = D2H
 
+    VT = 0.0
+
     !  BYPASS ALLEN EQUATIONS FOR METHB = 2 OR 7 (USER DEFINED).
 
     if (METHB(ISPC).eq.2.or. METHB(ISPC).eq.7) go to 15

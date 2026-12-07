@@ -1,5 +1,5 @@
 
-all : ttt01 ttt02
+all : ttt01 ttt02 TTDeadCrown
 
 ttt01 : 
 	@echo Test ttt01, basic functionality 
@@ -19,6 +19,12 @@ ttt02 :
 	-diff -w ttt01.tmp ttt01.tmp.save
 	rm ttt01.tmp ttt01.tmp.save
 	@echo Test ttt02 ended
+
+TTDeadCrown :
+	@echo "Test TTDeadCrown (FIX03: bug 104)"
+	rm -f TTDeadCrown.out TTDeadCrown.sum TTDeadCrown.trl
+	-../../bin/FVS --variant=tt --keywordfile=TTDeadCrown.key
+	@echo "Test TTDeadCrown ended"
 
 clean:
 	rm -rfv ttt.stop ttt01.out ttt01.sng ttt01.sum FVS_Data.db FVSOut.db

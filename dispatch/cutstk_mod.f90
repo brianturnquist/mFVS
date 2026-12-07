@@ -2,27 +2,23 @@
 !   dispatch : cutstk   !
 !=======================!
 ! DISPATCH $Id$
-! Per-variant dispatcher for CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10). Callers
-! import the names from this module, so the compiler checks their arguments.
-! Each call goes to the implementation that the variant table binds at selection. Implementations: CUTSTK_CR (CR); CUTSTK_CS (CS); CUTSTK_IE
-! (AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC,
-! WS); CUTSTK_LS (LS); CUTSTK_NE (NE); CUTSTK_ON (ON). No legacy external
-! symbol remains: CUTQFA's CLSSTK calls, the last external callers, were
-! corrected for bug 78.
+! Per-variant dispatcher for AUTSTK and CLSSTK (MOD12 + SP10). Callers import
+! the names from this module, so the compiler checks their arguments. Each call
+! goes to the implementation that the variant table binds at selection: _CR
+! (CR); _CS (CS); _IE (AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN,
+! SO, TT, UT, WC, WS); _LS (LS); _NE (NE); _ON (ON). No legacy external symbol
+! remains: CUTQFA's CLSSTK calls, the last external callers, were corrected for
+! bug 78. Bug 99 removed the zero-argument CUTSTK, which nothing called.
 module CUTSTK_MOD
   implicit none
   private
 
-  public :: CUTSTK, CUTSTK_BIND, AUTSTK, AUTSTK_BIND, CLSSTK, CLSSTK_BIND
+  public :: AUTSTK, AUTSTK_BIND, CLSSTK, CLSSTK_BIND
 
-  public :: CUTSTK_IFACE
   public :: AUTSTK_IFACE
   public :: CLSSTK_IFACE
 
   abstract interface
-    subroutine CUTSTK_IFACE()
-      implicit none
-    end subroutine CUTSTK_IFACE
     subroutine AUTSTK_IFACE(FSTOCK)
       implicit none
       real :: FSTOCK
@@ -40,23 +36,10 @@ module CUTSTK_MOD
     end subroutine CLSSTK_IFACE
   end interface
 
-  procedure(CUTSTK_IFACE), pointer :: CUTSTK_IMPL => null()
   procedure(AUTSTK_IFACE), pointer :: AUTSTK_IMPL => null()
   procedure(CLSSTK_IFACE), pointer :: CLSSTK_IMPL => null()
 
 contains
-
-  subroutine CUTSTK_BIND(IMPL)
-    procedure(CUTSTK_IFACE) :: IMPL
-    CUTSTK_IMPL => IMPL
-  end subroutine CUTSTK_BIND
-
-  subroutine CUTSTK()
-    use DISPATCH_MOD, only: DISPATCH_UNBOUND
-    implicit none
-    if (.not.associated(CUTSTK_IMPL)) call DISPATCH_UNBOUND('CUTSTK')
-    call CUTSTK_IMPL()
-  end subroutine CUTSTK
 
   subroutine AUTSTK_BIND(IMPL)
     procedure(AUTSTK_IFACE) :: IMPL

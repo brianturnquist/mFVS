@@ -2,26 +2,25 @@
 !   canada/on : cutstk   !
 !========================!
 ! CANADA-ON $Id$
-! ON implementation of CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10), renamed
-! CUTSTK_ON, AUTSTK_ON, CLSSTK_ON. The ON BINDIMPL routine binds them to the
-! dispatcher in dispatch/cutstk_mod.f90 when the program is loaded; callers
-! use the dispatcher. The bodies are unchanged.
+! ON implementation of AUTSTK and CLSSTK (MOD12 + SP10), renamed AUTSTK_ON and
+! CLSSTK_ON. The variant table binds them to the dispatcher in
+! dispatch/cutstk_mod.f90; callers use the dispatcher. Bug 99 removed the
+! zero-argument CUTSTK that held both as ENTRY points.
 module CUTSTK_ON_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON
   implicit none
   private
-  public :: CUTSTK_ON, AUTSTK_ON, CLSSTK_ON
+  public :: AUTSTK_ON, CLSSTK_ON
 
 contains
 
-  subroutine CUTSTK_ON
+  subroutine AUTSTK_ON (FSTOCK)
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
     use PLOT_MOD, only: NONSTK, PI, RMSQD
     use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
-    !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
-    !  LEVELS FOR VARIOUS THINNING OPTIONS.
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -50,7 +49,7 @@ contains
     data JJSP(1:MAXSP_TABLE)/2*4,3*6,6*5,1,2*6,2*1,3,12*1,7*2,3*1,4*3,5*2,20*3,&
          &4,6,2*5/
 
-    !  ENTRY AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
 
     !  VARIABLE DEFINITIONS:
     !  A1,A2,A3  COEFFICIENTS TO PREDICT TPA BY STOCKING CATEGORY
@@ -59,7 +58,6 @@ contains
     !  STTPA     NUMBER OF TREES PER ACRE PREDICTED FOR THE NEW STAND AT
     !            100% STOCKING--INCLUDES ALL SIX STOCKING CATEGORIES
 
-    entry AUTSTK_ON (FSTOCK)
     do I = 1,6
        BASP(I) = 0.0
        TPRED(I) = 0.0
@@ -150,6 +148,6 @@ contains
     end do
     return
 
-  end subroutine CUTSTK_ON
+  end subroutine AUTSTK_ON
 
 end module CUTSTK_ON_MOD

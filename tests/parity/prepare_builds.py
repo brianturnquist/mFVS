@@ -16,11 +16,13 @@ import tarfile
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "c210536536d81fd9b46dccb9a571f0de1e55e944"
 REFERENCE_NVEL = "38548071d5aa652bb90c7f111f86b427f798a1c9"
-# SP18 pins the combined SP17 build. SP19 stays available for MOD27.
 SP19_REFERENCE = "513a51c53ab74d14cbd5bd0b5aaf257c9a5687e2"
+SP19_REFERENCE_NVEL = "2503c0de71cb07b7d04c4d2edba38a3ff27237fc"
 SP14_REFERENCE = "5d5becbfee71de588709e85d9a5bc34bd5844c8c"
-CORRECTED_REFERENCE = "3ecc8af7f0b57064fff04827e108733cc443d3f1"
-CORRECTED_REFERENCE_NVEL = "2503c0de71cb07b7d04c4d2edba38a3ff27237fc"
+# The last commit of the latest finished FIX task (COMPLETION_PLAN.md). It was
+# SP17 (3ecc8af7, NVEL 2503c0de) until FIX02 changed results.
+CORRECTED_REFERENCE = "83655aa569672cbfe7faad218122abd472a28ca9"
+CORRECTED_REFERENCE_NVEL = "8b25fef00327932f86b1fd55b28b2b942c627c44"
 COMMON_SOURCE_LIST = "FVS_common_sources.txt"
 
 

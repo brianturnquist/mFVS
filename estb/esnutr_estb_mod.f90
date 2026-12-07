@@ -298,6 +298,7 @@ contains
           !           ADD THE TALLY TO THE ACTIVITY SCHEDULE.
 
           PRMS(1) = FLOAT(IDSDAT)
+          IDT = KDT
           call OPADD (KDT,IESTB(1),KDT,1,PRMS,I)
           goto 200
        end if
@@ -315,6 +316,7 @@ contains
        PRMS(2) = FLOAT(NTALLY)
        NP = 2
        KDT = IY(ICYC+1)-1
+       IDT = KDT
        call OPADD (KDT,IESTB(1),KDT,NP,PRMS,I)
        goto 200
     end if

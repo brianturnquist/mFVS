@@ -29,8 +29,8 @@ python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp
 
 The suite runs the current decks and compares exit statuses and generated
 files, including restart bytes. `--immediate REV` selects a committed
-pre-change version (default HEAD). The pinned corrected reference is SP17
-`3ecc8af7` with NVEL `2503c0de`. Include the final comparison lines in the
+pre-change version (default HEAD). The pinned corrected reference is the
+last commit of the latest finished FIX task. Include the final comparison lines in the
 commit or pull request. [Parity guidance](tests/parity/README.md)
 
 At the original-F77 milestones, add `--reference original`. The manual

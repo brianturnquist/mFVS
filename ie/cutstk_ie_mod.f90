@@ -3,25 +3,24 @@
 !=================!
 ! IE $Id$
 ! AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS
-! implementation of CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10), renamed CUTSTK_IE,
-! AUTSTK_IE, CLSSTK_IE. Each of these variants' BINDIMPL routine binds them to
-! the dispatcher in dispatch/cutstk_mod.f90 when the program is loaded;
-! callers use the dispatcher. The bodies are unchanged.
+! implementation of AUTSTK and CLSSTK (MOD12 + SP10), renamed AUTSTK_IE and
+! CLSSTK_IE. The variant table binds them to the dispatcher in
+! dispatch/cutstk_mod.f90; callers use the dispatcher. Bug 99 removed the
+! zero-argument CUTSTK that held both as ENTRY points.
 module CUTSTK_IE_MOD
   implicit none
   private
-  public :: CUTSTK_IE, AUTSTK_IE, CLSSTK_IE
+  public :: AUTSTK_IE, CLSSTK_IE
 
 contains
 
-  subroutine CUTSTK_IE
+  subroutine AUTSTK_IE (FSTOCK)
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
     use PLOT_MOD, only: NONSTK, PI, RMSQD, SDIDEF
     use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
-    !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
-    !  LEVELS FOR VARIOUS THINNING OPTIONS.
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -32,9 +31,7 @@ contains
     real    :: FSTOCK,TOTBA,TEMBA,TBA,TMPMAX,HU,HL,DU,DL,CSTOCK,H,D
     integer :: I,ISPC,JSPCUT,JTYP,IC,IGRP,IULIM,IG,JPNUM
 
-    !  ENTRY AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
-
-    entry AUTSTK_IE (FSTOCK)
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
 
     !  CALCULATE MAXIMUM SDI WEIGHTED BY BASAL AREA
     !  NOTE: 10.0 ** -1.605 = 0.02483133
@@ -113,6 +110,6 @@ contains
     end do
     return
 
-  end subroutine CUTSTK_IE
+  end subroutine AUTSTK_IE
 
 end module CUTSTK_IE_MOD

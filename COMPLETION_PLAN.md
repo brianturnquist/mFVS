@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 121 entries. The tasks below cover 75. The other 46 were
+FOUND_BUGS.md has 122 entries. The tasks below cover 76. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -140,27 +140,44 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   now zero, and older files can still be read. Infected hosts in CA, OC and WS
   grow in height again. Bug 4 gives the figures.
 
-  Found on the way: 120 (ON) and 121 (`/=`). After the commit, set
-  `CORRECTED_REFERENCE` to it.
+  Found on the way: 120 (ON) and 121 (`/=`).
 
-- [ ] **FIX03: fix the bugs that blocked merges.** Each one unlocks the merge
+- [x] **FIX03: fix the bugs that blocked merges.** Each one unlocks the merge
   in brackets.
-  - [ ] 29: report a zero mean when there are no sprouts, and pass valid
+  - [x] 29: report a zero mean when there are no sprouts, and pass valid
     elements for the total row. [MRG03p]
-  - [ ] 97 (EM): set `VT = 0.0` before board-foot methods 2 and 7. [MRG03q]
-  - [ ] 99 (CS, LS, ON): remove the zero-argument CUTSTK binding. No model
+  - [x] 97 (EM): set `VT = 0.0` before board-foot methods 2 and 7. [MRG03q]
+  - [x] 99 (CS, LS, ON): remove the zero-argument CUTSTK binding. No model
     code calls it. [MRG03r]
-  - [ ] 100: print the scheduled tally date. [MRG03s]
-  - [ ] 101 (BC, ON): initialize the FVSSTAND options as the U.S. writer does.
+  - [x] 100: print the scheduled tally date. [MRG03s]
+  - [x] 101 (BC, ON): initialize the FVSSTAND options as the U.S. writer does.
     [MRG03t]
-  - [ ] 102 (CS, SN): define the crown-fire type (D10). [MRG03u]
-  - [ ] 26 (BC, ON): test each row's own moisture override. Bug 116 hides this
+  - [x] 102 (CS, SN): define the crown-fire type (D10). [MRG03u]
+  - [x] 26 (BC, ON): test each row's own moisture override. Bug 116 hides this
     one until FIX02. [MRG03u]
-  - [ ] 103: reject DEFULMOD without a model number. [MRG03v]
-  - [ ] 104 (TT): load the point index before reading its crown competition.
+  - [x] 103: reject DEFULMOD without a model number. [MRG03v]
+  - [x] 104 (TT): load the point index before reading its crown competition.
     [MRG03w]
-  - [ ] 105: stop the SQLite text adapter reading past a full field. [MRG03x]
-  - [ ] 111 (NE): use the nonstocked fuel row for size class 5. [MRG03y]
+  - [x] 105: stop the SQLite text adapter reading past a full field. [MRG03x]
+  - [x] 111 (NE): use the nonstocked fuel row for size class 5. [MRG03y]
+
+  *Done 7 December 2026.* All 24 defaults match `83655aa5` on every existing
+  deck. Six new decks (`IEFix03`, `BCFix03`, `ONFix03`, `CSFireType`,
+  `TTDeadCrown` and `NEFixedType`) cover the fixes, and `check_bug_repairs.py`
+  covers 97 and 105. Results change only in these cases:
+  - A sprout report without sprouts no longer stops the run (29).
+  - NE stands with too little stocking and a fixed forest type start with
+    nonstocked fuels: 33.4 tons/acre becomes 6.8 for a bare maple-beech-birch
+    stand. Aspen-birch no longer stops the run (111).
+  - Dead TT trees without a crown ratio use their own point. One changes from
+    66 to 82 percent in the test stand (104).
+  - BC and ON store the requested potential-fire moistures (26).
+  - DEFULMOD without a model number is rejected (103).
+
+  99 removed the zero-argument CUTSTK from all six implementations. THINAUTO
+  results are unchanged. 102 never reached the database, because the CS and SN
+  table has no fire-type column. Found on the way: 122. `CORRECTED_REFERENCE` is
+  now FIX02's commit, `83655aa5`. After the commit, set it to FIX03's.
 
 - [ ] **FIX04: fix crashes and invalid memory access.**
   - [ ] 6 (NVEL): guard R9DIB's power as R9HT's is guarded.
@@ -177,6 +194,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   - [ ] 110 (ON): correct the crown debug format.
   - [ ] 112 (OP, OC): apply the lower limit before taking the logarithm.
   - [ ] 121: recognize `/=` in expressions.
+  - [ ] 122: stop the SQLite column-name adapter at the end of its field.
 
 - [ ] **FIX05: fix growth, mortality and fuel calculations.** These change
   results. Report the effect on a representative stand for each one.

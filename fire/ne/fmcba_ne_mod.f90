@@ -211,7 +211,7 @@ contains
        !  LOAD DEAD FUELS AS A FUNCTION OF FOREST TYPE.
 
        FTDEADFU = (IFFEFT-1)*3 + ISZCL
-       if (IFFEFT .eq.11) FTDEADFU = 31 ! for non-stocked
+       if (IFFEFT .eq.11.or. ISZCL .eq.5) FTDEADFU = 31 ! for non-stocked
        do ISZ = 1,MXFLCL
           STFUEL(ISZ,2) = FUINI(ISZ,FTDEADFU)
           STFUEL(ISZ,1) = 0

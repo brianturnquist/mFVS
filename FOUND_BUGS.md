@@ -776,8 +776,11 @@ Keep that result-changing correction separate from M10a's shared section.
 **Variants:** BC, ON.
 **Location:** `fire/vbase/fmpotcond_mod.f90`, called by the metric FMPOFL.
 **Status:** confirmed during M11 in current code and
-`c2105365:metric/fire/vbase/fmpofl.f`. Unfixed; full simulation impact has
-not been measured.
+`c2105365:metric/fire/vbase/fmpofl.f`. Repaired 7 December 2026 (FIX03): each
+row tests its own flag. With a severe-only POTFMOIS (`BCFix03`), the severe row
+of FVS_PotFire_Cond_Metric gave the default 4, 4, 5 and 10 percent for the first
+four fuel classes. It now gives the requested 3, 4, 5 and 6, as the printed
+report does. `ONFix03` covers a moderate-only override.
 
 The preceding FMOIS loop leaves IDPL equal to 2. Before M11a, the subsequent
 IDPM=1,2 database loop tested `PRESVL(IDPL,1)` but copied moisture from
@@ -890,8 +893,11 @@ zero-total guard. Since SP09 + MOD14 the three copies are ESUCKR_METRIC,
 ESUCKR_ESTB and ESUCKR_STRP in `metric/strp/esuckr_metric_mod.f90`,
 `estb/esuckr_estb_mod.f90` and `strp/esuckr_strp_mod.f90`, moved unchanged.
 **Status:** found during M14; reproduced in the report-tail statements of
-all three original/current copies. Unfixed; a valid full-engine case has
-not been run.
+all three original/current copies. Repaired 7 December 2026 (FIX03): the total
+mean is zero when there are no sprouts, and the total row passes element 1.
+`IEFix03` and `ONFix03` thin sprouting species with a SPROUT multiplier of zero.
+Both runs stopped in ESUCKR before the repair and now complete, with a total row
+of 0 trees and a mean height of 0.
 
 ESUCKR can enter with removed stump records, then generate no sprouts
 because removal density is too small or a multiplier/equation suppresses
@@ -3150,9 +3156,10 @@ METHB 2 for a 12-inch, 70-foot tree returned NaN board feet, both with
 `-finit-real=nan` and in a plain `-O0` build, where the value is
 whatever the stack holds.
 
-**Status.** Unfixed. MRG03 retains `em/bfvol_em_mod.f90` and its
-original binding under rule 4. The likely fix is the `VT = 0.0` of
-the other versions.
+**Status.** Repaired 7 December 2026 (FIX03). BFVOL_EM sets `VT = 0.0` as the
+other versions do. `check_bug_repairs.py` compiles it with unset locals made NaN.
+The old routine returns NaN for methods 2 and 7, and the new one returns the
+equation.
 
 ## 98. CR's forest-specific crown map for species 13 persists
 
@@ -3189,8 +3196,10 @@ dispatcher binds these parent routines. Thinning code calls the
 returned finite stocking for each variant. The parent call terminated
 with an invalid memory reference for all three at `-O2` and `-O0`.
 
-**Status.** Unfixed. MRG03 leaves the entry groups together. Establish
-the intended behavior of the zero-argument binding before moving it.
+**Status.** Repaired 7 December 2026 (FIX03). The zero-argument CUTSTK and its
+bindings are gone for all 24 defaults. In all six implementations AUTSTK is now
+the subroutine and CLSSTK its ENTRY point, so no parent can fall through. The
+statements that thinning runs are unchanged.
 
 ## 100. Automatic regeneration tallies print an unset activity date
 
@@ -3211,8 +3220,9 @@ Fortran probes at `-O0` and `-O2` printed IDT=11111 or IDT=22222
 according to the initialization sentinel. The scheduling arguments
 were identical. The demonstrated difference is in debug output.
 
-**Status.** Unfixed. MRG03 defers the two ESNUTR bodies. Define the
-activity date to report for an automatically scheduled tally separately.
+**Status.** Repaired 7 December 2026 (FIX03). Both automatic tallies set IDT to
+the scheduled date. In IE the debug line printed `IDT=*****`, and `IEFix03` now
+prints 1999 and 2009. `ONFix03` covers the STRP routine.
 
 ## 101. Metric FVSSTAND reads an unset diameter-growth option
 
@@ -3231,8 +3241,11 @@ and 1.90 cm with the infinity sentinel at both `-O0` and `-O2`. The
 probe used the original writer with fixtures for scheduling and clock
 services. It did not measure occurrences in production stands.
 
-**Status.** Unfixed. MRG03 defers the two FVSSTD writers until the
-choice of initial diameter growth is defined.
+**Status.** Repaired 7 December 2026 (FIX03). The metric writer zeroes TEM as
+the U.S. writer does. With the writer's locals filled with infinity, dead trees
+with 1.5 cm of measured growth (`ONFix03`) printed 1.50, and with zero they
+printed 0.00. Both now print 0.00. DGDRIV fills WORK1 for live trees only, so the
+cycle-zero records of dead trees show no growth in any variant.
 
 ## 102. CS and SN potential-fire reports pass unset crown-fire types
 
@@ -3253,9 +3266,10 @@ control ran the crown-fire fixture, passed SURFACE for both scenarios
 and assigned POTTYP to 1. The probe used the original report body and
 captured database arguments before SQL.
 
-**Status.** Unfixed. MRG03 retains the FMPOFL groups under rule 4.
-Define the report fields for variants that omit crown-fire calculation
-before moving the groups.
+**Status.** Repaired 7 December 2026 (FIX03). CS and SN set the crown-fire type
+to blank and POTTYP to 0 (D10). `CSFireType` reads POTFTYPE, which gave 0 before
+and after the repair. The type never reached the database: FVS_PotFire_East, the
+table these variants use, has no fire-type column.
 
 ## 103. DEFULMOD with a blank model number reads an unset index
 
@@ -3273,7 +3287,8 @@ reported changes to model −1 and scheduled activity 2539. The omitted
 parameters came from the undefined lookup. The probe established the
 keyword and scheduling behavior for these inputs.
 
-**Status.** Unfixed. MRG03 retains the two FMIN groups under rule 4.
+**Status.** Repaired 7 December 2026 (FIX03). Both readers reject the keyword
+with FVS04, as they do an invalid model number (`IEFix03`, `BCFix03`).
 
 ## 104. TT dead-tree crown ratios can use the wrong point
 
@@ -3291,8 +3306,10 @@ setting the index sentinel to 1 or 2 changed the first DUBSCR fixture
 call to 10 or 80. The second call always passed 10. The probe intercepted
 DUBSCR to capture the point argument.
 
-**Status.** Unfixed. MRG03 retains the TT CROWN and CRCONS entries under
-rule 4.
+**Status.** Repaired 7 December 2026 (FIX03). ITRE(I) is loaded first. In
+`TTDeadCrown`, which has a dead lodgepole pine on a sparse and on a dense point,
+the first tree's crown ratio changes from 66 to 82 percent. The second tree does
+not change.
 
 ## 105. SQLite text that fills the destination can cause an out-of-bounds read
 
@@ -3312,8 +3329,10 @@ the adapter returned the correct length. The original IE and ON
 executables completed equivalent queries on macOS arm64. The sanitizer
 finding is at the C bridge in the isolated fixture.
 
-**Status.** Unfixed. MRG03 retains the native DBSSTANDIN readers under
-rule 4.
+**Status.** Repaired 7 December 2026 (FIX03). fsql3_coltext counts at most
+`mxlen` characters. `check_bug_repairs.py` runs it under AddressSanitizer with
+text of every length in 10- and 30-character fields. It fails with the old code.
+Bug 122 is the same defect in other adapter routines.
 
 ## 106. SETPTHIN with a point group reads the wrong name length and stops BC and ON
 
@@ -3439,9 +3458,10 @@ single-program change, and 1.6 in the program before MRG02. The program at
 (maple-beech-birch) all three loaded the aspen-birch row. The original F77
 at `c2105365` has the same index.
 
-**Status.** Unfixed. MRG03h keeps NE's FMCBA and SNGCOE bindings under
-rule 4. A repair would use row 31 when ISZCL is 5. That also changes the
-fuels of the other fixed types.
+**Status.** Repaired 7 December 2026 (FIX03). Size class 5 uses row 31. In
+`NEFixedType`, bare stands with types 901 and 801 now start with the fuels of an
+ordinary nonstocked stand. The first stopped the program before. The second
+started with 33.4 tons/acre of surface fuel and now starts with 6.8.
 
 ## 112. OP stops when ORGANON predicts no diameter growth
 
@@ -3618,3 +3638,21 @@ accepts `BTPA != 5`. mFVS has the same statements.
 
 **Status.** Unfixed. Found 7 December 2026 during FIX02. Use `!=` or `NE`. A repair
 would test for `/=` before division. Assigned to FIX04.
+
+## 122. Long database column names are read past the end of their field
+
+**Variants.** All, when an input table or SQLIN query has a column name of 50 or
+more characters.
+
+**Location.** `dbsqlite/fvsqlite3.c`, fsql3_colname. strncpy adds no null byte
+when the name fills the field. The loop that converts it to upper case then
+continues into the memory that follows, and can change it. The returned length
+is also too large. fsql3_errmsg and the routine that returns query results as
+text read past a full field in the same way, but do not write there.
+
+**Confirmation.** AddressSanitizer reports the overrun in the loop for a
+20-character name in a 20-character field, and nothing for 19 characters. The
+Fortran callers pass 50. USFS `5d725206` has the same code.
+
+**Status.** Unfixed. Found 7 December 2026 during FIX03. The repair is the
+bounded count used for bug 105. Assigned to FIX04.

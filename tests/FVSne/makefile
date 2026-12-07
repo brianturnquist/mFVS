@@ -1,5 +1,5 @@
 
-all : net01 net02 NERegen
+all : net01 net02 NERegen NEFixedType
 
 net01 : 
 	@echo Test net01, basic functionality 
@@ -25,6 +25,12 @@ NERegen :
 	rm -f NERegen.out NERegen.sum
 	-../../bin/FVS --variant=ne --keywordfile=NERegen.key
 	@echo "Test NERegen ended"
+
+NEFixedType :
+	@echo "Test NEFixedType (FIX03: bug 111)"
+	rm -f NEFixedType.db NEFixedType.out NEFixedType.sum
+	-../../bin/FVS --variant=ne --keywordfile=NEFixedType.key
+	@echo "Test NEFixedType ended"
 
 clean : 
 	rm -rfv net.stop net01.out net01.sng net01.sum FVS_Data.db FVSOut.db

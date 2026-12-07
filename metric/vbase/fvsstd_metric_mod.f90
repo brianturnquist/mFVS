@@ -64,6 +64,10 @@ contains
     data IDCMP1,IDCMP2/10000000,20000000/
     data CLAB1/'TREE','CUT '/
 
+    do I = 1,6
+       TEM(I) = 0.0
+    end do
+
     !  COMPUTE CURRENT SDI FOR PRINTING
 
     TEMSDI = 0.

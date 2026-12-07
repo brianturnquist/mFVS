@@ -9,7 +9,7 @@ module FMPOTCOND_MOD
 
 contains
 
-  subroutine FMPOTCOND(IDPL)
+  subroutine FMPOTCOND
     use DBSFMPFC_MOD, only: DBSFMPFC
     use FMMOIS_MOD, only: FMMOIS
     use METRIC_MOD, only: MITOKM, FTOC1, FTOC2
@@ -21,20 +21,15 @@ contains
     include 'PRGPRM.f90'
     include 'FMPARM.f90'
 
-    integer, intent(in) :: IDPL
-    integer :: IDPM,M,IPRES
+    integer :: IDPM,M
 
-    ! FMMOIS still runs once for each scenario and leaves MOIS as before.
-    ! The metric override uses the caller's prior row index (bug 26), while
-    ! the imperial override tests the row currently being written.
+    ! Each row uses its own scenario's moisture override.
     if (ICYC.eq.1) then
        do IDPM = 1,2
           M = IDPM
           if (IDPM .eq.2) M = 3
           call FMMOIS(M, MOIS)
-          IPRES = IDPM
-          if (CFG_LMETRICVAR) IPRES = IDPL
-          if (PRESVL(IPRES,1) .eq.1) then
+          if (PRESVL(IDPM,1) .eq.1) then
              MOIS(1,1) = PRESVL(IDPM,2)
              MOIS(1,2) = PRESVL(IDPM,3)
              MOIS(1,3) = PRESVL(IDPM,4)

@@ -278,6 +278,7 @@ contains
        PRMS(2) = FLOAT(NTALLY)
        NP = 2
        KDT = IY(ICYC+1)-1
+       IDT = KDT
        call OPADD (KDT,IESTB(1),KDT,NP,PRMS,I)
        goto 200
     end if

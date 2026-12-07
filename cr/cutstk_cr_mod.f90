@@ -2,26 +2,25 @@
 !   cr : cutstk   !
 !=================!
 ! CR $Id$
-! CR implementation of CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10), renamed
-! CUTSTK_CR, AUTSTK_CR, CLSSTK_CR. The CR BINDIMPL routine binds them to the
-! dispatcher in dispatch/cutstk_mod.f90 when the program is loaded; callers
-! use the dispatcher. The bodies are unchanged.
+! CR implementation of AUTSTK and CLSSTK (MOD12 + SP10), renamed AUTSTK_CR and
+! CLSSTK_CR. The variant table binds them to the dispatcher in
+! dispatch/cutstk_mod.f90; callers use the dispatcher. Bug 99 removed the
+! zero-argument CUTSTK that held both as ENTRY points.
 module CUTSTK_CR_MOD
   implicit none
   private
-  public :: CUTSTK_CR, AUTSTK_CR, CLSSTK_CR
+  public :: AUTSTK_CR, CLSSTK_CR
 
 contains
 
-  subroutine CUTSTK_CR
+  subroutine AUTSTK_CR (FSTOCK)
     use VARCFG_MOD, only: CFG_MAXSP
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, WK4
     use PLOT_MOD, only: IMODTY, NONSTK, PI, RMSQD, SDIDEF
     use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
-    !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
-    !  LEVELS FOR VARIOUS THINNING OPTIONS.
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -31,13 +30,11 @@ contains
     real    :: FSTOCK,SLP,TMPMAX,TEMP,HU,HL,DU,DL,CSTOCK,D,H,TPA
     logical :: LINCL
 
-    !  ENTRY AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
 
     !  USES EDMINSTERS SDI MAXIMUMS. IF USER SPECIFIED MAX
     !  IS PRESENT USE IT (1ST ONE IN SDIDEF ARRAY).  LIMIT FULSTK CALC
     !  TO QMD GE 2.0 INCHES FOR REASONABLE MAXIMUMS (APPROX 6000 TPA).
-
-    entry AUTSTK_CR (FSTOCK)
 
     !  SET EXPONENT BY MODEL TYPE.
 
@@ -127,6 +124,6 @@ contains
     end do
     return
 
-  end subroutine CUTSTK_CR
+  end subroutine AUTSTK_CR
 
 end module CUTSTK_CR_MOD

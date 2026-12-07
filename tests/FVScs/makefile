@@ -1,5 +1,5 @@
 
-all : cst01 cst02 CSExtStubs CSRegen
+all : cst01 cst02 CSExtStubs CSRegen CSFireType
 
 cst01 : 
 	@echo Test cst01, basic functionality 
@@ -31,6 +31,12 @@ CSRegen :
 	rm -f CSRegen.out CSRegen.sum
 	-../../bin/FVS --variant=cs --keywordfile=CSRegen.key
 	@echo "Test CSRegen ended"
+
+CSFireType :
+	@echo "Test CSFireType (FIX03: bug 102)"
+	rm -f CSFireType.db CSFireType.out CSFireType.sum
+	-../../bin/FVS --variant=cs --keywordfile=CSFireType.key
+	@echo "Test CSFireType ended"
 
 clean : 
 	rm -rfv cst.stop cst01.out cst01.sng cst01.sum FVS_Data.db FVSOut.db

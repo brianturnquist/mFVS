@@ -211,7 +211,7 @@ python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp
 ```
 
 The parity runner uses the keyword decks under `tests/FVSxx` and compares
-outputs and exit statuses against the pinned SP17 program and the immediate
+outputs and exit statuses against the pinned corrected program and the immediate
 baseline. Use `--reference sp14` to compare the older per-variant builds.
 [Parity guidance](tests/parity/README.md)
 

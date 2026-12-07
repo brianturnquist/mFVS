@@ -698,7 +698,10 @@ int FSQL3_COLTEXT
     default:
       strncpy(txt,ifnull,*mxlen);
   }
-  return strlen(txt);
+  // strncpy adds no null when the text fills the field (bug 105)
+  int n = 0;
+  while (n < *mxlen && txt[n] != '\0') n++;
+  return n;
 }
 // is the column null
 #ifdef CMPgcc

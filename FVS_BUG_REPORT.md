@@ -268,8 +268,8 @@ reading TAB2.
 
 ### 13. Sprout report divides by zero when nothing sprouts
 
-**Variants:** AK, CI, EM, IE, KT, BC, ON. **Evidence:** Routine.
-**Fix:** Proposed. **mFVS:** 29.
+**Variants:** AK, CI, EM, IE, KT, BC, ON. **Evidence:** mFVS (IE, ON).
+**Fix:** Used in mFVS. **mFVS:** 29.
 
 `estb/esuckr.f:374`, `metric/strp/esuckr.f:361`. `WTAVEHT/TPATOT` is 0/0.
 `strp/esuckr.f:369` already has the guard. The two U.S. files also pass
@@ -280,7 +280,7 @@ values.
 
 ### 14. Database text that fills its field is read past the end
 
-**Variants:** all. **Evidence:** mFVS (AddressSanitizer). **Fix:** Proposed.
+**Variants:** all. **Evidence:** mFVS (AddressSanitizer). **Fix:** Used in mFVS.
 **mFVS:** 105.
 
 `dbsqlite/fvsqlite3.c:673-702`, `fsql3_coltext`. `strncpy` adds no null byte
@@ -294,6 +294,17 @@ when the text fills the field, so the final `strlen(txt)` reads beyond it. A
   while (n < *mxlen && txt[n] != '\0') n++;
   return n;
 ```
+
+### 108. Long database column names are read past the end
+
+**Variants:** all. **Evidence:** mFVS (AddressSanitizer). **Fix:** Proposed.
+**mFVS:** 122.
+
+`dbsqlite/fvsqlite3.c`, `fsql3_colname`. This is entry 14's problem with a worse
+effect. For a column name of 50 or more characters, the loop that converts it to
+upper case continues past the field and can change other memory.
+
+**Suggested fix:** stop the loop, and the returned length, at `*mxlen`.
 
 ### 107. The `/=` operator is not recognized
 
@@ -426,7 +437,7 @@ position four.
 
 ### 23. TT uses the wrong point for dead-tree crown ratios
 
-**Variants:** TT. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 104.
+**Variants:** TT. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 104.
 
 `tt/crown.f:405-406`. `PCCF(IITRE)` is read before `IITRE` is set for the tree.
 The first tree uses an old or unset index, and later trees can use the previous
@@ -587,7 +598,7 @@ static models, -1 is then copied back to `FMOD(1)`.
 
 ### 35. EM board-foot methods 2 and 7 use an unset volume
 
-**Variants:** EM. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 97.
+**Variants:** EM. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 97.
 
 `em/bfvol.f:133-173`. `VT` is added to the result without being set. The
 BFVOLUME keyword now replaces these methods with 6, so only the API
@@ -686,11 +697,12 @@ set only when there is fuel over 3 inches, but is always reported.
 
 ### 43. CS and SN potential-fire reports use unset fire types
 
-**Variants:** CS, SN. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 102.
+**Variants:** CS, SN. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 102.
 
 `fire/vbase/fmpofl.f:167-216, 300`. These variants skip the crown-fire
-calculation, so `CFTYPE` is never set. It is still written to the database, and
-the event monitor's fire type keeps an old value.
+calculation, so `CFTYPE` is never set. The event monitor's fire type (POTFTYPE)
+is still chosen from it. The database table for these variants has no fire-type
+column.
 
 **Suggested fix:** set `CFTYPE(FMOIS) = ' '` and the fire type to 0 in the
 CS/SN branch, or choose suitable "not modeled" values.
@@ -894,8 +906,8 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 75 | BC, ON | `metric/vbase/disply.f:543` | SUMOUT is given 20 rows for a 22-row array, so every cycle after the first is wrong. Pass 22 | Routine | Used in mFVS | 30 |
 | 76 | ON | `metric/vdbsqlite/dbssumry.f:114-120, 187` | CREATE and INSERT use different column names, so no summary rows are written. Use one set of names | Routine | Used in mFVS | 31 |
 | 77 | BC, ON | `metric/vdbsqlite/dbsstandin.f:749` | A positive basal-area factor is printed with the wrong conversion (4.5 prints as 48.4). Multiply by `FT2pACRtoM2pHA` when it is positive | Routine | Proposed | 32 |
-| 78 | BC, ON | `metric/fire/vbase/fmpofl.f:324` | Both database rows use the moderate moisture flag. Test `PRESVL(IDPM,1)` | Routine | Proposed | 26 |
-| 79 | BC, ON | `metric/vbase/fvsstd.f:391` | `TEM(6)` is tested but never set. Zero `TEM` first, as `vbase/fvsstd.f:74` does | mFVS | Proposed | 101 |
+| 78 | BC, ON | `metric/fire/vbase/fmpofl.f:324` | Both database rows use the moderate moisture flag. Test `PRESVL(IDPM,1)` | mFVS | Used in mFVS | 26 |
+| 79 | BC, ON | `metric/vbase/fvsstd.f:391` | `TEM(6)` is tested but never set. Zero `TEM` first, as `vbase/fvsstd.f:74` does | mFVS | Used in mFVS | 101 |
 | 80 | BC | `canada/bc/sitset.f:306, 311` | After an invalid VOLEQNUM, undefined characters are printed. Set `VOLEQ = '---'` before each VOLEQDEF call | mFVS | Used in mFVS | 47 |
 | 81 | ON | `canada/on/sitset.f:589-609` | The last character of `VOLEQ` is undefined, so FVS_InvReference can be empty. Blank `VOLEQ` before setting it | mFVS | Used in mFVS | 114 |
 | 82 | ON | `metric/vbase/initre.f:1543, 1615` | MCDEFECT for a species group is labeled "PULPWOOD". Use ON's "GROSS TOTAL VOLUME" wording | mFVS | Proposed | 48 |

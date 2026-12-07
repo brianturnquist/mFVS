@@ -353,7 +353,7 @@ contains
        else
           WTAVEHT = WTAVEHT/TPATOT
        end if
-       call DBSSPRT(FINAL,TPASUM(I),HTAVE(I),TPATOT,&
+       call DBSSPRT(FINAL,TPASUM(1),HTAVE(1),TPATOT,&
             &WTAVEHT,2,IYEAR)
        write(JOREGT,1300) TPATOT
        1300 format(T14,'-----',/,T13,F6.0,/,54('-') )

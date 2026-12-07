@@ -2,33 +2,31 @@
 !   cs : cutstk   !
 !=================!
 ! CS $Id$
-! CS implementation of CUTSTK, AUTSTK, CLSSTK (MOD12 + SP10), renamed
-! CUTSTK_CS, AUTSTK_CS, CLSSTK_CS. The CS BINDIMPL routine binds them to the
-! dispatcher in dispatch/cutstk_mod.f90 when the program is loaded; callers
-! use the dispatcher. The bodies are unchanged.
+! CS implementation of AUTSTK and CLSSTK (MOD12 + SP10), renamed AUTSTK_CS and
+! CLSSTK_CS. The variant table binds them to the dispatcher in
+! dispatch/cutstk_mod.f90; callers use the dispatcher. Bug 99 removed the
+! zero-argument CUTSTK that held both as ENTRY points.
 module CUTSTK_CS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CS
   implicit none
   private
-  public :: CUTSTK_CS, AUTSTK_CS, CLSSTK_CS
+  public :: AUTSTK_CS, CLSSTK_CS
 
 contains
 
-  subroutine CUTSTK_CS
-    use DBCHK_MOD, only: DBCHK
+  subroutine AUTSTK_CS (FSTOCK)
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
     use PLOT_MOD, only: NONSTK, PI, RMSQD
-    use CONTRL_MOD, only: LEAVESP, ICYC, ITRN, ISPGRP
+    use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
     implicit none
 
-    !  THIS SUBROUTINE CONTAINS ENTRY POINTS FOR CALCULATING STOCKING
-    !  LEVELS FOR VARIOUS THINNING OPTIONS.
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
 
     ! Common blocks
     include 'PRGPRM.f90'
 
     ! Variables
-    logical :: DEBUG,LINCL
+    logical :: LINCL
     real    :: BASP(5),A1(5),A2(5),A3(5),TPRED(5)
     integer :: JJSP(MAXSP)
     real    :: FSTOCK,TOTBA,STTPA,HU,HL,DU,DL,CSTOCK,D,H,TPA
@@ -47,10 +45,7 @@ contains
 
     data JJSP(1:MAXSP_TABLE)/5*1,2*2,2*3,18*4,3,3*4,3,8*4,3,5,4*4,21*3,10*4,19*3/
 
-    ! Check whether debugging is enabled
-    call DBCHK (DEBUG,'CUTSTK',6,ICYC)
-
-    !  ENTRY AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
 
     !  VARIABLE DEFINITIONS:
     !  A1,A2,A3  COEFFICIENTS TO PREDICT TPA BY STOCKING CATEGORY
@@ -59,7 +54,6 @@ contains
     !  STTPA     NUMBER OF TREES PER ACRE PREDICTED FOR THE NEW STAND AT
     !            100% STOCKING--INCLUDES ALL SIX STOCKING CATEGORIES
 
-    entry AUTSTK_CS (FSTOCK)
     do I = 1,5
        BASP(I) = 0.0
        TPRED(I) = 0.0
@@ -149,6 +143,6 @@ contains
     end do
     return
 
-  end subroutine CUTSTK_CS
+  end subroutine AUTSTK_CS
 
 end module CUTSTK_CS_MOD

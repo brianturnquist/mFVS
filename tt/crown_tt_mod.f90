@@ -405,8 +405,8 @@ contains
 
        case default
           TPCT = PCT(I)
-          TPCCF = PCCF(IITRE)
           IITRE = ITRE(I)
+          TPCCF = PCCF(IITRE)
           call DUBSCR (ISPC,D,H,CR,TPCT,TPCCF)
           ICRI = INT(CR*100.0 + 0.5)
        end select

@@ -335,7 +335,7 @@ contains
     !     DBS CALL FOR DUMPING DATA TO THE DATABASE
 
     CONV = TItoTM / ACRtoHA
-    call FMPOTCOND(IDPL)
+    call FMPOTCOND
     DBSKODE = 1
     call DBSFMPF(IYR, NPLT, PFLAM(2)*FTtoM, PFLAM(4)*FTtoM,&
          &PFLAM(1)*FTtoM, PFLAM(3)*FTtoM,&

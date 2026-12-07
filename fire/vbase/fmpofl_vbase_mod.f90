@@ -184,6 +184,7 @@ contains
 
        if ((VARACD .eq. 'SN') .or. (VARACD .eq. 'CS')) then
           CRBURN = 0
+          CFTYPE(FMOIS) = ' '
           do K = 1,3
              OINIT1(K) = -1
              OACT1(K) = -1
@@ -232,6 +233,8 @@ contains
           POTTYP(IK) = 2
        else if (CFTYPE(FMOIS).eq.'ACTIVE') then
           POTTYP(IK) = 3
+       else if (CFTYPE(FMOIS).eq.' ') then
+          POTTYP(IK) = 0 ! CS and SN do not model crown fires
        end if
        POTFSR(IK) = SFRATE(FMOIS)
        POTFSR(IK+2) = RFINAL
@@ -290,7 +293,7 @@ contains
     if (.not.LNMOUT) return
 
     !     DBS CALL FOR DUMPING DATA TO THE DATABASE
-    call FMPOTCOND(IDPL)
+    call FMPOTCOND
     DBSKODE = 1
     call DBSFMPF(IYR, NPLT, PFLAM(2), PFLAM(4), PFLAM(1), PFLAM(3),&
          &CFTYPE(1), CFTYPE(3),PTORCH(1),PTORCH(2),OINIT1(1),OACT1(1),&

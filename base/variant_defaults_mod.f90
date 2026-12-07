@@ -83,13 +83,13 @@ module VARIANT_DEFAULTS_MOD
   use CROWN_MOD, only: CRCONS_BIND, CRCONS_IFACE, CROWN_BIND, CROWN_IFACE
   use CROWN_TT_MOD, only: CRCONS_TT, CROWN_TT
   use CROWN_WS_MOD, only: CRCONS_WS, CROWN_WS
-  use CUTSTK_CR_MOD, only: AUTSTK_CR, CLSSTK_CR, CUTSTK_CR
-  use CUTSTK_CS_MOD, only: AUTSTK_CS, CLSSTK_CS, CUTSTK_CS
-  use CUTSTK_IE_MOD, only: AUTSTK_IE, CLSSTK_IE, CUTSTK_IE
-  use CUTSTK_LS_MOD, only: AUTSTK_LS, CLSSTK_LS, CUTSTK_LS
-  use CUTSTK_MOD, only: AUTSTK_BIND, AUTSTK_IFACE, CLSSTK_BIND, CLSSTK_IFACE, CUTSTK_BIND, CUTSTK_IFACE
-  use CUTSTK_NE_MOD, only: AUTSTK_NE, CLSSTK_NE, CUTSTK_NE
-  use CUTSTK_ON_MOD, only: AUTSTK_ON, CLSSTK_ON, CUTSTK_ON
+  use CUTSTK_CR_MOD, only: AUTSTK_CR, CLSSTK_CR
+  use CUTSTK_CS_MOD, only: AUTSTK_CS, CLSSTK_CS
+  use CUTSTK_IE_MOD, only: AUTSTK_IE, CLSSTK_IE
+  use CUTSTK_LS_MOD, only: AUTSTK_LS, CLSSTK_LS
+  use CUTSTK_MOD, only: AUTSTK_BIND, AUTSTK_IFACE, CLSSTK_BIND, CLSSTK_IFACE
+  use CUTSTK_NE_MOD, only: AUTSTK_NE, CLSSTK_NE
+  use CUTSTK_ON_MOD, only: AUTSTK_ON, CLSSTK_ON
   use CVBROW_VCOVR_MOD, only: CVBROW_VCOVR
   use CVCNOP_COVR_MOD, only: CVCNOP_COVR
   use CVGET_PG_MOD, only: CVGET_PG
@@ -662,7 +662,6 @@ module VARIANT_DEFAULTS_MOD
     procedure(CLSSTK_IFACE), pointer, nopass :: CLSSTK => null()
     procedure(CRCONS_IFACE), pointer, nopass :: CRCONS => null()
     procedure(CROWN_IFACE), pointer, nopass :: CROWN => null()
-    procedure(CUTSTK_IFACE), pointer, nopass :: CUTSTK => null()
     procedure(CVBROW_IFACE), pointer, nopass :: CVBROW => null()
     procedure(CVCNOP_IFACE), pointer, nopass :: CVCNOP => null()
     procedure(CVGET_IFACE), pointer, nopass :: CVGET => null()
@@ -979,7 +978,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_AK, &
            &CROWN=CROWN_AK, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1159,7 +1157,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_BC, &
            &CROWN=CROWN_BC, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -1324,7 +1321,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1498,7 +1494,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1675,7 +1670,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_CI, &
            &CROWN=CROWN_CI, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1858,7 +1852,6 @@ contains
            &CLSSTK=CLSSTK_CR, &
            &CRCONS=CRCONS_CR, &
            &CROWN=CROWN_CR, &
-           &CUTSTK=CUTSTK_CR, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2031,7 +2024,6 @@ contains
            &CLSSTK=CLSSTK_CS, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_CS, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -2202,7 +2194,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2379,7 +2370,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2562,7 +2552,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_IE, &
            &CROWN=CROWN_IE, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2744,7 +2733,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2925,7 +2913,6 @@ contains
            &CLSSTK=CLSSTK_LS, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_LS, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -3096,7 +3083,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3273,7 +3259,6 @@ contains
            &CLSSTK=CLSSTK_NE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_NE, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -3444,7 +3429,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3622,7 +3606,6 @@ contains
            &CLSSTK=CLSSTK_ON, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_ON, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -3792,7 +3775,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3968,7 +3950,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -4144,7 +4125,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -4316,7 +4296,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -4492,7 +4471,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_TT, &
            &CROWN=CROWN_TT, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -4667,7 +4645,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -4839,7 +4816,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -5015,7 +4991,6 @@ contains
            &CLSSTK=CLSSTK_IE, &
            &CRCONS=CRCONS_WS, &
            &CROWN=CROWN_WS, &
-           &CUTSTK=CUTSTK_IE, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -5195,7 +5170,6 @@ contains
     if (associated(DEFAULT%CLSSTK)) call CLSSTK_BIND(DEFAULT%CLSSTK)
     if (associated(DEFAULT%CRCONS)) call CRCONS_BIND(DEFAULT%CRCONS)
     if (associated(DEFAULT%CROWN)) call CROWN_BIND(DEFAULT%CROWN)
-    if (associated(DEFAULT%CUTSTK)) call CUTSTK_BIND(DEFAULT%CUTSTK)
     if (associated(DEFAULT%CVBROW)) call CVBROW_BIND(DEFAULT%CVBROW)
     if (associated(DEFAULT%CVCNOP)) call CVCNOP_BIND(DEFAULT%CVCNOP)
     if (associated(DEFAULT%CVGET)) call CVGET_BIND(DEFAULT%CVGET)

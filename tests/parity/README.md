@@ -29,8 +29,8 @@ which is not supported.
 
 ## Check a change with the whole regression suite
 
-Run this from the repository root to compare all 24 defaults with SP17 and
-the immediate committed baseline.
+Run this from the repository root to compare all 24 defaults with the
+corrected pin and the immediate committed baseline.
 
 ```sh
 python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
@@ -45,7 +45,7 @@ commit or pull request.
 
 | Option | Use |
 |---|---|
-| `--reference corrected` | Default. Compare against SP17 and the immediate version. |
+| `--reference corrected` | Default. Compare against the corrected pin and the immediate version. |
 | `--immediate REV` | Choose the committed pre-change version for the corrected run. Defaults to HEAD. |
 | `--reference sp14` | Use the pinned SP14 per-variant executables at `5d5becbf`. |
 | `--reference sp19` | Use corrected `513a51c5` with the frozen bug 73 source patch. |
@@ -58,11 +58,16 @@ commit or pull request.
 | `--keep-trees` | Keep snapshots under the cache's `trees` folder for further checks. Cached runs may have no binaries in the snapshot. The next invocation replaces these folders. |
 | `--poison-storage [SIZE ...]` | Poison inactive COMMON slots in one disposable FVS build. With no names, check `MAXSP`, `MAXTRE` and `MAXPLT`. |
 
-The corrected pin is main `3ecc8af7f0b57064fff04827e108733cc443d3f1`
-with NVEL `2503c0de71cb07b7d04c4d2edba38a3ff27237fc`. SP17 matched
-SP14 and the independent corrected SP19 build. The current suite uses
-exact comparison rules for all three corrected references. Their disposable
-copies include the [bug 114](../../FOUND_BUGS.md#114-on-writes-no-fvs_invreference-rows-when-it-uses-nvel-volume-equations)
+The corrected pin is `CORRECTED_REFERENCE` in `prepare_builds.py`, the last
+commit of the latest finished FIX task (COMPLETION_PLAN.md). Until FIX02
+changed results it was SP17, main `3ecc8af7` with NVEL `2503c0de`, which
+matched SP14 and the independent corrected SP19 build. The suite uses exact
+comparison rules for all three corrected references. A task's own new decks
+can crash the pin, because they reproduce bugs that it still has. In that case
+leave out `--with-new-decks`; the new outputs are then listed as present only
+in the working tree.
+
+The disposable copies of the older references include the [bug 114](../../FOUND_BUGS.md#114-on-writes-no-fvs_invreference-rows-when-it-uses-nvel-volume-equations)
 repair, so that ON's FVS_InvReference table can be compared exactly. Only
 `--reference original` permits the documented original restart exceptions.
 Original BC and ON stop during keyword input (bug 5). An original comparison
@@ -427,7 +432,7 @@ from its programs, so it also runs where programs have no `.exe` suffix.
 The runtime fixture uses the same executable at two active species counts
 and traps only when the read reaches the padded tail.
 
-To check all five storage dimensions against SP17, use:
+To check all five storage dimensions, use:
 
 ```sh
 python3 -B tests/parity/check_suite.py --with-new-decks \
@@ -464,6 +469,16 @@ behavior directly: a printable equation table with BC's `---` defaults
 (bug 47), the DMBCI species-code echo and DMBCA's application (bug 28), and
 a first-cycle CRNMULT for MH that changes MH crowns only (bug 44). On a
 pre-repair build all four deck checks fail.
+
+## Repairs that no deck can show
+
+```sh
+python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
+```
+
+These direct checks cover bugs 97 and 105, which depend on unset or
+neighbouring memory. The tree needs a finished Make build. The check uses GNU
+Fortran and AddressSanitizer (Apple's `clang` on macOS, otherwise `gcc`).
 
 ## Focused NVEL correctness repairs
 

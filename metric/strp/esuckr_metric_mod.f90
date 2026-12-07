@@ -335,7 +335,11 @@ contains
           end if
           700 continue
        end do
-       WTAVEHT = WTAVEHT/TPATOT
+       if (TPATOT .eq.0.0) then
+          WTAVEHT = 0.0
+       else
+          WTAVEHT = WTAVEHT/TPATOT
+       end if
        call DBSSPRT(FINAL,&
             &TPASUM(1) /ACRtoHA,&
             &HTAVE(1)  *FTtoM,&

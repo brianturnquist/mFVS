@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly ONGevorkiantz ONNatcrs
+all : Hardwood ONFocused ONRestart ONLimit ONCrnmult ONExtStubs ONStubOnly ONGevorkiantz ONNatcrs ONFix03
 
 Hardwood :
 	@echo "Test Hardwood (1 stands)"
@@ -104,3 +104,9 @@ ONNatcrs :
 	rm -f ONNatcrs.db ONNatcrs.out ONNatcrs.sum ONNatcrs.sng
 	-../../bin/FVS --variant=on --keywordfile=ONNatcrs.key
 	@echo "Test ONNatcrs ended"
+
+ONFix03 :
+	@echo "Test ONFix03 (FIX03: bugs 26, 29, 100 and 101)"
+	rm -f ONFix03.db ONFix03.fst ONFix03.out ONFix03.sum
+	-../../bin/FVS --variant=on --keywordfile=ONFix03.key
+	@echo "Test ONFix03 ended"
