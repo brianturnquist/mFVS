@@ -112,7 +112,7 @@ def mutate(run: Path, name: str) -> str:
         rewrite_lines(files / "iet01.out", change)
         return "iet01.out: variant title in the first header"
     if name.startswith("database_"):
-        with sqlite3.connect(files / "iet01_Out.db") as connection:
+        with sqlite3.connect(files / "iet01_out.db") as connection:
             if name == "database_value_one_ulp":
                 rowid, old = connection.execute(
                     "SELECT rowid,QMD FROM FVS_Summary WHERE typeof(QMD)='real' ORDER BY rowid LIMIT 1"
@@ -194,7 +194,7 @@ def main() -> int:
     args = parser.parse_args()
     ie, on = args.ie_run, args.on_run
     if args.cache_dir:
-        ie = ie or next(iter(stored_runs(args.cache_dir, "iet01_Out.db")), None)
+        ie = ie or next(iter(stored_runs(args.cache_dir, "iet01_out.db")), None)
         on = on or next(iter(stored_runs(args.cache_dir, "ONFocused.out")), None)
     if ie is None:
         parser.error("give --cache-dir with a stored IE run, or --ie-run")

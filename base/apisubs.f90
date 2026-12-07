@@ -621,6 +621,7 @@ end subroutine fvsCloseFile
 subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
   use VARCFG_MOD, only: VARIANT_SELECTED, FVS_NO_VARIANT
   use OPADD_MOD, only: OPADD, OPINCR
+  use OPKEY_MOD, only: OPKEY
   use CONTRL_MOD, only: ICYC, NCYC, IY
   implicit none
 
@@ -633,6 +634,8 @@ subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
   !                  of the projection
   !             = 3: not added; no stand in progress (add at stop point 7
   !                  or later)
+  !             = 4: not added; iactk is not a recognized activity code
+  !                  that can be scheduled through the API
 
   !     an activity dated in the current cycle runs only if its step has
   !     not already run in this cycle. cutting activities (THIN* and the
@@ -647,7 +650,7 @@ subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
 !DEC$ ATTRIBUTES REFERENCE :: IDT, IACTK, INPRMS, NPRMS, RTNCODE
 
   ! Variables
-  integer :: i,idt,iactk,nprms,rtnCode,kode
+  integer :: i,idt,iactk,nprms,rtnCode,kode,key
   integer,parameter :: mxtopass = 20
   real(kind = 8) :: inprms(nprms)
   real(kind = 4) :: prms(mxtopass)
@@ -663,6 +666,16 @@ subroutine fvsAddActivity(idt,iactk,inprms,nprms,rtnCode)
   end if
   if (idt < IY(ICYC) .or. idt >= IY(NCYC+1)) then
      rtnCode = 2
+     return
+  end if
+
+  !     33 (COMPUTE) is in the table, but its parameters index the event
+  !     monitor's parsed expressions, so it can't come from the API.
+
+  key = iactk
+  call OPKEY(key)
+  if (key == 0 .or. iactk == 33) then
+     rtnCode = 4
      return
   end if
   if (nprms > 0) then

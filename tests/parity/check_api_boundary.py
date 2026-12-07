@@ -21,9 +21,10 @@ REF = C.byref
 
 
 # GNU ABI names from the SP17 library. Exercise signatures below, and keep
-# the remaining entry points resolvable for existing callers.
+# the remaining entry points resolvable for existing callers. FIX02 gave the
+# two version routines their upstream C names.
 API_SYMBOLS = """
-__fvsversion_MOD_fvsgetbuildinfo __fvsversion_MOD_fvsgetversion
+fvsgetbuildinfo_ fvsgetversion_
 CfvsCloseFile CfvsEvmonAttr CfvsFFEAttrs CfvsSVSObjData
 CfvsSelectVariant CfvsSetCmdLine CfvsSpeciesAttr CfvsSpeciesCode
 CfvsStandID CfvsTreeAttr CfvsUnitConversion clearrestartcode_
@@ -95,7 +96,27 @@ def check_library(path: Path, variant: str, species_only: bool) -> None:
     species_attr(name, REF(length), b"get", attr, REF(rc))
     assert rc.value == 0 and tuple(buffer[1:-1]) == values
     assert buffer[0] == buffer[-1] == guard
-    print(f"PASS {variant}: first-call dimensions {limits}, species codes and guarded species get/set")
+    # FIX02: sawlog specs, and the settings that the API refuses. Method 10 can
+    # only come from a keyword, and FIAVBC locks the cubic specs.
+    def specs(name: bytes, action: bytes, value: float) -> tuple[int, float]:
+        data = (C.c_double * maxspecies)(*([value] * maxspecies))
+        species_attr(name, REF(C.c_int(len(name))), action, data, REF(rc))
+        return rc.value, data[maxspecies - 1]
+
+    for spec in (b"scfmind", b"scftopd", b"scfstmp", b"mcmeth", b"bfmeth"):
+        assert specs(spec, b"set", 6.0) == (0, 6.0) and specs(spec, b"get", 0.0) == (0, 6.0), spec
+    for spec in (b"mcmeth", b"bfmeth"):
+        assert specs(spec, b"set", 10.0)[0] == 3 and specs(spec, b"get", 0.0) == (0, 6.0), spec
+    fiavbc = C.c_int.in_dll(library, "__contrl_mod_MOD_lfianvb")
+    before, fiavbc.value = fiavbc.value, 1
+    for spec in (b"mcmind", b"mctopd", b"mcstmp", b"mcmeth", b"scfmind", b"scftopd", b"scfstmp"):
+        assert specs(spec, b"set", 7.0)[0] == 2, spec
+    assert specs(b"bfmind", b"set", 7.0)[0] == 0 and specs(b"scfmind", b"get", 0.0) == (0, 6.0)
+    fiavbc.value = before
+    text, used = C.create_string_buffer(256), C.c_int()
+    bind(library, "fvsgetversion_", C.c_char_p, INT, INT)(text, REF(C.c_int(256)), REF(used))
+    assert 0 < used.value <= 256
+    print(f"PASS {variant}: first-call dimensions {limits}, species codes, guarded species get/set and volume specs")
     if species_only:
         return
 
@@ -126,6 +147,13 @@ def check_library(path: Path, variant: str, species_only: bool) -> None:
     assert code.value == 6, code.value
     count = dimensions()[0]
     assert 0 < count < maxtrees, count
+
+    # FIX02: the API schedules only known activities. 33 is COMPUTE, 217 the
+    # former VOLUME, 490 a metric activity, 1 and 99999 no activity at all.
+    add_activity = bind(library, "fvsaddactivity_", INT, INT, DOUBLE, INT, INT)
+    for activity, expected in ((1, 4), (33, 4), (217, 4), (490, 4), (99999, 4), (80, 0)):
+        add_activity(REF(C.c_int(2010)), REF(C.c_int(activity)), (C.c_double * 1)(0.0), REF(C.c_int(1)), REF(rc))
+        assert rc.value == expected, (activity, rc.value)
 
     def get_tree_attr(name: bytes, ntrees: int, expected_rc: int = 0):
         buffer = (C.c_double * ntrees)(*([guard] * ntrees))

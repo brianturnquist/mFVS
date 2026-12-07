@@ -19,7 +19,7 @@ contains
     use GENRPT_MOD, only: GETID, GETLUN
     use RCDSET_MOD, only: RCDSET
     use FMCOM_MOD, only: CRBURN, CWD, FLIVE
-    use FMFCOM_MOD, only: BURNSEAS, IDSHEAT, ISHEATB, ISHEATE, MOIS, SOILTP, TCLOAD
+    use FMFCOM_MOD, only: BURNSEAS, IDSHEAT, MOIS, SOILTP, TCLOAD
     use PLOT_MOD, only: MGMID, NPLT
     use CONTRL_MOD, only: VARACD, ICYC, JOSTND
     implicit none
@@ -69,16 +69,13 @@ contains
     !     CHECK FOR DEBUG
 
     call DBCHK (DEBUG,'FMSOILHEAT',10,ICYC)
-    if (DEBUG) write(JOSTND,7) ICYC, IYR, ISHEATB, ISHEATE, IDSHEAT
-    7 format(' FMSOILHEAT CYCLE=',I2,' IYR=',I5,' ISHEATB,ISHEATE=',&
-         &2I5,' IDSHEAT=',I5)
+    if (DEBUG) write(JOSTND,7) ICYC, IYR, IDSHEAT
+    7 format(' FMSOILHEAT CYCLE=',I2,' IYR=',I5,' IDSHEAT=',I5)
 
-    !     RETURN IF REPORT IS NOT REQUESTED BY KEYWORD (BEGIN YEAR REMAINS 9999)
-    !     THIS USED TO BE BASED ON A REPORTING PERIOD, BEGIN AND END YEAR.
+    !     RETURN IF THE REPORT IS NOT REQUESTED. THE SOILHEAT KEYWORD SETS ITS
+    !     ID. USFS 5d725206 HAS NO SUCH TEST AND REPORTS EVERY FIRE (BUG 119).
 
-    if (ISHEATB .eq.9999) return
-
-    if (idsheat.eq.0) call getid(idsheat)
+    if (IDSHEAT .eq.0) return
 
     ! C subscript +1 = Fortran subscript
     fofem_input (  0 +1) = 100 ! maximum length of msg string
@@ -246,17 +243,15 @@ contains
 
     call getlun (jrout)
 
-    if (isheatb.lt.0) then
-       write (jrout,30) idsheat,idsheat,idsheat,idsheat,nplt,&
-            &mgmid,idsheat,idsheat,(i,i = 0,13),idsheat
-       30 format (1x,i5/1x,i5,1x, 75('-')/1x,i5,t21,&
-            &'FOFEM SOIL HEATING ESTIMATES FOR SIMULATED FIRES'/&
-            &1x,i5,' STAND ID: ',A,' MGMT ID: ',A,T71,'DEPTH WHERE'/&
-            &1x,i5,'       --TEMP IN CELCIUS AT THESE DEPTHS ',&
-            &'BELOW SURFACE (CM)---  TEMP EXCEEDS'/&
-            &1x,i5,' YEAR ',14i4,'   60  275 C'/&
-            &1x,i5,1x, 75('-'))
-    end if
+    write (jrout,30) idsheat,idsheat,idsheat,idsheat,nplt,&
+         &mgmid,idsheat,idsheat,(i,i = 0,13),idsheat
+    30 format (1x,i5/1x,i5,1x, 75('-')/1x,i5,t21,&
+         &'FOFEM SOIL HEATING ESTIMATES FOR SIMULATED FIRES'/&
+         &1x,i5,' STAND ID: ',A,' MGMT ID: ',A,T71,'DEPTH WHERE'/&
+         &1x,i5,'       --TEMP IN CELCIUS AT THESE DEPTHS ',&
+         &'BELOW SURFACE (CM)---  TEMP EXCEEDS'/&
+         &1x,i5,' YEAR ',14i4,'   60  275 C'/&
+         &1x,i5,1x, 75('-'))
 
     write (jrout,40) idsheat,iyr,&
          &(int(fofem_output(i)),i = 1,16)

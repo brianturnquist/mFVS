@@ -121,8 +121,63 @@ FLAGS = {
 }
 
 
+def replace_once(text: str, old: str, new: str) -> str:
+    assert text.count(old) == 1, (text.count(old), old)
+    return text.replace(old, new)
+
+
+def repair_misint(text: str) -> str:
+    """Bug 4: name AHGP in the four height-growth blocks labelled ADGP."""
+    head, mark, tail = text.partition("data ((AHGP(I,J),J = 1,7),I = 1,10)")
+    assert mark and tail.count("data ((ADGP(") == 4
+    return head + mark + tail.replace("data ((ADGP(", "data ((AHGP(")
+
+
+def repair_fmfout(text: str) -> str:
+    """Bugs 24 and 25: no report years; a printed report needs an ID."""
+    text = replace_once(text, "IFMFLE, IFMMRB, IFMMRE, IDBRN", "IDBRN")
+    text = replace_once(text, "IFMBRB, IFMBRE, IFMFLB, LOWDBH", "LOWDBH")
+    for years, name, label in (("IFMBRB,IFMBRE", "IDBRN", "IN FMFOUT, "), ("IFMFLB,IFMFLE", "IDFUL", ""),
+                               ("IFMMRB,IFMMRE", "IDMRT", "")):
+        text = replace_once(text, f"{years},{name},JROUT", f"{name},JROUT")
+        text = replace_once(text, f"' {label}{years.replace(',', ' ')} {name} JROUT: ',4I5", f"' {label}{name} JROUT: ',2I5")
+    tests = (("if (IFMFLB .lt.0.and. IFIRE .ge.0) then", "if (IFMMRB .lt.0.and. IFIRE .ge.0) then") if "(IFMFLB .lt." in text else
+             ("if (IYR.ge.IFMFLB.and.IYR.le.IFMFLE.and.IFIRE.ge.0) then",
+              "if (IYR .ge. IFMMRB .and. IYR .le. IFMMRE .and.&\n         &IFIRE .ge.0) then"))
+    for old, new in zip(tests, ("if (IFIRE.ge.0) then", "if (IFIRE .ge.0) then")):
+        text = replace_once(text, old, new)
+    text = replace_once(text, "if (DBSKODEF.eq.0) goto 252", "if (DBSKODEF.eq.0 .or. IDFUL.eq.0) goto 252")
+    return replace_once(text, "if (DBSKODEM.eq.0) return", "if (DBSKODEM.eq.0 .or. IDMRT.eq.0) return")
+
+
+def repair_initre(text: str) -> str:
+    """Bug 107: VOLUME and BFVOLUME apply at once and are never scheduled."""
+    text = replace_once(text, "use OPNEW_MOD, only: OPNEW\n", "use OPNEW_MOD, only: OPNEW, OPMODE\n")
+    text = replace_once(text, "    logical :: RRGO,RRT\n", "    logical :: RRGO,RRT,LMODE\n")
+    for label, option in (("4540", "44: BFVOLUME"), ("4640", "45: REGDMULT")):
+        text = replace_once(text, f"if (LNOTBK(1) .and. ARRAY(1).gt.0.) goto {label}\n", "call OPMODE (LMODE)\n"
+                            "    if ((LNOTBK(1) .and. ARRAY(1).ne.0.) .or. LMODE) call ERRGRO (.true.,55)\n")
+        start, end = text.index(f"    {label} continue\n"), text.index(f"    !  ==========  OPTION NUMBER {option}")
+        text = f"{text[:start]}    goto 10\n\n{text[end:]}"
+    return text
+
+
+# Model fixes made after the merges (FIX02 onward). The frozen originals get
+# the same fix, so that the checks still compare everything else.
+REPAIRS = {
+    "mistoe/misint_ca_mod.f90": repair_misint,
+    "mistoe/misint_ws_mod.f90": repair_misint,
+    "fire/vbase/fmfout_vbase_mod.f90": repair_fmfout,
+    "metric/fire/vbase/fmfout_metric_mod.f90": repair_fmfout,
+    "vbase/initre_vbase_mod.f90": repair_initre,
+    "canada/bc/initre_bc_mod.f90": repair_initre,
+    "metric/vbase/initre_on_mod.f90": repair_initre,
+}
+
+
 def git_show(revision: str, path: str) -> str:
-    return subprocess.check_output(["git", "-C", str(ROOT), "show", f"{revision}:{path}"], text=True)
+    text = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{revision}:{path}"], text=True)
+    return REPAIRS[path](text) if path in REPAIRS else text
 
 
 def squeeze(text: str) -> str:
@@ -1643,10 +1698,9 @@ MISINT_ARRAYS = {"ACSP": ("character(len=2)", 1), "AFIT": ("integer", 1),
                  "ADGP": ("real", 7), "AHGP": ("real", 7), "APMC": ("real", 3)}
 
 
-def misint_data(source: list[str], extent: int, table: str) -> tuple[dict[str, list[str]], list[str]]:
-    """Read the native DATA rows, preserving the existing bug 4 initialization."""
+def misint_data(source: list[str], extent: int, table: str) -> dict[str, list[str]]:
+    """Read the native DATA rows."""
     rows: dict[str, list[str | None]] = {}
-    ignored = []
     for statement in source:
         if not statement.startswith("data "):
             continue
@@ -1667,23 +1721,11 @@ def misint_data(source: list[str], extent: int, table: str) -> tuple[dict[str, l
         cells = split_fields(values)
         values_for_array = rows.setdefault(array, [None] * (extent * width))
         assert first >= 0 and last <= len(values_for_array) and len(cells) == last - first, (table, target)
-        if any(value is not None for value in values_for_array[first:last]):
-            # Gfortran keeps the first ADGP initialization. All four
-            # subsequent blocks are the mislabelled AHGP data in bug 4.
-            assert table in ("CA", "WS") and array == "ADGP" and first >= 70, (table, target)
-            assert None not in values_for_array[first:last], (table, target)
-            ignored.append(target)
-        else:
-            values_for_array[first:last] = cells
-    expected = set(MISINT_ARRAYS) - ({"AHGP"} if table == "BC" else set())
-    assert rows.keys() == expected
-    if table in ("CA", "WS"):
-        assert len(ignored) == 4 and rows["AHGP"][70:] == [None] * (7 * (extent - 10))
-        rows["AHGP"][70:] = ["0.0"] * (7 * (extent - 10))
-    else:
-        assert not ignored
+        assert all(value is None for value in values_for_array[first:last]), (table, target)
+        values_for_array[first:last] = cells
+    assert rows.keys() == set(MISINT_ARRAYS) - ({"AHGP"} if table == "BC" else set())
     assert all(None not in row for row in rows.values()), (table, "missing DATA cells")
-    return rows, ignored
+    return rows
 
 
 def misint_static(tables, revision: str, work: Path) -> list[str]:
@@ -1698,7 +1740,7 @@ def misint_static(tables, revision: str, work: Path) -> list[str]:
         source = file_statements(work, f"old/{original}", git_show(revision, original))
         size = f"MAXSP_{table}"
         extent = int(re.search(rf"\b{size} = (\d+)", native_extents)[1])
-        arrays, _ = misint_data(source, extent, table)
+        arrays = misint_data(source, extent, table)
         for array, values in arrays.items():
             kind, width = MISINT_ARRAYS[array]
             declaration = f"{kind},parameter::MISINT_{array}_{table}"
@@ -4010,14 +4052,7 @@ def fmfout_static(tables, revision: str, work: Path) -> list[str]:
         metric = table == "METRIC"
         flags = resolve_flags(body, {"METRIC_UNITS": metric})
         projected = []
-        conditions = {}
         for stmt in flags:
-            if stmt.startswith(("REPORT_FUEL=", "REPORT_MORTALITY=")):
-                name, _, expr = stmt.partition("=")
-                conditions[name] = expr
-                continue
-            if match := re.fullmatch(r"if\((REPORT_FUEL|REPORT_MORTALITY)\)then", stmt):
-                stmt = f"if({conditions[match[1]]})then"
             if re.match(r"\d+ format", stmt):
                 label, _, fmt = stmt.partition(" ")
                 if int(label) in metric_labels and metric:
@@ -4120,8 +4155,7 @@ program CHECK_FMFOUT
   use NATIVE_EXTENTS_MOD
   use FMFOUT_FIXTURE_MOD
   use FMCOM_MOD, only: CRBURN, CURKIL, CWD, FMPROB
-  use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, IFMFLE, IFMMRB, IFMMRE, IDBRN, IDFUL, &
-       &IDMRT, IFLPAS, IMRPAS, IFMBRB, IFMBRE, IFMFLB, LOWDBH, SMOKE
+  use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, IDBRN, IDFUL, IDMRT, IFLPAS, IMRPAS, LOWDBH, SMOKE
   use ARRAYS_MOD, only: CFV, DBH, ISP, MCFV
   use PLOT_MOD, only: MGMID, NPLT, JSP
   use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
@@ -4184,22 +4218,12 @@ contains
        CWD = 0.0
        CRBURN = -0.75
     end if
-    IFMBRB = 2015
-    IFMBRE = 2030
     IDBRN = 43
     IDFUL = 44
     IDMRT = 45
-    IFMFLB = 2015
-    IFMFLE = 2030
-    IFMMRB = 2015
-    IFMMRE = 2030
-    if (CFG_VARIANTCD == 'BC' .or. CFG_VARIANTCD == 'ON') then
-       IFMFLB = -1
-       IFMMRB = -1
-    end if
     if (REPORT_CASE == 4) then
-       IFMFLB = 2022
-       IFMMRB = 2022
+       IDFUL = 0
+       IDMRT = 0
     end if
     IFLPAS = 0
     IMRPAS = 0

@@ -98,7 +98,7 @@ contains
     character(len=1) :: CDIV
     character(len=1) :: CCHAR
     character(len=11) :: CNUMBS
-    character(len=8) :: COPS
+    character(len=14) :: COPS
     equivalence (CTOK,CTOKEN)
     integer :: ITMP(MXTMP),ISTACK(MXSTCK),IOPCOD(MXOPS)
     real    :: CONSTS(MXCONS)
@@ -113,7 +113,7 @@ contains
     data IPRMAP /3,2,1,4,4,4,4,4,4,0,5,5,6,6,8,7/
     data CLPAR/'('/,CRPAR/')'/,CBLNK/' '/,CNUMBS/'0123456789.'/, &
          & CPLUS/'+'/,CMINUS/'-'/,CTIMES/'*'/,CDIV/'/'/, &
-         & COPS/'()+-*/, '/,COMMA/','/
+         & COPS/'()+-*/, <>=!&|'/,COMMA/','/
     data ILPAR/-10001/,IRPAR/-10002/,MXTOK/20/,ICOMMA/-10003/
 
     !     SYMBOL        PRECEDENCE RANKING      OP CODE
@@ -131,12 +131,12 @@ contains
     !     - (UNARY MINUS)       7               16
     !     *,/                   6               13,14
     !     +,-                   5               11,12
-    !     EQ,NE                 4               4,5
-    !     LT,LE                 4               8,9
-    !     GT,GE                 4               6,7
-    !     NOT                   3               1
-    !     AND                   2               2
-    !     OR                    1               3
+    !     EQ,NE  (==,!=)        4               4,5
+    !     LT,LE  (<,<=)         4               8,9
+    !     GT,GE  (>,>=)         4               6,7
+    !     NOT    (!)            3               1
+    !     AND    (&&)           2               2
+    !     OR     (||)           1               3
 
     !     THE FOLLOWING ARE CLASSES OF OPERATOR CODES THAT RESULT IN
     !     LOADING OPERANDS.
@@ -279,6 +279,31 @@ contains
     !     CHECK FOR THE BLANK CHARACTER, IF BLANK, SKIP TO THE NEXT CHAR.
 
     if (CCHAR.eq.CBLNK) goto 50
+
+    !     CHECK FOR SYMBOLIC RELATIONAL AND LOGICAL OPERATORS
+    !     (<, <=, >, >=, ==, !=, !, &&, ||).
+
+    if (INDEX('<>=!&|',CCHAR).gt.0) then
+       CTOK = ' '
+       CTOKEN(1) = CCHAR
+       ITOKEN = 2
+       ICEXP = ICEXP+1
+       if (ICEXP.le.LENEX) then
+          CCHAR = CEXPRS(ICEXP)
+          if (INDEX('=&|',CCHAR).gt.0) then
+             CTOKEN(2) = CCHAR
+             ITOKEN = 3
+             ICEXP = ICEXP+1
+             if (ICEXP.le.LENEX) then
+                if (INDEX('<>=&|',CEXPRS(ICEXP)).gt.0) goto 460
+             end if
+          else if (CTOKEN(1).eq.'!' .and. INDEX('<>',CCHAR).gt.0) then
+             goto 460
+          end if
+       end if
+       LNUMB = .false.
+       goto 100
+    end if
 
     !     THIS PORTION OF THE EXPRESSION DOES NOT CONTAIN AN OPERATOR
     !     AS SUCH.  THEREFORE, IT MUST CONTAIN A NUMBER OR A KEYWORD.

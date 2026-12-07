@@ -177,7 +177,8 @@ contains
     use MULTCM_MOD, only: XDMULT, XHMULT, XMDIA1, XMDIA2, XMMULT, XRDMLT, XRHMLT
     use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
     use PLOT_MOD, only: RELDSP, SDIDEF, SITEAR
-    use CONTRL_MOD, only: METHB, METHC, DBHMIN, FRMCLS, SIZCAP, STMP, TOPD
+    use CONTRL_MOD, only: LFIANVB, METHB, METHC, DBHMIN, FRMCLS, SIZCAP, STMP, TOPD, &
+         &SCFMIND, SCFTOPD, SCFSTMP
     implicit none
 
     !     set and/or gets the named species attributes
@@ -186,7 +187,17 @@ contains
     !     action  = char string that is one of "set" or "get" (case sensitive)
     !     attr    = a vector of length data, always "double"
     !     rtnCode = 0 is OK, 1= "name" not found,
+    !               2= not set; the cubic specs (mc*, scf*) are locked by
+    !                  FIAVBC
+    !               3= not set; method 10 (NSVB) can only be chosen with
+    !                  the VOLUME/BFVOLUME keywords
     !               4= the length of the "name" string was too big or small
+
+    !     the volume specs (bf*, mc*, scf*, frmcls) set here apply from the
+    !     next volume calculation, so set them at a stop point before that
+    !     cycle's volumes are computed. at stop point 7 they apply from the
+    !     start of the run, like the VOLUME/BFVOLUME keywords, but they
+    !     can't change which volume equation a species uses.
 
     ! Common blocks
     include "PRGPRM.f90"
@@ -194,6 +205,7 @@ contains
 
     ! Variables
     integer :: nch,rtnCode
+    integer :: iold(CFG_MAXSP),inew(CFG_MAXSP)
     real(kind = 8)      :: attr(CFG_MAXSP)
     character(len=10) :: name
     character(len=4)  :: action
@@ -212,6 +224,38 @@ contains
     action = action(1:3)
 
     rtnCode = 0
+    if (action=="set") then
+
+       !       FIAVBC sets the cubic specs and blocks the VOLUME keyword, so
+       !       the API can't change them either.
+
+       select case(name)
+       case ("mcmind","mctopd","mcstmp","mcmeth","scfmind","scftopd","scfstmp")
+          if (LFIANVB) then
+             rtnCode = 2
+             return
+          end if
+       end select
+
+       !       each species' volume equation is chosen from its method when
+       !       the keywords are read (sitset), before any stop point. a switch
+       !       to or from method 10 (NSVB) here would leave the old equation in
+       !       place, so refuse it. other method changes, and setting 10 to 10,
+       !       are allowed.
+
+       if (name=="mcmeth" .or. name=="bfmeth") then
+          if (name=="mcmeth") then
+             iold = methc(1:CFG_MAXSP)
+          else
+             iold = methb(1:CFG_MAXSP)
+          end if
+          inew = int(attr,4)
+          if (any(inew /= iold .and. (inew == 10 .or. iold == 10))) then
+             rtnCode = 3
+             return
+          end if
+       end if
+    end if
     select case(name)
     case ("spccf")
        if (action=="get") attr = reldsp(1:CFG_MAXSP)
@@ -252,6 +296,15 @@ contains
     case ("mcmeth")
        if (action=="get") attr = methc(1:CFG_MAXSP)
        if (action=="set") methc(1:CFG_MAXSP) = int(attr,4)
+    case ("scfmind")
+       if (action=="get") attr = scfmind(1:CFG_MAXSP)
+       if (action=="set") scfmind(1:CFG_MAXSP) = real(attr,4)
+    case ("scftopd")
+       if (action=="get") attr = scftopd(1:CFG_MAXSP)
+       if (action=="set") scftopd(1:CFG_MAXSP) = real(attr,4)
+    case ("scfstmp")
+       if (action=="get") attr = scfstmp(1:CFG_MAXSP)
+       if (action=="set") scfstmp(1:CFG_MAXSP) = real(attr,4)
     case ("baimult")
        if (action=="get") attr = xdmult(1:CFG_MAXSP)
        if (action=="set") xdmult(1:CFG_MAXSP) = real(attr,4)

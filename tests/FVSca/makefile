@@ -1,5 +1,5 @@
 
-all : cat01 cat02 CAExtStubs CARegen
+all : cat01 cat02 CAExtStubs CARegen CAMistletoe
 
 cat01 : 
 	@echo Test cat01, basic functionality 
@@ -31,6 +31,12 @@ CARegen :
 	rm -f CARegen.out CARegen.sum
 	-../../bin/FVS --variant=ca --keywordfile=CARegen.key
 	@echo "Test CARegen ended"
+
+CAMistletoe :
+	@echo "Test CAMistletoe (FIX02: bug 4)"
+	rm -f CAMistletoe.db CAMistletoe.out CAMistletoe.sum
+	-../../bin/FVS --variant=ca --keywordfile=CAMistletoe.key
+	@echo "Test CAMistletoe ended"
 
 clean : 
 	rm -rfv cat.stop cat01.out cat01.sng cat01.sum FVS_Data.db FVSOut.db

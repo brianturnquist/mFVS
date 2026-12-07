@@ -1,7 +1,7 @@
 !====================================!
 !   Keyword and stand initialization   !
 !====================================!
-! MRG03 provenance, last reconciled upstream c2105365.
+! MRG03 provenance, last reconciled upstream 5d725206.
 ! INITRE_VBASE vbase/initre.f AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 ! INITRE_BC canada/bc/initre.f BC
 ! INITRE_ON metric/vbase/initre.f ON | metric/vbase/initre_on_mod.f90
@@ -79,7 +79,7 @@ contains
     use OPINIT_MOD, only: OPINIT
     use LBDSET_MOD, only: LBDSET
     use OPNEWC_MOD, only: OPNEWC
-    use OPNEW_MOD, only: OPNEW
+    use OPNEW_MOD, only: OPNEW, OPMODE
     use LBSPLR_MOD, only: LBSPLR
     use LBAGLR_MOD, only: LBAGLR
     use DAMPRO_MOD, only: DAMPRO
@@ -133,7 +133,7 @@ contains
 
     integer, intent(in) :: SCHEMA
     integer :: IKEXIT, IDUM1, IDUM2, IDUM3, IHAB, NEWYR, ISPEC, IFOREST
-    integer :: INTDIST, IFORST, IFSP, IREGN, IRDUM, INUM, IDFLG, IDTYPE
+    integer :: INTDIST, IFORST, IREGN, IRDUM, INUM, IDFLG, IDTYPE
     integer :: IXF, IXTMP, JJTAB, IACT, IRC, IDBCYC, NP, K
     integer :: I1, IGSP, IG, IULIM, IGRP, ISETQFA, ISPC, ILEN
     integer :: IS, IDT, JRECNT, ISDSP, IGNDEF, IPSI, KODE, IPRMPT
@@ -142,7 +142,7 @@ contains
     real :: CAPHT, CAPFLG, CAPPRP, CAPDBH, DUM1, XTMP, X, XXG
     real :: TC, SDHI, SDLO, ARRAY(12), PRMS(10), TB, XBAF
     logical :: LTRERD, LFIRST, LNOTBK(12), LNOTRE, DEBUG, LOPEVN, LKECHO, RRGO
-    logical :: RRT
+    logical :: RRT, LMODE
     character(len=250) :: RECORD
     character(len=10) :: KARD(12), PVRDUM
     character(len=2) :: FORST, FORDUM, DIST, PROD
@@ -1764,11 +1764,12 @@ contains
          &ARRAY,KARD)
     if (IS.eq.-999) goto 10
 
-    !     IF THE DATE WAS NOT SPECIFIED (LNOTBK(1)=F), OR = 0;
-    !     THEN: CHANGE THE DEFAULT STANDARDS (DO NOT 'SCHEDULE' THE
-    !     REQUEST TO CHANGE THE STANDARDS).
+    !     VOLUME SPECS APPLY FOR THE WHOLE RUN. A DATE/CYCLE IN FIELD 1,
+    !     OR PLACEMENT BETWEEN A THEN AND AN ENDIF, IS IGNORED WITH A
+    !     WARNING.
 
-    if (LNOTBK(1) .and. ARRAY(1).gt.0.) goto 4540
+    call OPMODE (LMODE)
+    if ((LNOTBK(1) .and. ARRAY(1).ne.0.) .or. LMODE) call ERRGRO (.true.,55)
 
     !     IF (IS<0) CHANGE ALL SPECIES IN THE GROUP
 
@@ -1996,255 +1997,6 @@ contains
        goto 10
     end if
 
-    !     DATE WAS SPECIFIED;  SCHEDULE THE CHANGING OF MERCH-
-    !     ABILITY STANDARDS.
-
-    4540 continue
-    IDT = IFIX(ARRAY(1))
-
-    !     IF (IS<0) SCHEDULE CHANGE FOR THE SPECIES GROUP
-
-    !     SET DEFAULTS TO THOSE FOR THE FIRST SPECIES IN THE GROUP
-
-    if (IS .lt.0) then
-       IGRP = -IS
-       IFSP = ISPGRP(IGRP,2)
-       if (.not.LNOTBK(3)) ARRAY(3) = DBHMIN(IFSP)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (.not.LNOTBK(4)) ARRAY(4) = TOPD(IFSP)
-       case(SCHEMA_BC)
-          if (LNOTBK(4).and.(ITOPD8.gt.0))&
-               &ARRAY(4) = TOPD(IFSP)
-       case(SCHEMA_ON)
-          if (.not.LNOTBK(4)) ARRAY(4) = TOPD(IFSP)
-          if (LNOTBK(4).and.(ITOPD8.gt.0.))&
-               &ARRAY(4) = TOPD(IFSP)
-       end select
-       if (.not.LNOTBK(5)) ARRAY(5) = STMP(IFSP)
-       if (.not.LNOTBK(6)) ARRAY(6) = FRMCLS(IFSP)
-       if (.not.LNOTBK(7)) ARRAY(7) = METHC(IFSP)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-               &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-             if (.not.LNOTBK(8)) ARRAY(8) = SCFMIND(IFSP)
-             if (.not.LNOTBK(9)) ARRAY(9) = SCFTOPD(IFSP)
-             if (.not.LNOTBK(10)) ARRAY(10) = SCFSTMP(IFSP)
-          end if
-          call OPNEW(KODE,IDT,217,9,ARRAY(2))
-       case(SCHEMA_BC,SCHEMA_ON)
-          call OPNEW(KODE,IDT,217,6,ARRAY(2))
-       end select
-       if (KODE.gt.0) goto 10
-       ILEN = ISPGRP(IGRP,92)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD .eq. 'AK') then
-             if (LKECHO)write(JOSTND,4544) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,10)
-          else
-             if (LKECHO)write(JOSTND,4545) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,10)
-          end if
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (VARACD .eq. 'AK') then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                if (LKECHO)write(JOSTND,4544) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM, ARRAY(4)*INtoCM, ARRAY(5)*FTtoCM,&
-                     &(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                if (LKECHO)write(JOSTND,4544) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(4)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else if (ITOPD8.gt.0) then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM, ARRAY(5)*FTtoCM,(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                if (LKECHO)write(JOSTND,60038) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,ARRAY(4)*INtoCM,ARRAY(5)*FTtoCM,&
-                     &(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                if (LKECHO)write(JOSTND,60038) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(4)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          end if
-       end select
-
-       !     IF (IS=0) ALL SPECIES WILL BE CHANGED IN FOLLOWING CODE:
-
-       !     SPECIES CODE IS BLANK; SET ALL SPECIES DEFAULTS TO DEFAULT
-       !     WHICH IS CURRENTLY IN FORCE FOR SPECIES 1.
-
-    else if (IS .eq.0) then
-       if (.not.LNOTBK(3)) ARRAY(3) = DBHMIN(1)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (.not.LNOTBK(4)) ARRAY(4) = TOPD(1)
-       case(SCHEMA_BC)
-          if (LNOTBK(4).and.(ITOPD8.gt.0))&
-               &ARRAY(4) = TOPD(1)
-       case(SCHEMA_ON)
-          if (.not.LNOTBK(4)) ARRAY(4) = TOPD(1)
-          if (LNOTBK(4).and.(ITOPD8.gt.0.))&
-               &ARRAY(4) = TOPD(1)
-       end select
-       if (.not.LNOTBK(5)) ARRAY(5) = STMP(1)
-       if (.not.LNOTBK(6)) ARRAY(6) = FRMCLS(1)
-       if (.not.LNOTBK(7)) ARRAY(7) = METHC(1)
-       if (SCHEMA_US == SCHEMA) then
-          if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-               &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-             if (.not.LNOTBK(8)) ARRAY(8) = SCFMIND(1)
-             if (.not.LNOTBK(9)) ARRAY(9) = SCFTOPD(1)
-             if (.not.LNOTBK(10)) ARRAY(10) = SCFSTMP(1)
-          end if
-       end if
-       ARRAY(2) = 0.
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          call OPNEW(KODE,IDT,217,9,ARRAY(2))
-       case(SCHEMA_BC,SCHEMA_ON)
-          call OPNEW(KODE,IDT,217,6,ARRAY(2))
-       end select
-       if (KODE.gt.0) goto 10
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4574) KEYWRD,IDT,(ARRAY(I),I = 3,7)
-          else if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-               &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-             if (LKECHO)write(JOSTND,4575) KEYWRD,IDT,(ARRAY(I),I = 3,10)
-          else
-             if (LKECHO)write(JOSTND,4576) KEYWRD,IDT,(ARRAY(I),I = 3,7)
-          end if
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4574) KEYWRD,IDT,(ARRAY(I),I = 3,7)
-          else if (ITOPD8.gt.0) then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM, ARRAY(5)*FTtoCM,(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                if (LKECHO)write(JOSTND,60037) KEYWRD,IDT,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(4)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                if (LKECHO)write(JOSTND,60037) KEYWRD,IDT,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(4)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          end if
-       end select
-    else
-
-       !     SPECIES CODE IS SPECIFIED (IS>0).
-
-       if (.not.LNOTBK(3)) ARRAY(3) = DBHMIN(IS)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (.not.LNOTBK(4)) ARRAY(4) = TOPD(IS)
-       case(SCHEMA_BC)
-          if (LNOTBK(4).and.(ITOPD8.gt.0))&
-               &ARRAY(4) = TOPD(IS)
-       case(SCHEMA_ON)
-          if (.not.LNOTBK(4)) ARRAY(4) = TOPD(IS)
-          if (LNOTBK(4).and.(ITOPD8.gt.0.))&
-               &ARRAY(4) = TOPD(IS)
-       end select
-       if (.not.LNOTBK(5)) ARRAY(5) = STMP(IS)
-       if (.not.LNOTBK(6)) ARRAY(6) = FRMCLS(IS)
-       if (.not.LNOTBK(7)) ARRAY(7) = METHC(IS)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-               &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-             if (.not.LNOTBK(8)) ARRAY(8) = SCFMIND(IS)
-             if (.not.LNOTBK(9)) ARRAY(9) = SCFTOPD(IS)
-             if (.not.LNOTBK(10)) ARRAY(10) = SCFSTMP(IS)
-          end if
-          call OPNEW(KODE,IDT,217,9,ARRAY(2))
-       case(SCHEMA_BC,SCHEMA_ON)
-          call OPNEW(KODE,IDT,217,6,ARRAY(2))
-       end select
-       if (KODE.gt.0) goto 10
-       ILEN = 3
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD .eq. 'AK') then
-             if (LKECHO)write(JOSTND,4544) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          else if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-               &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-             if (LKECHO)write(JOSTND,4545) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,10)
-          else
-             if (LKECHO)write(JOSTND,4546) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          end if
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (VARACD .eq. 'AK') then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                if (LKECHO)write(JOSTND,4544) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &(ARRAY(I),I = 3,7)
-             case(SCHEMA_ON)
-                if (LKECHO)write(JOSTND,4544) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(4)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else if (ITOPD8.gt.0) then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM, ARRAY(5)*FTtoCM,(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else
-             if (LKECHO)write(JOSTND,60038) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &ARRAY(3)*INtoCM,&
-                  &ARRAY(4)*INtoCM,&
-                  &ARRAY(5)*FTtoCM,&
-                  &ARRAY(6),ARRAY(7)
-          end if
-       end select
-    end if
     goto 10
 
     !  ==========  OPTION NUMBER 44: BFVOLUME ===========================BFVOLUME
@@ -2291,11 +2043,12 @@ contains
          &ARRAY,KARD)
     if (IS.eq.-999) goto 10
 
-    !     IF THE DATE WAS NOT SPECIFIED (LNOTBK(1)=F), OR = 0;
-    !     THEN: CHANGE THE DEFAULT STANDARDS (DO NOT 'SCHEDULE' THE
-    !     REQUEST TO CHANGE THE STANDARDS).
+    !     VOLUME SPECS APPLY FOR THE WHOLE RUN. A DATE/CYCLE IN FIELD 1,
+    !     OR PLACEMENT BETWEEN A THEN AND AN ENDIF, IS IGNORED WITH A
+    !     WARNING.
 
-    if (LNOTBK(1) .and. ARRAY(1).gt.0.) goto 4640
+    call OPMODE (LMODE)
+    if ((LNOTBK(1) .and. ARRAY(1).ne.0.) .or. LMODE) call ERRGRO (.true.,55)
 
     !     IF (IS<0) CHANGE ALL SPECIES IN THE GROUP
 
@@ -2495,181 +2248,6 @@ contains
        goto 10
     end if
 
-    !     DATE WAS SPECIFIED;  SCHEDULE THE CHANGING OF MERCH-
-    !     ABILITY STANDARDS.
-
-    4640 continue
-    IDT = IFIX(ARRAY(1))
-
-    !     IF (IS<0) SCHEDULE CHANGE FOR THE SPECIES GROUP
-
-    !     SET DEFAULTS TO THOSE FOR THE FIRST SPECIES IN THE GROUP
-
-    if (IS .lt.0) then
-       IGRP = -IS
-       IFSP = ISPGRP(IGRP,2)
-       if (.not.LNOTBK(3)) ARRAY(3) = BFMIND(IFSP)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (.not.LNOTBK(4)) ARRAY(4) = BFTOPD(IFSP)
-       case(SCHEMA_BC)
-          if (LNOTBK(4).and.(ITOPD8.gt.0))&
-               &ARRAY(4) = BFTOPD(IFSP)
-       case(SCHEMA_ON)
-          if (.not.LNOTBK(4)) ARRAY(4) = BFTOPD(IFSP)
-          if (LNOTBK(4).and.(ITOPD8.gt.0.))&
-               &ARRAY(4) = BFTOPD(IFSP)
-       end select
-       if (.not.LNOTBK(5)) ARRAY(5) = BFSTMP(IFSP)
-       if (.not.LNOTBK(6)) ARRAY(6) = FRMCLS(IFSP)
-       if (.not.LNOTBK(7)) ARRAY(7) = METHB (IFSP)
-       call OPNEW(KODE,IDT,218,6,ARRAY(2))
-       if (KODE.gt.0) goto 10
-       ILEN = ISPGRP(IGRP,92)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4645) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          else
-             if (LKECHO)write(JOSTND,4646) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          end if
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (VARACD.eq.'AK') then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                if (LKECHO)write(JOSTND,4645) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &(ARRAY(I),I = 3,7)
-             case(SCHEMA_ON)
-                if (LKECHO)write(JOSTND,4645) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(4)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else if (ITOPD8.gt.0) then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,ARRAY(5)*FTtoCM,(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else
-             if (LKECHO)write(JOSTND,4646) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          end if
-       end select
-
-       !     IF (IS=0) ALL SPECIES WILL BE CHANGED IN FOLLOWING CODE:
-
-       !     SPECIES CODE IS BLANK; SET ALL SPECIES DEFAULTS TO DEFAULT
-       !     WHICH IS CURRENTLY IN FORCE FOR SPECIES 1.
-
-    else if (IS .eq.0) then
-       if (.not.LNOTBK(3)) ARRAY(3) = BFMIND(1)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (.not.LNOTBK(4)) ARRAY(4) = BFTOPD(1)
-       case(SCHEMA_BC)
-          if (LNOTBK(4).and.(ITOPD8.gt.0))&
-               &ARRAY(4) = BFTOPD(1)
-       case(SCHEMA_ON)
-          if (.not.LNOTBK(4)) ARRAY(4) = BFTOPD(1)
-          if (LNOTBK(4).and.(ITOPD8.gt.0.))&
-               &ARRAY(4) = BFTOPD(1)
-       end select
-       if (.not.LNOTBK(5)) ARRAY(5) = BFSTMP(1)
-       if (.not.LNOTBK(6)) ARRAY(6) = FRMCLS(1)
-       if (.not.LNOTBK(7)) ARRAY(7) = METHB(1)
-       ARRAY(2) = 0.
-       call OPNEW(KODE,IDT,218,6,ARRAY(2))
-       if (KODE.gt.0) goto 10
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4674) KEYWRD,IDT,(ARRAY(I),I = 3,7)
-          else
-             if (LKECHO)write(JOSTND,4675) KEYWRD,IDT,(ARRAY(I),I = 3,7)
-          end if
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4674) KEYWRD,IDT,(ARRAY(I),I = 3,7)
-          else if (ITOPD8.gt.0) then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,ARRAY(5)*FTtoCM,(ARRAY(I),I = 6,7)
-             case(SCHEMA_ON)
-                write(JOSTND,4547) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                     &ARRAY(3)*INtoCM,&
-                     &ARRAY(5)*FTtoCM,&
-                     &ARRAY(6),ARRAY(7)
-             end select
-          else
-             if (LKECHO)write(JOSTND,4675) KEYWRD,IDT,&
-                  &ARRAY(3)*INtoCM,&
-                  &ARRAY(4)*INtoCM,&
-                  &ARRAY(5)*FTtoCM,&
-                  &ARRAY(6),ARRAY(7)
-          end if
-       end select
-    else
-
-       !     SPECIES CODE IS SPECIFIED (IS>0).
-
-       if (.not.LNOTBK(3)) ARRAY(3) = BFMIND(IS)
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (LNOTBK(4)) BFTOPD(IS) = ARRAY(4)
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (LNOTBK(4).and.(ITOPD8.le.0.)) then
-             BFTOPD(IS) = ARRAY(4)
-          end if
-       end select
-       if (.not.LNOTBK(5)) ARRAY(5) = BFSTMP(IS)
-       if (.not.LNOTBK(6)) ARRAY(6) = FRMCLS(IS)
-       if (.not.LNOTBK(7)) ARRAY(7) = METHB (IS)
-       call OPNEW(KODE,IDT,218,6,ARRAY(2))
-       if (KODE.gt.0) goto 10
-       ILEN = 3
-       select case(SCHEMA)
-       case(SCHEMA_US)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4645) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          else
-             if (LKECHO)write(JOSTND,4646) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          end if
-       case(SCHEMA_BC,SCHEMA_ON)
-          if (VARACD.eq.'AK') then
-             if (LKECHO)write(JOSTND,4645) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &(ARRAY(I),I = 3,7)
-          else if (ITOPD8.gt.0) then
-             select case(SCHEMA)
-             case(SCHEMA_BC)
-                if (LKECHO)write(JOSTND,60035) KEYWRD,KARD(2)(1:ILEN),&
-                     &IS,BFMIND(IS)*INtoCM,STMP(IS)*FTtoCM,FRMCLS(IS)
-             case(SCHEMA_ON)
-                if (LKECHO)write(JOSTND,60036) KEYWRD,KARD(2)(1:ILEN),IS,&
-                     &BFMIND(IS)*INtoCM,&
-                     &STMP(IS)*FTtoCM,&
-                     &FRMCLS(IS)
-             end select
-          else
-             if (LKECHO)write(JOSTND,4646) KEYWRD,IDT,KARD(2)(1:ILEN),IS,&
-                  &ARRAY(3)*INtoCM,&
-                  &ARRAY(4)*INtoCM,&
-                  &ARRAY(5)*FTtoCM,&
-                  &ARRAY(6),ARRAY(7)
-          end if
-       end select
-    end if
     goto 10
 
     !  ==========  OPTION NUMBER 45: REGDMULT ===========================REGDMULT
@@ -6923,46 +6501,6 @@ contains
             &'SET TO DEFAULT VALUE; STUMP HEIGHT=',F6.2,&
             &' FORM CLASS=',F6.2)
        4536 format (T12,'METHOD OF VOLUME CALCULATION IS ',I6)
-          4574 format(/A8,'   DATE/CYCLE=',I5,'; ALL SPECIES (CODE= 0)',&
-               &'; MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'LOG LENGTH=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
-          4575 format(/A8,'   DATE/CYCLE=',I5,'; ALL SPECIES (CODE= 0)',&
-               &'; MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,' FORM CLASS=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0,'; SAWLOG CUBIC MIN DBH=',&
-               &F6.2,'; SAWLOG CUBIC TOP DIA=',F6.2,&
-               &'; SAWLOG CUBIC STUMP HT=',F6.2)
-          60037 format(/A8,'   DATE/CYCLE=',I5,'; ALL SPECIES (CODE= 0)',&
-               &'; MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,' FORM CLASS=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
-          4576 format(/A8,'   DATE/CYCLE=',I5,'; ALL SPECIES (CODE= 0)',&
-               &'; MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,' FORM CLASS=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
-          4544 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'LOG LENGTH=',F6.2,&
-               &';  METH OF VOL CALC=',F6.0)
-          4545 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'FORM CLASS=',F6.2,&
-               &';  METH OF VOL CALC=',F6.0,'; SAWLOG CUBIC MIN DBH=',&
-               &F6.2,'; SAWLOG CUBIC TOP DIA=',F6.2,&
-               &'; SAWLOG CUBIC STUMP HT=',F6.2)
-          60038 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'FORM CLASS=',F6.2,&
-               &';  METH OF VOL CALC=',F6.0)
-          4546 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'FORM CLASS=',F6.2,&
-               &';  METH OF VOL CALC=',F6.0)
        4601 format(/A8,'   A DEPRECATED BOARD FOOT ',&
             &'VOLUME CALCULATION METHOD ',&
             &'(VOLUME METHOD ', I6,') HAS BEEN REQUESTED. ' ,/T12,&
@@ -6985,24 +6523,6 @@ contains
                &'SPECIES= ',A,' (CODE=',I3,') ARE:  MINIMUM DBH=',F6.2,&
                &'; TOP DIAMETER=',F6.2,'; STUMP HEIGHT=',F6.2/T12,&
                &'FORM CLASS=',F6.2)
-          4674 format(/A8,'   DATE/CYCLE=',I5,'; ALL SPECIES (CODE= 0)',&
-               &'; MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2/T12,'LOG LENGTH=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
-          4675 format(/A8,'   DATE/CYCLE=',I5,'; ALL SPECIES (CODE= 0)',&
-               &'; MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2/T12,'FORM CLASS=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
-          4645 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'LOG LENGTH=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
-          4646 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER=',F6.2,&
-               &'; STUMP HEIGHT=',F6.2,/T12,'FORM CLASS=',F6.2,&
-               &'; METH OF VOL CALC=',F6.0)
     4910 format (/A8,'   REGENERATION ESTABLISHMENT OPTIONS:')
     5011 format (/A8,'   DATE/CYCLE=',I5,'; CUTTING MUST EXCEED ',&
          &'THE FOLLOWING:',/,29X,F8.1,' SQFT BASAL AREA,',F8.1,&
@@ -7650,12 +7170,6 @@ contains
             &'; SLOPE= ',F4.0,'%'/&
             &T12,'ELEVATION (M)=',F7.1,'; REFERENCE CODE= ',A4)
 
-          4547 format(/A8,'   DATE/CYCLE=',I5,'; SPECIES= ',A,&
-               &' (CODE= ',I3,&
-               &'); MINIMUM DBH=',F6.2,'; TOP DIAMETER CAN NOT BE ',&
-               &'MODIFIED.'/T12,'IT WILL BE SET TO DEFAULT VALUE',&
-               &'; STUMP HEIGHT=',F6.2,' FORM CLASS=',F6.2,&
-               &';  METH OF VOL CALC=',F6.0)
        5010 format (/A8,'   DATE/CYCLE=',I5,'; CUTTING MUST EXCEED ',&
             &'THE FOLLOWING:',/,29X,F8.1,' SAWLOG M3/HA,',F8.1,&
             &' SAWLOG BDFT,',F6.1,' M2/HA BASAL AREA, AND',&

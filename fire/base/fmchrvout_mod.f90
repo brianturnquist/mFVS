@@ -17,7 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
     use METRIC_MOD, only: ACRTOHA, TITOTM
-    use FMFCOM_MOD, only: IDCHRV, ICHRVB, ICHRVE, ICHPAS, ICMETRC, ICHABT, FATE, CARBVAL
+    use FMFCOM_MOD, only: IDCHRV, ICHPAS, ICMETRC, ICHABT, FATE, CARBVAL
     use FMPROP_MOD, only: FAPROP
     use PLOT_MOD, only: MGMID, NPLT
     use CONTRL_MOD, only: ICYC, JOSTND, IY
@@ -61,9 +61,8 @@ contains
 
     call GETLUN (JROUT)
 
-    if (DEBUG) write(JOSTND,40) ICHRVB,ICHRVE,IDCHRV,JROUT
-    40 format(' FMDOUT: ICHRVB=',I5,' ICHRVE=',I5,&
-         &' IDCHRV=',I5,' JROUT=',I3)
+    if (DEBUG) write(JOSTND,40) IDCHRV,JROUT
+    40 format(' FMDOUT: IDCHRV=',I5,' JROUT=',I3)
 
     !     THERE ARE 6 INDICATORS:
 
@@ -129,11 +128,6 @@ contains
     do I = 1,6
        CARBVAL(11 + I) = V(I)
     end do
-
-    !     RETURN IF REPORT BEGIN YEAR REMAINS 0.
-    !     THIS USED TO BE BASED ON A REPORTING PERIOD, BEGIN YEAR TO END YEAR.
-
-    if (ICHRVB .eq.0) return
 
     !     CALL THE DBS MODULE TO OUTPUT FUEL DATA TO A DATABASE
     DBSKODE = 1

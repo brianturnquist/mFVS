@@ -1,7 +1,7 @@
 !===========================!
 !   vbase : fmfout_family   !
 !===========================!
-! Provenance (USFS FVS c2105365):
+! Provenance (USFS FVS 5d725206):
 !   FMFOUT_VBASE fire/vbase/fmfout.f AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 !   FMFOUT_METRIC metric/fire/vbase/fmfout.f BC, ON
 module FMFOUT_FAMILY_MOD
@@ -36,8 +36,8 @@ contains
     use GENRPT_MOD, only: GETLUN
     use METRIC_MOD, only: INTOCM, ACRTOHA, TITOTM, FT2PACRTOM2PHA, FT3PACRTOM3PHA
     use FMCOM_MOD, only: CRBURN, CURKIL, CWD, FMPROB
-    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, IFMFLE, IFMMRB, IFMMRE, IDBRN, IDFUL, &
-         &IDMRT, IFLPAS, IMRPAS, IFMBRB, IFMBRE, IFMFLB, LOWDBH, SMOKE
+    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, EXPOSR, IDBRN, IDFUL, IDMRT, IFLPAS, IMRPAS, &
+         &LOWDBH, SMOKE
     use ARRAYS_MOD, only: CFV, DBH, ISP, MCFV
     use PLOT_MOD, only: MGMID, NPLT, JSP
     use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
@@ -93,7 +93,7 @@ contains
 
     integer :: FMD,IFIRE
     logical, intent(in) :: METRIC_UNITS
-    logical :: LFIRST,DEBUG,REPORT_FUEL,REPORT_MORTALITY
+    logical :: LFIRST,DEBUG
     real    :: CLSKIL(MXSP1,MAXCL1),TOTCLS(MXSP1,MAXCL1),TOTBAK(MXSP1),TOTVOLK(MXSP1),BurnG12
 
     character(len=*) :: CFTMP
@@ -111,41 +111,27 @@ contains
 
     !     ROUTINE BEGINS
 
-    !     BURN CONDITIONS REPORT: IFMBRB, IFMBRE ARE THE BEGINNING AND
-    !     ENDING YEARS FOR THE REPORT.
+    !     BURN CONDITIONS REPORT.
     !     RETREIVE THE UNIT NUMBER FOR ANY REPORTS WHICH MAY BE WRITTEN.
 
     call GETLUN (JROUT)
 
-    if (DEBUG) write(JOSTND,777) IFMBRB,IFMBRE,IDBRN,JROUT
-    777 format(' IN FMFOUT, IFMBRB IFMBRE IDBRN JROUT: ',4I5)
+    if (DEBUG) write(JOSTND,777) IDBRN,JROUT
+    777 format(' IN FMFOUT, IDBRN JROUT: ',2I5)
 
-    !     WRITE THE BURN CONDITIONS REPORT IF CURRENT CYCLE IS WITHIN THE
-    !     TIME WINDOW FOR PRODUCING THE REPORT. WRITE REPORT HEADER
-    !     IF REQUESTED.
+    !     FOR EACH REPORT, THE DATABASE KEYWORD CONTROLS THE TABLE. THE PRINTED
+    !     REPORT NEEDS A REPORT ID, WHICH ITS FMIN KEYWORD SETS.
 
     call FMBURNREPORT(IYR,FLAME,FMD,IFIRE,CFTMP,JROUT)
     ! The remaining fuel/mortality sections also use this stand heading.
     44 format (1X,I5,' STAND ID: ',A26,4X,'MGMT ID: ',A4)
 
-    !     FUEL CONSUMPTION REPORT: IFMFLB, IFMFLE ARE THE BEGINNING AND
-    !     ENDING YEARS FOR THE REPORT.
+    !     FUEL CONSUMPTION REPORT.
 
-    if (DEBUG) write(JOSTND,778) IFMFLB,IFMFLE,IDFUL,JROUT
-    778 format(' IFMFLB IFMFLE IDFUL JROUT: ',4I5)
+    if (DEBUG) write(JOSTND,778) IDFUL,JROUT
+    778 format(' IDFUL JROUT: ',2I5)
 
-    !     WRITE THE FUEL CONSUMPTION REPORT IF CURRENT CYCLE IS WITHIN THE
-    !     TIME WINDOW FOR PRODUCING THE REPORT. WRITE REPORT HEADER
-    !     IF REQUESTED.
-
-    ! Metric fire keywords use the negative report flag. The imperial
-    ! keywords still specify an inclusive range of years.
-    if (METRIC_UNITS) then
-       REPORT_FUEL = IFMFLB .lt.0.and. IFIRE .ge.0
-    else
-       REPORT_FUEL = IYR.ge.IFMFLB.and.IYR.le.IFMFLE.and.IFIRE.ge.0
-    end if
-    if (REPORT_FUEL) then
+    if (IFIRE.ge.0) then
 
        SUML3 = 0.0
        SUMG3 = 0.0
@@ -219,7 +205,7 @@ contains
                &SUML3,SUMG3,BURNED(3,4),BURNED(3,5),BurnG12,BLIVE,BURNCR,&
                &BDTOT,PDUFF,PGR3,ICRB,SMOKE(1),SMOKE(2),DBSKODEF)
        end if
-       if (DBSKODEF.eq.0) goto 252
+       if (DBSKODEF.eq.0 .or. IDFUL.eq.0) goto 252
 
        IFLPAS = IFLPAS + 1
 
@@ -306,22 +292,12 @@ contains
     end if
     252 continue
 
-    !     MORTALITY REPORT: IFMMRB, IFMMRE ARE THE BEGINNING AND
-    !     ENDING YEARS FOR THE REPORT.
+    !     MORTALITY REPORT.
 
-    if (DEBUG) write(JOSTND,779) IFMMRB,IFMMRE,IDMRT,JROUT
-    779 format(' IFMMRB IFMMRE IDMRT JROUT: ',4I5)
+    if (DEBUG) write(JOSTND,779) IDMRT,JROUT
+    779 format(' IDMRT JROUT: ',2I5)
 
-    !     WRITE THE MORTALITY REPORT IF CURRENT CYCLE IS WITHIN THE
-    !     TIME WINDOW FOR PRODUCING THE REPORT.
-
-    if (METRIC_UNITS) then
-       REPORT_MORTALITY = IFMMRB .lt.0.and. IFIRE .ge.0
-    else
-       REPORT_MORTALITY = IYR .ge. IFMMRB .and. IYR .le. IFMMRE .and.&
-            &IFIRE .ge.0
-    end if
-    if (REPORT_MORTALITY) then
+    if (IFIRE .ge.0) then
 
        !       FIRST, ACCUMULATE MORTALITY INTO SPECIES & SIZE CLASSES
 
@@ -395,7 +371,7 @@ contains
        else
           call DBSFMMORT(IYR,CLSKIL,TOTCLS,TOTBAK,TOTVOLK,DBSKODEM)
        end if
-       if (DBSKODEM.eq.0) return
+       if (DBSKODEM.eq.0 .or. IDMRT.eq.0) return
 
        IMRPAS = IMRPAS + 1
 

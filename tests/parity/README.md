@@ -326,7 +326,9 @@ fixtures to inject I/O failures and measure the requested delay. The
 full program suite exercises the live I/O routines. The checker needs
 GNU Fortran and its matching `gcov`. Add a family to `FAMILIES` with its
 reference revision and add the SP15 fields it replaces to
-`DISPATCH_FIELDS` when they apply.
+`DISPATCH_FIELDS` when they apply. After a model fix in a merged routine, add
+the same fix for its frozen originals to `REPAIRS`, so that the check still
+compares everything else.
 
 INITRE's direct probe links the original and shared keyword readers to the
 same GNU Make library and gives both the decks in `initre_decks.py`:
@@ -341,7 +343,7 @@ The decks form three packets: `input` (MRG03a), `management` (MRG03b) and
 files, return codes and library storage after each reader call must match.
 The storage check hashes each module variable and saved local that the
 symbol table lists. It leaves out symbols that change between runs of the
-original reader, such as procedure pointers. Decks for bugs 106 to 108
+original reader, such as procedure pointers. Decks for bugs 106 and 108
 expect both readers to stop with the same error.
 
 A full gcov run also requires every executable line of the four readers to

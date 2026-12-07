@@ -16,7 +16,7 @@ contains
     use DBSFMCANPR_MOD, only: DBSFMCANPR
     use DBCHK_MOD, only: DBCHK
     use FMCOM_MOD, only: CANMHT, CBHCUT, CROWNW, FMICR, FMPROB, ICANSP
-    use FMFCOM_MOD, only: ACTCBH, CBD, ICFPB, LSW, TCLOAD
+    use FMFCOM_MOD, only: ACTCBH, CBD, LSW, TCLOAD
     use ARRAYS_MOD, only: DBH, HT, ISP
     use PLOT_MOD, only: NPLT, KODFOR
     use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND
@@ -236,11 +236,9 @@ contains
     !     ONLY PRINT IT FOR POST-ACTIVITY VALUES.
 
     if (DEBUG) write (JOSTND,*) 'IN FMPOCR: ',&
-         &'ICFPB=',ICFPB,' ICALL=',ICALL,' IYR=',IYR
+         &' ICALL=',ICALL,' IYR=',IYR
 
-    if (ICFPB .eq.9999) goto 14
     if (ICALL .eq.2) call DBSFMCANPR(IYR, CRFILL, NPLT)
-    14 continue
 
     !     CALCULATE THE 13-FT RUNNING AVERAGE. THE MAX VALUE OF THE MEAN
     !     IS THE CROWN BULK DENSITY. THE LOWEST HEIGHT AT WHICH

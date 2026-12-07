@@ -13,7 +13,7 @@ contains
     use DBSFMBURN_MOD, only: DBSFMBURN
     use METRIC_MOD, only: FTTOM, MITOKM
     use FMCOM_MOD, only: FMSLOP
-    use FMFCOM_MOD, only: FMOD, FWIND, FWT, IDBRN, IBRPAS, IFMBRB, IFMBRE, MOIS, NFMODS, SCH
+    use FMFCOM_MOD, only: FMOD, FWIND, FWT, IDBRN, IBRPAS, MOIS, NFMODS, SCH
     use PLOT_MOD, only: MGMID, NPLT
     implicit none
 
@@ -25,16 +25,8 @@ contains
     character(len=*), intent(in) :: CFTMP
     integer :: DBSKODEB,I
     real :: WIND,FLAMOUT,SCORCH
-    logical :: LPRINT
 
-    ! Metric BURNREPT still uses the old negative begin flag (bug 25).
-    ! Preserve this independently of the imperial begin/end-year contract.
-    if (CFG_LMETRICVAR) then
-       LPRINT = IFMBRB .lt.0.and. IFIRE .ge.0
-    else
-       LPRINT = IYR .ge. IFMBRB .and. IYR .le. IFMBRE .and. IFIRE .ge.0
-    end if
-    if (LPRINT) then
+    if (IFIRE .ge.0) then
        WIND = FWIND
        FLAMOUT = FLAME
        SCORCH = SCH
@@ -54,6 +46,7 @@ contains
                &FWT,DBSKODEB)
           if (DBSKODEB.eq.0) return
        end if
+       if (IDBRN.eq.0) return
 
        IBRPAS = IBRPAS + 1
        if (IBRPAS .eq.1) then

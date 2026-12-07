@@ -73,13 +73,12 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 115 entries. The tasks below cover the 70 that still need
-work or a closing decision. The other 45 are already repaired, so they have no
-task:
+FOUND_BUGS.md has 121 entries. The tasks below cover 75. The other 46 were
+repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
 > 54, 55, 57, 59, 61, 62, 65, 67, 68, 69, 71, 73, 74, 75, 77, 78, 79, 80, 81,
-> 83, 84, 86, 89, 92, 114
+> 83, 84, 86, 89, 92, 114, 119
 
 Some entries in the tasks are partly repaired, and only the remaining part is
 listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
@@ -116,18 +115,33 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   Bug 109 also affects WS. Runs confirmed 116 in ON and 118 in mFVS.
   `CORRECTED_REFERENCE` stays at SP17 because no results changed.
 
-- [ ] **FIX02: port the upstream fixes.** Fetch upstream first, and check
+- [x] **FIX02: port the upstream fixes.** Fetch upstream first, and check
   whether anything newer fixes another open bug.
-  - [ ] 4 (CA, OC, WS): restore the mistletoe height-growth defaults. Infected
+  - [x] 4 (CA, OC, WS): restore the mistletoe height-growth defaults. Infected
     trees of the affected species currently stop growing in height.
-  - [ ] 24, 25, 116 (BC, ON): remove the report-year tests that suppress the
+  - [x] 24, 25, 116 (BC, ON): remove the report-year tests that suppress the
     all-fuels, burn-conditions and potential-fire reports. Upstream removed
     them for every variant.
-  - [ ] 107 (AK): upstream ignores the date on VOLUME with a warning, which
+  - [x] 107 (AK): upstream ignores the date on VOLUME with a warning, which
     removes the failing statement. This changes dated VOLUME and BFVOLUME
     keywords in every variant.
-  - [ ] The rest of both upstream merges (D1).
-  - [ ] Update the upstream commit recorded in each affected merged module.
+  - [x] The rest of both upstream merges (D1).
+  - [x] Update the upstream commit recorded in each affected merged module.
+
+  *Done 7 December 2026.* Nothing upstream is newer than `5d725206`, which keeps
+  the same NVEL commit. Official IE, AK, CA, WS and SN were built at `5d725206`.
+  mFVS matches their summaries, listings and tables on the standard and new
+  decks, except that official FVS now prints a soil heating report for every
+  simulated fire. That part was not ported (bug 119).
+
+  Against `46b99b4d`, no existing U.S. deck changes its summary or listing. IE
+  gains fire table rows that only the DATABASE keywords request, and BC and ON
+  gain the missing fire reports. Restart files differ only in 22 unused integers,
+  now zero, and older files can still be read. Infected hosts in CA, OC and WS
+  grow in height again. Bug 4 gives the figures.
+
+  Found on the way: 120 (ON) and 121 (`/=`). After the commit, set
+  `CORRECTED_REFERENCE` to it.
 
 - [ ] **FIX03: fix the bugs that blocked merges.** Each one unlocks the merge
   in brackets.
@@ -162,6 +176,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   - [ ] 108: reject a species group inside another group.
   - [ ] 110 (ON): correct the crown debug format.
   - [ ] 112 (OP, OC): apply the lower limit before taking the logarithm.
+  - [ ] 121: recognize `/=` in expressions.
 
 - [ ] **FIX05: fix growth, mortality and fuel calculations.** These change
   results. Report the effect on a representative stand for each one.
@@ -189,6 +204,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   - [ ] 32: echo positive basal-area factors with the right conversion.
   - [ ] 48 (ON): correct the MCDEFECT species-group label.
   - [ ] 113 (BC): remove the unused height-growth table (D11).
+  - [ ] 120 (ON): select fuel models for potential fires.
 
 - [ ] **FIX07: fix restarts.** Diagnose all of these before changing the
   layout, so that it changes only once (D3). A resumed run must match the

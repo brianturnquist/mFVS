@@ -71,7 +71,7 @@ contains
 
     ! Variables
     integer :: IRC,NUM,LEN,N1,I,N2,N3,N4,N5,N6,N7,N8
-    parameter (N1 = 1,N2 = 8,N3 = 26,N4 = 23,N5 = 22,N6 = 44,N7 = 56,N8 = 34)
+    parameter (N1 = 3,N2 = 15,N3 = 26,N4 = 23,N5 = 22,N6 = 44,N7 = 56,N8 = 34)
     character(len=20) :: CTOK
     character(len=1) :: CTAB1(N1)
     character(len=2) :: CTAB2(N2)
@@ -345,13 +345,13 @@ contains
 
     !     DEFINE THE TABLES OF KEYWORDS AND NUMS IN DATA STATEMENTS
 
-    !     NOTE: CURRENTLY, THERE ARE NO 1 CHAR TOKENS.
+    data CTAB1 /'>','<','!'/ &
+         & IOPT1 /006,008,001/
 
-    data CTAB1 /' '/ &
-         & IOPT1 /  0/
-
-    data CTAB2 /'GT','GE','LT','LE','EQ','NE','OR','NO'/, &
-         & IOPT2 /006,007,008,009,004,005,003,112/
+    data CTAB2 /'GT','GE','LT','LE','EQ','NE','OR','NO', &
+         & '>=','<=','==','/=','!=','||','&&'/, &
+         & IOPT2 /006,007,008,009,004,005,003,112, &
+         & 007,009,004,005,005,003,002/
 
     data CTAB3 /'AGE','BBA','ABA','ACC','PAI','MAI', &
          & 'DBA','AND','NOT','YES','EXP','INT', &

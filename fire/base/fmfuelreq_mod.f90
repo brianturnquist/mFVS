@@ -10,8 +10,8 @@ contains
 
   subroutine FMFUELREQ(ICALL,KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IFLALB, IFLALE, IDFLAL
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDFLAL
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -30,12 +30,6 @@ contains
     end if
 
     if (IDFLAL .eq.0) call GETID (IDFLAL)
-
-    ! Both readers set year bounds here. Metric FMDOUT still rejects a
-    ! positive begin year (bug 24); sharing this request must retain that
-    ! behavior until producer and consumer are corrected together.
-    IFLALB = IY(1)
-    IFLALE = IY(1) + 999
 
     if (LKECHO)write(JOSTND,1515) KEYWRD
     1515 format(/A8,'   THE ALL FUELS REPORT WILL BE PRINTED.')

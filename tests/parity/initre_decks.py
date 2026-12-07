@@ -241,8 +241,6 @@ def volume_cards(name, variant):
     cards = []
     for s in SPECIES:
         for date in (None, 1):
-            if (name, variant, date, s) == ("VOLUME", "AK", 1, "GRP"):
-                continue  # stops the program; see abort
             cards += [card(name, date, s), card(name, date, s, 7, 4, 1, 80, 5, 10, 8, 1), card(name, date, s, 7, 4, 1, 80, 3)]
     return cards
 
@@ -271,7 +269,9 @@ def extension_decks(variant, species):
     numbers = [card("VOLEQNUM", s) for s in SPECIES]
     decks["defects"] = [*HEAD, "NOTREES", *defects, card("DEFECT", 3), crown, *log]
     decks["volumes"] = [*HEAD, "NOTREES", *volume_cards("VOLUME", variant), *volume_cards("BFVOLUME", variant), *numbers]
-    decks["volumes-dated-group"] = [*HEAD, "NOTREES", card("VOLUME", 1, "GRP", 7, 4, 1, 80, 5)]
+    decks["volumes-event"] = [*HEAD, "NOTREES", "IF", "CYCLE EQ 2", "THEN", card("VOLUME", None, "GRP", 7),
+                              card("BFVOLUME", None, "GRP", 7), card("VOLEQNUM", 1), card("MCDEFECT", None, 1, 0.1),
+                              card("BFDEFECT", None, 1, 0.1), "ENDIF"]
     if variant not in ("BC", "ON"):
         fields = [(), (0,), (1,), (5,), (1, 1), (0, None, None, 5, 4, 1, 9, 7, 1), (0, None, 1, 5, 4, 1, 9, 7, 1),
                   (0, None, "GRP", 5, 4, 1, 9, 7, 1), (0, None, "ZZ"), (0, None, 1), (0, None, "GRP")]
@@ -310,8 +310,6 @@ def abort(name, variant, setting):
         return NO_COMMA if variant in ("BC", "ON") and not name.endswith("/noecho") else None
     if name == "management/species-nested-group" and setting == "O0":
         return NESTED_GROUP
-    if (name, variant) == ("extensions/volumes-dated-group", "AK"):
-        return "bug 107", "Expected INTEGER"
     return None
 
 

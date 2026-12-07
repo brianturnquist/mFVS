@@ -1,5 +1,5 @@
 
-all : wst01 wst02 WSRegen
+all : wst01 wst02 WSRegen WSMistletoe
 
 wst01 : 
 	@echo Test wst01, basic functionality 
@@ -25,6 +25,12 @@ WSRegen :
 	rm -f WSRegen.out WSRegen.sum
 	-../../bin/FVS --variant=ws --keywordfile=WSRegen.key
 	@echo "Test WSRegen ended"
+
+WSMistletoe :
+	@echo "Test WSMistletoe (FIX02: bug 4)"
+	rm -f WSMistletoe.db WSMistletoe.out WSMistletoe.sum
+	-../../bin/FVS --variant=ws --keywordfile=WSMistletoe.key
+	@echo "Test WSMistletoe ended"
 
 clean:
 	rm -rfv wst.stop wst01.out wst01.sng wst01.sum FVS_Data.db FVSOut.db

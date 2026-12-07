@@ -23,6 +23,7 @@ official program shows the problem.
 | [18](#18-ws-does-not-apply-its-upper-diameter-growth-limit) | WS | The upper limit on diameter growth is never applied | Routine |
 | [19](#19-op-pn-and-wc-store-calibration-counts-under-the-wrong-index) | OP, PN, WC | Calibration observation counts are stored under the wrong index | Routine |
 | [20](#20-tripled-records-skip-the-one-third-growth-limit) | CI, EM, IE, UT | Tripled records skip a growth limit | Source |
+| [105](#105-every-simulated-fire-prints-a-soil-heating-report) | All | Every simulated fire prints a soil heating report, with or without SOILHEAT | Run |
 | [22](#22-em-can-overwrite-stand-basal-area-with-a-crown-ratio) | EM | A crown ratio can overwrite stand basal area | mFVS |
 | [38](#38-ak-forgets-crnmult-settings-after-a-restart) | AK | CRNMULT settings are lost after a restart | Run |
 | [47](#47-r9ht-underflows-and-stops-sn) | SN and others | An NVEL underflow stops an inventory stand | Run |
@@ -293,6 +294,16 @@ when the text fills the field, so the final `strlen(txt)` reads beyond it. A
   while (n < *mxlen && txt[n] != '\0') n++;
   return n;
 ```
+
+### 107. The `/=` operator is not recognized
+
+**Variants:** all. **Evidence:** Run (AK). **Fix:** Proposed. **mFVS:** 121.
+
+`base/algkey.f:332` lists `/=` as "not equal", but `base/algcmp.f` reads the `/`
+as division first. `BTPA /= 5` gives FVS12. `!=` works.
+
+**Suggested fix:** test for `/=` before the division symbol, or remove it from
+the table and from the comment in `algcmp.f`.
 
 ### 15. Reading continues after an invalid COMPUTE name
 
@@ -684,6 +695,21 @@ the event monitor's fire type keeps an old value.
 **Suggested fix:** set `CFTYPE(FMOIS) = ' '` and the fire type to 0 in the
 CS/SN branch, or choose suitable "not modeled" values.
 
+### 105. Every simulated fire prints a soil heating report
+
+**Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 119.
+
+`fire/vbase/fmsoilheat.f:79-82`. The removal of the report-year variables (#151)
+also removed the test that skipped this report unless SOILHEAT was given. FOFEM
+now runs and the report is printed for every SIMFIRE.
+
+**Suggested fix:** SOILHEAT already sets `IDSHEAT`, so replace
+`if (idsheat.eq.0) call getid(idsheat)` with:
+
+```fortran
+      IF (IDSHEAT .EQ. 0) RETURN
+```
+
 ### 44. Database statements are not released
 
 **Variants:** all. **Evidence:** Routine (FIAVBC writers); mFVS (DBSREFERENCE).
@@ -874,6 +900,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 81 | ON | `canada/on/sitset.f:589-609` | The last character of `VOLEQ` is undefined, so FVS_InvReference can be empty. Blank `VOLEQ` before setting it | mFVS | Used in mFVS | 114 |
 | 82 | ON | `metric/vbase/initre.f:1543, 1615` | MCDEFECT for a species group is labeled "PULPWOOD". Use ON's "GROSS TOTAL VOLUME" wording | mFVS | Proposed | 48 |
 | 83 | ON | `canada/on/crown.f:234` | Debug output stops on a format error. Change `2I5,3F10.3` to `3I5,2F10.3` | mFVS | Proposed | 110 |
+| 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Tested in mFVS | 120 |
 
 #### Entry 73: event-monitor units
 

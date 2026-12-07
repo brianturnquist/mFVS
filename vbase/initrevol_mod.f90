@@ -20,6 +20,8 @@ contains
   subroutine INVVOLEQNUM(LKECHO,KEYWRD,IRDUM,IREGN,IFORST,FORST,INTDIST,DIST,&
        &IFOREST,FORDUM,IS,ARRAY,KARD,IGRP,IULIM,LNOTBK,IG,IGSP,ISPEC,PROD,&
        &ERRFLAG,ILEN,I)
+    use OPNEW_MOD, only: OPMODE
+    use ERRGRO_MOD, only: ERRGRO
     use VOLEQDEF_MOD, only: VOLEQDEF
     use SPDECD_MOD, only: SPDECD
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
@@ -52,6 +54,7 @@ contains
     integer :: ERRFLAG
     integer :: ILEN
     integer :: I
+    logical :: LMODE
 
     if (LFIANVB) then
        if (LKECHO)write(JOSTND,13010) KEYWRD
@@ -60,6 +63,12 @@ contains
             &'FOR COMPUTATION OF CUBIC FOOT VOLUMES')
        return
     end if
+
+    !  VOLEQNUM APPLIES FOR THE WHOLE RUN; WARN IF IT IS BETWEEN A THEN
+    !  AND AN ENDIF.
+
+    call OPMODE (LMODE)
+    if (LMODE) call ERRGRO (.true.,55)
 
     !  IF WE DONT HAVE A KODFOR VALUE YET SET REGION BASED ON VARIANT
 
@@ -676,6 +685,7 @@ contains
 
   subroutine INVMCDEFECT(ARRAY,IGSP,IG,IULIM,IGRP,ILEN,IS,IPRMPT,I,IRTNCD,LNOTBK,LOPEVN,&
        &LKECHO,KARD,KEYWRD,IKEXIT)
+    use OPNEW_MOD, only: OPMODE
     use CMDLINE_MOD, only: fvsGetRtnCode
     use ERRGRO_MOD, only: ERRGRO
     use SPDECD_MOD, only: SPDECD
@@ -713,11 +723,13 @@ contains
     end if
     LCVOLS = .true.
 
-    !     IF THE DATE WAS NOT SPECIFIED (LNOTBK(1)=F), OR = 0;
+    !     IF THE DATE WAS NOT SPECIFIED (LNOTBK(1)=F), OR = 0, AND THE
+    !     KEYWORD IS NOT BETWEEN A THEN AND AN ENDIF (LOPEVN=F);
     !     THEN: CHANGE THE DEFAULT STANDARDS (DO NOT 'SCHEDULE' THE
     !     REQUEST TO CHANGE THE STANDARDS).
 
-    if (LNOTBK(1) .and. ARRAY(1).gt.0.) go to 4350
+    call OPMODE (LOPEVN)
+    if ((LNOTBK(1) .and. ARRAY(1).gt.0.) .or. LOPEVN) go to 4350
 
     !     SPECIES CODE PROCESSING.
 
@@ -949,6 +961,7 @@ contains
 
   subroutine INVBFDEFECT(ARRAY,IGSP,IG,IULIM,IGRP,ILEN,IS,IPRMPT,I,IRTNCD,LNOTBK,LOPEVN,&
        &LKECHO,KARD,KEYWRD,IKEXIT)
+    use OPNEW_MOD, only: OPMODE
     use CMDLINE_MOD, only: fvsGetRtnCode
     use SPDECD_MOD, only: SPDECD
     use SDEFET_MOD, only: SDEFET
@@ -980,11 +993,13 @@ contains
 
     LBVOLS = .true.
 
-    !     IF THE DATE WAS NOT SPECIFIED (LNOTBK(1)=F), OR = 0;
+    !     IF THE DATE WAS NOT SPECIFIED (LNOTBK(1)=F), OR = 0, AND THE
+    !     KEYWORD IS NOT BETWEEN A THEN AND AN ENDIF (LOPEVN=F);
     !     THEN: CHANGE THE DEFAULT STANDARDS (DO NOT 'SCHEDULE' THE
     !     REQUEST TO CHANGE THE STANDARDS).
 
-    if (LNOTBK(1) .and. ARRAY(1).gt.0.) go to 4450
+    call OPMODE (LOPEVN)
+    if ((LNOTBK(1) .and. ARRAY(1).gt.0.) .or. LOPEVN) go to 4450
 
     !     SPECIES CODE PROCESSING.
 

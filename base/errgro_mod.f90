@@ -40,7 +40,7 @@ contains
          & 3100,3200,3300,3400,3500,3600,3700,3800,3900,4000, &
          & 4100,4200,4300,4400,4500,4600,4700,4800,4900,5000, &
          & 5100,5200,5300,5400,5500,5600,5700,5800,5900,6000, &
-         & 6100,6200,6300, 6400), &
+         & 6100,6200,6300,6400,6500), &
          & IERRN
     1100 continue
     !                        ERROR NUMBER 1
@@ -646,6 +646,21 @@ contains
 
     6411 format('FVS54 WARNING: INVALID SITE INDEX / SITE SPECIES ', &
          & 'CODE USED.  DEFAULT VALUE HAS BEEN USED')
+    if (ICCODE .lt. 2) ICCODE = 1
+    go to 9000
+
+    !                        ERROR NUMBER 55 VOLUME KEYWORD CAN NOT BE SCHEDULED
+    6500 continue
+    write(JOSTND,6510)  PREF
+    write(CMSG,  6511)
+
+    6510 format( /A11,'FVS55 WARNING: VOLUME, BFVOLUME AND VOLEQNUM ', &
+         & 'APPLY FROM THE START OF THE RUN.'/T13,'THE DATE/CYCLE ', &
+         & 'AND ANY IF CONDITIONS ARE IGNORED.')
+
+    6511 format('FVS55 WARNING: VOLUME, BFVOLUME AND VOLEQNUM ', &
+         & 'APPLY FROM THE START OF THE RUN. THE DATE/CYCLE ', &
+         & 'AND ANY IF CONDITIONS ARE IGNORED.')
     if (ICCODE .lt. 2) ICCODE = 1
     go to 9000
 

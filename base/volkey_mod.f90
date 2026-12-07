@@ -17,8 +17,7 @@ contains
     use OPFIND_MOD, only: OPFIND, OPGET, OPDEL1, OPDONE
     use COEFFS_MOD, only: BFDEFT, CFDEFT
     use VOLSTD_MOD, only: BFMIND, BFSTMP, BFTOPD
-    use CONTRL_MOD, only: LFIANVB, ICYC, JOSTND, ISPGRP, IY, METHB, METHC, DBHMIN, FRMCLS, STMP, &
-         &TOPD, SCFMIND, SCFTOPD, SCFSTMP
+    use CONTRL_MOD, only: LFIANVB, ICYC, JOSTND, ISPGRP, IY
     implicit none
 
     !  THIS SUBROUTINE PROCESSES THE KEYWORDS USED TO MODIFY VOLUME
@@ -29,17 +28,17 @@ contains
 
     ! Variables
     logical :: DEBUG
-    integer :: MYACTS(4)
+    integer :: MYACTS(2)
     real    :: PRMS(10)
     integer :: NTODO,I,NP,IACTK,KDT,INUM,ISPC,IGRP,IULIM,IG,IGSP,J
 
     !  INITIALIZE ACTIVITY VECTORS.
     !    215 = MCDEFECT
     !    216 = BFDEFECT
-    !    217 = VOLUME
-    !    218 = BFVOLUME
+    !  VOLUME AND BFVOLUME ARE NOT SCHEDULED; INITRE APPLIES THEM WHEN
+    !  THE KEYWORDS ARE READ.
 
-    data MYACTS/215,216,217,218/
+    data MYACTS/215,216/
 
     !  IF CYCLE EQUAL ZERO, THEN THIS STUFF "CAN NOT" BE DONE.
 
@@ -47,7 +46,7 @@ contains
 
     !  DETERMINE IF VOLUME STANDARDS CHANGE THIS CYCLE.
 
-    call OPFIND(4,MYACTS,NTODO)
+    call OPFIND(2,MYACTS,NTODO)
     if (NTODO.le.0) go to 9960
     do I = 1,NTODO
        call OPGET(I,12,KDT,IACTK,NP,PRMS)
@@ -58,94 +57,8 @@ contains
           call OPDEL1 (I)
           goto 7
        end if
-       INUM = 219-IACTK
-       go to (9905,9915,9925,9935),INUM
-
-       !  CHANGE MERCHANTABILITY STANDARDS FOR THE BOARD FOOT VOLUME
-       !  EQUATIONS.  EMPIRICAL ADJUSTMENT DEVELOPED BY J. E. BRICKELL,
-       !  REGION ONE, TM.
-       !  BFVOLUME KEYWORD.
-
-       9905 continue
-       call OPDONE(I,IY(ICYC))
-       ISPC = IFIX(PRMS(1))
-
-       if (ISPC .lt. 0) then
-          IGRP = -ISPC
-          IULIM = ISPGRP(IGRP,1)+1
-          do IG = 2,IULIM
-             IGSP = ISPGRP(IGRP,IG)
-             BFMIND(IGSP) = PRMS(2)
-             BFTOPD(IGSP) = PRMS(3)
-             BFSTMP(IGSP) = PRMS(4)
-             FRMCLS(IGSP) = PRMS(5)
-             METHB(IGSP) = IFIX(PRMS(6))
-             9906 continue
-          end do
-       else if (ISPC .eq. 0) then
-          do J = 1,CFG_MAXSP
-             BFMIND(J) = PRMS(2)
-             BFTOPD(J) = PRMS(3)
-             BFSTMP(J) = PRMS(4)
-             FRMCLS(J) = PRMS(5)
-             METHB(J) = IFIX(PRMS(6))
-             9907 continue
-          end do
-       else
-          BFMIND(ISPC) = PRMS(2)
-          BFTOPD(ISPC) = PRMS(3)
-          BFSTMP(ISPC) = PRMS(4)
-          FRMCLS(ISPC) = PRMS(5)
-          METHB(ISPC) = IFIX(PRMS(6))
-       end if
-       go to 7
-
-       !  CHANGE MERCHANTABILITY STANDARDS FOR MERCHANTABLE CUBIC
-       !  FOOT VOLUME EQUATIONS.  ADJUSTMENTS BASED ON BEHRE HYPERBOLA.
-       !  VOLUME KEYWORD.
-
-       9915 continue
-       if (LFIANVB) go to 7
-       call OPDONE(I,IY(ICYC))
-       ISPC = IFIX(PRMS(1))
-       if (ISPC .lt. 0) then
-          IGRP = -ISPC
-          IULIM = ISPGRP(IGRP,1)+1
-          do IG = 2,IULIM
-             IGSP = ISPGRP(IGRP,IG)
-             DBHMIN(IGSP) = PRMS(2)
-             TOPD(IGSP) = PRMS(3)
-             STMP(IGSP) = PRMS(4)
-             FRMCLS(IGSP) = PRMS(5)
-             METHC(IGSP) = IFIX(PRMS(6))
-             SCFMIND(IGSP) = PRMS(7)
-             SCFTOPD(IGSP) = PRMS(8)
-             SCFSTMP(IGSP) = PRMS(9)
-             9916 continue
-          end do
-       else if (ISPC .eq. 0) then
-          do J = 1,CFG_MAXSP
-             DBHMIN(J) = PRMS(2)
-             TOPD(J) = PRMS(3)
-             STMP(J) = PRMS(4)
-             FRMCLS(J) = PRMS(5)
-             METHC(J) = IFIX(PRMS(6))
-             SCFMIND(J) = PRMS(7)
-             SCFTOPD(J) = PRMS(8)
-             SCFSTMP(J) = PRMS(9)
-             9917 continue
-          end do
-       else
-          DBHMIN(ISPC) = PRMS(2)
-          TOPD(ISPC) = PRMS(3)
-          STMP(ISPC) = PRMS(4)
-          FRMCLS(ISPC) = PRMS(5)
-          METHC(ISPC) = IFIX(PRMS(6))
-          SCFMIND(ISPC) = PRMS(7)
-          SCFTOPD(ISPC) = PRMS(8)
-          SCFSTMP(ISPC) = PRMS(9)
-       end if
-       go to 7
+       INUM = 217-IACTK
+       go to (9925,9935),INUM
 
        !  CHANGE DEFECT STANDARDS FOR BOARD FOOT VOLUME. ADJUSTMENTS ARE
        !  BASED ON LINE SEGMENT DATA.

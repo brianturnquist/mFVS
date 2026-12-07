@@ -79,15 +79,21 @@ contains
        end if
     end if
 
-    !     CHECK FOR AMPERSANDS...IF THERE IS ONE, THEN BRANCH BACK AND
-    !     READ ANOTHER RECORD.
+    !     CHECK FOR TRAILING CONTINUATION AMPERSAND...IF THE LAST
+    !     NON-BLANK CHARACTER IS '&', ERASE IT AND READ ANOTHER RECORD.
+    !     (IGNORE '&&' LOGICAL AND OPERATORS.)
 
-    do J = I1,I2
-       if (CEXPRS(J).ne.'&') goto 20
-       I = J+1
-       CEXPRS(J) = ' '
-       goto 5
-       20 continue
+    do J = I2,I1,-1
+       if (CEXPRS(J).eq.' ') cycle
+       if (CEXPRS(J).eq.'&') then
+          if (J.gt.I1) then
+             if (CEXPRS(J-1).eq.'&') exit
+          end if
+          I = J+1
+          CEXPRS(J) = ' '
+          goto 5
+       end if
+       exit
     end do
 
     !     FIND THE LAST NON-BLANK CHARACTER.

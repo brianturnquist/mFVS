@@ -129,7 +129,7 @@ def check(build: Path, reference: Path) -> None:
                 assert [(r["Base index"], r["Donor index"], r["Method"]) for r in rows] == [
                     (r["base_index"], r["donor_index"], r["method"]) for r in crosswalk("IE,BM")
                 ]
-            with closing(sqlite3.connect(case / "iet01_Out.db")) as database:
+            with closing(sqlite3.connect(case / "iet01_out.db")) as database:
                 assert database.execute("select count(distinct CaseID) from FVS_Summary").fetchone()[0] > 1
                 volumes.append(database.execute("select Year, TCuFt, MCuFt from FVS_Summary order by 1,2,3").fetchall())
         assert len(volumes[0]) == len(volumes[1]) > 0 and volumes[0] != volumes[1]

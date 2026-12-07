@@ -225,8 +225,8 @@ contains
 
   subroutine FMKPOTFIRE(ICALL,KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IDPFLM, IPFLMB, IPFLME
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDPFLM
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -247,9 +247,6 @@ contains
             &' AND CANNOT BE INCLUDED WITH THE LANDSCAPE-LEVEL KEYWORDS')
        return
     end if
-
-    IPFLMB = IY(1)
-    IPFLME = IY(1) + 999
 
     if (LKECHO)write(JOSTND,810) KEYWRD
     810 format(/A8,'   THE POTENTIAL FIRE REPORT WILL BE PRINTED.')
@@ -1306,8 +1303,8 @@ contains
 
   subroutine FMKFUELREPT(KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IFMFLE, IDFUL, IFMFLB
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDFUL
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -1324,15 +1321,6 @@ contains
 
     if (IDFUL .eq.0) call GETID (IDFUL)
 
-    ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (CFG_LMETRICVAR) then
-       IFMFLB = -1
-       IFMFLE = -1
-    else
-       IFMFLB = IY(1)
-       IFMFLE = IY(1) + 999
-    end if
-
     if (LKECHO)write(JOSTND,2705) KEYWRD
 
     return
@@ -1343,8 +1331,8 @@ contains
 
   subroutine FMKMORTREPT(KEYWRD,LKECHO)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IFMMRB, IFMMRE, IDMRT
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDMRT
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -1361,15 +1349,6 @@ contains
 
     if (IDMRT .eq.0) call GETID (IDMRT)
 
-    ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (CFG_LMETRICVAR) then
-       IFMMRB = -1
-       IFMMRE = -1
-    else
-       IFMMRB = IY(1)
-       IFMMRE = IY(1) + 999
-    end if
-
     if (LKECHO)write(JOSTND,2805) KEYWRD
 
     return
@@ -1380,8 +1359,8 @@ contains
 
   subroutine FMKSOILHEAT(KEYWRD,LNOTBK,LKECHO,ARRAY)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IDSHEAT, ISHEATB, ISHEATE, SOILTP
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDSHEAT, SOILTP
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -1397,14 +1376,6 @@ contains
 
     if (IDSHEAT .eq.0) call GETID (IDSHEAT)
 
-    ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (CFG_LMETRICVAR) then
-       ISHEATB = -1
-       ISHEATE = -1
-    else
-       ISHEATB = -IY(1) ! WHEN NEGATIVE, A HEADING IS NEEDED.
-       ISHEATE = IY(1) + 999
-    end if
     SOILTP = 3
     if (LNOTBK(3)) SOILTP = INT(ARRAY(3))
     if (SOILTP .lt.1) SOILTP = 1
@@ -1421,8 +1392,8 @@ contains
 
   subroutine FMKCARBREPT(KEYWRD,LKECHO,ICALL)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IDCRPT, ICRPTB, ICRPTE
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDCRPT
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -1441,15 +1412,6 @@ contains
 
     if (IDCRPT .eq.0) call GETID (IDCRPT)
 
-    ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (CFG_LMETRICVAR) then
-       ICRPTB = -1
-       ICRPTE = -1
-    else
-       ICRPTB = IY(1)
-       ICRPTE = IY(1) + 999
-    end if
-
     if (LKECHO)write(JOSTND,4410) KEYWRD
 
     return
@@ -1461,8 +1423,8 @@ contains
 
   subroutine FMKCARBCUT(KEYWRD,LKECHO,ICALL)
     use GENRPT_MOD, only: GETID
-    use FMFCOM_MOD, only: IDCHRV, ICHRVB, ICHRVE
-    use CONTRL_MOD, only: JOSTND, IY
+    use FMFCOM_MOD, only: IDCHRV
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -1482,15 +1444,6 @@ contains
 
     if (IDCHRV .eq.0) call GETID (IDCHRV)
 
-    ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (CFG_LMETRICVAR) then
-       ICHRVB = -1
-       ICHRVE = -1
-    else
-       ICHRVB = IY(1)
-       ICHRVE = IY(1) + 999
-    end if
-
     if (LKECHO)write(JOSTND,4510) KEYWRD
 
     return
@@ -1502,8 +1455,7 @@ contains
 
   subroutine FMKCANFPROF(KEYWRD,LKECHO,ICALL,ICANPR)
     use DBSFMLINK_MOD, only: DBSFMLINK
-    use FMFCOM_MOD, only: ICFPB, ICFPE
-    use CONTRL_MOD, only: JOSTND, IY
+    use CONTRL_MOD, only: JOSTND
     implicit none
 
     include 'PRGPRM.f90'
@@ -1522,15 +1474,6 @@ contains
 
     ICANPR = 1
     call DBSFMLINK(ICANPR)
-
-    ! Preserve the original metric sentinel and imperial year window (bug 24).
-    if (CFG_LMETRICVAR) then
-       ICFPB = -1
-       ICFPE = -1
-    else
-       ICFPB = IY(1)
-       ICFPE = IY(1) + 999
-    end if
 
     if (LKECHO)write(JOSTND,4710) KEYWRD
 

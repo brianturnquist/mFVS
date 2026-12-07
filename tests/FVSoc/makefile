@@ -1,5 +1,5 @@
 
-all : oct01 oct02 OCRegen
+all : oct01 oct02 OCRegen OCMistletoe
 
 
 oct01 : 
@@ -26,6 +26,12 @@ OCRegen :
 	rm -f OCRegen.out OCRegen.sum
 	-../../bin/FVS --variant=oc --keywordfile=OCRegen.key
 	@echo "Test OCRegen ended"
+
+OCMistletoe :
+	@echo "Test OCMistletoe (FIX02: bug 4)"
+	rm -f OCMistletoe.db OCMistletoe.out OCMistletoe.sum
+	-../../bin/FVS --variant=oc --keywordfile=OCMistletoe.key
+	@echo "Test OCMistletoe ended"
 
 clean : 
 	rm -rfv oct.stop oct01.out oct01.sng oct01.sum FVS_Data.db FVSOut.db

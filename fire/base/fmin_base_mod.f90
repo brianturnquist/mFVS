@@ -37,9 +37,8 @@ contains
     use SPDECD_MOD, only: SPDECD
     use FMCOM_MOD, only: CANMHT, CBHCUT, FOLMC, NFMSVPX, ICANSP, ICBHMT, ISNGSM, JCOUT, JLOUT, &
          &LANHED, LFMON, LDYNFM, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, SNPRCL
-    use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, IFMBRB, IFMBRE, LOWDBH, MOISEX, PLSIZ, POTSEAS, &
-         &POTPAB, SURFVL
-    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, IY
+    use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, LOWDBH, MOISEX, PLSIZ, POTSEAS, POTPAB, SURFVL
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -208,9 +207,6 @@ contains
     !                        OPTION NUMBER 4 -- BURNREPT
 
     if (IDBRN .eq.0) call GETID (IDBRN)
-
-    IFMBRB = IY(1)
-    IFMBRE = IY(1) + 999
 
     if (LKECHO)write(JOSTND,415) KEYWRD
     415 format(/A8,'   THE BURN CONDITIONS REPORT WILL BE WRITTEN',&

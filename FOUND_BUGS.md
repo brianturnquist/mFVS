@@ -141,7 +141,13 @@ As a result, **every infected tree (DMR ≥ 1) of a host species with index 11 o
 
 **Suggested fix:** rename the four mislabelled blocks in each file to `AHGP`. This changes CA, OC and WS results whenever infected trees of those species are present.
 
-**Upstream:** USFS made this fix in `misintca.f`, `misintoc.f` and `misintws.f` in staging merge `5d725206` (4 December 2026). mFVS has not ported it (MRG01).
+**Status:** repaired 7 December 2026 (FIX02) in `vbase/misint_family_mod.f90`, as in USFS `5d725206`. The `CAMistletoe`, `OCMistletoe` and `WSMistletoe` decks infect one such species at DMR 3. CA and WS now match official FVS at `5d725206` exactly; OC was not built there.
+
+| Deck | Host | Mean host height, before | After | Stand total cubic volume, before | After |
+|---|---|---:|---:|---:|---:|
+| CA, 2030 | PP | 48.2 ft | 94.7 ft | 9,154 | 9,464 |
+| OC, 2010 | PP | 37.6 ft | 58.5 ft | 3,962 | 3,989 |
+| WS, 2030 | WP | 17.3 ft | 44.6 ft | 9,300 | 9,615 |
 
 ---
 
@@ -699,6 +705,12 @@ source; present in `c2105365`. Unfixed. M07a preserves this rule in the
 shared routine; direct drivers exercise it, while Canadian integrated
 simulation acceptance remains limited by bug 5. M08d/M08e subsequently
 extract the DWDCVOUT/FUELOUT requests without changing these contracts.
+**Repaired 7 December 2026 (FIX02).** As in USFS `5d725206`, the report-year
+variables are gone from every variant. A DATABASE keyword alone now fills its
+fire table; the printed report needs its FMIN keyword. `BCFire` and `ONFocused`
+print the report. `IEFireTables` covers tables without printed reports and
+matches the official tables. One difference from the official code: text for a
+report that nobody requested is not written to the scratch file.
 
 The metric branch of FMDOUT decides whether to produce each report from the
 begin variable alone: the report is skipped when it is greater than zero.
@@ -736,7 +748,8 @@ off or leaves the all-fuels report off.
 by `metric/fire/vbase/fmfout.f90`, with option 4 in `metric/fire/base/fmin.f90`.
 **Status:** confirmed during M10 by source tracing and block checks in
 current code and `c2105365:metric/fire/vbase/fmfout.f` /
-`c2105365:metric/fire/base/fmin.f`. Unfixed; M10a preserves it in the helper.
+`c2105365:metric/fire/base/fmin.f`. M10a preserved it in the helper.
+**Repaired 7 December 2026 (FIX02)** with bug 24.
 
 BURNREPT assigns `IFMBRB = IY(1)` and `IFMBRE = IY(1)+999`. The metric
 FMFOUT section executes only when `IFMBRB < 0` and `IFIRE >= 0`, ignoring
@@ -3340,8 +3353,13 @@ current AK program and the AK program built before the merge with
 REAL". The same deck completed in IE and CS, and in AK with NOECHO. The
 original F77 at `c2105365` has the same WRITE and FORMAT.
 
-**Status.** Unfixed. The shared reader keeps the statement. A repair
-would write ARRAY(3) to ARRAY(7).
+**Status.** Repaired 7 December 2026 (FIX02), by porting USFS `5d725206`, which
+removes the statement. In every variant, VOLUME and BFVOLUME now apply from the
+start of the run. A date, or a place between THEN and ENDIF, is ignored with
+warning FVS55. VOLEQNUM gives the same warning between THEN and ENDIF, while
+MCDEFECT and BFDEFECT are scheduled there. Runs that relied on dated VOLUME or
+BFVOLUME changes will give different volumes. The `AKVolumeDate` deck stopped
+before the repair and now matches official FVS.
 
 ## 108. A species group can contain another group's negative number
 
@@ -3516,8 +3534,9 @@ listing says "THE POTENTIAL FIRE REPORT WILL BE PRINTED", but the report never
 appears. BC was checked by reading the source. The original F77 at `c2105365`
 has the same test.
 
-**Status.** Unfixed. Found 7 December 2026 while writing the completion plan.
-FIX02 ports the upstream fix. It will also expose bug 26, which this one hides.
+**Status.** Found 7 December 2026 while writing the completion plan. Repaired the
+same day (FIX02) with bug 24. `ONFocused` and `BCFire` now print the report. The
+repair exposes bugs 26 and 120.
 
 ## 117. IE's MAICAL debug line reads SITEAR(0)
 
@@ -3555,3 +3574,47 @@ the same values:
 **Status.** Unfixed. Found 7 December 2026 while preparing
 [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md), entry 16, which gives the fix: end the
 loop after the code that applies each FIXMORT.
+
+## 119. Official FVS prints a soil heating report for every simulated fire
+
+**Variants.** All, in official FVS from `5315d09e`. mFVS is not affected.
+
+**Location.** `fire/vbase/fmsoilheat.f` in USFS `5d725206`. The removal of the
+report-year variables also removed `IF (ISHEATB .EQ. 9999) RETURN`, which skipped
+the report unless SOILHEAT was given.
+
+**Confirmation.** Official IE prints the FOFEM soil heating report for the
+`IEFireTables` deck, which has SIMFIRE but not SOILHEAT.
+
+**Status.** Not ported. FIX02 replaces the removed test with
+`if (IDSHEAT .eq.0) return`, because SOILHEAT sets that report ID.
+
+## 120. ON potential fires use no fuel model in years without a fire
+
+**Variant.** ON. Hidden by bug 116 until FIX02.
+
+**Location.** `metric/fire/vbase/fmpofl_metric_mod.f90:175`. FMPOFL selects fuel
+models again for CR, CS, LS, SN, TT and UT, but not for ON. FMCFMD2 leaves the
+selection to FMPOFL for those variants and for ON, and FMBURN includes ON.
+
+**Confirmation.** In `ONFocused`, the potential-fire report shows a fuel model
+only in 2014, the year of the simulated fire. Flame lengths are zero in the other
+years. Adding `'ON'` to the list gives fuel model 186 in all six years, with
+severe flame lengths of 0.6 to 0.8 m. Nothing else in the listing or summary
+changed. USFS `5d725206` has the same list in `metric/fire/vbase/fmpofl.f:157`.
+
+**Status.** Unfixed. Found 7 December 2026 during FIX02. Assigned to FIX06.
+
+## 121. The `/=` operator is not recognized in expressions
+
+**Variants.** All, since FIX02 ported the symbolic operators.
+
+**Location.** `base/algkey_mod.f90` lists `/=` as "not equal", but
+`base/algcmp_mod.f90` reads the `/` as division before it looks for symbolic
+operators.
+
+**Confirmation.** Official AK at `5d725206` rejects `BTPA /= 5` with FVS12 and
+accepts `BTPA != 5`. mFVS has the same statements.
+
+**Status.** Unfixed. Found 7 December 2026 during FIX02. Use `!=` or `NE`. A repair
+would test for `/=` before division. Assigned to FIX04.

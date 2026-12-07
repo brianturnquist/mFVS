@@ -23,9 +23,8 @@ contains
     use METRIC_MOD, only: ACRTOHA, TITOTM, FT3PACRTOM3PHA
     use FMCOM_MOD, only: CROWNW, CWD, CWD2B, CWD2B2, CWDVOL, CWDCOV, DBHS, DENIH, DENIS, FLIVE, &
          &FMPROB, FUAREA, HTIH, HTIS, JLOUT, NSNAG, OLDCRW, SPS, TONRMC, TONRMS, TONRMH, V2T
-    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, IFLALB, IFLALE, IDFLAL, IFAPAS, IDWPAS, &
-         &IDCPAS, IDDWRP, IDDWCV, IDWRPB, IDWRPE, IDWCVB, IDWCVE, BIOCON, BIOLIVE, BIOREM, &
-         &BIOSNAG, BIODDW, BIOFLR, BIOSHRB
+    use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, IDFLAL, IFAPAS, IDWPAS, IDCPAS, IDDWRP, IDDWCV, &
+         &BIOCON, BIOLIVE, BIOREM, BIOSNAG, BIODDW, BIOFLR, BIOSHRB
     use ARRAYS_MOD, only: DBH, HT, ICR, ISP
     use PLOT_MOD, only: MGMID, NPLT
     use CONTRL_MOD, only: ICYC, ITRN, JOSTND
@@ -64,13 +63,10 @@ contains
     !.... VARIABLE DECLARATIONS.
     ! Variables
     real    :: TOTSNG(2),TOTLIV(2),TONREM,CONV,CONV2
-    logical :: DEBUG,LPRINT,LPRINT2,LPRINT3,LMERCH
+    logical :: DEBUG,LMERCH
     integer :: IYR,JROUT,I,J,K,L,ISZ,JSZ,KSZ,KSP,IDC,ITM,ITON,JS,II,DBSKODE,CRWNRTO
     real    :: TOTDUF,TOTLIT,SNVIS,SNVIH,ACRES,TOTFOL,TOTCON,D,H,X,VT,TOTSTD,TOTFUL,TOTSUR,SMALL2,&
          &LARGE2,LARGE12,CWDDEN(2,4),V1(16),V2(14)
-    LPRINT = .false.
-    LPRINT2 = .false.
-    LPRINT3 = .false.
 
     !     CHECK FOR DEBUG.
 
@@ -82,43 +78,11 @@ contains
 
     call GETLUN (JROUT)
 
-    if (DEBUG) write(JOSTND,40) IFLALB,IFLALE,IDFLAL,&
-         &JROUT,NSNAG
-    40 format(' FMDOUT: IFLALB=',I5,' IFLALE=',I5,&
-         &' IDFLAL=',I5,' JROUT=',I3,' NSNAG=',I5)
+    if (DEBUG) write(JOSTND,40) IDFLAL,JROUT,NSNAG
+    40 format(' FMDOUT: IDFLAL=',I5,' JROUT=',I3,' NSNAG=',I5)
 
-    !     FIRST CHECK TO SEE IF WE NEED TO DO THIS FOR FUELS REPORTING
-    !     IF THIS YEAR IS WITHIN THE REPORTING PERIOD, SET THE
-    !     PRINT FLAG TO TRUE (DEFAULT IS FALSE)
-
-    LPRINT = .true.
-    LPRINT2 = .true.
-    LPRINT3 = .true.
-    if (CFG_LMETRICVAR) then
-       if (IFLALB .gt.0) LPRINT = .false.
-       if (IDWRPB .gt.0) LPRINT2 = .false.
-       if (IDWCVB .gt.0) LPRINT3 = .false.
-    else
-       if (IYR .eq.0.and. IYR.eq. IFLALE) goto 45
-
-       if (IYR .lt. IFLALB .or. IYR .gt. IFLALE) LPRINT = .false.
-
-       45 continue
-
-       !     DO THIS AGAIN FOR THE DOWN WOOD VOLUME AND COVER REPORTS
-
-       if (IYR .eq.0.and. IYR.eq. IDWRPE) goto 46
-
-       if (IYR .lt. IDWRPB .or. IYR .gt. IDWRPE) LPRINT2 = .false.
-
-       46 continue
-
-       if (IYR .eq.0.and. IYR.eq. IDWCVE) goto 47
-
-       if (IYR .lt. IDWCVB .or. IYR .gt. IDWCVE) LPRINT3 = .false.
-
-       47 continue
-    end if
+    !     THE DATABASE KEYWORDS CONTROL THE TABLES. THE PRINTED REPORTS NEED
+    !     A REPORT ID, WHICH THEIR FMIN KEYWORDS SET.
 
     !     Zero the summation columns (index 1=3 and 4=5)
 
@@ -412,9 +376,6 @@ contains
        end do
     end do
 
-    !     STOP HERE IF WE ARE NOT PRINTING THE FUELS REPORT
-    if (.not. LPRINT) goto 750
-
     !     CALL THE DBS MODULE TO OUTPUT FUEL DATA TO A DATABASE
 
     DBSKODE = 1
@@ -446,7 +407,7 @@ contains
             &NINT(TOTSTD),NINT(TOTFUL),NINT(TOTCON),NINT(TONREM),DBSKODE)
        if (DEBUG) write(JOSTND,*) ' FMDOUT: AFTER DBSFUELS'
     end if
-    if (DBSKODE.eq.0) goto 750
+    if (DBSKODE.eq.0 .or. IDFLAL.eq.0) goto 750
 
     !     IF HEADER REQUESTED AND THIS IS THE FIRST OPPORTUNITY TO PRINT
     !     IT, THEN DO SO.
@@ -527,9 +488,6 @@ contains
          &F5.1,1X,F6.2,1X,3(F5.1,1X),I5,1X,I5,1X,I5,I6,1X,I6)
 
     750 continue
-    !     STOP HERE IF WE ARE NOT PRINTING THE DOWN WOOD VOLUME REPORT
-    if (.not. LPRINT2) goto 850
-
     !     CALL THE DBS MODULE TO OUTPUT DOWN WOOD VOLUME REPORT TO A DATABASE
 
     DBSKODE = 1
@@ -563,7 +521,7 @@ contains
     end if
 
     call DBSFMDWVOL(IYR,NPLT,V1,16,DBSKODE)
-    if (DBSKODE.eq.0) goto 850
+    if (DBSKODE.eq.0 .or. IDDWRP.eq.0) goto 850
 
     !     IF HEADER REQUESTED AND THIS IS THE FIRST OPPORTUNITY TO PRINT
     !     IT, THEN DO SO.
@@ -614,9 +572,6 @@ contains
          &3X, 3(I6,1X),3(I7,1X),2(I8,1X))
 
     850 continue
-    !     STOP HERE IF WE ARE NOT PRINTING THE DOWN WOOD COVER REPORT
-    if (.not. LPRINT3) return
-
     !     CALL THE DBS MODULE TO OUTPUT DOWN WOOD COVER REPORT TO A DATABASE
 
     DBSKODE = 1
@@ -639,7 +594,7 @@ contains
     V2(14) = CWDCOV(3,10,1,5)
 
     call DBSFMDWCOV(IYR,NPLT,V2,14,DBSKODE)
-    if (DBSKODE.eq.0) return
+    if (DBSKODE.eq.0 .or. IDDWCV.eq.0) return
 
     !     IF HEADER REQUESTED AND THIS IS THE FIRST OPPORTUNITY TO PRINT
     !     IT, THEN DO SO.

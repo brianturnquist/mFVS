@@ -1,12 +1,12 @@
 
-all : akt01 akt02 AKExtStubs AKRegen
+all : akt01 akt02 AKExtStubs AKRegen AKVolumeDate test_symbolic_ops_allfunc test_symbolic_ops_negative
 
 akt01 : 
 	@echo Test akt01, basic functionality 
 	../../bin/FVS --variant=ak --keywordfile=akt01.key
 	grep -v "\-999" akt01.sum      > akt01.tmp
 	grep -v "\-999" akt01.sum.save > akt01.tmp.save
-	-diff -w akt01.tmp akt01.tmp.save
+	-diff -w -s akt01.tmp akt01.tmp.save
 	rm akt01.tmp akt01.tmp.save
 	@echo Test akt01 ended
 
@@ -16,7 +16,7 @@ akt02 :
 	../../bin/FVS --variant=ak --restart=akt.stop
 	grep -v "\-999" akt01.sum      > akt01.tmp
 	grep -v "\-999" akt01.sum.save > akt01.tmp.save
-	-diff -w akt01.tmp akt01.tmp.save
+	-diff -w -s akt01.tmp akt01.tmp.save
 	rm akt01.tmp akt01.tmp.save
 	@echo Test akt02 ended
 
@@ -31,6 +31,24 @@ AKRegen :
 	rm -f AKRegen.out AKRegen.sum
 	-../../bin/FVS --variant=ak --keywordfile=AKRegen.key
 	@echo "Test AKRegen ended"
+
+AKVolumeDate :
+	@echo "Test AKVolumeDate (FIX02: bug 107)"
+	rm -f AKVolumeDate.db AKVolumeDate.out AKVolumeDate.sum
+	-../../bin/FVS --variant=ak --keywordfile=AKVolumeDate.key
+	@echo "Test AKVolumeDate ended"
+
+test_symbolic_ops_allfunc :
+	@echo "Test test_symbolic_ops_allfunc (FIX02: symbolic operators, USFS deck)"
+	rm -f test_symbolic_ops.db test_symbolic_ops_allfunc.out test_symbolic_ops_allfunc.sum
+	-../../bin/FVS --variant=ak --keywordfile=test_symbolic_ops_allfunc.key
+	@echo "Test test_symbolic_ops_allfunc ended"
+
+test_symbolic_ops_negative :
+	@echo "Test test_symbolic_ops_negative (FIX02: malformed symbolic operators, USFS deck)"
+	rm -f test_symbolic_ops_negative.out test_symbolic_ops_negative.sum
+	-../../bin/FVS --variant=ak --keywordfile=test_symbolic_ops_negative.key
+	@echo "Test test_symbolic_ops_negative ended"
 
 clean : 
 	rm -rfv akt.stop akt01.out akt01.sng akt01.sum FVS_Data.db FVSOut.db
