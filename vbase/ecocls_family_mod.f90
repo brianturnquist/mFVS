@@ -14,7 +14,7 @@
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365. Port an upstream change to
 ! one of these files into its table, or into ECOCLS_LOOKUP if it changes
-! the lookup; a port is a model change (MODERNIZATION_PLAN.md, MRG01).
+! the lookup; a port is a model change (COMPLETION_PLAN.md, FIX02).
 !   ECOCLS_BM  bm/ecocls.f   BM
 !   ECOCLS_CA  ca/ecocls.f   CA, OC
 !   ECOCLS_EC  ec/ecocls.f   EC

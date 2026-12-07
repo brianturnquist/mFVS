@@ -258,7 +258,7 @@ include_directories(BEFORE ${includeDirs} "${CMAKE_CURRENT_BINARY_DIR}")
 
 if(FVS_SPLIT_LANGUAGES)
     # The library links its C code from two DLLs, and the program links the
-    # library. This path has not been qualified (see MODERNIZATION_PLAN.md).
+    # library. This path has not been qualified (see 48de2325:MODERNIZATION_PLAN.md).
     add_library(FVSsql SHARED ${CsourceSQL})
     add_library(FVSfofem SHARED ${CsourceFFE})
     add_library(FVS_library SHARED ${FsourceFVS} ${FortranHeaders})

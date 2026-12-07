@@ -48,11 +48,11 @@ Defects found along the way are deliberately *not* fixed during modernization, b
 
 Planned next steps:
 
-1. Fix remaining recorded bugs as separate, documented model changes.
-2. Finish consolidating duplicated routines, including the remaining metric copies used by BC and ON.
-3. Decide on the conditional follow-ons in [MODERNIZATION_PLAN.md](MODERNIZATION_PLAN.md):
-   configurable components, explicit per-stand state, merged variant
-   implementations and removal of dormant code.
+1. Fix the remaining recorded bugs as separate, documented model changes.
+2. Finish merging duplicated routines, including the remaining metric copies used by BC and ON.
+3. Remove `_mod` and `_family` from the source file names.
+
+The tasks are in [COMPLETION_PLAN.md](COMPLETION_PLAN.md).
 
 ## Variants
 
@@ -100,20 +100,19 @@ process to run another variant at the same time.
 Add `--component-config=FILE` to print the startup component report and
 the selected variant's native species mapping. An empty file reports all
 defaults. The option is also available through `fvsSetCmdLineC`, whose
-space-delimited command string requires a path without whitespace. SP20
-records the file syntax and the prerequisites for selecting donor variants.
-[Component configuration](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+space-delimited command string requires a path without whitespace.
+[Selecting donors](COMPONENTS.md#selecting-donors)
 
 Run `FVS --species-crosswalk=IE,BC` to inspect the CSV mapping from
 Inland Empire species to British Columbia donor species. The table
 includes the native codes, donor index and match method for every row.
 For an unresolved row, the query accepts `--surrogate=BASE_INDEX:DONOR_CODE`
-or `--surrogate=BASE_INDEX:#DONOR_INDEX`. [Species crosswalk](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+or `--surrogate=BASE_INDEX:#DONOR_INDEX`.
 
 For a fresh research run, put `bark-ratio=BM` or `bark-ratio=KT` in the
 component configuration file. To resolve an unmapped row, add a
 `bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The pilot also accepts
-a numeric donor index after the colon. [Bark-ratio pilot](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+a numeric donor index after the colon.
 
 The same file can select donors for `height-diameter`, `crown-width`,
 `fire` and `snags`, for example `crown-width=BM`. Each component takes its
@@ -121,7 +120,7 @@ own `COMPONENT-surrogate=BASE_INDEX:DONOR_CODE` lines. The BM, PN, SO and
 WC height-diameter equations also need a donor forest code, given as
 `height-diameter-location=616`. The other components remain fixed to the
 default variant. Donor selection is for research comparisons and rejects
-`--stoppoint` and `--restart`. [Component donors](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+`--stoppoint` and `--restart`.
 
 [COMPONENTS.md](COMPONENTS.md) lists the equations each variant uses, the
 donors each base accepts and when a donor is a defensible research choice.
@@ -190,7 +189,7 @@ Empty and Debug configurations use the GNU Make Fortran optimization unless
 current CMake (Rtools' own CMake is too old) and add `-G "MSYS Makefiles"`
 when configuring, because CMake otherwise chooses Visual Studio where it
 is installed. The CMake build is qualified on macOS, Linux and Windows
-([SP16 in the modernization plan](MODERNIZATION_PLAN.md#phase-7-one-program)).
+([SP16 in the earlier plan](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#phase-7-one-program)).
 Visual Studio with Intel Fortran is not supported.
 
 On Windows the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVS.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.

@@ -85,7 +85,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
 
 ### Tasks
 
-- [ ] **FIX01: prepare.**
+- [x] **FIX01: prepare.**
   - Replace the links to `MODERNIZATION_PLAN.md` in README, Contributing,
     COMPONENTS, MODULE_INVENTORY, `bin/CMakeLists.txt`,
     `tests/parity/check_merged_families.py` and the headers of
@@ -106,6 +106,14 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
     only be reached through the API, because BFVOLUME now replaces methods 2
     and 7 with 6. 109 also affects TT.
   - Close bug 7. The table is right and the old comment is gone.
+
+  *Done 7 December 2026.* Original F77 matches 22 of 24 defaults, as expected
+  (BC and ON stop at bug 5). All 34 merged families and the 5,740 INITRE cases
+  pass. FMVINIT's probe first needed a helper that DOR10 had removed. All 24
+  defaults match SP17 and `e4a941a8`, and all 14,585 SP17 state checkpoints
+  match. `check_state_images.py --reference COMMIT` now compares module storage.
+  Bug 109 also affects WS. Runs confirmed 116 in ON and 118 in mFVS.
+  `CORRECTED_REFERENCE` stays at SP17 because no results changed.
 
 - [ ] **FIX02: port the upstream fixes.** Fetch upstream first, and check
   whether anything newer fixes another open bug.

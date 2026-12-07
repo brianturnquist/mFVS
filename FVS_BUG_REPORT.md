@@ -913,7 +913,7 @@ Model results are not affected. The fixes are proposed.
 | 90 | OP, PN, WC | `op/htgf.f:435`, `wc/htgf.f:410` | Prints `MAPPHD`, which is never set | 45 |
 | 91 | U.S. variants | `vvolume/fvsvol.f:277` and the board-foot equivalent | Prints the retired variable `I1` | 56 |
 | 92 | All | `estb/esnutr.f:395`, `strp/esnutr.f:315` | Prints `IDT` unset for automatic tallies | 100 |
-| 93 | TT, UT | `tt/crown.f:401`, `ut/crown.f:389` | Prints `HF` instead of `H` for dead trees | 109 |
+| 93 | TT, UT, WS | `tt/crown.f:401`, `ut/crown.f:389`, `ws/crown.f:543` | Prints `HF` instead of `H` for dead trees | 109 |
 | 94 | IE | `ie/maical.f:41` | Reads `SITEAR(0)` when no site species is set | 117 |
 
 ### Argument mismatches with no known effect

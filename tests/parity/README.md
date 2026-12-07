@@ -351,12 +351,20 @@ reasons in `UNREACHABLE`. The full check takes about three minutes. The
 static check projects the entire shared parser onto each original,
 including all keyword handlers and report formats.
 
-## State images (MOD25)
+## State images (MOD25, FIX01)
 
 ```sh
-python3 -B tests/parity/check_state_images.py --work /private/tmp/mfvs-state --with-bug-92
+python3 -B tests/parity/check_state_images.py --work /private/tmp/mfvs-state --reference 3ecc8af7 --with-bug-92
+python3 -B tests/parity/check_state_images.py --work /private/tmp/mfvs-state --reference HEAD
 python3 -B tests/parity/check_state_images.py --owners
 ```
+
+The second command compares the working tree with a commit whose state is
+already in modules. Use it once model fixes have moved the results away from
+SP17. It adds a reporting procedure to each state module in both disposable
+trees, so it covers every variable of those modules, private ones included.
+Variables that only one version declares are listed as not compared. The
+tool chooses the method from the reference's sources.
 
 The first command compares the storage of every former COMMON member with
 SP17. It extracts SP17 and copies the working tree into `--work`, builds a

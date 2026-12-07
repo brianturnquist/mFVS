@@ -1,6 +1,6 @@
 """Check merged variant families against the implementations they replaced.
 
-MRG02 onwards (MODERNIZATION_PLAN.md, MRG01 "Bit-identity checks"). Each
+MRG02 onwards (48de2325:MODERNIZATION_PLAN.md, MRG01 "Bit-identity checks"). Each
 family module begins with an upstream provenance header that lists its
 tables, the upstream file each came from and the variants each serves. The
 original of a table is <directory of that upstream file>/<family>_<table>_mod.f90
@@ -7694,6 +7694,11 @@ def gcov_command() -> str:
     return versioned if subprocess.run(["which", versioned], capture_output=True).returncode == 0 else "gcov"
 
 
+# Dependencies that the probe takes from the pre-merge revision. FMVINIT's
+# originals call LOAD_FIRE_SPECIES_ROW, which DOR10 removed.
+FROZEN_DEPENDENCIES = {"fire/base/fmspecies_mod.f90"}
+
+
 def run_probe(family: str, tables, revision: str, work: Path) -> list[str]:
     errors = []
     probe = work / family.lower()
@@ -7708,7 +7713,8 @@ def run_probe(family: str, tables, revision: str, work: Path) -> list[str]:
     (probe / "fixtures.f90").write_text(FIXTURES)
     order = ["fixtures.f90"]
     for name in PROBE_DEPENDENCIES.get(family, ()):
-        (probe / Path(name).name).write_text((ROOT / name).read_text())
+        frozen = name in FROZEN_DEPENDENCIES
+        (probe / Path(name).name).write_text(git_show(revision, name) if frozen else (ROOT / name).read_text())
         order.append(Path(name).name)
     for index, text in enumerate(originals):
         (probe / f"original_{index}.f90").write_text(text)

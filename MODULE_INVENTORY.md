@@ -879,7 +879,7 @@ DOR07 later removed INFO, leaving SITEFPRM's four layouts.
 The FIAVBC guard retired `pltchr_` and preserves the existing owners of its
 character fields. With the same guard applied to the disposable SP17
 reference, the state audit compared all 1,817 members and 14,585 checkpoints
-with only CASEID masked. [Phase 9 results](MODERNIZATION_PLAN.md#phase-9-acceptance)
+with only CASEID masked. [Phase 9 results](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#phase-9-acceptance)
 
 ## Variant configuration and name collisions (SP01, SP02)
 

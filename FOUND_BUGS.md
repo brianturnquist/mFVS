@@ -291,7 +291,7 @@ cases now use plausible diameter/height pairs; R9DIB remains unrepaired.
 
 ## 7. Historical NC crown-mapping comment disagrees with its table
 
-**Status:** stale documentation, not a demonstrated numerical defect; recorded during C04 on 14 November 2026.
+**Status:** closed 7 December 2026 without a code change. The table is right, and the old comment is gone. Recorded during C04 on 14 November 2026 as stale documentation, not a demonstrated numerical defect.
 **Variant:** NC, species 12 (coast redwood).
 
 The old `fire/nc/fmcrow.f90` comment says coast redwood maps to equation 3, but the twelfth `ISPMAP` value is 19. Original F77 `c2105365:fire/nc/fmcrow.f` has the same comment and value (lines 71–74). `fire/base/fmcroww.f90` identifies equation 3 as Douglas-fir and equation 19 as giant sequoia/coast redwood, which supports treating the old comment as stale rather than changing the table.
@@ -2892,7 +2892,8 @@ files, so compare it with a restarted reference run.
 
 ## 88. FERTILIZ on a stand without trees divides zero by zero
 
-**Variants:** AK, BM and CA, the defaults that bind FFERT_BASE.
+**Variants:** all 22 U.S. variants, which bind FFERT_BASE. BC and ON use a
+stub. (Corrected 7 December 2026; this entry first listed AK, BM and CA.)
 
 **Location:** `base/ffert_base_mod.f90:141`, `CDFGF = (RELDSP(3) +
 RELDSP(4))/RELDEN`; the same statement is at `base/ffert.f:128` in pinned
@@ -2904,7 +2905,8 @@ In the treatment cycle, RELDEN (stand CCF) and both RELDSP values were zero.
 The division raised an invalid operation, which the Make build's trap flags
 turn into SIGILL on Apple silicon, so the run ended. The same deck stops
 the same way in `e04c9d7b`. With tree records, the decks run. No regression
-deck schedules FERTILIZ in these variants. Unfixed.
+deck schedules FERTILIZ in these variants. Official FVS also stops in IE with
+NOTREES and FERTILIZ in cycle 1. Unfixed.
 
 **Suggested fix:** skip the species-composition check, or treat the share
 as zero, when RELDEN is zero. Then compare the warnings and growth with an
@@ -3122,8 +3124,9 @@ copies of the coefficients for the one call.
 
 ## 97. EM board-foot volume reads an unset VT for METHB 2 and 7
 
-**Variant.** EM, when a species' board-foot method (`METHB`, set by the
-BFVOLUME keyword) is 2 or 7.
+**Variant.** EM, when a species' board-foot method (`METHB`) is 2 or 7.
+Only the API can set these methods (`fvsSpeciesAttr`, `bfmeth`), because the
+BFVOLUME keyword replaces them with 6. (Corrected 7 December 2026.)
 
 **Location.** BFVOL_EM skips the `VT = 0.0` that the IE, BM, NC and SO
 versions run before the METHB 2 and 7 branch to label 15. It then adds
@@ -3363,10 +3366,12 @@ reject a negative member with the existing species warning.
 
 ## 109. UT's crown debug report prints an unset height for dead trees
 
-**Variant.** UT, with DEBUG for CROWN.
+**Variants.** UT, TT and WS, with DEBUG for CROWN. (TT and WS added
+7 December 2026, from the source.)
 
 **Location.** `vbase/crown_family_mod.f90`, dead-tree pass, species 17–19
-and 22. The line labelled `I,H,BA,CL,ICRI=` writes HF, the height after
+and 22. TT has the same line in `tt/crown_tt_mod.f90:403` (species 15 and 18)
+and WS in `ws/crown_ws_mod.f90:543` (species 21). The line labelled `I,H,BA,CL,ICRI=` writes HF, the height after
 growth of a live tree, instead of H. HF is unset if no live woodland tree
 was processed in that call.
 
@@ -3376,7 +3381,7 @@ program before MRG02 and the current program all printed a height of 0.0
 for both dead trees. The original F77 at `c2105365` has the same WRITE. The
 crown ratios use H and are not affected.
 
-**Status.** Unfixed. MRG03e keeps the statement. HF is now a module
+**Status.** Unfixed. MRG03e keeps the statement. In UT, HF is now a module
 variable, so the value printed is that of the last live woodland tree,
 or zero. A repair would write H.
 
@@ -3495,3 +3500,58 @@ measured.
 
 **Status.** Unfixed. Found during DOR08. Using SO's form could change EC
 small-tree growth, so it needs a separate model decision.
+
+## 116. BC and ON print no potential-fire report
+
+**Variants.** BC and ON, when the inventory year is above zero.
+
+**Location.** `metric/fire/vbase/fmpofl_metric_mod.f90:315`,
+`if (IPFLMB .gt.0) return`. POTFIRE sets IPFLMB to the inventory year, so FMPOFL
+returns before it writes the printed report or the database tables. The U.S.
+routine tests the year against IPFLMB and IPFLME. Bugs 24 and 25 have the same
+cause.
+
+**Confirmation.** The ONFocused deck requests POTFIRE for a 2004 inventory. Its
+listing says "THE POTENTIAL FIRE REPORT WILL BE PRINTED", but the report never
+appears. BC was checked by reading the source. The original F77 at `c2105365`
+has the same test.
+
+**Status.** Unfixed. Found 7 December 2026 while writing the completion plan.
+FIX02 ports the upstream fix. It will also expose bug 26, which this one hides.
+
+## 117. IE's MAICAL debug line reads SITEAR(0)
+
+**Variant.** IE, with DEBUG for MAICAL and no site species set.
+
+**Location.** `vbase/maical_family_mod.f90:121`. The debug WRITE prints
+`SITEAR(ISISP)` before the statement that changes a zero ISISP to 3.
+
+**Confirmation.** By source inspection, during MRG03. The original F77 at
+`c2105365` has the same order in `ie/maical.f`. Model results are not affected.
+
+**Status.** Unfixed. A repair would set the default species before the WRITE.
+
+## 118. AK applies only the last FIXMORT in a cycle
+
+**Variant.** AK.
+
+**Location.** `ak/morts_ak_mod.f90:443-505`. The loop over the scheduled FIXMORTs
+ends before the code that applies them, so only the last one takes effect,
+although all of them are marked as done. In the other variants the loop includes
+that code.
+
+**Confirmation.** Trees per acre in 2000 for the first stand of `akt01.key`, with
+each FIXMORT in 1990 at a rate of 0.9. mFVS at `e4a941a8` and official FVS give
+the same values:
+
+| FIXMORT | Now | With the fix, in official FVS |
+|---|---:|---:|
+| None | 615 | 615 |
+| WH | 449 | 449 |
+| YC | 515 | 515 |
+| WH, then YC | 515 | 349 |
+| YC, then WH | 449 | 349 |
+
+**Status.** Unfixed. Found 7 December 2026 while preparing
+[FVS_BUG_REPORT.md](FVS_BUG_REPORT.md), entry 16, which gives the fix: end the
+loop after the code that applies each FIXMORT.

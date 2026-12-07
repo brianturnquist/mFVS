@@ -65,12 +65,16 @@ def repair_bug_114(tree: Path) -> None:
     """Blank ON's volume-equation text in a pinned reference, as the repair does.
 
     The pinned sources leave its last byte unset, which spoils the INSERT for
-    ON's FVS_InvReference table (FOUND_BUGS.md, bug 114).
+    ON's FVS_InvReference table (FOUND_BUGS.md, bug 114). Later references
+    already have the repair and stay as they are.
     """
     path = tree / "canada/on/sitset_on_mod.f90"
     if not path.is_file():
         path = tree / "canada/on/sitset.f90"
-    text, count = re.subn(rb"VOLEQ\(1:7\)( *= *'900(?:DVEE|CLKE)')", rb"VOLEQ\1", path.read_bytes())
+    original = path.read_bytes()
+    if len(re.findall(rb"VOLEQ *= *'900(?:DVEE|CLKE)'", original)) == 4:
+        return
+    text, count = re.subn(rb"VOLEQ\(1:7\)( *= *'900(?:DVEE|CLKE)')", rb"VOLEQ\1", original)
     if count != 4:
         raise RuntimeError(f"Cannot identify the bug 114 assignments in {path}")
     path.write_bytes(text)

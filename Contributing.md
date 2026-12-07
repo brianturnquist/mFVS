@@ -58,7 +58,7 @@ equivalent uses the archived sources:
 
 The original BC/ON test decks stop while reading keywords. Both variants now have separately verified keyword, volume, expression and summary repairs, so their pristine-reference comparisons differ. BC StandStructure now completes without its expression-related STOP 20 (see [FOUND_BUGS.md](FOUND_BUGS.md)). Compare restructuring against a reproducible corrected reference and its immediate baseline, while keeping the original-F77 comparison separate. Using a deliberately repaired baseline does not establish pristine-original Canadian simulation parity.
 
-Run comparisons in temporary directories and discard generated outputs and build copies when finished. Update [the modernization plan](MODERNIZATION_PLAN.md) and record newly found bugs in `FOUND_BUGS.md`. Do not keep test-result archives, logs, compiler dumps, receipts or separate completion reports in the repository.
+Run comparisons in temporary directories and discard generated outputs and build copies when finished. Update [the completion plan](COMPLETION_PLAN.md) and record newly found bugs in `FOUND_BUGS.md`. Do not keep test-result archives, logs, compiler dumps, receipts or separate completion reports in the repository.
 
 ## How the build works
 

@@ -10,7 +10,7 @@ substitution is a defensible research choice.
 For a particular run, `--component-config=FILE` prints the startup report.
 It lists every component, the variant that supplies it and the species
 mapping. An empty file reports the defaults.
-[Component configuration](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+[Component configuration](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
 The tables between `BEGIN GENERATED` and `END GENERATED` markers are
 produced from the Fortran sources by
@@ -100,7 +100,7 @@ arguments and a stated location, and a direct check matches it with the
 donor's own result. Crown ratio, mortality, establishment, diameter growth
 and height growth process the whole tree list. They read the base's species
 groups, stand arrays and habitat codes, so none of them accepts a donor.
-[Qualification](MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
+[Qualification](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
 <!-- BEGIN GENERATED: donors -->
 | Component | Qualified donors | Location input | Bases without donors |

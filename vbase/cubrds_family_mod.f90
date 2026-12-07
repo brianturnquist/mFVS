@@ -16,7 +16,7 @@
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365. Port an upstream change to
 ! one of these files into its tables; a port is a model change
-! (MODERNIZATION_PLAN.md, MRG01).
+! (COMPLETION_PLAN.md, FIX02).
 !   CUBRDS_*_AK  ak/cubrds.f          AK
 !   CUBRDS_*_BM  bm/cubrds.f          BM
 !   CUBRDS_*_CA  ca/cubrds.f          CA, OC
