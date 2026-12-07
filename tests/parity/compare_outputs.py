@@ -31,6 +31,8 @@ SUMMARY_META = re.compile(rf"(?P<prefix>^-999.*? [A-Z]{{2}} )({DATE}) ({TIME}) (
 # four integers and the revision. Only date, time and revision are metadata.
 CALBSTAT_META = re.compile(rf"^(?P<prefix> CALBSTAT [A-Z]{{2}} {{6}}){DATE} {TIME}"
                            r"(?P<body> .{26} .{4} [ \d]{3} [ \d]{2} [ \d]{3} [ \d]{3} ).*$")
+# FVSSTAND header: run date and time between the variant and the record type.
+FVSSTAND_META = re.compile(rf"^(?P<prefix> -999[ \d]{{15}} .* [A-Z]{{2}} {{6}}){DATE} {TIME}(?= [TC][ \d]{{3}})")
 CASE_META = {"Version", "RV", "RunDateTime"}
 
 
@@ -106,6 +108,9 @@ def normalize_text(data: bytes, aliases: dict[str, str]) -> tuple[bytes, dict[st
         if CALBSTAT_META.search(line):
             line = CALBSTAT_META.sub(lambda m: m["prefix"] + "<RUN-DATE> <RUN-TIME>" + m["body"] + "<RV>", line)
             counts["calbstat_metadata"] += 1
+        if FVSSTAND_META.search(line):
+            line = FVSSTAND_META.sub(lambda m: m["prefix"] + "<RUN-DATE> <RUN-TIME>", line)
+            counts["fvsstand_metadata"] += 1
         for identity, alias in aliases.items():
             occurrences = line.count(identity)
             if occurrences:

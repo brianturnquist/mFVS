@@ -38,8 +38,13 @@ contains
        go to 100
     end if
 
-    !  IF ISPC IS A NEGATIVE NUMBER, THEN ITS A SPECIES GROUP INDICATOR
+    !  IF ISPC IS A NEGATIVE NUMBER, THEN ITS A SPECIES GROUP INDICATOR,
+    !  UNLESS THERE IS NO SUCH GROUP
 
+    if (ISPC .lt. -NSPGRP) then
+       IFLAG = 0
+       go to 100
+    end if
     if (ISPC .lt. 0) then
        KARD = NAMGRP(-ISPC)
        IFLAG = 1

@@ -151,7 +151,15 @@ def repair_fmfout(text: str) -> str:
 
 
 def repair_initre(text: str) -> str:
-    """Bug 107: VOLUME and BFVOLUME apply at once and are never scheduled."""
+    """Bug 107: VOLUME and BFVOLUME apply at once and are never scheduled.
+    Bug 106: SETPTHIN's point group and format. Bug 108: no group inside a group."""
+    text = replace_once(text, "IPTGRP(ITHNPN,52)", "IPTGRP(-ITHNPN,52)")
+    text = text.replace("I3' TARGETED FOR THIS CUT", "I3,' TARGETED FOR THIS CUT")
+    failed = ("          if (IS.eq.-999) then ! species decode failed, don't keep the species\n"
+              "             INUM = INUM-1\n             cycle\n          end if\n")
+    text = replace_once(text, failed, failed + "          if (IS.lt.0) then\n"
+                        "             call KEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD)\n             call ERRGRO (.true.,29)\n"
+                        "             INUM = INUM-1\n             cycle\n          end if\n")
     text = replace_once(text, "use OPNEW_MOD, only: OPNEW\n", "use OPNEW_MOD, only: OPNEW, OPMODE\n")
     text = replace_once(text, "    logical :: RRGO,RRT\n", "    logical :: RRGO,RRT,LMODE\n")
     for label, option in (("4540", "44: BFVOLUME"), ("4640", "45: REGDMULT")):
@@ -160,6 +168,11 @@ def repair_initre(text: str) -> str:
         start, end = text.index(f"    {label} continue\n"), text.index(f"    !  ==========  OPTION NUMBER {option}")
         text = f"{text[:start]}    goto 10\n\n{text[end:]}"
     return text
+
+
+def repair_crown(text: str) -> str:
+    """Bug 110: NORMHT is an integer."""
+    return replace_once(text, "2I5,3F10.3,I5,F10.3", "3I5,2F10.3,I5,F10.3")
 
 
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
@@ -172,6 +185,7 @@ REPAIRS = {
     "vbase/initre_vbase_mod.f90": repair_initre,
     "canada/bc/initre_bc_mod.f90": repair_initre,
     "metric/vbase/initre_on_mod.f90": repair_initre,
+    "canada/on/crown_on_mod.f90": repair_crown,
 }
 
 
@@ -6575,8 +6589,6 @@ contains
        if (.not.LSTART .and. J <= ITRN) ICR(I) = merge(PICK(6), PICK(99), U() < 0.2)
        if (J <= ITRN .and. U() < 0.15) ICR(I) = -PICK(90)
        if (.not.LSTART .and. U() < 0.1) ICR(I) = 0
-       ! Bug 110: ON's debug report of a top-killed inventory tree stops the run.
-       if (VARIANT == 'ON' .and. LSTART .and. DEBUG_ON .and. J <= ITRN) ITRUNC(I) = 0
        IND(J) = J
        IND1(J) = J
     end do

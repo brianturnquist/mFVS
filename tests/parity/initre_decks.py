@@ -293,26 +293,6 @@ def extension_decks(variant, species):
     return decks
 
 
-NO_COMMA = ("bug 106", "Missing comma between descriptors")
-POINT_GROUP = ("bug 106", "Index '-1' of dimension 1 of array 'iptgrp' below lower bound of 1")
-NESTED_GROUP = ("bug 108", "Index '-1' of dimension 1 of array 'nsp' below lower bound of 1")
-
-
-def abort(name, variant, setting):
-    """(bug, message) for an inherited defect that stops both readers, or None.
-
-    The bounds errors appear only in the checked build. The others are
-    run-time format errors, which need the keyword echo.
-    """
-    if name.startswith("management/thinning-point-group"):
-        if setting == "O0":
-            return POINT_GROUP
-        return NO_COMMA if variant in ("BC", "ON") and not name.endswith("/noecho") else None
-    if name == "management/species-nested-group" and setting == "O0":
-        return NESTED_GROUP
-    return None
-
-
 PACKETS = {"input": input_decks, "management": management_decks, "extensions": extension_decks}
 
 

@@ -1,5 +1,5 @@
 #all : opt01
-all : opt01 opt02 OPRegen
+all : opt01 opt02 OPRegen OPFix04
 
 opt01 : 
 	@echo Test opt01, basic functionality 
@@ -25,6 +25,12 @@ OPRegen :
 	rm -f OPRegen.out OPRegen.sum
 	-../../bin/FVS --variant=op --keywordfile=OPRegen.key
 	@echo "Test OPRegen ended"
+
+OPFix04 :
+	@echo "Test OPFix04 (FIX04: bugs 95 and 112)"
+	rm -f OPFix04.db OPFix04.out OPFix04.sum OPFix04.trl
+	-../../bin/FVS --variant=op --keywordfile=OPFix04.key
+	@echo "Test OPFix04 ended"
 
 clean : 
 	rm -rfv opt.stop opt01.out opt01.sng opt01.sum FVS_Data.db FVSOut.db

@@ -29,7 +29,7 @@ recommendations below unless you change them here before the task starts.
 | D6 | Bug 16 (WC, PN): which value do the diameter-growth bounds apply to? | The final, scaled increment. |
 | D7 | Bug 64 (NE THINAUTO): what is intended? | Treat RSD as a fraction, divide group 4 by its own density and distribute miscellaneous trees once. |
 | D8 | Bug 82: which species gives an aspen's stem volume? | The tree's own species, not crown group 2. |
-| D9 | Bug 95 (OP): what do `PB` and `WA` map to? | `WA` to red alder (`RA`), `PB` to other (`OT`). |
+| D9 | Bug 95 (OP): what do `PB` and `WA` map to? | `WA` to red alder (`RA`), `PB` to other (`OT`). FIX04 sends the three madrone rules that name `WA` to madrone (`MA`) instead. |
 | D10 | Bug 102 (CS, SN): what do potential-fire reports show without a crown-fire calculation? | A blank fire type, and 0 for POTTYP. |
 | D11 | Bug 113 (BC): drop the unused height-growth table from the listing, or apply it? | Drop it. Growth does not change. |
 | D12 | Bug 115 (EC): use SO's form of the check? | Yes, after measuring the effect on EC growth. |
@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 122 entries. The tasks below cover 76. The other 46 were
+FOUND_BUGS.md has 124 entries. The tasks below cover 78. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -176,25 +176,48 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
 
   99 removed the zero-argument CUTSTK from all six implementations. THINAUTO
   results are unchanged. 102 never reached the database, because the CS and SN
-  table has no fire-type column. Found on the way: 122. `CORRECTED_REFERENCE` is
-  now FIX02's commit, `83655aa5`. After the commit, set it to FIX03's.
+  table has no fire-type column. Found on the way: 122. `CORRECTED_REFERENCE` has
+  been FIX03's commit, `68feb52b`, since FIX04 began.
 
-- [ ] **FIX04: fix crashes and invalid memory access.**
-  - [ ] 6 (NVEL): guard R9DIB's power as R9HT's is guarded.
-  - [ ] 8: define `IPYR` and `IKEEP` on ESADDT's short-option and error paths.
-  - [ ] 14: return fuel model 8 consistently from the failsafe.
-  - [ ] 52 (NVEL): define the outputs for species codes below 10.
-  - [ ] 53 (NVEL): set `NONSAW` to 0.
-  - [ ] 76: stop reading after an invalid COMPUTE name.
-  - [ ] 88 (U.S. variants): allow FERTILIZ on a stand without trees.
-  - [ ] 95 (OP): map `PB` and `WA`, and guard the zero index (D9).
-  - [ ] 106: use the group's positive index, and add the missing comma to the
+- [x] **FIX04: fix crashes and invalid memory access.**
+  - [x] 6 (NVEL): guard R9DIB's power as R9HT's is guarded.
+  - [x] 8: define `IPYR` and `IKEEP` on ESADDT's short-option and error paths.
+  - [x] 14: return fuel model 8 consistently from the failsafe.
+  - [x] 52 (NVEL): define the outputs for species codes below 10.
+  - [x] 53 (NVEL): set `NONSAW` to 0.
+  - [x] 76: stop reading after an invalid COMPUTE name.
+  - [x] 88 (U.S. variants): allow FERTILIZ on a stand without trees.
+  - [x] 95 (OP): map `PB` and `WA`, and guard the zero index (D9).
+  - [x] 106: use the group's positive index, and add the missing comma to the
     BC/ON format.
-  - [ ] 108: reject a species group inside another group.
-  - [ ] 110 (ON): correct the crown debug format.
-  - [ ] 112 (OP, OC): apply the lower limit before taking the logarithm.
-  - [ ] 121: recognize `/=` in expressions.
-  - [ ] 122: stop the SQLite column-name adapter at the end of its field.
+  - [x] 108: reject a species group inside another group.
+  - [x] 110 (ON): correct the crown debug format.
+  - [x] 112 (OP, OC): apply the lower limit before taking the logarithm.
+  - [x] 121: recognize `/=` in expressions.
+  - [x] 122: stop the SQLite column-name adapter at the end of its field.
+  - [x] 123: reject a negative species number that names no group.
+  - [x] 124: cancel an ADDTREES request whose command or file name is too long.
+
+  *Done 7 December 2026.* All 24 defaults match `68feb52b` on every existing
+  deck, except that IEDiag no longer leaves `fort.15` and `fort.16` (76). Four
+  new decks (`IEFix04`, `ONFix04`, `OPFix04` and `SNFix04`) all crash the old
+  program. `check_bug_repairs.py` covers 8, 14 and 122, and
+  `check_nvel_repairs.py` covers 6, 52 and 53. Results change only in these cases:
+  - Trees 5 to 17 feet tall no longer stop the run for sweetgum and elms in SN,
+    or for shagbark hickory in CS, LS and NE. Bug 6 was thought to need direct
+    NVEL calls, but ordinary tree records reach it.
+  - FERTILIZ on an empty stand (88), OP plantings without ORGANON growth (112),
+    and point groups and crown debug output in BC and ON (106, 110) no longer
+    stop the run.
+  - OP grows white alder as red alder, and genus-level madrone codes as madrone.
+    Both were "other" (95).
+  - Nested species groups and undefined group numbers are rejected (108, 123).
+  - `/=` works in IF expressions (121).
+
+  The comparison tool now ignores the run time in FVSSTAND headers, which
+  FIX03's decks were the first to write. NVEL has changes too, so commit
+  `volume/NVEL` first. After the commits, set `CORRECTED_REFERENCE` and
+  `CORRECTED_REFERENCE_NVEL` to them.
 
 - [ ] **FIX05: fix growth, mortality and fuel calculations.** These change
   results. Report the effect on a representative stand for each one.

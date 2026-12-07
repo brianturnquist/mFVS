@@ -69,15 +69,17 @@ contains
     if (NTODO .gt.0) then
        KDT = IY(ICYC+1)-1
        do ITODO = 1,NTODO
+          ! An activity can have fewer than two parameters, and an error can
+          ! come before the .es2 file is read. Its files are then deleted.
+          PRMS = 0.0
+          IKEEP = 0
           call OPGET(ITODO,2,IDT,IACTK,NP,PRMS)
 
           !         GET THE METHOD SWITCH
 
           IMETH = 1
-          if (IABS(NP) .ge.2) then
-             IPYR = INT(PRMS(1))+KDT ! planting year
-             IMETH = INT(PRMS(2))
-          end if
+          IPYR = INT(PRMS(1))+KDT ! planting year
+          if (IABS(NP) .ge.2) IMETH = INT(PRMS(2))
           if (DEBUG) write (JOSTND,6) IMETH
           6 format ('IN ESADDT, IMETH=',I2)
 
@@ -88,6 +90,10 @@ contains
 
              call OPGETC (ITODO,CMDLN)
              if (CMDLN .eq. ' ') goto 101
+
+             !             The file name adds up to 40 characters to the keyword
+             !             file's name. Refuse a request that does not fit.
+             if (LEN_TRIM(KWDFIL)+40 .gt. LEN(FNAM)) goto 101
 
              !             Construct input filename: Keyfile_StandID_Year_BM.ES1
              J = 0
@@ -133,6 +139,7 @@ contains
              if (KODE .ne.0) goto 101
 
              ! concatenate the name of the exe and input fn
+             if (LEN_TRIM(CMDLN)+1+LEN_TRIM(FNAM) .gt. LEN(CMDLN)) goto 101
              J = LEN_TRIM(CMDLN)+1
              CMDLN(J:J) = ' '
              do I = 1,LEN_TRIM(FNAM)
@@ -200,7 +207,7 @@ contains
              call MYOPEN (FNO,FNAM(1:LEN_TRIM(FNAM)),&
                   &1,150,0,1,1,0,KODE)
              if (KODE .ne.0) goto 101
-             read(FNO,'(I10)',end = 101) IKEEP
+             read(FNO,'(I10)',ERR = 101,end = 101) IKEEP
              call OPRDAT(FNO,KODE)
              if (KODE .ge.0) then
                 call OPDONE(ITODO,IDT)

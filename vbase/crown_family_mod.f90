@@ -1241,11 +1241,6 @@ contains
     if (DEBUG) then
        FMT9004 = "(' CRMAX=',F10.2,' CRLN=',F10.2,' ICRI=',I10,' I=',I5,' CRNEW=',F10.2,' CHG=',F10.3)"
        FMT9030 = "(' IN CROWN 9030 I,ITRUNC,NORMHT,HN,HD,ICRI,CL = ',3I5,2F10.3,I5,F10.3)"
-
-       ! Bug 110: ON gives the integer NORMHT an F field.
-       if (CFG_VARIANTCD .eq. 'ON') then
-          FMT9030 = "(' IN CROWN 9030 I,ITRUNC,NORMHT,HN,HD,ICRI,CL = ',2I5,3F10.3,I5,F10.3)"
-       end if
        if (CFG_VARIANTCD .eq. 'UT') then
           FMT9004 = "(/' CRMAX=',F10.2,' CRLN=',F10.2,' ICRI=',I10,' I=',I5,' CRNEW=',F10.2,' CHG=',F10.3)"
           FMT9030 = "(/'  IN CROWN 9030 I,ITRUNC,NORMHT,HN,HD,ICRI,CL = ',3I5,2F10.3,I5,F10.3)"

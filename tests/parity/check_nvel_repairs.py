@@ -1,8 +1,10 @@
-"""Check the R9HT, R8PREPCOEF and VOLINITNVB NVEL correctness repairs.
+"""Check the NVEL correctness repairs (bugs 6, 49, 51, 52 and 53).
 
 Build only the affected routines in a disposable directory. The R9HT oracle
 is pinned original F77 with underflow halting disabled only in the fixture;
 the repaired routine must match its result bits with underflow halting enabled.
+The R9DIB check works the same way. The inputs check covers species codes below
+10 (bug 52) and R1KEMP's sawlog volume (bug 53).
 R8 checks use explicit table values and retain caller-owned geometry fields.
 The VOLINITNVB check fills the stack with a chosen byte before each call. The
 repaired routine must give the same bits for every byte; the frozen pre-repair
@@ -70,6 +72,80 @@ POWER_DRIVER = """program POWER_CHECK
   if (UNDERFLOWS.eq.0) stop 2
   write(*,*) 'PASS exact R9HT cases:',N,' original-underflow cases:',UNDERFLOWS
 end program POWER_CHECK
+"""
+
+DIB_DRIVER = """program DIB_CHECK
+  use CLKCOEF_MOD
+  use, intrinsic :: ieee_exceptions
+  implicit none
+  type(CLKCOEF) :: COEFFS
+  real :: HEIGHTS(9),POWERS(10),STEM(8),EXPECTED,ACTUAL,HT
+  integer :: I,J,K,N,UNDERFLOWS
+  logical :: UNDERFLOWED
+
+  HEIGHTS = [17.3001,17.4,17.5,18.,20.,30.,60.,100.,500.]
+  POWERS = [1.,3.5,7.15667,13.62877,14.5,17.80982,20.,30.,40.,60.]
+  STEM = [1.,4.4,4.5,8.,12.,17.,17.3,17.30005]
+  N = 0
+  UNDERFLOWS = 0
+  do I = 1,size(HEIGHTS)
+    do J = 1,size(POWERS)
+      do K = 1,size(STEM)
+        COEFFS = CLKCOEF(10.,8.,24.20656,0.46472,72.22792,POWERS(J), &
+          2.27267,0.66773,0.,0.,0.,0.,HEIGHTS(I),0.,0.,0.,0.,0.,0)
+        call ieee_set_halting_mode(ieee_underflow,.false.)
+        call ieee_set_flag(ieee_underflow,.false.)
+        HT = STEM(K)
+        call BASE_R9DIB(EXPECTED,HT,COEFFS)
+        call ieee_get_flag(ieee_underflow,UNDERFLOWED)
+        if (UNDERFLOWED) UNDERFLOWS = UNDERFLOWS+1
+        call ieee_set_flag(ieee_underflow,.false.)
+        call ieee_set_halting_mode(ieee_underflow,.true.)
+        HT = STEM(K)
+        call R9DIB(ACTUAL,HT,COEFFS)
+        if (transfer(ACTUAL,0).ne.transfer(EXPECTED,0)) stop 1
+        N = N+1
+      end do
+    end do
+  end do
+  if (UNDERFLOWS.eq.0) stop 2
+  write(*,*) 'PASS exact R9DIB cases:',N,' original-underflow cases:',UNDERFLOWS
+end program DIB_CHECK
+"""
+
+# Bugs 52 and 53. The routines are compiled with unset locals made NaN or 37.
+INPUT_DRIVER = """program INPUT_CHECK
+  implicit none
+  integer :: SPCD,GROUP(2),SOFT(2),ERR(2),TLOGS,I
+  real :: OUT(4,2),VOL(15),NET
+  character(len=1) :: LIVE
+  character(len=2) :: PROD
+  character(len=10) :: EQ
+
+  ! Code 13 is not in the table, so it gives species 999's values.
+  do SPCD = -1,9
+    OUT = -7.
+    GROUP = -7
+    SOFT = -7
+    call NVB_RefSpcData(13,GROUP(1),OUT(1,1),SOFT(1),OUT(2,1),ERR(1),OUT(3,1),OUT(4,1))
+    call NVB_RefSpcData(SPCD,GROUP(2),OUT(1,2),SOFT(2),OUT(2,2),ERR(2),OUT(3,2),OUT(4,2))
+    if (any(ERR.ne.6).or.GROUP(1).eq.-7.or.any(OUT(:,1).le.0.)) stop 1
+    if (GROUP(2).ne.GROUP(1).or.SOFT(2).ne.SOFT(1).or.any(OUT(:,2).ne.OUT(:,1))) stop 2
+  end do
+
+  EQ = '102DVEW017'
+  LIVE = 'L'
+  PROD = '01'
+  do I = 1,4
+    VOL = 0.
+    TLOGS = 0
+    ERR = 0
+    call R1KEMP(EQ,25.*I,6.*I,VOL,LIVE,PROD,TLOGS,ERR(1))
+    NET = max(VOL(1),0.5)
+    if (ERR(1).ne.0.or.VOL(1).le.0..or.VOL(5).lt.VOL(1).or.VOL(5).gt.max(NET,4.3)) stop 3
+  end do
+  write(*,*) 'PASS species codes below 10 and R1KEMP sawlog volumes'
+end program INPUT_CHECK
 """
 
 PREP_DRIVER = """program PREP_CHECK
@@ -269,7 +345,7 @@ def check_nvbeqn(directory: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--component", choices=("all", "r9ht", "r8prep", "nvbeqn"), default="all")
+    parser.add_argument("--component", choices=("all", "r9ht", "r9dib", "inputs", "r8prep", "nvbeqn"), default="all")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="mfvs-nvel-repairs-") as temporary:
         directory = Path(temporary)
@@ -285,6 +361,22 @@ def main() -> None:
             subprocess.run(["gfortran", *FLAGS, "clkcoef_mod.f90", "original.f", "current.f90",
                             "power.f90", "-o", "power"], cwd=directory, check=True)
             subprocess.run([str(directory / "power")], cwd=directory, check=True)
+        if args.component in ("all", "r9dib"):
+            original = subprocess.check_output(
+                ["git", "-C", str(NVEL), "show", f"{REFERENCE_NVEL}:r9clark.f"], text=True)
+            original = re.sub(r"(subroutine\s+)r9dib", r"\1BASE_R9DIB", routine(original, "r9dib"), count=1, flags=re.I)
+            (directory / "original_dib.f").write_text(original)
+            (directory / "current_dib.f90").write_text(routine((NVEL / "r9clark.f90").read_text(), "r9dib"))
+            (directory / "dib.f90").write_text(DIB_DRIVER)
+            subprocess.run(["gfortran", *FLAGS, str(NVEL / "debug_mod.f90"), "clkcoef_mod.f90", "original_dib.f",
+                            "current_dib.f90", "dib.f90", "-o", "dib"], cwd=directory, check=True)
+            subprocess.run([str(directory / "dib")], cwd=directory, check=True)
+        if args.component in ("all", "inputs"):
+            (directory / "species.f90").write_text(routine((NVEL / "nsvb.f90").read_text(), "NVB_RefSpcData"))
+            (directory / "inputs.f90").write_text(INPUT_DRIVER)
+            subprocess.run(["gfortran", "-O0", "-w", "-finit-real=nan", "-finit-integer=37", f"-I{NVEL}", "species.f90",
+                            str(NVEL / "r1kemp.f90"), "inputs.f90", "-o", "inputs"], cwd=directory, check=True)
+            subprocess.run([str(directory / "inputs")], cwd=directory, check=True)
         if args.component in ("all", "r8prep"):
             for name in ("r8clkcoef.inc", "r8dib.inc"):
                 shutil.copy2(NVEL / name, directory)

@@ -599,7 +599,13 @@ contains
           if (IORG(I) .eq.0)cycle
           BARK = BRATIO(ISP(I),DBH(I),HT(I))
           DIAGR = DGRO(I) * BARK
-          DDS = ALOG( (DIAGR * (2.0 * DBH(I) * BARK + DIAGR)) )
+          ! ORGANON can predict no growth, which has no logarithm.
+          DDS = DIAGR * (2.0 * DBH(I) * BARK + DIAGR)
+          if (DDS .gt. 0.0) then
+             DDS = ALOG(DDS)
+          else
+             DDS = -9.21
+          end if
           if (DEBUG)write(JOSTND,*)' I,ISPC,DBH,DGRO,BARK,DIAGR,DDS= ',&
                &I,ISP(I),DBH(I),DGRO(I),BARK,DIAGR,DDS
           if (DDS .lt. -9.21) DDS = -9.21

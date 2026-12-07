@@ -26,7 +26,7 @@ official program shows the problem.
 | [105](#105-every-simulated-fire-prints-a-soil-heating-report) | All | Every simulated fire prints a soil heating report, with or without SOILHEAT | Run |
 | [22](#22-em-can-overwrite-stand-basal-area-with-a-crown-ratio) | EM | A crown ratio can overwrite stand basal area | mFVS |
 | [38](#38-ak-forgets-crnmult-settings-after-a-restart) | AK | CRNMULT settings are lost after a restart | Run |
-| [47](#47-r9ht-underflows-and-stops-sn) | SN and others | An NVEL underflow stops an inventory stand | Run |
+| [47](#47-r9ht-and-r9dib-underflow-and-stop-eastern-variants) | CS, LS, NE, SN | An NVEL underflow stops an SN inventory stand, and stands with short sweetgum, elm or shagbark hickory | Run (SN), mFVS |
 | [52](#52-bc-and-on-do-not-link), [53](#53-bc-and-on-cannot-read-keyword-files) | BC, ON | Neither variant links. Once linked, neither can read a keyword file | Run |
 
 ### Already fixed or reported
@@ -167,6 +167,7 @@ and `FERTILIZ` in cycle 1.
 ```
 
 The run then completes and prints the existing species-composition warning.
+mFVS skips that warning when there are no trees.
 
 ### 6. NE reads past its initial fuel table
 
@@ -215,11 +216,11 @@ GRP GF
 ```
 
 **Suggested fix:** change the test `IS.EQ.-999` to `IS.LE.0`. This drops the
-nested group without a message, so a warning would help.
+nested group without a message. mFVS also calls KEYDMP and `ERRGRO(.TRUE.,29)`.
 
 ### 9. SETPTHIN reads a point group's name length from the wrong row
 
-**Variants:** all. **Evidence:** Run (IE); the BC and ON stop is mFVS.
+**Variants:** all. **Evidence:** Run (IE); the BC and ON stop is mFVS (ON).
 **Fix:** Tested here (U.S. file). **mFVS:** 106.
 
 `vbase/initre.f:4739`, `metric/vbase/initre.f:4796`, `canada/bc/initre.f:4706`.
@@ -232,14 +233,15 @@ Canadian files.
 
 ### 10. OP species translation can write to index zero
 
-**Variants:** OP. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 95.
+**Variants:** OP. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 95.
 
 `vie/spctrn.f:1346-1354`. Some input codes translate to `PB` or `WA`, which are
 not OP species. Examples are FIA 375 (paper birch) and PLANTS `ALRH2`. The
 search fails, and `JSPIN(ISPC1)` is written with `ISPC1 = 0`.
 
-**Suggested fix:** map these codes to OP species, for example `WA` to `RA` and
-`PB` to `OT`. Skip the assignment when `ISPC1` is zero.
+**Suggested fix:** map these codes to OP species. mFVS uses `OT` for the birches,
+`RA` for white alder and `MA` for the three madrone rules that name `WA`. Set
+`ISPC1` to `MAXSP` before the assignment, not after it.
 
 ### 11. FIAVBC writes before the ecoregion field
 
@@ -297,7 +299,7 @@ when the text fills the field, so the final `strlen(txt)` reads beyond it. A
 
 ### 108. Long database column names are read past the end
 
-**Variants:** all. **Evidence:** mFVS (AddressSanitizer). **Fix:** Proposed.
+**Variants:** all. **Evidence:** mFVS (AddressSanitizer). **Fix:** Used in mFVS.
 **mFVS:** 122.
 
 `dbsqlite/fvsqlite3.c`, `fsql3_colname`. This is entry 14's problem with a worse
@@ -306,9 +308,20 @@ upper case continues past the field and can change other memory.
 
 **Suggested fix:** stop the loop, and the returned length, at `*mxlen`.
 
+### 109. A negative species number is accepted without a group
+
+**Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 123.
+
+`base/sgdecd.f:35-36`. Any negative number in a species field is taken as a
+species group, and `NAMGRP(-ISPC)` is read without checking that the group
+exists. BAIMULT for species -9 is accepted, and -99 reads outside the table.
+
+**Suggested fix:** return `IFLAG = 0` when `ISPC` is less than `-NSPGRP`. SPDECD
+then reports an invalid species code.
+
 ### 107. The `/=` operator is not recognized
 
-**Variants:** all. **Evidence:** Run (AK). **Fix:** Proposed. **mFVS:** 121.
+**Variants:** all. **Evidence:** Run (AK). **Fix:** Used in mFVS. **mFVS:** 121.
 
 `base/algkey.f:332` lists `/=` as "not equal", but `base/algcmp.f` reads the `/`
 as division first. `BTPA /= 5` gives FVS12. `!=` works.
@@ -318,7 +331,7 @@ the table and from the comment in `algcmp.f`.
 
 ### 15. Reading continues after an invalid COMPUTE name
 
-**Variants:** all. **Evidence:** Run (IE). **Fix:** Proposed. **mFVS:** 76.
+**Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 76.
 
 `base/algexp.f:182-184`. FVS39 closes the files, but the code then goes back to
 read the next record. The run leaves stray `fort.15` and `fort.16` files.
@@ -560,17 +573,21 @@ for the one-character live/dead code.
 ### 32. ADDTREES exports the wrong species and can use unset values
 
 **Variants:** AK, CI, EM, IE, KT for the species. All for the rest.
-**Evidence:** Source. **Fix:** Proposed. **mFVS:** 3, 8.
+**Evidence:** Source. **Fix:** Used in mFVS for the unset values; proposed for
+the species. **mFVS:** 3, 8, 124.
 
 - `estb/esaddt.f:148-166` counts seedlings by fixed species numbers. The
   Douglas-fir field uses 5 (western hemlock in IE); Douglas-fir is 3. EM and AK
   have further mismatches. `strp/esaddt.f` uses 3 for Douglas-fir but has the
   other fixed numbers.
 - `IPYR` (line 58) is unset when fewer than two parameters are given.
-- `IKEEP` (line 191) is unset when an earlier file error jumps to label 101.
+- `IKEEP` (line 191) is unset when an earlier file error jumps to label 101. This
+  happens whenever the external program writes no `.es2` file.
+- The command and file name are built in 250-character variables without a
+  length check. A long command writes character 251 (line 120).
 
 **Suggested fix:** choose species by FIA code. Give `IPYR` and `IKEEP` defaults
-before use.
+before use. Cancel a request whose names do not fit.
 
 ### 33. Tree-file decay codes come from the previous record
 
@@ -588,7 +605,7 @@ tree-file record with `DECAYCD(I) = 0`.
 ### 34. The fuel-model failsafe returns -1
 
 **Variants:** all. **Evidence:** Routine; not seen in a full run.
-**Fix:** Proposed. **mFVS:** 14.
+**Fix:** Used in mFVS. **mFVS:** 14.
 
 `fire/base/fmdyn.f:398-425`, and the same code in `fire/ws/fmshrub.f`. When no
 model has weight, the failsafe sets `FMOD(1) = 8` but leaves `FMD = -1`. With
@@ -766,15 +783,20 @@ These files belong to
 [VolumeLibrary](https://github.com/FMSC-Measurements/VolumeLibrary). They are
 the same there at `7ce1fd5`.
 
-### 47. R9HT underflows and stops SN
+### 47. R9HT and R9DIB underflow and stop eastern variants
 
-**Evidence:** Run (SN); mFVS for R9DIB. **Fix:** Tested here for R9HT;
-proposed for R9DIB. **mFVS:** 6.
+**Evidence:** Run (SN) for R9HT; mFVS for R9DIB. **Fix:** Tested here for R9HT;
+used in mFVS for R9DIB. **mFVS:** 6.
 
 `r9clark.f:1286` evaluates `(1.0-17.3/totHt)**p`. Just above 17.3 feet with a
 large `p`, the result is too small for single precision. SN stops on Stand_CN
 `3009010602` in `tests/FVSie/FVS_Data.db`, with ten cycles and the fire model.
-R9DIB has the same power at line 1216. R9CUFT (line 1015) already has a guard.
+R9CUFT (line 1015) already has a guard.
+
+R9DIB has the same power at line 1216, and ordinary trees reach it. In mFVS,
+before the fix, trees 5 to 17 feet tall stopped the run for sweetgum and elms in
+SN and for shagbark hickory in CS, LS and NE. One 9-inch, 12-foot sweetgum is
+enough. `(1-stemHt/TOTHT)**P` in the same statement needs the guard too.
 
 **Suggested fix:** use zero when the result would underflow:
 
@@ -815,7 +837,7 @@ found, but direct callers are affected.
 
 ### 50. Species codes below 10 return undefined values
 
-**Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 52.
+**Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 52.
 
 `nsvb.f:1456`. `NVB_RefSpcData` returns with an error flag but leaves its
 outputs unset, and `GetRegnWF` (line 1543) ignores the flag.
@@ -824,7 +846,7 @@ outputs unset, and `GetRegnWF` (line 1543) ignores the flag.
 
 ### 51. R1KEMP's cubic sawlog volume uses an unset percentage
 
-**Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 53.
+**Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 53.
 
 `r1kemp.f:407-410`. The lines that set `NONSAW` are commented out, but it is
 still used. `VOL(5)` varied between runs of the same program. FVS does not use
@@ -911,7 +933,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 80 | BC | `canada/bc/sitset.f:306, 311` | After an invalid VOLEQNUM, undefined characters are printed. Set `VOLEQ = '---'` before each VOLEQDEF call | mFVS | Used in mFVS | 47 |
 | 81 | ON | `canada/on/sitset.f:589-609` | The last character of `VOLEQ` is undefined, so FVS_InvReference can be empty. Blank `VOLEQ` before setting it | mFVS | Used in mFVS | 114 |
 | 82 | ON | `metric/vbase/initre.f:1543, 1615` | MCDEFECT for a species group is labeled "PULPWOOD". Use ON's "GROSS TOTAL VOLUME" wording | mFVS | Proposed | 48 |
-| 83 | ON | `canada/on/crown.f:234` | Debug output stops on a format error. Change `2I5,3F10.3` to `3I5,2F10.3` | mFVS | Proposed | 110 |
+| 83 | ON | `canada/on/crown.f:234` | Debug output stops on a format error. Change `2I5,3F10.3` to `3I5,2F10.3` | mFVS | Used in mFVS | 110 |
 | 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Tested in mFVS | 120 |
 
 #### Entry 73: event-monitor units

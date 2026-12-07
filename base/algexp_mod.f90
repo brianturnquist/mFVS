@@ -205,6 +205,8 @@ contains
     goto 1
     310 continue
     call ERRGRO (.false.,39)
+    call fvsGetRtnCode(IRTNCD)
+    if (IRTNCD.ne.0) return
     goto 1
   end subroutine ALGEXP
 

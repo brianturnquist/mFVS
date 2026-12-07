@@ -130,8 +130,7 @@ def check(executable: Path, library: Path) -> None:
         expect("AK,BC", 5, 8, "explicit", "--surrogate=5:SW")    # Explicit BC spruce alias
         expect("CA,IE", 23, 23, "donor-both")  # VIE giant sequoia rule
         expect("AK,CS", 5, 6, "donor-both")    # VLS white spruce rule
-        expect("IE,OP", 21, 0, "unmapped")     # OP's PB rule has no native row
-        expect("IE,OP", 21, 39, "explicit", "--surrogate=21:OT")
+        expect("IE,OP", 21, 39, "donor-both")  # OP has no paper birch (bug 95)
         expect("CS,IE", 14, 0, "unused")
         for flags in [
             ("--species-crosswalk",), ("--species-crosswalk=IE",), ("--species-crosswalk=XX,IE",),

@@ -241,7 +241,7 @@ and remain unfixed.
 **Status:** R9HT repaired on 16 November 2026 in a separate correctness step
 before O04. O02 reproduced the inherited SN stop; the follow-up identified
 underflow in the inverse-height power. The historical fixed threshold was
-not reinstated, and R9DIB is unchanged.
+not reinstated. R9DIB repaired on 7 December 2026 (FIX04).
 **Demonstrated scope:** SN using the bundled native inventory record below.
 **Potential wider scope:** variants selecting NVEL `r9clark.f90` (all current
 variants except BC), when the relevant R9 equation path is used.
@@ -291,7 +291,16 @@ with the existing BC/ON comparison limits retained. No masks were changed.
 O10's direct VOLINITNVB cases (16 November 2026) also reached R9DIB's
 unguarded power: a 9-inch, 12-foot SN tree with equation `811CLKE611` stops
 with the same underflow trap in both the pre-change and current NVEL. Those
-cases now use plausible diameter/height pairs; R9DIB remains unrepaired.
+cases now use plausible diameter/height pairs.
+
+**R9DIB, 7 December 2026 (FIX04).** Ordinary input reaches this stop. In a
+sweep of all eastern species with trees 6, 13 and 30 inches thick, stands 5,
+12 and 17 feet tall stopped for SN sweetgum (611) and elms (970, 971, 972 and
+975), and for shagbark hickory (407) in CS, LS and NE. R9DIB now uses R9HT's
+test for both powers that can underflow, and all 1,780 cases complete.
+`check_nvel_repairs.py --component r9dib` compares 720 results with the original
+F77, bit for bit. The original underflows in 100 of them. `SNFix04` covers the
+stop.
 
 ---
 
@@ -308,7 +317,14 @@ C04 preserves mapping **19**, along with every other KT/NC table entry, in share
 
 ## 8. Deferred ESADDT investigation: locals on short-option/error paths
 
-**Status:** source-level data-flow concerns found during C10 on 14 November 2026. Reachability from valid keyword input and numerical impact have not been demonstrated.
+**Status:** repaired 7 December 2026 (FIX04). `IPYR` now always uses the first
+parameter, or 0 without one, and `IKEEP` starts at 0 for each request. A
+non-numeric first line in the `.es2` file is treated as a failed request instead
+of stopping the run. An ordinary deck reaches the `IKEEP` defect: if the external
+program writes no `.es2` file, ESADDT creates an empty one and then kept or
+deleted it by chance. It is now deleted. No keyword schedules fewer than two
+parameters. `check_bug_repairs.py` covers both cases. Found by source review
+during C10 on 14 November 2026.
 **Potential scope:** every ESADDT consumer; all current variants select the shared implementation after C10.
 
 `estb/esaddt.f90` assigns `IPYR` only when `IABS(NP) >= 2`, but otherwise defaults `IMETH` to 1 and can reach the export that writes `IPYR`. Determine whether OPGET can return fewer than two parameters for a valid ADDTREES request before treating this as a demonstrated input-path bug.
@@ -410,7 +426,7 @@ FVS11 and the same exit status.
 
 ## 14. Fuel-model failsafe leaves the dominant-model result at -1
 
-**Status:** reproduced at block level on 14 November 2026 in original F77 `c2105365:fire/base/fmdyn.f` and extracted `fire/base/fmmodsel.f90`. Reachability from valid full-model inputs and model-output impact have not been demonstrated. Deliberately unfixed.
+**Status:** reproduced at block level on 14 November 2026 in original F77 `c2105365:fire/base/fmdyn.f` and extracted `fire/base/fmmodsel.f90`. Reachability from valid full-model inputs and model-output impact have not been demonstrated. Repaired 7 December 2026 (FIX04): the failsafe also sets `FMD = 8`. `check_bug_repairs.py` covers static and dynamic models.
 **Variants:** all 24 select FMDYN; the same tail is used by FMSHRUB for CA, NC, OC and WS.
 
 The failsafe sets `FMOD(1)=8`, its weight to 1 and the warning flag when no dominant model is available, but leaves the return value `FMD=-1`. The later static-model branch then overwrites `FMOD(1)` with that -1. The same statements occur in the original FMDYN and FMSHRUB copies.
@@ -1713,8 +1729,10 @@ planted origin) also produce identical outputs before and after the repair.
 
 ## 52. NVB_RefSpcData leaves its outputs undefined for species codes below 10
 
-**Status:** confirmed on 16 November 2026 during O10's direct checks; not
-fixed. Present in NVEL `9655442` and pinned original `38548071`
+**Status:** repaired 7 December 2026 (FIX04): codes below 10 now return
+species 999's values, with the same error flag.
+`check_nvel_repairs.py --component inputs` covers it. Confirmed on 16 November
+2026 during O10's direct checks. Present in NVEL `9655442` and pinned original `38548071`
 (`nsvb.f` NVB_RefSpcData and GetRegnWF).
 
 **Location:** `volume/NVEL/nsvb.f90:NVB_RefSpcData`, used by GetRegnWF in
@@ -1749,8 +1767,10 @@ should also honor `ERRFLG`. This is a separate correctness change.
 
 ## 53. R1KEMP's cubic sawlog volume subtracts an unassigned percentage
 
-**Status:** confirmed on 16 November 2026 during O10's direct checks; not
-fixed. Present in NVEL `9655442` and pinned original `38548071`
+**Status:** repaired 7 December 2026 (FIX04): `NONSAW = 0`, so sawlog volume
+equals gross cubic volume before the minimums.
+`check_nvel_repairs.py --component inputs` covers it. Confirmed on 16 November
+2026 during O10's direct checks. Present in NVEL `9655442` and pinned original `38548071`
 (`r1kemp.f`, the NONSAW lines).
 
 **Location:** `volume/NVEL/r1kemp.f90`, reached through DVEST for region 1
@@ -2514,7 +2534,8 @@ label 310: `call ERRGRO (.false.,39)` followed by `goto 1`.
 **Status:** found 30 November 2026 while writing MOD11's diagnostic deck
 `tests/FVSie/IEDiag.key`. Present in the pinned original F77
 (`base/algexp.f`: `310 CONTINUE`, `CALL ERRGRO (.FALSE.,39)`, `GOTO 1`).
-Unfixed.
+Repaired 7 December 2026 (FIX04) with the suggested fix. IEDiag no longer leaves
+`fort.15` and `fort.16`.
 
 `ERRGRO(.false.,...)` passes the error code to `fvsSetRtnCode`, which closes
 every file once the code is nonzero (`CMDLINE_MOD`). ALGEXP then goes back
@@ -2925,7 +2946,8 @@ The division raised an invalid operation, which the Make build's trap flags
 turn into SIGILL on Apple silicon, so the run ended. The same deck stops
 the same way in `e04c9d7b`. With tree records, the decks run. No regression
 deck schedules FERTILIZ in these variants. Official FVS also stops in IE with
-NOTREES and FERTILIZ in cycle 1. Unfixed.
+NOTREES and FERTILIZ in cycle 1. Repaired 7 December 2026 (FIX04): a stand
+without trees skips the species-composition check. `IEFix04` covers it.
 
 **Suggested fix:** skip the species-composition check, or treat the share
 as zero, when RELDEN is zero. Then compare the warnings and growth with an
@@ -3116,9 +3138,12 @@ OP's 39 native `NSP` entries. FIA `375` (paper birch) and PLANTS `ALRH2`
 each stopped with index zero in `JSPIN`. The unknown-code path returned
 the other-tree index 39 and FIA `202` returned the Douglas-fir index 16.
 
-**Status.** Unfixed. Decide the intended OP mappings for `PB` and `WA`
-and guard the assignment when a translation has no valid index. SP21
-reports these rows as unresolved when it finds no native donor match.
+**Status.** Repaired 7 December 2026 (FIX04). The five `PB` rules now give
+other (`OT`), the species these trees already received. White alder gives red
+alder (`RA`), as in OC. The other three `WA` rules are for madrone, which OP
+has, so they give `MA`, as in OC. D9 had proposed `RA` for every `WA` rule. An
+index of zero is replaced before it is used. Before the repair, all nine
+rules gave `OT`. `OPFix04` covers FIA 352, 360 and 375.
 
 ## 96. NE red spruce coefficients persist after one poor-site call
 
@@ -3353,8 +3378,8 @@ checks, the original and shared readers both stop at the IPTGRP index in
 all 24 defaults. With NOECHO, BC and ON complete. The original F77 at
 `c2105365` has the same index and FORMAT.
 
-**Status.** Unfixed. The shared reader keeps both statements. A repair
-would use IPTGRP(-ITHNPN,52) and add the comma.
+**Status.** Repaired 7 December 2026 (FIX04) with IPTGRP(-ITHNPN,52) and the
+comma. `IEFix04` and `ONFix04` print `POINT= PTG -1`.
 
 ## 107. AK stops on a dated VOLUME keyword for a species group
 
@@ -3398,8 +3423,10 @@ With bounds checks, the original and shared readers both stop at NSP(-1,1)
 in all 24 defaults. The later writes were found by reading the code and
 were not run. The original F77 at `c2105365` has the same echo.
 
-**Status.** Unfixed. The shared reader keeps the handler. A repair would
-reject a negative member with the existing species warning.
+**Status.** Repaired 7 December 2026 (FIX04). A negative member is dropped with
+the existing species message, FVS29. A group with the same name as a species
+code also hides that code inside its own list, so the member is dropped with
+the same message. `IEFix04` covers it.
 
 ## 109. UT's crown debug report prints an unset height for dead trees
 
@@ -3437,8 +3464,8 @@ single-program change, the program before MRG02 and the current program.
 The same deck completed without DEBUG. The original F77 at `c2105365` has
 the same FORMAT.
 
-**Status.** Unfixed. MRG03d keeps the format. A repair would use
-`3I5,2F10.3`.
+**Status.** Repaired 7 December 2026 (FIX04). ON uses the other variants'
+format. `ONFix04` covers it.
 
 ## 111. NE can read past its initial fuel table
 
@@ -3480,8 +3507,10 @@ ORGANON does not grow, completes. The same three decks complete in OC. The
 original F77 at `c2105365` has the same statement in `op/dgdriv.f` and
 `oc/dgdriv.f`.
 
-**Status.** Unfixed. Found while testing MRG03k, which does not change DGDRIV.
-A repair would set DDS to -9.21 when the argument is not positive.
+**Status.** Repaired 7 December 2026 (FIX04). DDS is -9.21 when the argument is
+not positive. The second stand of `OPFix04` covers it. The stop needs default
+site information: with the STDINFO record of `opt01`, the same planting already
+completed. Found while testing MRG03k.
 
 ## 113. BC lists a height-growth adjustment that it does not apply
 
@@ -3636,8 +3665,10 @@ operators.
 **Confirmation.** Official AK at `5d725206` rejects `BTPA /= 5` with FVS12 and
 accepts `BTPA != 5`. mFVS has the same statements.
 
-**Status.** Unfixed. Found 7 December 2026 during FIX02. Use `!=` or `NE`. A repair
-would test for `/=` before division. Assigned to FIX04.
+**Status.** Repaired 7 December 2026 (FIX04): `/=` is recognized before division.
+`IEFix04` covers it. Found during FIX02. In COMPUTE, any comparison written with
+`=` still ends the run with FVS39, because ALGEXP takes the last `=` on the line
+as the assignment. COMPUTE has no use for a logical result.
 
 ## 122. Long database column names are read past the end of their field
 
@@ -3654,5 +3685,37 @@ text read past a full field in the same way, but do not write there.
 20-character name in a 20-character field, and nothing for 19 characters. The
 Fortran callers pass 50. USFS `5d725206` has the same code.
 
-**Status.** Unfixed. Found 7 December 2026 during FIX03. The repair is the
-bounded count used for bug 105. Assigned to FIX04.
+**Status.** Repaired 7 December 2026 (FIX04). All four routines that return text
+share one bounded count. `check_bug_repairs.py` covers text, column names and
+error messages. Found during FIX03.
+
+## 123. A negative species number that names no group is accepted
+
+**Variants.** All.
+
+**Location.** `base/sgdecd_mod.f90`. Any negative number in a species field is
+taken as a species group, and NAMGRP is read at that index without checking
+that the group exists. NAMGRP has 30 rows.
+
+**Confirmation.** With one group defined, IE accepted BAIMULT for species -9 and
+listed it with a blank name. USFS `5d725206` has the same statements.
+
+**Status.** Repaired 7 December 2026 (FIX04), when it was found. The number is
+now rejected like any other invalid species code (FVS04, or FVS29 in SPGROUP).
+`IEFix04` covers it.
+
+## 124. ADDTREES can write past its command and file name
+
+**Variants.** All, with a long ADDTREES command or keyword file path.
+
+**Location.** `estb/esaddt_mod.f90`. The command and the `.es1` file name are
+built in 250-character variables. The loop that appends the file name can write
+character 251, and the file name itself has no check. A command that did not fit
+was also run with part of its file name missing.
+
+**Confirmation.** With bounds checks, a 240-character command stops with "upper
+bound (251) of 'cmdln' exceeds string length (250)". USFS `5d725206` has the
+same statements.
+
+**Status.** Repaired 7 December 2026 (FIX04), when it was found. A request that
+does not fit is canceled, like other failed requests.

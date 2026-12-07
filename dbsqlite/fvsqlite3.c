@@ -397,6 +397,14 @@ int FSQL3_EXEC
   return rc;
 }
 
+// length of the text in a field of size characters; strncpy adds no null when
+// the text fills the field (bugs 105 and 122)
+static int field_length(const char *txt, int size)
+{
+  int n = 0;
+  while (n < size && txt[n] != '\0') n++;
+  return n;
+}
 // query with returned value passed back as a character string with max length
 #define fsql3_MXCBSTR 2000
 struct cbmsgstr {
@@ -442,7 +450,7 @@ int fsql3_exec2_(int *dbnum, char *sql, char *msg, int *txtlen)
     sqlite3_free(zErrMsg);
   }
   strncpy(msg,cbmsg.msg,*txtlen);
-  return strlen(msg);
+  return field_length(msg,*txtlen);
 } 
 // standard prepare
 #ifdef CMPgcc
@@ -532,8 +540,8 @@ int FSQL3_ERRMSG
 #endif
 (int *dbnum, char *msg, int *mxlen)
 {
-  msg = strncpy(msg,sqlite3_errmsg(dbset[*dbnum]),*mxlen);
-  return strlen(msg);
+  strncpy(msg,sqlite3_errmsg(dbset[*dbnum]),*mxlen);
+  return field_length(msg,*mxlen);
 }
 // get a column name
 #ifdef CMPgcc
@@ -543,11 +551,12 @@ int FSQL3_COLNAME
 #endif
 (int *dbnum, int *col, char *txt, int *mxlen)
 {
-  char *c;
+  int i, n;
   strncpy(txt,(const char *) sqlite3_column_name(stmtset[*dbnum], *col),*mxlen);
   // return col names in upper case.
-  for(c=txt; *c != 0; ++c) *c=toupper(*c);
-  return strlen(txt);
+  n = field_length(txt,*mxlen);
+  for (i = 0; i < n; i++) txt[i]=toupper((unsigned char) txt[i]);
+  return n;
 }
 // get a column type
 #ifdef CMPgcc
@@ -698,10 +707,7 @@ int FSQL3_COLTEXT
     default:
       strncpy(txt,ifnull,*mxlen);
   }
-  // strncpy adds no null when the text fills the field (bug 105)
-  int n = 0;
-  while (n < *mxlen && txt[n] != '\0') n++;
-  return n;
+  return field_length(txt,*mxlen);
 }
 // is the column null
 #ifdef CMPgcc

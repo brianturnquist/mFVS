@@ -30,7 +30,7 @@ sys.dont_write_bytecode = True
 from check_merged_families import FAMILIES, FLAGS, ROOT, gcov_command, git_show, provenance
 from check_state_images import owner_symbols
 from compare_outputs import compare_directories
-from initre_decks import PACKETS, abort, decks, files
+from initre_decks import PACKETS, decks, files
 
 ANCHOR = "__contrl_mod_MOD_icyc"
 UNSTABLE = re.compile(r"^jumptable|^A\.|_impl$|___vtab|_MOD_active_override$|_MOD_caseid$")
@@ -369,18 +369,12 @@ def run(exe: Path, library: Path, table: Path, case: Path, variant: str, version
     return result, words, [p.name for p in case.iterdir() if p.is_file() and p.name not in skip]
 
 
-def compare_case(name: str, variant: str, launch, case: Path, names: list[str], stable: list[int], deck: str,
-                 setting: str):
+def compare_case(name: str, variant: str, launch, case: Path, names: list[str], stable: list[int], deck: str):
     extra = files(name)
     (a, old, old_files), (b, new, new_files) = (launch(case / version, variant, version, deck, extra)
                                                 for version in ("old", "new"))
     title = f"{variant} {name}"
-    expected = abort(name, variant, setting)
-    if expected:
-        if not a.returncode or a.returncode != b.returncode or \
-                any(expected[1] not in r.stderr.decode(errors="replace") for r in (a, b)):
-            return f"{title}: exits {a.returncode} and {b.returncode} without the expected {expected[0]} error"
-    elif a.returncode or b.returncode:
+    if a.returncode or b.returncode:
         return f"{title}: exits {a.returncode} and {b.returncode}\n{b.stderr.decode(errors='replace')}"
     width = len(names) + 1
     if len(old) != len(new):
@@ -463,8 +457,7 @@ def check(bin_dir: Path, packets: list[str], settings: list[str], variants: list
 
             def compare(job):
                 name, variant, deck = job
-                return compare_case(name, variant, launch, build / variant / name.replace("/", "_"), names, stable, deck,
-                                    setting)
+                return compare_case(name, variant, launch, build / variant / name.replace("/", "_"), names, stable, deck)
 
             with ThreadPoolExecutor(8) as pool:
                 errors = [error for error in pool.map(compare, cases) if error]

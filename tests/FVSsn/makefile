@@ -1,5 +1,5 @@
 
-all : snt01 snt02 sndb
+all : snt01 snt02 sndb SNFix04
 
 snt01 : 
 	@echo Test snt01, basic functionality 
@@ -26,6 +26,12 @@ sndb :
 	../../bin/FVS --variant=sn --keywordfile=sn.key
 	sqlite3 snout.db < snTablesTest.sql > snout.txt
 	diff -w snout.txt snout.txt.save
+
+SNFix04 :
+	@echo "Test SNFix04 (FIX04: bug 6)"
+	rm -f SNFix04.db SNFix04.out SNFix04.sum
+	-../../bin/FVS --variant=sn --keywordfile=SNFix04.key
+	@echo "Test SNFix04 ended"
 
 clean : 
 	rm -rfv sn.out sn.sng snout.db snout.db.sum snout.txt

@@ -476,8 +476,8 @@ pre-repair build all four deck checks fail.
 python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
 ```
 
-These direct checks cover bugs 97 and 105, which depend on unset or
-neighbouring memory. The tree needs a finished Make build. The check uses GNU
+These direct checks cover bugs 8, 14, 97, 105 and 122, which depend on unset or
+neighbouring memory or that no known deck reaches. The tree needs a finished Make build. The check uses GNU
 Fortran and AddressSanitizer (Apple's `clang` on macOS, otherwise `gcc`).
 
 ## Focused NVEL correctness repairs
@@ -489,7 +489,9 @@ python3 -B tests/parity/check_nvel_repairs.py
 This uses temporary builds to check the R9HT underflow repair and independent
 R8PREPCOEF records. R9HT heights must match pinned original F77 exactly, with
 underflow allowed only in the fixture's original oracle and enabled for the
-repaired calls. R8 checks cover repeated and alternating records, preserved
+repaired calls. R9DIB diameters are checked the same way. The `inputs` check
+covers species codes below 10 (bug 52) and R1KEMP's sawlog volume (bug 53).
+R8 checks cover repeated and alternating records, preserved
 geometry, aliases and errors, under default settings and static-local storage.
 The VOLINITNVB check (bug 51) fills the stack with blank, `P`, digit, NUL and
 255 bytes before each of 120 default-equation calls. The repaired routine
@@ -497,8 +499,8 @@ must return identical bits for every fill, and they must equal the frozen
 pre-repair routine's results with a blank. A `P` fill must change the
 pre-repair results, which shows that the fill reaches the undefined byte.
 These checks do not relax the full-suite comparator or establish Canadian
-simulation parity. `--component r9ht`, `--component r8prep` or
-`--component nvbeqn` selects one repair.
+simulation parity. `--component` selects one of `r9ht`, `r9dib`, `inputs`,
+`r8prep` or `nvbeqn`.
 
 ## Focused NVEL parsing checks
 
@@ -531,7 +533,7 @@ must stop both builds with the same runtime error.
 
 Both builds receive one test-only control: R1KEMP's unassigned NONSAW is set
 to 0 (bug 53), so that `VOL(5)` can be compared. Inputs that reach bug 52's
-undefined species data or bug 6's unrepaired R9DIB underflow are avoided.
+undefined species data or bug 6's R9DIB underflow in the old build are avoided.
 
 `natcrs` compares O12's NATCRS statements with the originals. It uses every
 FIA and alpha species code in the variants' block data and forest numbers

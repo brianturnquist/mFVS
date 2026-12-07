@@ -84,7 +84,7 @@ contains
     ! Variables
     integer :: MXTMP
     parameter (MXTMP = 50)
-    logical :: LDEBUG,LNUMB,LSTONE,LIF
+    logical :: LDEBUG,LNUMB,LSTONE,LIF,LNOTEQ
     character(len=1) :: CEXPRS(LENEX)
     character(len=1) :: CTOKEN(20)
     character(len=1) :: CLPAR
@@ -131,7 +131,7 @@ contains
     !     - (UNARY MINUS)       7               16
     !     *,/                   6               13,14
     !     +,-                   5               11,12
-    !     EQ,NE  (==,!=)        4               4,5
+    !     EQ,NE  (==,!=,/=)     4               4,5
     !     LT,LE  (<,<=)         4               8,9
     !     GT,GE  (>,>=)         4               6,7
     !     NOT    (!)            3               1
@@ -245,9 +245,11 @@ contains
        goto 40
     end if
 
-    !     CHECK FOR THE DIVISION SYMBOL
+    !     CHECK FOR THE DIVISION SYMBOL. /= IS A RELATIONAL OPERATOR.
 
-    if (CCHAR.eq.CDIV) then
+    LNOTEQ = .false.
+    if (CCHAR.eq.CDIV .and. ICEXP.lt.LENEX) LNOTEQ = CEXPRS(ICEXP+1).eq.'='
+    if (CCHAR.eq.CDIV .and. .not.LNOTEQ) then
 
        !        PLACE THE DIVISION SIGN ONTO THE STACK
 
@@ -281,9 +283,9 @@ contains
     if (CCHAR.eq.CBLNK) goto 50
 
     !     CHECK FOR SYMBOLIC RELATIONAL AND LOGICAL OPERATORS
-    !     (<, <=, >, >=, ==, !=, !, &&, ||).
+    !     (<, <=, >, >=, ==, !=, /=, !, &&, ||).
 
-    if (INDEX('<>=!&|',CCHAR).gt.0) then
+    if (INDEX('<>=!&|',CCHAR).gt.0 .or. LNOTEQ) then
        CTOK = ' '
        CTOKEN(1) = CCHAR
        ITOKEN = 2

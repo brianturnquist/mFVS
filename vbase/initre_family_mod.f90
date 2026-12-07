@@ -4958,6 +4958,12 @@ contains
              INUM = INUM-1
              cycle
           end if
+          if (IS.lt.0) then ! a group cannot contain another group
+             call KEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD)
+             call ERRGRO (.true.,29)
+             INUM = INUM-1
+             cycle
+          end if
           if (INUM.gt.1) then ! check for duplicates, save unique codes
              do J = 2,INUM
                 if (ISPGRP(NSPGRP,J).eq.IS) then
@@ -5062,7 +5068,7 @@ contains
     if (IFLAG.ge.1) then
        ITHNPN = POINTNO
        PRMS(1) = FLOAT(ITHNPN)
-       ILEN = IPTGRP(ITHNPN,52)
+       ILEN = IPTGRP(-ITHNPN,52)
        select case(SCHEMA)
        case(SCHEMA_US)
           if (LKECHO)write(JOSTND,12812) 'POINT= ',KARD(2)(1:ILEN),ITHNPN
@@ -6994,7 +7000,7 @@ contains
             &' CM OR LT',F6.1,' CM WILL BE READ FROM THE DATA.',/,&
             &T12,'ALL OTHER INPUT RECORDS WILL BE SCREENED OUT.')
        12812 format (T12,A,A,I3,' TARGETED FOR THIS CUT.')
-       60076 format (T12,A,A,I3' TARGETED FOR THIS CUT.')
+       60076 format (T12,A,A,I3,' TARGETED FOR THIS CUT.')
        12816 format(T12,'POINT THINNING RESIDUAL ATTRIBUTE IS MISSING ',&
             &'OR INVALID.')
        12824 format(/A8,'   DATE/CYCLE=',I5,&

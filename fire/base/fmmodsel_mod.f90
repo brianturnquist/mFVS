@@ -66,6 +66,7 @@ contains
     FMD = -1
     if (FWT(1) .gt.1.0E-6) FMD = FMOD(1)
     if (FMD .lt.0) then
+       FMD = 8
        FMOD(1) = 8
        FWT(1) = 1.0
        NFMODS = 1

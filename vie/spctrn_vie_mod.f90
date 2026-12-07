@@ -172,7 +172,7 @@ module SPCTRN_VIE_MOD
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Albizia lebbeck
          &'OH ','OT ','OH ','RA ','RA ','OH ','OH ','RA ','OH ','RA ','RA ',& !Alnus
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Alnus oblongifolia
-         &'OH ','OT ','OH ','WA ','WA ','OH ','OH ','WA ','OH ','RA ','WA ',& !Alnus rhombifolia
+         &'OH ','OT ','OH ','WA ','WA ','OH ','OH ','WA ','OH ','RA ','RA ',& !Alnus rhombifolia
          &'OH ','OT ','OH ','RA ','RA ','OH ','OH ','RA ','OH ','RA ','RA ',& !Alnus rubra
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Alnus viridis
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Alnus viridis ssp. crispa
@@ -195,15 +195,15 @@ module SPCTRN_VIE_MOD
 
     data ((ASPT(I,J),J = 11,21),I = 61,70) /&
          !      IE    KT    NC    PN    SO    TT    UT    WC    WS    OC    OP       SPECIES
-         &'OH ','OT ','MA ','WA ','OH ','OH ','OH ','WA ','MA ','MA ','WA ',& !Arbutus
-         &'OH ','OT ','MA ','WA ','OH ','OH ','OH ','WA ','MA ','MA ','WA ',& !Arbutus menziesii
+         &'OH ','OT ','MA ','WA ','OH ','OH ','OH ','WA ','MA ','MA ','MA ',& !Arbutus
+         &'OH ','OT ','MA ','WA ','OH ','OH ','OH ','WA ','MA ','MA ','MA ',& !Arbutus menziesii
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Arbutus xalapensis
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Betula glandulosa
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Betula nana
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Betula neoalaskana
          &'PB ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Betula occidentalis
-         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','PB ',& !Betula papyrifera
-         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','PB ',& !Betula papyrifera var. commutata
+         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','OT ',& !Betula papyrifera
+         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','OT ',& !Betula papyrifera var. commutata
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT '/ !Betula papyrifera var. kenaica
 
     data ((ASPT(I,J),J = 1,10),I = 71,80) /&
@@ -221,11 +221,11 @@ module SPCTRN_VIE_MOD
 
     data ((ASPT(I,J),J = 11,21),I = 71,80) /&
          !      IE    KT    NC    PN    SO    TT    UT    WC    WS    OC    OP       SPECIES
-         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','PB ',& !Betula papyrifera var. papyrifera
+         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','OT ',& !Betula papyrifera var. papyrifera
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Betula pumila
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Betula pumila var. glandulifera
-         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','PB ',& !Betula
-         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','PB ',& !Betula utahensis
+         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','OT ',& !Betula
+         &'PB ','OT ','OH ','PB ','OH ','OH ','OH ','PB ','OH ','OH ','OT ',& !Betula utahensis
          &'RC ','RC ','OS ','RC ','RC ','OS ','OS ','RC ','OS ','RC ','RC ',& !Thuja plicata (Old Code)
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Catalpa bignonioides
          &'OS ','OT ','IC ','IC ','IC ','OS ','OS ','IC ','IC ','IC ','IC ',& !Calocedrus decurrens
@@ -615,7 +615,7 @@ module SPCTRN_VIE_MOD
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Lyonothamnus floribundus ssp. aspleniifolius
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Lyonothamnus floribundus ssp. floribundus
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Lyonothamnus
-         &'OH ','OT ','MA ','WA ','OH ','OH ','OH ','WA ','MA ','MA ','WA ',& !Arbutus menziesii (Old Code)
+         &'OH ','OT ','MA ','WA ','OH ','OH ','OH ','WA ','MA ','MA ','MA ',& !Arbutus menziesii (Old Code)
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','OT ','OH ','OH ','OT ',& !Malus dawsoniana
          &'OH ','OT ','OH ','OT ','OH ','OH ','OH ','CH ','OH ','OH ','OT ',& !Malus fusca
          &'OH ','OT ','OH ','CH ','OH ','OH ','OH ','CH ','OH ','OH ','CH ',& !Malus
@@ -1379,12 +1379,12 @@ contains
     end do
     300 continue
     if (JSPINDEF.le.0)JSPINDEF = IJSPIN
-    JSPIN(ISPC1) = IJSPIN
 
-    !  IN THE EVENT THAT EXECUTABLE IS THE OLD 11 SPECIES SORNEC VARIANT
-    !  SET ISPC1 EQUAL TO MAXSP
+    !  IF THE VARIANT DOES NOT HAVE THE TRANSLATED SPECIES, SET ISPC1 EQUAL
+    !  TO MAXSP
 
     if (ISPC1.eq.0)ISPC1 = CFG_MAXSP
+    JSPIN(ISPC1) = IJSPIN
     return
   end subroutine SPCTRN_VIE
 
