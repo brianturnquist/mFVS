@@ -534,8 +534,13 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   `95da0a92` with Make and CMake. The focused check and the INITRE management reader comparison
   pass. The repair commit, `1bfb8919`, is now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX16: negative habitat list positions in CR.**
-  - [ ] 170 (CR): reject negative sequence numbers in the Region 2 habitat list.
+- [x] **FIX16: negative habitat list positions in CR.**
+  - [x] 170 (CR): reject negative sequence numbers in the Region 2 habitat list.
+
+  *Done 8 December 2026.* With forest 201 and habitat -40, STDINFO now warns and reports
+  UNKNOWN (code 0). SETSITE also warns and leaves the stand habitat in place. The focused
+  check passes with Make and CMake, and all 24 defaults match `312f4f41` in both builds.
+  The repair commit, `5ee92bca`, is now `CORRECTED_REFERENCE`.
 
 ## Phase 2: finish the merges
 
