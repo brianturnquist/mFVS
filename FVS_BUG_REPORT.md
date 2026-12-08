@@ -397,7 +397,7 @@ and other data is overwritten.
 
 ### 143. A negative habitat number reads outside the code list
 
-**Variants:** CA, NC, OC, SO, TT, UT, WS. **Evidence:** mFVS (UT). **Fix:** Proposed. **mFVS:** 166.
+**Variants:** CA, NC, OC, SO, TT, UT, WS. **Evidence:** mFVS (UT). **Fix:** Used in mFVS. **mFVS:** 166.
 
 `ut/habtyp.f:215` and the same test in the other variants. A code that is not found is used as a list position if
 `IHB.LE.NR4`, so negative numbers are accepted.

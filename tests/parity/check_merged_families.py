@@ -421,8 +421,11 @@ def repair_forkod_ci(text: str) -> str:
 
 
 def repair_habtyp(text: str) -> str:
-    """Bug 165: NC uses the second-pass mark in PCOMX."""
-    return text.replace("PCOM.ne.'2NDPASS '", "PCOMX.ne.'2NDPASS '")
+    """Bugs 165 and 166: use the second-pass mark and reject negative list positions."""
+    text = text.replace("PCOM.ne.'2NDPASS '", "PCOMX.ne.'2NDPASS '")
+    text, count = re.subn(r"if \(IHB.le.(NR[45])", r"if (IHB.gt.0.and. IHB.le.\1", text)
+    assert count == 1
+    return text
 
 
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
@@ -431,7 +434,7 @@ REPAIRS = {
     "canada/newmist/misin0_bc_mod.f90": repair_misin0_bc,
     "organon/vols_organon_mod.f90": repair_vols_organon,
     "ci/forkod_ci_mod.f90": repair_forkod_ci,
-    "nc/habtyp_nc_mod.f90": repair_habtyp,
+    **{f"{v}/habtyp_{v}_mod.f90": repair_habtyp for v in ("ca", "nc", "so", "ut", "ws")},
     "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
     "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
@@ -8961,7 +8964,12 @@ end module CODES_MOD
     if (ROLL(8) == 0) KARD2 = ' '
     ARRAY2 = real(ROLL(600))
     if (ROLL(6) == 0) write(KARD2, '(i10)') int(ARRAY2)
-    if (verify(trim(adjustl(KARD2)), '0123456789') == 0 .and. KARD2 /= ' ') read(KARD2, *) ARRAY2""",
+    if (verify(trim(adjustl(KARD2)), '0123456789') == 0 .and. KARD2 /= ' ') read(KARD2, *) ARRAY2
+    if (any(VARIANT == ['CA','NC','OC','SO','TT','UT','WS']) .and. mod(CASE, 17) == 0) then
+      KARD2 = '       -40'
+      ARRAY2 = -40.0
+      CPVREF = ' '
+    end if""",
                       "KODTYP, ITYPE, ICL5, transfer(KARD2 // PCOM // PCOMX // '  ', [0])", "KARD2,ARRAY2",
                       "    character(len=10) :: KARD2\n    real :: ARRAY2\n    integer, parameter :: FORESTS(*) = &\n"
                       "         [0, 505, 506, 509, 511, 514, 601, 602, 610, 611, 620, 701, 705, 710, 712, 799, 800]", "20000",

@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except five.** 166 to 168 wait for FIX14. 63 is a
+**As of 8 December 2026, every entry is closed except four.** 167 to 168 wait for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4524,7 +4524,8 @@ the list's length. Negative numbers pass this test.
 
 **Confirmation.** In UT, habitat -40 was accepted, and the listing showed unreadable characters as its code.
 
-**Status.** Open (FIX14). Found in MRG04e.
+**Status.** Repaired 8 December 2026 (FIX14). A sequence number must be positive and within the list.
+Habitat -40 follows the unknown-habitat path in all seven affected variants.
 
 ## 167. ORGANON board-foot volume can stop the run
 

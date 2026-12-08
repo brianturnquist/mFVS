@@ -458,7 +458,7 @@ contains
 
        if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
        IHB = INT(ARRAY2)
-       if (IHB.le.NR5.and. LR5) then
+       if (IHB.gt.0.and. IHB.le.NR5.and. LR5) then
           KODTYP = IHB
           ITYPE = IHB
        else if ((IHB.gt.NR5.and. IHB.le.LIMIT) .and. LR6) then
@@ -577,7 +577,7 @@ contains
     if (KODTYP .eq.0) then
        if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
        IHB = INT(ARRAY2)
-       if (IHB.le.NHAB) then
+       if (IHB.gt.0.and. IHB.le.NHAB) then
           KODTYP = IHB
           ITYPE = IHB
        end if
