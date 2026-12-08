@@ -4,7 +4,7 @@
 ! EM $Id$
 ! BM, EC, EM, TT implementation of LOGS (MOD12 + SP10), renamed LOGS_EM. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/logs_mod.f90 when the program is loaded; callers use the
+! dispatch/logs.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module LOGS_EM_MOD
   implicit none

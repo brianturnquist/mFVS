@@ -4,7 +4,7 @@
 ! CA, NC, OC $Id$
 ! CA, NC, OC implementation of DUNN, GETDUNN (MOD12 + SP10), renamed
 ! DUNN_VBASE, GETDUNN_VBASE. Each of these variants' BINDIMPL routine binds
-! them to the dispatcher in dispatch/dunn_mod.f90 when the program is loaded;
+! them to the dispatcher in dispatch/dunn.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module DUNN_VBASE_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

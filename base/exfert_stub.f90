@@ -5,7 +5,7 @@
 ! Stubs of the fertilization extension for BC and ON, which do not link it
 ! (SP08 + MOD14). EXFERT's ENTRY points FFIN and FFERT are renamed FFIN_STUB
 ! and FFERT_STUB. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/exfert_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/exfert.f90 when the program is loaded; callers use
 ! the dispatcher. The stub bodies are unchanged, except that FFIN takes the
 ! real routine's ten arguments (IPRMPT, ICYC and IREAD were missing), which
 ! INITRE passes. The stub still ignores them. EXFERT keeps its name:

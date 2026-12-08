@@ -4,7 +4,7 @@
 ! FIRE-SN $Id$
 ! SN implementation of FMCBA, SNGCOE (SP11 + MOD14), renamed FMCBA_SN,
 ! SNGCOE_SN. The SN BINDIMPL routine binds them to the dispatcher in
-! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
+! dispatch/fmcba.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCBA_SN_MOD
   implicit none

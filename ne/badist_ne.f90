@@ -3,7 +3,7 @@
 !=================!
 ! NE $Id$
 ! NE implementation of BADIST (MOD12 + SP10), renamed BADIST_NE. The NE
-! BINDIMPL routine binds it to the dispatcher in dispatch/badist_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/badist.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BADIST_NE_MOD
   implicit none

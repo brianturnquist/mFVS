@@ -4,7 +4,7 @@
 ! LS $Id$
 ! CS, LS, NE, ON, SN implementation of CFVOL (MOD12 + SP10), renamed CFVOL_LS.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/cfvol_mod.f90 when the program is loaded; callers use the
+! dispatch/cfvol.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CFVOL_LS_MOD
   implicit none

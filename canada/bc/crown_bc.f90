@@ -4,7 +4,7 @@
 ! CANADA-BC $Id$
 ! BC implementation of CROWN, CRCONS (MOD12 + SP10), renamed CROWN_BC,
 ! CRCONS_BC. The BC BINDIMPL routine binds them to the dispatcher in
-! dispatch/crown_mod.f90 when the program is loaded; callers use the
+! dispatch/crown.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged. CRNMD keeps its name;
 ! canada/bc/crown.f90 keeps the legacy external wrapper.
 module CROWN_BC_MOD

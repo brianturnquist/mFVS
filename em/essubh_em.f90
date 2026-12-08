@@ -3,7 +3,7 @@
 !=================================================!
 ! EM $Id$
 ! EM implementation of ESSUBH (SP09 + MOD14), renamed ESSUBH_EM. The EM
-! BINDIMPL routine binds it to the dispatcher in dispatch/essubh_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/essubh.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESSUBH_EM_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM

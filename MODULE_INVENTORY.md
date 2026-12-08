@@ -5,6 +5,13 @@ main `d31a9ff0d0a51e1f0622d0a9b8d431dd310b54c4`, with NVEL
 `2503c0de71cb07b7d04c4d2edba38a3ff27237fc`. No simulation procedure, COMMON
 declaration, equation, initialization or restart layout changes in this phase.
 
+On 8 December 2026, NAM04 removed `_mod` and `_family` from the file names
+outside NVEL, and NAM03 moved ten external wrappers to `_ext.f90`. This
+document uses the new names, except in the MOD15 call tables, the first
+pilot's design, descriptions of how files were moved, and paths of files
+that no longer exist. [FOUND_BUGS.md](FOUND_BUGS.md#old-file-names) explains
+how to find a file from its old name.
+
 ## Scope and regeneration
 
 The principal migration covered the internal Fortran selected by the 24
@@ -124,7 +131,7 @@ names before ENTRY names; that is not a claim that each is a documented API.
 `CMDLINE_MOD` owns the GLBLCNTL accessors. `FVS_CONTROL_MOD` owns command
 setup, restart and stop-point operations and imports the checked file and
 serializer routines. The restart-code and stop-point ENTRY groups retain
-their external Fortran adapters in `cmdline.f90`. Since MOD23, `GLBLCNTL_MOD`
+their external Fortran adapters in `cmdline_ext.f90`. Since MOD23, `GLBLCNTL_MOD`
 holds their shared state and the load-time `fvsRtnCode` value.
 
 `APISUBS_MOD` contains the implementations shared by the Fortran and C
@@ -340,7 +347,7 @@ references.
 
 #### MOD18 pilot design
 
-`SCREEN_MOD` in `base/screen_mod.f90` owns the two saved, default-kind
+`SCREEN_MOD` in `base/screen.f90` owns the two saved, default-kind
 scalars from `/SCREEN/`, `INTEGER JOSCRN` and `LOGICAL LSCRN`. All 32
 scopes that use either member import it from the module. The two DB
 stand-input scopes had unused includes, which were removed. The new
@@ -392,7 +399,7 @@ prefix. The planted row-stride change failed the control.
 #### MOD19 report, visualization and database state
 
 Bug 66 was repaired first, as its own step. `DB_TRANSACTION_MOD`
-(`dbsqlite/db_transaction_mod.f90`) gives the 12 batched writers
+(`dbsqlite/db_transaction.f90`) gives the 12 batched writers
 DB_BEGIN, DB_COMMIT and DB_ROLLBACK, through a checked `BIND(C)` interface to
 `fsql3_exec`. A writer commits or rolls back only a transaction its own BEGIN
 opened. Each writer still prepares and finalizes its own statements. FIX08 gave
@@ -407,13 +414,13 @@ Make and CMake selections.
 
 | Group | Former blocks | Owner | Notes |
 |---|---|---|---|
-| Reports | OUTCOM, OUTCHR | `OUTCOM_MOD` (`base/outcom_mod.f90`) | Also owns ROSUM, the real view of IOSUM's first 20 rows that GETSTD and PUTSTD declared locally. |
-| Reports | SUMTAB | `SUMTAB_MOD` (`base/sumtab_mod.f90`) | Summary history and accumulators. |
-| Reports | FVSSTDCM | `FVSSTD_STATE_MOD` (`base/fvsstd_state_mod.f90`) | KOLIST and FSTOPEN. The selected BLKDAT still assigns 27 and false. |
+| Reports | OUTCOM, OUTCHR | `OUTCOM_MOD` (`base/outcom.f90`) | Also owns ROSUM, the real view of IOSUM's first 20 rows that GETSTD and PUTSTD declared locally. |
+| Reports | SUMTAB | `SUMTAB_MOD` (`base/sumtab.f90`) | Summary history and accumulators. |
+| Reports | FVSSTDCM | `FVSSTD_STATE_MOD` (`base/fvsstd_state.f90`) | KOLIST and FSTOPEN. The selected BLKDAT still assigns 27 and false. |
 | Reports | GENRCM (inline) | `GENRPT_MOD` | JOSCRT, NRPTS and IFOPN are saved module variables. Only the GENRPT entries use them. |
-| Visualization | SVDATA, SVDEAD, SVRCOM | `SVS_STATE_MOD` (`base/svs_state_mod.f90`) | Also owns SVSED0 and SVSED1, the two-real views of the SVS seeds. `DATA NIMAGE/0/` replaces SVBLKD. |
-| Database | DBSCOM, DBSCHR | `DB_STATE_MOD` (`dbsqlite/db_state_mod.f90`) | Connection indices, report switches, filenames, string lengths and CASEID. DBSBLKD's five DATA values moved with them. DOR07 removed the unused tree-input buffer. |
-| Database | DBSTK, DBCHR | `DB_STACK_MOD` (`dbsqlite/db_stack_mod.f90`) | Subfile names and traversal limits for database stand input. |
+| Visualization | SVDATA, SVDEAD, SVRCOM | `SVS_STATE_MOD` (`base/svs_state.f90`) | Also owns SVSED0 and SVSED1, the two-real views of the SVS seeds. `DATA NIMAGE/0/` replaces SVBLKD. |
+| Database | DBSCOM, DBSCHR | `DB_STATE_MOD` (`dbsqlite/db_state.f90`) | Connection indices, report switches, filenames, string lengths and CASEID. DBSBLKD's five DATA values moved with them. DOR07 removed the unused tree-input buffer. |
+| Database | DBSTK, DBCHR | `DB_STACK_MOD` (`dbsqlite/db_stack.f90`) | Subfile names and traversal limits for database stand input. |
 
 Each scope imports only the members it references, including references from
 its contained procedures. 226 scopes import the new modules: 42 OUTCOM_MOD,
@@ -469,27 +476,27 @@ and dimensions.
 
 | Group | Former blocks (include) | Owner |
 |---|---|---|
-| Fire/fuels | FMCOM | `FMCOM_MOD` (`fire/base/fmcom_mod.f90`) |
-| | FMFCOM, CRBCOM, CFIMCOM (`FMFCOM.f90`) | `FMFCOM_MOD` (`fire/base/fmfcom_mod.f90`) |
-| | FMBLK2 (`FMPROP.f90`) | `FMPROP_MOD` (`fire/base/fmprop_mod.f90`) |
-| | FMSVCM | `FMSVCM_MOD` (`fire/base/fmsvcm_mod.f90`); imports MXSVOB from SVS_STATE_MOD |
-| | CWDCOM | `CWDCOM_MOD` (`base/cwdcom_mod.f90`); crown-width coefficients |
+| Fire/fuels | FMCOM | `FMCOM_MOD` (`fire/base/fmcom.f90`) |
+| | FMFCOM, CRBCOM, CFIMCOM (`FMFCOM.f90`) | `FMFCOM_MOD` (`fire/base/fmfcom.f90`) |
+| | FMBLK2 (`FMPROP.f90`) | `FMPROP_MOD` (`fire/base/fmprop.f90`) |
+| | FMSVCM | `FMSVCM_MOD` (`fire/base/fmsvcm.f90`); imports MXSVOB from SVS_STATE_MOD |
+| | CWDCOM | `CWDCOM_MOD` (`base/cwdcom.f90`); crown-width coefficients |
 | Establishment | ESCOM2, ESCOMN, ESHAP, ESHAP2, ESHOOT, ESTCOR, ESTREE, ESWSBW | One `<include>_MOD` each, in `base/` |
-| Mistletoe/NISI | MISTL, MISTL2, MISTL3 (`MISCOM.f90`) | `MISCOM_MOD` (`mistoe/miscom_mod.f90`) |
-| | DMMIST, DMBCCM (`DMCOM.f90`) | `DMCOM_MOD` (`canada/newmist/dmcom_mod.f90`) |
-| Root disease | RDADD | `RDADD_MOD` (`rd/rdadd_mod.f90`) |
+| Mistletoe/NISI | MISTL, MISTL2, MISTL3 (`MISCOM.f90`) | `MISCOM_MOD` (`mistoe/miscom.f90`) |
+| | DMMIST, DMBCCM (`DMCOM.f90`) | `DMCOM_MOD` (`canada/newmist/dmcom.f90`) |
+| Root disease | RDADD | `RDADD_MOD` (`rd/rdadd.f90`) |
 | | RDARRY, RDCRY | `RDARRY_MOD`, `RDCRY_MOD` (`rd/`) |
-| | RDCOM, PRPDAT, PRPDATD (`RDCOM.f90`) | `RDCOM_MOD` (`rd/rdcom_mod.f90`) |
-| | METRIC | `METRIC_MOD` (`base/metric_mod.f90`); also the metric conversion parameters |
-| Climate | CLIMATE, CLIMCHR | `CLIMATE_MOD` (`clim/base/climate_mod.f90`) |
-| Cover | CVCOM | `CVCOM_MOD` (`covr/cvcom_mod.f90`) |
+| | RDCOM, PRPDAT, PRPDATD (`RDCOM.f90`) | `RDCOM_MOD` (`rd/rdcom.f90`) |
+| | METRIC | `METRIC_MOD` (`base/metric.f90`); also the metric conversion parameters |
+| Climate | CLIMATE, CLIMCHR | `CLIMATE_MOD` (`clim/base/climate.f90`) |
+| Cover | CVCOM | `CVCOM_MOD` (`covr/cvcom.f90`) |
 | Economics | ECON, ECON1 (`ECNCOM.f90`), ECONSAVE (`ECNCOMSAVES.f90`) | `ECON_MOD`, `ECNCOM_MOD`, `ECNCOMSAVES_MOD` (`econ/`) |
 | Other | EMCOM, TWIGCOM | `EMCOM_MOD`, `TWIGCOM_MOD` (`base/`) |
 | | FFCOM (inline in FFERT_BASE) | Saved module variables of `FFERT_BASE_MOD` |
 
 958 scopes import the new modules. Another 223 includes were in scopes that
 used no member and were removed. One include sat in an interface body, ECVOL_IFACE
-in `dispatch/execon_mod.f90`, which now imports MAX_LOGS. ECNCOMSAVES_MOD
+in `dispatch/execon.f90`, which now imports MAX_LOGS. ECNCOMSAVES_MOD
 imports MAX_KEYWORDS from ECNCOM_MOD.
 
 Some storage needed specific handling:
@@ -536,11 +543,11 @@ original F77.
 |---|---|---|
 | Growth and calibration | CALCOM, CALDEN, CICOM, COEFFS, HTCAL, MULTCM, PDEN, SSTGMC, STDSTK | One `<include>_MOD` each, in `base/` |
 | Regional | GGCOM, KOTCOM, SECOM, VARCOM, VARCHR | `GGCOM_MOD`, `KOTCOM_MOD`, `SNCOM_MOD`, `VARCOM_MOD`, all in `base/` |
-| AK crown ratio | CRCOM | `CRCOEF_MOD` (`ak/crcoef_mod.f90`) |
-| BC plot and site | BCPLT1, BCPLT2, CRCOEFFS, DGCOEFFS, V23DUB, V2PLOT | `BCPLOT_MOD` (`canada/bc/bcplot_mod.f90`) |
+| AK crown ratio | CRCOM | `CRCOEF_MOD` (`ak/crcoef.f90`) |
+| BC plot and site | BCPLT1, BCPLT2, CRCOEFFS, DGCOEFFS, V23DUB, V2PLOT | `BCPLOT_MOD` (`canada/bc/bcplot.f90`) |
 | BC site and volume | BECREF, TAPER, VOLMET | Saved variables in `BECSET_MOD`, `LOG_MOD` and `MIN_MOD`, respectively. All are private except `JBECY`, which restart files hold |
-| Volume | VOLSTD, VOLCHR, FVSVOLCOM | `VOLSTD_MOD` (`base/volstd_mod.f90`) and private saved variables in `FVSVOL_VVOLUME_MOD` |
-| OC and OP ORGANON adapter | ORGANON | `ORGANON_MOD` (`vorganon/organon_mod.f90`) |
+| Volume | VOLSTD, VOLCHR, FVSVOLCOM | `VOLSTD_MOD` (`base/volstd.f90`) and private saved variables in `FVSVOL_VVOLUME_MOD` |
+| OC and OP ORGANON adapter | ORGANON | `ORGANON_MOD` (`vorganon/organon.f90`) |
 
 The 17 includes moved to modules with their declarations intact. BC's
 derived types keep their SEQUENCE layouts, including the 15-species
@@ -823,10 +830,10 @@ library code. The other 111 are deliberate:
 
 | External procedures | Count | Reason |
 |---|---:|---|
-| MOD09 API in `base/apisubs.f90`, `base/cmdline.f90` and `dbsqlite/dbstables.f90` | 44 | Documented Fortran, C and R entry points |
+| MOD09 API in `base/apisubs_ext.f90`, `base/cmdline_ext.f90` and `dbsqlite/dbstables.f90` | 44 | Documented Fortran, C and R entry points |
 | FVS and fvsGetICCode | 2 | Simulation driver and return-code API |
 | BLKINIT_XX and BLKDAT_XX | 48 | The 24 load roots, called through checked interfaces at variant selection |
-| FVSSTD, FVSVOL and the six `volume/fvs*.f90` routines | 8 | The SP17 `fvs*` symbol family |
+| FVSSTD, FVSVOL and the six `volume/fvs*_ext.f90` routines | 8 | The SP17 `fvs*` symbol family |
 | DBSSPRT, CLSSTK, RXDIBS, ECVOL, NATCRS, OPCYCL, SEILTDG | 7 | Wrappers for 12 calls deferred to bugs 77–80, 82, 83 and 86 |
 | EXBM, EVTACT | 2 | ENTRY groups blocked by bugs 13 and 74 |
 
@@ -933,14 +940,14 @@ STATS work-array EQUIVALENCE offsets (1), the metric FMSOUT allocations (7),
 the FMSCUT leading dimension (1) and NVEL's local MAXSP in `r8init.f90` (1).
 MAXSP initialisers fell from 316 to 137 storage-wide fills (`X/MAXSP*v/`),
 and the restart and API flags on MAXSP are gone. The restart transfers of
-species-leading arrays go through PUTGETSP_MOD (`pg/putgetsp_mod.f90`).
+species-leading arrays go through PUTGETSP_MOD (`pg/putgetsp.f90`).
 
 SP06 did the same for tree records and plots. PRGPRM gained
 `MAXTRE_NATIVE` and `MAXPLT_NATIVE`, and VARCFG_MOD the active limits
 `CFG_MAXTRE`, `CFG_MAXTP1` and `CFG_MAXPLT`; `MAXTRE`, `MAXTP1` and `MAXPLT`
 now mean storage only. Of the 298 tree and plot active-extent statements,
 287 moved to the active limits and the two restart transfers of `CROWNWC`
-go through PUTGETTR_MOD (`pg/putgettr_mod.f90`). Nine remain, deliberately
+go through PUTGETTR_MOD (`pg/putgettr.f90`). Nine remain, deliberately
 on storage: the SSTAGE helpers' dimension dummies and their call arguments
 (8) and the STATS EQUIVALENCE offsets (1). Two size parameter expressions,
 ESNUTR's compression target `NCLAS` in `estb` and `strp`, became runtime
@@ -956,7 +963,7 @@ MAXPLT 1). The `VARIANTCD` parameter expressions that were in `vbase/dgf.f90`,
 `fire/base/fmsnft.f90` and `vbase/crown_pn.f90`, and the `LMETRICVAR` ones in
 `base/evldx.f90`, `base/stats.f90` and `dbsqlite/dbsin.f90` (whose bodies
 MOD11 moved into the matching `_mod.f90` files), now read the runtime copies
-in VARCFG_MOD (`base/varcfg_mod.f90`, SP04); the inventory test requires
+in VARCFG_MOD (`base/varcfg.f90`, SP04); the inventory test requires
 that none return.
 
 Link-time selection: of the files not linked by every variant, 709 hold
@@ -1205,7 +1212,7 @@ load (see the plan for the decision and batches):
   `result(NAME)`. Units in such a file that are not dispatched keep their
   names, and the old file keeps their external wrappers (BC's CRNMD, LOCASE
   and V3HTG).
-- Module `HOST_MOD` in `dispatch/host_mod.f90` serves each group of names
+- Module `HOST_MOD` in `dispatch/host.f90` serves each group of names
   that share implementation files (CUTSTK with AUTSTK and CLSSTK, HTGF with
   HTCONS...). For each name it declares an abstract interface copied from
   the implementations' dummy declarations, a procedure pointer, a binding
@@ -1233,8 +1240,8 @@ load (see the plan for the decision and batches):
   base/blkinit.c runs BLKINIT at load. Each binding is checked by the
   compiler against the dispatcher's abstract interface. A dispatcher called
   before anything is bound stops through DISPATCH_UNBOUND
-  (`dispatch/dispatch_mod.f90`).
-- Every manifest selects `dispatch/dispatch_mod.f90` and all dispatchers
+  (`dispatch/dispatch.f90`).
+- Every manifest selects `dispatch/dispatch.f90` and all dispatchers
   with their `_ext.f90` files (after VARCFG_MOD), and its own binder (before
   `blkdat.f90`). An
   implementation module replaces its file at the same position.
@@ -1329,10 +1336,10 @@ bound per variant (the user's choice, recorded in the plan);
   the stubs. Every name has one argument list, so each keeps its legacy
   external in `_ext.f90`.
 - A stub file's host routine is not dispatched. It keeps its name in
-  `HOST_STUB_MOD` (`base/exclim_stub_mod.f90`, ..., `fire/base/excfim_stub_mod.f90`),
+  `HOST_STUB_MOD` (`base/exclim_stub.f90`, ..., `fire/base/excfim_stub.f90`),
   its ENTRY points become `NAME_STUB`, and the legacy file keeps the host's
   wrapper (and the cover stub's CVACTV, which nothing calls). HTDBH's stub,
-  a plain routine, is `HTDBH_STUB` in `fire/base/htdbh_stub_mod.f90`.
+  a plain routine, is `HTDBH_STUB` in `fire/base/htdbh_stub.f90`.
 - gfortran compares type, rank, shape and intent when it binds a procedure,
   so each stub ENTRY now declares its arguments as the real routine does
   (bug 81). The edits are declarations, ENTRY dummy lists and dead
@@ -1395,7 +1402,7 @@ default) checks it against `2f874ab7`.
 - The two U.S. ESUCKR copies keep their DBSSPRT calls on DBSSPRT's legacy
   external (bug 77, deferred since MOD11g); the inventory test follows them
   into `estb/esuckr_estb_mod.f90` and `strp/esuckr_strp_mod.f90`.
-- Not moved: `estb/esrann_mod.f90` and `estb/essize_mod.f90` were already
+- Not moved: `estb/esrann.f90` and `estb/essize.f90` were already
   modules (MOD08a and earlier).
 
 `module_inventory.py --entries` now reports the 7 moved establishment groups
@@ -1438,11 +1445,11 @@ table except BLKINIT, in five batches:
   only EM's code reads IDTYPE. The two `DGCONS_ENTRY` includes are deleted,
   so `PRGPRM` is the only include that still differs by variant.
 - SP12c moved the volume ENTRY groups of ON's VARVOL and the U.S. FVSVOL
-  intact into VARVOL_ON_MOD (`canada/on/varvol_on_mod.f90`) and
-  FVSVOL_VVOLUME_MOD (`vvolume/fvsvol_vvolume_mod.f90`). The hosts keep their
+  intact into VARVOL_ON_MOD (`canada/on/varvol_on.f90`) and
+  FVSVOL_VVOLUME_MOD (`vvolume/fvsvol_vvolume.f90`). The hosts keep their
   names and a legacy wrapper, as SP08's stub hosts did; the entries became
   NATCRS_ON, OCFVOL_ON, OBFVOL_ON and GETEQN_ON, and NATCRS_VVOLUME and so on.
-  NATCRS_MOD (`dispatch/natcrs_mod.f90`) dispatches NATCRS (the U.S.
+  NATCRS_MOD (`dispatch/natcrs.f90`) dispatches NATCRS (the U.S.
   twenty-one-argument contract), OCFVOL, OBFVOL and GETEQN (whose
   implementations differ in two character lengths, 10 and 11, dispatched as
   HABTYP is), and ON's thirteen-argument NATCRS under its own name,
@@ -1455,15 +1462,15 @@ table except BLKINIT, in five batches:
   VOLS_ORGANON (OC, OP). FVS and UPDATE import it. BC's deferred ECVOL call
   (bug 80) moved with its VOLS.
 - SP12e renamed BC's copy of an older NVEL `voleqdef.f90` into
-  VOLEQDEF_BC_MOD (`volume/voleqdef_bc_mod.f90`): VOLEQDEF_BC and its 15
+  VOLEQDEF_BC_MOD (`volume/voleqdef_bc.f90`): VOLEQDEF_BC and its 15
   helpers, GETVARIANT_BC to R10_EQN_BC, including the calls among them,
   which under the old names would reach NVEL's newer routines. (DOR02 and
   DOR10 later removed every helper except R1_EQN_BC.) Its default
   equations differ from NVEL's in about 400 lines. VOLEQDEF_MOD
-  (`dispatch/voleqdef_mod.f90`) dispatches VOLEQDEF and keeps no legacy
+  (`dispatch/voleqdef_dispatch.f90`) dispatches VOLEQDEF and keeps no legacy
   external, since NVEL owns that symbol; FVS's 25 callers (the 24 SITSET
   routines and INVVOLEQNUM) import it. BC binds VOLEQDEF_BC, and the other
-  23 variants bind VOLEQDEF_NVEL (`volume/voleqdef_nvel_mod.f90`), an
+  23 variants bind VOLEQDEF_NVEL (`volume/voleqdef_nvel.f90`), an
   adapter that calls NVEL's VOLEQDEF unchanged. NVEL is now linked into BC
   with the same 146 entries as every other variant (it had 2); BC's own
   model calls never reach it. The 15 helpers are only renamed: nothing outside
@@ -1508,7 +1515,7 @@ wrappers), EXBM (bug 13) and SVBLKD (BLOCK DATA, MOD25).
   external wrappers, which are the exported symbols; no module procedure
   has any. GENRPT's REFERENCE line named two ENTRY dummies; each entry's
   wrapper names its own.
-- `base/main.f90` imports FVS and fvsGetICCode, and `base/apisubs.f90`
+- `base/main.f90` imports FVS and fvsGetICCode, and `base/apisubs_ext.f90`
   SPESRT, OPADD and OPINCR, from their modules.
 
 The checked interfaces rejected one call, present in original F77: OPADD's
@@ -1682,11 +1689,11 @@ entries, the C bindings, the R adapters and the legacy stop/restart names.
 
 | File | Kept entries | Reason |
 |---|---|---|
-| `base/fvs.f90`, `base/errgro.f90` | FVS, fvsGetICCode | Simulation driver and return-code API. |
-| `base/cmdline.f90` | fvsSetCmdLine, fvsGetStoppointCodes, fvsSetStoppointCodes, fvsGetRestartCode, clearrestartcode, fvsRestart, fvsRestartLastStand, fvsGetKeywordFileName, fvsSetRtnCode, fvsGetRtnCode, fvsStopPoint, getAmStopping, fvsSetCmdLineC | Command, status and restart API, including both original ENTRY pairs. |
-| `base/apisubs.f90`, `base/apisubsc.c` | fvsTreeAttr, fvsSpeciesAttr, fvsEvmonAttr, fvsCloseFile, fvsSVSObjData, fvsFFEAttrs and fvsUnitConversion, plus their C bindings and the other `Cfvs*` adapters in `base/apisubsc.h` | Fortran, C and R attribute and file API. |
-| `base/variant_selection_mod.f90` and `base/apisubsc.c` | fvsSelectVariantC and CfvsSelectVariant | Runtime default selection for library clients. |
-| `dispatch/fvsstd_ext.f90`, `vvolume/fvsvol.f90` and the six `volume/fvs*.f90` wrappers | FVSSTD, FVSVOL, FVSBRUCEDEMARS, FVSHANNBARE, FVSOLDFST, FVSOLDGRO, FVSOLDSEC, FVSSIERRALOG | Preserve the SP17 `fvs*` symbol family for report and volume callers. |
+| `base/fvs_ext.f90`, `base/errgro_ext.f90` | FVS, fvsGetICCode | Simulation driver and return-code API. |
+| `base/cmdline_ext.f90` | fvsSetCmdLine, fvsGetStoppointCodes, fvsSetStoppointCodes, fvsGetRestartCode, clearrestartcode, fvsRestart, fvsRestartLastStand, fvsGetKeywordFileName, fvsSetRtnCode, fvsGetRtnCode, fvsStopPoint, getAmStopping, fvsSetCmdLineC | Command, status and restart API, including both original ENTRY pairs. |
+| `base/apisubs_ext.f90`, `base/apisubsc.c` | fvsTreeAttr, fvsSpeciesAttr, fvsEvmonAttr, fvsCloseFile, fvsSVSObjData, fvsFFEAttrs and fvsUnitConversion, plus their C bindings and the other `Cfvs*` adapters in `base/apisubsc.h` | Fortran, C and R attribute and file API. |
+| `base/variant_selection.f90` and `base/apisubsc.c` | fvsSelectVariantC and CfvsSelectVariant | Runtime default selection for library clients. |
+| `dispatch/fvsstd_ext.f90`, `vvolume/fvsvol.f90` and the six `volume/fvs*_ext.f90` wrappers | FVSSTD, FVSVOL, FVSBRUCEDEMARS, FVSHANNBARE, FVSOLDFST, FVSOLDGRO, FVSOLDSEC, FVSSIERRALOG | Preserve the SP17 `fvs*` symbol family for report and volume callers. |
 | `dbsqlite/dbssprt.f90` | DBSSPRT | Four ESUCKR label calls, bug 77. |
 | `dispatch/cutstk_ext.f90` | CLSSTK | Two CUTQFA lower-height arguments, bug 78. |
 | `base/rxdibs.f90` | RXDIBS | IE BFVOL log-count declaration, bug 79. |
@@ -1696,6 +1703,6 @@ entries, the C bindings, the R adapters and the legacy stop/restart names.
 | `canada/bc/becset.f90` | SEILTDG | Two BC diameter-growth calls using native-size outputs, bug 86. |
 
 The API also includes the ordinary external implementations in
-`base/apisubs.f90`, the file/memory-table entries in
+`base/apisubs_ext.f90`, the file/memory-table entries in
 `dbsqlite/dbstables.f90` and the version routines in `base/version.f90`.
 The Phase 9 diagnostic build verified the remaining boundaries.

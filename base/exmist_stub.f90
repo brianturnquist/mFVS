@@ -11,7 +11,7 @@
 ! MISPUT_STUB, MISPUTZ_STUB, MISRAN_STUB, MISTOE_STUB, MSPPPT_STUB,
 ! MSCHPUT_STUB, MSPPGT_STUB, MSCHGET_STUB, MISACT_STUB, MISDGF_STUB and
 ! MISHGF_STUB. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/exmist_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/exmist.f90 when the program is loaded; callers use
 ! the dispatcher. The stub bodies are unchanged, except that their dummy
 ! arguments now have the real routines' shapes: PRFCUT is (MAXSP,6), so MISCPF
 ! zeroes its first column (the same elements as before) as PRFCUT(I,1); MISINF

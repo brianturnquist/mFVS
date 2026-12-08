@@ -2,7 +2,7 @@
 
 The tables come from the Fortran sources: the SP15 variant table, the
 variant guards that choose a DGF or MORTS kernel, and the donor
-qualification lists in base/component_config_mod.f90. By default the
+qualification lists in base/component_config.f90. By default the
 script checks that COMPONENTS.md is current; --write rewrites its
 generated sections. Text outside the markers is left unchanged.
 """
@@ -58,8 +58,8 @@ def defaults() -> dict[str, dict[str, str]]:
 
 
 def kernels() -> tuple[dict[str, str], dict[str, str]]:
-    dgf = guarded_calls("vbase/dgf_mod.f90", "DGF")
-    morts = guarded_calls("vbase/morts_vbase_mod.f90", "MOR")
+    dgf = guarded_calls("vbase/dgf.f90", "DGF")
+    morts = guarded_calls("vbase/morts_vbase.f90", "MOR")
     assert sorted(dgf) == VARIANTS, sorted(dgf)
     shared = sorted(v for v in VARIANTS if defaults()[v]["MORTS"] == "MORTS_VBASE")
     assert sorted(morts) == shared, sorted(morts)
@@ -94,7 +94,7 @@ def defaults_table() -> str:
 
 
 def config_source() -> str:
-    return (ROOT / "base/component_config_mod.f90").read_text()
+    return (ROOT / "base/component_config.f90").read_text()
 
 
 def fortran_list(name: str) -> list[str]:

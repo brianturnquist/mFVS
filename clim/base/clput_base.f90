@@ -5,7 +5,7 @@
 ! BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of CLPUT, CLGET, CLACTV, CLSETACTV (SP08 + MOD14), renamed
 ! CLPUT_BASE, CLGET_BASE, CLACTV_BASE, CLSETACTV_BASE. Each of these variants'
-! BINDIMPL routine binds them to the dispatcher in dispatch/exclim_mod.f90 when
+! BINDIMPL routine binds them to the dispatcher in dispatch/exclim.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CLPUT_BASE_MOD
   private

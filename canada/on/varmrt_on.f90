@@ -3,7 +3,7 @@
 !=======================!
 ! CANADA-ON $Id$
 ! ON implementation of VARMRT (MOD12 + SP10), renamed VARMRT_ON. The ON
-! BINDIMPL routine binds it to the dispatcher in dispatch/varmrt_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/varmrt.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module VARMRT_ON_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_ON

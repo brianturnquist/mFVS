@@ -4,7 +4,7 @@
 ! ESTB $Id$
 ! CI, EM, IE, KT implementation of ESTPP (SP09 + MOD14), renamed ESTPP_ESTB.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/estpp_mod.f90 when the program is loaded; callers use the
+! dispatch/estpp.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESTPP_ESTB_MOD
   implicit none

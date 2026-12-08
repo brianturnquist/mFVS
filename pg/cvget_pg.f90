@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of CVGET (SP08 + MOD14), renamed CVGET_PG. Each of these
 ! variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/excov_mod.f90 when the program is loaded; callers use the
+! dispatch/excov.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CVGET_PG_MOD
   implicit none

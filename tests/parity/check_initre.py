@@ -396,7 +396,7 @@ def check(bin_dir: Path, packets: list[str], settings: list[str], variants: list
     served = {tag: set(names) for tag, _, names in tables}
     everyone = sorted(v for names in served.values() for v in names)
     selected = [v for v in everyone if not variants or v in variants]
-    extents = (ROOT / "base/native_extents_mod.f90").read_text()
+    extents = (ROOT / "base/native_extents.f90").read_text()
     limits = {v: int(n) for v, n in re.findall(r"MAXSP_(\w\w) = (\d+)", extents)}
     library = bin_dir / ("FVS.dll" if sys.platform == "win32" else "FVS.so")
 

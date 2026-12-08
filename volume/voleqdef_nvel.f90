@@ -6,7 +6,7 @@
 ! take their default volume equations from NVEL. VOLEQDEF_NVEL calls NVEL's own
 ! external VOLEQDEF (volume/NVEL/voleqdef.f90, the NVEL boundary, unchanged)
 ! with the same arguments. Each of these variants' BINDIMPL routine binds it to
-! the dispatcher in dispatch/voleqdef_mod.f90 when the program is loaded. BC
+! the dispatcher in dispatch/voleqdef_dispatch.f90 when the program is loaded. BC
 ! binds VOLEQDEF_BC, its older copy, instead.
 module VOLEQDEF_NVEL_MOD
   implicit none

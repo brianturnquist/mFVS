@@ -3,7 +3,7 @@
 !======================!
 ! CANADA-ON $Id$
 ! ON implementation of DUNN (MOD12 + SP10), renamed DUNN_ON. The ON BINDIMPL
-! routine binds it to the dispatcher in dispatch/dunn_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/dunn.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged. Some units
 ! here use implicit typing, so the module has no IMPLICIT NONE of its own;
 ! each unit keeps its original typing rules.

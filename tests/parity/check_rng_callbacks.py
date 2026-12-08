@@ -41,8 +41,8 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD08a; its RANN, ESRANN, SVRANN and BACHLO are the oracle.
 PRE_MOD08 = "ae45f35a48b38d8c447901e5638485a40426141f"
 LEGACY = ("base/rann.f90", "estb/esrann.f90", "base/svrann.f90", "base/bachlo.f90")
-CURRENT = ("base/svs_state_mod.f90", "base/rann_mod.f90", "estb/esrann_mod.f90",
-           "base/svrann_mod.f90", "base/bachlo_mod.f90")
+CURRENT = ("base/svs_state.f90", "base/rann.f90", "estb/esrann.f90",
+           "base/svrann.f90", "base/bachlo.f90")
 INCLUDES = ("common/RANCOM.f90", "common/ESRNCM.f90")
 
 # Both builds use the same sequence. SEQMOD imports the current procedures;

@@ -3,7 +3,7 @@
 !===========================!
 ! VOLUME $Id$
 ! Checked home of FVSSIERRALOG (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; volume/fvssierralog.f90
+! module, so the compiler checks their arguments; volume/fvssierralog_ext.f90
 ! keeps the legacy external procedure.
 module FVSSIERRALOG_MOD
   implicit none

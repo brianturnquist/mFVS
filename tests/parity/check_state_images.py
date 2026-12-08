@@ -682,7 +682,11 @@ def main() -> None:
         if (tree / ".git").exists() or tree == ROOT.resolve():
             raise SystemExit(f"{tree} is a checkout; the probe needs a disposable snapshot")
     if args.with_bug_92:
+        # Before NAM04 the module had the _mod name, and some commits also have
+        # a wrapper under the plain name.
         path = trees["reference"] / "fiavbc/nvb_region_check_mod.f90"
+        if not path.is_file():
+            path = trees["reference"] / "fiavbc/nvb_region_check.f90"
         original = b"    ECOREG(I:I) = '0'\n    ECOREG = ECOREG(:I)\n"
         guarded = b"    if (I.gt.0) then\n       ECOREG(I:I) = '0'\n       ECOREG = ECOREG(:I)\n    end if\n"
         source = path.read_bytes()

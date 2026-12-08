@@ -3,7 +3,7 @@
 !=================!
 ! CI $Id$
 ! CI implementation of PVREF4 (MOD12 + SP10), renamed PVREF4_CI. The CI
-! BINDIMPL routine binds it to the dispatcher in dispatch/pvref4_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/pvref4.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module PVREF4_CI_MOD
   implicit none

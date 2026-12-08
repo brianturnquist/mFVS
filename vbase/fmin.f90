@@ -3,7 +3,7 @@
 !==============================!
 ! FMIN reads the keywords between FMIN and END. FMKEY returns a keyword's name,
 ! FMKEYDMP lists a rejected record and FMKEYRDR reads the next record. The
-! handlers that were already shared are in fire/base/fminkeys_mod.f90.
+! handlers that were already shared are in fire/base/fminkeys.f90.
 ! BC and ON read and print metric units, and have two more keywords, USECFIM
 ! and CFIMCALC.
 !

@@ -3,7 +3,7 @@
 !=================!
 ! CS $Id$
 ! CS implementation of BALMOD (MOD12 + SP10), renamed BALMOD_CS. The CS
-! BINDIMPL routine binds it to the dispatcher in dispatch/balmod_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/balmod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BALMOD_CS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CS

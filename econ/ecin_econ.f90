@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
 ! UT, WC, WS implementation of ECIN, ECKEY (SP08 + MOD14), renamed ECIN_ECON,
 ! ECKEY_ECON. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/execon_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/execon.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module ECIN_ECON_MOD
   implicit none

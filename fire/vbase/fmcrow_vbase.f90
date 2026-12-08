@@ -4,7 +4,7 @@
 ! FIRE-LS, ON, CS, NE $Id$
 ! CS, LS, NE, ON implementation of FMCROW (SP11 + MOD14), renamed FMCROW_VBASE.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmcrow_mod.f90 when the program is loaded; callers use the
+! dispatch/fmcrow.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCROW_VBASE_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

@@ -37,6 +37,23 @@ subsequently repaired in the focused correctness pass below. Direct
 original/current SUMOUT, SQLite and sampling-field checks reproduce them without relying on Canadian keyword
 input or claiming integrated simulation parity.
 
+### Old file names
+
+On 8 December 2026, commit `93324025` renamed every `_mod.f90` file outside NVEL. Entries keep the old names:
+
+- `ie/htgf_ie_mod.f90` is now `ie/htgf_ie.f90`. The one exception is `dispatch/voleqdef_mod.f90`, now
+  `dispatch/voleqdef_dispatch.f90`.
+- `vbase/crown_family_mod.f90` is now `vbase/crown_shared.f90` if the routine has other implementations.
+  Otherwise the name is plain, as in `vbase/sumout.f90`.
+- A plain name such as `base/fvs.f90` in an older entry can mean a file that has since been replaced. Ten of
+  these were external wrappers, which commit `6c8dfea9` moved to `_ext.f90`.
+
+This lists every rename:
+
+```sh
+git show -M100% --name-status --format= 93324025
+```
+
 ---
 
 ## 1. `FMSVL2` is called with the wrong number of arguments in BC and ON

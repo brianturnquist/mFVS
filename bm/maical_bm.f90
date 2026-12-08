@@ -4,7 +4,7 @@
 ! BM $Id$
 ! BM, TT implementation of MAICAL (MOD12 + SP10), renamed MAICAL_BM. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/maical_mod.f90 when the program is loaded; callers use the
+! dispatch/maical.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module MAICAL_BM_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM

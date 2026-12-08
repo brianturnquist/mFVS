@@ -3,7 +3,7 @@
 !========================!
 ! CANADA-ON $Id$
 ! ON implementation of BALMOD (MOD12 + SP10), renamed BALMOD_ON. The ON
-! BINDIMPL routine binds it to the dispatcher in dispatch/balmod_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/balmod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BALMOD_ON_MOD
   implicit none

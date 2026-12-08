@@ -3,7 +3,7 @@
   python3 -B tests/parity/check_fix18.py /path/to/bin/FVS
 
 The row is the same with and without the repair. To reproduce the bug, compile
-vbase/estab_family_mod.f90 with -fcheck=bounds. NE then stopped at TOTTPA(109).
+vbase/estab_shared.f90 with -fcheck=bounds. NE then stopped at TOTTPA(109).
 """
 
 from __future__ import annotations

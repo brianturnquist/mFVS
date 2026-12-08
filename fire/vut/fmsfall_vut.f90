@@ -4,7 +4,7 @@
 ! FIRE-VUT $Id$
 ! CR, TT, UT implementation of FMSFALL (SP11 + MOD14), renamed FMSFALL_VUT.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmsfall_mod.f90 when the program is loaded; callers use the
+! dispatch/fmsfall.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMSFALL_VUT_MOD
   implicit none

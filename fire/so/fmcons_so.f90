@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-SO $Id$
 ! SO implementation of FMCONS (SP11 + MOD14), renamed FMCONS_SO. The SO
-! BINDIMPL routine binds it to the dispatcher in dispatch/fmcons_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/fmcons.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FMCONS_SO_MOD
   implicit none

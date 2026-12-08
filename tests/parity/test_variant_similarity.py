@@ -55,10 +55,10 @@ class Classification(unittest.TestCase):
                 self.assertFalse(is_data(statement))
 
     def test_family_keys(self) -> None:
-        self.assertEqual(family_key("ie/htgf_ie_mod.f90"), ("htgf", "ie"))
-        self.assertEqual(family_key("metric/fire/base/fmin_metric_mod.f90"), ("fmin", "metric"))
-        self.assertEqual(family_key("fire/sn/fmcblk_mod.f90"), ("fmcblk", ""))
-        self.assertEqual(family_key("base/exrd_stub_mod.f90"), ("exrd_stub", ""))
+        self.assertEqual(family_key("ie/htgf_ie.f90"), ("htgf", "ie"))
+        self.assertEqual(family_key("metric/fire/base/fmin_metric.f90"), ("fmin", "metric"))
+        self.assertEqual(family_key("fire/sn/fmcblk.f90"), ("fmcblk", ""))
+        self.assertEqual(family_key("base/exrd_stub.f90"), ("exrd_stub", ""))
 
 
 class LiveReport(unittest.TestCase):
@@ -82,7 +82,7 @@ class LiveReport(unittest.TestCase):
         paths |= {s["path"] for s in self.report["singletons"]}
         self.assertFalse({p for p in paths if p.startswith("dispatch/") or "_stub" in p})
         self.assertNotIn("vvolume/fvsvol.f90", paths)
-        self.assertIn("vvolume/fvsvol_vvolume_mod.f90", paths)
+        self.assertIn("vvolume/fvsvol_vvolume.f90", paths)
 
     def test_dispatched_names_join_their_files(self) -> None:
         families = {f["family"]: f for f in self.report["families"]}

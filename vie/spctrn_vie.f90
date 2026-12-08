@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of SPCTRN (MOD12 + SP10), renamed SPCTRN_VIE. Each of these
 ! variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/spctrn_mod.f90 when the program is loaded; callers use the
+! dispatch/spctrn.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module SPCTRN_VIE_MOD
   implicit none

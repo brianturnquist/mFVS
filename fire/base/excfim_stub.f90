@@ -6,7 +6,7 @@
 ! EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC and WS, which do not
 ! link it (SP08 + MOD14). EXCFIM's ENTRY points FMCANC and FMCFIM are renamed
 ! FMCANC_STUB and FMCFIM_STUB. Each of these variants' BINDIMPL routine binds
-! them to the dispatcher in dispatch/excfim_mod.f90 when the program is loaded;
+! them to the dispatcher in dispatch/excfim.f90 when the program is loaded;
 ! callers use the dispatcher. The stub bodies are unchanged, except that
 ! FMCFIM's flame length FLAME is REAL, as in BC's FMCFIM and its callers (it
 ! was INTEGER), and is copied to the real scratch variable. EXCFIM keeps its

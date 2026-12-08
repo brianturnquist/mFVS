@@ -4,7 +4,7 @@
 ! CANADA-ON $Id$
 ! ON implementation of the volume entries NATCRS, OCFVOL and OBFVOL (SP12),
 ! renamed NATCRS_ON, OCFVOL_ON and OBFVOL_ON. The ON
-! BINDIMPL routine binds them to the dispatcher in dispatch/natcrs_mod.f90 when
+! BINDIMPL routine binds them to the dispatcher in dispatch/natcrs.f90 when
 ! the program is loaded; callers use the dispatcher. ON's NATCRS takes thirteen
 ! arguments, with a different contract from the U.S. NATCRS's twenty-one, so it
 ! is dispatched under its own name, NATCRS_ARGS13. The bodies are unchanged.

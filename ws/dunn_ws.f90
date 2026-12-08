@@ -4,7 +4,7 @@
 ! WS $Id$
 ! WS implementation of DUNN, GETDUNN (MOD12 + SP10), renamed DUNN_WS,
 ! GETDUNN_WS. The WS BINDIMPL routine binds them to the dispatcher in
-! dispatch/dunn_mod.f90 when the program is loaded; callers use the
+! dispatch/dunn.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DUNN_WS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS

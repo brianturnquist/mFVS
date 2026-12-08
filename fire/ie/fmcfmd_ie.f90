@@ -4,7 +4,7 @@
 ! FIRE-IE $Id$
 ! BC, IE, KT implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_IE. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
+! dispatch/fmcfmd.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCFMD_IE_MOD
   implicit none

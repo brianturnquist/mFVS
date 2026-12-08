@@ -5,7 +5,7 @@
 ! AK, BC, BM, CA, CI, CR, CS, EC, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO,
 ! TT, UT, WC, WS implementation of RCON (MOD12 + SP10), renamed RCON_IE. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/rcon_mod.f90 when the program is loaded; callers use the
+! dispatch/rcon.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module RCON_IE_MOD
   implicit none

@@ -72,9 +72,9 @@ def repair_bug_114(tree: Path) -> None:
     ON's FVS_InvReference table (FOUND_BUGS.md, bug 114). Later references
     already have the repair and stay as they are.
     """
-    path = tree / "canada/on/sitset_on_mod.f90"
-    if not path.is_file():
-        path = tree / "canada/on/sitset.f90"
+    # The name before NAM04, the current name and the name before the module moves.
+    names = ("sitset_on_mod.f90", "sitset_on.f90", "sitset.f90")
+    path = next(path for path in (tree / "canada/on" / name for name in names) if path.is_file())
     original = path.read_bytes()
     if len(re.findall(rb"VOLEQ *= *'900(?:DVEE|CLKE)'", original)) == 4:
         return

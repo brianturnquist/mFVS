@@ -8,7 +8,7 @@
 ! ECSETP_STUB, ECSTATUS_STUB, ECHARV_STUB, ECCALC_STUB,
 ! GETISPRETENDACTIVE_STUB, ECIN_STUB, ECKEY_STUB, ECINIT_STUB, ECVOL_STUB,
 ! ECNGET_STUB and ECNPUT_STUB. Each of these variants' BINDIMPL routine binds
-! them to the dispatcher in dispatch/execon_mod.f90 when the program is loaded;
+! them to the dispatcher in dispatch/execon.f90 when the program is loaded;
 ! callers use the dispatcher. The stub bodies are unchanged, except that each
 ! ENTRY now declares its dummy arguments as the real routine does (type, shape
 ! and intent); ECVOL takes the real routine's four arguments, not the five of

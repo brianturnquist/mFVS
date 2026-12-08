@@ -3,7 +3,7 @@
 !================!
 ! SN $Id$
 ! SN implementation of HTDBH (SP08 + MOD14), renamed HTDBH_SN. The SN BINDIMPL
-! routine binds it to the dispatcher in dispatch/htdbh_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/htdbh.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module HTDBH_SN_MOD
   implicit none

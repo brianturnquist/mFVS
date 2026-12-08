@@ -4,7 +4,7 @@
 ! WC $Id$
 ! OP, PN, WC implementation of FINDAG (MOD12 + SP10), renamed FINDAG_WC. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/findag_mod.f90 when the program is loaded; callers use the
+! dispatch/findag.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FINDAG_WC_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC

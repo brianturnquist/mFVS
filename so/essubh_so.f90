@@ -3,7 +3,7 @@
 !=================================================!
 ! SO $Id$
 ! SO implementation of ESSUBH (SP09 + MOD14), renamed ESSUBH_SO. The SO
-! BINDIMPL routine binds it to the dispatcher in dispatch/essubh_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/essubh.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESSUBH_SO_MOD
   implicit none

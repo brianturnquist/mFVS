@@ -3,7 +3,7 @@
 !=====================================!
 ! KT $Id$
 ! KT implementation of SITSET (MOD12 + SP10), renamed SITSET_KT. The KT
-! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/sitset.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_KT_MOD
   implicit none

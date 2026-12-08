@@ -4,7 +4,7 @@
 ! CS, LS, NE, SN, ON $Id$
 ! CS, LS, NE, ON, SN implementation of CWCALC (MOD12 + SP10), renamed
 ! CWCALC_LS. Each of these variants' BINDIMPL routine binds it to the
-! dispatcher in dispatch/cwcalc_mod.f90 when the program is loaded; callers
+! dispatcher in dispatch/cwcalc.f90 when the program is loaded; callers
 ! use the dispatcher. The bodies are unchanged.
 module CWCALC_LS_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

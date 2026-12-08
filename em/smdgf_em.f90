@@ -3,7 +3,7 @@
 !================!
 ! EM $Id$
 ! EM implementation of SMDGF (MOD12 + SP10), renamed SMDGF_EM. The EM BINDIMPL
-! routine binds it to the dispatcher in dispatch/smdgf_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/smdgf.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SMDGF_EM_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EM

@@ -3,7 +3,7 @@
 !================!
 ! WS $Id$
 ! WS implementation of DGBND (MOD12 + SP10), renamed DGBND_WS. The WS BINDIMPL
-! routine binds it to the dispatcher in dispatch/dgbnd_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/dgbnd.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DGBND_WS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS

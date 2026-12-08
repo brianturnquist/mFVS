@@ -4,7 +4,7 @@
 ! CA $Id$
 ! CA, OC implementation of CCFCAL (MOD12 + SP10), renamed CCFCAL_CA. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/ccfcal_mod.f90 when the program is loaded; callers use the
+! dispatch/ccfcal.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CCFCAL_CA_MOD
   implicit none

@@ -3,7 +3,7 @@
 !=========================!
 ! EC $Id$
 ! EC implementation of BRATIO (MOD12 + SP10), renamed BRATIO_EC. The EC
-! BINDIMPL routine binds it to the dispatcher in dispatch/bratio_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/bratio.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BRATIO_EC_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_EC

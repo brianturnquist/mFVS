@@ -4,7 +4,7 @@
 ! FIRE-LS,ON $Id$
 ! LS, ON implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_LS. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
+! dispatch/fmcfmd.f90 when the program is loaded; callers use the
 ! dispatcher.
 module FMCFMD_LS_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

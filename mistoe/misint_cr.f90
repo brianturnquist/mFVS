@@ -3,7 +3,7 @@
 !=======================!
 ! MISTOE $Id$
 ! CR implementation of MISINT (SP08 + MOD14), renamed MISINT_CR. The CR
-! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/exmist.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISINT_CR_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR

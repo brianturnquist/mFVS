@@ -3,7 +3,7 @@
 !=====================================!
 ! CS $Id$
 ! CS implementation of SITSET (MOD12 + SP10), renamed SITSET_CS. The CS
-! BINDIMPL routine binds it to the dispatcher in dispatch/sitset_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/sitset.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SITSET_CS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CS

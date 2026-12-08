@@ -3,7 +3,7 @@
 !=======================================!
 ! IE $Id$
 ! IE implementation of HABTYP (MOD12 + SP10), renamed HABTYP_IE. The IE
-! BINDIMPL routine binds it to the dispatcher in dispatch/habtyp_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/habtyp.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module HABTYP_IE_MOD
   implicit none

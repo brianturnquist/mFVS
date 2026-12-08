@@ -3,7 +3,7 @@
 !=================!
 ! BM $Id$
 ! BM implementation of SMHTGF (MOD12 + SP10), renamed SMHTGF_BM. The BM
-! BINDIMPL routine binds it to the dispatcher in dispatch/smhtgf_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/smhtgf.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SMHTGF_BM_MOD
   implicit none

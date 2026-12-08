@@ -4,7 +4,7 @@
 ! CANADA-BC $Id$
 ! BC implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_BC,
 ! HTCONS_BC. The BC BINDIMPL routine binds them to the dispatcher in
-! dispatch/htgf_mod.f90 when the program is loaded; callers use the
+! dispatch/htgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged. V3HTG keeps its name;
 ! canada/bc/htgf.f90 keeps the legacy external wrapper.
 module HTGF_BC_MOD

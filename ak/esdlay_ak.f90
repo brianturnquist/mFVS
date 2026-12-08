@@ -3,7 +3,7 @@
 !==============================================!
 ! AK $Id$
 ! AK implementation of ESDLAY (SP09 + MOD14), renamed ESDLAY_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/esdlay_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/esdlay.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESDLAY_AK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK

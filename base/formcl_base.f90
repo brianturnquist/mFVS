@@ -4,7 +4,7 @@
 ! BASE $Id$
 ! AK, CI, CR, CS, EM, KT, LS, NE, ON, SN, TT, UT, WS implementation of FORMCL
 ! (MOD12 + SP10), renamed FORMCL_BASE. Each of these variants' BINDIMPL
-! routine binds it to the dispatcher in dispatch/formcl_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/formcl.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FORMCL_BASE_MOD
   implicit none

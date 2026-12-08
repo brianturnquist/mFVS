@@ -5,7 +5,7 @@
 ! BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of CLGMULT (SP08 + MOD14), renamed CLGMULT_BASE. Each of these
 ! variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/exclim_mod.f90 when the program is loaded; callers use the
+! dispatch/exclim.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CLGMULT_BASE_MOD
   implicit none

@@ -3,7 +3,7 @@
 !======================!
 ! CANADA-ON $Id$
 ! ON implementation of VOLS (SP12), renamed VOLS_ON. The ON BINDIMPL routine
-! binds it to the dispatcher in dispatch/vols_mod.f90 when the program is
+! binds it to the dispatcher in dispatch/vols.f90 when the program is
 ! loaded; callers use the dispatcher. The body is unchanged, except that its
 ! two NATCRS calls use the name ON's thirteen-argument NATCRS is dispatched
 ! under, NATCRS_ARGS13 (NATCRS_MOD).

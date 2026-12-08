@@ -3,7 +3,7 @@
 !=======================================================!
 ! NC $Id$
 ! NC implementation of CCFCAL (MOD12 + SP10), renamed CCFCAL_NC. The NC
-! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CCFCAL_NC_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NC

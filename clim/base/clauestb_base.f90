@@ -5,7 +5,7 @@
 ! BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of CLAUESTB, CLSPVIAB (SP08 + MOD14), renamed CLAUESTB_BASE,
 ! CLSPVIAB_BASE. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/exclim_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/exclim.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module CLAUESTB_BASE_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR

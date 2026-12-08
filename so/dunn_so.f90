@@ -3,7 +3,7 @@
 !===============!
 ! SO $Id$
 ! SO implementation of DUNN (MOD12 + SP10), renamed DUNN_SO. The SO BINDIMPL
-! routine binds it to the dispatcher in dispatch/dunn_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/dunn.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUNN_SO_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_SO

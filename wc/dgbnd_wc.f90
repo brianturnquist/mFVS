@@ -4,7 +4,7 @@
 ! WC $Id$
 ! OP, PN, WC implementation of DGBND (MOD12 + SP10), renamed DGBND_WC. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/dgbnd_mod.f90 when the program is loaded; callers use the
+! dispatch/dgbnd.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DGBND_WC_MOD
   implicit none

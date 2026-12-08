@@ -4,7 +4,7 @@
 ! CR $Id$
 ! CR implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_CR,
 ! HTCONS_CR. The CR BINDIMPL routine binds them to the dispatcher in
-! dispatch/htgf_mod.f90 when the program is loaded; callers use the
+! dispatch/htgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_CR_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CR

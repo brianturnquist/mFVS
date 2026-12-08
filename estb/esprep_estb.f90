@@ -4,7 +4,7 @@
 ! ESTB $Id$
 ! CI, EM, IE, KT implementation of ESPREP (SP09 + MOD14), renamed ESPREP_ESTB.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/esprep_mod.f90 when the program is loaded; callers use the
+! dispatch/esprep.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESPREP_ESTB_MOD
   implicit none

@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for CROWN, CRCONS (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
 ! goes to the implementation that the variant table binds at selection.
-! Implementations: CROWN_SHARED (vbase/crown_family_mod.f90) for BM, CA, CS,
+! Implementations: CROWN_SHARED (vbase/crown_shared.f90) for BM, CA, CS,
 ! EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT and WC; CROWN_AK
 ! (AK); CROWN_BC (BC); CROWN_CI (CI); CROWN_CR (CR); CROWN_IE (IE);
 ! CROWN_WS (WS). dispatch/crown_ext.f90 keeps the legacy external symbols

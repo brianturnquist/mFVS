@@ -4,7 +4,7 @@
 ! ORGANON $Id$
 ! OC, OP implementation of GETORGV (SP08 + MOD14), renamed GETORGV_ORGANON.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/exorganon_mod.f90 when the program is loaded; callers use the
+! dispatch/exorganon.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module GETORGV_ORGANON_MOD
   implicit none

@@ -3,7 +3,7 @@
 !================!
 ! NC $Id$
 ! NC implementation of SICHG (MOD12 + SP10), renamed SICHG_NC. The NC BINDIMPL
-! routine binds it to the dispatcher in dispatch/sichg_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/sichg.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SICHG_NC_MOD
   implicit none

@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-CI $Id$
 ! CI implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_CI. The CI
-! BINDIMPL routine binds it to the dispatcher in dispatch/fmcfmd_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/fmcfmd.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FMCFMD_CI_MOD
   implicit none

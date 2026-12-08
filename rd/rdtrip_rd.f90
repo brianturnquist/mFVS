@@ -4,7 +4,7 @@
 ! RD $Id$
 ! BC, BM, CI, CR, EC, EM, IE, KT, NC, PN, SO, TT, UT, WC, WS implementation of
 ! RDTRIP (SP08 + MOD14), renamed RDTRIP_RD. Each of these variants' BINDIMPL
-! routine binds it to the dispatcher in dispatch/exrd_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/exrd.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module RDTRIP_RD_MOD
   implicit none

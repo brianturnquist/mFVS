@@ -6,7 +6,7 @@ the merged one. The model calls FMIN and DBSSTANDIN directly, so the check bring
 back their old dispatchers (DISPATCHED) and compiles the callers against them.
 FMIN decks hold generated fire keyword records. DBSSTANDIN decks
 query generated SQLite stand tables. MISIN decks hold generated mistletoe records, and
-also run MISIN0 before each stand. As in check_initre_family.py, the two runs
+also run MISIN0 before each stand. As in check_initre.py, the two runs
 must leave the same output files and return codes, and the same bytes in the
 library's storage after every stand. With gcov, every executable line of the
 merged routines must run, except those in UNREACHABLE.
@@ -27,7 +27,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from check_initre_family import CALIBRATIONS, HASH, UNSTABLE, symbol_table
+from check_initre import CALIBRATIONS, HASH, UNSTABLE, symbol_table
 from compare_outputs import compare_directories
 from initre_decks import GROUPS, card
 from merged_sources import FLAGS, READERS, ROOT, gcov_command, git_show, provenance
@@ -38,7 +38,7 @@ ROUTINES = {"FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"), "DBSSTANDIN": ("D
 MODULES = ("FMIN", "DBSSTANDIN", "MISIN", "MISIN0")
 # Readers without a dispatcher since NAM01, and the sources between the driver and their calls.
 DISPATCHED = ("FMIN", "DBSSTANDIN")
-CALLERS = ("dbsqlite/dbsin_mod.f90", "vbase/initre_family_mod.f90")
+CALLERS = ("dbsqlite/dbsin.f90", "vbase/initre.f90")
 NO_MISTLETOE = ("CS", "LS", "NE", "ON", "SN")
 HEAD = ["STDIDENT", "PROBE    READER DIRECT PARITY", card("INVYEAR", 2001), card("NUMCYCLE", 2), *GROUPS]
 
@@ -202,7 +202,7 @@ def fire_keywords() -> list[str]:
 FIELDS = (None, None, None, 0, 1, 2, 3, 5, 11, 12, 14, 0.5, 0.9, 25.4, 40, 60, 75, 100.5, 150, 999, 1200, -1, -5, 0.00001)
 
 
-# Handlers in fire/base/fminkeys_mod.f90 that stop on extreme values. Both versions share them.
+# Handlers in fire/base/fminkeys.f90 that stop on extreme values. Both versions share them.
 ORDINARY = {"FUELDCAY": (1, 0.1), "FUELMULT": (1.2, None, 0.8), "PILEBURN": (1, 1, 70, 10, 80),
             "POTFWIND": (30, 10), "POTFTEMP": (30, 20), "DUFFPROD": (1, 0.02)}
 

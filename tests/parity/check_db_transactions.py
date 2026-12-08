@@ -141,10 +141,10 @@ def build(directory: Path) -> Path:
     selected = {(manifest.parent / name).name: (manifest.parent / name).resolve()
                 for name in source_entries(manifest)}
     # The checked module routines are the same ones used in the combined build.
-    modules = ("plot_mod.f90", "volstd_mod.f90", "db_state_mod.f90", "db_text_mod.f90", "db_transaction_mod.f90",
-               "dbsreference_mod.f90", "dbsfmcanpr_mod.f90", "dbsecharv_mod.f90")
-    for name in ("PRGPRM.f90", "contrl_mod.f90",
-                 "native_extents_mod.f90", "varcfg_mod.f90", "sqlite3.c", "fvsqlite3.c",
+    modules = ("plot.f90", "volstd.f90", "db_state.f90", "db_text.f90", "db_transaction.f90",
+               "dbsreference.f90", "dbsfmcanpr.f90", "dbsecharv.f90")
+    for name in ("PRGPRM.f90", "contrl.f90",
+                 "native_extents.f90", "varcfg.f90", "sqlite3.c", "fvsqlite3.c",
                  *modules):
         shutil.copy2(selected[name], directory / name)
     (directory / "dbscase_stub_mod.f90").write_text(DBSCASE_STUB_MOD)
@@ -155,8 +155,8 @@ def build(directory: Path) -> Path:
                     "-DSQLITE_OMIT_LOAD_EXTENSION", "sqlite3.c", "fvsqlite3.c", "probes.c"],
                    cwd=directory, check=True)
     subprocess.run(["gfortran", "-cpp", "-DCMPgcc", "-g", "-fcheck=all", "-fbacktrace",
-                    "-ffpe-trap=invalid,zero,overflow", "native_extents_mod.f90", "contrl_mod.f90",
-                    "varcfg_mod.f90", "dbscase_stub_mod.f90",
+                    "-ffpe-trap=invalid,zero,overflow", "native_extents.f90", "contrl.f90",
+                    "varcfg.f90", "dbscase_stub_mod.f90",
                     *modules, "original.f90", "unrepaired.f90",
                     "driver.f90", "sqlite3.o", "fvsqlite3.o", "probes.o",
                     "-o", "check"], cwd=directory, check=True)

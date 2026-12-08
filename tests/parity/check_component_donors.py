@@ -44,12 +44,12 @@ SNAG_FIELDS = ["alldwn", "decayx", "fallx", "htx", "psoft"]
 
 
 def fortran_list(name: str) -> list[str]:
-    source = (ROOT / "base/component_config_mod.f90").read_text()
+    source = (ROOT / "base/component_config.f90").read_text()
     return re.search(rf"{name} = '([A-Z ]*)'", source)[1].split()
 
 
 def forest_tables() -> dict[str, list[tuple[int, int]]]:
-    source = (ROOT / "base/component_config_mod.f90").read_text()
+    source = (ROOT / "base/component_config.f90").read_text()
     tables = {}
     for donor, body in re.findall(r"integer, parameter :: (\w\w)_FORESTS\(2,\d+\) = reshape\(\[(.*?)\]", source, re.S):
         values = [int(v) for v in re.findall(r"\d+", body.replace("&", ""))]
@@ -253,7 +253,7 @@ def check(build: Path, reference: Path) -> None:
     # The qualification lists follow the binding table and the sources.
     assert stub_bases == sorted(v for v in VARIANTS if rows[v].get("HTDBH", "HTDBH_STUB") == "HTDBH_STUB")
     assert sorted(cw_donors) == sorted(v for v in VARIANTS if v not in ("CA", "OC", "NC", "SO", "WS")), cw_donors
-    family_path = "vbase/fmvinit_family_mod.f90"
+    family_path = "vbase/fmvinit_shared.f90"
     origins = {v: tag for tag, _, variants in provenance("FMVINIT", family_path) for v in variants}
     assert sorted(eastern) == sorted(v for v in VARIANTS if origins.get(v) in ("CS", "LS", "NE", "SN"))
     source = (ROOT / family_path).read_text()

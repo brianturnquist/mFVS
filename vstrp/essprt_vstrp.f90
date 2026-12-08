@@ -6,7 +6,7 @@
 ! implementation of ESSPRT, ESASID, NSPREC, ASSPTN, SPRTHT (SP09 + MOD14),
 ! renamed ESSPRT_VSTRP, ESASID_VSTRP, NSPREC_VSTRP, ASSPTN_VSTRP, SPRTHT_VSTRP.
 ! Each of these variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/essprt_mod.f90 when the program is loaded; callers use the
+! dispatch/essprt.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESSPRT_VSTRP_MOD
   implicit none

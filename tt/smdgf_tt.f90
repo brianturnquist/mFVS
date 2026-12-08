@@ -3,7 +3,7 @@
 !================!
 ! TT $Id$
 ! TT implementation of SMDGF (MOD12 + SP10), renamed SMDGF_TT. The TT BINDIMPL
-! routine binds it to the dispatcher in dispatch/smdgf_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/smdgf.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SMDGF_TT_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT

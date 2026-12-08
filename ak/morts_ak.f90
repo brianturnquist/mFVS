@@ -4,7 +4,7 @@
 ! AK $Id$
 ! AK implementation of MORTS, MORCON (MOD12 + SP10), renamed MORTS_AK,
 ! MORCON_AK. The AK BINDIMPL routine binds them to the dispatcher in
-! dispatch/morts_mod.f90 when the program is loaded; callers use the
+! dispatch/morts.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module MORTS_AK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK

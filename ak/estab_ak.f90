@@ -3,7 +3,7 @@
 !=========================================!
 ! AK $Id$
 ! AK implementation of ESTAB (SP09 + MOD14), renamed ESTAB_AK. The AK BINDIMPL
-! routine binds it to the dispatcher in dispatch/estab_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/estab.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESTAB_AK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK

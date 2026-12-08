@@ -3,7 +3,7 @@
 !========================!
 ! CANADA-ON $Id$
 ! ON implementation of SPCTRN (MOD12 + SP10), renamed SPCTRN_ON. The ON
-! BINDIMPL routine binds it to the dispatcher in dispatch/spctrn_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/spctrn.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module SPCTRN_ON_MOD
   implicit none

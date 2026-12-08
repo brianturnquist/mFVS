@@ -29,7 +29,7 @@ WINDOWS = sys.platform == "win32"
 
 
 def binding_report() -> tuple[dict[str, dict[str, str]], set[str]]:
-    table = ROOT / "base/variant_defaults_mod.f90"
+    table = ROOT / "base/variant_defaults.f90"
     rows = {}
     code = ""
     for _, statement in statements(str(table)):
@@ -57,7 +57,7 @@ def active_limits(code: str) -> dict[str, int]:
     """A default's active tree, species and plot limits, read from the table."""
     code = code.upper()
     row = binding_report()[0][code]
-    native_extents = (ROOT / "base/native_extents_mod.f90").read_text()
+    native_extents = (ROOT / "base/native_extents.f90").read_text()
 
     def value(key: str, parameter: str) -> int:
         named = row[key]
@@ -147,7 +147,7 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
             value = row[key]
             if key in {"species", "sprouting", "forests"}:
                 assert value == f"{parameter}_{code}", (code, key)
-                native_extents = (ROOT / "base/native_extents_mod.f90").read_text()
+                native_extents = (ROOT / "base/native_extents.f90").read_text()
                 value = re.search(rf"\b{value}\s*=\s*(\d+)", native_extents)[1]
             assert value == size, (code, key, value, size)
         metric = re.search(r"\bLMETRICVAR\s*=\s*(\.true\.|\.false\.)", prgprm)[1]

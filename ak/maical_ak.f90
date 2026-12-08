@@ -3,7 +3,7 @@
 !=========================================!
 ! AK $Id$
 ! AK implementation of MAICAL (MOD12 + SP10), renamed MAICAL_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/maical_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/maical.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MAICAL_AK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK

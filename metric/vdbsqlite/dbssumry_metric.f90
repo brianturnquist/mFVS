@@ -4,7 +4,7 @@
 ! METRIC-VDBSQLITE $Id$
 ! BC, ON implementation of DBSSUMRY, DBSSUMRY2 (MOD12 + SP10), renamed
 ! DBSSUMRY_METRIC, DBSSUMRY2_METRIC. Each of these variants' BINDIMPL routine
-! binds them to the dispatcher in dispatch/dbssumry_mod.f90 when the program
+! binds them to the dispatcher in dispatch/dbssumry.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module DBSSUMRY_METRIC_MOD
   use DB_TEXT_MOD, only: SQL_TEXT

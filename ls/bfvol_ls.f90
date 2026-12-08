@@ -4,7 +4,7 @@
 ! LS $Id$
 ! CS, LS, NE, ON, SN implementation of BFVOL (MOD12 + SP10), renamed BFVOL_LS.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/bfvol_mod.f90 when the program is loaded; callers use the
+! dispatch/bfvol.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module BFVOL_LS_MOD
   implicit none

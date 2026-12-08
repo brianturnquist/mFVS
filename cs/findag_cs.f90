@@ -4,7 +4,7 @@
 ! CS $Id$
 ! CS, LS implementation of FINDAG (MOD12 + SP10), renamed FINDAG_CS. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/findag_mod.f90 when the program is loaded; callers use the
+! dispatch/findag.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FINDAG_CS_MOD
   implicit none

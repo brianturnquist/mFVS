@@ -45,18 +45,18 @@ ORIGINAL = "c210536536d81fd9b46dccb9a571f0de1e55e944"
 # shifted their lines. FMIN, FMFOUT, FMPOFL and MISPRT have since been merged. The line picks
 # the right statement where a consolidated file holds more than one FORMAT with the label.
 FORMATS = [
-    ("canada/bc/becset_mod.f90", "31", 1241, "canada/bc/becset.f", "31"),
-    ("canada/bc/becset_mod.f90", "34", 1253, "canada/bc/becset.f", "34"),
-    ("canada/bc/becset_mod.f90", "41", 1472, "canada/bc/becset.f", "41"),
-    ("canada/bc/becset_mod.f90", "71", 1591, "canada/bc/becset.f", "71"),
-    ("canada/bc/sitset_bc_mod.f90", "57", 262, "canada/bc/sitset.f", "57"),
-    ("clim/base/clin_base_mod.f90", "9106", 113, "metric/clim/clin.f", "106"),
-    ("fire/base/fmsrecord_mod.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
-    ("vbase/fmin_family_mod.f90", "5610", 1392, "metric/fire/base/fmin.f", "5610"),
-    ("vbase/fmfout_family_mod.f90", "318", 417, "metric/fire/vbase/fmfout.f", "318"),
-    ("vbase/fmpofl_family_mod.f90", "132", 464, "metric/fire/vbase/fmpofl.f", "132"),
-    ("vbase/misprt_family_mod.f90", "2905", 1128, "metric/newmist/misprt.f", "905"),
-    ("vbase/morts_vbase_mod.f90", "351", 3181, "canada/on/morts.f", "351"),
+    ("canada/bc/becset.f90", "31", 1241, "canada/bc/becset.f", "31"),
+    ("canada/bc/becset.f90", "34", 1253, "canada/bc/becset.f", "34"),
+    ("canada/bc/becset.f90", "41", 1472, "canada/bc/becset.f", "41"),
+    ("canada/bc/becset.f90", "71", 1591, "canada/bc/becset.f", "71"),
+    ("canada/bc/sitset_bc.f90", "57", 262, "canada/bc/sitset.f", "57"),
+    ("clim/base/clin_base.f90", "9106", 113, "metric/clim/clin.f", "106"),
+    ("fire/base/fmsrecord.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
+    ("vbase/fmin.f90", "5610", 1392, "metric/fire/base/fmin.f", "5610"),
+    ("vbase/fmfout.f90", "318", 417, "metric/fire/vbase/fmfout.f", "318"),
+    ("vbase/fmpofl.f90", "132", 464, "metric/fire/vbase/fmpofl.f", "132"),
+    ("vbase/misprt_shared.f90", "2905", 1128, "metric/newmist/misprt.f", "905"),
+    ("vbase/morts_vbase.f90", "351", 3181, "canada/on/morts.f", "351"),
 ]
 
 

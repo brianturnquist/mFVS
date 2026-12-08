@@ -4,7 +4,7 @@
 ! VLS $Id$
 ! CS, LS, NE, SN implementation of SPCTRN (MOD12 + SP10), renamed SPCTRN_VLS.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/spctrn_mod.f90 when the program is loaded; callers use the
+! dispatch/spctrn.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module SPCTRN_VLS_MOD
   implicit none

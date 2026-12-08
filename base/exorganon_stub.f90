@@ -7,7 +7,7 @@
 ! + MOD14). EXORGANON's ENTRY points ORIN, ORGTRIP, ORGTAB and GETORGV are
 ! renamed ORIN_STUB, ORGTRIP_STUB, ORGTAB_STUB and GETORGV_STUB. Each of these
 ! variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/exorganon_mod.f90 when the program is loaded; callers use the
+! dispatch/exorganon.f90 when the program is loaded; callers use the
 ! dispatcher. The stub bodies are unchanged, except that ORIN takes the real
 ! routine's three arguments (LNOTRE was missing) and ORGTAB none (it declared
 ! two); their callers pass the real lists. The stubs still ignore their

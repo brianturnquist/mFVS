@@ -3,7 +3,7 @@
 !==========================================!
 ! AK $Id$
 ! AK implementation of ESPXCS (SP09 + MOD14), renamed ESPXCS_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/espxcs_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/espxcs.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESPXCS_AK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_AK

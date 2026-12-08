@@ -33,7 +33,7 @@ def recorded_surrogates() -> dict[str, list[tuple[str, str, str]]]:
     rules = {}
     for family, variants in LEGACY_COLUMNS.items():
         table: dict[int, dict[int, str]] = defaultdict(dict)
-        for _, statement in statements(f"{family}/spctrn_{family}_mod.f90"):
+        for _, statement in statements(f"{family}/spctrn_{family}.f90"):
             match = re.fullmatch(r"data \(\(ASPT\(I,J\),J = (\d+),(\d+)\),I = (\d+),(\d+)\) /(.*)/", statement)
             if match:
                 c1, c2, r1, r2 = map(int, match.groups()[:4])

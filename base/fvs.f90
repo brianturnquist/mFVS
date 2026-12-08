@@ -3,7 +3,7 @@
 !===========================!
 ! BASE $Id$
 ! Checked home of FVS (MOD13g). Internal callers import it from this module, so
-! the compiler checks its arguments; base/fvs.f90 keeps the legacy external
+! the compiler checks its arguments; base/fvs_ext.f90 keeps the legacy external
 ! procedure.
 ! The !DEC$ export attributes are on those wrappers.
 module FVS_MOD

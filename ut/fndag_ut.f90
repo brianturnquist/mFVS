@@ -4,7 +4,7 @@
 ! UT $Id$
 ! TT, UT implementation of FNDAG (MOD12 + SP10), renamed FNDAG_UT. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fndag_mod.f90 when the program is loaded; callers use the
+! dispatch/fndag.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FNDAG_UT_MOD
   implicit none

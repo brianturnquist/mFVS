@@ -3,7 +3,7 @@
 !========================!
 ! VOLUME $Id$
 ! Checked home of FVSOLDGRO, PROF1 (MOD12f). Internal callers import them from
-! this module, so the compiler checks their arguments; volume/fvsoldgro.f90
+! this module, so the compiler checks their arguments; volume/fvsoldgro_ext.f90
 ! keeps the legacy external procedures.
 module FVSOLDGRO_MOD
   implicit none

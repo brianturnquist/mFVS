@@ -5,7 +5,7 @@
 ! AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NE, OP, PN, SN, TT, UT, WC
 ! implementation of DUNN (MOD12 + SP10), renamed DUNN_IE. Each of these
 ! variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/dunn_mod.f90 when the program is loaded; callers use the
+! dispatch/dunn.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DUNN_IE_MOD
   implicit none

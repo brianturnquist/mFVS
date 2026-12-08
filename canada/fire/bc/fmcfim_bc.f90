@@ -4,7 +4,7 @@
 ! CANADA-FIRE-BC $Id$
 ! BC, ON implementation of FMCFIM (SP08 + MOD14), renamed FMCFIM_BC. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/excfim_mod.f90 when the program is loaded; callers use the
+! dispatch/excfim.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCFIM_BC_MOD
   implicit none

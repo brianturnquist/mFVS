@@ -5,7 +5,7 @@
 ! AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, SO, TT, UT
 ! implementation of DGBND (MOD12 + SP10), renamed DGBND_IE. Each of these
 ! variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/dgbnd_mod.f90 when the program is loaded; callers use the
+! dispatch/dgbnd.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DGBND_IE_MOD
   implicit none

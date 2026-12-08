@@ -3,7 +3,7 @@
 !=================!
 ! LS $Id$
 ! LS implementation of BALMOD (MOD12 + SP10), renamed BALMOD_LS. The LS
-! BINDIMPL routine binds it to the dispatcher in dispatch/balmod_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/balmod.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BALMOD_LS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_LS

@@ -3,7 +3,7 @@
 !=========================================!
 ! AK $Id$
 ! AK implementation of ESTPP (SP09 + MOD14), renamed ESTPP_AK. The AK BINDIMPL
-! routine binds it to the dispatcher in dispatch/estpp_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/estpp.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESTPP_AK_MOD
   implicit none

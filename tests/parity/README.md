@@ -211,7 +211,7 @@ python3 -B tests/APImemTables/memtables_ctypes.py /path/to/FVS.so
 The boundary check opens a built library through its existing C and Fortran
 symbols. After `fvsSelectVariantC`, it queries dimensions and species before
 setting a command line and compares the limits with the default's row in
-`base/variant_defaults_mod.f90`. It then sets and reads species attributes
+`base/variant_defaults.f90`. It then sets and reads species attributes
 through the two C entry paths with guards around a native-sized buffer. Use
 the same check against a build with padded storage. For IE, it uses the R
 client's existing input deck to check tree get/add, native tree limits, the
@@ -328,8 +328,8 @@ INITRE's direct probe links the original and shared keyword readers to the
 same GNU Make library and gives both the decks in `initre_decks.py`:
 
 ```sh
-python3 -B tests/parity/check_initre_family.py /path/to/build/bin
-python3 -B tests/parity/check_initre_family.py /path/to/build/bin --packet input --setting O2 --variants ie bc
+python3 -B tests/parity/check_initre.py /path/to/build/bin
+python3 -B tests/parity/check_initre.py /path/to/build/bin --packet input --setting O2 --variants ie bc
 ```
 
 The decks form three packets: `input` (MRG03a), `management` (MRG03b) and
@@ -414,7 +414,7 @@ fills each covered array's tail beyond the active size with signalling
 NaNs (reals), `-HUGE`
 (integers) or `ACHAR(127)` (characters); logical arrays and derived extents
 are listed as not poisoned. It works at run time, because `-finit-*` flags
-skip locals of procedures with ENTRY (bug 63) and crash on `vbase/morts.f90`
+skip locals of procedures with ENTRY (bug 63) and crash on `vbase/morts_vbase.f90`
 (bug 58). Since MOD18 the state blocks move into modules with the same
 storage sizes, so public module arrays are covered as COMMON arrays are.
 Private module variables, parameters, SAVE locals and procedure-local COMMON
@@ -491,7 +491,7 @@ Each deck runs straight through, then stops and resumes in a new process. Both r
 must write the same lines and database rows. Use a tree whose decks have not been run,
 because leftover output files cause false differences. The full check covers seven stop points
 and takes about four minutes. If stored fields change, also raise `STOP_FORMAT` in
-`base/fvs_control_mod.f90`.
+`base/fvs_control.f90`.
 
 ## Stand-order check
 
@@ -501,7 +501,7 @@ python3 -B tests/parity/check_stand_order.py /path/to/built/tree
 
 Each deck runs alone, and then after every other deck of its variant in one keyword
 file. Its summary and database rows must not change. If they do, some state needs a
-reset in `vbase/newstand_mod.f90` or where its owner starts a stand. `--variants` limits
+reset in `vbase/newstand.f90` or where its owner starts a stand. `--variants` limits
 the check.
 
 ## Focused NVEL correctness repairs

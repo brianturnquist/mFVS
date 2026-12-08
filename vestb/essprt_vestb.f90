@@ -5,7 +5,7 @@
 ! AK, CI, EM, IE, KT implementation of ESSPRT, ESASID, NSPREC, ASSPTN, SPRTHT
 ! (SP09 + MOD14), renamed ESSPRT_VESTB, ESASID_VESTB, NSPREC_VESTB,
 ! ASSPTN_VESTB, SPRTHT_VESTB. Each of these variants' BINDIMPL routine binds
-! them to the dispatcher in dispatch/essprt_mod.f90 when the program is loaded;
+! them to the dispatcher in dispatch/essprt.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module ESSPRT_VESTB_MOD
   implicit none

@@ -6,8 +6,8 @@
 ! (SP12). Callers import the names from this module, so the compiler
 ! checks their arguments. Each call goes to the implementation that the variant table binds at selection. Implementations:
 ! NATCRS_VVOLUME, OCFVOL_VVOLUME and OBFVOL_VVOLUME (the 22 U.S. variants,
-! vvolume/fvsvol_vvolume_mod.f90); NATCRS_ON, OCFVOL_ON and OBFVOL_ON (ON,
-! canada/on/varvol_on_mod.f90). BC uses neither.
+! vvolume/fvsvol_vvolume.f90); NATCRS_ON, OCFVOL_ON and OBFVOL_ON (ON,
+! canada/on/varvol_on.f90). BC uses neither.
 ! ON's NATCRS takes thirteen arguments with a different contract from the U.S.
 ! twenty-one, so it is not an implementation of NATCRS: it is dispatched under
 ! its own name, NATCRS_ARGS13, which ON's VOLS and the ON adapter in

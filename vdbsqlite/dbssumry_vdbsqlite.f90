@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
 ! UT, WC, WS implementation of DBSSUMRY, DBSSUMRY2 (MOD12 + SP10), renamed
 ! DBSSUMRY_VDBSQLITE, DBSSUMRY2_VDBSQLITE. Each of these variants' BINDIMPL
-! routine binds them to the dispatcher in dispatch/dbssumry_mod.f90 when the
+! routine binds them to the dispatcher in dispatch/dbssumry.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DBSSUMRY_VDBSQLITE_MOD
   use DB_TEXT_MOD, only: SQL_TEXT

@@ -4,7 +4,7 @@
 ! VOLUME $Id$
 ! Checked home of FVSBRUCEDEMARS (MOD12f). Internal callers import it from
 ! this module, so the compiler checks their arguments;
-! volume/fvsbrucedemars.f90 keeps the legacy external procedure.
+! volume/fvsbrucedemars_ext.f90 keeps the legacy external procedure.
 module FVSBRUCEDEMARS_MOD
   implicit none
   private

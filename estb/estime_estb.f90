@@ -5,7 +5,7 @@
 ! BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO,
 ! TT, UT, WC, WS implementation of ESTIME (SP09 + MOD14), renamed ESTIME_ESTB.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/estime_mod.f90 when the program is loaded; callers use the
+! dispatch/estime.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESTIME_ESTB_MOD
   implicit none

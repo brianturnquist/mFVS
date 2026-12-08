@@ -10,7 +10,7 @@
 ! RDTRP_STUB, RDPRIN_STUB, RDESIN_STUB, RDTREG_STUB, RDCMPR_STUB, RDSTR_STUB,
 ! RDESCP_STUB, RDESTB_STUB, RDMN1_STUB, RDMN2_STUB, RDPR_STUB, RDTRIP_STUB,
 ! RDTDEL_STUB, RDKEY_STUB, RDPPPT_STUB and RDPPGT_STUB. Each of these variants'
-! BINDIMPL routine binds them to the dispatcher in dispatch/exrd_mod.f90 when
+! BINDIMPL routine binds them to the dispatcher in dispatch/exrd.f90 when
 ! the program is loaded; callers use the dispatcher. The stub bodies are
 ! unchanged, except that RDCMPR's arrays are declared (MAXTRE), RDESTB's
 ! probability is the scalar ANS, and the restart buffer WK3 of RDPPPT and

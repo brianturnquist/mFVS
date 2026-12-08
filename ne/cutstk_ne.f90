@@ -4,7 +4,7 @@
 ! NE $Id$
 ! NE implementation of AUTSTK and CLSSTK (MOD12 + SP10), renamed AUTSTK_NE and
 ! CLSSTK_NE. The variant table binds them to the dispatcher in
-! dispatch/cutstk_mod.f90; callers use the dispatcher. Bug 99 removed the
+! dispatch/cutstk.f90; callers use the dispatcher. Bug 99 removed the
 ! zero-argument CUTSTK that held both as ENTRY points.
 module CUTSTK_NE_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_NE

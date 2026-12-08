@@ -73,7 +73,7 @@ files named `FVS`; with any generator except Visual Studio they link one
 set of objects, as Make does. The Visual Studio branch, for Intel Fortran,
 is kept but not built or supported.
 
-- Every file selected for a build needs a unique basename in that build. The build helper rejects duplicates.
+- **File names.** Name a file after its module, without `_MOD`: `HTGF_IE_MOD` is in `ie/htgf_ie.f90`. Module names keep `_MOD`, because a module and a procedure inside it cannot share a name. An external wrapper for a module's procedures goes in `name_ext.f90`. Every file selected for a build needs a unique name, ignoring case and including NVEL, and the build helper rejects duplicates. For that reason `VOLEQDEF_MOD` is in `dispatch/voleqdef_dispatch.f90`.
 - Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.
 - **Shared state.** Declare simulation state in its owner module. Includes outside NVEL hold named constants only (`PRGPRM`, `FMPARM`, `RDPARM`). No named COMMON block remains outside NVEL. `tests/parity/test_module_inventory.py` fails on a new COMMON block or a variable in an include. After moving or reinitializing state, run `tests/parity/check_state_images.py --with-bug-92` with a disposable `--work` directory. [Initialization owners](MODULE_INVENTORY.md#mod25-initialization-owners) · [State comparison](tests/parity/README.md#state-images-mod25)
 - **Build helper.** `bin/fvsbuild.c` prepares dependencies (`prepare`) and
@@ -86,7 +86,7 @@ is kept but not built or supported.
   receipts track compilation completion even when object bytes are shared;
   each compile recipe rewrites its receipt, so one `make` also relinks.
 - **Modules.** Module declarations identify producers regardless of filename.
-  Prefer `_mod.f90` for new modules. A missing `.mod` is restored/recompiled
+  A missing `.mod` is restored/recompiled
   before consumers run; removed producers cannot leave an owned stale interface.
 - **Reusable objects.** Only audited SQLite/FOFEM C and NVEL units use
   `fvsbuild compile`; every other source, including the Fortran database
@@ -130,7 +130,7 @@ storage capacities, sized for the largest default. Some routines still have
 one implementation per variant or variant group. Each is a module procedure
 (`NAME_TAG` in `NAME_TAG_MOD`), and the dispatcher module in `dispatch/`
 forwards the checked call to the implementation that the selected variant
-bound when it was selected; `base/variant_defaults_mod.f90` lists the
+bound when it was selected; `base/variant_defaults.f90` lists the
 bindings. Callers import the dispatcher. Change an implementation in its
 module, and do not add another external routine with the same name. A
 routine with one implementation for all 24 defaults has no dispatcher, and
@@ -141,13 +141,13 @@ After changing a binding, a donor list or a variant guard in the shared
 script without `--write` fails while the tables are out of date.
 
 Some families have been merged into one routine with a table per variant
-(`vbase/ecocls_family_mod.f90`, `vbase/cubrds_family_mod.f90`). Change a
+(`vbase/ecocls_shared.f90`, `vbase/cubrds.f90`). Change a
 variant's values in its table, not in a new copy of the routine. A merged
 routine is named `NAME_SHARED` (`ECOCLS_SHARED`) if it has a dispatcher, and
 plain `NAME` (`CUBRDS`) if callers use it directly. The
 module's header lists the upstream USFS files that each table came from and
 the upstream commit last reconciled; a ported upstream change is a model
-change. After editing a family module, run the regression suite for every
+change. After editing a merged module, run the regression suite for every
 variant that the module serves.
 
 ## Commits and pull requests

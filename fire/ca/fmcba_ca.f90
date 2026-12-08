@@ -4,7 +4,7 @@
 ! FIRE-CA $Id$
 ! CA, OC implementation of FMCBA, SNGCOE (SP11 + MOD14), renamed FMCBA_CA,
 ! SNGCOE_CA. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/fmcba_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/fmcba.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module FMCBA_CA_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA

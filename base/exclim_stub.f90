@@ -8,7 +8,7 @@
 ! are renamed CLINIT_STUB, CLACTV_STUB, CLSETACTV_STUB, CLPUT_STUB, CLGET_STUB,
 ! CLIN_STUB, CLKEY_STUB, CLGMULT_STUB, CLMORTS_STUB, CLMAXDEN_STUB,
 ! CLAUESTB_STUB and CLSPVIAB_STUB. Each of these variants' BINDIMPL routine
-! binds them to the dispatcher in dispatch/exclim_mod.f90 when the program is
+! binds them to the dispatcher in dispatch/exclim.f90 when the program is
 ! loaded; callers use the dispatcher. The stub bodies are unchanged, except
 ! that WK3 is assumed-size, as in the real CLPUT and CLGET. EXCLIM keeps its
 ! name: base/exclim.f90 keeps the legacy external procedure.

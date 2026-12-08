@@ -5,7 +5,7 @@
 ! BC, BM, CI, CR, EC, EM, IE, KT, NC, PN, SO, TT, UT, WC, WS implementation of
 ! RDIN, RDKEY (SP08 + MOD14), renamed RDIN_RD, RDKEY_RD. Each of these
 ! variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/exrd_mod.f90 when the program is loaded; callers use the dispatcher.
+! dispatch/exrd.f90 when the program is loaded; callers use the dispatcher.
 ! The bodies are unchanged.
 module RDIN_RD_MOD
   implicit none

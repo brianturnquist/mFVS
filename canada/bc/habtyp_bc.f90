@@ -3,7 +3,7 @@
 !=======================================!
 ! CANADA-BC $Id$
 ! BC implementation of HABTYP (MOD12 + SP10), renamed HABTYP_BC. The BC
-! BINDIMPL routine binds it to the dispatcher in dispatch/habtyp_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/habtyp.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 ! LOCASE keeps its name; canada/bc/habtyp.f90 keeps the legacy external
 ! wrapper. Some units here use implicit typing, so the module has no IMPLICIT

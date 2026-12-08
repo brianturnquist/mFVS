@@ -3,7 +3,7 @@
 !==========================================!
 ! AK $Id$
 ! AK implementation of ESADVH (SP09 + MOD14), renamed ESADVH_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/esadvh_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/esadvh.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESADVH_AK_MOD
   implicit none

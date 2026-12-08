@@ -3,7 +3,7 @@
 !=======================!
 ! FIRE-SO $Id$
 ! SO implementation of FMSFALL (SP11 + MOD14), renamed FMSFALL_SO. The SO
-! BINDIMPL routine binds it to the dispatcher in dispatch/fmsfall_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/fmsfall.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FMSFALL_SO_MOD
   implicit none

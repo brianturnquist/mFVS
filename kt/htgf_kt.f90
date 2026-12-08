@@ -4,7 +4,7 @@
 ! KT $Id$
 ! KT implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_KT,
 ! HTCONS_KT. The KT BINDIMPL routine binds them to the dispatcher in
-! dispatch/htgf_mod.f90 when the program is loaded; callers use the
+! dispatch/htgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_KT_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_KT

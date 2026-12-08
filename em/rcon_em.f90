@@ -3,7 +3,7 @@
 !===============!
 ! EM $Id$
 ! EM implementation of RCON (MOD12 + SP10), renamed RCON_EM. The EM BINDIMPL
-! routine binds it to the dispatcher in dispatch/rcon_mod.f90 when the program
+! routine binds it to the dispatcher in dispatch/rcon.f90 when the program
 ! is loaded; callers use the dispatcher. The bodies are unchanged.
 module RCON_EM_MOD
   implicit none

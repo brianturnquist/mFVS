@@ -4,7 +4,7 @@
 ! CANADA-FIRE-BC $Id$
 ! BC implementation of FMSVOL, FMSVL2 (SP11 + MOD14), renamed FMSVOL_BC,
 ! FMSVL2_BC. The BC BINDIMPL routine binds them to the dispatcher in
-! dispatch/fmsvol_mod.f90 when the program is loaded; callers use the
+! dispatch/fmsvol.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMSVOL_BC_MOD
   implicit none

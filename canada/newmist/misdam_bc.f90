@@ -3,7 +3,7 @@
 !=============================!
 ! CANADA-NEWMIST $Id$
 ! BC implementation of MISDAM (SP08 + MOD14), renamed MISDAM_BC. The BC
-! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/exmist.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module MISDAM_BC_MOD
   implicit none

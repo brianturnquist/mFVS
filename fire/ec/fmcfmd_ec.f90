@@ -3,7 +3,7 @@
 !======================!
 ! FIRE-EC $Id$
 ! EC implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_EC. The EC
-! BINDIMPL routine binds it to the dispatcher in dispatch/fmcfmd_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/fmcfmd.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FMCFMD_EC_MOD
   implicit none

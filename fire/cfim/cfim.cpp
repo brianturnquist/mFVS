@@ -209,7 +209,7 @@ int CFIM_DRIVER (
 
 	if (bPrintOut == 1)
 	{
-		//CFIM_DEBUG_FILE (fmcfim_bc_mod.f90) has deleted any earlier run's file
+		//CFIM_DEBUG_FILE (fmcfim_bc.f90) has deleted any earlier run's file
 		if((cfout=fopen("CFIMdebug.txt","a")) == NULL)
 			bPrintOut = 0;
 		else

@@ -103,7 +103,7 @@ class ModuleInventoryChecks(unittest.TestCase):
                 self.assertEqual(len(set(found)), 1, found)
         inline = {b["name"] for b in self.index["common_layouts"] if b["scope"] is not None}
         self.assertEqual(inline, LIVE_COMMON)
-        validator = self.unit("fiavbc/nvb_region_check_mod.f90", "NVB_REGION_CHECK")["id"]
+        validator = self.unit("fiavbc/nvb_region_check.f90", "NVB_REGION_CHECK")["id"]
         plot = next(m for m in self.index["module_state"] if m["module"] == "PLOT_MOD")
         self.assertLessEqual({"CPVREF", "DBCN", "ECOREG", "FIAJSP", "JSP", "MGMID", "NPLT", "NSP", "PLNJSP"},
                              set(plot["declarations"]))
@@ -114,7 +114,7 @@ class ModuleInventoryChecks(unittest.TestCase):
         # SP12: one DGF for every variant. EM's entry, which receives IDTYPE,
         # has its own name; the DGCONS_ENTRY include fragments are gone.
         # MOD13f moved the group intact into DGF_MOD.
-        dgf = self.unit("vbase/dgf_mod.f90", "DGF")
+        dgf = self.unit("vbase/dgf.f90", "DGF")
         self.assertEqual({e["name"]: e["arguments"] for e in dgf["entries"]},
                          {"DGCONS": [], "DGCONS_EM": ["IDTYPE"]})
         self.assertFalse(any(e.get("source") for e in dgf["entries"]))
@@ -130,16 +130,16 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertNotIn("MODEL", debug["declarations"])
 
     def test_statement_functions_and_entry_dummies_are_scoped(self) -> None:
-        logs = self.unit("vbase/logs_family_mod.f90", "LOGS_SHARED")
+        logs = self.unit("vbase/logs_shared.f90", "LOGS_SHARED")
         self.assertIn("DIBAHI", {f["name"] for f in logs["statement_functions"]})
         self.assertTrue(any(c["name"] == "DIBAHI" and c["boundary"] == "statement-function" for c in logs["calls"]))
-        crown = self.unit("canada/bc/crown_bc_mod.f90", "CRNMD")
+        crown = self.unit("canada/bc/crown_bc.f90", "CRNMD")
         # BB is VARCOM's array (VARCOM_MOD since MOD21), not NVEL's function BB.
         self.assertFalse(any(c["name"] == "BB" for c in crown["calls"]))
         # MOD08 found the mistletoe stub's scalar CBUFF read as an entry-dummy
         # function; SP08 + MOD14 declared it CBUFF(LNCBUF) as the real routines
         # do (bug 81), so CBUFF(1) is now an array element, not a call.
-        stub = self.unit("base/exmist_stub_mod.f90", "EXMIST")
+        stub = self.unit("base/exmist_stub.f90", "EXMIST")
         self.assertIn("CBUFF", stub["declarations"])
         self.assertFalse(any(c["name"] == "CBUFF" for c in stub["calls"]))
 
@@ -153,12 +153,12 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual(unresolved, [])
 
     def test_pilot_call_uses_the_module_function(self) -> None:
-        checked = self.unit("base/istfnb_mod.f90", "ISTFNB")
+        checked = self.unit("base/istfnb.f90", "ISTFNB")
         self.assertEqual(checked["declarations"]["STRING"], "character(len=*), intent(in) :: STRING")
         self.assertEqual(checked["arguments"], ["STRING"])
         self.assertFalse(checked["persistent_locals"])
         callers = [unit for unit in self.units if any(c["name"] == "ISTFNB" for c in unit["calls"])]
-        self.assertEqual([unit["source"] for unit in callers], ["vbase/sumhed_mod.f90"])
+        self.assertEqual([unit["source"] for unit in callers], ["vbase/sumhed.f90"])
         self.assertIn("use ISTFNB_MOD, only: ISTFNB", callers[0]["uses"])
 
     def test_configuration_sites_are_all_classified(self) -> None:
@@ -175,17 +175,17 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertFalse({"VARIANTCD", "LMETRICVAR"} & identity)
         writers = {site["source"] for site in self.configuration["sites"]
                    if site["name"] == "VARACD" and site["use"] == "runtime assignment"}
-        self.assertEqual(writers, {"base/varcfg_mod.f90"})
+        self.assertEqual(writers, {"base/varcfg.f90"})
         self.assertEqual(native_values(ROOT / "common/PRGPRM.f90"), STORAGE | ESTABLISHMENT_STORAGE)
         # SP06 moved active bounds to CFG_MAXTRE, CFG_MAXTP1 and CFG_MAXPLT.
         # The SSTAGE calls still pass storage dimensions to their helpers.
         # MOD22 moved the STATS storage offsets and RDTREE to ARRAYS_MOD.
         remaining = {(s["source"], s["name"]) for s in self.configuration["sites"]
                      if s["name"] in ("MAXTRE", "MAXTP1", "MAXPLT") and s["kind"] == "active extent"}
-        self.assertEqual(remaining, {("base/sstage_mod.f90", "MAXTRE")})
+        self.assertEqual(remaining, {("base/sstage.f90", "MAXTRE")})
         offsets = {(s["source"], s["name"]) for s in self.configuration["sites"]
                    if s["use"] == "equivalence offset"}
-        self.assertEqual(offsets, {("base/arrays_mod.f90", "MAXPLT"), ("base/arrays_mod.f90", "MAXSP")})
+        self.assertEqual(offsets, {("base/arrays.f90", "MAXPLT"), ("base/arrays.f90", "MAXSP")})
         flagged = {key for key in self.configuration["flagged"] if key.startswith(("MAXTRE", "MAXPLT"))}
         self.assertEqual(flagged, set())
 
@@ -194,19 +194,19 @@ class ModuleInventoryChecks(unittest.TestCase):
         # Each native initializer still runs one routine per active family.
         block_data = self.configuration["block_data"]
         self.assertEqual(block_data, {})
-        control = self.unit("base/glblcntl_mod.f90", "GLBLCNTL_MOD")
-        keywords = self.unit("base/keycom_mod.f90", "KEYCOM_MOD")
+        control = self.unit("base/glblcntl.f90", "GLBLCNTL_MOD")
+        keywords = self.unit("base/keycom.f90", "KEYCOM_MOD")
         self.assertEqual([d["code"].upper() for d in control["data"]], ["DATA FVSRTNCODE/-1/"])
         self.assertEqual(len(keywords["data"]), 8)
         # MOD19 moved the database and SVS load-time DATA with their state.
-        db = self.unit("dbsqlite/db_state_mod.f90", "DB_STATE_MOD")
-        svs = self.unit("base/svs_state_mod.f90", "SVS_STATE_MOD")
+        db = self.unit("dbsqlite/db_state.f90", "DB_STATE_MOD")
+        svs = self.unit("base/svs_state.f90", "SVS_STATE_MOD")
         self.assertEqual({re.sub(r"\s+", "", d["code"].upper()) for d in db["data"]},
                          {'DATADSNOUT/"FVSOUT.DB"/', 'DATADSNIN/"FVS_DATA.DB"/',
                           "DATAIOUTDBREF/-1/", "DATAIINDBREF/-1/", "DATAIMEMDB/0/"})
         self.assertEqual([d["code"].upper() for d in svs["data"]], ["DATA NIMAGE/0/"])
         # MOD20 moved DMBLKD's thirteen Shd1 blocks and ShdPtr into DMCOM_MOD.
-        dm = self.unit("canada/newmist/dmcom_mod.f90", "DMCOM_MOD")
+        dm = self.unit("canada/newmist/dmcom.f90", "DMCOM_MOD")
         targets = [re.match(r"DATA\s*\(?\s*(\w+)", d["code"].upper())[1] for d in dm["data"]]
         self.assertEqual(targets, ["SHD1"] * 13 + ["SHDPTR"])
         # BC, IE and KT also run FMBIOGRP, whose native biomass groups
@@ -266,10 +266,10 @@ class ModuleInventoryChecks(unittest.TestCase):
         for host, entry in (("FVSGETRESTARTCODE", "CLEARRESTARTCODE"),
                             ("FVSSTOPPOINT", "GETAMSTOPPING")):
             module = "CMDLINE_MOD" if host == "FVSGETRESTARTCODE" else "FVS_CONTROL_MOD"
-            implementation = self.unit(f"base/{module.lower()}.f90", host)
+            implementation = self.unit(f"base/{module.lower().removesuffix('_mod')}.f90", host)
             self.assertEqual({e["name"] for e in implementation["entries"]}, {entry})
             for name in (host, entry):
-                wrapper = self.unit("base/cmdline.f90", name)
+                wrapper = self.unit("base/cmdline_ext.f90", name)
                 self.assertIsNone(wrapper["parent"])
                 self.assertIn(f"USE {module}, ONLY: {name}_CHECKED => {name}",
                               [use.upper() for use in wrapper["uses"]])
@@ -284,17 +284,15 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertEqual({c["procedure"] for c in callbacks}, {"RANN", "ESRANN", "SVRANN"})
         moved = {g["name"]: g["module"] for g in self.entries["groups"] if g["owner"].startswith("MOD08a")}
         self.assertEqual(moved, {"RANN": "RANN_MOD", "ESRANN": "ESRANN_MOD", "SVRANN": "SVRANN_MOD"})
-        bachlo = (ROOT / "base/bachlo_mod.f90").read_text()
+        bachlo = (ROOT / "base/bachlo.f90").read_text()
         self.assertIn("    procedure(UNIFORM_DRAW) :: RANGEN\n", bachlo)
         self.assertIn("      real, intent(out) :: SEL\n", bachlo)
         by_id = {u["id"]: u for u in self.units}
         module_of = {name: module for module, (_, names) in RNG_GROUPS.items() for name in names}
         homes = {source for source, _ in RNG_GROUPS.values()}
-        homes |= {source.replace(".f90", "_mod.f90") for source in homes}
         for module, (source, names) in RNG_GROUPS.items():
             for name in names:
-                self.assertEqual(self.unit(source.replace(".f90", "_mod.f90"), names[0])["parent"].split(":")[-1],
-                                 module)
+                self.assertEqual(self.unit(source, names[0])["parent"].split(":")[-1], module)
         missing = []
         for unit in self.units:
             if unit["source"] in homes:
@@ -314,7 +312,7 @@ class ModuleInventoryChecks(unittest.TestCase):
 
     def test_selected_initializer_interfaces(self) -> None:
         # SP15's selected row points to a checked, zero-argument initializer.
-        table = self.unit("base/variant_defaults_mod.f90", "VARIANT_DEFAULTS_MOD")
+        table = self.unit("base/variant_defaults.f90", "VARIANT_DEFAULTS_MOD")
         interfaces = {item["code"].upper() for item in table["interfaces"]}
         self.assertFalse(any(u["name"].startswith("BINDIMPL_") for u in self.units))
         self.assertNotIn("base/blkinit.c", self.index["files"])
@@ -326,7 +324,7 @@ class ModuleInventoryChecks(unittest.TestCase):
             initializer = "BLKDAT_CR" if code == "CR" else "BLKDAT"
             actual = [call for call in unit["calls"] if call["name"] == initializer]
             self.assertEqual([call["arguments"] for call in actual], [[]], unit["id"])
-            source = unit["source"] if code == "CR" else "vbase/blkdat_family_mod.f90"
+            source = unit["source"] if code == "CR" else "vbase/blkdat.f90"
             definition = self.unit(source, initializer)
             self.assertEqual(definition["arguments"], [], definition["id"])
             if code == "CR":

@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
 ! UT, WC, WS implementation of ECSTATUS, GETISPRETENDACTIVE (SP08 + MOD14),
 ! renamed ECSTATUS_ECON, GETISPRETENDACTIVE_ECON. Each of these variants'
-! BINDIMPL routine binds them to the dispatcher in dispatch/execon_mod.f90 when
+! BINDIMPL routine binds them to the dispatcher in dispatch/execon.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 ! SETPRETENDSTATUS keeps its name: econ/ecstatus.f90 keeps the legacy external
 ! procedure.

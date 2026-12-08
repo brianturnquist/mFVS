@@ -4,7 +4,7 @@
 ! IE $Id$
 ! IE implementation of CROWN, CRCONS (MOD12 + SP10), renamed CROWN_IE,
 ! CRCONS_IE. The IE BINDIMPL routine binds them to the dispatcher in
-! dispatch/crown_mod.f90 when the program is loaded; callers use the
+! dispatch/crown.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_IE_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_IE

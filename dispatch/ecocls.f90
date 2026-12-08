@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for ECOCLS (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementation: ECOCLS_SHARED (vbase/ecocls_family_mod.f90) for BM, CA,
+! Implementation: ECOCLS_SHARED (vbase/ecocls_shared.f90) for BM, CA,
 ! EC, NC, OC, OP, PN, SO and WC; MRG02 merged the seven per-variant
 ! implementations into it.
 module ECOCLS_MOD

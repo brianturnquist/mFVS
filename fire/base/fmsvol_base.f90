@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO,
 ! TT, UT, WC, WS implementation of FMSVOL, FMSVL2 (SP11 + MOD14), renamed
 ! FMSVOL_BASE, FMSVL2_BASE. Each of these variants' BINDIMPL routine binds them
-! to the dispatcher in dispatch/fmsvol_mod.f90 when the program is loaded;
+! to the dispatcher in dispatch/fmsvol.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module FMSVOL_BASE_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_VARIANTCD

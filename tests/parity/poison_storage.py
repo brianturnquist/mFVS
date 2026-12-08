@@ -50,7 +50,7 @@ STORAGE = {"MAXSP": 108, "MAXTRE": 6000, "MAXPLT": 500}
 ESTABLISHMENT_STORAGE = {"NSPSPE": 87, "MXFRCDS": 23}
 POISONABLE_STORAGE = STORAGE | ESTABLISHMENT_STORAGE
 HOOK = re.compile(r"^(\s*)call\s+GRINIT\s*$", re.I | re.M)
-INITRE_SOURCES = ("vbase/initre_family_mod.f90",)
+INITRE_SOURCES = ("vbase/initre.f90",)
 
 
 def native_values(prgprm: Path) -> dict[str, int]:

@@ -5,7 +5,7 @@
 ! BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO,
 ! TT, UT, WC, WS implementation of MORTS, MORCON (MOD12 + SP10), renamed
 ! MORTS_VBASE, MORCON_VBASE. Each of these variants' BINDIMPL routine binds
-! them to the dispatcher in dispatch/morts_mod.f90 when the program is loaded;
+! them to the dispatcher in dispatch/morts.f90 when the program is loaded;
 ! callers use the dispatcher. The bodies are unchanged.
 module MORTS_VBASE_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

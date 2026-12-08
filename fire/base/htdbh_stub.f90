@@ -5,7 +5,7 @@
 !  Used by variants that have no HTDBH routine of their own; FMCROWE calls it.
 ! Stub of the height-diameter routine HTDBH for BC, CI, CR, EM, IE, TT and UT
 ! (SP08 + MOD14), renamed HTDBH_STUB. Each of these variants' BINDIMPL routine
-! binds it to the dispatcher in dispatch/htdbh_mod.f90 when the program is
+! binds it to the dispatcher in dispatch/htdbh.f90 when the program is
 ! loaded; callers use the dispatcher. The stub bodies are unchanged.
 module HTDBH_STUB_MOD
   implicit none

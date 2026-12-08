@@ -3,7 +3,7 @@
 !=============================!
 ! AK $Id$
 ! AK implementation of ESTIME (SP09 + MOD14), renamed ESTIME_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/estime_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/estime.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESTIME_AK_MOD
   implicit none

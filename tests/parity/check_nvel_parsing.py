@@ -481,7 +481,7 @@ def check_volinit(directory: Path, jobs: int) -> None:
 
 def catalog_codes(name: str) -> list[str]:
     """Distinct 4-character values supplied to BLKDAT by the native catalog."""
-    source = (ROOT / "base/native_species_mod.f90").read_text(encoding="latin1")
+    source = (ROOT / "base/native_species.f90").read_text(encoding="latin1")
     statement = rf"(?ms)^ *character\(len=4\), parameter, public :: {name}_[A-Z]{{2}}\(.*?\) = \[.*?::(.*?)\]"
     return sorted({value.ljust(4)[:4] for block in re.findall(statement, source)
                    for value in re.findall(r"'([^']*)'", block)})

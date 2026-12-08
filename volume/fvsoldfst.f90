@@ -3,7 +3,7 @@
 !========================!
 ! VOLUME $Id$
 ! Checked home of FVSOLDFST (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; volume/fvsoldfst.f90 keeps
+! module, so the compiler checks their arguments; volume/fvsoldfst_ext.f90 keeps
 ! the legacy external procedure.
 module FVSOLDFST_MOD
   implicit none

@@ -4,7 +4,7 @@
 ! FIRE-AK $Id$
 ! AK, NE implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_AK. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
+! dispatch/fmcfmd.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCFMD_AK_MOD
   implicit none

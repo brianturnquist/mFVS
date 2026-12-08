@@ -3,7 +3,7 @@
 !=======================================!
 ! NC $Id$
 ! NC implementation of FINDAG (MOD12 + SP10), renamed FINDAG_NC. The NC
-! BINDIMPL routine binds it to the dispatcher in dispatch/findag_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/findag.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FINDAG_NC_MOD
   implicit none

@@ -3,7 +3,7 @@
 !====================================================!
 ! CI $Id$
 ! CI implementation of DUBSCR (MOD12 + SP10), renamed DUBSCR_CI. The CI
-! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUBSCR_CI_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI

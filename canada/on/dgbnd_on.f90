@@ -3,7 +3,7 @@
 !=======================!
 ! CANADA-ON $Id$
 ! ON implementation of DGBND (MOD12 + SP10), renamed DGBND_ON. The ON BINDIMPL
-! routine binds it to the dispatcher in dispatch/dgbnd_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/dgbnd.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 ! Some units here use implicit typing, so the module has no IMPLICIT NONE of
 ! its own; each unit keeps its original typing rules.

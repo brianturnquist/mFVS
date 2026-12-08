@@ -4,7 +4,7 @@
 ! VORGANON $Id$
 ! OC, OP implementation of ORGTAB (SP08 + MOD14), renamed ORGTAB_VORGANON. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/exorganon_mod.f90 when the program is loaded; callers use the
+! dispatch/exorganon.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ORGTAB_VORGANON_MOD
   implicit none

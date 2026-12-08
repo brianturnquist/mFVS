@@ -3,7 +3,7 @@
 !=================!
 ! IE $Id$
 ! IE implementation of PVREF1 (MOD12 + SP10), renamed PVREF1_IE. The IE
-! BINDIMPL routine binds it to the dispatcher in dispatch/pvref1_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/pvref1.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module PVREF1_IE_MOD
   implicit none

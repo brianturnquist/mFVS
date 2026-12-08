@@ -5,7 +5,7 @@
 ! BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of CLIN, CLKEY (SP08 + MOD14), renamed CLIN_BASE, CLKEY_BASE.
 ! Each of these variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/exclim_mod.f90 when the program is loaded; callers use the
+! dispatch/exclim.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CLIN_BASE_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR

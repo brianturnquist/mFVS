@@ -201,92 +201,92 @@ references and record why their results differ.
 <!-- BEGIN GENERATED: implementations -->
 | Implementation | Variants | Source |
 |---|---|---|
-| `BRATIO_AK` | AK | [ak/bratio_ak_mod.f90](ak/bratio_ak_mod.f90) |
-| `BRATIO_BM` | BM | [bm/bratio_bm_mod.f90](bm/bratio_bm_mod.f90) |
-| `BRATIO_CI` | CI | [ci/bratio_ci_mod.f90](ci/bratio_ci_mod.f90) |
-| `BRATIO_EC` | EC | [ec/bratio_ec_mod.f90](ec/bratio_ec_mod.f90) |
-| `BRATIO_KT` | CS, KT, NE | [kt/bratio_kt_mod.f90](kt/bratio_kt_mod.f90) |
-| `BRATIO_LS` | LS | [ls/bratio_ls_mod.f90](ls/bratio_ls_mod.f90) |
-| `BRATIO_NC` | NC | [nc/bratio_nc_mod.f90](nc/bratio_nc_mod.f90) |
-| `BRATIO_ON` | ON | [canada/on/bratio_on_mod.f90](canada/on/bratio_on_mod.f90) |
-| `BRATIO_PACIFIC` | CA, OC, OP, PN, WC | [vbase/bratio_family_mod.f90](vbase/bratio_family_mod.f90) |
-| `BRATIO_ROCKIES` | CR, TT, UT | [vbase/bratio_family_mod.f90](vbase/bratio_family_mod.f90) |
-| `BRATIO_SN` | SN | [sn/bratio_sn_mod.f90](sn/bratio_sn_mod.f90) |
-| `BRATIO_SO` | SO | [so/bratio_so_mod.f90](so/bratio_so_mod.f90) |
-| `BRATIO_VBASE` | BC, EM, IE | [vbase/bratio_vbase_mod.f90](vbase/bratio_vbase_mod.f90) |
-| `BRATIO_WS` | WS | [ws/bratio_ws_mod.f90](ws/bratio_ws_mod.f90) |
-| `CROWN_AK` | AK | [ak/crown_ak_mod.f90](ak/crown_ak_mod.f90) |
-| `CROWN_BC` | BC | [canada/bc/crown_bc_mod.f90](canada/bc/crown_bc_mod.f90) |
-| `CROWN_CI` | CI | [ci/crown_ci_mod.f90](ci/crown_ci_mod.f90) |
-| `CROWN_CR` | CR | [cr/crown_cr_mod.f90](cr/crown_cr_mod.f90) |
-| `CROWN_IE` | IE | [ie/crown_ie_mod.f90](ie/crown_ie_mod.f90) |
-| `CROWN_SHARED` | BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC | [vbase/crown_family_mod.f90](vbase/crown_family_mod.f90) |
-| `CROWN_WS` | WS | [ws/crown_ws_mod.f90](ws/crown_ws_mod.f90) |
-| `CWCALC_LS` | CS, LS, NE, ON, SN | [vbase/cwcalc_ls_mod.f90](vbase/cwcalc_ls_mod.f90) |
-| `CWCALC_VIE` | AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS | [vie/cwcalc_vie_mod.f90](vie/cwcalc_vie_mod.f90) |
-| `DGFAK` | AK | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFBC` | BC | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFBM` | BM | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFCI` | CI | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFCLS` | CS, LS | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFCR` | CR | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFEC` | EC | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFIE` | EM, IE | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFKT` | KT | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFNC` | NC | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFNE` | NE | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFON` | ON | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFPAC` | CA, OC, OP, PN, WC | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFSN` | SN | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFSO` | SO | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFTU` | TT, UT | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `DGFWS` | WS | [vbase/dgf_mod.f90](vbase/dgf_mod.f90) |
-| `ESTAB_AK` | AK | [ak/estab_ak_mod.f90](ak/estab_ak_mod.f90) |
-| `ESTAB_ESTB` | CI, EM, IE, KT | [estb/estab_estb_mod.f90](estb/estab_estb_mod.f90) |
-| `ESTAB_SHARED` | BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS | [vbase/estab_family_mod.f90](vbase/estab_family_mod.f90) |
-| `FMSFALL_SHARED` | AK, BC, BM, CA, CI, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS | [vbase/fmsfall_family_mod.f90](vbase/fmsfall_family_mod.f90) |
-| `FMSFALL_SO` | SO | [fire/so/fmsfall_so_mod.f90](fire/so/fmsfall_so_mod.f90) |
-| `FMSFALL_VUT` | CR, TT, UT | [fire/vut/fmsfall_vut_mod.f90](fire/vut/fmsfall_vut_mod.f90) |
-| `FMVINIT_SHARED` | AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS | [vbase/fmvinit_family_mod.f90](vbase/fmvinit_family_mod.f90) |
-| `FMVINIT_SO` | SO | [fire/so/fmvinit_so_mod.f90](fire/so/fmvinit_so_mod.f90) |
-| `HTDBH_BM` | BM | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_CA` | CA, OC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_EAST` | CS, LS, NE, ON | [vbase/htdbh_east_family_mod.f90](vbase/htdbh_east_family_mod.f90) |
-| `HTDBH_EC` | EC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_NC` | NC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_PN` | AK, OP, PN | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_SN` | SN | [sn/htdbh_sn_mod.f90](sn/htdbh_sn_mod.f90) |
-| `HTDBH_SO` | SO | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_WC` | WC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTDBH_WS` | WS | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
-| `HTGF_AK` | AK | [ak/htgf_ak_mod.f90](ak/htgf_ak_mod.f90) |
-| `HTGF_BC` | BC | [canada/bc/htgf_bc_mod.f90](canada/bc/htgf_bc_mod.f90) |
-| `HTGF_BM` | BM | [bm/htgf_bm_mod.f90](bm/htgf_bm_mod.f90) |
-| `HTGF_CALIFORNIA` | CA, OC | [vbase/htgf_family_mod.f90](vbase/htgf_family_mod.f90) |
-| `HTGF_CI` | CI | [ci/htgf_ci_mod.f90](ci/htgf_ci_mod.f90) |
-| `HTGF_CR` | CR | [cr/htgf_cr_mod.f90](cr/htgf_cr_mod.f90) |
-| `HTGF_EC` | EC | [ec/htgf_ec_mod.f90](ec/htgf_ec_mod.f90) |
-| `HTGF_EM` | EM | [em/htgf_em_mod.f90](em/htgf_em_mod.f90) |
-| `HTGF_IE` | IE | [ie/htgf_ie_mod.f90](ie/htgf_ie_mod.f90) |
-| `HTGF_KT` | KT | [kt/htgf_kt_mod.f90](kt/htgf_kt_mod.f90) |
-| `HTGF_LS` | CS, LS, NE | [vbase/htgf_ls_mod.f90](vbase/htgf_ls_mod.f90) |
-| `HTGF_NC` | NC | [nc/htgf_nc_mod.f90](nc/htgf_nc_mod.f90) |
-| `HTGF_ON` | ON | [canada/on/htgf_on_mod.f90](canada/on/htgf_on_mod.f90) |
-| `HTGF_PACIFIC` | OP, PN, WC | [vbase/htgf_family_mod.f90](vbase/htgf_family_mod.f90) |
-| `HTGF_SN` | SN | [sn/htgf_sn_mod.f90](sn/htgf_sn_mod.f90) |
-| `HTGF_SO` | SO | [so/htgf_so_mod.f90](so/htgf_so_mod.f90) |
-| `HTGF_TT` | TT | [tt/htgf_tt_mod.f90](tt/htgf_tt_mod.f90) |
-| `HTGF_UT` | UT | [ut/htgf_ut_mod.f90](ut/htgf_ut_mod.f90) |
-| `HTGF_WS` | WS | [ws/htgf_ws_mod.f90](ws/htgf_ws_mod.f90) |
-| `MORBC` | BC | [vbase/morts_vbase_mod.f90](vbase/morts_vbase_mod.f90) |
-| `MORON` | ON | [vbase/morts_vbase_mod.f90](vbase/morts_vbase_mod.f90) |
-| `MORPAC` | OP, PN, WC | [vbase/morts_vbase_mod.f90](vbase/morts_vbase_mod.f90) |
-| `MORPRG` | CI, IE, KT | [vbase/morts_vbase_mod.f90](vbase/morts_vbase_mod.f90) |
-| `MORSDI` | BM, CA, CR, CS, EC, EM, LS, NC, NE, OC, SN, SO, TT, UT, WS | [vbase/morts_vbase_mod.f90](vbase/morts_vbase_mod.f90) |
-| `MORTS_AK` | AK | [ak/morts_ak_mod.f90](ak/morts_ak_mod.f90) |
-| `MORTS_VBASE` | BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS | [vbase/morts_vbase_mod.f90](vbase/morts_vbase_mod.f90) |
-| `VARMRT_ON` | ON | [canada/on/varmrt_on_mod.f90](canada/on/varmrt_on_mod.f90) |
-| `VARMRT_SHARED` | CA, CR, CS, EC, LS, NE, OC, SN, WS | [vbase/varmrt_family_mod.f90](vbase/varmrt_family_mod.f90) |
+| `BRATIO_AK` | AK | [ak/bratio_ak.f90](ak/bratio_ak.f90) |
+| `BRATIO_BM` | BM | [bm/bratio_bm.f90](bm/bratio_bm.f90) |
+| `BRATIO_CI` | CI | [ci/bratio_ci.f90](ci/bratio_ci.f90) |
+| `BRATIO_EC` | EC | [ec/bratio_ec.f90](ec/bratio_ec.f90) |
+| `BRATIO_KT` | CS, KT, NE | [kt/bratio_kt.f90](kt/bratio_kt.f90) |
+| `BRATIO_LS` | LS | [ls/bratio_ls.f90](ls/bratio_ls.f90) |
+| `BRATIO_NC` | NC | [nc/bratio_nc.f90](nc/bratio_nc.f90) |
+| `BRATIO_ON` | ON | [canada/on/bratio_on.f90](canada/on/bratio_on.f90) |
+| `BRATIO_PACIFIC` | CA, OC, OP, PN, WC | [vbase/bratio_shared.f90](vbase/bratio_shared.f90) |
+| `BRATIO_ROCKIES` | CR, TT, UT | [vbase/bratio_shared.f90](vbase/bratio_shared.f90) |
+| `BRATIO_SN` | SN | [sn/bratio_sn.f90](sn/bratio_sn.f90) |
+| `BRATIO_SO` | SO | [so/bratio_so.f90](so/bratio_so.f90) |
+| `BRATIO_VBASE` | BC, EM, IE | [vbase/bratio_vbase.f90](vbase/bratio_vbase.f90) |
+| `BRATIO_WS` | WS | [ws/bratio_ws.f90](ws/bratio_ws.f90) |
+| `CROWN_AK` | AK | [ak/crown_ak.f90](ak/crown_ak.f90) |
+| `CROWN_BC` | BC | [canada/bc/crown_bc.f90](canada/bc/crown_bc.f90) |
+| `CROWN_CI` | CI | [ci/crown_ci.f90](ci/crown_ci.f90) |
+| `CROWN_CR` | CR | [cr/crown_cr.f90](cr/crown_cr.f90) |
+| `CROWN_IE` | IE | [ie/crown_ie.f90](ie/crown_ie.f90) |
+| `CROWN_SHARED` | BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC | [vbase/crown_shared.f90](vbase/crown_shared.f90) |
+| `CROWN_WS` | WS | [ws/crown_ws.f90](ws/crown_ws.f90) |
+| `CWCALC_LS` | CS, LS, NE, ON, SN | [vbase/cwcalc_ls.f90](vbase/cwcalc_ls.f90) |
+| `CWCALC_VIE` | AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS | [vie/cwcalc_vie.f90](vie/cwcalc_vie.f90) |
+| `DGFAK` | AK | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFBC` | BC | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFBM` | BM | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFCI` | CI | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFCLS` | CS, LS | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFCR` | CR | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFEC` | EC | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFIE` | EM, IE | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFKT` | KT | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFNC` | NC | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFNE` | NE | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFON` | ON | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFPAC` | CA, OC, OP, PN, WC | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFSN` | SN | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFSO` | SO | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFTU` | TT, UT | [vbase/dgf.f90](vbase/dgf.f90) |
+| `DGFWS` | WS | [vbase/dgf.f90](vbase/dgf.f90) |
+| `ESTAB_AK` | AK | [ak/estab_ak.f90](ak/estab_ak.f90) |
+| `ESTAB_ESTB` | CI, EM, IE, KT | [estb/estab_estb.f90](estb/estab_estb.f90) |
+| `ESTAB_SHARED` | BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS | [vbase/estab_shared.f90](vbase/estab_shared.f90) |
+| `FMSFALL_SHARED` | AK, BC, BM, CA, CI, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS | [vbase/fmsfall_shared.f90](vbase/fmsfall_shared.f90) |
+| `FMSFALL_SO` | SO | [fire/so/fmsfall_so.f90](fire/so/fmsfall_so.f90) |
+| `FMSFALL_VUT` | CR, TT, UT | [fire/vut/fmsfall_vut.f90](fire/vut/fmsfall_vut.f90) |
+| `FMVINIT_SHARED` | AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS | [vbase/fmvinit_shared.f90](vbase/fmvinit_shared.f90) |
+| `FMVINIT_SO` | SO | [fire/so/fmvinit_so.f90](fire/so/fmvinit_so.f90) |
+| `HTDBH_BM` | BM | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_CA` | CA, OC | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_EAST` | CS, LS, NE, ON | [vbase/htdbh_east_shared.f90](vbase/htdbh_east_shared.f90) |
+| `HTDBH_EC` | EC | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_NC` | NC | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_PN` | AK, OP, PN | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_SN` | SN | [sn/htdbh_sn.f90](sn/htdbh_sn.f90) |
+| `HTDBH_SO` | SO | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_WC` | WC | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTDBH_WS` | WS | [vbase/htdbh_west_shared.f90](vbase/htdbh_west_shared.f90) |
+| `HTGF_AK` | AK | [ak/htgf_ak.f90](ak/htgf_ak.f90) |
+| `HTGF_BC` | BC | [canada/bc/htgf_bc.f90](canada/bc/htgf_bc.f90) |
+| `HTGF_BM` | BM | [bm/htgf_bm.f90](bm/htgf_bm.f90) |
+| `HTGF_CALIFORNIA` | CA, OC | [vbase/htgf_shared.f90](vbase/htgf_shared.f90) |
+| `HTGF_CI` | CI | [ci/htgf_ci.f90](ci/htgf_ci.f90) |
+| `HTGF_CR` | CR | [cr/htgf_cr.f90](cr/htgf_cr.f90) |
+| `HTGF_EC` | EC | [ec/htgf_ec.f90](ec/htgf_ec.f90) |
+| `HTGF_EM` | EM | [em/htgf_em.f90](em/htgf_em.f90) |
+| `HTGF_IE` | IE | [ie/htgf_ie.f90](ie/htgf_ie.f90) |
+| `HTGF_KT` | KT | [kt/htgf_kt.f90](kt/htgf_kt.f90) |
+| `HTGF_LS` | CS, LS, NE | [vbase/htgf_ls.f90](vbase/htgf_ls.f90) |
+| `HTGF_NC` | NC | [nc/htgf_nc.f90](nc/htgf_nc.f90) |
+| `HTGF_ON` | ON | [canada/on/htgf_on.f90](canada/on/htgf_on.f90) |
+| `HTGF_PACIFIC` | OP, PN, WC | [vbase/htgf_shared.f90](vbase/htgf_shared.f90) |
+| `HTGF_SN` | SN | [sn/htgf_sn.f90](sn/htgf_sn.f90) |
+| `HTGF_SO` | SO | [so/htgf_so.f90](so/htgf_so.f90) |
+| `HTGF_TT` | TT | [tt/htgf_tt.f90](tt/htgf_tt.f90) |
+| `HTGF_UT` | UT | [ut/htgf_ut.f90](ut/htgf_ut.f90) |
+| `HTGF_WS` | WS | [ws/htgf_ws.f90](ws/htgf_ws.f90) |
+| `MORBC` | BC | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
+| `MORON` | ON | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
+| `MORPAC` | OP, PN, WC | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
+| `MORPRG` | CI, IE, KT | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
+| `MORSDI` | BM, CA, CR, CS, EC, EM, LS, NC, NE, OC, SN, SO, TT, UT, WS | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
+| `MORTS_AK` | AK | [ak/morts_ak.f90](ak/morts_ak.f90) |
+| `MORTS_VBASE` | BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
+| `VARMRT_ON` | ON | [canada/on/varmrt_on.f90](canada/on/varmrt_on.f90) |
+| `VARMRT_SHARED` | CA, CR, CS, EC, LS, NE, OC, SN, WS | [vbase/varmrt_shared.f90](vbase/varmrt_shared.f90) |
 <!-- END GENERATED: implementations -->
 
 ## All dispatched routines

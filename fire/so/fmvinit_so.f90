@@ -3,7 +3,7 @@
 !=======================!
 ! FIRE-SO $Id$
 ! SO implementation of FMVINIT (SP11 + MOD14), renamed FMVINIT_SO. The SO
-! BINDIMPL routine binds it to the dispatcher in dispatch/fmvinit_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/fmvinit.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FMVINIT_SO_MOD
   implicit none

@@ -4,7 +4,7 @@
 ! CR $Id$
 ! CR implementation of CROWN, CRCONS (MOD12 + SP10), renamed CROWN_CR,
 ! CRCONS_CR. The CR BINDIMPL routine binds them to the dispatcher in
-! dispatch/crown_mod.f90 when the program is loaded; callers use the
+! dispatch/crown.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_CR_MOD
   implicit none

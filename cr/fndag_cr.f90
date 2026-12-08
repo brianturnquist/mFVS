@@ -3,7 +3,7 @@
 !================!
 ! CR $Id$
 ! CR implementation of FNDAG (MOD12 + SP10), renamed FNDAG_CR. The CR BINDIMPL
-! routine binds it to the dispatcher in dispatch/fndag_mod.f90 when the
+! routine binds it to the dispatcher in dispatch/fndag.f90 when the
 ! program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FNDAG_CR_MOD
   implicit none

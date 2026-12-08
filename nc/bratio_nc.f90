@@ -3,7 +3,7 @@
 !=========================!
 ! NC $Id$
 ! NC implementation of BRATIO (MOD12 + SP10), renamed BRATIO_NC. The NC
-! BINDIMPL routine binds it to the dispatcher in dispatch/bratio_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/bratio.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BRATIO_NC_MOD
   implicit none

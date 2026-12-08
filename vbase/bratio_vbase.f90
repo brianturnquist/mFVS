@@ -4,7 +4,7 @@
 ! IE, EM, BC $Id$
 ! BC, EM, IE implementation of BRATIO (MOD12 + SP10), renamed BRATIO_VBASE.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/bratio_mod.f90 when the program is loaded; callers use the
+! dispatch/bratio.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module BRATIO_VBASE_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

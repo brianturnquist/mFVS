@@ -4,7 +4,7 @@
 ! FIRE-SO $Id$
 ! SO implementation of FMCBA, SNGCOE (SP11 + MOD14), renamed FMCBA_SO,
 ! SNGCOE_SO. The SO BINDIMPL routine binds them to the dispatcher in
-! dispatch/fmcba_mod.f90 when the program is loaded; callers use the
+! dispatch/fmcba.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module FMCBA_SO_MOD
   implicit none

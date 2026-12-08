@@ -3,7 +3,7 @@
 !=======================================================!
 ! AK $Id$
 ! AK implementation of CCFCAL (MOD12 + SP10), renamed CCFCAL_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/ccfcal.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module CCFCAL_AK_MOD
   implicit none

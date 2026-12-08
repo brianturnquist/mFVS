@@ -4,7 +4,7 @@
 ! CA $Id$
 ! CA, OC implementation of DUBSCR (MOD12 + SP10), renamed DUBSCR_CA. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/dubscr_mod.f90 when the program is loaded; callers use the
+! dispatch/dubscr.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module DUBSCR_CA_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA

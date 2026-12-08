@@ -1,4 +1,4 @@
-"""Keyword decks for check_initre_family.py (MRG03a-c).
+"""Keyword decks for check_initre.py (MRG03a-c).
 
 Each deck is a list of records read by the original and the shared INITRE.
 The same decks go to every default, so BC and ON read the numbers as metric

@@ -4,7 +4,7 @@
 ! UT $Id$
 ! TT, UT implementation of PVREF4 (MOD12 + SP10), renamed PVREF4_UT. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/pvref4_mod.f90 when the program is loaded; callers use the
+! dispatch/pvref4.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module PVREF4_UT_MOD
   implicit none

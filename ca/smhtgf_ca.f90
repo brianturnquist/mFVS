@@ -4,7 +4,7 @@
 ! CA $Id$
 ! CA, OC implementation of SMHTGF (MOD12 + SP10), renamed SMHTGF_CA. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/smhtgf_mod.f90 when the program is loaded; callers use the
+! dispatch/smhtgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module SMHTGF_CA_MOD
   implicit none

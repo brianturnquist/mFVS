@@ -3,7 +3,7 @@
 !====================================================!
 ! WS $Id$
 ! WS implementation of DUBSCR (MOD12 + SP10), renamed DUBSCR_WS. The WS
-! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/dubscr.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module DUBSCR_WS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS

@@ -4,7 +4,7 @@
 ! VOLUME $Id$
 ! Checked home of FVSHANNBARE, HANNBAREBF (MOD12f). Internal callers import
 ! them from this module, so the compiler checks their arguments;
-! volume/fvshannbare.f90 keeps the legacy external procedures.
+! volume/fvshannbare_ext.f90 keeps the legacy external procedures.
 module FVSHANNBARE_MOD
   implicit none
   private

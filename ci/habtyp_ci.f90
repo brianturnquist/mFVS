@@ -3,7 +3,7 @@
 !=======================================!
 ! CI $Id$
 ! CI implementation of HABTYP (MOD12 + SP10), renamed HABTYP_CI. The CI
-! BINDIMPL routine binds it to the dispatcher in dispatch/habtyp_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/habtyp.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module HABTYP_CI_MOD
   implicit none

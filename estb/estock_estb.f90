@@ -4,7 +4,7 @@
 ! ESTB $Id$
 ! CI, EM, IE, KT implementation of ESTOCK (SP09 + MOD14), renamed ESTOCK_ESTB.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/estock_mod.f90 when the program is loaded; callers use the
+! dispatch/estock.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESTOCK_ESTB_MOD
   implicit none

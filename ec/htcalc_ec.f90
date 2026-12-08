@@ -3,7 +3,7 @@
 !===============================================!
 ! EC $Id$
 ! EC implementation of HTCALC (MOD12 + SP10), renamed HTCALC_EC. The EC
-! BINDIMPL routine binds it to the dispatcher in dispatch/htcalc_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/htcalc.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module HTCALC_EC_MOD
   implicit none

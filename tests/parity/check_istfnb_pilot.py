@@ -38,9 +38,9 @@ FLAGS = ["-O2", "-ffp-contract=off", "-g", "-cpp", "-fcheck=bounds",
 # Last commit before MOD07; its ISTFNB and SUMHED are the pre-pilot oracle.
 PRE_PILOT = "0cf347e4f58659de3b8f277fcb72d970d0a332f4"
 FROZEN_SOURCES = ("base/istfnb.f90", "vbase/sumhed.f90", "base/istlnb.f90")
-CURRENT_SOURCES = ("base/contrl_mod.f90", "base/plot_mod.f90", "base/varcfg_mod.f90",
-                   "base/istfnb_mod.f90", "base/istlnb_mod.f90", "base/screen_mod.f90",
-                   "base/outcom_mod.f90", "vbase/sumhed_mod.f90")
+CURRENT_SOURCES = ("base/contrl.f90", "base/plot.f90", "base/varcfg.f90",
+                   "base/istfnb.f90", "base/istlnb.f90", "base/screen.f90",
+                   "base/outcom.f90", "vbase/sumhed.f90")
 
 REVISE = """subroutine REVISE(VAR, REV)
   implicit none
@@ -217,8 +217,8 @@ def check_variant(variant: str, frozen: str, work: Path, env: dict[str, str]) ->
 def check_control(work: Path, env: dict[str, str]) -> str:
     directory = work / "control"
     directory.mkdir()
-    subprocess.run(["gfortran", "-c", f"-J{directory}", str(ROOT / "base/istfnb_mod.f90"),
-                    "-o", str(directory / "istfnb_mod.o")], cwd=directory, env=env, check=True,
+    subprocess.run(["gfortran", "-c", f"-J{directory}", str(ROOT / "base/istfnb.f90"),
+                    "-o", str(directory / "istfnb.o")], cwd=directory, env=env, check=True,
                    capture_output=True)
     (directory / "checked.f90").write_text(CONTROL_CHECKED)
     (directory / "legacy.f90").write_text(CONTROL_LEGACY)

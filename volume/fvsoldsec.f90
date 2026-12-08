@@ -3,7 +3,7 @@
 !========================!
 ! VOLUME $Id$
 ! Checked home of FVSOLDSEC (MOD12f). Internal callers import it from this
-! module, so the compiler checks their arguments; volume/fvsoldsec.f90 keeps
+! module, so the compiler checks their arguments; volume/fvsoldsec_ext.f90 keeps
 ! the legacy external procedure.
 module FVSOLDSEC_MOD
   implicit none

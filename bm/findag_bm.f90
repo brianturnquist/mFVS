@@ -3,7 +3,7 @@
 !=======================================!
 ! BM $Id$
 ! BM implementation of FINDAG (MOD12 + SP10), renamed FINDAG_BM. The BM
-! BINDIMPL routine binds it to the dispatcher in dispatch/findag_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/findag.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module FINDAG_BM_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BM

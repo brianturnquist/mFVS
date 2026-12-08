@@ -6,7 +6,7 @@
 ! UT, WC, WS implementation of the volume entries NATCRS, OCFVOL and OBFVOL
 ! (SP12), renamed NATCRS_VVOLUME, OCFVOL_VVOLUME and OBFVOL_VVOLUME. Each of
 ! these variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/natcrs_mod.f90 when the program is loaded; callers use the
+! dispatch/natcrs.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged, except that MOD21 made the former
 ! COMMON /FVSVOLCOM/ module variables. FVSVOL keeps its name;
 ! vvolume/fvsvol.f90 keeps the legacy external wrapper.

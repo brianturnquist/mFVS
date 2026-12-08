@@ -4,7 +4,7 @@
 ! CI $Id$
 ! CI implementation of CROWN, CRCONS (MOD12 + SP10), renamed CROWN_CI,
 ! CRCONS_CI. The CI BINDIMPL routine binds them to the dispatcher in
-! dispatch/crown_mod.f90 when the program is loaded; callers use the
+! dispatch/crown.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module CROWN_CI_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI

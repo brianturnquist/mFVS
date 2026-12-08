@@ -4,7 +4,7 @@
 ! AK $Id$
 ! AK, CS, NE, ON implementation of HABTYP (MOD12 + SP10), renamed HABTYP_AK.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/habtyp_mod.f90 when the program is loaded; callers use the
+! dispatch/habtyp.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HABTYP_AK_MOD
   implicit none

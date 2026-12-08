@@ -4,7 +4,7 @@
 ! WS $Id$
 ! WS implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_WS,
 ! HTCONS_WS. The WS BINDIMPL routine binds them to the dispatcher in
-! dispatch/htgf_mod.f90 when the program is loaded; callers use the
+! dispatch/htgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_WS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WS

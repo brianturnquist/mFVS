@@ -5,7 +5,7 @@
 ! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
 ! UT, WC, WS implementation of ECNGET (SP08 + MOD14), renamed ECNGET_PG. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/execon_mod.f90 when the program is loaded; callers use the
+! dispatch/execon.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ECNGET_PG_MOD
   implicit none

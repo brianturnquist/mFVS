@@ -4,7 +4,7 @@
 ! CA $Id$
 ! CA, OC implementation of ESSUBH (SP09 + MOD14), renamed ESSUBH_CA. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/essubh_mod.f90 when the program is loaded; callers use the
+! dispatch/essubh.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESSUBH_CA_MOD
   implicit none

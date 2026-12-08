@@ -4,7 +4,7 @@
 ! CA $Id$
 ! CA, OC implementation of SICHG (MOD12 + SP10), renamed SICHG_CA. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/sichg_mod.f90 when the program is loaded; callers use the
+! dispatch/sichg.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module SICHG_CA_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CA

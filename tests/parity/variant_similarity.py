@@ -9,9 +9,9 @@ written to the checkout.
 Implementations and families
   A live Fortran source (NVEL, ORGANON and the other library boundaries
   excluded) is an implementation candidate if its file name carries a variant
-  or shared-directory tag (htgf_ie_mod.f90, fmcblk_base_mod.f90) or if fewer
-  than all 24 defaults reach it (fire/sn/fmcblk_mod.f90). Its family is the
-  file stem without that tag and without `_mod`; families whose files bind
+  or shared-directory tag (htgf_ie.f90, fmcfmd_base.f90) or if fewer
+  than all 24 defaults reach it (canada/bc/becset.f90). Its family is the
+  file stem without that tag; families whose files bind
   the same dispatched name are joined (VARVOL_ON and FVSVOL_VVOLUME).
   Dispatchers, stubs, native initializer wrappers and legacy `_CHECKED`
   wrappers are not candidates: a
@@ -22,7 +22,7 @@ Implementations and families
 Variants served
   For each default, reachability starts from the main program, the MOD09 API
   units and every bind(C) routine, together with the procedures that default
-  binds in the SP15 table (base/variant_defaults_mod.f90), and follows the
+  binds in the SP15 table (base/variant_defaults.f90), and follows the
   index's resolved calls and USE statements. The table itself is not
   followed, since it names every implementation. Calls inside shared code that
   are guarded by a variant test are followed for every default, so a variant
@@ -84,7 +84,7 @@ SHARED_TAGS = {"base", "vbase", "metric", "rd", "mistoe", "estb", "vestb", "strp
                "covr", "vcovr", "pg", "organon", "vorganon", "vdbsqlite", "vie", "vls", "vso", "vut",
                "vvolume", "nvel"}
 TAGS = {v.lower() for v in VARIANTS} | SHARED_TAGS
-TABLE = "base/variant_defaults_mod.f90"
+TABLE = "base/variant_defaults.f90"
 TIERS = [(0.05, "<=5%"), (0.15, "5-15%"), (0.30, "15-30%"), (1.01, ">30%")]
 
 OPERATOR = r"(?:EQ|NE|LT|LE|GT|GE|AND|OR|NOT|EQV|NEQV|TRUE|FALSE)\."
@@ -174,7 +174,7 @@ def source_statements(path: str) -> tuple[tuple[str, ...], tuple[str, ...], tupl
 
 def family_key(path: str) -> tuple[str, str]:
     """(family, tag) from the file name; tag is '' when the directory carries it."""
-    stem = Path(path).stem.lower().removesuffix("_mod")
+    stem = Path(path).stem.lower()
     if match := re.fullmatch(r"(.+)_([a-z0-9]+)", stem):
         if match[2] in TAGS:
             return match[1], match[2]

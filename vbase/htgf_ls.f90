@@ -4,7 +4,7 @@
 ! CS, LS, NE $Id$
 ! CS, LS, NE implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_LS,
 ! HTCONS_LS. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/htgf_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/htgf.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module HTGF_LS_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD

@@ -5,7 +5,7 @@
 ! AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 ! implementation of MSPPGT, MSCHGET (SP08 + MOD14), renamed MSPPGT_MISTOE,
 ! MSCHGET_MISTOE. Each of these variants' BINDIMPL routine binds them to the
-! dispatcher in dispatch/exmist_mod.f90 when the program is loaded; callers use
+! dispatcher in dispatch/exmist.f90 when the program is loaded; callers use
 ! the dispatcher. The bodies are unchanged.
 module MSPPGT_MISTOE_MOD
   implicit none

@@ -4,7 +4,7 @@
 ! BASE $Id$
 ! Checked home of ERRGRO and fvsGetICCode (MOD13a). Internal callers
 ! import them from this module, so the compiler checks their arguments;
-! base/errgro.f90 keeps the legacy external procedures.
+! base/errgro_ext.f90 keeps the legacy external procedures.
 ! The !DEC$ export attributes are on those wrappers.
 module ERRGRO_MOD
   implicit none

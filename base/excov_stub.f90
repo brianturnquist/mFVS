@@ -7,7 +7,7 @@
 ! CVOUT, CVKEY, CVGET and CVPUT are renamed CVINIT_STUB, CVIN_STUB, CVGO_STUB,
 ! CVCNOP_STUB, CVBROW_STUB, CVOUT_STUB, CVKEY_STUB, CVGET_STUB and CVPUT_STUB.
 ! Each of these variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/excov_mod.f90 when the program is loaded; callers use the
+! dispatch/excov.f90 when the program is loaded; callers use the
 ! dispatcher. The stub bodies are unchanged, except that XDUM, the restart
 ! buffer of CVGET and CVPUT, is declared WK3(MAXTRE) as in the real routines,
 ! which needs PRGPRM. EXCOV keeps its name.

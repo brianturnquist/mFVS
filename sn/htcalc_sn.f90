@@ -3,7 +3,7 @@
 !===============================================!
 ! SN $Id$
 ! SN implementation of HTCALC (MOD12 + SP10), renamed HTCALC_SN. The SN
-! BINDIMPL routine binds it to the dispatcher in dispatch/htcalc_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/htcalc.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module HTCALC_SN_MOD
   implicit none

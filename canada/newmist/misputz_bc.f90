@@ -4,7 +4,7 @@
 ! CANADA-NEWMIST $Id$
 ! BC implementation of MISPUTZ, MISPUT (SP08 + MOD14), renamed MISPUTZ_BC,
 ! MISPUT_BC. The BC BINDIMPL routine binds them to the dispatcher in
-! dispatch/exmist_mod.f90 when the program is loaded; callers use the
+! dispatch/exmist.f90 when the program is loaded; callers use the
 ! dispatcher.
 module MISPUTZ_BC_MOD
   implicit none

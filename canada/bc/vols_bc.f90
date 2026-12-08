@@ -3,7 +3,7 @@
 !======================!
 ! CANADA-BC $Id$
 ! BC implementation of VOLS (SP12), renamed VOLS_BC. The BC BINDIMPL routine
-! binds it to the dispatcher in dispatch/vols_mod.f90 when the program is
+! binds it to the dispatcher in dispatch/vols.f90 when the program is
 ! loaded; callers use the dispatcher. The body is unchanged.
 module VOLS_BC_MOD
   implicit none

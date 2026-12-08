@@ -4,7 +4,7 @@
 ! CANADA-ON $Id$
 ! ON implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_ON,
 ! HTCONS_ON. The ON BINDIMPL routine binds them to the dispatcher in
-! dispatch/htgf_mod.f90 when the program is loaded; callers use the
+! dispatch/htgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_ON_MOD
   implicit none

@@ -4,7 +4,7 @@
 ! EM $Id$
 ! EM implementation of HTGF, HTCONS (MOD12 + SP10), renamed HTGF_EM,
 ! HTCONS_EM. The EM BINDIMPL routine binds them to the dispatcher in
-! dispatch/htgf_mod.f90 when the program is loaded; callers use the
+! dispatch/htgf.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTGF_EM_MOD
   implicit none

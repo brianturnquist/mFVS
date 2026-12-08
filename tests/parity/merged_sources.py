@@ -1,7 +1,8 @@
 """What the remaining checks share about the merged routines (MRG02 to MRG04).
 
-check_initre_family.py and check_reader_families.py compare merged keyword readers
+check_initre.py and check_reader_families.py compare merged keyword readers
 with the routines they replaced, read from git at the revision before the merge.
+Those revisions still have the `_mod.f90` file names that NAM04 removed.
 After a model fix in one of these readers, add the same fix for its frozen original
 to REPAIRS, so that the check still compares everything else.
 
@@ -19,11 +20,11 @@ from module_inventory import ROOT
 
 # Merged reader -> (module source, revision before the merge).
 READERS = {
-    "INITRE": ("vbase/initre_family_mod.f90", "69c50936f48dbe64faeda3656771cd30dff0aaa6"),
-    "FMIN": ("vbase/fmin_family_mod.f90", "7c60599e7c607895cae561a2c232b5b8f559f6dd"),
-    "DBSSTANDIN": ("vbase/dbsstandin_family_mod.f90", "7c60599e7c607895cae561a2c232b5b8f559f6dd"),
-    "MISIN": ("vbase/misin_family_mod.f90", "df5f76d6abe37a2ee4461f01d0da17aa3bf06f38"),
-    "MISIN0": ("vbase/misin0_family_mod.f90", "df5f76d6abe37a2ee4461f01d0da17aa3bf06f38"),
+    "INITRE": ("vbase/initre.f90", "69c50936f48dbe64faeda3656771cd30dff0aaa6"),
+    "FMIN": ("vbase/fmin.f90", "7c60599e7c607895cae561a2c232b5b8f559f6dd"),
+    "DBSSTANDIN": ("vbase/dbsstandin.f90", "7c60599e7c607895cae561a2c232b5b8f559f6dd"),
+    "MISIN": ("vbase/misin_shared.f90", "df5f76d6abe37a2ee4461f01d0da17aa3bf06f38"),
+    "MISIN0": ("vbase/misin0_shared.f90", "df5f76d6abe37a2ee4461f01d0da17aa3bf06f38"),
 }
 FLAGS = {
     "O2": ["-O2", "-ffp-contract=off", "-ffpe-trap=invalid,zero,underflow,overflow,denormal"],

@@ -3,7 +3,7 @@
 !==========================================!
 ! CI $Id$
 ! CI implementation of ESADVH (SP09 + MOD14), renamed ESADVH_CI. The CI
-! BINDIMPL routine binds it to the dispatcher in dispatch/esadvh_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/esadvh.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESADVH_CI_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_CI

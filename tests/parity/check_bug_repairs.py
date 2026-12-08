@@ -525,14 +525,14 @@ def check_decay(tree: Path) -> None:
 
 
 def check_addtrees(tree: Path) -> None:
-    run_driver(tree, "8", "estb/esaddt_mod.f90", ESADDT_DRIVER, "-finit-integer=1", files={"addt.key": ESADDT_KEYWORDS})
+    run_driver(tree, "8", "estb/esaddt.f90", ESADDT_DRIVER, "-finit-integer=1", files={"addt.key": ESADDT_KEYWORDS})
     print("PASS bug 8: ADDTREES with one parameter and no reply")
 
 
 def check_seedlings(tree: Path) -> None:
     for variant, expected in SEEDLINGS.items():
         driver = SEEDLING_DRIVER.replace("@VARIANT@", variant).replace("@UPPER@", variant.upper())
-        output = run_driver(tree, "3", "estb/esaddt_mod.f90", driver, files={"addt.key": ESADDT_KEYWORDS})
+        output = run_driver(tree, "3", "estb/esaddt.f90", driver, files={"addt.key": ESADDT_KEYWORDS})
         found = [int(value) for value in output.splitlines()[-1].split()]
         assert found == expected, f"bug 3: {variant} exports {found}, not {expected}"
     print(f"PASS bug 3: ADDTREES seedlings in {len(SEEDLINGS)} variants")
@@ -553,7 +553,7 @@ def check_new_trees(tree: Path) -> None:
 
 
 def check_aspen(tree: Path) -> None:
-    run_driver(tree, "82", "vbase/fmcroww_family_mod.f90", ASPEN_DRIVER, files={"addt.key": ESADDT_KEYWORDS})
+    run_driver(tree, "82", "vbase/fmcroww_shared.f90", ASPEN_DRIVER, files={"addt.key": ESADDT_KEYWORDS})
     print("PASS bug 82: aspen crown weights use the tree's own species")
 
 
@@ -563,18 +563,18 @@ def check_hemlock(tree: Path) -> None:
 
 
 def check_red_spruce(tree: Path) -> None:
-    run_driver(tree, "96", "vbase/nbolt_family_mod.f90", NBOLT_DRIVER)
+    run_driver(tree, "96", "vbase/nbolt_shared.f90", NBOLT_DRIVER)
     print("PASS bug 96: red spruce bolts after a poor site")
 
 
 def check_fuel_failsafe(tree: Path) -> None:
-    run_driver(tree, "14", "fire/base/fmmodsel_mod.f90", FMMODSEL_DRIVER)
+    run_driver(tree, "14", "fire/base/fmmodsel.f90", FMMODSEL_DRIVER)
     print("PASS bug 14: fuel model 8 with static and dynamic models")
 
 
 def check_em_board_feet(tree: Path) -> None:
     """Compare EM's BFVOL, with its unset locals made NaN, with its user equation."""
-    cases = run_driver(tree, "97", "vbase/bfvol_family_mod.f90", BFVOL_DRIVER, "-finit-real=nan")
+    cases = run_driver(tree, "97", "vbase/bfvol_shared.f90", BFVOL_DRIVER, "-finit-real=nan")
     print(f"PASS bug 97: {cases} EM board-foot volumes")
 
 

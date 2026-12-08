@@ -3,7 +3,7 @@
 !=========================!
 ! WS $Id$
 ! WS implementation of BRATIO (MOD12 + SP10), renamed BRATIO_WS. The WS
-! BINDIMPL routine binds it to the dispatcher in dispatch/bratio_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/bratio.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module BRATIO_WS_MOD
   implicit none

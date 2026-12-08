@@ -963,7 +963,7 @@ new name is the old path, so one command shows both periods.
   existing Make build updates in one run, and the library exports the same symbols. The API check from
   `6c8dfea9` passes. The current one fails until NAM05, as do many of the inventory tests and the variant
   similarity report test, because they name old files.
-- [ ] **NAM05: update references to the old names.** First change the ten
+- [x] **NAM05: update references to the old names.** First change the ten
   wrappers' old paths to `_ext.f90`. After NAM04 those paths exist again as the
   module files, so a stale reference would look right. They are in the matching
   `_mod.f90` headers, MODULE_INVENTORY, `test_module_inventory.py` and the
@@ -974,6 +974,16 @@ new name is the old path, so one command shows both periods.
   must still find the old names there. Leave historical paths in FOUND_BUGS.md,
   with a note on how to translate them. Replace Contributing's advice to use
   `_mod.f90` with the naming rule.
+
+  *Done 8 December 2026.* Only comments changed in the Fortran files. Paths of files that no longer exist
+  keep their old names, because they describe merged originals that the reader checks read from older
+  commits. MODULE_INVENTORY also keeps them in the MOD15 call tables and the first pilot's design. The note
+  on old names is in FOUND_BUGS.md, before bug 1.
+
+  All 24 defaults match `93324025` with Make, and all 39 tool tests pass. The inventory, ENTRY and similarity
+  reports match those from `6df5f6e1` (before NAM03) except for the names. The reader, donor, binding, API,
+  bug repair and database checks pass. State images for IE and ON match `a9c028e6` and `93324025`, and IE,
+  BC and ON match with poisoned storage.
 - [ ] **NAM06: verify and close.** Run all 24 defaults with clean Make and
   CMake builds, an incremental build, the API clients and the inventory tests.
   Confirm that no `_mod.f90` or `_family` file name remains outside NVEL, and

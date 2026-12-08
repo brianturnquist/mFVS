@@ -3,7 +3,7 @@
 !=================================!
 ! AK $Id$
 ! AK implementation of ESXCSH (SP09 + MOD14), renamed ESXCSH_AK. The AK
-! BINDIMPL routine binds it to the dispatcher in dispatch/esxcsh_mod.f90 when
+! BINDIMPL routine binds it to the dispatcher in dispatch/esxcsh.f90 when
 ! the program is loaded; callers use the dispatcher. The bodies are unchanged.
 module ESXCSH_AK_MOD
   implicit none

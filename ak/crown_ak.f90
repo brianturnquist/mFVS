@@ -4,7 +4,7 @@
 ! AK $Id$
 ! AK implementation of CROWN, CRCONS (MOD12 + SP10), renamed CROWN_AK,
 ! CRCONS_AK. The AK BINDIMPL routine binds them to the dispatcher in
-! dispatch/crown_mod.f90 when the program is loaded; callers use the
+! dispatch/crown.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged, except that MOD21 moved CRCONS_AK's
 ! DATA statements for the former COMMON /CRCOM/ into CRCOEF_MOD.
 module CROWN_AK_MOD

@@ -4,7 +4,7 @@
 ! CA $Id$
 ! CA, OC implementation of HTCALC (MOD12 + SP10), renamed HTCALC_CA. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/htcalc_mod.f90 when the program is loaded; callers use the
+! dispatch/htcalc.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module HTCALC_CA_MOD
   implicit none

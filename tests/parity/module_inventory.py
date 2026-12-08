@@ -28,13 +28,12 @@ START = re.compile(r"\b(subroutine|function|program|block\s*data|module)\s+([A-Z
 REGIONS = {"ak", "bc", "bm", "ca", "ci", "cr", "cs", "ec", "em", "ie", "kt", "ls",
            "nc", "ne", "oc", "on", "op", "pn", "sn", "so", "tt", "ut", "wc", "ws"}
 # MOD10 leaf helpers: text, keyword-table and file helpers (MOD10a), and
-# interpolation, statistics, sort and search helpers (MOD10b). Each legacy file
-# and its <name>_mod.f90 belong to the family.
-LEAVES = {stem + suffix for stem in (
+# interpolation, statistics, sort and search helpers (MOD10b).
+LEAVES = {
     "istfnb", "istlnb", "upcase", "upkey", "unblnk", "ch2num", "lb1mem", "fndkey", "grdtim", "myopen",
     "revise", "algslp", "pctile", "meansd", "cmrang", "covolp", "rdpsrt", "iapsrt", "iqrsrt", "opsort",
-    "opbisr", "ch4srt", "ch4bsr") for suffix in ("", "_mod")}
-API = {"main", "apisubs", "apisubs_mod", "apisubsc", "cmdline", "cmdline_mod", "fvs_control_mod",
+    "opbisr", "ch4srt", "ch4bsr"}
+API = {"main", "apisubs", "apisubs_ext", "apisubsc", "cmdline", "cmdline_ext", "fvs_control",
        "dbstables", "version"}
 RUNTIME = {"SLEEP", "GET_COMMAND_ARGUMENT", "DATE_AND_TIME", "RANDOM_SEED",
            "RANDOM_NUMBER", "FLUSH", "SYSTEM_CLOCK", "SYSTEM", "GETPID"}
@@ -112,9 +111,9 @@ def family(path: str) -> str:
         # MOD27: the OC/OP implementations that SP12 (VOLS) and SP08 + MOD14
         # (GETORGV, ORGTRIP) renamed in place are FVS-side adapters bound by
         # dispatchers, not ORGANON library code.
-        if stem == "vols_organon_mod":
+        if stem == "vols_organon":
             return "MOD12:equations"
-        if stem.endswith("_organon_mod"):
+        if stem.endswith("_organon"):
             return "MOD14:organon"
         return "boundary:ORGANON"
     if Path(path).suffix.lower() in (".c", ".cpp", ".h"):
@@ -671,7 +670,7 @@ SIZE_NAMES = ("MAXSP", "MAXTRE", "MAXTP1", "MAXPLT", "NSPSPE", "MXFRCDS")
 IDENTITY_NAMES = ("VARIANTCD", "LMETRICVAR", "VARACD", "CFG_VARIANTCD", "CFG_LMETRICVAR")
 CONFIG_WORD = re.compile(r"\b(" + "|".join(SIZE_NAMES + IDENTITY_NAMES) + r")\b", re.I)
 # MOD13g moved both bodies into PUTSTD_MOD and GETSTD_MOD.
-SERIALIZERS = {"pg/putstd.f90", "pg/getstd.f90", "pg/putstd_mod.f90", "pg/getstd_mod.f90"}
+SERIALIZERS = {"pg/putstd.f90", "pg/getstd.f90"}
 RELATION = r"(?:\.(?:eq|ne|lt|le|gt|ge)\.|==|/=|<=?|>=?)"
 
 
@@ -767,45 +766,42 @@ def configuration_inventory(index: dict) -> dict:
 
 
 # MOD08: special migration owners for ENTRY groups in the single program.
-CALLBACK_GROUPS = {"base/rann.f90", "base/rann_mod.f90", "estb/esrann.f90", "estb/esrann_mod.f90",
-                   "base/svrann.f90", "base/svrann_mod.f90"}
+CALLBACK_GROUPS = {"base/rann.f90", "estb/esrann.f90", "base/svrann.f90"}
 STUB_ONLY = {"base/exbgc.f90", "base/exbm.f90", "base/exbrus.f90", "base/exbudl.f90",
              "base/exdfb.f90", "base/exdftm.f90", "base/exmpb.f90"}
 # MOD14 moved six into modules; EXBM followed after bug 13 was repaired.
-STUB_ONLY |= {"base/exbgc_mod.f90", "base/exbm_mod.f90", "base/exbrus_mod.f90", "base/exbudl_mod.f90", "base/exdfb_mod.f90",
-              "base/exdftm_mod.f90", "base/exmpb_mod.f90"}
 FAMILY_OWNERS = {"MOD09:API": "MOD09", "MOD10:helpers": "MOD10", "MOD11:database": "MOD11",
                  "MOD11:input-report-expression": "MOD11", "MOD12:equations": "MOD12 + SP10",
                  "MOD13:core": "MOD13", "MOD13:restart": "MOD13", "MOD14:fire": "SP11 + MOD14 (fire)",
                  "boundary:NVEL": "boundary:NVEL", "boundary:ORGANON": "boundary:ORGANON"}
 # SP08 + MOD14 moved the stubbed extensions: each extension's own files and the
-# former stub library's modules (base/ex*_stub_mod.f90, fire/base/excfim_stub_mod.f90).
+# former stub library's modules (base/ex*_stub.f90, fire/base/excfim_stub.f90).
 FAMILY_OWNERS.update({f"MOD14:{family}": "SP08 + MOD14 (stubbed extensions)"
                       for family in ("clim", "covr", "econ", "mistoe", "newmist", "organon", "rd")})
-SP08_STUB_MODULE = re.compile(r"(base|fire/base)/ex\w+_stub_mod\.f90$")
+SP08_STUB_MODULE = re.compile(r"(base|fire/base)/ex\w+_stub\.f90$")
 # SP09 + MOD14 moved the establishment code: estb/strp (and vestb/vstrp) and
 # the per-variant copies, whose modules sit in variant directories
-# (ci/esinit_ci_mod.f90).
+# (such as em/essubh_em.f90).
 FAMILY_OWNERS.update({f"MOD14:{family}": "SP09 + MOD14 (establishment)" for family in ("estb", "strp")})
-SP09_VARIANT_MODULE = re.compile(r"^[a-z]{2}/es\w+_mod\.f90$")
+SP09_VARIANT_MODULE = re.compile(r"^[a-z]{2}/es\w+\.f90$")
 # SP12 moved the two volume ENTRY groups whose hosts keep their names: ON's
 # VARVOL (after bug 75's repair) and the U.S. FVSVOL.
-SP12_MODULES = {"canada/on/varvol_on_mod.f90", "vvolume/fvsvol_vvolume_mod.f90"}
+SP12_MODULES = {"canada/on/varvol_on.f90", "vvolume/fvsvol_vvolume.f90"}
 # Reviewed groups whose lexical flags are explained by a recorded decision.
 # Keys are "source:NAME" of the group's host procedure. A blocked group keeps
 # its ENTRY form and is migrated only after the named bug is repaired.
 ENTRY_REVIEWS = {
-    "base/sstage_mod.f90:SSTAGE": {
+    "base/sstage.f90:SSTAGE": {
         "treatment": "intact",
         "note": "Guarded by FMFLAG: SSTAGE sets it to 0, so FMSTCL and FMDBH are written only after "
                 "FMSSTAGE; FMSSTAGE sets it to 1 and returns at label 100 before LSUPRT is read. "
                 "MOD13e moved the group intact into SSTAGE_MOD."},
-    "fire/so/fmcba_so_mod.f90:FMCBA_SO": {
+    "fire/so/fmcba_so.f90:FMCBA_SO": {
         "treatment": "intact",
         "note": "SNGCOE_SO reaches ISWTCH and IYR only when OPFIND finds FFE activity 2548 or 2553. Only "
                 "FMIN schedules them and FMIN sets LFMON, while SVSTART calls SNGCOE only when LFMON "
                 "is false, so the reads are dormant. SP11 moved the group intact (SNGCOE_SO)."},
-    "fire/base/fmcwd_mod.f90:FMCWD": {
+    "fire/base/fmcwd.f90:FMCWD": {
         "treatment": "intact",
         "note": "Guarded by LPAIR: CWD1 sets it false before joining CWD1V's code at label 1010, and "
                 "PAIRVOL and PAIRREADY are used only when it is true."},
@@ -907,7 +903,7 @@ def entry_inventory(index: dict) -> dict:
                 for u in index["units"] for p in u["procedure_arguments"] if p["callee"].endswith("_BIND")]
     binders = {u["name"] for u in index["units"] if u["name"].endswith("_BIND")}
     for unit in index["units"]:
-        if unit["name"] != "INITIALIZE_VARIANT" or unit["source"] != "base/variant_defaults_mod.f90":
+        if unit["name"] != "INITIALIZE_VARIANT" or unit["source"] != "base/variant_defaults.f90":
             continue
         for line, code in statements(str(ROOT / unit["source"])):
             if row := re.fullmatch(r"DEFAULT\s*=\s*VARIANT_DEFAULT\((.*)\)", code, re.I):

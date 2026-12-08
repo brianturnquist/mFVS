@@ -4,7 +4,7 @@
 ! WC $Id$
 ! OP, PN, WC implementation of ESSUBH (SP09 + MOD14), renamed ESSUBH_WC. Each
 ! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/essubh_mod.f90 when the program is loaded; callers use the
+! dispatch/essubh.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module ESSUBH_WC_MOD
   implicit none

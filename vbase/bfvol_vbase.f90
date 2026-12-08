@@ -4,7 +4,7 @@
 ! CI, EC, KT, WS $Id$
 ! CI, EC, KT, WS implementation of BFVOL (MOD12 + SP10), renamed BFVOL_VBASE.
 ! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/bfvol_mod.f90 when the program is loaded; callers use the
+! dispatch/bfvol.f90 when the program is loaded; callers use the
 ! dispatcher. The bodies are unchanged.
 module BFVOL_VBASE_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD
