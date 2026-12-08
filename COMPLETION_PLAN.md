@@ -581,7 +581,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   a restart, and a new run still replaces it. `check_restarts.py` builds the missing input. Of 137 decks, 135
   match at all seven stop points, and two have no summary to compare. Against `cb987d62`, all 24 defaults
   differ only in their `.stop` files, with Make and CMake.
-  `CORRECTED_REFERENCE` stays at `cb987d62` (FIX19) until the repair is committed.
+  Committed as `c0580ef5`, now `CORRECTED_REFERENCE`.
 
 - [x] **FIX21: planted tree heights in SO.**
   - [x] 176 (SO): set `MODE0` and `H` before ESSUBH calls SMHTGF. Check planted white pine,
@@ -593,9 +593,16 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   24 defaults match `e87fd2fe` with Make and CMake. Reading SMHTGF turned up 177 (FIX22).
   Committed as `3ac2abdb`, now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX22: black oak growth in SO.**
-  - [ ] 177 (SO): use the tree's own percentile in SMHTGF. Check that a small black oak's growth
+- [x] **FIX22: white oak growth in SO.**
+  - [x] 177 (SO): use the tree's own percentile in SMHTGF. Check that a small white oak's growth
     no longer depends on tree record 27.
+
+  *Done 8 December 2026.* Species 27 is Oregon white oak. Its equation is CA's for black oak. REGENT now passes each
+  tree's own percentile to SMHTGF, for growth and calibration. `tests/parity/check_fix22.py` fails at `c0580ef5`
+  and passes after the repair with Make and CMake. The other 23 defaults match `c0580ef5` in both builds. In SO,
+  `sot01` changes in two stands, where white oak height growth differs first. The largest change in total
+  volume is 5 percent, in 2140. `sot01.sum.save` was updated.
+  `CORRECTED_REFERENCE` stays at `c0580ef5` (FIX20) until the repair is committed.
 
 ## Phase 2: finish the merges
 

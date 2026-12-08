@@ -16,14 +16,14 @@ module SMHTGF_MOD
   private
 
   public :: SMHTGF, SMHTGF_ARGS5_BIND, SMHTGF_ARGS7_BIND, SMHTGF_ARGS8_BIND
-  public :: SMHTGF_ARGS8_EC_BIND, SMHTGF_ARGS9_BIND, SMHTGF_ARGS10_BIND
+  public :: SMHTGF_ARGS8_EC_BIND, SMHTGF_ARGS10_SO_BIND, SMHTGF_ARGS10_BIND
   public :: SMHTGF_ARGS11_BIND
 
   public :: SMHTGF_ARGS5_IFACE
   public :: SMHTGF_ARGS7_IFACE
   public :: SMHTGF_ARGS8_IFACE
   public :: SMHTGF_ARGS8_EC_IFACE
-  public :: SMHTGF_ARGS9_IFACE
+  public :: SMHTGF_ARGS10_SO_IFACE
   public :: SMHTGF_ARGS10_IFACE
   public :: SMHTGF_ARGS11_IFACE
 
@@ -68,18 +68,19 @@ module SMHTGF_MOD
       integer :: JOSTND
       logical :: DEBUG
     end subroutine SMHTGF_ARGS8_EC_IFACE
-    subroutine SMHTGF_ARGS9_IFACE(MODE,ICYC,I,H,CR1,DTIME,HHT,JOSTND,DEBUG)
+    subroutine SMHTGF_ARGS10_SO_IFACE(MODE,ICYC,I,H,CR1,PCT1,DTIME,HHT,JOSTND,DEBUG)
       implicit none
       integer :: MODE
       integer :: ICYC
       integer :: I
       real :: H
       real :: CR1
+      real :: PCT1
       real :: DTIME
       real :: HHT
       integer :: JOSTND
       logical :: DEBUG
-    end subroutine SMHTGF_ARGS9_IFACE
+    end subroutine SMHTGF_ARGS10_SO_IFACE
     subroutine SMHTGF_ARGS10_IFACE(NSPC,D,CR,BA,BAL,SI,H,JOSTND,DEBUG,HTGR)
       implicit none
       integer :: NSPC
@@ -113,7 +114,7 @@ module SMHTGF_MOD
   procedure(SMHTGF_ARGS7_IFACE), pointer :: SMHTGF_ARGS7_IMPL => null()
   procedure(SMHTGF_ARGS8_IFACE), pointer :: SMHTGF_ARGS8_IMPL => null()
   procedure(SMHTGF_ARGS8_EC_IFACE), pointer :: SMHTGF_ARGS8_EC_IMPL => null()
-  procedure(SMHTGF_ARGS9_IFACE), pointer :: SMHTGF_ARGS9_IMPL => null()
+  procedure(SMHTGF_ARGS10_SO_IFACE), pointer :: SMHTGF_ARGS10_SO_IMPL => null()
   procedure(SMHTGF_ARGS10_IFACE), pointer :: SMHTGF_ARGS10_IMPL => null()
   procedure(SMHTGF_ARGS11_IFACE), pointer :: SMHTGF_ARGS11_IMPL => null()
 
@@ -122,7 +123,7 @@ module SMHTGF_MOD
     module procedure SMHTGF_ARGS7
     module procedure SMHTGF_ARGS8
     module procedure SMHTGF_ARGS8_EC
-    module procedure SMHTGF_ARGS9
+    module procedure SMHTGF_ARGS10_SO
     module procedure SMHTGF_ARGS10
     module procedure SMHTGF_ARGS11
   end interface
@@ -205,12 +206,12 @@ contains
     call SMHTGF_ARGS8_EC_IMPL(MODE,ICYC,ISPC,H,DTIME,HHT,JOSTND,DEBUG)
   end subroutine SMHTGF_ARGS8_EC
 
-  subroutine SMHTGF_ARGS9_BIND(IMPL)
-    procedure(SMHTGF_ARGS9_IFACE) :: IMPL
-    SMHTGF_ARGS9_IMPL => IMPL
-  end subroutine SMHTGF_ARGS9_BIND
+  subroutine SMHTGF_ARGS10_SO_BIND(IMPL)
+    procedure(SMHTGF_ARGS10_SO_IFACE) :: IMPL
+    SMHTGF_ARGS10_SO_IMPL => IMPL
+  end subroutine SMHTGF_ARGS10_SO_BIND
 
-  subroutine SMHTGF_ARGS9(MODE,ICYC,I,H,CR1,DTIME,HHT,JOSTND,DEBUG)
+  subroutine SMHTGF_ARGS10_SO(MODE,ICYC,I,H,CR1,PCT1,DTIME,HHT,JOSTND,DEBUG)
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
     integer :: MODE
@@ -218,13 +219,14 @@ contains
     integer :: I
     real :: H
     real :: CR1
+    real :: PCT1
     real :: DTIME
     real :: HHT
     integer :: JOSTND
     logical :: DEBUG
-    if (.not.associated(SMHTGF_ARGS9_IMPL)) call DISPATCH_UNBOUND('SMHTGF')
-    call SMHTGF_ARGS9_IMPL(MODE,ICYC,I,H,CR1,DTIME,HHT,JOSTND,DEBUG)
-  end subroutine SMHTGF_ARGS9
+    if (.not.associated(SMHTGF_ARGS10_SO_IMPL)) call DISPATCH_UNBOUND('SMHTGF')
+    call SMHTGF_ARGS10_SO_IMPL(MODE,ICYC,I,H,CR1,PCT1,DTIME,HHT,JOSTND,DEBUG)
+  end subroutine SMHTGF_ARGS10_SO
 
   subroutine SMHTGF_ARGS10_BIND(IMPL)
     procedure(SMHTGF_ARGS10_IFACE) :: IMPL

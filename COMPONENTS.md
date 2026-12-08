@@ -512,12 +512,12 @@ implementation is chosen when the variant is selected. Routines marked
 | `SITSET` | `SITSET_AK`: AK; `SITSET_BC`: BC; `SITSET_BM`: BM; `SITSET_CALIFORNIA`: CA, OC; `SITSET_CI`: CI; `SITSET_CR`: CR; `SITSET_CS`: CS; `SITSET_EC`: EC; `SITSET_EM`: EM; `SITSET_IE`: IE; `SITSET_KT`: KT; `SITSET_LS`: LS; `SITSET_NC`: NC; `SITSET_NE`: NE; `SITSET_ON`: ON; `SITSET_OP`: OP; `SITSET_PACIFIC`: PN, WC; `SITSET_SN`: SN; `SITSET_SO`: SO; `SITSET_TETONS_UTAH`: TT, UT; `SITSET_WS`: WS |
 | `SMDGF` | `SMDGF_EM`: EM; `SMDGF_TT`: TT; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC, WS |
 | `SMHTGF_ARGS10` | `SMHTGF_WS`: WS; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC |
+| `SMHTGF_ARGS10_SO` | `SMHTGF_SO`: SO; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS |
 | `SMHTGF_ARGS11` | `SMHTGF_CA`: CA, OC; `unbound`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS5` | `SMHTGF_EM`: EM; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS7` | `SMHTGF_CI`: CI; `SMHTGF_TT`: TT; `unbound`: AK, BC, BM, CA, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC, WS |
 | `SMHTGF_ARGS8` | `SMHTGF_BM`: BM; `unbound`: AK, BC, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS8_EC` | `SMHTGF_EC`: EC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `SMHTGF_ARGS9` | `SMHTGF_SO`: SO; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS |
 | `SNGCOE` | `SNGCOE_CA`: CA, OC; `SNGCOE_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC, WS; `SNGCOE_SN`: SN; `SNGCOE_SO`: SO |
 | `SPCTRN` | `SPCTRN_BC`: BC; `SPCTRN_ON`: ON; `SPCTRN_VIE`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `SPCTRN_VLS`: CS, LS, NE, SN |
 | `SPRTHT` | `SPRTHT_VESTB`: AK, CI, EM, IE, KT; `SPRTHT_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |

@@ -132,6 +132,9 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         # Unused routines that later tasks removed.
         for name in ("CUTSTK", "GETEQN_LEN10", "GETEQN_LEN11"):
             expected.pop(name, None)
+        # FIX22 gave SO's SMHTGF a tenth argument.
+        if "SMHTGF_ARGS9" in expected:
+            expected["SMHTGF_ARGS10_SO"] = expected.pop("SMHTGF_ARGS9")
         # MRG02 onwards: a merged family replaces the implementations its
         # provenance header lists, for exactly the variants listed there.
         expected = {key: merged.get((value, code), replacements.get(value, value)) for key, value in expected.items()}

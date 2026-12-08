@@ -77,14 +77,14 @@ contains
        HHT = 5.0
 
        !  CALL SMHTGF TO CALCULATE SEEDLING HEIGHT AT AGE "AGE".
-       !  CR IS ONLY USED FOR SP NO. 9 IN SMHTGF, SO IS SET =0.
+       !  CR AND THE PERCENTILE ARE ONLY USED FOR SP NO. 9 AND 27, SO ARE SET =0.
        !  MODE0 = 0 GROWS THE SEEDLING FROM A HEIGHT OF ZERO.
 
     case default
        MODE0 = 0
        H = 0.
        CR = 0.
-       call SMHTGF (MODE0,ICYC,I,H,CR,AGE,HHT,JOSTND,DEBUG)
+       call SMHTGF (MODE0,ICYC,I,H,CR,0.0,AGE,HHT,JOSTND,DEBUG)
 
     end select
 

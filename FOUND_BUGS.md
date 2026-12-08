@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except three.** 177 is open (FIX22).
+**As of 8 December 2026, every entry is closed except two.**
 63 is a compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119
 is in official FVS only.
 
@@ -4691,9 +4691,10 @@ heights match the equations, and no longer depend on the number of cycles or on 
 default site, the 300 WP average 6.0 feet in the first tally. The other 31 species keep their tally heights
 when planted the same way.
 
-## 177. SO black oak growth depends on tree record 27
+## 177. SO white oak growth depends on tree record 27
 
-**Variants.** SO, black oak (species 27) up to the small-tree size limit. Also in official FVS
+**Variants.** SO, Oregon white oak (species 27, `WO`) up to the small-tree size limit. Its equation is CA's
+for black oak. Also in official FVS
 (`so/smhtgf.f:234` at `5d725206`).
 
 **Location.** `so/smhtgf_so_mod.f90`, `case(27)`. The basal area in larger trees uses `PCT(I)`. In this
@@ -4702,6 +4703,10 @@ growth and calibration.
 
 **Confirmation.** In a list of 30 trees, an oak of 1 inch and 8 feet is record 30. Record 27 is
 a tree of another species. When that tree's diameter goes from 5 to 30 inches, the oak's potential
-10-year height growth goes from 0.6 to 10.1 feet. Found while fixing 176.
+5-year height growth goes from 0.6 to 10.1 feet. Found while fixing 176.
 
-**Status.** Open (FIX22). Pass the tree's own percentile to SMHTGF.
+**Status.** Repaired 8 December 2026 (FIX22). REGENT passes the tree's own percentile to SMHTGF. In a stand of 30
+trees, six small oaks had 1.46, 1.49 or 10.83 feet of potential 5-year growth, depending on which tree was
+record 27. They now have 1.46 to 1.48 feet in any order. `sot01` changes in two stands. Only white oak
+height growth differs at first, and then mortality. In the stand with THINDBH, total volume in 2150 goes from
+2,567 to 2,654 cubic feet.

@@ -793,13 +793,13 @@ say Boise (402) and Sawtooth (414).
 
 **Suggested fix:** use `IFOR=2` and `IFOR=6`.
 
-### 152. SO black oak growth depends on tree record 27
+### 152. SO white oak growth depends on tree record 27
 
-**Variants:** SO. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 177.
+**Variants:** SO. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 177.
 
-`so/smhtgf.f:234`. The equation for species 27 uses `PCT(I)`, but `I` is the species number in this routine.
-Small black oaks therefore use the percentile of tree record 27. In one stand, changing that tree from 5 to
-30 inches raised a 1-inch oak's potential 10-year height growth from 0.6 to 10.1 feet.
+`so/smhtgf.f:234`. The equation for species 27 (`WO`) uses `PCT(I)`, but `I` is the species number in this routine.
+Small white oaks therefore use the percentile of tree record 27. In one stand, changing that tree from 5 to
+30 inches raised a 1-inch oak's potential 5-year height growth from 0.6 to 10.1 feet.
 
 **Suggested fix:** pass the tree's own percentile from REGENT (`so/regent.f:360, 829`).
 

@@ -12,8 +12,7 @@ module SMHTGF_SO_MOD
 
 contains
 
-  subroutine SMHTGF_SO (MODE,ICYC,I,H,CR1,DTIME,HHT,JOSTND,DEBUG)
-    use ARRAYS_MOD, only: PCT
+  subroutine SMHTGF_SO (MODE,ICYC,I,H,CR1,PCT1,DTIME,HHT,JOSTND,DEBUG)
     use PLOT_MOD, only: AVH, BA, SITEAR
     implicit none
 
@@ -27,6 +26,7 @@ contains
     !  INPUT VARIABLES
     !  I      - SPECIES SEQUENCE NUMBER
     !  H      - BEGINING HEIGHT
+    !  PCT1   - PERCENTILE OF THE TREE IN THE BASAL AREA DISTRIBUTION (SP 27)
     !  SI     - SITE INDEX FOR SPECIES
     !  MODE   - = 0 IF CALL IS FROM ESSUBH,
     !           = 1 IF CALL IS FROM REGENT
@@ -43,7 +43,7 @@ contains
     logical :: DEBUG
     integer :: I,ICYC,JOSTND,MODE
     real    :: AGEPDT,C1,C2,C3,C4,EFFAGE,DTIME,H,HHT,HHT1,HHT2,SI
-    real    :: RELHT,DOMHTGR,CRMOD,CR1,RHMOD,SMHMOD,FACTOR,BAL,TEMBAL
+    real    :: RELHT,DOMHTGR,CRMOD,CR1,PCT1,RHMOD,SMHMOD,FACTOR,BAL,TEMBAL
     real    :: SHI,SLO,CR
 
     !  IF NO GROWTH IS TO BE CALCULATED ON ESTAB TREES, I.E. PLANTING
@@ -232,10 +232,10 @@ contains
        HHT = (-0.007025 + 0.056794*SI)*DTIME
        HHT = HHT*1.20
 
-       !  FROM CA BLACKOAK
+       !  HEIGHT GROWTH OF SPECIES 27 (WO) FROM CA BLACKOAK
 
     case(27)
-       BAL = ((100.0-PCT(I))/100.0)*BA
+       BAL = ((100.0-PCT1)/100.0)*BA
        FACTOR = 1.*(.80+0.004*(SI-50.))
        TEMBAL = BAL
        if (TEMBAL .lt.5.0) TEMBAL = 5.0

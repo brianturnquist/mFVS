@@ -14068,7 +14068,7 @@ contains
                TEMT = 10.
                MODE1 = 1
                call SMHTGF(MODE1,ICYC,ISPC,H,real(ICR(I)),&
-                    &TEMT,POTHTG,JOSTND,DEBUG)
+                    &PCT(I),TEMT,POTHTG,JOSTND,DEBUG)
                if (DEBUG)write(JOSTND,*)'SMHTGF-ICYC,ISPC,H,CR,TEMT,POTHTG= '
                if (DEBUG)write(JOSTND,*)ICYC,ISPC,H,real(ICR(I)),TEMT,POTHTG
 
@@ -14540,7 +14540,7 @@ contains
                TEMT = 10.
                MODE1 = 1
                call SMHTGF(MODE1,ICYC,ISPC,H,real(ICR(I)),&
-                    &TEMT,POTHTG,JOSTND,DEBUG)
+                    &PCT(I),TEMT,POTHTG,JOSTND,DEBUG)
 
             end select
 
