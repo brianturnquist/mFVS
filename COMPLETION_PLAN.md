@@ -526,8 +526,13 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   the reported aspen mean DMR in 2028 goes from 0.0 to 0.1. The MISIN reader and the VOLS, FORKOD
   and HABTYP direct checks pass. The last repair commit, `12424a35`, is now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX15: habitat input outside integer range.**
-  - [ ] 169: validate numeric habitats in STDINFO and SETSITE before converting to an integer.
+- [x] **FIX15: habitat input outside integer range.**
+  - [x] 169: validate numeric habitats in STDINFO and SETSITE before converting to an integer.
+
+  *Done 8 December 2026.* In UT, oversized inputs in both keywords now get FVS14 and the run
+  continues. Habitat names and valid sequence numbers still resolve. All 24 defaults match
+  `95da0a92` with Make and CMake. The focused check and the INITRE management reader comparison
+  pass. The repair commit, `1bfb8919`, is now `CORRECTED_REFERENCE`.
 
 ## Phase 2: finish the merges
 

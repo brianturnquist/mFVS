@@ -17,9 +17,9 @@ def stand(forest, habitat):
 
 def check(program: Path):
     for keyword in ("STDINFO", "SETSITE"):
-        # Check both signs, the top representable real below the integer limit,
-        # and the value that rounds up to that limit in the keyword's real field.
-        for habitat in ("-1.0E+30", "1.0E+30", "2147483520", "2147483647"):
+        # Cover both signs, rounding at the integer limit, and a non-finite
+        # value from the numeric keyword field.
+        for habitat in ("-1.0E+30", "1.0E+30", "2147483520", "2147483647", "1E999"):
             if keyword == "STDINFO":
                 listing = run(program, "ut", stand(401, habitat))
                 assert re.search(r"HABITAT TYPE=UNKNOWN\s+\(CODE\s+0\)", listing), (keyword, habitat)
