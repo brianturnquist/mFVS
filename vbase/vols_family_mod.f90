@@ -470,7 +470,7 @@ contains
           end if
        else
           if (ICDF.lt.99) then
-             if (.not.(LORGAN.and.LFIANVB)) MCFV(I) = MCFV(I)*(1.-FLOAT(ICDF)/100.)
+             MCFV(I) = MCFV(I)*(1.-FLOAT(ICDF)/100.)
           else
              MCFV(I) = 0.
           end if
@@ -554,12 +554,14 @@ contains
        !        CORRECT MERCHANTABLE BOARD FOOT VOLUME FOR FORM AND DEFECT.
        !        CONSIDER 99% DEFECT AS 100% DEFECT.
 
+       !  WITH FIAVBC, KEEP THE FIA SAWLOG CUBIC VOLUME INDEPENDENT OF BOARD-FOOT DEFECT.
+
        if (IBDF.lt.99) then
           BFV(I) = BFV(I)*(1.-FLOAT(IBDF)/100.)
-          if (LORGAN.or..not.LFIANVB) SCFV(I) = SCFV(I)*(1.-FLOAT(IBDF)/100.)
+          if (.not.LFIANVB) SCFV(I) = SCFV(I)*(1.-FLOAT(IBDF)/100.)
        else
           BFV(I) = 0.
-          if (LORGAN.or..not.LFIANVB) SCFV(I) = 0.
+          if (.not.LFIANVB) SCFV(I) = 0.
        end if
 
        !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION

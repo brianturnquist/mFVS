@@ -408,8 +408,12 @@ def repair_misin0_bc(text: str) -> str:
 
 
 def repair_vols_organon(text: str) -> str:
-    """Bug 163: pass the current tree index to ECON with ORGANON volumes."""
-    return replace_once(text, "if ( LORGVOLS ) then\n", "if ( LORGVOLS ) then\n          IT = I\n")
+    """Bugs 163 and 168: pass the tree index and match western FIAVBC defect rules."""
+    text = replace_once(text, "if ( LORGVOLS ) then\n", "if ( LORGVOLS ) then\n          IT = I\n")
+    text = replace_once(text, "if (.not.LFIANVB) MCFV(I) =", "MCFV(I) =")
+    text = replace_once(text, "          SCFV(I) = SCFV(I)*", "          if (.not.LFIANVB) SCFV(I) = SCFV(I)*")
+    return replace_once(text, "          BFV(I) = 0.\n          SCFV(I) = 0.\n",
+                        "          BFV(I) = 0.\n          if (.not.LFIANVB) SCFV(I) = 0.\n")
 
 
 def repair_forkod_ci(text: str) -> str:

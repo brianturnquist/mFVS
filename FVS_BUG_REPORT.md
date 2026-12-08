@@ -768,10 +768,13 @@ say Boise (402) and Sawtooth (414).
 ### 145. With FIAVBC, OC and OP apply defect differently from other western variants
 
 **Variants:** western U.S. variants. **Evidence:** mFVS (OP, PN) for sawlog volume, source for the rest.
-**Fix:** none suggested. **mFVS:** 168.
+**Fix:** Used in mFVS. **mFVS:** 168.
 
 `organon/vols.f:452, 537`, `ie/vols.f:424`. With FIAVBC, OC and OP reduce sawlog cubic volume by the board-foot defect and
-leave out the cubic defect. The other western variants do the opposite. One of the two must be unintended.
+leave out the cubic defect. The other western variants apply cubic-foot defect to merchantable cubic volume
+and keep board-foot defect out of sawlog cubic volume.
+
+**Suggested fix:** use the same FIAVBC defect rules as the other western variants. That is the rule mFVS uses.
 
 ### 136. FMORTMLT without a multiplier prevents all fire mortality
 

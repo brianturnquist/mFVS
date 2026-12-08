@@ -1,7 +1,7 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except three.** 168 waits for FIX14. 63 is a
-compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one test
+method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4550,4 +4550,7 @@ leave out the cubic defect. The other western variants do the opposite. Which is
 **Confirmation.** With a 40 percent BFDEFECT, OP's sawlog volume at inventory falls from 597 to 358 cubic feet per acre.
 PN's, for the same trees, stays at 597. The cubic part is by source.
 
-**Status.** Open (FIX14, needs a decision). Found in MRG04d.
+**Status.** Repaired 8 December 2026 (FIX14). OC and OP follow the other western variants. With FIAVBC,
+cubic-foot defect from the tree record reduces merchantable cubic volume, and board-foot defect
+reduces board-foot volume. The FIA sawlog cubic volume is independent of board-foot defect. The OC,
+OP and PN checks exercise each defect separately.
