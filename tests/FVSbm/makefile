@@ -1,5 +1,5 @@
 
-all : bmt01 bmt02 BMRegen
+all : bmt01 bmt02 BMRegen BMFix12
 
 bmt01 : 
 	@echo Test bmt01, basic functionality 
@@ -26,6 +26,12 @@ BMRegen :
 	rm -f BMRegen.out BMRegen.sum
 	-../../bin/FVS --variant=bm --keywordfile=BMRegen.key
 	@echo "Test BMRegen ended"
+
+BMFix12 :
+	@echo "Test BMFix12 (FIX12: bug 159)"
+	rm -f BMFix12.db BMFix12.out BMFix12.sum
+	-../../bin/FVS --variant=bm --keywordfile=BMFix12.key
+	@echo "Test BMFix12 ended"
 
 clean : 
 	rm -rfv bmt.stop bmt01.out bmt01.sng bmt01.sum FVS_Data.db FVSOut.db

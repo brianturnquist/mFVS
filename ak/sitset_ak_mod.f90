@@ -320,8 +320,7 @@ contains
           VOLEQ(11:11) = ' '
           VEQNNC(ISPC) = VOLEQ
 
-       else if ((METHC(ISPC).eq.10).and. &
-            & (VEQNNC(ISPC).eq.'          ')) then
+       else if (METHC(ISPC).eq.10) then
           if (JSP(ISPC).eq. 'LS') IFIASP = 94
           call NVBEQDEF(IFIASP,VOLEQ)
           VEQNNC(ISPC) = VOLEQ

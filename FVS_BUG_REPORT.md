@@ -720,6 +720,16 @@ to no tree.
 
 **Suggested fix:** when `IDSP` is negative, look for `ISP(I)` in `ISPGRP(-IDSP,...)`, as FMSALV does.
 
+### 137. FIAVBC keeps an equation that VOLEQNUM entered first
+
+**Variants:** AK, BM, CA, CI, LS. **Evidence:** mFVS (all five). **Fix:** Used in mFVS. **mFVS:** 159.
+
+`ak/sitset.f:318`, `bm/sitset.f:281`, `ca/sitset.f:268`, `ci/sitset.f:201`, `ls/sitset.f:419`. For method 10, SITSET sets
+the FIA equation only if the species has none. If VOLEQNUM comes before FIAVBC, its equation stays, and FIA volume,
+biomass and carbon are calculated with it. The keyword guide says VOLEQNUM has no such effect with FIAVBC.
+
+**Suggested fix:** remove the test of `VEQNNC(ISPC)` from the method 10 branch, as in the other variants.
+
 ### 136. FMORTMLT without a multiplier prevents all fire mortality
 
 **Variants:** U.S. variants. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 158.

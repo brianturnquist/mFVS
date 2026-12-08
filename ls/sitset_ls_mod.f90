@@ -424,7 +424,7 @@ contains
           VEQNNC(ISPC) = VOLEQ
        else if (METHC(ISPC).eq.8) then
           METHC8 = METHC8+1
-       else if (METHC(ISPC).eq.10.and. VEQNNC(ISPC).eq.'           ') then
+       else if (METHC(ISPC).eq.10) then
           call NVBEQDEF(IFIASP,VOLEQ)
           VEQNNC(ISPC) = VOLEQ
        end if

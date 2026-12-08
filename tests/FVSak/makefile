@@ -1,5 +1,5 @@
 
-all : akt01 akt02 AKExtStubs AKRegen AKVolumeDate test_symbolic_ops_allfunc test_symbolic_ops_negative AKFix05 AKFix07
+all : akt01 akt02 AKExtStubs AKRegen AKVolumeDate test_symbolic_ops_allfunc test_symbolic_ops_negative AKFix05 AKFix07 AKFix12
 
 akt01 : 
 	@echo Test akt01, basic functionality 
@@ -69,6 +69,12 @@ AKFix07 :
 	-diff -w AKFix07_full.sum AKFix07.tmp
 	rm -f AKFix07.tmp
 	@echo "Test AKFix07 ended"
+
+AKFix12 :
+	@echo "Test AKFix12 (FIX12: bug 159)"
+	rm -f AKFix12.db AKFix12.out AKFix12.sum
+	-../../bin/FVS --variant=ak --keywordfile=AKFix12.key
+	@echo "Test AKFix12 ended"
 
 clean : 
 	rm -rfv akt.stop akt01.out akt01.sng akt01.sum FVS_Data.db FVSOut.db

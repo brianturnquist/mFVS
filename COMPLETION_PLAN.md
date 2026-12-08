@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 158 entries. The tasks below cover 112. The other 46 were
+FOUND_BUGS.md has 159 entries. The tasks below cover 113. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -490,6 +490,14 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   group and its three species give the same results. In `BCFix11`, FMORTMLT's fields and PARMS do.
   Committed as `14be73c2`, now `CORRECTED_REFERENCE`.
 
+- [x] **FIX12: defect found in MRG04a.**
+  - [x] 159 (AK, BM, CA, CI, LS): use FIA equations with FIAVBC, even if VOLEQNUM came first.
+
+  *Done 8 December 2026.* No existing deck changes: all 24 defaults match `179b8b04` with Make and CMake, apart
+  from the output of the new decks `AKFix12`, `BMFix12`, `CAFix12`, `CIFix12` and `LSFix12`. In these, volumes,
+  biomass and carbon no longer depend on the keyword order. With VOLEQNUM first, CA's merchantable volume at
+  inventory is 1,279 cubic feet per acre instead of 997. **After the commit, set `CORRECTED_REFERENCE` to it.**
+
 ## Phase 2: finish the merges
 
 **Method.** Write one routine per family, with each variant's coefficients in
@@ -616,9 +624,10 @@ six single files.
 | p | CUTSTK: IE and CR join the merged CUTSTK | NE CUTSTK, MORTS, ON VARMRT: different methods |
 | q | None | CR BLKDAT shares little with the merged loader |
 
-  Two SITSET differences to settle in MRG04f, because they may be oversights. With volume method 10, AK,
-  BM, CA, CI and LS test for an equation already set, such as one the user entered, and keep it. Most others
-  replace it. Also, 13 files clear a null character from the equation name, and the others do not.
+  For MRG04f: volume method 10 is now the same in every U.S. SITSET (FIX12), except that
+  AK uses the white spruce code for Lutz spruce.
+  13 files also clear a null character from the equation name. It never occurs, because VOLEQDEF returns 10
+  characters into a blank name, so the shared block can leave this out.
 
 - [ ] MRG04b
 - [ ] MRG04c

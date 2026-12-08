@@ -282,7 +282,7 @@ contains
             &(VEQNNC(ISPC).eq.'           ')) then
           call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
           VEQNNC(ISPC) = VOLEQ
-       else if (METHC(ISPC).eq.10.and. VEQNNC(ISPC).eq.'          ') then
+       else if (METHC(ISPC).eq.10) then
           call NVBEQDEF(IFIASP,VOLEQ)
           VEQNNC(ISPC) = VOLEQ
        end if

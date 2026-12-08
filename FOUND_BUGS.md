@@ -4424,3 +4424,18 @@ default.
 
 **Status.** Repaired 8 December 2026 (FIX11). A blank multiplier is 1.0. An entered 0 still prevents
 mortality. `IEFix11` covers it.
+
+## 159. FIAVBC keeps an equation that VOLEQNUM entered first
+
+**Variants.** AK, BM, CA, CI and LS. Also in official FVS (`ak/sitset.f:318`, `bm/sitset.f:281`,
+`ca/sitset.f:268`, `ci/sitset.f:201`, `ls/sitset.f:419`).
+
+**Location.** SITSET in each variant. FIAVBC selects volume method 10, which uses FIA equations. These five set the
+FIA equation only if the species has none. The keyword guide says VOLEQNUM cannot change cubic-foot equations while
+FIAVBC is in effect. FVS ignores VOLEQNUM after FIAVBC, but not before it.
+
+**Confirmation.** With one regional equation for all species, CA's merchantable volume at inventory was 997 instead of
+1,279 cubic feet per acre, and aboveground biomass 22.4 instead of 27.3 tons. The other four changed too.
+
+**Status.** Repaired 8 December 2026 (FIX12). FIAVBC always sets the FIA equation, as in the other variants. In the
+five `Fix12` decks, both keyword orders give the same volumes, biomass and carbon.

@@ -1,5 +1,5 @@
 
-all : cat01 cat02 CAExtStubs CARegen CAMistletoe
+all : cat01 cat02 CAExtStubs CARegen CAMistletoe CAFix12
 
 cat01 : 
 	@echo Test cat01, basic functionality 
@@ -37,6 +37,12 @@ CAMistletoe :
 	rm -f CAMistletoe.db CAMistletoe.out CAMistletoe.sum
 	-../../bin/FVS --variant=ca --keywordfile=CAMistletoe.key
 	@echo "Test CAMistletoe ended"
+
+CAFix12 :
+	@echo "Test CAFix12 (FIX12: bug 159)"
+	rm -f CAFix12.db CAFix12.out CAFix12.sum
+	-../../bin/FVS --variant=ca --keywordfile=CAFix12.key
+	@echo "Test CAFix12 ended"
 
 clean : 
 	rm -rfv cat.stop cat01.out cat01.sng cat01.sum FVS_Data.db FVSOut.db
