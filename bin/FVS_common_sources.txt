@@ -866,7 +866,7 @@
 ../vstrp/essprt_vstrp_mod.f90
 ../strp/esprep_strp_mod.f90
 ../estb/estime_estb_mod.f90
-../strp/estab_strp_mod.f90
+../vbase/estab_family_mod.f90
 ../volume/voleqdef_bc_mod.f90
 ../clim/base/clin_base_mod.f90
 ../clim/base/clauestb_base_mod.f90
@@ -1064,10 +1064,10 @@
 ../ci/smhtgf_ci_mod.f90
 ../ci/esadvh_ci_mod.f90
 ../vbase/esfixh_family_mod.f90
-../vbase/esdlay_vbase_mod.f90
+../vbase/esdlay_family_mod.f90
 ../ci/espadv_ci_mod.f90
-../estb/espsub_estb_mod.f90
-../estb/espxcs_estb_mod.f90
+../vbase/espsub_family_mod.f90
+../vbase/espxcs_family_mod.f90
 ../ci/essubh_ci_mod.f90
 ../ci/esxcsh_ci_mod.f90
 ../vbase/esgent_family_mod.f90
@@ -1160,8 +1160,8 @@
 ../ie/htgf_ie_mod.f90
 ../ie/pvref1_ie_mod.f90
 ../ie/sitset_ie_mod.f90
-../ie/esadvh_ie_mod.f90
-../ie/esxcsh_ie_mod.f90
+../vbase/esadvh_family_mod.f90
+../vbase/esxcsh_family_mod.f90
 ../rd/rdblk1ie_mod.f90
 ../kt/ccfcal_kt_mod.f90
 ../kt/dubscr_kt_mod.f90
@@ -1200,7 +1200,7 @@
 ../ne/findag_ne_mod.f90
 ../ne/sitset_ne_mod.f90
 ../fire/ne/fmneft_mod.f90
-../oc/htgf_oc_mod.f90
+../vbase/htgf_family_mod.f90
 ../organon/orgspc.f90
 ../vorganon/org_intree_mod.f90
 ../vorganon/orgtab_vorganon_mod.f90
