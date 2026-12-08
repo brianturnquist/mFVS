@@ -9,7 +9,7 @@
 module FMCFIM_BC_MOD
   implicit none
   private
-  public :: FMCFIM_BC
+  public :: FMCFIM_BC, CFIM_DEBUG_FILE
 
 contains
 
@@ -169,6 +169,7 @@ contains
        FMINFO(12) = DEPTH
        FMINFO(13) = MEXT(1)
 
+       call CFIM_DEBUG_FILE
        RC = 0
        RC = cfim_driver(CFIM_INPUT,CFIM_OUTPUT,FMINFO)
 
@@ -202,5 +203,21 @@ contains
 
     return
   end subroutine FMCFIM_BC
+
+  !     CFIM APPENDS TO CFIMdebug.txt. DELETE AN EARLIER RUN'S FILE, BUT KEEP THE
+  !     LINES THAT THIS RUN WROTE BEFORE A RESTART. PUTSTD ALSO CALLS THIS, SO THAT A
+  !     STAND STOPPED BEFORE ITS FIRST CFIM CALCULATION DOES NOT ADD TO AN OLD FILE.
+
+  subroutine CFIM_DEBUG_FILE
+    use GLBLCNTL_MOD, only: ORIGINALRESTARTCODE
+    logical, save :: STARTED = .false.
+    integer :: IUNIT,IOS
+
+    if (STARTED) return
+    STARTED = .true.
+    if (ORIGINALRESTARTCODE.ne.0) return
+    open (newunit = IUNIT,file = 'CFIMdebug.txt',status = 'old',iostat = IOS)
+    if (IOS.eq.0) close (unit = IUNIT,status = 'delete',iostat = IOS)
+  end subroutine CFIM_DEBUG_FILE
 
 end module FMCFIM_BC_MOD

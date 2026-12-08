@@ -568,12 +568,20 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   *Done 8 December 2026.* `tests/parity/check_fix19.py` fails at `3ac2abdb` and passes after the repair with Make
   and CMake. A stand with an invalid code now gets FVS03 whichever stand comes before it. So does a stand
   that calls FORKOD with no code, as in most other variants. All 24 defaults match `3ac2abdb` in both builds.
-  `CORRECTED_REFERENCE` stays at `3ac2abdb` (FIX21) until the repair is committed.
+  Committed as `cb987d62`, now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX20: restarts in BC.**
-  - [ ] 174 (BC): find what `BCFix06` and `BCLimit` lose in a restart. Let
+- [x] **FIX20: restarts in BC.**
+  - [x] 174 (BC): find what `BCFix06` and `BCLimit` lose in a restart. Let
     `check_restarts.py` test decks whose makefile builds their input.
-  - [ ] 175 (BC, ON): keep the earlier lines of `CFIMdebug.txt`.
+  - [x] 175 (BC, ON): keep the earlier lines of `CFIMdebug.txt`.
+
+  *Done 8 December 2026.* `BCFix06` lost `JBECY`, the row of BC's mortality adjustment. `BCLimit` kept an earlier
+  stand's mistletoe ratings for dead trees, which can happen in any variant with the mistletoe model. Restart
+  files now hold both, so `STOP_FORMAT` is 3 and older files are refused. `CFIMdebug.txt` keeps its lines after
+  a restart, and a new run still replaces it. `check_restarts.py` builds the missing input. Of 137 decks, 135
+  match at all seven stop points, and two have no summary to compare. Against `cb987d62`, all 24 defaults
+  differ only in their `.stop` files, with Make and CMake.
+  `CORRECTED_REFERENCE` stays at `cb987d62` (FIX19) until the repair is committed.
 
 - [x] **FIX21: planted tree heights in SO.**
   - [x] 176 (SO): set `MODE0` and `H` before ESSUBH calls SMHTGF. Check planted white pine,

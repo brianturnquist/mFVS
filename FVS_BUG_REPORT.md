@@ -424,7 +424,7 @@ An out-of-range value such as `1.0E+30` or `-1.0E+30` can stop the run.
 **Suggested fix:** check the range before converting in both keyword handlers and in the habitat decoders.
 Use a numeric zero with the original habitat text when the value is outside the integer range.
 
-### 151. Planting white pine or redcedar can stop SO
+### 153. Planting white pine or redcedar can stop SO
 
 **Variants:** SO. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 176.
 
@@ -924,7 +924,8 @@ add it to the restart file.
   2010 instead of 646.
 - Part of `IOSUM`. It has 22 columns, but `pg/putstd.f:734` saves 20 for each cycle.
 - Dead inventory trees, at stop point 7. Most tests changed from the first cycle, and
-  some OP, PN and WC tests crashed.
+  some OP, PN and WC tests crashed. Save their `IMIST` too, or a later stand prints the
+  mistletoe ratings of an earlier one.
 - `HT2TD` and `LBIRTH`, which the database tree lists print.
 - The fertilizer settings in `base/ffert.f`, the budworm years in ESWSBW, `LPERM` in
   AK, `EBAU` in NE, SPCODES labels, `ECOREG`, and the biomass and carbon totals.
@@ -1286,7 +1287,8 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 124 | BC, ON | `metric/vbase/fvsstd.f` | FVSSTAND prints records of 10,000 to 24,710 trees per hectare as asterisks, because the format is chosen by trees per acre. Compare `P/ACRtoHA` and `DP/ACRtoHA` with the limit | mFVS | Used in mFVS | 146 |
 | 125 | BC, ON | `metric/fire/vbase/fmpofl.f:670` | The torching top height cuts the last record to a sum of 40.57 trees per acre, not 40.47. Use 40.47 | Source | Used in mFVS | 147 |
 | 126 | BC, ON | `metric/fire/base/fmin.f:2628` | USECFIM stops the run when keywords are echoed, because the real drought code has an `I3` field. Use `F5.0` | mFVS | Used in mFVS | 148 |
-| 151 | BC, ON | `fire/cfim/cfim.cpp:212` | A resumed run overwrites `CFIMdebug.txt`. Open it for appending after a restart | mFVS | Proposed | 175 |
+| 151 | BC, ON | `fire/cfim/cfim.cpp:212` | A resumed run overwrites `CFIMdebug.txt`. Open it for appending after a restart | mFVS | Used in mFVS | 175 |
+| 155 | BC | `canada/bc/becset.f`, COMMON BECREF | Restart files omit `JBECY`, so resumed stands in the MS, ESSF and PP zones lose the mortality adjustment to diameter growth. Save it | mFVS | Used in mFVS | 174 |
 | 127 | BC, ON | `fire/cfim/cfim.cpp`, `canada/fire/bc/fmcons.f:256` | USECFIM divides zero by zero when there is no surface fuel, wind or trees, for example after a fire has burned the fuel. Skip the plume model in these cases, and do not let `FFC` go below zero | mFVS | Used in mFVS | 149 |
 | 129 | BC, ON | `fire/cfim/cfim.cpp` | USECFIM seeds its random numbers from the clock and keeps `x2` from earlier stands, so identical runs can differ. Fix the seed and reset `x2` on each call | mFVS | Used in mFVS | 151 |
 | 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Used in mFVS | 153 |
@@ -1361,7 +1363,7 @@ These calls work today but are not valid Fortran. All are repaired in mFVS.
 | 103 | MORTS files that declare `BRATIO` without `EXTERNAL` | GNU Fortran 15 and 16 crashed on mFVS's MORTS with `-finit-real=snan`. The official files were not tested. Declare `REAL, EXTERNAL :: BRATIO`. mFVS now imports BRATIO from a module, which also avoids the crash | Proposed | 58 |
 | 104 | `fire/nc/fmcrow.f:71` | The comment says coast redwood uses equation 3, but the table uses 19, which looks right. Correct the comment | Proposed | 7 |
 
-### 105. SN's site-setup trace prints a stale status for NVB equations
+### 154. SN's site-setup trace prints a stale status for NVB equations
 
 **Variants:** SN. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 171.
 

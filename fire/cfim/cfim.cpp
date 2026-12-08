@@ -209,10 +209,15 @@ int CFIM_DRIVER (
 
 	if (bPrintOut == 1)
 	{
-		if((cfout=fopen("CFIMdebug.txt","w+")) == NULL)
+		//CFIM_DEBUG_FILE (fmcfim_bc_mod.f90) has deleted any earlier run's file
+		if((cfout=fopen("CFIMdebug.txt","a")) == NULL)
 			bPrintOut = 0;
 		else
-			bPrintOut = 2;
+		{
+			//a resumed run continues a file that already has headers
+			fseek(cfout,0,SEEK_END);
+			bPrintOut = (ftell(cfout) > 0) ? 3 : 2;
+		}
 	}
 	//now print the inputs to the model
 	if (bPrintOut > 1)

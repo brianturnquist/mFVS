@@ -538,7 +538,7 @@ original F77.
 | Regional | GGCOM, KOTCOM, SECOM, VARCOM, VARCHR | `GGCOM_MOD`, `KOTCOM_MOD`, `SNCOM_MOD`, `VARCOM_MOD`, all in `base/` |
 | AK crown ratio | CRCOM | `CRCOEF_MOD` (`ak/crcoef_mod.f90`) |
 | BC plot and site | BCPLT1, BCPLT2, CRCOEFFS, DGCOEFFS, V23DUB, V2PLOT | `BCPLOT_MOD` (`canada/bc/bcplot_mod.f90`) |
-| BC site and volume | BECREF, TAPER, VOLMET | Private saved variables in `BECSET_MOD`, `LOG_MOD` and `MIN_MOD`, respectively |
+| BC site and volume | BECREF, TAPER, VOLMET | Saved variables in `BECSET_MOD`, `LOG_MOD` and `MIN_MOD`, respectively. All are private except `JBECY`, which restart files hold |
 | Volume | VOLSTD, VOLCHR, FVSVOLCOM | `VOLSTD_MOD` (`base/volstd_mod.f90`) and private saved variables in `FVSVOL_VVOLUME_MOD` |
 | OC and OP ORGANON adapter | ORGANON | `ORGANON_MOD` (`vorganon/organon_mod.f90`) |
 

@@ -11,7 +11,8 @@ sample-tree table, so DELOTAB turns it off in both runs.
 
 The stop year is a fraction of the way through the first stand's summary. Stop
 point 7 comes before the first cycle, so it always uses the first year. Decks
-without a summary, and decks whose makefile builds their input, are skipped.
+without a summary are skipped. Input databases that a makefile builds are built
+here with its sqlite3 command.
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ import tempfile
 sys.dont_write_bytecode = True
 
 MASK = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|\d\d-\d\d-\d{4}|\d\d:\d\d:\d\d")
+BUILT_INPUT = re.compile(r'^\tsqlite3 (\S+) "(ATTACH .*)"$', re.M)
 RUN_COLUMNS = {"caseid", "rundatetime"}
 
 
@@ -73,6 +75,10 @@ def prepare(folder: Path, key: Path) -> None:
     shutil.copytree(key.parent, folder)
     text = key.read_text(errors="replace")
     (folder / key.name).write_text(re.sub(r"(?mi)^(PROCESS\s*)$", "DELOTAB           2\n\\1", text))
+    for database, statements in BUILT_INPUT.findall((key.parent / "makefile").read_text()):
+        if database in text.split():
+            (folder / database).unlink(missing_ok=True)
+            subprocess.run(["sqlite3", database, statements], cwd=folder, check=True)
 
 
 def run(program: Path, folder: Path, variant: str, *options: str) -> int:

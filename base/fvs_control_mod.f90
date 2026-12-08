@@ -16,7 +16,7 @@ module FVS_CONTROL_MOD
   ! Change the number whenever the stored fields change (PUTSTD, CHPUT and the
   ! routines they call).
   character(len=8), parameter :: STOP_FILE = 'mFVSstop'
-  integer, parameter :: STOP_FORMAT = 2
+  integer, parameter :: STOP_FORMAT = 3
 
   public :: fvsSetCmdLine, fvsRestart, fvsRestartLastStand
   public :: fvsStopPoint, getAmStopping

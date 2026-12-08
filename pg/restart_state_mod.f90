@@ -1,7 +1,8 @@
 !============================!
 !   pg : restart_state_mod   !
 !============================!
-! State that restart files did not hold before format 2 (FIX07). Each routine
+! State that restart files did not hold before format 2 (FIX07). Format 3 adds
+! IMIST for dead trees and JBECY (FIX20). Each routine
 ! both writes (LPUT true) and reads (LPUT false), so the two directions always
 ! use the same fields in the same order.
 module RESTART_STATE_MOD
@@ -21,11 +22,13 @@ contains
     use CROWN_FAMILY_MOD, only: CRMULT, CRDLOW, CRDHI, ICRFLG
     use DMCOM_MOD, only: NEWMOD
     use BCPLOT_MOD, only: GMULT_C, REIN_C
+    use BECSET_MOD, only: JBECY
     use ECON_MOD, only: JOSUME
     use ESHAP_MOD, only: ITRNRM
     use ESHOOT_MOD, only: ISHOOT, JSHAGE, ASBAR, ASTPAR, DSTUMP, PRBREM
     use ESWSBW_MOD, only: NBWHST, IBWHST
     use FFERT_BASE_MOD, only: IFFDAT, FFPRMS
+    use MISCOM_MOD, only: IMIST
     use OUTCOM_MOD, only: OAGBIOCUR, OMERBIOCUR, OCSAWBIOCUR, OFOLIBIO, OAGCARBCUR, OMERCARBCUR, &
          &OCSAWCARBCUR, OFOLICARB, OAGBIOREM, OMERBIOREM, OCSAWBIOREM, OFOLIBIOREM, OAGCARBREM, &
          &OMERCARBREM, OCSAWCARBREM, OFOLICARBREM
@@ -93,6 +96,7 @@ contains
        call XI(ICR(IREC2),N)
        call XI(IDTREE(IREC2),N)
        call XI(IMC(IREC2),N)
+       call XI(IMIST(IREC2),N)
        call XI(ISP(IREC2),N)
        call XI(ISPECL(IREC2),N)
        call XI(ITRE(IREC2),N)
@@ -145,11 +149,13 @@ contains
     call XR(OCSAWCARBREM,7)
     call XR(OFOLICARBREM,7)
 
-    !     BRITISH COLUMBIA. MORCON SETS GMULT_C AND REIN_C ONCE FOR EACH STAND.
+    !     BRITISH COLUMBIA. MORCON SETS GMULT_C AND REIN_C ONCE FOR EACH STAND, AND
+    !     BECSET SETS JBECY.
 
     if (CFG_VARIANTCD.eq.'BC') then
        call XR(GMULT_C,2*CFG_MAXSP)
        call XR(REIN_C,2*CFG_MAXSP)
+       call XI1(JBECY)
        if (NEWMOD) call NISI_STATE
     end if
     return
@@ -170,11 +176,6 @@ contains
       integer :: I,J,K
       real    :: SCALARS(7)
 
-      !     WORDS OF A REMOVED BUFFER, KEPT SO THAT STOP_FORMAT DOES NOT CHANGE.
-
-      real    :: UNUSED(2*BPCNT + CRTHRD*DEAD_BC + CRTHRD*ACTIVE*MAXBC)
-
-      UNUSED = 0.0
       if (LPUT) then
          FLAGS = [LDETAIL,NTDN,DCDN,ZPDN]
          SCALARS = [DMOPQM,DMCLMP,DMALPH,DMBETA,DMSS,transfer(DMS0,[0.0])]
@@ -209,7 +210,6 @@ contains
       call XR(LIGHT,MXHT)
       call XR(CRAREA,MXTHRX)
       call XR(DSTNCE,MXTHRX)
-      call XR(UNUSED,size(UNUSED))
 
       call XR(DMOPAQ,CFG_MAXSP)
       call XR(DMOPQ2,CFG_MAXSP)

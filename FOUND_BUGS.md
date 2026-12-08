@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except five.** 174, 175 and 177 are open (FIX20 and FIX22).
+**As of 8 December 2026, every entry is closed except three.** 177 is open (FIX22).
 63 is a compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119
 is in official FVS only.
 
@@ -4642,17 +4642,26 @@ database calls FORKOD, as in most other variants. The forest used does not chang
 
 ## 174. Resumed BC runs of two decks differ from the full run
 
-**Variants.** BC. Not checked in official FVS, where BC does not link.
+**Variants.** BC for `JBECY`, and every variant with the mistletoe model for `IMIST`. Also in official FVS, by its
+source.
 
-**Location.** Not found yet. `check_restarts.py` skips decks whose makefile builds their input, so it had
-not tested these two.
+**Location.** Two values were missing from restart files:
+
+- `JBECY` (`canada/bc/becset_mod.f90`), the row of BC's mortality adjustment for the BEC subzone. Without it,
+  resumed stands in the MS, ESSF and PP zones lost the reduction in large-tree diameter growth.
+- `IMIST`, the mistletoe rating, for dead inventory trees. It is always zero, but after a restart from stop
+  point 7 a later stand kept the ratings of an earlier one and printed them in its first tree list.
+
+`check_restarts.py` skipped decks whose makefile builds their input, so it had not tested these two.
 
 **Confirmation.** With the input databases in place, `BCFix06` differs at all seven stop points. Stopped at
 point 2 in 2023, its total volume in 2028 is 892 m3/ha instead of 889. The 50 cm trees grow slightly more.
 `BCLimit` differs at point 7, in 16 rows of the tree list. Both decks also differ at `73279917` (FIX07) and
 `476be7a3`, so the later merges did not cause this.
 
-**Status.** Open (FIX20).
+**Status.** Repaired 8 December 2026 (FIX20). Restart files hold both values. Their format number is now 3, so
+older files are refused. `JBECY` is stored, not looked up again, because SETSITE can change the zone
+while the stand keeps its row. `check_restarts.py` now builds the missing input.
 
 ## 175. A resumed run overwrites CFIMdebug.txt
 
@@ -4663,7 +4672,8 @@ point 2 in 2023, its total volume in 2028 is 892 m3/ha instead of 889. The 50 cm
 **Confirmation.** In `BCFix10`, stopped in 2030 at points 1 to 6 and resumed, the file lacks 14 to 24 of the
 full run's lines. All other output matches.
 
-**Status.** Open (FIX20). Open the file for appending when the run is a restart.
+**Status.** Repaired 8 December 2026 (FIX20). CFIM appends to the file. `CFIM_DEBUG_FILE` first deletes the file of
+an earlier run, unless the run is a restart.
 
 ## 176. SO calculates planted tree heights with unset arguments
 

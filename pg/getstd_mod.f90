@@ -853,7 +853,7 @@ contains
 
     call CLGET (WK3,IPNT,ILIMIT)
 
-    !     GET THE STATE ADDED IN FORMAT 2.
+    !     GET THE STATE ADDED IN FORMATS 2 AND 3.
 
     call RESTART_STATE (.false.,WK3,IPNT,ILIMIT)
 

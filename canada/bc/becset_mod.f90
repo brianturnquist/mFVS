@@ -9,10 +9,11 @@ module BECSET_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_BC
   implicit none
   private
-  public :: BECSET, SEILTDG, SEISTHG, SEIMORT
+  public :: BECSET, SEILTDG, SEISTHG, SEIMORT, JBECY
 
   ! The BEC row that BECSET found, read later by the SEI* entries
-  ! (formerly COMMON /BECREF/, which only BECSET declared).
+  ! (formerly COMMON /BECREF/, which only BECSET declared). Restart files
+  ! hold it, because SETSITE can change BEC without changing this row.
   integer, save :: JBECY
 
 contains
