@@ -878,7 +878,7 @@
 ../canada/fire/bc/fmcanc_bc_mod.f90
 ../vbase/fmbiogrp_family_mod.f90
 ../canada/fire/bc/fmcfim_bc_mod.f90
-../canada/fire/bc/fmcons_bc_mod.f90
+../vbase/fmcons_family_mod.f90
 ../fire/base/htdbh_stub_mod.f90
 ../canada/fire/bc/fmsvol_bc_mod.f90
 ../vbase/fmvinit_family_mod.f90
@@ -1045,7 +1045,7 @@
 ../vbase/maical_family_mod.f90
 ../ca/essubh_ca_mod.f90
 ../fire/ca/fmcba_ca_mod.f90
-../fire/ca/fmcfmd_ca_mod.f90
+../vbase/fmcfmd_family_mod.f90
 ../fire/base/findjss_mod.f90
 ../fire/base/findmod_mod.f90
 ../fire/ws/cwhr_mod.f90
