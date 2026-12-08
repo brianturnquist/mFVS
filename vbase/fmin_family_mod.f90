@@ -11,11 +11,11 @@
 ! Last reconciled upstream commit: 5d725206.
 !   FMIN_BASE    fire/base/fmin.f         AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 !   FMIN_METRIC  metric/fire/base/fmin.f  BC, ON
-module FMIN_FAMILY_MOD
+module FMIN_MOD
   use UNITS_MOD, only: IF_METRIC, UNIT_TEXT
   implicit none
   private
-  public :: FMIN_FAMILY, FMKEY_FAMILY, FMKEYDMP_FAMILY, FMKEYRDR_FAMILY
+  public :: FMIN, FMKEY
 
   ! The U.S. variants use the first 54 keywords.
   integer, parameter :: KWCNT = 56, KWCNT_US = 54
@@ -35,7 +35,7 @@ module FMIN_FAMILY_MOD
 
 contains
 
-  subroutine FMIN_FAMILY (ICALL,NSP,LKECHO)
+  subroutine FMIN (ICALL,NSP,LKECHO)
     use VARCFG_MOD, only: CFG_LMETRICVAR
     use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
@@ -50,8 +50,7 @@ contains
          &FMKFUELREPT, FMKMORTREPT, FMKSOILHEAT, FMKCARBREPT, &
          &FMKCARBCUT, FMKCANFPROF, FMKFUELINIT, FMKSNAGINIT, &
          &FMKPOTFWIND, FMKPOTFTEMP, FMKCARBCALC, FMKFIRECALC, &
-         &FMKFUELSOFT, FMKFUELDCAY, FMKPOTFMOIS, FMKDUFFPROD
-    use FMIN_MOD, only: FMKEYRDR, FMKEYDMP
+         &FMKFUELSOFT, FMKFUELDCAY, FMKPOTFMOIS, FMKDUFFPROD, FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use GENRPT_MOD, only: GETID
     use OPNEWC_MOD, only: OPNEWC
@@ -1394,47 +1393,25 @@ contains
          &'TIME STEP=',F3.0,' ITERATIONS=',F5.0,' START POS=',F5.0)
 
     goto 10
-  end subroutine FMIN_FAMILY
+  end subroutine FMIN
 
   ! Return the name of a keyword.
 
-  subroutine FMKEY_FAMILY (KEY,PASKEY)
+  subroutine FMKEY (KEY,PASKEY)
     implicit none
 
     integer :: KEY
     character(len=8) :: PASKEY
 
     PASKEY = TABLE(KEY)
-  end subroutine FMKEY_FAMILY
+  end subroutine FMKEY
 
-  subroutine FMKEYDMP_FAMILY (IOUT,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
-    implicit none
-
-    !  **FMKEYDMP DATE OF LAST REVISION:   08/03/05
-
-    ! Variables
-    character(len=10) :: KARD(*)
-    character(len=8) :: KEYWRD
-    integer :: IOUT,IRECNT,I,NVALS
-    real    :: ARRAY(NVALS)
-
-    !  THIS CODE ASSUMES NVALS IS LESS THAN OR EQUAL TO 12.
-
-    write (IOUT,70) UNIT_TEXT('',' '),IRECNT,KEYWRD,UNIT_TEXT('',' '),(ARRAY(I),I = 1,NVALS)
-    write (IOUT,71) UNIT_TEXT('',' '),(KARD(I),I = 1,NVALS)
-    70 format (/A,'CARD NUM =',I8,'; KEYWORD FIELD = ''',A8,''''/&
-         &A,'     NUMBERS=',12F13.7)
-    71 format (A,'     CHARS  =',12('''',A10,'''':','))
-
-    return
-  end subroutine FMKEYDMP_FAMILY
-
-  subroutine FMKEYRDR_FAMILY (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK,&
+  subroutine FMKEYRDR (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK,&
        &ARRAY,IRECNT,KODE,KARD,LFLAG,NVALS)
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
     use UPKEY_MOD, only: UPKEY
-    use FMIN_MOD, only: FMKEYDMP
+    use FMINKEYS_MOD, only: FMKEYDMP
     use GROHED_MOD, only: GROHED
     implicit none
 
@@ -1593,6 +1570,6 @@ contains
 
     if ( LDEBUG ) call FMKEYDMP (IOUT,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
     return
-  end subroutine FMKEYRDR_FAMILY
+  end subroutine FMKEYRDR
 
-end module FMIN_FAMILY_MOD
+end module FMIN_MOD

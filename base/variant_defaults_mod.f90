@@ -55,8 +55,6 @@ module VARIANT_DEFAULTS_MOD
   use CCFCAL_SO_MOD, only: CCFCAL_SO
   use CCFCAL_WC_MOD, only: CCFCAL_WC
   use CCFCAL_WS_MOD, only: CCFCAL_WS
-  use CFTOPK_FAMILY_MOD, only: CFTOPK_FAMILY
-  use CFTOPK_MOD, only: CFTOPK_BIND, CFTOPK_IFACE
   use CFVOL_BC_MOD, only: CFVOL_BC
   use CFVOL_FAMILY_MOD, only: CFVOL_FAMILY
   use CFVOL_LS_MOD, only: CFVOL_LS
@@ -90,10 +88,6 @@ module VARIANT_DEFAULTS_MOD
   use CWCALC_LS_MOD, only: CWCALC_LS
   use CWCALC_MOD, only: CWCALC_BIND, CWCALC_IFACE
   use CWCALC_VIE_MOD, only: CWCALC_VIE
-  use DBSFMPF_FAMILY_MOD, only: DBSFMPF_FAMILY
-  use DBSFMPF_MOD, only: DBSFMPF_BIND, DBSFMPF_IFACE
-  use DBSSTANDIN_FAMILY_MOD, only: DBSSTANDIN_FAMILY
-  use DBSSTANDIN_MOD, only: DBSSTANDIN_BIND, DBSSTANDIN_IFACE
   use DBSSUMRY_METRIC_MOD, only: DBSSUMRY2_METRIC, DBSSUMRY_METRIC
   use DBSSUMRY_MOD, only: DBSSUMRY2_BIND, DBSSUMRY2_IFACE, DBSSUMRY_ARGS28_BIND, DBSSUMRY_ARGS28_IFACE, &
        &DBSSUMRY_ARGS30_BIND, DBSSUMRY_ARGS30_IFACE
@@ -105,8 +99,6 @@ module VARIANT_DEFAULTS_MOD
   use DGBND_WC_MOD, only: DGBND_WC
   use DGBND_WS_MOD, only: DGBND_WS
   use DISPATCH_MOD, only: 
-  use DISPLY_FAMILY_MOD, only: DISPLY_FAMILY
-  use DISPLY_MOD, only: DISPLY_BIND, DISPLY_IFACE
   use DUBSCR_AK_MOD, only: DUBSCR_AK
   use DUBSCR_BC_MOD, only: DUBSCR_BC
   use DUBSCR_BM_MOD, only: DUBSCR_BM
@@ -154,21 +146,9 @@ module VARIANT_DEFAULTS_MOD
   use ESDLAY_MOD, only: ESDLAY_BIND, ESDLAY_IFACE
   use ESFIXH_FAMILY_MOD, only: ESFIXH_FAMILY
   use ESFIXH_MOD, only: ESFIXH_BIND, ESFIXH_IFACE
-  use ESGENT_FAMILY_MOD, only: ESGENT_FAMILY
-  use ESGENT_MOD, only: ESGENT_BIND, ESGENT_IFACE
-  use ESINIT_FAMILY_MOD, only: ESEZCR_FAMILY, ESINIT_FAMILY
-  use ESINIT_MOD, only: ESEZCR_BIND, ESEZCR_IFACE, ESINIT_BIND, ESINIT_IFACE
-  use ESIN_FAMILY_MOD, only: ESIN_FAMILY, ESKEY_FAMILY, ESNOAU_FAMILY
-  use ESIN_MOD, only: ESIN_BIND, ESIN_IFACE, ESKEY_BIND, ESKEY_IFACE, ESNOAU_BIND, ESNOAU_IFACE
-  use ESMSGS_FAMILY_MOD, only: ESMSGS_FAMILY
-  use ESMSGS_MOD, only: ESMSGS_BIND, ESMSGS_IFACE
   use ESNSPE_AK_MOD, only: ESNSPE_AK
   use ESNSPE_ESTB_MOD, only: ESNSPE_ESTB
   use ESNSPE_MOD, only: ESNSPE_ARGS5_AK_BIND, ESNSPE_ARGS5_AK_IFACE, ESNSPE_ARGS5_BIND, ESNSPE_ARGS5_IFACE
-  use ESNUTR_FAMILY_MOD, only: ESNUTR_FAMILY
-  use ESNUTR_MOD, only: ESNUTR_BIND, ESNUTR_IFACE
-  use ESOUT_FAMILY_MOD, only: ESOUT_FAMILY
-  use ESOUT_MOD, only: ESOUT_BIND, ESOUT_IFACE
   use ESPADV_AK_MOD, only: ESPADV_AK
   use ESPADV_CI_MOD, only: ESPADV_CI
   use ESPADV_FAMILY_MOD, only: ESPADV_FAMILY
@@ -212,8 +192,6 @@ module VARIANT_DEFAULTS_MOD
   use ESTPP_AK_MOD, only: ESTPP_AK
   use ESTPP_ESTB_MOD, only: ESTPP_ESTB
   use ESTPP_MOD, only: ESTPP_ARGS2_BIND, ESTPP_ARGS2_IFACE, ESTPP_ARGS5_BIND, ESTPP_ARGS5_IFACE
-  use ESUCKR_FAMILY_MOD, only: ESUCKR_FAMILY
-  use ESUCKR_MOD, only: ESUCKR_BIND, ESUCKR_IFACE
   use ESXCSH_AK_MOD, only: ESXCSH_AK
   use ESXCSH_FAMILY_MOD, only: ESXCSH_FAMILY
   use ESXCSH_MOD, only: ESXCSH_ARGS5_BIND, ESXCSH_ARGS5_IFACE, ESXCSH_ARGS6_BIND, ESXCSH_ARGS6_IFACE
@@ -311,20 +289,10 @@ module VARIANT_DEFAULTS_MOD
   use FMCROW_FAMILY_MOD, only: FMCROW_FAMILY
   use FMCROW_MOD, only: FMCROW_BIND, FMCROW_IFACE
   use FMCROW_VBASE_MOD, only: FMCROW_VBASE
-  use FMFOUT_MOD, only: FMFOUT_BIND, FMFOUT_IFACE
-  use FMFOUT_FAMILY_MOD, only: FMFOUT_FAMILY
-  use FMIN_FAMILY_MOD, only: FMIN_FAMILY, FMKEYDMP_FAMILY, FMKEYRDR_FAMILY, FMKEY_FAMILY
-  use FMIN_MOD, only: FMIN_BIND, FMIN_IFACE, FMKEYDMP_BIND, FMKEYDMP_IFACE, FMKEYRDR_BIND, FMKEYRDR_IFACE, &
-       &FMKEY_BIND, FMKEY_IFACE
-  use FMPOFL_FAMILY_MOD, only: FMPOFL_FAMILY, FMPOFL_FMPTRH_FAMILY, FMPOFL_NPROB_FAMILY
-  use FMPOFL_MOD, only: FMPOFL_BIND, FMPOFL_FMPTRH_BIND, FMPOFL_FMPTRH_IFACE, FMPOFL_IFACE, FMPOFL_NPROB_BIND, &
-       &FMPOFL_NPROB_IFACE
   use FMSFALL_FAMILY_MOD, only: FMSFALL_FAMILY
   use FMSFALL_MOD, only: FMSFALL_BIND, FMSFALL_IFACE
   use FMSFALL_SO_MOD, only: FMSFALL_SO
   use FMSFALL_VUT_MOD, only: FMSFALL_VUT
-  use FMSOUT_FAMILY_MOD, only: FMSOUT_FAMILY
-  use FMSOUT_MOD, only: FMSOUT_BIND, FMSOUT_IFACE
   use FMSVOL_BASE_MOD, only: FMSVL2_BASE, FMSVOL_BASE
   use FMSVOL_BC_MOD, only: FMSVL2_BC, FMSVOL_BC
   use FMSVOL_MOD, only: FMSVL2_BIND, FMSVL2_IFACE, FMSVOL_BIND, FMSVOL_IFACE
@@ -343,12 +311,8 @@ module VARIANT_DEFAULTS_MOD
   use FORMCL_BASE_MOD, only: FORMCL_BASE
   use FORMCL_FAMILY_MOD, only: FORMCL_FAMILY
   use FORMCL_MOD, only: FORMCL_BIND, FORMCL_IFACE
-  use FVSSTD_FAMILY_MOD, only: FVSSTD_FAMILY
-  use FVSSTD_MOD, only: FVSSTD_BIND, FVSSTD_IFACE
   use FVSVOL_VVOLUME_MOD, only: NATCRS_VVOLUME, OBFVOL_VVOLUME, OCFVOL_VVOLUME
   use GETORGV_ORGANON_MOD, only: GETORGV_ORGANON
-  use GRINIT_FAMILY_MOD, only: GRINIT_FAMILY
-  use GRINIT_MOD, only: GRINIT_BIND, GRINIT_IFACE
   use HABTYP_AK_MOD, only: HABTYP_AK
   use HABTYP_BC_MOD, only: HABTYP_BC
   use HABTYP_CI_MOD, only: HABTYP_CI
@@ -398,8 +362,6 @@ module VARIANT_DEFAULTS_MOD
   use HTGF_TT_MOD, only: HTCONS_TT, HTGF_TT
   use HTGF_UT_MOD, only: HTCONS_UT, HTGF_UT
   use HTGF_WS_MOD, only: HTCONS_WS, HTGF_WS
-  use INITRE_MOD, only: INITRE_BIND, INITRE_IFACE
-  use INITRE_FAMILY_MOD, only: INITRE_FAMILY
   use LOGS_EM_MOD, only: LOGS_EM
   use LOGS_FAMILY_MOD, only: LOGS_FAMILY
   use LOGS_MOD, only: LOGS_ARGS10_BIND, LOGS_ARGS10_IFACE, LOGS_ARGS7_BIND, LOGS_ARGS7_IFACE
@@ -511,8 +473,6 @@ module VARIANT_DEFAULTS_MOD
   use SPCTRN_ON_MOD, only: SPCTRN_ON
   use SPCTRN_VIE_MOD, only: SPCTRN_VIE
   use SPCTRN_VLS_MOD, only: SPCTRN_VLS
-  use SUMOUT_FAMILY_MOD, only: SUMOUT_FAMILY
-  use SUMOUT_MOD, only: SUMOUT_BIND, SUMOUT_IFACE
   use VARMRT_FAMILY_MOD, only: VARMRT_FAMILY
   use VARMRT_MOD, only: VARMRT_ARGS3_BIND, VARMRT_ARGS3_IFACE, VARMRT_ARGS4_BIND, VARMRT_ARGS4_IFACE
   use VARMRT_ON_MOD, only: VARMRT_ON
@@ -547,7 +507,6 @@ module VARIANT_DEFAULTS_MOD
     procedure(BFVOL_IFACE), pointer, nopass :: BFVOL => null()
     procedure(BRATIO_IFACE), pointer, nopass :: BRATIO => null()
     procedure(CCFCAL_IFACE), pointer, nopass :: CCFCAL => null()
-    procedure(CFTOPK_IFACE), pointer, nopass :: CFTOPK => null()
     procedure(CFVOL_IFACE), pointer, nopass :: CFVOL => null()
     procedure(CLACTV_IFACE), pointer, nopass :: CLACTV => null()
     procedure(CLAUESTB_IFACE), pointer, nopass :: CLAUESTB => null()
@@ -574,13 +533,10 @@ module VARIANT_DEFAULTS_MOD
     procedure(CVOUT_IFACE), pointer, nopass :: CVOUT => null()
     procedure(CVPUT_IFACE), pointer, nopass :: CVPUT => null()
     procedure(CWCALC_IFACE), pointer, nopass :: CWCALC => null()
-    procedure(DBSFMPF_IFACE), pointer, nopass :: DBSFMPF => null()
-    procedure(DBSSTANDIN_IFACE), pointer, nopass :: DBSSTANDIN => null()
     procedure(DBSSUMRY2_IFACE), pointer, nopass :: DBSSUMRY2 => null()
     procedure(DBSSUMRY_ARGS28_IFACE), pointer, nopass :: DBSSUMRY_ARGS28 => null()
     procedure(DBSSUMRY_ARGS30_IFACE), pointer, nopass :: DBSSUMRY_ARGS30 => null()
     procedure(DGBND_IFACE), pointer, nopass :: DGBND => null()
-    procedure(DISPLY_IFACE), pointer, nopass :: DISPLY => null()
     procedure(DUBSCR_ARGS2_IFACE), pointer, nopass :: DUBSCR_ARGS2 => null()
     procedure(DUBSCR_ARGS5_IFACE), pointer, nopass :: DUBSCR_ARGS5 => null()
     procedure(DUBSCR_ARGS6_IFACE), pointer, nopass :: DUBSCR_ARGS6 => null()
@@ -602,18 +558,9 @@ module VARIANT_DEFAULTS_MOD
     procedure(ESADVH_ARGS9_IFACE), pointer, nopass :: ESADVH_ARGS9 => null()
     procedure(ESASID_IFACE), pointer, nopass :: ESASID => null()
     procedure(ESDLAY_IFACE), pointer, nopass :: ESDLAY => null()
-    procedure(ESEZCR_IFACE), pointer, nopass :: ESEZCR => null()
     procedure(ESFIXH_IFACE), pointer, nopass :: ESFIXH => null()
-    procedure(ESGENT_IFACE), pointer, nopass :: ESGENT => null()
-    procedure(ESIN_IFACE), pointer, nopass :: ESIN => null()
-    procedure(ESINIT_IFACE), pointer, nopass :: ESINIT => null()
-    procedure(ESKEY_IFACE), pointer, nopass :: ESKEY => null()
-    procedure(ESMSGS_IFACE), pointer, nopass :: ESMSGS => null()
-    procedure(ESNOAU_IFACE), pointer, nopass :: ESNOAU => null()
     procedure(ESNSPE_ARGS5_IFACE), pointer, nopass :: ESNSPE_ARGS5 => null()
     procedure(ESNSPE_ARGS5_AK_IFACE), pointer, nopass :: ESNSPE_ARGS5_AK => null()
-    procedure(ESNUTR_IFACE), pointer, nopass :: ESNUTR => null()
-    procedure(ESOUT_IFACE), pointer, nopass :: ESOUT => null()
     procedure(ESPADV_ARGS0_IFACE), pointer, nopass :: ESPADV_ARGS0 => null()
     procedure(ESPADV_ARGS1_IFACE), pointer, nopass :: ESPADV_ARGS1 => null()
     procedure(ESPREP_ARGS3_IFACE), pointer, nopass :: ESPREP_ARGS3 => null()
@@ -634,7 +581,6 @@ module VARIANT_DEFAULTS_MOD
     procedure(ESTOCK_ARGS6_IFACE), pointer, nopass :: ESTOCK_ARGS6 => null()
     procedure(ESTPP_ARGS2_IFACE), pointer, nopass :: ESTPP_ARGS2 => null()
     procedure(ESTPP_ARGS5_IFACE), pointer, nopass :: ESTPP_ARGS5 => null()
-    procedure(ESUCKR_IFACE), pointer, nopass :: ESUCKR => null()
     procedure(ESXCSH_ARGS5_IFACE), pointer, nopass :: ESXCSH_ARGS5 => null()
     procedure(ESXCSH_ARGS6_IFACE), pointer, nopass :: ESXCSH_ARGS6 => null()
     procedure(FFERT_IFACE), pointer, nopass :: FFERT => null()
@@ -647,16 +593,7 @@ module VARIANT_DEFAULTS_MOD
     procedure(FMCONS_IFACE), pointer, nopass :: FMCONS => null()
     procedure(FMCROW_IFACE), pointer, nopass :: FMCROW => null()
     procedure(FMCROWW_IFACE), pointer, nopass :: FMCROWW => null()
-    procedure(FMFOUT_IFACE), pointer, nopass :: FMFOUT => null()
-    procedure(FMIN_IFACE), pointer, nopass :: FMIN => null()
-    procedure(FMKEY_IFACE), pointer, nopass :: FMKEY => null()
-    procedure(FMKEYDMP_IFACE), pointer, nopass :: FMKEYDMP => null()
-    procedure(FMKEYRDR_IFACE), pointer, nopass :: FMKEYRDR => null()
-    procedure(FMPOFL_IFACE), pointer, nopass :: FMPOFL => null()
-    procedure(FMPOFL_FMPTRH_IFACE), pointer, nopass :: FMPOFL_FMPTRH => null()
-    procedure(FMPOFL_NPROB_IFACE), pointer, nopass :: FMPOFL_NPROB => null()
     procedure(FMSFALL_IFACE), pointer, nopass :: FMSFALL => null()
-    procedure(FMSOUT_IFACE), pointer, nopass :: FMSOUT => null()
     procedure(FMSVL2_IFACE), pointer, nopass :: FMSVL2 => null()
     procedure(FMSVOL_IFACE), pointer, nopass :: FMSVOL => null()
     procedure(FMVINIT_IFACE), pointer, nopass :: FMVINIT => null()
@@ -664,11 +601,9 @@ module VARIANT_DEFAULTS_MOD
     procedure(FNDAG_ARGS7_IFACE), pointer, nopass :: FNDAG_ARGS7 => null()
     procedure(FORKOD_IFACE), pointer, nopass :: FORKOD => null()
     procedure(FORMCL_IFACE), pointer, nopass :: FORMCL => null()
-    procedure(FVSSTD_IFACE), pointer, nopass :: FVSSTD => null()
     procedure(GETDUNN_IFACE), pointer, nopass :: GETDUNN => null()
     procedure(GETISPRETENDACTIVE_IFACE), pointer, nopass :: GETISPRETENDACTIVE => null()
     procedure(GETORGV_IFACE), pointer, nopass :: GETORGV => null()
-    procedure(GRINIT_IFACE), pointer, nopass :: GRINIT => null()
     procedure(HABTYP_LEN10_IFACE), pointer, nopass :: HABTYP_LEN10 => null()
     procedure(HABTYP_LEN20_IFACE), pointer, nopass :: HABTYP_LEN20 => null()
     procedure(HTCALC_ARGS11_IFACE), pointer, nopass :: HTCALC_ARGS11 => null()
@@ -679,7 +614,6 @@ module VARIANT_DEFAULTS_MOD
     procedure(HTCONS_IFACE), pointer, nopass :: HTCONS => null()
     procedure(HTDBH_IFACE), pointer, nopass :: HTDBH => null()
     procedure(HTGF_IFACE), pointer, nopass :: HTGF => null()
-    procedure(INITRE_IFACE), pointer, nopass :: INITRE => null()
     procedure(LOGS_ARGS10_IFACE), pointer, nopass :: LOGS_ARGS10 => null()
     procedure(LOGS_ARGS7_IFACE), pointer, nopass :: LOGS_ARGS7 => null()
     procedure(MAICAL_IFACE), pointer, nopass :: MAICAL => null()
@@ -759,7 +693,6 @@ module VARIANT_DEFAULTS_MOD
     procedure(SNGCOE_IFACE), pointer, nopass :: SNGCOE => null()
     procedure(SPCTRN_IFACE), pointer, nopass :: SPCTRN => null()
     procedure(SPRTHT_IFACE), pointer, nopass :: SPRTHT => null()
-    procedure(SUMOUT_IFACE), pointer, nopass :: SUMOUT => null()
     procedure(VARMRT_ARGS3_IFACE), pointer, nopass :: VARMRT_ARGS3 => null()
     procedure(VARMRT_ARGS4_IFACE), pointer, nopass :: VARMRT_ARGS4 => null()
     procedure(VOLEQDEF_IFACE), pointer, nopass :: VOLEQDEF => null()
@@ -863,7 +796,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_AK, &
            &CCFCAL=CCFCAL_AK, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
@@ -890,12 +822,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_AK, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -911,16 +840,7 @@ contains
            &ESADVH_ARGS7=ESADVH_AK, &
            &ESASID=ESASID_VESTB, &
            &ESDLAY=ESDLAY_AK, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
            &ESNSPE_ARGS5_AK=ESNSPE_AK, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS1=ESPADV_AK, &
            &ESPREP_ARGS3=ESPREP_AK, &
            &ESPSUB_ARGS1=ESPSUB_AK, &
@@ -931,7 +851,6 @@ contains
            &ESTIME_ARGS0=ESTIME_AK, &
            &ESTOCK_ARGS6=ESTOCK_AK, &
            &ESTPP_ARGS5=ESTPP_AK, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS5=ESXCSH_AK, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -943,31 +862,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_AK, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS8=HTCALC_AK, &
            &HTCONS=HTCONS_AK, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_AK, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_AK, &
            &MISACT=MISACT_MISTOE, &
@@ -1028,7 +935,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('BC')
@@ -1042,7 +948,6 @@ contains
            &AUTSTK=AUTSTK_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_BC, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_BC, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -1069,12 +974,9 @@ contains
            &CVOUT=CVOUT_STUB, &
            &CVPUT=CVPUT_STUB, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_METRIC, &
            &DBSSUMRY_ARGS28=DBSSUMRY_METRIC, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8_BC=DUBSCR_BC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_STUB, &
@@ -1088,21 +990,11 @@ contains
            &ECSTATUS=ECSTATUS_STUB, &
            &ECVOL=ECVOL_STUB, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_STUB, &
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_IE, &
@@ -1113,29 +1005,17 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BC, &
            &FMSVOL=FMSVOL_BC, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_BC, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_STUB, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN20=HABTYP_BC, &
            &HTCONS=HTCONS_BC, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_BC, &
-           &INITRE=INITRE_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -1191,7 +1071,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_BC, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_BC, &
            &VOLS=VOLS_BC)
     case ('BM')
@@ -1206,7 +1085,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_BM, &
            &CCFCAL=CCFCAL_BM, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -1233,12 +1111,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_BM, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1253,21 +1128,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_BM, &
@@ -1278,31 +1143,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_BM, &
            &HTCONS=HTCONS_BM, &
            &HTDBH=HTDBH_BM, &
            &HTGF=HTGF_BM, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_EM, &
            &MAICAL=MAICAL_BM, &
            &MISACT=MISACT_MISTOE, &
@@ -1364,7 +1217,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('CA')
@@ -1379,7 +1231,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -1406,12 +1257,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_CA, &
            &DUNN=DUNN_VBASE, &
            &ECCALC=ECCALC_ECON, &
@@ -1426,21 +1274,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_CA, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CA, &
@@ -1451,32 +1289,20 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_CA, &
            &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_CA, &
            &HTGF=HTGF_CALIFORNIA, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -1539,7 +1365,6 @@ contains
            &SNGCOE=SNGCOE_CA, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -1555,7 +1380,6 @@ contains
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_CI, &
            &CCFCAL=CCFCAL_CI, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -1582,12 +1406,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_CI, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1603,17 +1424,8 @@ contains
            &ESADVH_ARGS9=ESADVH_CI, &
            &ESASID=ESASID_VESTB, &
            &ESDLAY=ESDLAY_FAMILY, &
-           &ESEZCR=ESEZCR_FAMILY, &
            &ESFIXH=ESFIXH_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_CI, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
            &ESPSUB_ARGS0=ESPSUB_FAMILY, &
@@ -1624,7 +1436,6 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -1636,30 +1447,18 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_CI, &
            &HTCONS=HTCONS_CI, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_CI, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -1721,7 +1520,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('CR')
@@ -1737,7 +1535,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_ROCKIES, &
            &CCFCAL=CCFCAL_CR, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -1764,12 +1561,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_CR, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1783,21 +1577,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CR, &
@@ -1808,31 +1592,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_VUT, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FNDAG_ARGS7=FNDAG_CR, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_CR, &
            &HTCONS=HTCONS_CR, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_CR, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_CR, &
            &MISACT=MISACT_MISTOE, &
@@ -1892,7 +1664,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -1909,7 +1680,6 @@ contains
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_KT, &
            &CCFCAL=CCFCAL_LS, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_LS, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
@@ -1936,12 +1706,9 @@ contains
            &CVOUT=CVOUT_STUB, &
            &CVPUT=CVPUT_STUB, &
            &CWCALC=CWCALC_LS, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
            &ECHARV=ECHARV_ECON, &
@@ -1954,21 +1721,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CS, &
@@ -1978,31 +1735,19 @@ contains
            &FMCFMD=FMCFMD_CS, &
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS10=LOGS_NC, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_STUB, &
@@ -2063,7 +1808,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -2079,7 +1823,6 @@ contains
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_EC, &
            &CCFCAL=CCFCAL_EC, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -2106,12 +1849,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_EC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2126,21 +1866,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_EC, &
@@ -2151,31 +1881,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_EC, &
            &HTCONS=HTCONS_EC, &
            &HTDBH=HTDBH_EC, &
            &HTGF=HTGF_EC, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_EM, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -2238,7 +1956,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -2255,7 +1972,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_EM, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -2282,12 +1998,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_EM, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2303,16 +2016,7 @@ contains
            &ESADVH_ARGS9=ESADVH_EM, &
            &ESASID=ESASID_VESTB, &
            &ESDLAY=ESDLAY_FAMILY, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_FAMILY, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
            &ESPSUB_ARGS0=ESPSUB_FAMILY, &
@@ -2323,7 +2027,6 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2335,30 +2038,18 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_EM, &
            &HTCONS=HTCONS_EM, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_EM, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_EM, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -2421,7 +2112,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('IE')
@@ -2437,7 +2127,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_IE, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -2464,12 +2153,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_IE, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2485,17 +2171,8 @@ contains
            &ESADVH_ARGS9=ESADVH_FAMILY, &
            &ESASID=ESASID_VESTB, &
            &ESDLAY=ESDLAY_FAMILY, &
-           &ESEZCR=ESEZCR_FAMILY, &
            &ESFIXH=ESFIXH_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_FAMILY, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
            &ESPSUB_ARGS0=ESPSUB_FAMILY, &
@@ -2506,7 +2183,6 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2518,30 +2194,18 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_IE, &
            &HTCONS=HTCONS_IE, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_IE, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -2603,7 +2267,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('KT')
@@ -2618,7 +2281,6 @@ contains
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_KT, &
            &CCFCAL=CCFCAL_KT, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -2645,12 +2307,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS5=DUBSCR_KT, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2666,16 +2325,7 @@ contains
            &ESADVH_ARGS9=ESADVH_FAMILY, &
            &ESASID=ESASID_VESTB, &
            &ESDLAY=ESDLAY_FAMILY, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_FAMILY, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
            &ESPSUB_ARGS0=ESPSUB_FAMILY, &
@@ -2686,7 +2336,6 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2698,29 +2347,17 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_BASE, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_KT, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_KT, &
            &HTCONS=HTCONS_KT, &
            &HTGF=HTGF_KT, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -2782,7 +2419,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('LS')
@@ -2798,7 +2434,6 @@ contains
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_LS, &
            &CCFCAL=CCFCAL_LS, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_LS, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
@@ -2825,12 +2460,9 @@ contains
            &CVOUT=CVOUT_STUB, &
            &CVPUT=CVPUT_STUB, &
            &CWCALC=CWCALC_LS, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
            &ECHARV=ECHARV_ECON, &
@@ -2843,21 +2475,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CS, &
@@ -2867,31 +2489,19 @@ contains
            &FMCFMD=FMCFMD_LS, &
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS10=LOGS_NC, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_STUB, &
@@ -2952,7 +2562,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -2968,7 +2577,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_NC, &
            &CCFCAL=CCFCAL_NC, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -2995,12 +2603,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_NC, &
            &DUNN=DUNN_VBASE, &
            &ECCALC=ECCALC_ECON, &
@@ -3015,21 +2620,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NC, &
@@ -3040,32 +2635,20 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_BASE, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_NC, &
            &HTCONS=HTCONS_NC, &
            &HTDBH=HTDBH_NC, &
            &HTGF=HTGF_NC, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS10=LOGS_NC, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -3127,7 +2710,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('NE')
@@ -3144,7 +2726,6 @@ contains
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_KT, &
            &CCFCAL=CCFCAL_LS, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_LS, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
@@ -3171,12 +2752,9 @@ contains
            &CVOUT=CVOUT_STUB, &
            &CVPUT=CVPUT_STUB, &
            &CWCALC=CWCALC_LS, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
            &ECHARV=ECHARV_ECON, &
@@ -3189,21 +2767,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NE, &
@@ -3213,31 +2781,19 @@ contains
            &FMCFMD=FMCFMD_AK, &
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_STUB, &
@@ -3298,7 +2854,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -3314,7 +2869,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -3341,12 +2895,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_CA, &
            &DUNN=DUNN_VBASE, &
            &ECCALC=ECCALC_ECON, &
@@ -3361,21 +2912,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_CA, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CA, &
@@ -3386,32 +2927,20 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_ORGANON, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_CA, &
            &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_CA, &
            &HTGF=HTGF_CALIFORNIA, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -3474,7 +3003,6 @@ contains
            &SNGCOE=SNGCOE_CA, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -3491,7 +3019,6 @@ contains
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_ON, &
            &CCFCAL=CCFCAL_LS, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_LS, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
@@ -3518,12 +3045,9 @@ contains
            &CVOUT=CVOUT_STUB, &
            &CVPUT=CVPUT_STUB, &
            &CWCALC=CWCALC_LS, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_METRIC, &
            &DBSSUMRY_ARGS28=DBSSUMRY_METRIC, &
            &DGBND=DGBND_ON, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_ON, &
            &ECCALC=ECCALC_STUB, &
            &ECHARV=ECHARV_STUB, &
@@ -3536,21 +3060,11 @@ contains
            &ECSTATUS=ECSTATUS_STUB, &
            &ECVOL=ECVOL_STUB, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_STUB, &
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_ON, &
@@ -3560,31 +3074,19 @@ contains
            &FMCFMD=FMCFMD_LS, &
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_STUB, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS14=HTCALC_ON, &
            &HTCONS=HTCONS_ON, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_ON, &
-           &INITRE=INITRE_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
@@ -3644,7 +3146,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_ON, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS4=VARMRT_ON, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_ON)
@@ -3660,7 +3161,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -3687,12 +3187,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WC, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -3707,21 +3204,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
@@ -3732,31 +3219,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_ORGANON, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_FAMILY, &
            &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_PACIFIC, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -3820,7 +3295,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('PN')
@@ -3835,7 +3309,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -3862,12 +3335,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WC, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -3882,21 +3352,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
@@ -3907,31 +3367,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_FAMILY, &
            &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_PACIFIC, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -3995,7 +3443,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('SN')
@@ -4010,7 +3457,6 @@ contains
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_SN, &
            &CCFCAL=CCFCAL_LS, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_LS, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
@@ -4037,12 +3483,9 @@ contains
            &CVOUT=CVOUT_STUB, &
            &CVPUT=CVPUT_STUB, &
            &CWCALC=CWCALC_LS, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_SN, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS2=DUBSCR_SN, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4056,21 +3499,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_SN, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_SN, &
@@ -4080,31 +3513,19 @@ contains
            &FMCFMD=FMCFMD_CS, &
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_SN, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_SN, &
            &HTCALC_ARGS8=HTCALC_SN, &
            &HTCONS=HTCONS_SN, &
            &HTDBH=HTDBH_SN, &
            &HTGF=HTGF_SN, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS10=LOGS_NC, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_STUB, &
@@ -4165,7 +3586,6 @@ contains
            &SNGCOE=SNGCOE_SN, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -4181,7 +3601,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_SO, &
            &CCFCAL=CCFCAL_SO, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -4208,12 +3627,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_SO, &
            &DUNN=DUNN_SO, &
            &ECCALC=ECCALC_ECON, &
@@ -4228,21 +3644,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_SO, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_SO, &
@@ -4253,31 +3659,19 @@ contains
            &FMCONS=FMCONS_SO, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_SO, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_SO, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_SO, &
            &HTCONS=HTCONS_SO, &
            &HTDBH=HTDBH_SO, &
            &HTGF=HTGF_SO, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -4340,7 +3734,6 @@ contains
            &SNGCOE=SNGCOE_SO, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('TT')
@@ -4356,7 +3749,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_ROCKIES, &
            &CCFCAL=CCFCAL_FAMILY, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -4383,12 +3775,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_TT, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4402,21 +3791,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_FAMILY, &
@@ -4427,31 +3806,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_VUT, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FNDAG_ARGS5=FNDAG_UT, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCONS=HTCONS_TT, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_TT, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_EM, &
            &MAICAL=MAICAL_BM, &
            &MISACT=MISACT_MISTOE, &
@@ -4514,7 +3881,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('UT')
@@ -4530,7 +3896,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_ROCKIES, &
            &CCFCAL=CCFCAL_FAMILY, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -4557,12 +3922,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_UT, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4576,21 +3938,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_FAMILY, &
@@ -4601,31 +3953,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_VUT, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FNDAG_ARGS5=FNDAG_UT, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCONS=HTCONS_UT, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_UT, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -4686,7 +4026,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('WC')
@@ -4701,7 +4040,6 @@ contains
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_WC, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -4728,12 +4066,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WC, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4748,21 +4083,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
@@ -4773,31 +4098,19 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_FAMILY, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_FAMILY, &
            &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_WC, &
            &HTGF=HTGF_PACIFIC, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -4861,7 +4174,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
     case ('WS')
@@ -4876,7 +4188,6 @@ contains
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_WS, &
            &CCFCAL=CCFCAL_WS, &
-           &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
@@ -4903,12 +4214,9 @@ contains
            &CVOUT=CVOUT_COVR, &
            &CVPUT=CVPUT_PG, &
            &CWCALC=CWCALC_VIE, &
-           &DBSFMPF=DBSFMPF_FAMILY, &
-           &DBSSTANDIN=DBSSTANDIN_FAMILY, &
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WS, &
-           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WS, &
            &DUNN=DUNN_WS, &
            &ECCALC=ECCALC_ECON, &
@@ -4922,21 +4230,11 @@ contains
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
-           &ESEZCR=ESEZCR_FAMILY, &
-           &ESGENT=ESGENT_FAMILY, &
-           &ESIN=ESIN_FAMILY, &
-           &ESINIT=ESINIT_FAMILY, &
-           &ESKEY=ESKEY_FAMILY, &
-           &ESMSGS=ESMSGS_FAMILY, &
-           &ESNOAU=ESNOAU_FAMILY, &
-           &ESNUTR=ESNUTR_FAMILY, &
-           &ESOUT=ESOUT_FAMILY, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WS, &
            &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WS, &
@@ -4947,32 +4245,20 @@ contains
            &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
-           &FMFOUT=FMFOUT_FAMILY, &
-           &FMIN=FMIN_FAMILY, &
-           &FMKEY=FMKEY_FAMILY, &
-           &FMKEYDMP=FMKEYDMP_FAMILY, &
-           &FMKEYRDR=FMKEYRDR_FAMILY, &
-           &FMPOFL=FMPOFL_FAMILY, &
-           &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
-           &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
-           &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_WS, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_WS, &
            &HTCONS=HTCONS_WS, &
            &HTDBH=HTDBH_WS, &
            &HTGF=HTGF_WS, &
-           &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
@@ -5034,7 +4320,6 @@ contains
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
            &VOLS=VOLS_FAMILY)
@@ -5055,7 +4340,6 @@ contains
     if (associated(DEFAULT%BFVOL)) call BFVOL_BIND(DEFAULT%BFVOL)
     if (associated(DEFAULT%BRATIO)) call BRATIO_BIND(DEFAULT%BRATIO)
     if (associated(DEFAULT%CCFCAL)) call CCFCAL_BIND(DEFAULT%CCFCAL)
-    if (associated(DEFAULT%CFTOPK)) call CFTOPK_BIND(DEFAULT%CFTOPK)
     if (associated(DEFAULT%CFVOL)) call CFVOL_BIND(DEFAULT%CFVOL)
     if (associated(DEFAULT%CLACTV)) call CLACTV_BIND(DEFAULT%CLACTV)
     if (associated(DEFAULT%CLAUESTB)) call CLAUESTB_BIND(DEFAULT%CLAUESTB)
@@ -5082,13 +4366,10 @@ contains
     if (associated(DEFAULT%CVOUT)) call CVOUT_BIND(DEFAULT%CVOUT)
     if (associated(DEFAULT%CVPUT)) call CVPUT_BIND(DEFAULT%CVPUT)
     if (associated(DEFAULT%CWCALC)) call CWCALC_BIND(DEFAULT%CWCALC)
-    if (associated(DEFAULT%DBSFMPF)) call DBSFMPF_BIND(DEFAULT%DBSFMPF)
-    if (associated(DEFAULT%DBSSTANDIN)) call DBSSTANDIN_BIND(DEFAULT%DBSSTANDIN)
     if (associated(DEFAULT%DBSSUMRY2)) call DBSSUMRY2_BIND(DEFAULT%DBSSUMRY2)
     if (associated(DEFAULT%DBSSUMRY_ARGS28)) call DBSSUMRY_ARGS28_BIND(DEFAULT%DBSSUMRY_ARGS28)
     if (associated(DEFAULT%DBSSUMRY_ARGS30)) call DBSSUMRY_ARGS30_BIND(DEFAULT%DBSSUMRY_ARGS30)
     if (associated(DEFAULT%DGBND)) call DGBND_BIND(DEFAULT%DGBND)
-    if (associated(DEFAULT%DISPLY)) call DISPLY_BIND(DEFAULT%DISPLY)
     if (associated(DEFAULT%DUBSCR_ARGS2)) call DUBSCR_ARGS2_BIND(DEFAULT%DUBSCR_ARGS2)
     if (associated(DEFAULT%DUBSCR_ARGS5)) call DUBSCR_ARGS5_BIND(DEFAULT%DUBSCR_ARGS5)
     if (associated(DEFAULT%DUBSCR_ARGS6)) call DUBSCR_ARGS6_BIND(DEFAULT%DUBSCR_ARGS6)
@@ -5110,18 +4391,9 @@ contains
     if (associated(DEFAULT%ESADVH_ARGS9)) call ESADVH_ARGS9_BIND(DEFAULT%ESADVH_ARGS9)
     if (associated(DEFAULT%ESASID)) call ESASID_BIND(DEFAULT%ESASID)
     if (associated(DEFAULT%ESDLAY)) call ESDLAY_BIND(DEFAULT%ESDLAY)
-    if (associated(DEFAULT%ESEZCR)) call ESEZCR_BIND(DEFAULT%ESEZCR)
     if (associated(DEFAULT%ESFIXH)) call ESFIXH_BIND(DEFAULT%ESFIXH)
-    if (associated(DEFAULT%ESGENT)) call ESGENT_BIND(DEFAULT%ESGENT)
-    if (associated(DEFAULT%ESIN)) call ESIN_BIND(DEFAULT%ESIN)
-    if (associated(DEFAULT%ESINIT)) call ESINIT_BIND(DEFAULT%ESINIT)
-    if (associated(DEFAULT%ESKEY)) call ESKEY_BIND(DEFAULT%ESKEY)
-    if (associated(DEFAULT%ESMSGS)) call ESMSGS_BIND(DEFAULT%ESMSGS)
-    if (associated(DEFAULT%ESNOAU)) call ESNOAU_BIND(DEFAULT%ESNOAU)
     if (associated(DEFAULT%ESNSPE_ARGS5)) call ESNSPE_ARGS5_BIND(DEFAULT%ESNSPE_ARGS5)
     if (associated(DEFAULT%ESNSPE_ARGS5_AK)) call ESNSPE_ARGS5_AK_BIND(DEFAULT%ESNSPE_ARGS5_AK)
-    if (associated(DEFAULT%ESNUTR)) call ESNUTR_BIND(DEFAULT%ESNUTR)
-    if (associated(DEFAULT%ESOUT)) call ESOUT_BIND(DEFAULT%ESOUT)
     if (associated(DEFAULT%ESPADV_ARGS0)) call ESPADV_ARGS0_BIND(DEFAULT%ESPADV_ARGS0)
     if (associated(DEFAULT%ESPADV_ARGS1)) call ESPADV_ARGS1_BIND(DEFAULT%ESPADV_ARGS1)
     if (associated(DEFAULT%ESPREP_ARGS3)) call ESPREP_ARGS3_BIND(DEFAULT%ESPREP_ARGS3)
@@ -5142,7 +4414,6 @@ contains
     if (associated(DEFAULT%ESTOCK_ARGS6)) call ESTOCK_ARGS6_BIND(DEFAULT%ESTOCK_ARGS6)
     if (associated(DEFAULT%ESTPP_ARGS2)) call ESTPP_ARGS2_BIND(DEFAULT%ESTPP_ARGS2)
     if (associated(DEFAULT%ESTPP_ARGS5)) call ESTPP_ARGS5_BIND(DEFAULT%ESTPP_ARGS5)
-    if (associated(DEFAULT%ESUCKR)) call ESUCKR_BIND(DEFAULT%ESUCKR)
     if (associated(DEFAULT%ESXCSH_ARGS5)) call ESXCSH_ARGS5_BIND(DEFAULT%ESXCSH_ARGS5)
     if (associated(DEFAULT%ESXCSH_ARGS6)) call ESXCSH_ARGS6_BIND(DEFAULT%ESXCSH_ARGS6)
     if (associated(DEFAULT%FFERT)) call FFERT_BIND(DEFAULT%FFERT)
@@ -5155,16 +4426,7 @@ contains
     if (associated(DEFAULT%FMCONS)) call FMCONS_BIND(DEFAULT%FMCONS)
     if (associated(DEFAULT%FMCROW)) call FMCROW_BIND(DEFAULT%FMCROW)
     if (associated(DEFAULT%FMCROWW)) call FMCROWW_BIND(DEFAULT%FMCROWW)
-    if (associated(DEFAULT%FMFOUT)) call FMFOUT_BIND(DEFAULT%FMFOUT)
-    if (associated(DEFAULT%FMIN)) call FMIN_BIND(DEFAULT%FMIN)
-    if (associated(DEFAULT%FMKEY)) call FMKEY_BIND(DEFAULT%FMKEY)
-    if (associated(DEFAULT%FMKEYDMP)) call FMKEYDMP_BIND(DEFAULT%FMKEYDMP)
-    if (associated(DEFAULT%FMKEYRDR)) call FMKEYRDR_BIND(DEFAULT%FMKEYRDR)
-    if (associated(DEFAULT%FMPOFL)) call FMPOFL_BIND(DEFAULT%FMPOFL)
-    if (associated(DEFAULT%FMPOFL_FMPTRH)) call FMPOFL_FMPTRH_BIND(DEFAULT%FMPOFL_FMPTRH)
-    if (associated(DEFAULT%FMPOFL_NPROB)) call FMPOFL_NPROB_BIND(DEFAULT%FMPOFL_NPROB)
     if (associated(DEFAULT%FMSFALL)) call FMSFALL_BIND(DEFAULT%FMSFALL)
-    if (associated(DEFAULT%FMSOUT)) call FMSOUT_BIND(DEFAULT%FMSOUT)
     if (associated(DEFAULT%FMSVL2)) call FMSVL2_BIND(DEFAULT%FMSVL2)
     if (associated(DEFAULT%FMSVOL)) call FMSVOL_BIND(DEFAULT%FMSVOL)
     if (associated(DEFAULT%FMVINIT)) call FMVINIT_BIND(DEFAULT%FMVINIT)
@@ -5172,11 +4434,9 @@ contains
     if (associated(DEFAULT%FNDAG_ARGS7)) call FNDAG_ARGS7_BIND(DEFAULT%FNDAG_ARGS7)
     if (associated(DEFAULT%FORKOD)) call FORKOD_BIND(DEFAULT%FORKOD)
     if (associated(DEFAULT%FORMCL)) call FORMCL_BIND(DEFAULT%FORMCL)
-    if (associated(DEFAULT%FVSSTD)) call FVSSTD_BIND(DEFAULT%FVSSTD)
     if (associated(DEFAULT%GETDUNN)) call GETDUNN_BIND(DEFAULT%GETDUNN)
     if (associated(DEFAULT%GETISPRETENDACTIVE)) call GETISPRETENDACTIVE_BIND(DEFAULT%GETISPRETENDACTIVE)
     if (associated(DEFAULT%GETORGV)) call GETORGV_BIND(DEFAULT%GETORGV)
-    if (associated(DEFAULT%GRINIT)) call GRINIT_BIND(DEFAULT%GRINIT)
     if (associated(DEFAULT%HABTYP_LEN10)) call HABTYP_LEN10_BIND(DEFAULT%HABTYP_LEN10)
     if (associated(DEFAULT%HABTYP_LEN20)) call HABTYP_LEN20_BIND(DEFAULT%HABTYP_LEN20)
     if (associated(DEFAULT%HTCALC_ARGS11)) call HTCALC_ARGS11_BIND(DEFAULT%HTCALC_ARGS11)
@@ -5187,7 +4447,6 @@ contains
     if (associated(DEFAULT%HTCONS)) call HTCONS_BIND(DEFAULT%HTCONS)
     if (associated(DEFAULT%HTDBH)) call HTDBH_BIND(DEFAULT%HTDBH)
     if (associated(DEFAULT%HTGF)) call HTGF_BIND(DEFAULT%HTGF)
-    if (associated(DEFAULT%INITRE)) call INITRE_BIND(DEFAULT%INITRE)
     if (associated(DEFAULT%LOGS_ARGS10)) call LOGS_ARGS10_BIND(DEFAULT%LOGS_ARGS10)
     if (associated(DEFAULT%LOGS_ARGS7)) call LOGS_ARGS7_BIND(DEFAULT%LOGS_ARGS7)
     if (associated(DEFAULT%MAICAL)) call MAICAL_BIND(DEFAULT%MAICAL)
@@ -5267,7 +4526,6 @@ contains
     if (associated(DEFAULT%SNGCOE)) call SNGCOE_BIND(DEFAULT%SNGCOE)
     if (associated(DEFAULT%SPCTRN)) call SPCTRN_BIND(DEFAULT%SPCTRN)
     if (associated(DEFAULT%SPRTHT)) call SPRTHT_BIND(DEFAULT%SPRTHT)
-    if (associated(DEFAULT%SUMOUT)) call SUMOUT_BIND(DEFAULT%SUMOUT)
     if (associated(DEFAULT%VARMRT_ARGS3)) call VARMRT_ARGS3_BIND(DEFAULT%VARMRT_ARGS3)
     if (associated(DEFAULT%VARMRT_ARGS4)) call VARMRT_ARGS4_BIND(DEFAULT%VARMRT_ARGS4)
     if (associated(DEFAULT%VOLEQDEF)) call VOLEQDEF_BIND(DEFAULT%VOLEQDEF)

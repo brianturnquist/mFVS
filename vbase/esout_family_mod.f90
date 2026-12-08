@@ -9,16 +9,16 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   ESOUT_ESTB  estb/esout.f  AK, CI, EM, IE, KT
 !   ESOUT_STRP  strp/esout.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESOUT_FAMILY_MOD
+module ESOUT_MOD
   implicit none
   private
-  public :: ESOUT_FAMILY
+  public :: ESOUT
 
   integer, parameter :: ESOUT_RETRY_DELAY_ESTB = 100, ESOUT_RETRY_DELAY_STRP = 1
 
 contains
 
-  subroutine ESOUT_FAMILY (LFG)
+  subroutine ESOUT (LFG)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -30,7 +30,7 @@ contains
     case ('BC','BM','CA','CR','CS','EC','LS','NC','NE','OC','ON','OP','PN','SN','SO','TT','UT','WC','WS')
       call COPY_ESTABLISHMENT_REPORT(OMIT_BLANK_ITEM=.false., RETRY_DELAY=ESOUT_RETRY_DELAY_STRP)
     case default
-      call DISPATCH_UNBOUND('ESOUT_FAMILY')
+      call DISPATCH_UNBOUND('ESOUT')
     end select
 
   contains
@@ -104,6 +104,6 @@ contains
       return
     end subroutine COPY_ESTABLISHMENT_REPORT
 
-  end subroutine ESOUT_FAMILY
+  end subroutine ESOUT
 
-end module ESOUT_FAMILY_MOD
+end module ESOUT_MOD

@@ -12,17 +12,17 @@
 !   ESINIT_CI    ci/esinit.f    CI
 !   ESINIT_ESTB  estb/esinit.f  AK, EM, IE, KT
 !   ESINIT_STRP  strp/esinit.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESINIT_FAMILY_MOD
+module ESINIT_MOD
   implicit none
   private
-  public :: ESINIT_FAMILY, ESEZCR_FAMILY
+  public :: ESINIT, ESEZCR
 
   real, parameter :: ESINIT_STOADJ_ESTB = 1.0, ESINIT_STOADJ_CI = 0.0, ESINIT_STOADJ_STRP = 0.0
   integer, parameter :: ESINIT_DELAY_USFS = 100, ESINIT_DELAY_STRP = 1
 
 contains
 
-  subroutine ESINIT_FAMILY
+  subroutine ESINIT
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     use ESHAP2_MOD, only: NSTK => SUMPRB_INT
@@ -64,7 +64,7 @@ contains
     case ('BC','BM','CA','CR','CS','EC','LS','NC','NE','OC','ON','OP','PN','SN','SO','TT','UT','WC','WS')
       call INIT_ESTABLISHMENT(STRP_NSTK,STRP_NAME,ESINIT_STOADJ_STRP,.false.,.false.,ESINIT_DELAY_STRP)
     case default
-      call DISPATCH_UNBOUND('ESINIT_FAMILY')
+      call DISPATCH_UNBOUND('ESINIT')
     end select
 
   contains
@@ -139,9 +139,9 @@ contains
       end if
     end subroutine INIT_ESTABLISHMENT
 
-  end subroutine ESINIT_FAMILY
+  end subroutine ESINIT
 
-  subroutine ESEZCR_FAMILY (JSTND,LKECHO)
+  subroutine ESEZCR (JSTND,LKECHO)
     use ESHAP_MOD, only: INADV
     implicit none
 
@@ -155,6 +155,6 @@ contains
     30 format(T12,'(EZCRUISE OPTION IN REGENERATION ESTABLISHMENT ',&
          &'MODEL IS AUTOMATICALLY INVOKED.)'  )
     return
-  end subroutine ESEZCR_FAMILY
+  end subroutine ESEZCR
 
-end module ESINIT_FAMILY_MOD
+end module ESINIT_MOD

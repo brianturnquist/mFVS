@@ -9,14 +9,14 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   SUMOUT_METRIC  metric/vbase/sumout.f  BC, ON
 !   SUMOUT_VBASE   vbase/sumout.f         AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module SUMOUT_FAMILY_MOD
+module SUMOUT_MOD
   implicit none
   private
-  public :: SUMOUT_FAMILY
+  public :: SUMOUT
 
 contains
 
-  subroutine SUMOUT_FAMILY(IOSUM,I20,ICALLF,JOPRT,JSTND2,JSUM2,&
+  subroutine SUMOUT(IOSUM,I20,ICALLF,JOPRT,JSTND2,JSUM2,&
        &LENG,MGMID,NPLT,SAMWT,ITITLE,IPTINV)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
@@ -36,7 +36,7 @@ contains
     case ('AK','BM','CA','CI','CR','CS','EC','EM','IE','KT','LS','NC','NE','OC','OP','PN','SN','SO','TT','UT','WC','WS')
       call WRITE_SUMMARY(.false.)
     case default
-      call DISPATCH_UNBOUND('SUMOUT_FAMILY')
+      call DISPATCH_UNBOUND('SUMOUT')
     end select
 
   contains
@@ -332,6 +332,6 @@ contains
       return
     end subroutine WRITE_SUMMARY
 
-  end subroutine SUMOUT_FAMILY
+  end subroutine SUMOUT
 
-end module SUMOUT_FAMILY_MOD
+end module SUMOUT_MOD

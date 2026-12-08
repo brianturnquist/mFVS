@@ -7,14 +7,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG04b).
 !   FMSOUT_BASE  fire/base/fmsout.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 !   FMSOUT_METRIC  metric/fire/base/fmsout.f  BC, ON
-module FMSOUT_FAMILY_MOD
+module FMSOUT_MOD
   implicit none
   private
-  public :: FMSOUT_FAMILY
+  public :: FMSOUT
 
 contains
 
-  subroutine FMSOUT_FAMILY (IYR)
+  subroutine FMSOUT (IYR)
     use FMSRECORD_MOD, only: FMSRECORD
     use VARCFG_MOD, only: CFG_MAXSP
     use FMSVOL_MOD, only: FMSVOL
@@ -223,6 +223,6 @@ contains
          &TOTVLH,TOTVLS,TOTDH,TOTDS)
 
     return
-  end subroutine FMSOUT_FAMILY
+  end subroutine FMSOUT
 
-end module FMSOUT_FAMILY_MOD
+end module FMSOUT_MOD

@@ -9,14 +9,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG03s).
 !   ESNUTR_ESTB  estb/esnutr.f  AK, CI, EM, IE, KT
 !   ESNUTR_STRP  strp/esnutr.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESNUTR_FAMILY_MOD
+module ESNUTR_MOD
   implicit none
   private
-  public :: ESNUTR_FAMILY
+  public :: ESNUTR
 
 contains
 
-  subroutine ESNUTR_FAMILY
+  subroutine ESNUTR
     use RDPSRT_MOD, only: RDPSRT
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE, CFG_VARIANTCD
     use ESADDT_MOD, only: ESADDT
@@ -448,6 +448,6 @@ contains
     end if
     400 continue
     return
-  end subroutine ESNUTR_FAMILY
+  end subroutine ESNUTR
 
-end module ESNUTR_FAMILY_MOD
+end module ESNUTR_MOD

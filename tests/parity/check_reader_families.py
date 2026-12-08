@@ -1,8 +1,10 @@
 """Compare the merged FMIN, DBSSTANDIN, MISIN and MISIN0 with the routines they replaced.
 
 Each case is a keyword file that the stand keyword reader of a live FVS library
-reads twice: once with the original routine bound to the dispatcher, once with
-the merged one. FMIN decks hold generated fire keyword records. DBSSTANDIN decks
+reads twice: once with the original routine bound to a dispatcher, once with
+the merged one. The model calls FMIN and DBSSTANDIN directly, so the check brings
+back their old dispatchers (DISPATCHED) and compiles the callers against them.
+FMIN decks hold generated fire keyword records. DBSSTANDIN decks
 query generated SQLite stand tables. MISIN decks hold generated mistletoe records, and
 also run MISIN0 before each stand. As in check_initre_family.py, the two runs
 must leave the same output files and return codes, and the same bytes in the
@@ -34,12 +36,15 @@ METRIC = ("BC", "ON")
 ROUTINES = {"FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"), "DBSSTANDIN": ("DBSSTANDIN",),
             "MISIN": ("MISIN", "MISKEY", "MISIN0")}
 MODULES = ("FMIN", "DBSSTANDIN", "MISIN", "MISIN0")
+# Readers without a dispatcher since NAM01, and the sources between the driver and their calls.
+DISPATCHED = ("FMIN", "DBSSTANDIN")
+CALLERS = ("dbsqlite/dbsin_mod.f90", "vbase/initre_family_mod.f90")
 NO_MISTLETOE = ("CS", "LS", "NE", "ON", "SN")
 HEAD = ["STDIDENT", "PROBE    READER DIRECT PARITY", card("INVYEAR", 2001), card("NUMCYCLE", 2), *GROUPS]
 
 DRIVER = """\
 module PROBE_MOD
-  use FMIN_FAMILY_MOD, only: FMIN_FAMILY
+  use FMIN_MOD, only: FMIN
   use FMIN_BASE_MOD, only: FMIN_BASE
   use FMIN_METRIC_MOD, only: FMIN_METRIC
   implicit none
@@ -54,7 +59,7 @@ contains
     character(len=4) :: NSP(MAXSP,3)
     logical :: LKECHO
     if (WHICH == 'new') then
-       call FMIN_FAMILY(LEVEL,NSP,LKECHO)
+       call FMIN(LEVEL,NSP,LKECHO)
     else if (METRIC) then
        call FMIN_METRIC(LEVEL,NSP,LKECHO)
     else
@@ -72,12 +77,12 @@ program CHECK_READERS
   use CMDLINE_MOD, only: fvsGetRtnCode
   use CONTRL_MOD, only: ICL1,LSTART,LFLAG,ICYC,JOSTND
   use INITRE_MOD, only: INITRE
-  use FMIN_MOD, only: FMIN_BIND, FMKEY_BIND, FMKEYDMP_BIND, FMKEYRDR_BIND, FMKEY, FMKEYDMP
-  use FMIN_FAMILY_MOD, only: FMKEY_FAMILY, FMKEYDMP_FAMILY, FMKEYRDR_FAMILY
+  use FMIN_DISPATCH_MOD, only: FMIN_BIND, FMKEY_BIND, FMKEYDMP_BIND, FMKEYRDR_BIND, FMKEY
+  use FMIN_MOD, only: FMKEY_MERGED => FMKEY
   use FMIN_BASE_MOD, only: FMKEY_BASE, FMKEYDMP_BASE, FMKEYRDR_BASE
   use FMIN_METRIC_MOD, only: FMKEY_METRIC, FMKEYDMP_METRIC, FMKEYRDR_METRIC
-  use DBSSTANDIN_MOD, only: DBSSTANDIN_BIND
-  use DBSSTANDIN_FAMILY_MOD, only: DBSSTANDIN_FAMILY
+  use DBSSTANDIN_DISPATCH_MOD, only: DBSSTANDIN_BIND
+  use DBSSTANDIN_MOD, only: DBSSTANDIN
   use DBSSTANDIN_VDBSQLITE_MOD, only: DBSSTANDIN_VDBSQLITE
   use DBSSTANDIN_METRIC_MOD, only: DBSSTANDIN_METRIC
   use EXMIST_MOD, only: MISIN_BIND, MISIN0_BIND, MISKEY_BIND, MISKEY
@@ -110,10 +115,8 @@ program CHECK_READERS
   if (STATUS /= 0) error stop 'select'
   call FMIN_BIND(FMIN_PROBE)
   if (WHICH == 'new') then
-     call FMKEY_BIND(FMKEY_FAMILY)
-     call FMKEYDMP_BIND(FMKEYDMP_FAMILY)
-     call FMKEYRDR_BIND(FMKEYRDR_FAMILY)
-     call DBSSTANDIN_BIND(DBSSTANDIN_FAMILY)
+     call FMKEY_BIND(FMKEY_MERGED)
+     call DBSSTANDIN_BIND(DBSSTANDIN)
   else if (METRIC) then
      call FMKEY_BIND(FMKEY_METRIC)
      call FMKEYDMP_BIND(FMKEYDMP_METRIC)
@@ -438,6 +441,11 @@ def compare_case(title: str, launch, case: Path, names: list[str], stable: list[
     return None if compared["equal"] else f"{title}: output differs: {compared['errors']}"
 
 
+def through_dispatcher(text: str) -> str:
+    """Import the DISPATCHED readers from the dispatchers that the check brings back."""
+    return re.sub(rf"(?m)^(\s*use ({'|'.join(DISPATCHED)}))_MOD\b", r"\1_DISPATCH_MOD", text)
+
+
 def coverage(build: Path, source: Path) -> list[str]:
     subprocess.run([gcov_command(), "-o", str(build), str(source)], cwd=build, check=True, stdout=subprocess.DEVNULL)
     rows = [row.split(":", 2) for row in (build / f"{source.name}.gcov").read_text().splitlines()]
@@ -463,9 +471,19 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
             everyone = sorted({*everyone, *(v for _, _, served in rows for v in served)})
             sources[family] = [ROOT / source]
             for _, path, _ in rows:
-                (work / Path(path).name).write_text(git_show(revision, path))
+                (work / Path(path).name).write_text(through_dispatcher(git_show(revision, path)))
                 sources[family].append(work / Path(path).name)
         assert len(everyone) == 24
+        dispatchers, callers = [], []
+        for family in DISPATCHED:
+            dispatcher = git_show(READERS[family][1], f"dispatch/{family.lower()}_mod.f90")
+            dispatchers.append(work / f"{family.lower()}_dispatch_mod.f90")
+            dispatchers[-1].write_text(dispatcher.replace(f"module {family}_MOD", f"module {family}_DISPATCH_MOD"))
+        for path in CALLERS:
+            original = (ROOT / path).read_text()
+            callers.append(work / Path(path).name)
+            callers[-1].write_text(through_dispatcher(original))
+            assert callers[-1].read_text() != original, path
         selected = [v for v in everyone if not variants or v in variants]
         paths = [p for group in sources.values() for p in group]
         for setting in settings:
@@ -476,7 +494,7 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
             command = ["gfortran", "-g", "-w", "-cpp", f"-I{ROOT / 'common'}", f"-I{ROOT / 'fire/base/common'}",
                        f"-J{build}", f"-I{build}", f"-I{bin_dir / 'FVS_buildDir'}"]
             objects = []
-            for path in (work / "hash_state.f90", *paths, work / "driver.f90"):
+            for path in (work / "hash_state.f90", *dispatchers, *paths, *callers, work / "driver.f90"):
                 flags = FLAGS[setting] if path in paths else [f for f in FLAGS[setting] if f != "--coverage"]
                 flags = ["-O2", "-fwrapv"] if path.stem == "hash_state" else flags
                 objects.append(str(build / (path.stem + ".o")))

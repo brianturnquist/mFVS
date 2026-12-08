@@ -157,7 +157,8 @@ rejects a planted incorrect module call.
 
 For SP15, `check_variant_defaults.py --report` generates the variant and
 dispatcher table directly from the Fortran source. It also verifies all
-the bindings against SP14. With `--build-bin` and `--reference-bin`, the
+the bindings against SP14, including the 27 routines that NAM01 took out of
+the table. With `--build-bin` and `--reference-bin`, the
 same checker compares first-call data from an already built `FVS` library
 with a built SP17 library or the archived per-variant SP14 libraries.
 It checks missing and conflicting
@@ -348,8 +349,10 @@ including all keyword handlers and report formats.
 
 FMIN and DBSSTANDIN (MRG03v and MRG03x) are checked in the same way. Generated
 fire keyword decks and SQLite stand tables go to the original and merged
-routines, which take turns in the library's dispatcher. Mistletoe keyword
-decks do the same for MISIN and MISIN0 (MRG04c):
+routines, which take turns in a dispatcher. FVS itself calls both readers
+directly since NAM01, so the check brings back their old dispatchers and
+compiles INITRE and DBSIN against them. Mistletoe keyword decks go through
+the library's own dispatcher for MISIN and MISIN0 (MRG04c):
 
 ```sh
 python3 -B tests/parity/check_reader_families.py /path/to/build/bin

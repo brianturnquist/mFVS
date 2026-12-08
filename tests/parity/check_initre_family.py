@@ -76,7 +76,7 @@ program CHECK_INITRE
   use FVS_CONTROL_MOD, only: fvsSetCmdLine, fvsRestart
   use CMDLINE_MOD, only: fvsGetRtnCode
   use CONTRL_MOD, only: ICL1,LSTART,LFLAG,ICYC
-  use INITRE_FAMILY_MOD, only: INITRE_FAMILY
+  use INITRE_MOD, only: INITRE
   use INITRE_BC_MOD, only: INITRE_BC
   use INITRE_ON_MOD, only: INITRE_ON
   use INITRE_VBASE_MOD, only: INITRE_VBASE
@@ -110,7 +110,7 @@ program CHECK_INITRE
      LFLAG = .true.
      ICYC = 0
      if (WHICH == 'new') then
-        call INITRE_FAMILY()
+        call INITRE()
      else
         select case(VARIANT)
         case('BC')

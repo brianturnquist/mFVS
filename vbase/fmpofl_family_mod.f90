@@ -8,14 +8,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG03u).
 !   FMPOFL_METRIC  metric/fire/vbase/fmpofl.f  BC, ON
 !   FMPOFL_VBASE  fire/vbase/fmpofl.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module FMPOFL_FAMILY_MOD
+module FMPOFL_MOD
   implicit none
   private
-  public :: FMPOFL_FAMILY, FMPOFL_FMPTRH_FAMILY, FMPOFL_NPROB_FAMILY
+  public :: FMPOFL
 
 contains
 
-  subroutine FMPOFL_FAMILY (IYR, FMD, LNMOUT)
+  subroutine FMPOFL (IYR, FMD, LNMOUT)
     use CMDLINE_MOD, only: fvsGetRtnCode
     use EVTSTV_MOD, only: EVSET4
     use ALGSLP_MOD, only: ALGSLP
@@ -23,7 +23,6 @@ contains
     use DBSFMPF_MOD, only: DBSFMPF
     use FMCONS_MOD, only: FMCONS
     use FMCFMD_MOD, only: FMCFMD
-    use FMPOFL_MOD, only: FMPOFL_FMPTRH
     use FMMOIS_MOD, only: FMMOIS
     use FMFINT_MOD, only: FMFINT
     use FMCFIR_MOD, only: FMCFIR
@@ -591,12 +590,11 @@ contains
     50 format(' FMPOFL SPEC: ',2I5,2F10.3,F6.1,F5.1,8(1X,I3))
 
     return
-  end subroutine FMPOFL_FAMILY
+  end subroutine FMPOFL
 
-  subroutine FMPOFL_FMPTRH_FAMILY(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
+  subroutine FMPOFL_FMPTRH(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
     use RDPSRT_MOD, only: RDPSRT
     use RANN_MOD, only: RANN, RANNGET, RANNPUT
-    use FMPOFL_MOD, only: FMPOFL_NPROB
     use VARCFG_MOD, only: CFG_LMETRICVAR
     use ARRAYS_MOD, only: HT, ICR
     implicit none
@@ -799,9 +797,9 @@ contains
     call RANNPUT(SAVES0)
 
     return
-  end subroutine FMPOFL_FMPTRH_FAMILY
+  end subroutine FMPOFL_FMPTRH
 
-  subroutine FMPOFL_NPROB_FAMILY(Z,P,Q,PDF)
+  subroutine FMPOFL_NPROB(Z,P,Q,PDF)
     implicit double precision (A-H,O-Z)
 
     !       P, Q = PROBABILITIES TO THE LEFT AND RIGHT OF Z
@@ -856,6 +854,6 @@ contains
     30 P = Q
     Q = 1.D0-P
     return
-  end subroutine FMPOFL_NPROB_FAMILY
+  end subroutine FMPOFL_NPROB
 
-end module FMPOFL_FAMILY_MOD
+end module FMPOFL_MOD

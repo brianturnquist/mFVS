@@ -10,14 +10,14 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   CFTOPK_IE  ie/cftopk.f  AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
 !   CFTOPK_KT  kt/cftopk.f  KT
-module CFTOPK_FAMILY_MOD
+module CFTOPK_MOD
   implicit none
   private
-  public :: CFTOPK_FAMILY
+  public :: CFTOPK
 
 contains
 
-  subroutine CFTOPK_FAMILY(ISPC,D,H,TCF,MCF,SCF,VMAX,LCONE,BARK,ITHT)
+  subroutine CFTOPK(ISPC,D,H,TCF,MCF,SCF,VMAX,LCONE,BARK,ITHT)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -32,7 +32,7 @@ contains
     case ('KT')
       call CORRECT_TOPKILL_VOLUME(.true.)
     case default
-      call DISPATCH_UNBOUND('CFTOPK_FAMILY')
+      call DISPATCH_UNBOUND('CFTOPK')
     end select
 
   contains
@@ -184,6 +184,6 @@ contains
       return
     end subroutine CORRECT_TOPKILL_VOLUME
 
-  end subroutine CFTOPK_FAMILY
+  end subroutine CFTOPK
 
-end module CFTOPK_FAMILY_MOD
+end module CFTOPK_MOD

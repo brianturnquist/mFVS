@@ -7,14 +7,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG04b).
 !   DISPLY_METRIC  metric/vbase/disply.f  BC, ON
 !   DISPLY_VBASE  vbase/disply.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module DISPLY_FAMILY_MOD
+module DISPLY_MOD
   implicit none
   private
-  public :: DISPLY_FAMILY
+  public :: DISPLY
 
 contains
 
-  subroutine DISPLY_FAMILY
+  subroutine DISPLY
     use CMDLINE_MOD, only: fvsGetRtnCode
     use VARCFG_MOD, only: CFG_LMETRICVAR
     use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT2PACRTOM2PHA, FT3PACRTOM3PHA
@@ -495,6 +495,6 @@ contains
       10 format(6X,A9,3X,5F7.1,F8.1,F9.0,A,3(F5.0,'% ',A3,','),F5.0,'% ',A3)
     end subroutine WRITE_CHANGE
 
-  end subroutine DISPLY_FAMILY
+  end subroutine DISPLY
 
-end module DISPLY_FAMILY_MOD
+end module DISPLY_MOD

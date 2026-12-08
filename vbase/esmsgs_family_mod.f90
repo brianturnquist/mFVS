@@ -10,10 +10,10 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   ESMSGS_ESTB  estb/esmsgs.f  AK, CI, EM, IE, KT
 !   ESMSGS_STRP  strp/esmsgs.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESMSGS_FAMILY_MOD
+module ESMSGS_MOD
   implicit none
   private
-  public :: ESMSGS_FAMILY
+  public :: ESMSGS
 
   character(len=*), parameter :: ESMSGS_HEADING = &
        &"('HABITAT TYPE GROUPS USED IN THE REGENERATION'," // &
@@ -41,7 +41,7 @@ module ESMSGS_FAMILY_MOD
 
 contains
 
-  subroutine ESMSGS_FAMILY(JOREGT)
+  subroutine ESMSGS(JOREGT)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -54,7 +54,7 @@ contains
     case ('BC','BM','CA','CR','CS','EC','LS','NC','NE','OC','ON','OP','PN','SN','SO','TT','UT','WC','WS')
       call WRITE_HABITAT_GROUPS(ESMSGS_STRP)
     case default
-      call DISPATCH_UNBOUND('ESMSGS_FAMILY')
+      call DISPATCH_UNBOUND('ESMSGS')
     end select
 
   contains
@@ -66,6 +66,6 @@ contains
       write (JOREGT,REPORT_FORMAT)
     end subroutine WRITE_HABITAT_GROUPS
 
-  end subroutine ESMSGS_FAMILY
+  end subroutine ESMSGS
 
-end module ESMSGS_FAMILY_MOD
+end module ESMSGS_MOD

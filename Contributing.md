@@ -132,7 +132,9 @@ one implementation per variant or variant group. Each is a module procedure
 forwards the checked call to the implementation that the selected variant
 bound when it was selected; `base/variant_defaults_mod.f90` lists the
 bindings. Callers import the dispatcher. Change an implementation in its
-module, and do not add another external routine with the same name.
+module, and do not add another external routine with the same name. A
+routine with one implementation for all 24 defaults has no dispatcher, and
+callers import its module (`SUMOUT_MOD`) directly.
 After changing a binding, a donor list or a variant guard in the shared
 `DGF` or `MORTS` code, run `python3 -B tests/parity/component_tables.py
 --write` to regenerate the tables in [COMPONENTS.md](COMPONENTS.md). The

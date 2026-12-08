@@ -88,9 +88,11 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     merged = {}
     for path in sorted((ROOT / "vbase").glob("*_family_mod.f90")):
         family = path.name.removesuffix("_family_mod.f90").upper()
+        # NAM01: a routine that serves every default is called directly, without a dispatcher.
+        direct = re.search(rf"(?m)^module {family}_MOD$", path.read_text()) is not None
         for table, _, served in provenance(family, path.relative_to(ROOT).as_posix()):
             for routine in routines.get(family, (family,)):
-                symbol = f"{routine}_FAMILY"
+                symbol = routine if direct else f"{routine}_FAMILY"
                 if routine == "ESSUBH" and table in ("CS", "LS", "NE"):
                     symbol = "ESSUBH_SITE_FAMILY"
                 merged.update(((f"{routine}_{table}", variant), symbol) for variant in served)
@@ -138,6 +140,9 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         # MRG02 onwards: a merged family replaces the implementations its
         # provenance header lists, for exactly the variants listed there.
         expected = {key: merged.get((value, code), replacements.get(value, value)) for key, value in expected.items()}
+        called_directly = {key for key, value in expected.items() if key == value}
+        assert len(called_directly) == 27 and not called_directly & fields, code
+        expected = {key: value for key, value in expected.items() if key not in called_directly}
         assert {key: value for key, value in row.items() if key in fields} == expected, code
         assert row["initialize"] == f"BLKINIT_{code}", code
         for key, parameter in EXTENTS.items():

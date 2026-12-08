@@ -4,10 +4,10 @@
 ! MRG03 provenance, last reconciled upstream c2105365.
 !   ESIN_ESTB estb/esin.f AK, CI, EM, IE, KT
 !   ESIN_STRP strp/esin.f BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESIN_FAMILY_MOD
+module ESIN_MOD
   implicit none
   private
-  public :: ESIN_FAMILY, ESNOAU_FAMILY, ESKEY_FAMILY
+  public :: ESIN, ESNOAU, ESKEY
 
   integer, parameter :: IKYSIZ = 29
   character(len=8), parameter :: TABLE(IKYSIZ) = [character(len=8) :: &
@@ -19,7 +19,7 @@ module ESIN_FAMILY_MOD
        &'ESTAB','ADDTREES']
 contains
 
-  subroutine ESIN_FAMILY(PASKEY,ARRAY,LNOTBK,KARD,LKECHO)
+  subroutine ESIN(PASKEY,ARRAY,LNOTBK,KARD,LKECHO)
     use VARCFG_MOD, only: CFG_VARIANTCD, CFG_LMETRICVAR
     use ESHAP2_MOD, only: PNN_INT
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
@@ -40,9 +40,9 @@ contains
     case('BC','BM','CA','CR','CS','EC','LS','NC','NE','OC','ON','OP','PN','SN','SO','TT','UT','WC','WS')
        call READ_ESTABLISHMENT(PASKEY,ARRAY,LNOTBK,KARD,LKECHO,.false.,CFG_LMETRICVAR,PLOT_PREP)
     case default
-       call DISPATCH_UNBOUND('ESIN_FAMILY')
+       call DISPATCH_UNBOUND('ESIN')
     end select
-  end subroutine ESIN_FAMILY
+  end subroutine ESIN
 
   subroutine READ_ESTABLISHMENT(PASKEY,ARRAY,LNOTBK,KARD,LKECHO,FULL_MODEL,METRIC_UNITS,IPPR)
     use CMDLINE_MOD, only: fvsGetRtnCode
@@ -910,7 +910,7 @@ contains
   end subroutine READ_ESTABLISHMENT
 
   ! Turn off automatic tallies and ingrowth.
-  subroutine ESNOAU_FAMILY(PASKEY,LKECHO)
+  subroutine ESNOAU(PASKEY,LKECHO)
     use CONTRL_MOD, only: JOSTND
     use ESHAP_MOD, only: LAUTAL, LINGRW, LSPRUT, STOADJ
     use VARCFG_MOD, only: CFG_VARIANTCD
@@ -936,14 +936,14 @@ contains
     9010 format (T12,'STOCKADJ IS SET TO ZERO, AND NO SPROUTING ',&
          &'WILL BE SIMULATED.')
     9011 format (T12,'NO SPROUTING WILL BE SIMULATED.')
-  end subroutine ESNOAU_FAMILY
+  end subroutine ESNOAU
 
-  subroutine ESKEY_FAMILY(KEY,PASKEY)
+  subroutine ESKEY(KEY,PASKEY)
     implicit none
     integer :: KEY
     character(len=8) :: PASKEY
 
     PASKEY = TABLE(KEY)
-  end subroutine ESKEY_FAMILY
+  end subroutine ESKEY
 
-end module ESIN_FAMILY_MOD
+end module ESIN_MOD

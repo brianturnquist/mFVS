@@ -4,6 +4,7 @@
 module FMINKEYS_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
   use VARCFG_MOD, only: CFG_MAXSP
+  use UNITS_MOD, only: UNIT_TEXT
   implicit none
 
   ! Shared keyword handlers for the imperial and metric FMIN. Unit-specific
@@ -12,6 +13,7 @@ module FMINKEYS_MOD
   ! between keywords are unchanged; RETURN replaces FMIN's GOTO 10.
 
   private
+  public :: FMKEYDMP
   public :: FMKSALVSP, FMKMOISTURE, FMKPOTFIRE, FMKSNAGFALL
   public :: FMKSNAGBRK, FMKSNAGDCAY, FMKSNAGOUT, FMKFUELPOOL
   public :: FMKPILEBURN, FMKFUELMULT, FMKDROUGHT, FMKSNAGPSFT
@@ -64,10 +66,33 @@ contains
     if (JSP .lt.0) NAME_LENGTH = ISPGRP(-JSP,92)
   end function NAME_LENGTH
 
+  ! List a rejected keyword record. FMIN calls this too.
+
+  subroutine FMKEYDMP (IOUT,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
+    implicit none
+
+    !  **FMKEYDMP DATE OF LAST REVISION:   08/03/05
+
+    ! Variables
+    character(len=10) :: KARD(*)
+    character(len=8) :: KEYWRD
+    integer :: IOUT,IRECNT,I,NVALS
+    real    :: ARRAY(NVALS)
+
+    !  THIS CODE ASSUMES NVALS IS LESS THAN OR EQUAL TO 12.
+
+    write (IOUT,70) UNIT_TEXT('',' '),IRECNT,KEYWRD,UNIT_TEXT('',' '),(ARRAY(I),I = 1,NVALS)
+    write (IOUT,71) UNIT_TEXT('',' '),(KARD(I),I = 1,NVALS)
+    70 format (/A,'CARD NUM =',I8,'; KEYWORD FIELD = ''',A8,''''/&
+         &A,'     NUMBERS=',12F13.7)
+    71 format (A,'     CHARS  =',12('''',A10,'''':','))
+
+    return
+  end subroutine FMKEYDMP
+
   subroutine FMKSALVSP(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,JSP,NSP,ILEN,LKECHO,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -166,7 +191,6 @@ contains
   subroutine FMKMOISTURE(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,II,PRMS,LKECHO,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -577,7 +601,6 @@ contains
   subroutine FMKPILEBURN(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,I,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -719,7 +742,6 @@ contains
   subroutine FMKDROUGHT(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -830,7 +852,6 @@ contains
   subroutine FMKFUELMODL(MYACT,NPARMS,IDT,LNOTBK,ARRAY,IPRMPT,KEYWRD,KARD,NVALS,&
        &KODE,IRTNCD,I,PRMS,LKECHO,X,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -1118,7 +1139,6 @@ contains
   subroutine FMKFMODLIST(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,PRMS,NPARMS,LKECHO,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -1193,7 +1213,6 @@ contains
   subroutine FMKFUELTRET(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,LKECHO,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
@@ -1798,7 +1817,6 @@ contains
   subroutine FMKFIRECALC(KEYWRD,KARD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,NVALS,IRTNCD,PRMS,&
        &ARRAY,KODE,IPRMPT,MYACT,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
-    use FMIN_MOD, only: FMKEYDMP
     use ERRGRO_MOD, only: ERRGRO
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW

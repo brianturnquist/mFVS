@@ -4265,7 +4265,7 @@ prints 12870.00.
 
 **Variants.** BC and ON. Also in official FVS (`metric/fire/vbase/fmpofl.f:670`).
 
-**Location.** `vbase/fmpofl_family_mod.f90`, FMPOFL_FMPTRH_FAMILY. Top height should use
+**Location.** `vbase/fmpofl_family_mod.f90`, FMPOFL_FMPTRH. Top height should use
 the first 40.47 trees per acre (100 per hectare). The last record is cut to bring the sum
 to 40.57 instead, and the two other uses of the limit have 40.47.
 

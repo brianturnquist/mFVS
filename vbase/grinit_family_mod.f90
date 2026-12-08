@@ -25,12 +25,12 @@
 !   GRINIT_WS ws/grinit.f WS
 ! CS and NE also use the ls/grinit.f form. PN and WC use the wc/grinit.f
 ! form, with their own location defaults.
-module GRINIT_FAMILY_MOD
+module GRINIT_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_ON
   use METRIC_MOD, only: CMtoFT, CMtoIN
   implicit none
   private
-  public :: GRINIT_FAMILY
+  public :: GRINIT
 
   ! Initializer options select the fields to write as well as their values.
   ! Several regions intentionally leave a field in its prior state.
@@ -379,7 +379,7 @@ module GRINIT_FAMILY_MOD
 
 contains
 
-  subroutine GRINIT_FAMILY
+  subroutine GRINIT
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -434,9 +434,9 @@ contains
     case ('WS')
        call INITIALIZE_GROWTH(DEFAULTS_WS)
     case default
-       call DISPATCH_UNBOUND('GRINIT_FAMILY')
+       call DISPATCH_UNBOUND('GRINIT')
     end select
-  end subroutine GRINIT_FAMILY
+  end subroutine GRINIT
 
   subroutine INITIALIZE_GROWTH(SETTINGS)
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXPLT, CFG_MAXTP1
@@ -1067,4 +1067,4 @@ contains
     return
   end subroutine INITIALIZE_GROWTH
 
-end module GRINIT_FAMILY_MOD
+end module GRINIT_MOD

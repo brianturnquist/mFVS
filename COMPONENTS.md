@@ -291,9 +291,10 @@ references and record why their results differ.
 
 ## All dispatched routines
 
-Every routine that differs between defaults is dispatched, and its
-implementation is chosen when the variant is selected. Routines marked
-`unbound` are not called by that variant.
+These routines have an implementation that is chosen when the variant is
+selected. Routines marked `unbound` are not called by that variant. Routines
+with one implementation for all 24 defaults are called directly and are not
+listed.
 
 <details>
 <summary>Implementations of each dispatched routine</summary>
@@ -309,7 +310,6 @@ implementation is chosen when the variant is selected. Routines marked
 | `BFVOL` | `BFVOL_FAMILY`: AK, BM, CA, CR, EM, IE, NC, OC, OP, PN, SO, TT, UT, WC; `BFVOL_LS`: CS, LS, NE, ON, SN; `BFVOL_VBASE`: CI, EC, KT, WS; `unbound`: BC |
 | `BRATIO` | `BRATIO_AK`: AK; `BRATIO_BM`: BM; `BRATIO_CI`: CI; `BRATIO_EC`: EC; `BRATIO_KT`: CS, KT, NE; `BRATIO_LS`: LS; `BRATIO_NC`: NC; `BRATIO_ON`: ON; `BRATIO_PACIFIC`: CA, OC, OP, PN, WC; `BRATIO_ROCKIES`: CR, TT, UT; `BRATIO_SN`: SN; `BRATIO_SO`: SO; `BRATIO_VBASE`: BC, EM, IE; `BRATIO_WS`: WS |
 | `CCFCAL` | `CCFCAL_AK`: AK; `CCFCAL_BC`: BC; `CCFCAL_BM`: BM; `CCFCAL_CA`: CA, OC; `CCFCAL_CI`: CI; `CCFCAL_CR`: CR; `CCFCAL_EC`: EC; `CCFCAL_EM`: EM; `CCFCAL_FAMILY`: TT, UT; `CCFCAL_IE`: IE; `CCFCAL_KT`: KT; `CCFCAL_LS`: CS, LS, NE, ON, SN; `CCFCAL_NC`: NC; `CCFCAL_PN`: OP, PN; `CCFCAL_SO`: SO; `CCFCAL_WC`: WC; `CCFCAL_WS`: WS |
-| `CFTOPK` | `CFTOPK_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `CFVOL` | `CFVOL_BC`: BC; `CFVOL_FAMILY`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CFVOL_LS`: CS, LS, NE, ON, SN |
 | `CLACTV` | `CLACTV_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLACTV_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLAUESTB` | `CLAUESTB_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLAUESTB_STUB`: AK, CS, LS, NE, ON, SN |
@@ -336,13 +336,10 @@ implementation is chosen when the variant is selected. Routines marked
 | `CVOUT` | `CVOUT_COVR`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CVOUT_STUB`: BC, CS, LS, NE, ON, SN |
 | `CVPUT` | `CVPUT_PG`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CVPUT_STUB`: BC, CS, LS, NE, ON, SN |
 | `CWCALC` | `CWCALC_LS`: CS, LS, NE, ON, SN; `CWCALC_VIE`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS |
-| `DBSFMPF` | `DBSFMPF_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `DBSSTANDIN` | `DBSSTANDIN_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY2` | `DBSSUMRY2_METRIC`: BC, ON; `DBSSUMRY2_VDBSQLITE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY_ARGS28` | `DBSSUMRY_METRIC`: BC, ON; `unbound`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY_ARGS30` | `DBSSUMRY_VDBSQLITE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `unbound`: BC, ON |
 | `DGBND` | `DGBND_IE`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, SO, TT, UT; `DGBND_ON`: ON; `DGBND_SN`: SN; `DGBND_WC`: OP, PN, WC; `DGBND_WS`: WS |
-| `DISPLY` | `DISPLY_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DUBSCR_ARGS2` | `DUBSCR_SN`: SN; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS |
 | `DUBSCR_ARGS5` | `DUBSCR_KT`: KT; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DUBSCR_ARGS6` | `DUBSCR_AK`: AK; `DUBSCR_BM`: BM; `DUBSCR_CR`: CR; `DUBSCR_EC`: EC; `DUBSCR_EM`: EM; `DUBSCR_SO`: SO; `DUBSCR_TT`: TT; `DUBSCR_UT`: UT; `unbound`: BC, CA, CI, CS, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS |
@@ -364,18 +361,9 @@ implementation is chosen when the variant is selected. Routines marked
 | `ESADVH_ARGS9` | `ESADVH_CI`: CI; `ESADVH_EM`: EM; `ESADVH_FAMILY`: IE, KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESASID` | `ESASID_VESTB`: AK, CI, EM, IE, KT; `ESASID_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESDLAY` | `ESDLAY_AK`: AK; `ESDLAY_FAMILY`: CI, EM, IE, KT; `unbound`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESEZCR` | `ESEZCR_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESFIXH` | `ESFIXH_FAMILY`: CI, IE; `unbound`: AK, BC, BM, CA, CR, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESGENT` | `ESGENT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESIN` | `ESIN_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESINIT` | `ESINIT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESKEY` | `ESKEY_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESMSGS` | `ESMSGS_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESNOAU` | `ESNOAU_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESNSPE_ARGS5` | `ESNSPE_ESTB`: CI, EM, IE, KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESNSPE_ARGS5_AK` | `ESNSPE_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESNUTR` | `ESNUTR_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESOUT` | `ESOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESPADV_ARGS0` | `ESPADV_CI`: CI; `ESPADV_FAMILY`: EM, IE, KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESPADV_ARGS1` | `ESPADV_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESPREP_ARGS3` | `ESPREP_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -396,7 +384,6 @@ implementation is chosen when the variant is selected. Routines marked
 | `ESTOCK_ARGS6` | `ESTOCK_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESTPP_ARGS2` | `ESTPP_ESTB`: CI, EM, IE, KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESTPP_ARGS5` | `ESTPP_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESUCKR` | `ESUCKR_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESXCSH_ARGS5` | `ESXCSH_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESXCSH_ARGS6` | `ESXCSH_FAMILY`: CI, EM, IE, KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FFERT` | `FFERT_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FFERT_STUB`: BC, ON |
@@ -409,16 +396,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `FMCONS` | `FMCONS_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS; `FMCONS_SO`: SO |
 | `FMCROW` | `FMCROW_BASE`: KT, NC; `FMCROW_FAMILY`: AK, BC, BM, CA, CI, CR, EC, EM, IE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMCROW_VBASE`: CS, LS, NE, ON |
 | `FMCROWW` | `FMCROWW_FAMILY`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `unbound`: CS, LS, NE, ON, SN |
-| `FMFOUT` | `FMFOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMIN` | `FMIN_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMKEY` | `FMKEY_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMKEYDMP` | `FMKEYDMP_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMKEYRDR` | `FMKEYRDR_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMPOFL` | `FMPOFL_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMPOFL_FMPTRH` | `FMPOFL_FMPTRH_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMPOFL_NPROB` | `FMPOFL_NPROB_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMSFALL` | `FMSFALL_FAMILY`: AK, BC, BM, CA, CI, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS; `FMSFALL_SO`: SO; `FMSFALL_VUT`: CR, TT, UT |
-| `FMSOUT` | `FMSOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMSVL2` | `FMSVL2_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS; `FMSVL2_BC`: BC |
 | `FMSVOL` | `FMSVOL_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS; `FMSVOL_BC`: BC |
 | `FMVINIT` | `FMVINIT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS; `FMVINIT_SO`: SO |
@@ -426,11 +404,9 @@ implementation is chosen when the variant is selected. Routines marked
 | `FNDAG_ARGS7` | `FNDAG_CR`: CR; `unbound`: AK, BC, BM, CA, CI, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FORKOD` | `FORKOD_AK`: AK; `FORKOD_BC`: BC; `FORKOD_FAMILY`: BM, CA, CI, CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS; `FORKOD_KT`: KT; `FORKOD_SN`: SN |
 | `FORMCL` | `FORMCL_BASE`: AK, CI, CR, CS, EM, KT, LS, NE, ON, SN, TT, UT, WS; `FORMCL_FAMILY`: BM, CA, EC, IE, NC, OC, OP, PN, SO, WC; `unbound`: BC |
-| `FVSSTD` | `FVSSTD_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `GETDUNN` | `GETDUNN_VBASE`: CA, NC, OC; `GETDUNN_WS`: WS; `unbound`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NE, ON, OP, PN, SN, SO, TT, UT, WC |
 | `GETISPRETENDACTIVE` | `GETISPRETENDACTIVE_ECON`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `GETISPRETENDACTIVE_STUB`: BC, ON |
 | `GETORGV` | `GETORGV_ORGANON`: OC, OP; `GETORGV_STUB`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, PN, SN, SO, TT, UT, WC, WS |
-| `GRINIT` | `GRINIT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `HABTYP_LEN10` | `HABTYP_AK`: AK, CS, NE, ON; `HABTYP_CI`: CI; `HABTYP_CR`: CR; `HABTYP_EM`: EM; `HABTYP_FAMILY`: BM, CA, EC, LS, NC, OC, OP, PN, SO, TT, UT, WC, WS; `HABTYP_IE`: IE; `HABTYP_KT`: KT; `HABTYP_SN`: SN; `unbound`: BC |
 | `HABTYP_LEN20` | `HABTYP_BC`: BC; `unbound`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `HTCALC_ARGS11` | `HTCALC_LS`: CS, LS, NE; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -441,7 +417,6 @@ implementation is chosen when the variant is selected. Routines marked
 | `HTCONS` | `HTCONS_AK`: AK; `HTCONS_BC`: BC; `HTCONS_BM`: BM; `HTCONS_CI`: CI; `HTCONS_CR`: CR; `HTCONS_EC`: EC; `HTCONS_EM`: EM; `HTCONS_FAMILY`: CA, OC, OP, PN, WC; `HTCONS_IE`: IE; `HTCONS_KT`: KT; `HTCONS_LS`: CS, LS, NE; `HTCONS_NC`: NC; `HTCONS_ON`: ON; `HTCONS_SN`: SN; `HTCONS_SO`: SO; `HTCONS_TT`: TT; `HTCONS_UT`: UT; `HTCONS_WS`: WS |
 | `HTDBH` | `HTDBH_BM`: BM; `HTDBH_CA`: CA, OC; `HTDBH_EAST`: CS, LS, NE, ON; `HTDBH_EC`: EC; `HTDBH_NC`: NC; `HTDBH_PN`: AK, OP, PN; `HTDBH_SN`: SN; `HTDBH_SO`: SO; `HTDBH_STUB`: BC, CI, CR, EM, IE, TT, UT; `HTDBH_WC`: WC; `HTDBH_WS`: WS; `unbound`: KT |
 | `HTGF` | `HTGF_AK`: AK; `HTGF_BC`: BC; `HTGF_BM`: BM; `HTGF_CALIFORNIA`: CA, OC; `HTGF_CI`: CI; `HTGF_CR`: CR; `HTGF_EC`: EC; `HTGF_EM`: EM; `HTGF_IE`: IE; `HTGF_KT`: KT; `HTGF_LS`: CS, LS, NE; `HTGF_NC`: NC; `HTGF_ON`: ON; `HTGF_PACIFIC`: OP, PN, WC; `HTGF_SN`: SN; `HTGF_SO`: SO; `HTGF_TT`: TT; `HTGF_UT`: UT; `HTGF_WS`: WS |
-| `INITRE` | `INITRE_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `LOGS_ARGS10` | `LOGS_NC`: CS, LS, NC, SN; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS |
 | `LOGS_ARGS7` | `LOGS_EM`: BM, EC, EM, TT; `LOGS_FAMILY`: AK, CA, CI, CR, IE, KT, NE, OC, OP, PN, SO, UT, WC, WS; `unbound`: BC, CS, LS, NC, ON, SN |
 | `MAICAL` | `MAICAL_AK`: AK; `MAICAL_BM`: BM, TT; `MAICAL_CR`: CR; `MAICAL_FAMILY`: CA, CI, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC, WS; `unbound`: BC |
@@ -521,7 +496,6 @@ implementation is chosen when the variant is selected. Routines marked
 | `SNGCOE` | `SNGCOE_CA`: CA, OC; `SNGCOE_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC, WS; `SNGCOE_SN`: SN; `SNGCOE_SO`: SO |
 | `SPCTRN` | `SPCTRN_BC`: BC; `SPCTRN_ON`: ON; `SPCTRN_VIE`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `SPCTRN_VLS`: CS, LS, NE, SN |
 | `SPRTHT` | `SPRTHT_VESTB`: AK, CI, EM, IE, KT; `SPRTHT_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `SUMOUT` | `SUMOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `VARMRT_ARGS3` | `VARMRT_FAMILY`: CA, CR, CS, EC, LS, NE, OC, SN, WS; `unbound`: AK, BC, BM, CI, EM, IE, KT, NC, ON, OP, PN, SO, TT, UT, WC |
 | `VARMRT_ARGS4` | `VARMRT_ON`: ON; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `VOLEQDEF` | `VOLEQDEF_BC`: BC; `VOLEQDEF_NVEL`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |

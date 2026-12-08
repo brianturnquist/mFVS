@@ -8,14 +8,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG03t).
 !   FVSSTD_METRIC  metric/vbase/fvsstd.f  BC, ON
 !   FVSSTD_VBASE  vbase/fvsstd.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module FVSSTD_FAMILY_MOD
+module FVSSTD_MOD
   implicit none
   private
-  public :: FVSSTD_FAMILY
+  public :: FVSSTD
 
 contains
 
-  subroutine FVSSTD_FAMILY (IWHO)
+  subroutine FVSSTD (IWHO)
     use GRDTIM_MOD, only: GRDTIM
     use ISTLNB_MOD, only: ISTLNB
     use MYOPEN_MOD, only: MYOPEN
@@ -333,7 +333,7 @@ contains
 
     220 continue
     return
-  end subroutine FVSSTD_FAMILY
+  end subroutine FVSSTD
 
   subroutine WRITE_RECORD(I,TID,P,DP,DGI,CW,IDMR,IPTBAL,ICDF,IBDF,PDBHI,PHTI)
     use VARCFG_MOD, only: CFG_LMETRICVAR
@@ -414,4 +414,4 @@ contains
          &ABIRTH(I),IPVEC(ITRE(I))
   end subroutine WRITE_RECORD
 
-end module FVSSTD_FAMILY_MOD
+end module FVSSTD_MOD

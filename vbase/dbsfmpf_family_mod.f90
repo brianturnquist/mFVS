@@ -8,18 +8,18 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   DBSFMPF_METRIC     metric/vdbsqlite/dbsfmpf.f  BC, ON
 !   DBSFMPF_VDBSQLITE  vdbsqlite/dbsfmpf.f         AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module DBSFMPF_FAMILY_MOD
+module DBSFMPF_MOD
   use DB_TEXT_MOD, only: SQL_TEXT
   implicit none
   private
-  public :: DBSFMPF_FAMILY
+  public :: DBSFMPF
 
   character(len=*), parameter :: EAST_METRIC = 'FVS_PotFire_East_Metric', WEST_METRIC = 'FVS_PotFire_Metric'
   character(len=*), parameter :: EAST_IMPERIAL = 'FVS_PotFire_East', WEST_IMPERIAL = 'FVS_PotFire'
 
 contains
 
-  subroutine DBSFMPF_FAMILY(IYEAR,NPLT,SFLMSU,MFLMSU,SFLMTO,MFLMTO,SFTYPE,&
+  subroutine DBSFMPF(IYEAR,NPLT,SFLMSU,MFLMSU,SFLMTO,MFLMTO,SFTYPE,&
        &MFTYPE,SPTRCH,MPTRCH,TORCHI,CROWNI,CNPYHT,CNPYDNST,SMORTBA,&
        &MMORTBA,SMORTVOL,MMORTVOL,SPSMOKE,MPSMOKE,SFUELMOD,SFUELWT,&
        &FUELMOD,FUELWT,KODE)
@@ -43,7 +43,7 @@ contains
     case ('AK','BM','CA','CI','CR','CS','EC','EM','IE','KT','LS','NC','NE','OC','OP','PN','SN','SO','TT','UT','WC','WS')
       call WRITE_POTENTIAL_FIRE(.false.,EAST_IMPERIAL,WEST_IMPERIAL,' (')
     case default
-      call DISPATCH_UNBOUND('DBSFMPF_FAMILY')
+      call DISPATCH_UNBOUND('DBSFMPF')
     end select
 
   contains
@@ -406,6 +406,6 @@ contains
 
     end subroutine WRITE_POTENTIAL_FIRE
 
-  end subroutine DBSFMPF_FAMILY
+  end subroutine DBSFMPF
 
-end module DBSFMPF_FAMILY_MOD
+end module DBSFMPF_MOD

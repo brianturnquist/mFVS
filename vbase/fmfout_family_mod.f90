@@ -4,14 +4,14 @@
 ! Provenance (USFS FVS 5d725206):
 !   FMFOUT_VBASE fire/vbase/fmfout.f AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 !   FMFOUT_METRIC metric/fire/vbase/fmfout.f BC, ON
-module FMFOUT_FAMILY_MOD
+module FMFOUT_MOD
   implicit none
   private
-  public :: FMFOUT_FAMILY
+  public :: FMFOUT
 
 contains
 
-  subroutine FMFOUT_FAMILY(IYR, FLAME, FMD, IFIRE, CFTMP)
+  subroutine FMFOUT(IYR, FLAME, FMD, IFIRE, CFTMP)
     use VARCFG_MOD, only: CFG_VARIANTCD
     implicit none
 
@@ -25,7 +25,7 @@ contains
     case default
        call WRITE_FIRE_REPORTS(IYR,FLAME,FMD,IFIRE,CFTMP,.false.)
     end select
-  end subroutine FMFOUT_FAMILY
+  end subroutine FMFOUT
 
   subroutine WRITE_FIRE_REPORTS(IYR, FLAME, FMD, IFIRE, CFTMP, METRIC_UNITS)
     use DBSFMFUEL_MOD, only: DBSFMFUEL
@@ -526,4 +526,4 @@ contains
     return
   end subroutine WRITE_FIRE_REPORTS
 
-end module FMFOUT_FAMILY_MOD
+end module FMFOUT_MOD

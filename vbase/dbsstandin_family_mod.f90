@@ -11,11 +11,11 @@
 ! Last reconciled upstream commit: 5d725206.
 !   DBSSTANDIN_METRIC     metric/vdbsqlite/dbsstandin.f  BC, ON
 !   DBSSTANDIN_VDBSQLITE  vdbsqlite/dbsstandin.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module DBSSTANDIN_FAMILY_MOD
+module DBSSTANDIN_MOD
   use UNITS_MOD, only: IF_METRIC, UNIT_TEXT
   implicit none
   private
-  public :: DBSSTANDIN_FAMILY
+  public :: DBSSTANDIN
 
   ! Fuel columns: 12 hard fuels, in the order of the FUELINIT activity's
   ! parameters, then 9 soft fuels, in the order of FUELSOFT's. The listing
@@ -71,7 +71,7 @@ contains
     LISTED = UNIT_TEXT(LISTED_US(K),LISTED_METRIC(K))
   end function LISTED
 
-  subroutine DBSSTANDIN_FAMILY(SQLSTR,LKECHO)
+  subroutine DBSSTANDIN(SQLSTR,LKECHO)
     use VARCFG_MOD, only: CFG_MAXSP, CFG_LMETRICVAR
     use DBSCASE_MOD, only: DBSCASE
     use DBSOPEN_MOD, only: DBSOPEN
@@ -984,6 +984,6 @@ contains
     if (LKECHO)write(JOSTND,'(T12,''END OF DATA BASE READ.'')')
 
     return
-  end subroutine DBSSTANDIN_FAMILY
+  end subroutine DBSSTANDIN
 
-end module DBSSTANDIN_FAMILY_MOD
+end module DBSSTANDIN_MOD

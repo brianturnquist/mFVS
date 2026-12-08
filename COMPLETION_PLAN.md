@@ -602,7 +602,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   and passes after the repair with Make and CMake. The other 23 defaults match `c0580ef5` in both builds. In SO,
   `sot01` changes in two stands, where white oak height growth differs first. The largest change in total
   volume is 5 percent, in 2140. `sot01.sum.save` was updated.
-  `CORRECTED_REFERENCE` stays at `c0580ef5` (FIX20) until the repair is committed.
+  Committed as `a9c028e6`, now `CORRECTED_REFERENCE`.
 
 ## Phase 2: finish the merges
 
@@ -918,12 +918,22 @@ new name is the old path, so one command shows both periods.
 
 ### Tasks
 
-- [ ] **NAM01: remove dispatchers that have one implementation.** Today these
+- [x] **NAM01: remove dispatchers that have one implementation.** Today these
   are CFTOPK, DBSFMPF, ESGENT, ESIN, ESINIT, ESMSGS, ESOUT, FMFOUT, GRINIT,
   INITRE and SUMOUT. MRG03p–y and MRG04 will add more. Give the merged routine
   the dispatcher's module and procedure names, so callers do not change. Remove
   its bindings from the variant table. A check of USE statements found no
   circular dependency for these 11; repeat it for the rest.
+
+  *Done 8 December 2026.* Removed 19 dispatchers with 27 routines: the 11 above and DBSSTANDIN, DISPLY,
+  ESNUTR, ESUCKR, FMIN, FMPOFL, FMSOUT and FVSSTD. The merged files keep their `_family_mod.f90` names until
+  NAM04. FMIN had one circular dependency, so FMKEYDMP moved to `fire/base/fminkeys_mod.f90`, whose handlers
+  also call it. ECOCLS, ESFIXH, FMCROWW, NBOLT and R6CRWD also have one implementation, but it serves only
+  some variants. Their dispatchers stay, and stop the run if another variant calls them.
+
+  All 24 defaults match `a9c028e6` with Make and CMake, and so do the state images at 16,430 checkpoints.
+  The INITRE, fire, stand database and mistletoe reader checks, 835 donor configurations, and the binding, API
+  and bug repair checks pass. An existing Make build updates in one run.
 - [ ] **NAM02: remove `_FAMILY` from the code.** Rename the remaining
   procedures and modules. BLKDAT, CUBRDS, ESBLKD, FMBIOGRP and FMCBLK have no
   dispatcher and take their plain names. The others become `_SHARED`. Update

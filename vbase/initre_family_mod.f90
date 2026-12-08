@@ -5,16 +5,16 @@
 ! INITRE_VBASE vbase/initre.f AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 ! INITRE_BC canada/bc/initre.f BC
 ! INITRE_ON metric/vbase/initre.f ON | metric/vbase/initre_on_mod.f90
-module INITRE_FAMILY_MOD
+module INITRE_MOD
   implicit none
   private
-  public :: INITRE_FAMILY
+  public :: INITRE
 
   integer, parameter :: SCHEMA_US = 1, SCHEMA_BC = 2, SCHEMA_ON = 3
 
 contains
 
-  subroutine INITRE_FAMILY
+  subroutine INITRE
     use VARCFG_MOD, only: CFG_VARIANTCD
     implicit none
 
@@ -26,7 +26,7 @@ contains
     case default
        call READ_STAND_KEYWORDS(SCHEMA_US)
     end select
-  end subroutine INITRE_FAMILY
+  end subroutine INITRE
 
   subroutine READ_STAND_KEYWORDS(SCHEMA)
     use EVTACT_MOD, only: EVTHEN, EVALSO, EVEND
@@ -7258,4 +7258,4 @@ contains
        12020 format (/A8,'   DATE/CYCLE=',I5)
   end subroutine READ_STAND_KEYWORDS
 
-end module INITRE_FAMILY_MOD
+end module INITRE_MOD

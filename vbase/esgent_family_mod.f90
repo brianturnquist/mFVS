@@ -11,14 +11,14 @@
 !   ESGENT_AK    ak/esgent.f    AK
 !   ESGENT_ESTB  estb/esgent.f  CI, EM, IE, KT
 !   ESGENT_STRP  strp/esgent.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESGENT_FAMILY_MOD
+module ESGENT_MOD
   implicit none
   private
-  public :: ESGENT_FAMILY
+  public :: ESGENT
 
 contains
 
-  subroutine ESGENT_FAMILY (ITRNIN)
+  subroutine ESGENT (ITRNIN)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -32,7 +32,7 @@ contains
     case ('BC','BM','CA','CR','CS','EC','LS','NC','NE','OC','ON','OP','PN','SN','SO','TT','UT','WC','WS')
       call GROW_REGENERATED_TREES(DG_FROM_DIAMETER=.true., RESET_DIAMETER=.false.)
     case default
-      call DISPATCH_UNBOUND('ESGENT_FAMILY')
+      call DISPATCH_UNBOUND('ESGENT')
     end select
 
   contains
@@ -103,6 +103,6 @@ contains
       return
     end subroutine GROW_REGENERATED_TREES
 
-  end subroutine ESGENT_FAMILY
+  end subroutine ESGENT
 
-end module ESGENT_FAMILY_MOD
+end module ESGENT_MOD

@@ -11,14 +11,14 @@
 !   ESUCKR_ESTB  estb/esuckr.f  AK, CI, EM, IE, KT
 !   ESUCKR_METRIC  metric/strp/esuckr.f  BC, ON
 !   ESUCKR_STRP  strp/esuckr.f  BM, CA, CR, CS, EC, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module ESUCKR_FAMILY_MOD
+module ESUCKR_MOD
   implicit none
   private
-  public :: ESUCKR_FAMILY
+  public :: ESUCKR
 
 contains
 
-  subroutine ESUCKR_FAMILY
+  subroutine ESUCKR
     use DBSSPRT_MOD, only: DBSSPRT
     use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_MAXTRE, CFG_NSPSPE, CFG_VARIANTCD
     use ESSIZE_MOD, only: ESSIZE
@@ -398,6 +398,6 @@ contains
     900 continue
     ITRNRM = 0
     return
-  end subroutine ESUCKR_FAMILY
+  end subroutine ESUCKR
 
-end module ESUCKR_FAMILY_MOD
+end module ESUCKR_MOD
