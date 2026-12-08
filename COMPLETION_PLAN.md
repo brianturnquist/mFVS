@@ -542,8 +542,13 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   check passes with Make and CMake, and all 24 defaults match `312f4f41` in both builds.
   The repair commit, `5ee92bca`, is now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX17: SN site-setup volume debug status.**
-  - [ ] 171 (SN): omit the NVEL status from the method-10 trace. Keep the status on the NVEL lookup trace.
+- [x] **FIX17: SN site-setup volume debug status.**
+  - [x] 171 (SN): omit the NVEL status from the method-10 trace. Keep the status on the NVEL lookup trace.
+
+  *Done 8 December 2026.* The focused check fails at `e4b9a203` and passes with Make and CMake.
+  The FIAVBC debug deck loses 90 status fields. Its other output and both control runs match.
+  All 24 defaults match `e4b9a203` and the previous corrected reference in both builds.
+  The repair commit, `d2c02a7f`, is now `CORRECTED_REFERENCE`.
 
 ## Phase 2: finish the merges
 
