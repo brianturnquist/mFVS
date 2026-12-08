@@ -8,7 +8,6 @@ the stable FVS_Cases descriptors, never dropped from child tables.
 
 from __future__ import annotations
 
-import argparse
 from collections import Counter
 from contextlib import closing
 import hashlib
@@ -204,43 +203,3 @@ def compare_directories(left: Path, right: Path, left_files: list[str], right_fi
                 first = next((i for i, pair in enumerate(zip(aa, bb), 1) if pair[0] != pair[1]), min(len(aa), len(bb)) + 1)
                 errors.append({"kind": "bytes/text", "file": name, "first_differing_line": first})
     return {"equal": not errors, "errors": errors, "files": files}
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, required=True)
-    parser.add_argument("--left", required=True)
-    parser.add_argument("--right", required=True)
-    parser.add_argument("--case", required=True)
-    parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--artifacts-root", type=Path,
-                        help="Extracted runs/ directory when replaying retained artifacts")
-    args = parser.parse_args()
-    runs = json.loads(args.runs.read_text())
-    entries = {(run["state"], run["case"]): run for run in runs["runs"]}
-    left, right = entries[args.left, args.case], entries[args.right, args.case]
-    if args.artifacts_root:
-        left, right = dict(left), dict(right)
-        for run in (left, right):
-            run["directory"] = str(args.artifacts_root / run["state"] / run["case"])
-    # Verify the capture itself before interpreting or normalizing its bytes.
-    for run in (left, right):
-        for name, identity in run["outputs"].items():
-            path = Path(run["directory"]) / name
-            if not path.is_file() or digest(path.read_bytes()) != identity["sha256"]:
-                raise ValueError(f"Recorded output changed or disappeared: {path}")
-    result = compare_directories(Path(left["directory"]), Path(right["directory"]),
-                                 list(left["outputs"]), list(right["outputs"]))
-    result.update({"case": args.case, "left": args.left, "right": args.right,
-                   "returncodes": [left["returncode"], right["returncode"]]})
-    if left["returncode"] != right["returncode"]:
-        result["errors"].append({"kind": "returncode"})
-        result["equal"] = False
-    args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps(result, indent=2) + "\n")
-    print(f"{'PASS' if result['equal'] else 'FAIL'} {args.case}: {args.left} vs {args.right}; {len(result['files'])} artifacts")
-    return 0 if result["equal"] else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

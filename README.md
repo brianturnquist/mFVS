@@ -20,22 +20,22 @@ mFVS aims to make FVS:
 
 ## Same answers, cleaner code
 
-The guiding rule is that modernization must not change model results. Restructuring is checked against the program as it was after the latest bug fixes, and against the immediate pre-change version. Until those fixes, the reference was the verified single program SP17 (`3ecc8af7`, NVEL `2503c0de`), which matched the corrected per-variant reference `513a51c5` and the last per-variant programs. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
+The guiding rule is that modernization must not change model results. Each restructuring step was compared with the version before it and with the original F77 program. The [comparison guide](tests/parity/README.md) explains how to compare mFVS with an earlier version or with upstream FVS, and how to port upstream changes. mFVS includes upstream changes up to [`5d725206`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/5d725206) (4 December 2026).
 
-Defects found along the way were fixed separately in December 2026, because a fix can change results. mFVS therefore no longer matches official FVS in every case. [COMPLETION_PLAN.md](COMPLETION_PLAN.md) lists the results that changed, with examples before and after. [FOUND_BUGS.md](FOUND_BUGS.md) describes each defect and its repair, and [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md) reports those in official FVS to the Forest Service.
+Defects found along the way were fixed separately in December 2026, because a fix can change results. mFVS therefore no longer matches official FVS in every case. The [completion plan](https://github.com/brianturnquist/mFVS/blob/d5744975/COMPLETION_PLAN.md) lists the results that changed, with examples before and after. [FOUND_BUGS.md](FOUND_BUGS.md) describes each defect and its repair, and [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md) reports those in official FVS to the Forest Service.
 
 ## Status
 
 *As of December 2026.*
 
 - **Free-form conversion: done.** All Fortran source compiled by the build has been converted from fixed-form `.f` to free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
-- **Consolidation: done.** By mid-November, 122 duplicate source files had been merged into single shared routines, removing about 21,000 lines of code. Later merges combined more of the per-variant copies. [COMPLETION_PLAN.md](COMPLETION_PLAN.md) gives the reasons that the remaining copies stay separate.
+- **Consolidation: done.** By mid-November, 122 duplicate source files had been merged into single shared routines, removing about 21,000 lines of code. Later merges combined more of the per-variant copies. The [completion plan](https://github.com/brianturnquist/mFVS/blob/d5744975/COMPLETION_PLAN.md) gives the reasons that the remaining copies stay separate.
 - **File names: done.** Each file is named after its module, without `_MOD`. [Contributing.md](Contributing.md#how-the-build-works) gives the rule, and [FOUND_BUGS.md](FOUND_BUGS.md#old-file-names) explains how to translate an old name.
 - **Module migration and the single program are complete.** One `FVS` program and
   library run all 24 variants as runtime defaults. Internal model calls use
   checked interfaces, and simulation state lives in owner modules. The
   NVEL, ORGANON, SQLite, FOFEM and CFIM library boundaries retain their own
-  interfaces. [MOD27 inventory](MODULE_INVENTORY.md#mod27-acceptance-reconciliation)
+  interfaces.
 - **Bug fixes: done.** Every recorded defect is repaired except two outside the model
   code: a compiler limit on one test method (63) and a Windows runtime defect with a
   workaround (85).
@@ -49,8 +49,6 @@ Defects found along the way were fixed separately in December 2026, because a fi
   were last run natively before the shared-state migration; MinGW
   cross-builds still link. See [FOUND_BUGS.md](FOUND_BUGS.md) for repairs and
   remaining coverage limits.
-
-The tasks and their results are in [COMPLETION_PLAN.md](COMPLETION_PLAN.md).
 
 ## Variants
 
@@ -206,13 +204,13 @@ symbol files would need tools the original build never used.
 The regression tests need the `sqlite3` command-line program on the `PATH`.
 
 ```sh
-python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --cache-dir /private/tmp/mfvs-suite
 ```
 
-The parity runner uses the keyword decks under `tests/FVSxx` and compares
-outputs and exit statuses against the pinned corrected program and the immediate
-baseline. Use `--reference sp14` to compare the older per-variant builds.
-[Parity guidance](tests/parity/README.md)
+This runs the keyword decks under `tests/FVSxx` on the working tree and the
+last commit, and compares their outputs and exit codes. Add
+`--reference upstream` to compare with upstream F77 instead.
+[Comparison guide](tests/parity/README.md)
 
 ## Repository layout
 

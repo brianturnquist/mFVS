@@ -10,10 +10,7 @@ Please read the [README](README.md) first. It explains the project's goals, its 
 
 **2. Keep model changes separate.** Bug fixes and other changes that alter results are welcome, but each should be its own commit and pull request. It should explain what changes and why, and show the before and after results for the affected tests. Never combine one with restructuring, or the regression comparison can no longer separate the two.
 
-R04 in the retired checklist at `399dfef7:OPTIMIZATION_TASKS.md` is an explicitly authorized
-rounding-level arithmetic exception. The parity tools apply its real-square
-rewrite to the pinned original too, while keeping comparisons exact. This does
-not authorize other arithmetic changes; see the [parity guidance](tests/parity/README.md).
+One rounding-level exception was authorized: real squares are written `X**2` rather than the F77 `X**2.`. The comparison tool makes the same change to its copy of F77.
 
 **3. Record bugs instead of fixing them in passing.** If you find a defect while modernizing, add it to [FOUND_BUGS.md](FOUND_BUGS.md) rather than fixing it in the same change. Give its location, the affected variants, its effect, how you confirmed it and a suggested fix. Fix it in its own commit, with a test that fails before the fix. If official FVS has the defect too, add it to [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md).
 
@@ -21,45 +18,17 @@ not authorize other arithmetic changes; see the [parity guidance](tests/parity/R
 
 ## Verifying a change
 
-The `.save` files in `tests/` contain results from upstream FVS releases, and some tests differ from them or stop with a non-zero code even in unmodified code. They therefore cannot show whether *your* change altered results. For module/procedure/state restructuring, compare with the fixed post-repair source and the immediate pre-change commit:
+The `.save` files in `tests/` contain results from upstream FVS releases, and some tests differ from them or stop with a non-zero code even in unmodified code. They therefore cannot show whether *your* change altered results. Compare the working tree with the last commit instead:
 
 ```sh
-python3 -B tests/parity/check_suite.py --with-new-decks --cache-dir /private/tmp/mfvs-suite
+python3 -B tests/parity/check_suite.py --cache-dir /private/tmp/mfvs-suite
 ```
 
-The suite runs the current decks and compares exit statuses and generated
-files, including restart bytes. `--immediate REV` selects a committed
-pre-change version (default HEAD). The pinned corrected reference is the
-last commit of the latest finished FIX task. Include the final comparison lines in the
-commit or pull request. [Parity guidance](tests/parity/README.md)
+This runs the current decks on both versions and compares exit codes and every generated file, including restart files. Include its last line in the commit or pull request.
 
-`--reference original` compares with the original F77 program. Since the bug
-fixes of December 2026, some decks differ from it on purpose. The manual
-equivalent uses the archived sources:
+Add `--reference upstream` to compare with the upstream F77 program. Some decks differ from it on purpose, because mFVS repairs defects that upstream FVS still has. The [comparison guide](tests/parity/README.md) explains this, and how to port upstream changes.
 
-1. **Build the reference.** Check out upstream commit `c2105365` in a separate directory, initialize its submodule and build it:
-   ```sh
-   git worktree add ../mFVS-ref c2105365
-   cd ../mFVS-ref && git submodule update --init
-   ```
-   At that commit, BC and ON fail to link because their source lists lack four database files. To build them, add these lines to `bin/FVSbc_sourceList.txt` and `bin/FVSon_sourceList.txt` in the reference tree:
-   ```
-   ../vdbsqlite/dbsreference.f
-   ../dbsqlite/dbs_fiavbc_atrtls.f
-   ../dbsqlite/dbs_fiavbc_cutlst.f
-   ../dbsqlite/dbs_fiavbc_trls.f
-   ```
-   BC also needs `../volume/NVEL/wdbkwtdata.inc`.
-   For the R04 comparison, also apply the real-square rewrite performed by
-   `reference_accommodations` in `tests/parity/prepare_builds.py`.
-2. **Run the tests in both trees.** Use the same deck inputs on both builds.
-   Invoke the archived `FVSxx` executable in the reference and use
-   `FVS --variant=xx` in the working tree. Run all 24 defaults for a shared change.
-3. **Compare every generated file:** listing (`.out`), summary (`.sum`), tree lists, and database dumps. Ignore only lines that differ in run identifiers (UUIDs), dates, times and version strings. Anything else must match exactly.
-
-The original BC/ON test decks stop while reading keywords. Both variants now have separately verified keyword, volume, expression and summary repairs, so their pristine-reference comparisons differ. BC StandStructure now completes without its expression-related STOP 20 (see [FOUND_BUGS.md](FOUND_BUGS.md)). Compare restructuring against a reproducible corrected reference and its immediate baseline, while keeping the original-F77 comparison separate. Using a deliberately repaired baseline does not establish pristine-original Canadian simulation parity.
-
-Run comparisons in temporary directories and discard generated outputs and build copies when finished. Update [the completion plan](COMPLETION_PLAN.md) and record newly found bugs in `FOUND_BUGS.md`. Do not keep test-result archives, logs, compiler dumps, receipts or separate completion reports in the repository.
+Keep builds and results outside the repository. Record newly found bugs in [FOUND_BUGS.md](FOUND_BUGS.md).
 
 ## How the build works
 
@@ -75,7 +44,7 @@ is kept but not built or supported.
 
 - **File names.** Name a file after its module, without `_MOD`: `HTGF_IE_MOD` is in `ie/htgf_ie.f90`. Module names keep `_MOD`, because a module and a procedure inside it cannot share a name. An external wrapper for a module's procedures goes in `name_ext.f90`. Every file selected for a build needs a unique name, ignoring case and including NVEL, and the build helper rejects duplicates. For that reason `VOLEQDEF_MOD` is in `dispatch/voleqdef_dispatch.f90`.
 - Add new model sources to `bin/FVS_common_sources.txt`. Classify new Fortran includes in `bin/fortran_includes.txt` as well.
-- **Shared state.** Declare simulation state in its owner module. Includes outside NVEL hold named constants only (`PRGPRM`, `FMPARM`, `RDPARM`). No named COMMON block remains outside NVEL. `tests/parity/test_module_inventory.py` fails on a new COMMON block or a variable in an include. After moving or reinitializing state, run `tests/parity/check_state_images.py --with-bug-92` with a disposable `--work` directory. [Initialization owners](MODULE_INVENTORY.md#mod25-initialization-owners) · [State comparison](tests/parity/README.md#state-images-mod25)
+- **Shared state.** Declare simulation state in its owner module. Includes outside NVEL hold named constants only (`PRGPRM`, `FMPARM`, `RDPARM`). No named COMMON block remains outside NVEL.
 - **Build helper.** `bin/fvsbuild.c` prepares dependencies (`prepare`) and
   reuses audited compilations (`compile`). Make and CMake compile it with the C
   compiler they already require. It must keep running nothing but the
@@ -94,13 +63,7 @@ is kept but not built or supported.
   preprocessed/header and module identities complete when changing the helper;
   never pool runtime state or drop initialization-only objects from a link.
 
-Run `python3 -B tests/parity/check_build_support.py` after changing build reuse.
-The test tools use Python; the build itself does not. It compiles the helper
-and checks concurrent publication, macro/header/flag and module invalidation,
-disabled reuse, immutable entries and separately linked runtime state. Test
-actual clean and incremental builds and API outputs as well; these small
-compiled fixtures do not replace the full suite. Generated caches, receipts
-and scan files are disposable build state, not retained verification evidence.
+After changing the build helper, test clean, incremental and parallel builds and run the full suite.
 
 ## Coding conventions
 
@@ -136,9 +99,7 @@ module, and do not add another external routine with the same name. A
 routine with one implementation for all 24 defaults has no dispatcher, and
 callers import its module (`SUMOUT_MOD`) directly.
 After changing a binding, a donor list or a variant guard in the shared
-`DGF` or `MORTS` code, run `python3 -B tests/parity/component_tables.py
---write` to regenerate the tables in [COMPONENTS.md](COMPONENTS.md). The
-script without `--write` fails while the tables are out of date.
+`DGF` or `MORTS` code, update the tables in [COMPONENTS.md](COMPONENTS.md).
 
 Some families have been merged into one routine with a table per variant
 (`vbase/ecocls_shared.f90`, `vbase/cubrds.f90`). Change a

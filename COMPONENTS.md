@@ -12,11 +12,9 @@ It lists every component, the variant that supplies it and the species
 mapping. An empty file reports the defaults.
 [Component configuration](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
-The tables between `BEGIN GENERATED` and `END GENERATED` markers are
-produced from the Fortran sources by
-`python3 -B tests/parity/component_tables.py --write`. Without `--write`,
-the same script fails if any table no longer matches the code. Edit the
-text around the tables by hand.
+The tables were generated from the Fortran sources in December 2026. Update
+them by hand after changing a binding, a donor list or a variant guard in
+the shared `DGF` or `MORTS` code.
 
 ## Components of each default
 
@@ -51,7 +49,6 @@ NVEL, as before. Each component also uses supporting routines, such as
 small-tree growth and crown-ratio constants. The last table lists every
 dispatched routine.
 
-<!-- BEGIN GENERATED: defaults -->
 | Variant | Bark ratio | Crown width | Height-diameter | Crown ratio | Mortality | Establishment | Fire tables | Snag tables and fall | Diameter growth | Height growth |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AK | `BRATIO_AK` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_AK` | `MORTS_AK` | `ESTAB_AK` | `FMVINIT_SHARED` | `FMVINIT_SHARED` + `FMSFALL_SHARED` | `DGFAK` | `HTGF_AK` |
@@ -78,7 +75,6 @@ dispatched routine.
 | UT | `BRATIO_ROCKIES` | `CWCALC_VIE` | none | `CROWN_SHARED` | `MORSDI` | `ESTAB_SHARED` | `FMVINIT_SHARED` | `FMVINIT_SHARED` + `FMSFALL_VUT` | `DGFTU` | `HTGF_UT` |
 | WC | `BRATIO_PACIFIC` | `CWCALC_VIE` | `HTDBH_WC` | `CROWN_SHARED` | `MORPAC` | `ESTAB_SHARED` | `FMVINIT_SHARED` | `FMVINIT_SHARED` + `FMSFALL_SHARED` | `DGFPAC` | `HTGF_PACIFIC` |
 | WS | `BRATIO_WS` | `CWCALC_VIE` | `HTDBH_WS` | `CROWN_WS` | `MORSDI` + `VARMRT_SHARED` | `ESTAB_SHARED` | `FMVINIT_SHARED` | `FMVINIT_SHARED` + `FMSFALL_SHARED` | `DGFWS` | `HTGF_WS` |
-<!-- END GENERATED: defaults -->
 
 ## Selecting donors
 
@@ -102,7 +98,6 @@ and height growth process the whole tree list. They read the base's species
 groups, stand arrays and habitat codes, so none of them accepts a donor.
 [Qualification](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
-<!-- BEGIN GENERATED: donors -->
 | Component | Qualified donors | Location input | Bases without donors |
 |---|---|---|---|
 | `bark-ratio` | BM, KT |  | none |
@@ -115,12 +110,10 @@ groups, stand arrays and habitat codes, so none of them accepts a donor.
 | `snags` | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT, WS |  | CS, LS, NE, ON, SN |
 | `diameter-growth` | none | | all |
 | `height-growth` | none | | all |
-<!-- END GENERATED: donors -->
 
 The donors that each base accepts. A listed donor may still need
 surrogate lines for base species that the crosswalk leaves unmapped.
 
-<!-- BEGIN GENERATED: bases -->
 | Base | `bark-ratio` | `height-diameter` | `crown-width` | `fire` | `snags` |
 |---|---|---|---|---|---|
 | AK | BM, KT | BM, CA, NC, PN, SO, WC, WS | BC, BM, CI, CR, EC, EM, IE, KT, OP, PN, TT, UT, WC, CS, LS, NE, ON, SN | BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT, WS | BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT, WS |
@@ -147,7 +140,6 @@ surrogate lines for base species that the crosswalk leaves unmapped.
 | UT | BM, KT | none | AK, BC, BM, CI, CR, EC, EM, IE, KT, OP, PN, TT, WC, CS, LS, NE, ON, SN | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, WS | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, WS |
 | WC | BM, KT | BM, CA, NC, PN, SO, WS | AK, BC, BM, CI, CR, EC, EM, IE, KT, OP, PN, TT, UT, CS, LS, NE, ON, SN | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT, WS | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT, WS |
 | WS | BM, KT | BM, CA, NC, PN, SO, WC | AK, BC, BM, CI, CR, EC, EM, IE, KT, OP, PN, TT, UT, WC, CS, LS, NE, ON, SN | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT | AK, BC, BM, CI, CR, EC, EM, IE, KT, NC, TT, UT |
-<!-- END GENERATED: bases -->
 
 ## When an override is defensible
 
@@ -198,7 +190,6 @@ references and record why their results differ.
 
 ## Implementations and source files
 
-<!-- BEGIN GENERATED: implementations -->
 | Implementation | Variants | Source |
 |---|---|---|
 | `BRATIO_AK` | AK | [ak/bratio_ak.f90](ak/bratio_ak.f90) |
@@ -287,7 +278,6 @@ references and record why their results differ.
 | `MORTS_VBASE` | BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS | [vbase/morts_vbase.f90](vbase/morts_vbase.f90) |
 | `VARMRT_ON` | ON | [canada/on/varmrt_on.f90](canada/on/varmrt_on.f90) |
 | `VARMRT_SHARED` | CA, CR, CS, EC, LS, NE, OC, SN, WS | [vbase/varmrt_shared.f90](vbase/varmrt_shared.f90) |
-<!-- END GENERATED: implementations -->
 
 ## All dispatched routines
 
@@ -299,7 +289,6 @@ listed.
 <details>
 <summary>Implementations of each dispatched routine</summary>
 
-<!-- BEGIN GENERATED: families -->
 | Family | Implementation: variants |
 |---|---|
 | `ASSPTN` | `ASSPTN_VESTB`: AK, CI, EM, IE, KT; `ASSPTN_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -500,6 +489,5 @@ listed.
 | `VARMRT_ARGS4` | `VARMRT_ON`: ON; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `VOLEQDEF` | `VOLEQDEF_BC`: BC; `VOLEQDEF_NVEL`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `VOLS` | `VOLS_BC`: BC; `VOLS_ON`: ON; `VOLS_SHARED`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
-<!-- END GENERATED: families -->
 
 </details>

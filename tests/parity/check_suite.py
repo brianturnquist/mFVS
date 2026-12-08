@@ -1,13 +1,16 @@
-"""Compare the single FVS program with pinned historical builds.
+"""Run the test decks on two versions of FVS and compare everything they write.
 
-The corrected reference is the last commit of the latest finished FIX task
-(COMPLETION_PLAN.md). Use --reference sp14
-for the last per-variant builds, sp19 for the pre-module corrected reference
-with the frozen bug 73 patch, or original for F77 with the documented build
-accommodations and comparison rules. The suite compares all generated files,
-including restart files, and records every model invocation's exit code.
+By default the working tree is compared with HEAD. Either side can be any
+commit, of mFVS or of upstream F77 FVS. "upstream" means UPSTREAM, the last
+upstream commit whose changes mFVS has ported:
 
-Builds and cached results stay in the specified temporary directory.
+  check_suite.py --cache-dir DIR                        did my change alter results?
+  check_suite.py --cache-dir DIR --reference upstream   where does mFVS differ from F77?
+  check_suite.py --cache-dir DIR --reference upstream --candidate upstream/main
+                                                        what did new upstream commits change?
+
+Both versions run the same decks: the reference's if it is upstream FVS,
+otherwise the candidate's. Builds and results stay in the cache directory.
 """
 
 from __future__ import annotations
@@ -23,37 +26,113 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
-import time
 
 sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 
 from compare_outputs import UUID, compare_directories
-import poison_storage
-from prepare_builds import (CORRECTED_REFERENCE, CORRECTED_REFERENCE_NVEL,
-                            REFERENCE, REFERENCE_NVEL, ROOT, SP14_REFERENCE, SP19_REFERENCE,
-                            SP19_REFERENCE_NVEL, archive,
-                            copy_working_tree, git, reference_accommodations,
-                            selected_inputs, sha256)
 from run_fvs import STATUS_PREFIX, crashed
 
+# The last upstream commit ported to mFVS. Update it after each port.
+UPSTREAM = "5d725206"
+ROOT = Path(__file__).resolve().parents[2]
+WINDOWS = sys.platform == "win32"
 STATUS_LINE = re.compile(r"^(make.*Error \d+|STOP\b.*|Test .* ended)")
 PROCESS_STATUS = re.compile(re.escape(STATUS_PREFIX) + r"(-?\d+)")
-# Earlier stores have no per-invocation status and must be rebuilt.
-RUN_RESULT_VERSION = 2
 UUID_BYTES = re.compile(UUID.pattern.encode())
-# The version, revision and run time in a stored report heading (FIX07).
 HEADING_BYTES = re.compile(rb"FOREST VEGETATION SIMULATOR     VERSION [^\n\0]*")
-WINDOWS = sys.platform == "win32"
+# Files that upstream's BC and ON source lists lack, without which they do not link.
+CANADIAN_LINK_FILES = ["../vdbsqlite/dbsreference.f", "../dbsqlite/dbs_fiavbc_atrtls.f",
+                       "../dbsqlite/dbs_fiavbc_cutlst.f", "../dbsqlite/dbs_fiavbc_trls.f"]
 
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def is_upstream(tree: Path) -> bool:
+    """Upstream FVS has one source list and program per variant; mFVS has one for all."""
+    return not (tree / "bin/FVS_sourceList.txt").is_file()
+
+
+# ---------------------------------------------------------------- sources
+
+def archive(repo: Path, revision: str, target: Path) -> None:
+    target.mkdir(parents=True, exist_ok=True)
+    tar_path = target.with_suffix(".tar")
+    with tar_path.open("wb") as stream:
+        subprocess.run(["git", "-C", str(repo), "archive", revision], stdout=stream, check=True)
+    with tarfile.open(tar_path) as stream:
+        stream.extractall(target, filter="data")
+    tar_path.unlink()
+
+
+def copy_working_tree(repo: Path, target: Path) -> None:
+    """Copy tracked and new files, but nothing that Git ignores."""
+    names = subprocess.check_output(["git", "-C", str(repo), "ls-files", "-z", "--cached", "--others",
+                                     "--exclude-standard"]).decode().split("\0")
+    for name in filter(None, set(names)):
+        if (repo / name).is_file():
+            (target / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(repo / name, target / name)
+
+
+def rewrite_squares(tree: Path) -> None:
+    """Write real squares in F77 as X**2 rather than X**2., as mFVS does.
+
+    The two can round differently, which would hide real differences. Strings,
+    comments and fixed-form sequence fields stay untouched.
+    """
+    token = re.compile(r"'([^']|'')*'|\"([^\"]|\"\")*\"|!.*|"
+                       r"(\*\*\s*)(2\.0*(?:[eE][+-]?0+)?)(?![\w.])")
+    selected = {(manifest.parent / name).resolve() for manifest in (tree / "bin").glob("FVS??_sourceList.txt")
+                for name in manifest.read_text().split() if name.lower().endswith((".f", ".for", ".f90"))}
+    for path in selected:
+        before = path.read_bytes().decode("latin1")
+        lines = []
+        for line in before.splitlines(keepends=True):
+            fixed = path.suffix.lower() != ".f90"
+            if fixed and line[:1] in ("c", "C", "*", "!"):
+                lines.append(line)
+                continue
+            code, tail = (line[:72], line[72:]) if fixed else (line, "")
+            rewritten = token.sub(lambda m: m[3] + "2" if m[3] else m[0], code)
+            if fixed and tail.rstrip("\r\n"):
+                rewritten = rewritten.ljust(72)  # keep sequence columns out of the code
+            lines.append(rewritten + tail)
+        after = "".join(lines)
+        if after != before:
+            path.write_bytes(after.encode("latin1"))
+
+
+def snapshot(revision: str | None, target: Path) -> None:
+    """Put one version, with its own NVEL, into an empty directory."""
+    shutil.rmtree(target, ignore_errors=True)
+    if revision is None:
+        copy_working_tree(ROOT, target)
+        copy_working_tree(ROOT / "volume/NVEL", target / "volume/NVEL")
+        return
+    archive(ROOT, revision, target)
+    archive(ROOT / "volume/NVEL", git(ROOT, "ls-tree", revision, "volume/NVEL").split()[2], target / "volume/NVEL")
+    if is_upstream(target):
+        for variant, extra in (("bc", ["../volume/NVEL/wdbkwtdata.inc"]), ("on", [])):
+            manifest = target / f"bin/FVS{variant}_sourceList.txt"
+            names = manifest.read_text().split()
+            names += [name for name in CANADIAN_LINK_FILES + extra
+                      if name not in names and (manifest.parent / name).is_file()]
+            manifest.write_text("\n".join(names) + "\n")
+        rewrite_squares(target)
+
+
+# ---------------------------------------------------------------- builds and runs
 
 def make_command(*arguments: str) -> list[str]:
-    """Run GNU make; on Windows, pass what MSYS make would not give recipes.
-
-    The makefile selects its Windows settings from OS. MSYS make does not hand
-    TMP/TEMP to the native compilers and FVS programs it starts, which then fail
-    to create temporary files; command-line variables reach every recipe.
-    """
+    """On Windows, MSYS make hands recipes these settings only as command-line variables."""
     command = ["make", *arguments]
     if WINDOWS:
         scratch = os.environ.get("TMP") or tempfile.gettempdir()
@@ -61,449 +140,204 @@ def make_command(*arguments: str) -> list[str]:
     return command
 
 
-def variants_in(root: Path) -> list[str]:
-    return sorted(path.parent.name[3:5] for path in (root / "tests").glob("FVS??/makefile"))
-
-
-def repair_bug_114(tree: Path) -> None:
-    """Blank ON's volume-equation text in a pinned reference, as the repair does.
-
-    The pinned sources leave its last byte unset, which spoils the INSERT for
-    ON's FVS_InvReference table (FOUND_BUGS.md, bug 114). Later references
-    already have the repair and stay as they are.
-    """
-    # The name before NAM04, the current name and the name before the module moves.
-    names = ("sitset_on_mod.f90", "sitset_on.f90", "sitset.f90")
-    path = next(path for path in (tree / "canada/on" / name for name in names) if path.is_file())
-    original = path.read_bytes()
-    if len(re.findall(rb"VOLEQ *= *'900(?:DVEE|CLKE)'", original)) == 4:
-        return
-    text, count = re.subn(rb"VOLEQ\(1:7\)( *= *'900(?:DVEE|CLKE)')", rb"VOLEQ\1", original)
-    if count != 4:
-        raise RuntimeError(f"Cannot identify the bug 114 assignments in {path}")
-    path.write_bytes(text)
-
-
-def snapshot(state: str, revision: str | None, target: Path) -> None:
-    """Extract one version, with its own NVEL, into an empty directory."""
-    if target.exists():
-        shutil.rmtree(target)
-    if revision is None:
-        copy_working_tree(ROOT, target)
-        copy_working_tree(ROOT / "volume/NVEL", target / "volume/NVEL")
-        return
-    nvel = git(ROOT, "ls-tree", revision, "volume/NVEL").split()[2]
-    if state == "original" and nvel != REFERENCE_NVEL:
-        raise RuntimeError("Original NVEL identity differs from the recorded reference")
-    expected = {"corrected": CORRECTED_REFERENCE_NVEL, "sp19": SP19_REFERENCE_NVEL}
-    if nvel != expected.get(state, nvel):
-        raise RuntimeError("Corrected NVEL identity differs from the recorded reference")
-    archive(ROOT, revision, target, target.with_suffix(".tar"))
-    archive(ROOT / "volume/NVEL", nvel, target / "volume/NVEL", target.with_suffix(".nvel.tar"))
-    if state == "original":
-        reference_accommodations(target)
-    elif state == "sp19":
-        # Apply the science correction to the pre-module implementation, so
-        # SP14 is compared against an independent model with the same fix.
-        patch = Path(__file__).with_name("corrected-bug73.patch")
-        subprocess.run(["git", "apply", str(patch)], cwd=target, check=True)
-    if state in ("corrected", "sp14", "sp19"):
-        repair_bug_114(target)
-
-
-def use_working_decks(tree: Path, variants: list[str]) -> None:
-    """Give a reference snapshot the working tree's test folders.
-
-    New or changed decks then run on every reference as well as on the
-    candidate, so their outputs are compared rather than reported as present
-    only in the working tree. Generated outputs in the checkout are not copied.
-    """
-    for variant in variants:
-        folder = f"tests/FVS{variant}"
-        names = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z", "--cached", "--others",
-                                         "--exclude-standard", "--", folder]).decode().split("\0")
-        shutil.rmtree(tree / folder)
-        for name in filter(None, names):
-            if (ROOT / name).is_file():
-                (tree / name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(ROOT / name, tree / name)
-
-
 def inventory(directory: Path) -> dict[str, str]:
-    return {str(path.relative_to(directory)): sha256(path)
+    return {path.relative_to(directory).as_posix(): sha256(path)
             for path in sorted(directory.rglob("*")) if path.is_file()}
 
 
-DEFAULT_PROGRAM = "FVS --variant={variant}"
-LEGACY_PROGRAM = "FVS{variant}"
-# Model repairs applied to the disposable copy of a pinned reference.
-REPAIRS = {"corrected": " + bug 114", "sp14": " + bug 114", "sp19": " + bugs 73 and 114"}
-REFERENCES = {"corrected": CORRECTED_REFERENCE, "original": REFERENCE,
-              "sp14": SP14_REFERENCE, "sp19": SP19_REFERENCE}
-
-
-def snapshot_program(tree: Path) -> str:
-    """Archival per-variant snapshots have no canonical FVS source list."""
-    return DEFAULT_PROGRAM if (tree / "bin/FVS_sourceList.txt").is_file() else LEGACY_PROGRAM
-
-
-def program_target(template: str, variant: str) -> tuple[str, str]:
-    """The command a variant's decks run, and the make target that builds it.
-
-    The pinned SP14 and older references use distinct Make targets. The
-    combined build's variant switch is an argument to its one target.
-    """
-    command = template.format(variant=variant)
-    target = command.split()[0]
-    if not re.fullmatch(r"FVS(?:[a-z]{2})?", target):
-        raise RuntimeError(f"no build rule for program {target!r}")
-    return command, target
-
-
-def run_key(tree: Path, variant: str, toolchain: str,
-            mode: dict | None = None) -> tuple[str, dict[str, str]]:
-    """Identify a run by everything that can change its outputs."""
-    tests = inventory(tree / "tests" / f"FVS{variant}")
-    target = program_target((mode or {}).get("program") or snapshot_program(tree), variant)[1]
-    identity = {"result_version": RUN_RESULT_VERSION, "toolchain": toolchain,
-                "build": selected_inputs(tree, target[3:5]), "tests": tests}
-    if mode:
-        identity["mode"] = mode
-        if mode.get("build_system") == "cmake":
-            identity["cmake_lists"] = sha256(tree / "bin" / "CMakeLists.txt")
-    return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:24], tests
-
-
-def run_decks(directory: Path, variant: str, command: str, program: Path,
-              log_path: Path, env: dict[str, str]) -> list[str]:
-    """Run the disposable test makefile and record every model exit."""
-    makefile = directory / "makefile"
-    wrapper = Path(__file__).with_name("run_fvs.py")
-    # ../../bin/FVSxx for Make; a CMake program is in the tree's build folder.
-    relative = Path(os.path.relpath(program, directory)).as_posix()
-    arguments = (Path(sys.executable).as_posix(), "-B", wrapper.as_posix(), relative)
-    launcher = " ".join(shlex.quote(arg).replace("$", "$$") for arg in arguments)
-    # Preserve each recipe's Make prefixes and deck arguments. A chosen
-    # program can insert configuration arguments before the deck arguments.
-    option_suffix = command[len(command.split()[0]):]
-    # Deck recipes may come from either side of SP18. Replace the entire
-    # selection so copying current decks to a legacy snapshot works too.
-    recipe = rf"(?m)^(\t[-@+ \t]*)\.\./\.\./bin/FVS(?:{variant}|[ \t]+--variant={variant})(?=\s|$)"
-    rewritten, invocations = re.subn(recipe, lambda m: m[1] + launcher + option_suffix, makefile.read_text())
-    if not invocations:
-        raise RuntimeError(f"{makefile} has no FVS recipe for {variant}")
-    makefile.write_text(rewritten)
-
+def build(tree: Path, target: str, jobs: int, env: dict[str, str], log_path: Path, cmake: list[str] | None) -> Path:
+    """Build with Make, or with CMake if given its configure arguments."""
+    folder = tree / ("bin" if cmake is None else "cmake-build")
+    commands = ([make_command("-C", str(folder), f"{target}.setup", f"-j{jobs}")] if cmake is None else
+                [["cmake", "-S", str(tree / "bin"), "-B", str(folder), *cmake],
+                 ["cmake", "--build", str(folder), "--parallel", str(jobs)]])
+    program = folder / (target + (".exe" if WINDOWS else ""))
     with log_path.open("wb") as log:
-        run = subprocess.run(make_command("--ignore-errors", "-j1"), cwd=directory, env=env,
-                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
-    if run.returncode:
-        raise RuntimeError(f"test make failed with status {run.returncode}; see {log_path}")
-    lines = log_path.read_text(errors="replace").splitlines()
-    exit_codes = [int(match[1]) for line in lines if (match := PROCESS_STATUS.fullmatch(line))]
-    if len(exit_codes) != invocations:
-        raise RuntimeError(f"recorded {len(exit_codes)} of {invocations} FVS invocations; see {log_path}")
-    for invocation, code in enumerate(exit_codes, 1):
-        if crashed(code):
-            raise RuntimeError(f"FVS invocation {invocation} crashed (status {code}); see {log_path}")
-    # Keep ordinary nonzero model exits for comparison with the references.
-    return [line for line in lines if PROCESS_STATUS.fullmatch(line) or STATUS_LINE.match(line)]
-
-
-def build_program(tree: Path, target: str, jobs: int, env: dict[str, str], log_path: Path,
-                  cmake_args: list[str] | None = None) -> Path:
-    """Build with GNU Make, or with CMake (single program only) given its configure arguments."""
-    with log_path.open("wb") as log:
-        if cmake_args is None:
-            built = subprocess.run(make_command(f"{target}.setup", f"-j{jobs}"), cwd=tree / "bin",
-                                   env=env, stdout=log, stderr=subprocess.STDOUT)
-            folder = tree / "bin"
-        else:
-            folder = tree / "cmake-build"
-            built = subprocess.run(["cmake", "-S", str(tree / "bin"), "-B", str(folder), *cmake_args],
-                                   cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT)
-            if not built.returncode:
-                built = subprocess.run(["cmake", "--build", str(folder), "--parallel", str(jobs)],
-                                       cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT)
-    program = folder / (f"{target}.exe" if WINDOWS else target)
-    if built.returncode or not program.is_file():
-        raise RuntimeError(f"build failed; see {log_path}")
+        built = all(subprocess.run(command, cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT).returncode == 0
+                    for command in commands)
+    if not built or not program.is_file():
+        raise RuntimeError(f"{target} build failed; see {log_path}")
     return program
 
 
-def build_and_run(tree: Path, variant: str, tests: dict[str, str], store: Path,
-                  jobs: int, env: dict[str, str], template: str = DEFAULT_PROGRAM,
-                  program: Path | None = None) -> None:
-    """Build the program a variant's decks use, run them, keep only generated files."""
-    command, target = program_target(template, variant)
-    scratch = store.with_name(store.name + ".partial")
-    if scratch.exists():
-        shutil.rmtree(scratch)
-    (scratch / "files").mkdir(parents=True)
-    if program is None:
-        program = build_program(tree, target, jobs, env, scratch / "build.log")
-    directory = tree / "tests" / f"FVS{variant}"
-    status = run_decks(directory, variant, command, program, scratch / "suite.log", env)
-    # The rewritten makefile is an input, not a result.
-    tests = {**tests, "makefile": sha256(directory / "makefile")}
-    (scratch / "files" / "suite-status.txt").write_text("\n".join(status) + "\n")
+def run_decks(directory: Path, variant: str, program: Path, options: str, log_path: Path,
+              env: dict[str, str]) -> list[str]:
+    """Run a deck makefile with the given program and return its status lines."""
+    makefile = directory / "makefile"
+    arguments = (Path(sys.executable).as_posix(), "-B", Path(__file__).with_name("run_fvs.py").as_posix(),
+                 Path(os.path.relpath(program, directory)).as_posix())
+    launcher = " ".join(shlex.quote(arg).replace("$", "$$") for arg in arguments) + options
+    # Recipes call ../../bin/FVSxx in upstream FVS and ../../bin/FVS --variant=xx in mFVS.
+    recipe = rf"(?m)^(\t[-@+ \t]*)\.\./\.\./bin/FVS(?:{variant}|[ \t]+--variant={variant})(?=\s|$)"
+    text, invocations = re.subn(recipe, lambda m: m[1] + launcher, makefile.read_text())
+    if not invocations:
+        raise RuntimeError(f"{makefile} has no FVS recipe for {variant}")
+    makefile.write_text(text)
+    with log_path.open("wb") as log:
+        run = subprocess.run(make_command("--ignore-errors", "-j1"), cwd=directory, env=env,
+                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
+    lines = log_path.read_text(errors="replace").splitlines()
+    status = [line for line in lines if PROCESS_STATUS.fullmatch(line) or STATUS_LINE.match(line)]
+    if run.returncode or sum(bool(PROCESS_STATUS.fullmatch(line)) for line in status) != invocations:
+        raise RuntimeError(f"the {variant} decks did not finish; see {log_path}")
+    return status
+
+
+def stored(store: Path) -> bool:
+    """Whether a cached run is complete. Systems that clean /tmp can remove part of one."""
+    names = store / "outputs.json"
+    return names.is_file() and all((store / "files" / name).is_file() for name in json.loads(names.read_text()))
+
+
+def run_variant(tree: Path, variant: str, store: Path, program: Path | None, jobs: int, env: dict[str, str]) -> None:
+    """Run one variant's decks and keep the files they write."""
+    shutil.rmtree(store, ignore_errors=True)
+    (store / "files").mkdir(parents=True)
+    options = f" --variant={variant}" if program else ""
+    program = program or build(tree, f"FVS{variant}", jobs, env, store / "build.log", None)
+    directory = tree / f"tests/FVS{variant}"
+    before = inventory(directory)
+    status = run_decks(directory, variant, program, options, store / "suite.log", env)
+    (store / "files/suite-status.txt").write_text("\n".join(status) + "\n")
     outputs = ["suite-status.txt"]
     for name, digest in inventory(directory).items():
-        if tests.get(name) != digest:
-            destination = scratch / "files" / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(directory / name, destination)
+        if name != "makefile" and before.get(name) != digest:
+            (store / "files" / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(directory / name, store / "files" / name)
             outputs.append(name)
-    (scratch / "outputs.json").write_text(json.dumps(sorted(outputs), indent=1) + "\n")
-    # On Windows a scanner or indexer can briefly hold the files just written.
-    for attempt in range(10):
-        try:
-            scratch.rename(store)
-            break
-        except PermissionError:
-            if sys.platform != "win32" or attempt == 9:
-                raise
-            time.sleep(1 + attempt)
+    (store / "outputs.json").write_text(json.dumps(sorted(outputs)))
 
+
+def run_version(revision: str | None, tree: Path, cache: Path, args: argparse.Namespace, toolchain: str,
+                env: dict[str, str], cmake: list[str] | None) -> dict[str, Path]:
+    """Build one version, run the decks that are not cached and return each variant's results."""
+    upstream = is_upstream(tree)
+    sources = {name: digest for name, digest in inventory(tree).items()
+               if not name.startswith("tests/") and not name.endswith(".md")}
+    stores = {}
+    for variant in args.variants:
+        identity = [toolchain, sources, inventory(tree / f"tests/FVS{variant}"), cmake]
+        stores[variant] = cache / "runs" / hashlib.sha256(json.dumps(identity).encode()).hexdigest()[:24]
+    pending = [variant for variant in args.variants if not stored(stores[variant])]
+    print(f"{revision[:8] if revision else 'Working tree'}: running {len(pending)} of {len(args.variants)} variants; "
+          "the rest are cached", flush=True)
+    if pending:
+        program = None if upstream else build(tree, "FVS", args.workers * args.jobs, env,
+                                              cache / f"build-{tree.name}.log", cmake)
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            list(pool.map(lambda variant: run_variant(tree, variant, stores[variant], program, args.jobs, env), pending))
+    return stores
+
+
+# ---------------------------------------------------------------- comparison
 
 def restart_bytes(path: Path) -> bytes:
-    """Restart files are binary. Replace run identifiers and report headings, keeping every offset."""
+    """Mask run identifiers and report headings in a restart file, keeping every offset."""
     seen: dict[bytes, bytes] = {}
     return UUID_BYTES.sub(lambda m: seen.setdefault(m[0], (b"<UUID-%04d>" % len(seen)).ljust(36)),
                           HEADING_BYTES.sub(lambda m: b"<HEADING>".ljust(len(m[0])), path.read_bytes()))
 
 
-def restart_difference(left: Path, right: Path, variant: str,
-                       original_defects: bool = True) -> str | None:
-    """Compare two restart files, allowing only two documented original defects.
-
-    Both are repaired in the working tree (right), but not in original F77
-    (left), which reads uninitialized memory, so no two original runs need agree:
-    * Original TT stores a location code (IGL) taken from a table that is
-      never filled (FOUND_BUGS.md, bug 11). It is the 25th integer of each
-      stand's record. The repaired working tree must store GRINIT's value, 1.
-    * Original tree-file decay codes come from the previous record's history
-      code, which is undefined for the first tree (bug 12). A live tree can
-      therefore store 3 in the original; the repaired working tree must store 0.
-    Anything else must match byte for byte.
-    """
-    a, b = restart_bytes(left), restart_bytes(right)
-    if len(a) != len(b):
-        return f"sizes differ ({len(a)} and {len(b)} bytes)"
-    positions = [i for i in range(len(a)) if a[i] != b[i]] if a != b else []
-    if not positions:
-        return None
-    # Corrected and immediate references already define these values. The
-    # original's undefined TT/decay values must not hide a new regression.
-    if not original_defects:
-        return f"{len(positions)} bytes differ, first at offset {positions[0]}"
-    allowed: set[int] = set()
-    if variant == "tt":
-        # The file starts with stop code, year, name length and name, then the
-        # first stand's integers. Every stand repeats the same undefined value
-        # on the left (original or pre-repair) side; the right must hold 1.
-        first = 12 + int.from_bytes(a[8:12], "little") + 24 * 4
-        ours, theirs = a[first:first + 4], b[first:first + 4]
-        word = a.find(ours) if theirs == (1).to_bytes(4, "little") else -1
-        while word >= 0:
-            if b[word:word + 4] == theirs:
-                allowed.update(range(word, word + 4))
-            word = a.find(ours, word + 1)
-    remaining = []
-    for index, position in enumerate(positions):
-        if position in allowed:
-            continue
-        alone = ((index == 0 or positions[index - 1] < position - 3)
-                 and (index + 1 == len(positions) or positions[index + 1] > position + 3))
-        decay = (a[position] == 3 and b[position] == 0
-                 and a[position + 1:position + 4] == b[position + 1:position + 4] == b"\0\0\0")
-        if not (alone and decay):
-            remaining.append(position)
-    if remaining:
-        return f"{len(remaining)} bytes differ, first at offset {remaining[0]}"
-    return None
-
-
-def compare(left: Path, right: Path, variant: str,
-            original_defects: bool = True) -> list[str]:
-    """Return one line per difference between two stored runs."""
-    names = [set(json.loads((side / "outputs.json").read_text())) for side in (left, right)]
-    differences = [f"{name}: only in {'reference' if name in names[0] else 'working tree'}"
+def compare(left: Path, right: Path, restarts: bool) -> tuple[int, list[str]]:
+    """The number of files compared, and one line per difference between two stored runs."""
+    names = [{name for name in json.loads((side / "outputs.json").read_text())
+              if restarts or not name.endswith(".stop")} for side in (left, right)]
+    common = names[0] & names[1]
+    differences = [f"{name}: only in {'reference' if name in names[0] else 'candidate'}"
                    for name in sorted(names[0] ^ names[1])]
-    restarts = sorted(name for name in names[0] & names[1] if name.endswith(".stop"))
-    for name in restarts:
-        message = restart_difference(left / "files" / name, right / "files" / name,
-                                     variant, original_defects)
-        if message:
-            differences.append(f"{name}: {message}")
-    others = [sorted(name for name in side if not name.endswith(".stop")) for side in names]
+    stops = {name for name in common if name.endswith(".stop")}
+    differences += [f"{name}: restart file differs" for name in sorted(stops)
+                    if restart_bytes(left / "files" / name) != restart_bytes(right / "files" / name)]
+    others = sorted(common - stops)
     try:
-        result = compare_directories(left / "files", right / "files", others[0], others[1])
+        result = compare_directories(left / "files", right / "files", others, others)
     except (ValueError, OSError) as error:
-        return differences + [f"cannot compare: {error}"]
+        return len(names[0] | names[1]), differences + [f"cannot compare: {error}"]
     for error in result["errors"]:
-        if error["kind"] == "bytes/text":
+        if error["kind"] == "sqlite":
+            sides = [result["files"][error["file"]][side]["tables"] for side in ("left", "right")]
+            tables = [name for name in sorted(sides[0] | sides[1]) if sides[0].get(name) != sides[1].get(name)]
+            differences.append(f"{error['file']}: tables differ: {', '.join(tables) or 'schema only'}")
+        else:
             differences.append(f"{error['file']}: first difference at line {error['first_differing_line']}")
-        elif error["kind"] == "sqlite":
-            entry = result["files"][error["file"]]
-            tables = [name for name in sorted(set(entry["left"]["tables"]) | set(entry["right"]["tables"]))
-                      if entry["left"]["tables"].get(name) != entry["right"]["tables"].get(name)]
-            shown = ", ".join(tables[:5]) + (f" and {len(tables) - 5} more" if len(tables) > 5 else "")
-            differences.append(f"{error['file']}: tables differ: {shown or 'schema only'}")
-        elif error["kind"] != "inventory":
-            differences.append(f"{error.get('file', '')}: {error['kind']} differs")
-    return differences
+    return len(names[0] | names[1]), differences
+
+
+def crashes(store: Path) -> int:
+    status = (store / "files/suite-status.txt").read_text().splitlines()
+    return sum(crashed(int(match[1])) for line in status if (match := PROCESS_STATUS.fullmatch(line)))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cache-dir", type=Path, required=True,
-                        help="Temporary directory outside the repository; reuse it between runs")
-    parser.add_argument("--reference", choices=tuple(REFERENCES), default="corrected",
-                        help="Simulation reference (default corrected)")
-    parser.add_argument("--immediate", metavar="REV",
-                        help="Immediate pre-change commit for corrected comparisons (default HEAD); "
-                             "this does not change the fixed corrected reference")
-    parser.add_argument("--variants", nargs="+", choices=variants_in(ROOT), default=variants_in(ROOT))
-    parser.add_argument("--workers", type=int, default=4, help="Variants built and tested at once")
-    parser.add_argument("--jobs", type=int, default=4, help="Compiler processes per build")
-    parser.add_argument("--program", default=DEFAULT_PROGRAM, metavar="TEMPLATE",
-                        help="Working-tree command each variant's decks run, {variant} substituted "
-                             "(default FVS --variant={variant})")
-    parser.add_argument("--build-system", choices=("make", "cmake"), default="make",
-                        help="Build the working-tree single program with GNU Make (default) or with "
-                             "bin/CMakeLists.txt's FVS targets; references always use Make")
+                        help="temporary directory outside the repository; reuse it between runs")
+    parser.add_argument("--reference", default="HEAD", metavar="REV", help='commit, or "upstream" (default HEAD)')
+    parser.add_argument("--candidate", metavar="REV", help='commit, or "upstream" (default the working tree)')
+    variants = sorted(path.parent.name[3:] for path in (ROOT / "tests").glob("FVS??/makefile"))
+    parser.add_argument("--variants", nargs="+", choices=variants, default=variants, metavar="XX")
+    parser.add_argument("--cmake", action="store_true", help="build the candidate with CMake instead of Make")
     parser.add_argument("--cmake-arg", action="append", default=[], metavar="ARG",
-                        help="CMake configure argument, repeatable; write it with =, for example "
-                             "--cmake-arg=-DCMAKE_C_COMPILER=gcc-15")
-    parser.add_argument("--with-new-decks", action="store_true",
-                        help="Run the working tree's tests/FVSxx decks on the references too "
-                             "(for decks that the reference commits do not have yet)")
-    parser.add_argument("--poison-storage", nargs="*", metavar="SIZE", choices=sorted(poison_storage.POISONABLE_STORAGE),
-                        help="Poison inactive COMMON slots (SP03/SP17); name sizes to select them "
-                             "(e.g. MAXSP for SP05), or omit names for MAXSP, MAXTRE and MAXPLT; "
-                             "see poison_storage.py")
-    parser.add_argument("--keep-trees", action="store_true",
-                        help="Keep each snapshot and the programs built in it under CACHE_DIR/trees, "
-                             "for checks against those builds; the next run replaces them")
+                        help="CMake configure argument, repeatable; write it as --cmake-arg=ARG")
+    parser.add_argument("--workers", type=int, default=4, help="variants run at once (default 4)")
+    parser.add_argument("--jobs", type=int, default=4, help="compiler processes per worker (default 4)")
     args = parser.parse_args()
-    if args.immediate and args.reference != "corrected":
-        parser.error("--immediate requires --reference corrected")
-    cmake = args.build_system == "cmake"
-    if args.cmake_arg and not cmake:
-        parser.error("--cmake-arg requires --build-system cmake")
-    if cmake and program_target(args.program, "ie")[1] != "FVS":
-        parser.error("--build-system cmake builds the single program; use --program 'FVS --variant={variant}'")
     cache = args.cache_dir.resolve()
     if cache.is_relative_to(ROOT):
-        parser.error("Use a cache directory outside the repository")
-    references = [(args.reference, git(ROOT, "rev-parse", REFERENCES[args.reference]))]
-    if args.reference == "corrected":
-        immediate = git(ROOT, "rev-parse", args.immediate or "HEAD")
-        if immediate != references[0][1]:
-            references.append(("immediate", immediate))
-
-    for tool in ("gfortran", "gcc", "make", "sqlite3") + (("cmake",) if cmake else ()):
+        parser.error("use a cache directory outside the repository")
+    tools = ("gfortran", "gcc", "make", "sqlite3") + (("cmake",) if args.cmake else ())
+    for tool in tools:
         if not shutil.which(tool):
             parser.error(f"{tool} is required")
-    toolchain = " | ".join(subprocess.check_output([tool, "--version"], text=True).splitlines()[0]
-                           for tool in ("gfortran", "gcc", "make", "sqlite3"))
-    # Strip ambient switches the makefile reads, and fix locale and time zone.
+    toolchain = " | ".join(subprocess.check_output([tool, "--version"], text=True).splitlines()[0] for tool in tools[:4])
+    # Remove settings that the makefile reads, and fix the locale and time zone.
     env = {k: v for k, v in os.environ.items()
            if k not in ("OS", "OSARCH", "OSTYPE", "mingw64", "sourceFileList", "sourceList")}
     env.update({"LC_ALL": "C", "TZ": "UTC"})
+
     (cache / "runs").mkdir(parents=True, exist_ok=True)
+    trees = {side: cache / "trees" / side for side in ("reference", "candidate")}
+    revisions = {side: name and git(ROOT, "rev-parse", "--verify", (UPSTREAM if name == "upstream" else name) + "^{commit}")
+                 for side, name in (("reference", args.reference), ("candidate", args.candidate))}
+    for side, tree in trees.items():
+        snapshot(revisions[side], tree)
+    upstream = {side: is_upstream(tree) for side, tree in trees.items()}
+    if args.cmake and upstream["candidate"]:
+        parser.error("--cmake needs an mFVS candidate")
+    source, target = ("reference", "candidate") if upstream["reference"] else ("candidate", "reference")
+    for variant in args.variants:
+        folder = f"tests/FVS{variant}"
+        shutil.rmtree(trees[target] / folder, ignore_errors=True)
+        shutil.copytree(trees[source] / folder, trees[target] / folder)
+    try:
+        stores = {side: run_version(revisions[side], tree, cache, args, toolchain, env,
+                                    args.cmake_arg if args.cmake and side == "candidate" else None)
+                  for side, tree in trees.items()}
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        print(f"FAIL: {error}")
+        return 1
+    shutil.rmtree(cache / "trees")
 
-    stores: dict[tuple[str, str], Path] = {}
-    for state, revision in references + [("candidate", None)]:
-        tree = cache / "trees" / state
-        print(f"Preparing {state}" + (f" {revision[:8]}" if revision else " (working tree)")
-              + REPAIRS.get(state, ""), flush=True)
-        snapshot(state, revision, tree)
-        if revision is not None and args.with_new_decks:
-            use_working_decks(tree, args.variants)
-        template = args.program if state == "candidate" else snapshot_program(tree)
-        combined = program_target(template, args.variants[0])[1] == "FVS"
-        mode = {"program": template} if combined else None
-        candidate_cmake = state == "candidate" and cmake
-        if candidate_cmake:
-            # CMake picks its own C/C++ compilers unless the arguments name them.
-            mode.update(build_system="cmake", cmake_args=args.cmake_arg,
-                        cmake=subprocess.check_output(["cmake", "--version"], text=True).splitlines()[0])
-        if state == "candidate" and args.poison_storage is not None:
-            if not combined:
-                parser.error("--poison-storage uses the single FVS build")
-            poison = args.poison_storage or sorted(poison_storage.STORAGE)
-            sizes = {s: poison_storage.POISONABLE_STORAGE[s] for s in sorted(set(poison))}
-            mode["poison"] = list(sizes)
-            skipped = len(poison_storage.apply_combined(tree, sizes))
-            print(f"  prepared FVS with poisoned storage. "
-                  f"Excluded {skipped} logical or derived-extent arrays", flush=True)
-        pending = []
-        for variant in args.variants:
-            key, tests = run_key(tree, variant, toolchain, mode)
-            stores[state, variant] = cache / "runs" / key
-            if not stores[state, variant].is_dir():
-                pending.append((variant, tests))
-        if pending:
-            print(f"  building and testing {len(pending)} of {len(args.variants)} variants; "
-                  f"the rest are cached", flush=True)
-
-        program = None
-        if pending and combined:
-            # One executable, separate processes and case directories. Never
-            # ask parallel workers to make changes in the same build directory.
-            program = build_program(tree, "FVS", args.jobs, env,
-                                    cache / f"build-{state}-FVS{'-cmake' if candidate_cmake else ''}.log",
-                                    args.cmake_arg if candidate_cmake else None)
-
-        def work(item: tuple[str, dict[str, str]]) -> str | None:
-            try:
-                build_and_run(tree, item[0], item[1], stores[state, item[0]], args.jobs, env,
-                              template, program)
-            except (RuntimeError, subprocess.TimeoutExpired) as error:
-                return f"FAIL {item[0]} ({state}): {error}"
-            return None
-
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            failures = [message for message in pool.map(work, pending) if message]
-        for message in failures:
-            print(message)
-        if failures:
-            return 1
-        if not args.keep_trees:
-            shutil.rmtree(tree)
-
-    any_failed = False
-    for state, revision in references:
-        failed = []
-        label = (f"original F77 {revision[:8]} with R04 squares" if state == "original"
-                 else f"{state} {revision[:8]}")
-        label += REPAIRS.get(state, "")
-        for variant in args.variants:
-            reference, candidate = stores[state, variant], stores["candidate", variant]
-            differences = compare(reference, candidate, variant, original_defects=state == "original")
-            outputs = json.loads((candidate / "outputs.json").read_text())
-            note = ("  (original stops at keyword input; see FOUND_BUGS.md)"
-                    if state == "original" and variant in ("bc", "on") else "")
-            if differences:
-                failed.append(variant)
-                print(f"FAIL {variant}: {len(differences)} of {len(outputs)} files differ vs {label}{note}")
-                for line in differences[:8]:
-                    print(f"       {line}")
-                if len(differences) > 8:
-                    print(f"       ... and {len(differences) - 8} more")
-                print(f"       outputs to diff: {state} {reference / 'files'}")
-                print(f"                    working tree {candidate / 'files'}")
-            else:
-                print(f"PASS {variant}: {len(outputs)} files match {label}{note}")
-        dirty = "+changes" if git(ROOT, "status", "--porcelain") else ""
-        built = " (CMake)" if cmake else ""
-        summary = (f"{len(args.variants) - len(failed)}/{len(args.variants)} variants; working tree "
-                   f"{git(ROOT, 'rev-parse', '--short', 'HEAD')}{dirty}{built} vs {label}")
-        print(("FAIL " + summary + "; failed: " + " ".join(failed)) if failed else "PASS " + summary)
-        any_failed |= bool(failed)
-    return 1 if any_failed else 0
+    # F77 restart files have another layout, and differ between F77 versions with the same results.
+    restarts = not any(upstream.values())
+    failed = []
+    for variant in args.variants:
+        left, right = (stores[side][variant] for side in ("reference", "candidate"))
+        count, differences = compare(left, right, restarts)
+        for side, store in (("reference", left), ("candidate", right)):
+            if number := crashes(store):
+                differences.append(f"{number} crashed runs in the {side}; see {store / 'suite.log'}")
+        if not differences:
+            print(f"PASS {variant}: {count} files match")
+            continue
+        failed.append(variant)
+        print(f"DIFF {variant}: {len(differences)} differences in {count} files")
+        print("".join(f"       {line}\n" for line in differences), end="")
+        print(f"       reference {left / 'files'}\n       candidate {right / 'files'}")
+    names = [(revisions[side] or "working tree")[:12] for side in ("candidate", "reference")]
+    print(f"{'DIFF' if failed else 'PASS'} {len(args.variants) - len(failed)}/{len(args.variants)} variants match; "
+          f"{names[0]} vs {names[1]}" + (f"; different: {' '.join(failed)}" if failed else ""))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
