@@ -944,16 +944,24 @@ new name is the old path, so one command shows both periods.
   and header, so the new file names in NAM04 will not affect that. A trial of the NAM04 names found no two
   Fortran files with the same name. All 24 defaults match `c83a1caf` with Make and CMake, and so do the state
   images at 16,430 checkpoints. The reader, donor, binding, API and bug repair checks pass.
-- [ ] **NAM03: move the ten external wrappers to `_ext.f90`.** They are
+- [x] **NAM03: move the ten external wrappers to `_ext.f90`.** They are
   `apisubs`, `cmdline`, `errgro` and `fvs` in `base/`, and `fvsbrucedemars`,
   `fvshannbare`, `fvsoldfst`, `fvsoldgro`, `fvsoldsec` and `fvssierralog` in
   `volume/`. Update only `bin/FVS_common_sources.txt`. **Commit.**
+
+  *Done 8 December 2026.* Git lists all ten as exact renames. All 24 defaults match `6df5f6e1` with Make and
+  CMake, the library exports the same symbols, and the API check passes. Until NAM05, one inventory test
+  fails because it names `base/cmdline.f90`.
 - [ ] **NAM04: rename every `_mod.f90` file outside NVEL.** Use one script that
   first checks that all names are unique, ignoring case and including NVEL.
   Update only `bin/FVS_common_sources.txt`. Build, confirm that
   `git diff --cached -M100% --summary` lists only exact renames, then
   **commit**. Test tools that name files will fail until NAM05.
-- [ ] **NAM05: update references to the old names.** About 590 lines in 470
+- [ ] **NAM05: update references to the old names.** First change the ten
+  wrappers' old paths to `_ext.f90`. After NAM04 those paths exist again as the
+  module files, so a stale reference would look right. They are in the matching
+  `_mod.f90` headers, MODULE_INVENTORY, `test_module_inventory.py` and the
+  `API` set in `module_inventory.py`. About 590 lines in 470
   Fortran files mention a `_mod.f90` path, mostly in comments. The test tools,
   Contributing, COMPONENTS and MODULE_INVENTORY do too. Rename
   `check_initre_family.py` to `check_initre.py`. Tools that read older commits
