@@ -25,10 +25,10 @@
 !   FORKOD_UT  ut/forkod.f  UT
 !   FORKOD_WC  wc/forkod.f  WC
 !   FORKOD_WS  ws/forkod.f  WS
-module FORKOD_FAMILY_MOD
+module FORKOD_SHARED_MOD
   implicit none
   private
-  public :: FORKOD_FAMILY
+  public :: FORKOD_SHARED
 
   type MAPPING
      integer :: CODE, FOREST
@@ -447,7 +447,7 @@ module FORKOD_FAMILY_MOD
 
 contains
 
-  subroutine FORKOD_FAMILY
+  subroutine FORKOD_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use PLOT_MOD, only: KODFOR
     implicit none
@@ -501,7 +501,7 @@ contains
     case ('ON')
        call SET_SITE(SITES_ON)
     end select
-  end subroutine FORKOD_FAMILY
+  end subroutine FORKOD_SHARED
 
   subroutine LOCATE(JFOR,MAP,KFOR)
     use VARCFG_MOD, only: CFG_VARIANTCD
@@ -637,4 +637,4 @@ contains
     if (ELEV.eq.0) ELEV = TABLE(I)%ELEV
   end subroutine SET_SITE
 
-end module FORKOD_FAMILY_MOD
+end module FORKOD_SHARED_MOD

@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for CFVOL (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: CFVOL_BC (BC); CFVOL_FAMILY (AK, BM, CA, CI, CR, EC, EM,
+! Implementations: CFVOL_BC (BC); CFVOL_SHARED (AK, BM, CA, CI, CR, EC, EM,
 ! IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS); CFVOL_LS (CS, LS, NE, ON, SN).
 ! dispatch/cfvol_ext.f90 keeps the legacy external symbols (CFVOL) for
 ! callers outside the model.

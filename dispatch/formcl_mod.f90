@@ -6,7 +6,7 @@
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
 ! Implementations: FORMCL_BASE (AK, CI, CR, CS, EM, KT, LS, NE, ON, SN, TT,
-! UT, WS); FORMCL_FAMILY (BM, CA, EC, IE, NC, OC, OP, PN, SO, WC).
+! UT, WS); FORMCL_SHARED (BM, CA, EC, IE, NC, OC, OP, PN, SO, WC).
 ! dispatch/formcl_ext.f90 keeps the legacy external symbols (FORMCL) for
 ! callers outside the model.
 module FORMCL_MOD

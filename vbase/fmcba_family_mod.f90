@@ -47,12 +47,12 @@
 !   FMCBA_UT   fire/ut/fmcba.f  UT
 !   FMCBA_WC   fire/wc/fmcba.f  WC
 !   FMCBA_WS   fire/ws/fmcba.f  WS
-module FMCBA_FAMILY_MOD
+module FMCBA_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_AK, MAXSP_BM, MAXSP_CI, MAXSP_CR, MAXSP_EC, MAXSP_EM, MAXSP_NC, &
        &MAXSP_PN, MAXSP_TT, MAXSP_UT, MAXSP_WC, MAXSP_WS
   implicit none
   private
-  public :: FMCBA_FAMILY, PNFGS_FAMILY, PNWET_FAMILY, SNGCOE_FAMILY
+  public :: FMCBA_SHARED, PNFGS_SHARED, PNWET_SHARED, SNGCOE_SHARED
   public :: CIPVG, CIS9B, ECMOIST, EMMD, NIFMHAB
 
   include 'PRGPRM.f90'
@@ -2928,7 +2928,7 @@ module FMCBA_FAMILY_MOD
 
 contains
 
-  subroutine FMCBA_FAMILY (IYR,ISWTCH)
+  subroutine FMCBA_SHARED (IYR,ISWTCH)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     use DBCHK_MOD, only: DBCHK
@@ -3013,12 +3013,12 @@ contains
     case default
        call DISPATCH_UNBOUND('FMCBA')
     end select
-  end subroutine FMCBA_FAMILY
+  end subroutine FMCBA_SHARED
 
-  subroutine SNGCOE_FAMILY()
+  subroutine SNGCOE_SHARED()
     !  ENTRY POINT FOR SETTING SNAGFALL/DECAY PARAMETERS WHEN FFE
     !  IS NOT ACTIVE. CALLED FROM SVSTART. USED ONLY FOR SO.
-  end subroutine SNGCOE_FAMILY
+  end subroutine SNGCOE_SHARED
 
   subroutine FUELS_BY_FOREST_TYPE(IYR,ISWTCH,DEBUG,TBA)
     use VARCFG_MOD, only: CFG_VARIANTCD
@@ -3750,7 +3750,7 @@ contains
     IHB = IDRYB
   end subroutine NIFMHAB
 
-  subroutine PNFGS_FAMILY(IFGS)
+  subroutine PNFGS_SHARED(IFGS)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     use PLOT_MOD, only: ITYPE
@@ -3768,9 +3768,9 @@ contains
     case default
        call DISPATCH_UNBOUND('PNFGS')
     end select
-  end subroutine PNFGS_FAMILY
+  end subroutine PNFGS_SHARED
 
-  subroutine PNWET_FAMILY(IWET)
+  subroutine PNWET_SHARED(IWET)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     use PLOT_MOD, only: ITYPE
@@ -3788,7 +3788,7 @@ contains
     case default
        call DISPATCH_UNBOUND('PNWET')
     end select
-  end subroutine PNWET_FAMILY
+  end subroutine PNWET_SHARED
 
   subroutine FIND_COVER(TBA,TOTBA,COVCA,COVCAWT)
     use RDPSRT_MOD, only: RDPSRT
@@ -4047,4 +4047,4 @@ contains
     end do
   end subroutine DIVIDE_FUELS
 
-end module FMCBA_FAMILY_MOD
+end module FMCBA_SHARED_MOD

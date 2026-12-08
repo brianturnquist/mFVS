@@ -73,7 +73,7 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     manifests = git(ROOT, "ls-tree", "--name-only", f"{SP14}:bin")
     variants = sorted(code.upper() for code in re.findall(r"(?m)^FVS([a-z]{2})_sourceList\.txt$", manifests))
     assert len(variants) == 24 and sorted(rows) == variants
-    from merged_sources import provenance
+    from merged_sources import merged_modules, provenance
     # Merged modules that hold other routines than the one they are named after.
     routines = {
         "CROWN": ("CROWN", "CRCONS"),
@@ -86,15 +86,12 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         "MISIN": ("MISIN", "MISKEY"),
     }
     merged = {}
-    for path in sorted((ROOT / "vbase").glob("*_family_mod.f90")):
-        family = path.name.removesuffix("_family_mod.f90").upper()
-        # NAM01: a routine that serves every default is called directly, without a dispatcher.
-        direct = re.search(rf"(?m)^module {family}_MOD$", path.read_text()) is not None
-        for table, _, served in provenance(family, path.relative_to(ROOT).as_posix()):
+    for path, (family, direct) in merged_modules().items():
+        for table, _, served in provenance(family, path):
             for routine in routines.get(family, (family,)):
-                symbol = routine if direct else f"{routine}_FAMILY"
+                symbol = routine if direct else f"{routine}_SHARED"
                 if routine == "ESSUBH" and table in ("CS", "LS", "NE"):
-                    symbol = "ESSUBH_SITE_FAMILY"
+                    symbol = "ESSUBH_SITE_SHARED"
                 merged.update(((f"{routine}_{table}", variant), symbol) for variant in served)
     # MRG04 groups that share only part of a dispatch family.
     # Every binding of a replaced implementation moves to the listed entry.
@@ -102,27 +99,27 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         "SITSET_CA": "SITSET_CALIFORNIA", "SITSET_OC": "SITSET_CALIFORNIA",
         "SITSET_PN": "SITSET_PACIFIC", "SITSET_WC": "SITSET_PACIFIC",
         "SITSET_TT": "SITSET_TETONS_UTAH", "SITSET_UT": "SITSET_TETONS_UTAH",
-        "FINDAG_TT": "FINDAG_FAMILY", "FINDAG_UT": "FINDAG_FAMILY",
-        "HTCALC_PN": "HTCALC_FAMILY", "HTCALC_WC": "HTCALC_FAMILY",
+        "FINDAG_TT": "FINDAG_SHARED", "FINDAG_UT": "FINDAG_SHARED",
+        "HTCALC_PN": "HTCALC_SHARED", "HTCALC_WC": "HTCALC_SHARED",
         "BRATIO_CA": "BRATIO_PACIFIC", "BRATIO_PN": "BRATIO_PACIFIC", "BRATIO_WC": "BRATIO_PACIFIC",
         "BRATIO_CR": "BRATIO_ROCKIES", "BRATIO_TT": "BRATIO_ROCKIES", "BRATIO_UT": "BRATIO_ROCKIES",
         "HTDBH_CS": "HTDBH_EAST", "HTDBH_LS": "HTDBH_EAST", "HTDBH_NE": "HTDBH_EAST",
-        "CCFCAL_TT": "CCFCAL_FAMILY", "CCFCAL_UT": "CCFCAL_FAMILY",
+        "CCFCAL_TT": "CCFCAL_SHARED", "CCFCAL_UT": "CCFCAL_SHARED",
         "R6CRWD_BC": "R6CRWD_VSO",
         # MRG04j, MRG04l and MRG04m.
         "HTGF_CA": "HTGF_CALIFORNIA", "HTGF_OC": "HTGF_CALIFORNIA",
         "HTGF_OP": "HTGF_PACIFIC", "HTGF_WC": "HTGF_PACIFIC",
-        "HTCONS_CA": "HTCONS_FAMILY", "HTCONS_OC": "HTCONS_FAMILY",
-        "HTCONS_OP": "HTCONS_FAMILY", "HTCONS_WC": "HTCONS_FAMILY",
-        "ESADVH_IE": "ESADVH_FAMILY", "ESADVH_KT": "ESADVH_FAMILY",
-        "ESDLAY_EM": "ESDLAY_FAMILY", "ESDLAY_VBASE": "ESDLAY_FAMILY",
-        "ESPSUB_EM": "ESPSUB_FAMILY", "ESPSUB_ESTB": "ESPSUB_FAMILY",
-        "ESPXCS_EM": "ESPXCS_FAMILY", "ESPXCS_ESTB": "ESPXCS_FAMILY",
-        "ESXCSH_CI": "ESXCSH_FAMILY", "ESXCSH_EM": "ESXCSH_FAMILY",
-        "ESXCSH_IE": "ESXCSH_FAMILY", "ESXCSH_KT": "ESXCSH_FAMILY",
-        "ESTAB_LS": "ESTAB_FAMILY", "ESTAB_STRP": "ESTAB_FAMILY",
-        "FMCONS_BC": "FMCONS_FAMILY", "FMCONS_IE": "FMCONS_FAMILY",
-        "FMCFMD_CA": "FMCFMD_FAMILY", "FMCFMD_NC": "FMCFMD_FAMILY", "FMCFMD_WS": "FMCFMD_FAMILY",
+        "HTCONS_CA": "HTCONS_SHARED", "HTCONS_OC": "HTCONS_SHARED",
+        "HTCONS_OP": "HTCONS_SHARED", "HTCONS_WC": "HTCONS_SHARED",
+        "ESADVH_IE": "ESADVH_SHARED", "ESADVH_KT": "ESADVH_SHARED",
+        "ESDLAY_EM": "ESDLAY_SHARED", "ESDLAY_VBASE": "ESDLAY_SHARED",
+        "ESPSUB_EM": "ESPSUB_SHARED", "ESPSUB_ESTB": "ESPSUB_SHARED",
+        "ESPXCS_EM": "ESPXCS_SHARED", "ESPXCS_ESTB": "ESPXCS_SHARED",
+        "ESXCSH_CI": "ESXCSH_SHARED", "ESXCSH_EM": "ESXCSH_SHARED",
+        "ESXCSH_IE": "ESXCSH_SHARED", "ESXCSH_KT": "ESXCSH_SHARED",
+        "ESTAB_LS": "ESTAB_SHARED", "ESTAB_STRP": "ESTAB_SHARED",
+        "FMCONS_BC": "FMCONS_SHARED", "FMCONS_IE": "FMCONS_SHARED",
+        "FMCFMD_CA": "FMCFMD_SHARED", "FMCFMD_NC": "FMCFMD_SHARED", "FMCFMD_WS": "FMCFMD_SHARED",
     }
     for code, row in rows.items():
         lower = code.lower()

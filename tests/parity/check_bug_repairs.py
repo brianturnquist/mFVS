@@ -91,7 +91,7 @@ int main(void)
 
 
 BFVOL_DRIVER = """program BFVOL_CHECK
-  use BFVOL_FAMILY_MOD, only: BFVOL_FAMILY
+  use BFVOL_SHARED_MOD, only: BFVOL_SHARED
   use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
   use CONTRL_MOD, only: METHB
   use VOLSTD_MOD, only: BFVEQL, BFVEQS, BTRAN, IBTRAN
@@ -113,7 +113,7 @@ BFVOL_DRIVER = """program BFVOL_CHECK
       H = 60.
       EXPECTED = 5.+.01*(D*D*H)
       if (D.ge.BTRAN(1)) EXPECTED = 7.+.02*(D*D*H)
-      call BFVOL_FAMILY(1,D,H,D*D*H,VOLUME,.false.,.false.,.9,0.,0,TOPKILL)
+      call BFVOL_SHARED(1,D,H,D*D*H,VOLUME,.false.,.false.,.9,0.,0,TOPKILL)
       if (.not.abs(VOLUME-EXPECTED).le.1.e-5*EXPECTED) then
         write(*,*) 'method',METHOD,' volume',VOLUME,' expected',EXPECTED
         stop 1
@@ -463,7 +463,7 @@ end program HEMLOCK_CHECK
 """
 
 NBOLT_DRIVER = """program NBOLT_CHECK
-  use NBOLT_FAMILY_MOD, only: NBOLT_FAMILY
+  use NBOLT_SHARED_MOD, only: NBOLT_SHARED
   use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
   use PLOT_MOD, only: BA
   implicit none
@@ -476,7 +476,7 @@ NBOLT_DRIVER = """program NBOLT_CHECK
   LIMIT = 5.
   SITE = [65.,30.,65.]
   do I = 1,3
-    call NBOLT_FAMILY(4,60.,14.,LIMIT,LIMIT,SITE(I),4.,9.,6,.false.,SAW,PULP(I))
+    call NBOLT_SHARED(4,60.,14.,LIMIT,LIMIT,SITE(I),4.,9.,6,.false.,SAW,PULP(I))
   end do
   if (PULP(1).ne.5.or.PULP(3).ne.5) stop 1
 end program NBOLT_CHECK

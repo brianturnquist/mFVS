@@ -5,7 +5,7 @@
 ! PN and WC share the Pacific workflow with forest-specific limits for WC.
 ! TT and UT share the site-index conversion with separate SDI tables.
 ! Source: ca, oc, pn, wc, tt and ut sitset.f.
-module SITSET_FAMILY_MOD
+module SITSET_SHARED_MOD
   implicit none
   private
   public :: SITSET_CALIFORNIA, SITSET_PACIFIC, SITSET_TETONS_UTAH
@@ -716,4 +716,4 @@ contains
     return
   end subroutine SITSET_TETONS_UTAH
 
-end module SITSET_FAMILY_MOD
+end module SITSET_SHARED_MOD

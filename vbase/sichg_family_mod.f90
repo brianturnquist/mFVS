@@ -13,11 +13,11 @@
 !   SICHG_SO  so/sichg.f  SO
 !   SICHG_WC  wc/sichg.f  WC
 !   SICHG_WS  ws/sichg.f  WS
-module SICHG_FAMILY_MOD
+module SICHG_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_EC, MAXSP_PN, MAXSP_SO, MAXSP_WC, MAXSP_WS
   implicit none
   private
-  public :: SICHG_FAMILY
+  public :: SICHG_SHARED
 
   ! A AND B ARE COEFFICIENTS FOR A LINEAR RELATION OF AGE TO BREAST HEIGHT AS A
   ! FUNCTION OF SITE INDEX. THE LINEAR RELATION IS AN ESTIMATE FROM THE LOWER END
@@ -224,7 +224,7 @@ module SICHG_FAMILY_MOD
 
 contains
 
-  subroutine SICHG_FAMILY(ISISP,SSITE,SIAGE)
+  subroutine SICHG_SHARED(ISISP,SSITE,SIAGE)
     use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     implicit none
 
@@ -292,6 +292,6 @@ contains
       end do
     end subroutine SET_AGES
 
-  end subroutine SICHG_FAMILY
+  end subroutine SICHG_SHARED
 
-end module SICHG_FAMILY_MOD
+end module SICHG_SHARED_MOD

@@ -3,14 +3,14 @@
 !=================================!
 ! CI, EM, IE and KT share the Weibull height equation. The species maps
 ! select its coefficient row or the variant's fixed height.
-module ESXCSH_FAMILY_MOD
+module ESXCSH_SHARED_MOD
   implicit none
   private
-  public :: ESXCSH_FAMILY
+  public :: ESXCSH_SHARED
 
 contains
 
-  subroutine ESXCSH_FAMILY (HTMAX,HTMIN,TIME,II,DRAW,HHT)
+  subroutine ESXCSH_SHARED (HTMAX,HTMIN,TIME,II,DRAW,HHT)
     use VARCFG_MOD, only: CFG_VARIANTCD
     implicit none
 
@@ -85,6 +85,6 @@ contains
        HHT = ((-(ALOG(1.00-XX)))**(1.0/CC(ITIME,IROW)))*BB(ITIME,IROW)+HTMIN
        HHT = 0.2*(HHT+SHIFT)
     end select
-  end subroutine ESXCSH_FAMILY
+  end subroutine ESXCSH_SHARED
 
-end module ESXCSH_FAMILY_MOD
+end module ESXCSH_SHARED_MOD

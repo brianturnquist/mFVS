@@ -13,11 +13,11 @@
 !   NBOLT_NE  ne/nbolt.f         NE
 !   NBOLT_ON  canada/on/nbolt.f  ON
 !   NBOLT_SN  sn/nbolt.f         SN
-module NBOLT_FAMILY_MOD
+module NBOLT_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_CS, MAXSP_LS, MAXSP_NE, MAXSP_ON, MAXSP_SN
   implicit none
   private
-  public :: NBOLT_FAMILY
+  public :: NBOLT_SHARED
 
   ! CS height coefficients (formerly NBOLT_CS).
   real :: NBOLT_B1_CS(MAXSP_CS),NBOLT_B2_CS(MAXSP_CS),NBOLT_B3_CS(MAXSP_CS),&
@@ -383,7 +383,7 @@ module NBOLT_FAMILY_MOD
 
 contains
 
-  subroutine NBOLT_FAMILY(ISPC,H,D,DBHMIN,BFMIND,SINDX,TOPDOB,BFTDOB,&
+  subroutine NBOLT_SHARED(ISPC,H,D,DBHMIN,BFMIND,SINDX,TOPDOB,BFTDOB,&
        &JOSTND,DEBUG,IHT1,IHT2)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
@@ -421,7 +421,7 @@ contains
               &NBOLT_B5_SN_R9,NBOLT_B6_SN_R9,.false.)
       end if
     case default
-      call DISPATCH_UNBOUND('NBOLT_FAMILY')
+      call DISPATCH_UNBOUND('NBOLT_SHARED')
     end select
 
   contains
@@ -513,6 +513,6 @@ contains
       return
     end subroutine COUNT_BOLTS
 
-  end subroutine NBOLT_FAMILY
+  end subroutine NBOLT_SHARED
 
-end module NBOLT_FAMILY_MOD
+end module NBOLT_SHARED_MOD

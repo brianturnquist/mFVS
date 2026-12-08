@@ -25,7 +25,7 @@
 ! Initialize the fire model's coefficients from native species tables.
 ! Stand and species settings stay separate so donor configurations can
 ! replace individual rows without changing the receiving stand settings.
-module FMVINIT_FAMILY_MOD
+module FMVINIT_SHARED_MOD
   use FMSPECIES_MOD, only: FIRE_SPECIES_ROW, STORE_FIRE_SPECIES_ROW
   use NATIVE_EXTENTS_MOD, only: &
        &MAXSP_AK, MAXSP_BC, MAXSP_BM, MAXSP_CA, MAXSP_CI, MAXSP_CR, MAXSP_CS, MAXSP_EC, &
@@ -34,7 +34,7 @@ module FMVINIT_FAMILY_MOD
   implicit none
   private
 
-  public :: FMVINIT_FAMILY
+  public :: FMVINIT_SHARED
   public :: FMVINIT_AK_SPECIES, FMVINIT_BC_SPECIES, FMVINIT_BM_SPECIES, FMVINIT_CI_SPECIES
   public :: FMVINIT_CR_SPECIES, FMVINIT_EC_SPECIES, FMVINIT_EM_SPECIES, FMVINIT_IE_SPECIES
   public :: FMVINIT_KT_SPECIES, FMVINIT_NC_SPECIES, FMVINIT_TT_SPECIES, FMVINIT_UT_SPECIES
@@ -3183,7 +3183,7 @@ module FMVINIT_FAMILY_MOD
 
 contains
 
-  subroutine FMVINIT_FAMILY
+  subroutine FMVINIT_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -3236,9 +3236,9 @@ contains
     case('WS')
        call SET_FIRE_DEFAULTS(STAND_NC,SPECIES_WS,.true.)
     case default
-       call DISPATCH_UNBOUND('FMVINIT_FAMILY')
+       call DISPATCH_UNBOUND('FMVINIT_SHARED')
     end select
-  end subroutine FMVINIT_FAMILY
+  end subroutine FMVINIT_SHARED
 
   subroutine SET_FIRE_DEFAULTS(DEFAULTS,SPECIES,LIMIT_FALL)
     use VARCFG_MOD, only: CFG_MAXSP
@@ -3439,4 +3439,4 @@ contains
     call SET_DEFAULT_ROW(SPECIES_WS(I),.true.,ROW)
   end subroutine FMVINIT_WS_SPECIES
 
-end module FMVINIT_FAMILY_MOD
+end module FMVINIT_SHARED_MOD

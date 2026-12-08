@@ -3,7 +3,7 @@
 !===========================================!
 ! BC, IE and KT formerly supplied these tables to the shared fire
 ! initializer as DATA includes. Their BLKINIT routines still set the
-! native species groups immediately after FMCBLK_FAMILY, which documents
+! native species groups immediately after FMCBLK, which documents
 ! the group codes used by the Jenkins equations in carbon reporting.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
@@ -12,11 +12,11 @@
 !   FMBIOGRP_BC  canada/fire/bc/fmcblk.f  BC
 !   FMBIOGRP_IE  fire/ie/fmcblk.f         IE
 !   FMBIOGRP_KT  fire/kt/fmcblk.f         KT
-module FMBIOGRP_FAMILY_MOD
+module FMBIOGRP_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_BC, MAXSP_IE, MAXSP_KT
   implicit none
   private
-  public :: FMBIOGRP_FAMILY
+  public :: FMBIOGRP
 
   ! Keep the original native species order and extent for each table.
   integer, parameter :: FMBIOGRP_BC(MAXSP_BC) = [integer :: &
@@ -36,7 +36,7 @@ module FMBIOGRP_FAMILY_MOD
 
 contains
 
-  subroutine FMBIOGRP_FAMILY
+  subroutine FMBIOGRP
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -49,7 +49,7 @@ contains
     case ('KT')
       call COPY_GROUPS(FMBIOGRP_KT)
     case default
-      call DISPATCH_UNBOUND('FMBIOGRP_FAMILY')
+      call DISPATCH_UNBOUND('FMBIOGRP')
     end select
 
   contains
@@ -64,6 +64,6 @@ contains
       BIOGRP(1:size(TABLE)) = TABLE
     end subroutine COPY_GROUPS
 
-  end subroutine FMBIOGRP_FAMILY
+  end subroutine FMBIOGRP
 
-end module FMBIOGRP_FAMILY_MOD
+end module FMBIOGRP_MOD

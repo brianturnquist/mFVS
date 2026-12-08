@@ -14,7 +14,7 @@ module CROWN_CR_MOD
 contains
 
   subroutine CROWN_CR
-    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
+    use CROWN_SHARED_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use BADIST_MOD, only: BADIST
     use BRATIO_MOD, only: BRATIO

@@ -258,7 +258,7 @@ def check(build: Path, reference: Path) -> None:
     assert sorted(eastern) == sorted(v for v in VARIANTS if origins.get(v) in ("CS", "LS", "NE", "SN"))
     source = (ROOT / family_path).read_text()
     for donor in table_donors:
-        assert origins[donor] == donor and rows[donor]["FMVINIT"] == "FMVINIT_FAMILY", donor
+        assert origins[donor] == donor and rows[donor]["FMVINIT"] == "FMVINIT_SHARED", donor
         assert re.search(rf"subroutine FMVINIT_{donor}_SPECIES\(I,ROW\)", source), donor
     assert set(forest_tables()) == {"BM", "PN", "SO", "WC"}
 

@@ -7,9 +7,9 @@
 ! table is now a named constant below, transcribed from the original
 ! assignment with its comments; where an original assigned an array in
 ! column sections (SO, UT, WS), the sections are joined in column order.
-! CUBRDS_FAMILY copies the tables of the variant chosen for the run
+! CUBRDS copies the tables of the variant chosen for the run
 ! (CFG_VARIANTCD) into VOLSTD_MOD, in the original order. Each BLKINIT
-! that called a CUBRDS_XX calls CUBRDS_FAMILY at the same point.
+! that called a CUBRDS_XX calls CUBRDS at the same point.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365. Port an upstream change to
@@ -35,13 +35,13 @@
 !   CUBRDS_*_UT  ut/cubrds.f          UT
 !   CUBRDS_*_WC  wc/cubrds.f          OP, PN, WC
 !   CUBRDS_*_WS  ws/cubrds.f          WS
-module CUBRDS_FAMILY_MOD
+module CUBRDS_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_AK, MAXSP_BM, MAXSP_CA, MAXSP_CI, MAXSP_CR, MAXSP_CS, MAXSP_EC, MAXSP_EM, &
        &MAXSP_IE, MAXSP_KT, MAXSP_LS, MAXSP_NC, MAXSP_NE, MAXSP_ON, MAXSP_SN, MAXSP_SO, &
        &MAXSP_TT, MAXSP_UT, MAXSP_WC, MAXSP_WS
   implicit none
   private
-  public :: CUBRDS_FAMILY
+  public :: CUBRDS
 
   !-----------------------------------------------------------------------
   ! AK: formerly CUBRDS_AK (ak/cubrds_ak_mod.f90; upstream ak/cubrds.f)
@@ -2352,7 +2352,7 @@ module CUBRDS_FAMILY_MOD
 
 contains
 
-  subroutine CUBRDS_FAMILY
+  subroutine CUBRDS
     !  FORMERLY BLOCK DATA CUBRDS (SP07): ITS DATA STATEMENTS ARE NOW
     !  ASSIGNMENTS, RUN ONCE PER PROCESS BY THE VARIANT'S BLKINIT.
     use VOLSTD_MOD, only: IBTRAN, ICTRAN, BFVEQL, BFVEQS, BTRAN, CFVEQL, CFVEQS, CTRAN
@@ -2447,6 +2447,6 @@ contains
       BTRAN(1:N) = BT
     end subroutine COPY_TABLES
 
-  end subroutine CUBRDS_FAMILY
+  end subroutine CUBRDS
 
-end module CUBRDS_FAMILY_MOD
+end module CUBRDS_MOD

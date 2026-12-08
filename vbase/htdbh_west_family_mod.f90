@@ -5,7 +5,7 @@
 ! The same entry points serve native dispatch and configured donors,
 ! so donor coefficients do not depend on the active base variant.
 ! Source: bm, ca, ec, nc, pn, so, wc and ws htdbh.f.
-module HTDBH_WEST_FAMILY_MOD
+module HTDBH_WEST_SHARED_MOD
   implicit none
   private
   public :: HTDBH_BM, HTDBH_CA, HTDBH_EC, HTDBH_NC, &
@@ -992,4 +992,4 @@ contains
     end if
   end subroutine CURTIS_ARNEY
 
-end module HTDBH_WEST_FAMILY_MOD
+end module HTDBH_WEST_SHARED_MOD

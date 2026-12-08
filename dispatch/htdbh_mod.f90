@@ -6,7 +6,7 @@
 ! this module, so the compiler checks their arguments. Each call goes to the
 ! implementation that the variant table binds at selection. SP23 can supply
 ! a donor equation, its species map and a donor forest index at run setup.
-! HTDBH_EAST serves CS, LS, NE and ON. HTDBH_WEST_FAMILY_MOD provides the
+! HTDBH_EAST serves CS, LS, NE and ON. HTDBH_WEST_SHARED_MOD provides the
 ! western native and donor equations. SN retains its own implementation.
 ! BC, CI, CR, EM, IE, TT and UT bind the stub.
 module HTDBH_MOD

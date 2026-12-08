@@ -12,11 +12,11 @@
 !   CUTSTK_ON  canada/on/cutstk.f  ON
 !   CUTSTK_CR  cr/cutstk.f  CR
 !   CUTSTK_IE  ie/cutstk.f  AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS
-module CUTSTK_FAMILY_MOD
+module CUTSTK_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_CS, MAXSP_ON
   implicit none
   private
-  public :: AUTSTK_FAMILY, CLSSTK_FAMILY
+  public :: AUTSTK_SHARED, CLSSTK_SHARED
 
   integer, parameter :: NCAT = 6  ! stocking categories
 
@@ -51,7 +51,7 @@ module CUTSTK_FAMILY_MOD
 
 contains
 
-  subroutine AUTSTK_FAMILY (FSTOCK)
+  subroutine AUTSTK_SHARED (FSTOCK)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -68,9 +68,9 @@ contains
     case ('AK','BC','BM','CA','CI','EC','EM','IE','KT','NC','OC','OP','PN','SN','SO','TT','UT','WC','WS')
       call WEIGHTED_SDI_STOCKING(FSTOCK)
     case default
-      call DISPATCH_UNBOUND('AUTSTK_FAMILY')
+      call DISPATCH_UNBOUND('AUTSTK_SHARED')
     end select
-  end subroutine AUTSTK_FAMILY
+  end subroutine AUTSTK_SHARED
 
   subroutine NORMAL_STOCKING (JJSP,A1,A2,A3,FSTOCK)
     use ARRAYS_MOD, only: DBH, ISP, PROB
@@ -231,7 +231,7 @@ contains
     return
   end subroutine COLORADO_STOCKING
 
-  subroutine CLSSTK_FAMILY (CSTOCK,JTYP,JSPCUT,DL,DU,HL,HU,JPNUM)
+  subroutine CLSSTK_SHARED (CSTOCK,JTYP,JSPCUT,DL,DU,HL,HU,JPNUM)
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, WK4
     use PLOT_MOD, only: NONSTK, PI
     use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
@@ -290,6 +290,6 @@ contains
        100 continue
     end do
     return
-  end subroutine CLSSTK_FAMILY
+  end subroutine CLSSTK_SHARED
 
-end module CUTSTK_FAMILY_MOD
+end module CUTSTK_SHARED_MOD

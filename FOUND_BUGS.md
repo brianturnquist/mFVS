@@ -3182,7 +3182,7 @@ and successive stands.
 
 **Repaired 7 December 2026 (FIX07).** The other variants lost these settings too. They
 kept them in local variables. BC, CI, CR, IE, TT and WS now share the arrays in
-`CROWN_FAMILY_MOD`, AK keeps its own, and restart files hold both. `AKFix07` and
+`CROWN_SHARED_MOD`, AK keeps its own, and restart files hold both. `AKFix07` and
 `IEFix07` cover it.
 
 ## 92. FIAVBC writes before an ecodivision field that contains no digits

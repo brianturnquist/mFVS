@@ -11,7 +11,7 @@
 ! that links the extension binds its real routines, and one that does not binds
 ! the stubs that reproduce the former stub library. Implementations by suffix:
 ! _MISTOE and _BC (BC only) in mistoe/ and canada/newmist/; _CR (MISINT for CR);
-! _FAMILY, the merged routines in vbase/; the stubs (CS, LS, NE, ON, SN).
+! _SHARED, the merged routines in vbase/; the stubs (CS, LS, NE, ON, SN).
 ! dispatch/exmist_ext.f90 keeps the legacy external symbols for callers outside
 ! the model.
 module EXMIST_MOD

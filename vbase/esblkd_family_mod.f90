@@ -10,10 +10,10 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   ESBLKD_*_ESTB  estb/esblkd.f  AK, CI, EM, IE, KT
 !   ESBLKD_*_STRP  strp/esblkd.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
-module ESBLKD_FAMILY_MOD
+module ESBLKD_MOD
   implicit none
   private
-  public :: ESBLKD_FAMILY
+  public :: ESBLKD
 
   integer, parameter :: ESBLKD_REPORT_UNIT = 17
   double precision, parameter :: ESBLKD_SEED = 55329D0
@@ -148,7 +148,7 @@ module ESBLKD_FAMILY_MOD
 
 contains
 
-  subroutine ESBLKD_FAMILY
+  subroutine ESBLKD
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -159,7 +159,7 @@ contains
     case ('BC','BM','CA','CR','CS','EC','LS','NC','NE','OC','ON','OP','PN','SN','SO','TT','UT','WC','WS')
       call SET_DEFAULTS(.false.)
     case default
-      call DISPATCH_UNBOUND('ESBLKD_FAMILY')
+      call DISPATCH_UNBOUND('ESBLKD')
     end select
 
   contains
@@ -188,6 +188,6 @@ contains
       SPEHAB = ESBLKD_SPEHAB_ESTB
     end subroutine SET_DEFAULTS
 
-  end subroutine ESBLKD_FAMILY
+  end subroutine ESBLKD
 
-end module ESBLKD_FAMILY_MOD
+end module ESBLKD_MOD

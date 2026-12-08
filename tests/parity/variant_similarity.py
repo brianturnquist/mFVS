@@ -16,8 +16,8 @@ Implementations and families
   Dispatchers, stubs, native initializer wrappers and legacy `_CHECKED`
   wrappers are not candidates: a
   stub is the absence of an extension, and a wrapper only forwards to the
-  module beside it. A `<name>_family_mod.f90` is an already merged family
-  (MRG02 onwards); it is listed, not measured.
+  module beside it. An already merged family (MRG02 onwards, see
+  merged_sources.merged_modules) is listed, not measured.
 
 Variants served
   For each default, reachability starts from the main program, the MOD09 API
@@ -71,6 +71,7 @@ import re
 import sys
 
 from check_variant_defaults import binding_report
+from merged_sources import merged_modules
 from module_inventory import STRINGS, build_index, statements
 
 sys.dont_write_bytecode = True
@@ -262,16 +263,16 @@ def build_report(index: dict | None = None) -> dict:
     wrappers.update(path for path, found in units_in.items()
                     if all(u["name"] in initializers and u["parent"] is None for u in found))
 
-    candidates, merged = [], []
+    candidates, merged, merged_names = [], [], merged_modules()
     for path, record in sorted(index["files"].items()):
         if (not path.endswith(".f90") or record["include"] or record["family"].startswith("boundary")
                 or path.startswith("dispatch/") or path == TABLE):
             continue
-        key, tag = family_key(path)
-        if key.endswith("_family"):
-            merged.append({"family": key.removesuffix("_family"), "path": path,
+        if path in merged_names:
+            merged.append({"family": merged_names[path][0].lower(), "path": path,
                            "variants": sorted(bound_variants.get(path) or served.get(path, ()))})
             continue
+        key, tag = family_key(path)
         if key.endswith("_stub") or path in wrappers:
             continue
         if tag or len(served.get(path, ())) < len(VARIANTS):

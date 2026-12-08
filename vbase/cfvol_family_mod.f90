@@ -8,14 +8,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG04d).
 !   CFVOL_IE  ie/cfvol.f  AK, BM, CA, CI, CR, EC, EM, IE, NC, OC, OP, PN, SO, TT, UT, WC, WS
 !   CFVOL_KT  kt/cfvol.f  KT
-module CFVOL_FAMILY_MOD
+module CFVOL_SHARED_MOD
   implicit none
   private
-  public :: CFVOL_FAMILY
+  public :: CFVOL_SHARED
 
 contains
 
-  subroutine CFVOL_FAMILY(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,&
+  subroutine CFVOL_SHARED(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,&
        &CTKFLG)
     use FORMCL_MOD, only: FORMCL
     use VARCFG_MOD, only: CFG_VARIANTCD
@@ -289,6 +289,6 @@ contains
     end if
     220 continue
     return
-  end subroutine CFVOL_FAMILY
+  end subroutine CFVOL_SHARED
 
-end module CFVOL_FAMILY_MOD
+end module CFVOL_SHARED_MOD

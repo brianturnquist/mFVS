@@ -25,14 +25,14 @@
 !   MISINT_*_UT  mistoe/misintut.f      UT
 !   MISINT_*_WC  mistoe/misintwc.f      WC
 !   MISINT_*_WS  mistoe/misintws.f      WS
-module MISINT_FAMILY_MOD
+module MISINT_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_AK, MAXSP_BC, MAXSP_BM, MAXSP_CA, MAXSP_CI, &
        &MAXSP_EC, MAXSP_EM, MAXSP_IE, MAXSP_KT, MAXSP_NC, &
        &MAXSP_PN, MAXSP_SO, MAXSP_TT, MAXSP_UT, MAXSP_WC, &
        &MAXSP_WS
   implicit none
   private
-  public :: MISINT_FAMILY
+  public :: MISINT_SHARED
 
   !-----------------------------------------------------------------------
   ! AK: formerly MISINT_AK (mistoe/misint_ak_mod.f90)
@@ -2963,7 +2963,7 @@ module MISINT_FAMILY_MOD
 
 contains
 
-  subroutine MISINT_FAMILY
+  subroutine MISINT_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     use MISCOM_MOD, only: CSPARR
@@ -3090,7 +3090,7 @@ contains
            &MISINT_APMC_WS, &
            &MISINT_AHGP_WS)
     case default
-      call DISPATCH_UNBOUND('MISINT_FAMILY')
+      call DISPATCH_UNBOUND('MISINT_SHARED')
     end select
 
   contains
@@ -3126,6 +3126,6 @@ contains
       end do
     end subroutine COPY_MISTLETOE_DEFAULTS
 
-  end subroutine MISINT_FAMILY
+  end subroutine MISINT_SHARED
 
-end module MISINT_FAMILY_MOD
+end module MISINT_SHARED_MOD

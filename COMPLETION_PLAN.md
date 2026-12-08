@@ -934,10 +934,16 @@ new name is the old path, so one command shows both periods.
   All 24 defaults match `a9c028e6` with Make and CMake, and so do the state images at 16,430 checkpoints.
   The INITRE, fire, stand database and mistletoe reader checks, 835 donor configurations, and the binding, API
   and bug repair checks pass. An existing Make build updates in one run.
-- [ ] **NAM02: remove `_FAMILY` from the code.** Rename the remaining
+- [x] **NAM02: remove `_FAMILY` from the code.** Rename the remaining
   procedures and modules. BLKDAT, CUBRDS, ESBLKD, FMBIOGRP and FMCBLK have no
   dispatcher and take their plain names. The others become `_SHARED`. Update
   the test tools that recognize `_family`.
+
+  *Done 8 December 2026.* Five modules took their plain names and 44 became `_SHARED`, including
+  `HTDBH_EAST_SHARED_MOD` and `HTDBH_WEST_SHARED_MOD`. The test tools now find merged modules by module name
+  and header, so the new file names in NAM04 will not affect that. A trial of the NAM04 names found no two
+  Fortran files with the same name. All 24 defaults match `c83a1caf` with Make and CMake, and so do the state
+  images at 16,430 checkpoints. The reader, donor, binding, API and bug repair checks pass.
 - [ ] **NAM03: move the ten external wrappers to `_ext.f90`.** They are
   `apisubs`, `cmdline`, `errgro` and `fvs` in `base/`, and `fvsbrucedemars`,
   `fvshannbare`, `fvsoldfst`, `fvsoldgro`, `fvsoldsec` and `fvssierralog` in

@@ -4,14 +4,14 @@
 ! BC and ON keep the Canadian USECFIM calculations. They share the fuel
 ! bookkeeping and smoke equations with the IE implementation.
 ! Upstream sources at 5d725206: fire/ie/fmcons.f and canada/fire/bc/fmcons.f.
-module FMCONS_FAMILY_MOD
+module FMCONS_SHARED_MOD
   implicit none
   private
-  public :: FMCONS_FAMILY
+  public :: FMCONS_SHARED
 
 contains
 
-  subroutine FMCONS_FAMILY(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)
+  subroutine FMCONS_SHARED(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)
     use VARCFG_MOD, only: CFG_LMETRICVAR
     use EVTSTV_MOD, only: EVSET4
     use DBCHK_MOD, only: DBCHK
@@ -473,6 +473,6 @@ contains
     30 format(' FMCONS CYCLE = ',I2,' PSMOKE=',F10.4)
 
     return
-  end subroutine FMCONS_FAMILY
+  end subroutine FMCONS_SHARED
 
-end module FMCONS_FAMILY_MOD
+end module FMCONS_SHARED_MOD

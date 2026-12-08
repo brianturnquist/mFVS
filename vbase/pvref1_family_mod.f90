@@ -9,10 +9,10 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   PVREF1_*_EM  em/pvref1.f  EM
 !   PVREF1_*_KT  kt/pvref1.f  KT
-module PVREF1_FAMILY_MOD
+module PVREF1_SHARED_MOD
   implicit none
   private
-  public :: PVREF1_FAMILY
+  public :: PVREF1_SHARED
 
   integer, parameter :: NCODES_EM = 857
 
@@ -1298,7 +1298,7 @@ module PVREF1_FAMILY_MOD
 
 contains
 
-  subroutine PVREF1_FAMILY (KARD2,LPVCOD,LPVREF)
+  subroutine PVREF1_SHARED (KARD2,LPVCOD,LPVREF)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -1312,7 +1312,7 @@ contains
     case ('KT')
       call LOOK_UP_HABITAT(NCODES_KT,PVREF1_HABPVR_KT,PVREF1_PVCODE_KT,PVREF1_PVREF_KT)
     case default
-      call DISPATCH_UNBOUND('PVREF1_FAMILY')
+      call DISPATCH_UNBOUND('PVREF1_SHARED')
     end select
 
   contains
@@ -1369,6 +1369,6 @@ contains
       return
     end subroutine LOOK_UP_HABITAT
 
-  end subroutine PVREF1_FAMILY
+  end subroutine PVREF1_SHARED
 
-end module PVREF1_FAMILY_MOD
+end module PVREF1_SHARED_MOD

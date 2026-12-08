@@ -6,7 +6,7 @@
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
 ! Implementations: ESADVH_AK (AK); ESADVH_CI (CI); ESADVH_EM (EM);
-! ESADVH_FAMILY (IE, KT). ESADVH has implementations with different argument
+! ESADVH_SHARED (IE, KT). ESADVH has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
 ! and no legacy external symbol; each variant binds only the specific its
 ! implementation has.

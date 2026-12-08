@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for PVREF1 (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! PVREF1_FAMILY handles EM and KT. PVREF1_IE handles IE. PVREF1 has
+! PVREF1_SHARED handles EM and KT. PVREF1_IE handles IE. PVREF1 has
 ! implementations with different argument lists, so its name is a generic
 ! interface with one specific per argument list and no legacy external symbol;
 ! each variant binds only the specific its implementation has.

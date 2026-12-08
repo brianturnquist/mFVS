@@ -4,7 +4,7 @@
 ! Each BLKINIT sets the fire carbon-product table for the selected
 ! variant. Most variants have one region. BC, IE, KT, SN and SO have
 ! two. BIOGRP is set first where the original FMCBLK supplied it.
-! BC, IE and KT still set BIOGRP from FMBIOGRP_FAMILY after this call.
+! BC, IE and KT still set BIOGRP from FMBIOGRP after this call.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365. BASE is the FAPROP table
@@ -31,14 +31,14 @@
 !   FMCBLK_*_UT    fire/ut/fmcblk.f         UT
 !   FMCBLK_*_WC    fire/wc/fmcblk.f         WC
 !   FMCBLK_*_WS    fire/ws/fmcblk.f         WS
-module FMCBLK_FAMILY_MOD
+module FMCBLK_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_AK, MAXSP_BM, MAXSP_CA, MAXSP_CI, MAXSP_CR, &
        &MAXSP_CS, MAXSP_EC, MAXSP_EM, MAXSP_LS, MAXSP_NC, &
        &MAXSP_NE, MAXSP_ON, MAXSP_OP, MAXSP_PN, MAXSP_SN, &
        &MAXSP_SO, MAXSP_TT, MAXSP_UT, MAXSP_WC, MAXSP_WS
   implicit none
   private
-  public :: FMCBLK_FAMILY
+  public :: FMCBLK
 
   ! GROUPING FOR THE JENKINS BIOMASS EQUATIONS FOR C REPORTING
   ! SOFTWOODS
@@ -6550,7 +6550,7 @@ module FMCBLK_FAMILY_MOD
 
 contains
 
-  subroutine FMCBLK_FAMILY
+  subroutine FMCBLK
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -6622,7 +6622,7 @@ contains
       call COPY_FIRE_TABLES(FMCBLK_FAPROP_R1_WS, &
            &GROUPS=FMCBLK_BIOGRP_WS)
     case default
-      call DISPATCH_UNBOUND('FMCBLK_FAMILY')
+      call DISPATCH_UNBOUND('FMCBLK')
     end select
 
   contains
@@ -6641,6 +6641,6 @@ contains
       if (present(REGION_2)) FAPROP(2,:,:,:,:) = REGION_2
     end subroutine COPY_FIRE_TABLES
 
-  end subroutine FMCBLK_FAMILY
+  end subroutine FMCBLK
 
-end module FMCBLK_FAMILY_MOD
+end module FMCBLK_MOD

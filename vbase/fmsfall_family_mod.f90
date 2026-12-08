@@ -14,17 +14,17 @@
 !   FMSFALL_LS    fire/ls/fmsfall.f  LS, ON
 !   FMSFALL_NE    fire/ne/fmsfall.f  NE
 !   FMSFALL_PN    fire/pn/fmsfall.f  AK, BM, EC, OP, PN, WC
-module FMSFALL_FAMILY_MOD
+module FMSFALL_SHARED_MOD
   implicit none
   private
-  public :: FMSFALL_FAMILY
+  public :: FMSFALL_SHARED
 
   ! Fall-rate forms, one for each former implementation.
   integer, parameter :: FALL_BASE = 1, FALL_EM = 2, FALL_LS = 3, FALL_NE = 4, FALL_R6 = 5
 
 contains
 
-  subroutine FMSFALL_FAMILY(IYR,KSP,D,ORIGDEN,DENTTL,ISWTCH,&
+  subroutine FMSFALL_SHARED(IYR,KSP,D,ORIGDEN,DENTTL,ISWTCH,&
        &RSOFT,RSMAL,DFALLN)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
@@ -45,7 +45,7 @@ contains
     case ('AK','BM','EC','OP','PN','WC')
       call SNAG_FALL(FALL_R6)
     case default
-      call DISPATCH_UNBOUND('FMSFALL_FAMILY')
+      call DISPATCH_UNBOUND('FMSFALL_SHARED')
     end select
 
   contains
@@ -448,6 +448,6 @@ contains
       return
     end subroutine SNAG_FALL
 
-  end subroutine FMSFALL_FAMILY
+  end subroutine FMSFALL_SHARED
 
-end module FMSFALL_FAMILY_MOD
+end module FMSFALL_SHARED_MOD

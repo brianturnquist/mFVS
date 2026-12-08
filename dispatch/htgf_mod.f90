@@ -7,7 +7,7 @@
 ! goes to the implementation that the variant table binds at selection.
 ! Implementations include HTGF_CALIFORNIA (CA, OC), HTGF_PACIFIC (OP, PN, WC),
 ! and the separate native equations for the other variants. CA, OC, OP, PN
-! and WC share HTCONS_FAMILY. dispatch/htgf_ext.f90 keeps the legacy name.
+! and WC share HTCONS_SHARED. dispatch/htgf_ext.f90 keeps the legacy name.
 module HTGF_MOD
   implicit none
   private

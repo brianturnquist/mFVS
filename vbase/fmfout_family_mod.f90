@@ -1,6 +1,6 @@
-!===========================!
-!   vbase : fmfout_family   !
-!===========================!
+!====================!
+!   vbase : fmfout   !
+!====================!
 ! Provenance (USFS FVS 5d725206):
 !   FMFOUT_VBASE fire/vbase/fmfout.f AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
 !   FMFOUT_METRIC metric/fire/vbase/fmfout.f BC, ON

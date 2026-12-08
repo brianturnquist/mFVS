@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for BFVOL (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: BFVOL_FAMILY (vbase/bfvol_family_mod.f90) for AK, BM, CA,
+! Implementations: BFVOL_SHARED (vbase/bfvol_family_mod.f90) for AK, BM, CA,
 ! CR, EM, IE, NC, OC, OP, PN, SO, TT, UT and WC; BFVOL_LS (CS, LS, NE, ON, SN);
 ! BFVOL_VBASE (CI, EC, KT, WS).
 ! dispatch/bfvol_ext.f90 keeps the legacy external symbols (BFVOL) for callers

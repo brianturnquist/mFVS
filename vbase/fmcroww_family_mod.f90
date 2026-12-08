@@ -9,14 +9,14 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   FMCROWW_BC    canada/fire/bc/fmcroww.f  BC
 !   FMCROWW_BASE  fire/base/fmcroww.f       AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
-module FMCROWW_FAMILY_MOD
+module FMCROWW_SHARED_MOD
   implicit none
   private
-  public :: FMCROWW_FAMILY
+  public :: FMCROWW_SHARED
 
 contains
 
-  subroutine FMCROWW_FAMILY (SPI,ISPC,D,H,ITRNC,IC,HP,SG,XV)
+  subroutine FMCROWW_SHARED (SPI,ISPC,D,H,ITRNC,IC,HP,SG,XV)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -30,7 +30,7 @@ contains
     case ('AK','BM','CA','CI','CR','EC','EM','IE','KT','NC','OC','OP','PN','SO','TT','UT','WC','WS')
       call CROWN_WEIGHTS(.false.)
     case default
-      call DISPATCH_UNBOUND('FMCROWW_FAMILY')
+      call DISPATCH_UNBOUND('FMCROWW_SHARED')
     end select
 
   contains
@@ -1312,6 +1312,6 @@ contains
       return
     end subroutine CROWN_WEIGHTS
 
-  end subroutine FMCROWW_FAMILY
+  end subroutine FMCROWW_SHARED
 
-end module FMCROWW_FAMILY_MOD
+end module FMCROWW_SHARED_MOD

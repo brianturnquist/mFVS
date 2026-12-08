@@ -11,14 +11,14 @@
 !   ESPADV_EM  em/espadv.f    EM
 !   ESPADV_IE  ie/espadv.f    IE
 !   ESPADV_KT  estb/espadv.f  KT
-module ESPADV_FAMILY_MOD
+module ESPADV_SHARED_MOD
   implicit none
   private
-  public :: ESPADV_FAMILY
+  public :: ESPADV_SHARED
 
 contains
 
-  subroutine ESPADV_FAMILY
+  subroutine ESPADV_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -31,7 +31,7 @@ contains
     case ('KT')
       call PREDICT_ADVANCE(.false.,.false.,.false.)
     case default
-      call DISPATCH_UNBOUND('ESPADV_FAMILY')
+      call DISPATCH_UNBOUND('ESPADV_SHARED')
     end select
 
   contains
@@ -210,6 +210,6 @@ contains
       return
     end subroutine PREDICT_ADVANCE
 
-  end subroutine ESPADV_FAMILY
+  end subroutine ESPADV_SHARED
 
-end module ESPADV_FAMILY_MOD
+end module ESPADV_SHARED_MOD

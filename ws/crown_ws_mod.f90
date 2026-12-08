@@ -15,7 +15,7 @@ module CROWN_WS_MOD
 contains
 
   subroutine CROWN_WS
-    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
+    use CROWN_SHARED_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use RANN_MOD, only: RANN
     use DUBSCR_MOD, only: DUBSCR

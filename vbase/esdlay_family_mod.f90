@@ -3,14 +3,14 @@
 !==============================================!
 ! CI, EM, IE and KT share Weibull equations for the delay from disturbance
 ! to germination. Each variant maps its own species to coefficient rows.
-module ESDLAY_FAMILY_MOD
+module ESDLAY_SHARED_MOD
   implicit none
   private
-  public :: ESDLAY_FAMILY
+  public :: ESDLAY_SHARED
 
 contains
 
-  subroutine ESDLAY_FAMILY (ISPE,IAS,DRAW,DELAY)
+  subroutine ESDLAY_SHARED (ISPE,IAS,DRAW,DELAY)
     use ESCOMN_MOD, only: BAA, BWAF, BWB4, TIME
     use VARCFG_MOD, only: CFG_VARIANTCD
     implicit none
@@ -196,6 +196,6 @@ contains
     else if (DELAY.le.0.) then
        DELAY = 0.
     end if
-  end subroutine ESDLAY_FAMILY
+  end subroutine ESDLAY_SHARED
 
-end module ESDLAY_FAMILY_MOD
+end module ESDLAY_SHARED_MOD

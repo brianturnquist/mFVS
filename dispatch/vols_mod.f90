@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for VOLS (SP12). Callers import the names from this
 ! module, so the compiler checks their arguments. Each call goes to the
 ! implementation that the variant table binds at selection.
-! Implementations: VOLS_BC (BC); VOLS_FAMILY (AK, BM, CA, CI, CR, CS, EC, EM,
+! Implementations: VOLS_BC (BC); VOLS_SHARED (AK, BM, CA, CI, CR, CS, EC, EM,
 ! IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS); VOLS_ON (ON).
 ! dispatch/vols_ext.f90 keeps the legacy external symbols (VOLS) for callers
 ! outside the model.

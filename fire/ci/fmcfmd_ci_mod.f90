@@ -15,7 +15,7 @@ contains
   subroutine FMCFMD_CI (IYR, FMD)
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
-    use FMCBA_FAMILY_MOD, only: CIPVG, CIS9B
+    use FMCBA_SHARED_MOD, only: CIPVG, CIS9B
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT

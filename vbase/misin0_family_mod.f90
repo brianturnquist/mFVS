@@ -7,14 +7,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG04c).
 !   MISIN0_BC  canada/newmist/misin0.f  BC
 !   MISIN0_MISTOE  mistoe/misin0.f  AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
-module MISIN0_FAMILY_MOD
+module MISIN0_SHARED_MOD
   implicit none
   private
-  public :: MISIN0_FAMILY
+  public :: MISIN0_SHARED
 
 contains
 
-  subroutine MISIN0_FAMILY
+  subroutine MISIN0_SHARED
 
     !  Purpose:
     !     Mistletoe parameter initialization routine. This routine is
@@ -153,6 +153,6 @@ contains
     !.... Common return.
 
     return
-  end subroutine MISIN0_FAMILY
+  end subroutine MISIN0_SHARED
 
-end module MISIN0_FAMILY_MOD
+end module MISIN0_SHARED_MOD

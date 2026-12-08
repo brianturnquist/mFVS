@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for CCFCAL (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! TT and UT share CCFCAL_FAMILY. The other bindings are in the variant
+! TT and UT share CCFCAL_SHARED. The other bindings are in the variant
 ! defaults table.
 module CCFCAL_MOD
   implicit none

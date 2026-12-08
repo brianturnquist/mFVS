@@ -4,7 +4,7 @@
 ! CS, LS and NE use a common Wykoff/Curtis-Arney routine with separate
 ! species tables. ON continues to use the LS tables.
 ! Source: cs/htdbh.f, ls/htdbh.f and ne/htdbh.f.
-module HTDBH_EAST_FAMILY_MOD
+module HTDBH_EAST_SHARED_MOD
   implicit none
   private
   public :: HTDBH_EAST
@@ -802,4 +802,4 @@ contains
     return
   end subroutine HTDBH_EAST
 
-end module HTDBH_EAST_FAMILY_MOD
+end module HTDBH_EAST_SHARED_MOD

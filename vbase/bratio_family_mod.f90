@@ -4,7 +4,7 @@
 ! The Pacific variants share a table of diameter-inside-bark equation types.
 ! The Rockies variants share the diameter limits and surrogate equations.
 ! Source: ca, pn, wc, cr, tt and ut bratio.f.
-module BRATIO_FAMILY_MOD
+module BRATIO_SHARED_MOD
   implicit none
   private
   public :: BRATIO_PACIFIC, BRATIO_ROCKIES
@@ -222,4 +222,4 @@ contains
     return
   end function BRATIO_ROCKIES
 
-end module BRATIO_FAMILY_MOD
+end module BRATIO_SHARED_MOD

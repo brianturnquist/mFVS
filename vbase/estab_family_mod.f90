@@ -4,15 +4,15 @@
 ! Partial establishment (CS, LS, NE and the STRP variants). The Lake States
 ! and Northeast keep their ESSUBH call and height-perturbation range. The
 ! Canadian variants continue to use metric regeneration reports.
-module ESTAB_FAMILY_MOD
+module ESTAB_SHARED_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
-  public :: ESTAB_FAMILY
+  public :: ESTAB_SHARED
 
 contains
 
-  subroutine ESTAB_FAMILY (KDT)
+  subroutine ESTAB_SHARED (KDT)
     use DBSSITEPREP_MOD, only: DBSSITEPREP
     use DBSTALLY_MOD, only: DBSTALLY
     use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS, CFG_MAXSP, CFG_VARIANTCD
@@ -973,6 +973,6 @@ contains
     KDTOLD = KDT
     MODE = 0
     return
-  end subroutine ESTAB_FAMILY
+  end subroutine ESTAB_SHARED
 
-end module ESTAB_FAMILY_MOD
+end module ESTAB_SHARED_MOD

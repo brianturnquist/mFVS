@@ -1,13 +1,13 @@
 !===========================!
-!   vbase : misprt_family   !
+!   vbase : misprt_shared   !
 !===========================!
 ! Provenance (USFS FVS c2105365):
 !   MISPRT_MISTOE mistoe/misprt.f AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
 !   MISPRT_BC metric/newmist/misprt.f BC
-module MISPRT_FAMILY_MOD
+module MISPRT_SHARED_MOD
   implicit none
   private
-  public :: MISPRT_FAMILY
+  public :: MISPRT_SHARED
 
   ! Diameter-class report rows retain the units and widths of each report.
   character(len=42), parameter :: CFMT_IMPERIAL(20) = [&
@@ -59,7 +59,7 @@ module MISPRT_FAMILY_MOD
 
 contains
 
-  subroutine MISPRT_FAMILY
+  subroutine MISPRT_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
 
     if (CFG_VARIANTCD.eq.'BC') then
@@ -67,7 +67,7 @@ contains
     else
        call WRITE_MISTLETOE_REPORTS(.false.,NLABS_IMPERIAL,CFMT_IMPERIAL)
     end if
-  end subroutine MISPRT_FAMILY
+  end subroutine MISPRT_SHARED
 
   subroutine WRITE_MISTLETOE_REPORTS(METRIC_UNITS,NLABS,CFMT)
     use DBSMISDM_MOD, only: DBSMIS5, DBSMIS6
@@ -1152,4 +1152,4 @@ contains
     return
   end subroutine WRITE_MISTLETOE_REPORTS
 
-end module MISPRT_FAMILY_MOD
+end module MISPRT_SHARED_MOD

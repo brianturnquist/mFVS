@@ -9,10 +9,10 @@
 ! Last reconciled upstream commit: 5d725206 (MRG04c).
 !   MISIN_BC  metric/newmist/misin.f  BC
 !   MISIN_MISTOE  mistoe/misin.f  AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
-module MISIN_FAMILY_MOD
+module MISIN_SHARED_MOD
   implicit none
   private
-  public :: MISIN_FAMILY, MISKEY_FAMILY
+  public :: MISIN_SHARED, MISKEY_SHARED
 
   ! The U.S. variants use the first 11 keywords.
   integer, parameter :: ISIZE = 30, ISIZE_US = 11
@@ -26,7 +26,7 @@ module MISIN_FAMILY_MOD
 
 contains
 
-  subroutine MISIN_FAMILY(PASKEY,ARRAY,LNOTBK,LKECHO)
+  subroutine MISIN_SHARED(PASKEY,ARRAY,LNOTBK,LKECHO)
     use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use KEYRDR_MOD, only: KEYRDR
@@ -1488,15 +1488,15 @@ contains
     9010 format(' End MISIN: Cycle = ',I5)
 
     return
-  end subroutine MISIN_FAMILY
+  end subroutine MISIN_SHARED
 
-  subroutine MISKEY_FAMILY(KEY,PASKEY)
+  subroutine MISKEY_SHARED(KEY,PASKEY)
     implicit none
 
     integer :: KEY
     character(len=8) :: PASKEY
 
     PASKEY = TABLE(KEY)
-  end subroutine MISKEY_FAMILY
+  end subroutine MISKEY_SHARED
 
-end module MISIN_FAMILY_MOD
+end module MISIN_SHARED_MOD

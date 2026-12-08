@@ -4,10 +4,10 @@
 ! CA, OC, NC and WS use the same structural stages and dynamic blending.
 ! The forest-type rows and canopy breakpoints come from the native variants.
 ! Upstream sources at 5d725206: fire/{ca,nc,ws}/fmcfmd.f.
-module FMCFMD_FAMILY_MOD
+module FMCFMD_SHARED_MOD
   implicit none
   private
-  public :: FMCFMD_FAMILY
+  public :: FMCFMD_SHARED
 
   integer, parameter :: CA_MODEL = 1, NC_MODEL = 2, WS_MODEL = 3
   integer, parameter :: CWHRC = 18, MAX_FOREST_ROWS = 12, MAX_CLASSES = 15
@@ -68,7 +68,7 @@ module FMCFMD_FAMILY_MOD
 
 contains
 
-  subroutine FMCFMD_FAMILY (IYR, FMD)
+  subroutine FMCFMD_SHARED (IYR, FMD)
     use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     use CWHR_MOD, only: CWHR
     use FINDJSS_MOD, only: FINDJSS
@@ -265,7 +265,7 @@ contains
     8 format (' FMCFMD, FMD=',I4)
 
     return
-  end subroutine FMCFMD_FAMILY
+  end subroutine FMCFMD_SHARED
 
   integer function FOREST_TYPE (MODEL,BAPCT) result(IFT)
     use PLOT_MOD, only: ISISP, SITEAR
@@ -373,4 +373,4 @@ contains
     end do
   end function GROUP_PERCENT
 
-end module FMCFMD_FAMILY_MOD
+end module FMCFMD_SHARED_MOD

@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for FMCONS (SP11 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: FMCONS_SO (SO); FMCONS_FAMILY (all other variants).
+! Implementations: FMCONS_SO (SO); FMCONS_SHARED (all other variants).
 module FMCONS_MOD
   implicit none
   private

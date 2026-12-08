@@ -27,13 +27,13 @@
 !   FMCROW_TT  fire/tt/fmcrow.f         TT
 !   FMCROW_UT  fire/ut/fmcrow.f         UT
 !   FMCROW_WS  fire/ws/fmcrow.f         WS
-module FMCROW_FAMILY_MOD
+module FMCROW_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_AK, MAXSP_BC, MAXSP_BM, MAXSP_CA, MAXSP_CI, MAXSP_CR, &
        &MAXSP_EC, MAXSP_EM, MAXSP_IE, MAXSP_OP, MAXSP_PN, MAXSP_SN, &
        &MAXSP_SO, MAXSP_TT, MAXSP_UT, MAXSP_WS
   implicit none
   private
-  public :: FMCROW_FAMILY
+  public :: FMCROW_SHARED
 
   ! Each species map is a saved table: CR changes its own (bug 98).
 
@@ -835,7 +835,7 @@ module FMCROW_FAMILY_MOD
 
 contains
 
-  subroutine FMCROW_FAMILY
+  subroutine FMCROW_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -874,7 +874,7 @@ contains
     case ('WS')
       call COMPUTE_CROWN_WEIGHTS(FMCROW_ISPMAP_WS,FMCROW_EAST_WS,.true.,.false.,.false.,.false.)
     case default
-      call DISPATCH_UNBOUND('FMCROW_FAMILY')
+      call DISPATCH_UNBOUND('FMCROW_SHARED')
     end select
 
   contains
@@ -1018,6 +1018,6 @@ contains
       return
     end subroutine COMPUTE_CROWN_WEIGHTS
 
-  end subroutine FMCROW_FAMILY
+  end subroutine FMCROW_SHARED
 
-end module FMCROW_FAMILY_MOD
+end module FMCROW_SHARED_MOD

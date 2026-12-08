@@ -2,14 +2,14 @@
 !   Compute advance regeneration heights   !
 !==========================================!
 ! IE and KT use the same advance regeneration equations for species 1 to 11.
-module ESADVH_FAMILY_MOD
+module ESADVH_SHARED_MOD
   implicit none
   private
-  public :: ESADVH_FAMILY
+  public :: ESADVH_SHARED
 
 contains
 
-  subroutine ESADVH_FAMILY (EMSQR,I,HHT,DELAY,ELEV,DILATE,IHTSER,&
+  subroutine ESADVH_SHARED (EMSQR,I,HHT,DELAY,ELEV,DILATE,IHTSER,&
        &GENTIM,TRAGE)
     use ESFIXH_MOD, only: ESFIXH
     use VARCFG_MOD, only: CFG_VARIANTCD
@@ -160,6 +160,6 @@ contains
        PN = -0.43269 +0.77433*AGELN -0.00378*BAA +TPRE(IPREP,11)
        HHT = EXP(PN +EMSQR*DILATE*BNORM*0.54794)
     end select
-  end subroutine ESADVH_FAMILY
+  end subroutine ESADVH_SHARED
 
-end module ESADVH_FAMILY_MOD
+end module ESADVH_SHARED_MOD

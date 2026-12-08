@@ -3,14 +3,14 @@
 !=======================================!
 ! TT and UT share the iteration and use their own species-to-curve maps.
 ! Source: tt/findag.f and ut/findag.f.
-module FINDAG_FAMILY_MOD
+module FINDAG_SHARED_MOD
   implicit none
   private
-  public :: FINDAG_FAMILY
+  public :: FINDAG_SHARED
 
 contains
 
-  subroutine FINDAG_FAMILY(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1,&
+  subroutine FINDAG_SHARED(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1,&
        &HTMAX2,DEBUG)
     use FNDAG_MOD, only: FNDAG
     use GGCOM_MOD, only: AGERNG, BAU
@@ -200,7 +200,7 @@ contains
     50 format(' LEAVING SUBROUTINE FINDAG')
 
     return
-  end subroutine FINDAG_FAMILY
+  end subroutine FINDAG_SHARED
     !**END OF CODE SEGMENT
 
-end module FINDAG_FAMILY_MOD
+end module FINDAG_SHARED_MOD

@@ -142,7 +142,9 @@ script without `--write` fails while the tables are out of date.
 
 Some families have been merged into one routine with a table per variant
 (`vbase/ecocls_family_mod.f90`, `vbase/cubrds_family_mod.f90`). Change a
-variant's values in its table, not in a new copy of the routine. The
+variant's values in its table, not in a new copy of the routine. A merged
+routine is named `NAME_SHARED` (`ECOCLS_SHARED`) if it has a dispatcher, and
+plain `NAME` (`CUBRDS`) if callers use it directly. The
 module's header lists the upstream USFS files that each table came from and
 the upstream commit last reconciled; a ported upstream change is a model
 change. After editing a family module, run the regression suite for every

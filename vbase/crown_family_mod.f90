@@ -39,12 +39,12 @@
 !   CROWN_TT  tt/crown.f         TT
 !   CROWN_UT  ut/crown.f         UT
 ! OC, OP and WC also replace oc/crown.f, op/crown.f and wc/crown.f.
-module CROWN_FAMILY_MOD
+module CROWN_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_CA, MAXSP_CS, MAXSP_EC, MAXSP_EM, MAXSP_KT, MAXSP_LS, MAXSP_NC, &
        &MAXSP_NE, MAXSP_ON, MAXSP_PN, MAXSP_SN, MAXSP_SO, MAXSP_TT, MAXSP_UT, MAXSP_WC
   implicit none
   private
-  public :: CROWN_FAMILY, CRCONS_FAMILY, CRMULT, CRDLOW, CRDHI, ICRFLG
+  public :: CROWN_SHARED, CRCONS_SHARED, CRMULT, CRDLOW, CRDHI, ICRFLG
 
   include 'PRGPRM.f90'
 
@@ -993,7 +993,7 @@ module CROWN_FAMILY_MOD
 
 contains
 
-  subroutine CROWN_FAMILY
+  subroutine CROWN_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXTP1, CFG_MAXTRE
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     use DBCHK_MOD, only: DBCHK
@@ -1077,7 +1077,7 @@ contains
     case ('KT')
        call LIVE_HABITAT(DEBUG)
     case default
-       call DISPATCH_UNBOUND('CROWN_FAMILY')
+       call DISPATCH_UNBOUND('CROWN_SHARED')
     end select
     74 continue
 
@@ -1180,9 +1180,9 @@ contains
     end select
     if (DEBUG)write(JOSTND,90)ICYC
     90 format(' LEAVING SUBROUTINE CROWN  CYCLE =',I5)
-  end subroutine CROWN_FAMILY
+  end subroutine CROWN_SHARED
 
-  subroutine CRCONS_FAMILY
+  subroutine CRCONS_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXSP
     use CALCOM_MOD, only: ICRHAB
     use COEFFS_MOD, only: CRCON
@@ -1213,7 +1213,7 @@ contains
           CRCON(ISPC) = CRHAB_KT(ICRHAB,ISPC)
        end do
     end select
-  end subroutine CRCONS_FAMILY
+  end subroutine CRCONS_SHARED
 
   !  PROCESS CRNMULT KEYWORD.
 
@@ -2547,4 +2547,4 @@ contains
     end do
   end subroutine LIVE_HABITAT
 
-end module CROWN_FAMILY_MOD
+end module CROWN_SHARED_MOD

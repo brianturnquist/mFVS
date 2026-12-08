@@ -3,14 +3,14 @@
 !==============================================!
 ! CI, EM, IE and KT share the equations. EM uses the subalpine fir
 ! equation for subalpine larch (slot 5) and sets slots 4 and 6 to zero.
-module ESPSUB_FAMILY_MOD
+module ESPSUB_SHARED_MOD
   implicit none
   private
-  public :: ESPSUB_FAMILY
+  public :: ESPSUB_SHARED
 
 contains
 
-  subroutine ESPSUB_FAMILY
+  subroutine ESPSUB_SHARED
     use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, BAA, BAALN, BWB4, ELEVSQ, SLO, SQBWAF, &
          &SQREGT, TIME, XCOS, XSIN, OCURHT, OCURNF
@@ -152,6 +152,6 @@ contains
 
     PSUB(11:CFG_MAXSP) = 0.0
     return
-  end subroutine ESPSUB_FAMILY
+  end subroutine ESPSUB_SHARED
 
-end module ESPSUB_FAMILY_MOD
+end module ESPSUB_SHARED_MOD

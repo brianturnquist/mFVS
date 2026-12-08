@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for ESXCSH (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: ESXCSH_AK (AK); ESXCSH_FAMILY (CI, EM, IE, KT).
+! Implementations: ESXCSH_AK (AK); ESXCSH_SHARED (CI, EM, IE, KT).
 ! ESXCSH has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
 ! and no legacy external symbol; each variant binds only the specific its

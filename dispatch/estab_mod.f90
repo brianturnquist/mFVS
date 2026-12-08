@@ -6,7 +6,7 @@
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
 ! Implementations: ESTAB_AK (AK); ESTAB_ESTB (CI, EM, IE, KT);
-! ESTAB_FAMILY (all other variants). dispatch/estab_ext.f90 keeps the legacy
+! ESTAB_SHARED (all other variants). dispatch/estab_ext.f90 keeps the legacy
 ! external ESTAB for callers outside the model.
 module ESTAB_MOD
   implicit none

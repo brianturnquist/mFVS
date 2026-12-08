@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for ESDLAY (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: ESDLAY_AK (AK); ESDLAY_FAMILY (CI, EM, IE, KT).
+! Implementations: ESDLAY_AK (AK); ESDLAY_SHARED (CI, EM, IE, KT).
 module ESDLAY_MOD
   implicit none
   private

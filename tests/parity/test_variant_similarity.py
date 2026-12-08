@@ -108,7 +108,9 @@ class LiveReport(unittest.TestCase):
         measured = self.report["families"] + self.report["singletons"]
         blkdat = next(m for m in self.report["singletons"] if m["family"] == "blkdat")
         self.assertEqual(blkdat["variants"], ["CR"])
-        self.assertFalse({f"{name}_family" for name in merged} & {f["family"] for f in measured})
+        self.assertEqual(len(merged), 68)
+        paths = {m["path"] for found in measured for m in found.get("implementations", [found])}
+        self.assertFalse({m["path"] for m in merged.values()} & paths)
         # MRG03 merges only the implementations within the 15% limit. The
         # others (PVREF1_IE, MISINT_CR) stay measured for MRG04, but never
         # for a variant that the merged module serves.

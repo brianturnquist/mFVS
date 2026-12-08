@@ -15,11 +15,11 @@
 !   BFVOL_SO  so/bfvol.f  SO
 !   BFVOL_UT  ut/bfvol.f  TT, UT
 !   BFVOL_WC  wc/bfvol.f  AK, CA, CR, OC, OP, PN, WC
-module BFVOL_FAMILY_MOD
+module BFVOL_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_EM, MAXSP_IE, MAXSP_NC, MAXSP_SO
   implicit none
   private
-  public :: BFVOL_FAMILY
+  public :: BFVOL_SHARED
 
   ! Height-diameter ratios at merchantable tops, shared by the Behre forms.
   real :: BFVOL_HDRATM(100)
@@ -96,7 +96,7 @@ module BFVOL_FAMILY_MOD
 
 contains
 
-  subroutine BFVOL_FAMILY(ISPC,D,H,D2H,BBFV,TKILL,LCONE,BARK,VMAX,ITHT,&
+  subroutine BFVOL_SHARED(ISPC,D,H,D2H,BBFV,TKILL,LCONE,BARK,VMAX,ITHT,&
        &BTKFLG)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
@@ -129,7 +129,7 @@ contains
       call BOARD_FEET(NO_TABLE,NO_TABLE,BFVOL_HDRATM,&
            &.false.,.false.,.true.)
     case default
-      call DISPATCH_UNBOUND('BFVOL_FAMILY')
+      call DISPATCH_UNBOUND('BFVOL_SHARED')
     end select
 
   contains
@@ -415,6 +415,6 @@ contains
 
     end subroutine BOARD_FEET
 
-  end subroutine BFVOL_FAMILY
+  end subroutine BFVOL_SHARED
 
-end module BFVOL_FAMILY_MOD
+end module BFVOL_SHARED_MOD

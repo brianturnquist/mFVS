@@ -9,16 +9,16 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   ESFIXH_CI  ci/esfixh.f  CI
 !   ESFIXH_IE  ie/esfixh.f  IE
-module ESFIXH_FAMILY_MOD
+module ESFIXH_SHARED_MOD
   implicit none
   private
-  public :: ESFIXH_FAMILY
+  public :: ESFIXH_SHARED
 
   real, parameter :: LOW_HEIGHT = 0.5, HIGH_HEIGHT = 5.0
 
 contains
 
-  subroutine ESFIXH_FAMILY (I,PN,HHT)
+  subroutine ESFIXH_SHARED (I,PN,HHT)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -48,7 +48,7 @@ contains
           HEIGHT = HIGH_HEIGHT
        end select
     case default
-       call DISPATCH_UNBOUND('ESFIXH_FAMILY')
+       call DISPATCH_UNBOUND('ESFIXH_SHARED')
        return
     end select
 
@@ -56,6 +56,6 @@ contains
     ! for species in one of the two listed groups.
     PN = 0.0
     if (HEIGHT.gt.0.0) HHT = HEIGHT
-  end subroutine ESFIXH_FAMILY
+  end subroutine ESFIXH_SHARED
 
-end module ESFIXH_FAMILY_MOD
+end module ESFIXH_SHARED_MOD

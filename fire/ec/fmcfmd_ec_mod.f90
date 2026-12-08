@@ -15,7 +15,7 @@ contains
   subroutine FMCFMD_EC (IYR, FMD)
     use ALGSLP_MOD, only: ALGSLP
     use VARCFG_MOD, only: CFG_MAXSP
-    use FMCBA_FAMILY_MOD, only: ECMOIST
+    use FMCBA_SHARED_MOD, only: ECMOIST
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
     use SSTAGE_MOD, only: FMSSTAGE

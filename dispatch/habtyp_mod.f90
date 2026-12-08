@@ -6,7 +6,7 @@
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
 ! Implementations: HABTYP_AK (AK, CS, NE, ON); HABTYP_BC (BC); HABTYP_CI
-! (CI); HABTYP_CR (CR); HABTYP_EM (EM); HABTYP_FAMILY (BM, CA, EC, LS, NC,
+! (CI); HABTYP_CR (CR); HABTYP_EM (EM); HABTYP_SHARED (BM, CA, EC, LS, NC,
 ! OC, OP, PN, SO, TT, UT, WC, WS); HABTYP_IE (IE); HABTYP_KT (KT); HABTYP_SN
 ! (SN). HABTYP's implementations differ only in the declared length of a
 ! character argument; the dispatcher passes the caller's string to whichever

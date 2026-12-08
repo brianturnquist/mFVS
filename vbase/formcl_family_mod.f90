@@ -15,12 +15,12 @@
 !   FORMCL_FVS_WC  wc/formcl_fvs.f  WC
 !   FORMCL_IE  ie/formcl.f  IE
 !   FORMCL_NC  nc/formcl.f  NC
-module FORMCL_FAMILY_MOD
+module FORMCL_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_CA, MAXSP_EC, MAXSP_IE, MAXSP_NC, MAXSP_PN, &
        &MAXSP_SO, MAXSP_WC
   implicit none
   private
-  public :: FORMCL_FAMILY
+  public :: FORMCL_SHARED
 
   !----------------------------------------------------------------------
   ! BM species
@@ -611,7 +611,7 @@ module FORMCL_FAMILY_MOD
 
 contains
 
-  subroutine FORMCL_FAMILY(ISPC,IFOR,D,FC)
+  subroutine FORMCL_SHARED(ISPC,IFOR,D,FC)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use CONTRL_MOD, only: FRMCLS
     implicit none
@@ -727,6 +727,6 @@ contains
           FC = BLM711_WC(ISPC)
        end select
     end select
-  end subroutine FORMCL_FAMILY
+  end subroutine FORMCL_SHARED
 
-end module FORMCL_FAMILY_MOD
+end module FORMCL_SHARED_MOD

@@ -8,14 +8,14 @@
 ! Last reconciled upstream commit: 5d725206 (MRG04d).
 !   VOLS_IE  ie/vols.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, PN, SN, SO, TT, UT, WC, WS
 !   VOLS_ORGANON  organon/vols.f  OC, OP
-module VOLS_FAMILY_MOD
+module VOLS_SHARED_MOD
   implicit none
   private
-  public :: VOLS_FAMILY
+  public :: VOLS_SHARED
 
 contains
 
-  subroutine VOLS_FAMILY
+  subroutine VOLS_SHARED
     use ALGSLP_MOD, only: ALGSLP
     use PCTILE_MOD, only: PCTILE
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE, CFG_VARIANTCD
@@ -647,6 +647,6 @@ contains
             &I,CFV(I),BFV(I)
     end do
     return
-  end subroutine VOLS_FAMILY
+  end subroutine VOLS_SHARED
 
-end module VOLS_FAMILY_MOD
+end module VOLS_SHARED_MOD

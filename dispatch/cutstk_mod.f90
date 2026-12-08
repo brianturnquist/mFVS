@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for AUTSTK and CLSSTK (MOD12 + SP10). Callers import
 ! the names from this module, so the compiler checks their arguments. Each call
 ! goes to the implementation that the variant table binds at selection:
-! _FAMILY for all variants except NE, which uses _NE. No legacy external symbol
+! _SHARED for all variants except NE, which uses _NE. No legacy external symbol
 ! remains: CUTQFA's CLSSTK calls, the last external callers, were corrected for
 ! bug 78. Bug 99 removed the zero-argument CUTSTK, which nothing called.
 module CUTSTK_MOD

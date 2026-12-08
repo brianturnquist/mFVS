@@ -13,11 +13,11 @@
 !   MAICAL_KT  kt/maical.f  CA, CI, CS, EC, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS
 !   MAICAL_SO  so/maical.f  SO
 !   MAICAL_UT  ut/maical.f  UT
-module MAICAL_FAMILY_MOD
+module MAICAL_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_EM, MAXSP_IE, MAXSP_SO, MAXSP_UT
   implicit none
   private
-  public :: MAICAL_FAMILY
+  public :: MAICAL_SHARED
 
   ! EM: FIA codes of the proxy equations, by EM species (formerly MAICAL_EM).
   !  SPECIES ORDER:
@@ -75,7 +75,7 @@ module MAICAL_FAMILY_MOD
 
 contains
 
-  subroutine MAICAL_FAMILY
+  subroutine MAICAL_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -95,7 +95,7 @@ contains
     case ('UT')
       call ADJUST_MAI(MAICAL_ISPNUM_UT,.false.,.false.)
     case default
-      call DISPATCH_UNBOUND('MAICAL_FAMILY')
+      call DISPATCH_UNBOUND('MAICAL_SHARED')
     end select
 
   contains
@@ -146,6 +146,6 @@ contains
       return
     end subroutine ADJUST_MAI
 
-  end subroutine MAICAL_FAMILY
+  end subroutine MAICAL_SHARED
 
-end module MAICAL_FAMILY_MOD
+end module MAICAL_SHARED_MOD

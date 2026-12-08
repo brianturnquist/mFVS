@@ -4,11 +4,11 @@
 ! CA and OC share the California equations. OP, PN and WC share the Pacific
 ! equations. The native five-year forms (OC and OP) retain ORGANON and their
 ! original debug reports. Both groups load READCORH coefficients in HTCONS.
-module HTGF_FAMILY_MOD
+module HTGF_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_WC
   implicit none
   private
-  public :: HTGF_CALIFORNIA, HTGF_PACIFIC, HTCONS_FAMILY
+  public :: HTGF_CALIFORNIA, HTGF_PACIFIC, HTCONS_SHARED
 
 contains
 
@@ -822,7 +822,7 @@ contains
     return
   end subroutine HTGF_PACIFIC
 
-  subroutine HTCONS_FAMILY
+  subroutine HTCONS_SHARED
     use VARCFG_MOD, only: CFG_MAXSP
     use COEFFS_MOD, only: HTCON
     use HTCAL_MOD, only: LHCOR2, HCOR2
@@ -835,6 +835,6 @@ contains
        if (LHCOR2.and. HCOR2(ISPC).gt.0.0) HTCON(ISPC) = &
             &HTCON(ISPC)+ALOG(HCOR2(ISPC))
     end do
-  end subroutine HTCONS_FAMILY
+  end subroutine HTCONS_SHARED
 
-end module HTGF_FAMILY_MOD
+end module HTGF_SHARED_MOD

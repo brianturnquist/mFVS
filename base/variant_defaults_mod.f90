@@ -5,10 +5,10 @@
 !   together. An omitted specific has no implementation in that default.
 !   The table is consulted once, before any model or keyword code runs.
 module VARIANT_DEFAULTS_MOD
-  use MISIN0_FAMILY_MOD, only: MISIN0_FAMILY
-  use MISINT_FAMILY_MOD, only: MISINT_FAMILY
-  use MISIN_FAMILY_MOD, only: MISIN_FAMILY, MISKEY_FAMILY
-  use MISTOE_FAMILY_MOD, only: MISTOE_FAMILY
+  use MISIN0_SHARED_MOD, only: MISIN0_SHARED
+  use MISINT_SHARED_MOD, only: MISINT_SHARED
+  use MISIN_SHARED_MOD, only: MISIN_SHARED, MISKEY_SHARED
+  use MISTOE_SHARED_MOD, only: MISTOE_SHARED
   use VARCFG_MOD, only: SET_VARIANT_CONFIG
   use NATIVE_EXTENTS_MOD
   use BADIST_CR_MOD, only: BADIST_CR
@@ -19,7 +19,7 @@ module VARIANT_DEFAULTS_MOD
   use BALMOD_MOD, only: BALMOD_ARGS3_BIND, BALMOD_ARGS3_IFACE, BALMOD_ARGS6_BIND, BALMOD_ARGS6_IFACE
   use BALMOD_NE_MOD, only: BALMOD_NE
   use BALMOD_ON_MOD, only: BALMOD_ON
-  use BFVOL_FAMILY_MOD, only: BFVOL_FAMILY
+  use BFVOL_SHARED_MOD, only: BFVOL_SHARED
   use BFVOL_LS_MOD, only: BFVOL_LS
   use BFVOL_MOD, only: BFVOL_BIND, BFVOL_IFACE
   use BFVOL_VBASE_MOD, only: BFVOL_VBASE
@@ -27,7 +27,7 @@ module VARIANT_DEFAULTS_MOD
   use BRATIO_BM_MOD, only: BRATIO_BM
   use BRATIO_CI_MOD, only: BRATIO_CI
   use BRATIO_EC_MOD, only: BRATIO_EC
-  use BRATIO_FAMILY_MOD, only: BRATIO_PACIFIC, BRATIO_ROCKIES
+  use BRATIO_SHARED_MOD, only: BRATIO_PACIFIC, BRATIO_ROCKIES
   use BRATIO_KT_MOD, only: BRATIO_KT
   use BRATIO_LS_MOD, only: BRATIO_LS
   use BRATIO_MOD, only: BRATIO_BIND, BRATIO_IFACE
@@ -45,7 +45,7 @@ module VARIANT_DEFAULTS_MOD
   use CCFCAL_CR_MOD, only: CCFCAL_CR
   use CCFCAL_EC_MOD, only: CCFCAL_EC
   use CCFCAL_EM_MOD, only: CCFCAL_EM
-  use CCFCAL_FAMILY_MOD, only: CCFCAL_FAMILY
+  use CCFCAL_SHARED_MOD, only: CCFCAL_SHARED
   use CCFCAL_IE_MOD, only: CCFCAL_IE
   use CCFCAL_KT_MOD, only: CCFCAL_KT
   use CCFCAL_LS_MOD, only: CCFCAL_LS
@@ -56,7 +56,7 @@ module VARIANT_DEFAULTS_MOD
   use CCFCAL_WC_MOD, only: CCFCAL_WC
   use CCFCAL_WS_MOD, only: CCFCAL_WS
   use CFVOL_BC_MOD, only: CFVOL_BC
-  use CFVOL_FAMILY_MOD, only: CFVOL_FAMILY
+  use CFVOL_SHARED_MOD, only: CFVOL_SHARED
   use CFVOL_LS_MOD, only: CFVOL_LS
   use CFVOL_MOD, only: CFVOL_BIND, CFVOL_IFACE
   use CLAUESTB_BASE_MOD, only: CLAUESTB_BASE, CLSPVIAB_BASE
@@ -70,11 +70,11 @@ module VARIANT_DEFAULTS_MOD
   use CROWN_BC_MOD, only: CRCONS_BC, CROWN_BC
   use CROWN_CI_MOD, only: CRCONS_CI, CROWN_CI
   use CROWN_CR_MOD, only: CRCONS_CR, CROWN_CR
-  use CROWN_FAMILY_MOD, only: CRCONS_FAMILY, CROWN_FAMILY
+  use CROWN_SHARED_MOD, only: CRCONS_SHARED, CROWN_SHARED
   use CROWN_IE_MOD, only: CRCONS_IE, CROWN_IE
   use CROWN_MOD, only: CRCONS_BIND, CRCONS_IFACE, CROWN_BIND, CROWN_IFACE
   use CROWN_WS_MOD, only: CRCONS_WS, CROWN_WS
-  use CUTSTK_FAMILY_MOD, only: AUTSTK_FAMILY, CLSSTK_FAMILY
+  use CUTSTK_SHARED_MOD, only: AUTSTK_SHARED, CLSSTK_SHARED
   use CUTSTK_MOD, only: AUTSTK_BIND, AUTSTK_IFACE, CLSSTK_BIND, CLSSTK_IFACE
   use CUTSTK_NE_MOD, only: AUTSTK_NE, CLSSTK_NE
   use CVBROW_VCOVR_MOD, only: CVBROW_VCOVR
@@ -131,7 +131,7 @@ module VARIANT_DEFAULTS_MOD
   use ECIN_ECON_MOD, only: ECIN_ECON, ECKEY_ECON
   use ECNGET_PG_MOD, only: ECNGET_PG
   use ECNPUT_PG_MOD, only: ECNPUT_PG
-  use ECOCLS_FAMILY_MOD, only: ECOCLS_FAMILY
+  use ECOCLS_SHARED_MOD, only: ECOCLS_SHARED
   use ECOCLS_MOD, only: ECOCLS_BIND, ECOCLS_IFACE
   use ECSETP_ECON_MOD, only: ECSETP_ECON
   use ECSTATUS_ECON_MOD, only: ECSTATUS_ECON, GETISPRETENDACTIVE_ECON
@@ -139,29 +139,29 @@ module VARIANT_DEFAULTS_MOD
   use ESADVH_AK_MOD, only: ESADVH_AK
   use ESADVH_CI_MOD, only: ESADVH_CI
   use ESADVH_EM_MOD, only: ESADVH_EM
-  use ESADVH_FAMILY_MOD, only: ESADVH_FAMILY
+  use ESADVH_SHARED_MOD, only: ESADVH_SHARED
   use ESADVH_MOD, only: ESADVH_ARGS7_BIND, ESADVH_ARGS7_IFACE, ESADVH_ARGS9_BIND, ESADVH_ARGS9_IFACE
   use ESDLAY_AK_MOD, only: ESDLAY_AK
-  use ESDLAY_FAMILY_MOD, only: ESDLAY_FAMILY
+  use ESDLAY_SHARED_MOD, only: ESDLAY_SHARED
   use ESDLAY_MOD, only: ESDLAY_BIND, ESDLAY_IFACE
-  use ESFIXH_FAMILY_MOD, only: ESFIXH_FAMILY
+  use ESFIXH_SHARED_MOD, only: ESFIXH_SHARED
   use ESFIXH_MOD, only: ESFIXH_BIND, ESFIXH_IFACE
   use ESNSPE_AK_MOD, only: ESNSPE_AK
   use ESNSPE_ESTB_MOD, only: ESNSPE_ESTB
   use ESNSPE_MOD, only: ESNSPE_ARGS5_AK_BIND, ESNSPE_ARGS5_AK_IFACE, ESNSPE_ARGS5_BIND, ESNSPE_ARGS5_IFACE
   use ESPADV_AK_MOD, only: ESPADV_AK
   use ESPADV_CI_MOD, only: ESPADV_CI
-  use ESPADV_FAMILY_MOD, only: ESPADV_FAMILY
+  use ESPADV_SHARED_MOD, only: ESPADV_SHARED
   use ESPADV_MOD, only: ESPADV_ARGS0_BIND, ESPADV_ARGS0_IFACE, ESPADV_ARGS1_BIND, ESPADV_ARGS1_IFACE
   use ESPREP_AK_MOD, only: ESPREP_AK
   use ESPREP_ESTB_MOD, only: ESPREP_ESTB
   use ESPREP_MOD, only: ESPREP_ARGS3_BIND, ESPREP_ARGS3_IFACE, ESPREP_ARGS4_BIND, ESPREP_ARGS4_IFACE
   use ESPREP_STRP_MOD, only: ESPREP_STRP
   use ESPSUB_AK_MOD, only: ESPSUB_AK
-  use ESPSUB_FAMILY_MOD, only: ESPSUB_FAMILY
+  use ESPSUB_SHARED_MOD, only: ESPSUB_SHARED
   use ESPSUB_MOD, only: ESPSUB_ARGS0_BIND, ESPSUB_ARGS0_IFACE, ESPSUB_ARGS1_BIND, ESPSUB_ARGS1_IFACE
   use ESPXCS_AK_MOD, only: ESPXCS_AK
-  use ESPXCS_FAMILY_MOD, only: ESPXCS_FAMILY
+  use ESPXCS_SHARED_MOD, only: ESPXCS_SHARED
   use ESPXCS_MOD, only: ESPXCS_ARGS0_BIND, ESPXCS_ARGS0_IFACE, ESPXCS_ARGS1_BIND, ESPXCS_ARGS1_IFACE
   use ESSPRT_MOD, only: ASSPTN_BIND, ASSPTN_IFACE, ESASID_BIND, ESASID_IFACE, ESSPRT_ARGS4_BIND, &
        &ESSPRT_ARGS4_IFACE, ESSPRT_ARGS5_BIND, ESSPRT_ARGS5_IFACE, NSPREC_BIND, NSPREC_IFACE, SPRTHT_BIND, &
@@ -169,7 +169,7 @@ module VARIANT_DEFAULTS_MOD
   use ESSPRT_VESTB_MOD, only: ASSPTN_VESTB, ESASID_VESTB, ESSPRT_VESTB, NSPREC_VESTB, SPRTHT_VESTB
   use ESSPRT_VSTRP_MOD, only: ASSPTN_VSTRP, ESASID_VSTRP, ESSPRT_VSTRP, NSPREC_VSTRP, SPRTHT_VSTRP
   use ESSUBH_AK_MOD, only: ESSUBH_AK
-  use ESSUBH_FAMILY_MOD, only: ESSUBH_FAMILY, ESSUBH_SITE_FAMILY
+  use ESSUBH_SHARED_MOD, only: ESSUBH_SHARED, ESSUBH_SITE_SHARED
   use ESSUBH_CA_MOD, only: ESSUBH_CA
   use ESSUBH_CI_MOD, only: ESSUBH_CI
   use ESSUBH_EM_MOD, only: ESSUBH_EM
@@ -181,7 +181,7 @@ module VARIANT_DEFAULTS_MOD
   use ESSUBH_WS_MOD, only: ESSUBH_WS
   use ESTAB_AK_MOD, only: ESTAB_AK
   use ESTAB_ESTB_MOD, only: ESTAB_ESTB
-  use ESTAB_FAMILY_MOD, only: ESTAB_FAMILY
+  use ESTAB_SHARED_MOD, only: ESTAB_SHARED
   use ESTAB_MOD, only: ESTAB_BIND, ESTAB_IFACE
   use ESTIME_AK_MOD, only: ESTIME_AK
   use ESTIME_ESTB_MOD, only: ESTIME_ESTB
@@ -193,7 +193,7 @@ module VARIANT_DEFAULTS_MOD
   use ESTPP_ESTB_MOD, only: ESTPP_ESTB
   use ESTPP_MOD, only: ESTPP_ARGS2_BIND, ESTPP_ARGS2_IFACE, ESTPP_ARGS5_BIND, ESTPP_ARGS5_IFACE
   use ESXCSH_AK_MOD, only: ESXCSH_AK
-  use ESXCSH_FAMILY_MOD, only: ESXCSH_FAMILY
+  use ESXCSH_SHARED_MOD, only: ESXCSH_SHARED
   use ESXCSH_MOD, only: ESXCSH_ARGS5_BIND, ESXCSH_ARGS5_IFACE, ESXCSH_ARGS6_BIND, ESXCSH_ARGS6_IFACE
   use EXCFIM_MOD, only: FMCANC_BIND, FMCANC_IFACE, FMCFIM_BIND, FMCFIM_IFACE
   use EXCFIM_STUB_MOD, only: FMCANC_STUB, FMCFIM_STUB
@@ -248,7 +248,7 @@ module VARIANT_DEFAULTS_MOD
   use FINDAG_CS_MOD, only: FINDAG_CS
   use FINDAG_EC_MOD, only: FINDAG_EC
   use FINDAG_EM_MOD, only: FINDAG_EM
-  use FINDAG_FAMILY_MOD, only: FINDAG_FAMILY
+  use FINDAG_SHARED_MOD, only: FINDAG_SHARED
   use FINDAG_IE_MOD, only: FINDAG_IE
   use FINDAG_KT_MOD, only: FINDAG_KT
   use FINDAG_MOD, only: FINDAG_BIND, FINDAG_IFACE
@@ -261,7 +261,7 @@ module VARIANT_DEFAULTS_MOD
   use FINDAG_WS_MOD, only: FINDAG_WS
   use FMCANC_BC_MOD, only: FMCANC_BC
   use FMCBA_CA_MOD, only: FMCBA_CA, SNGCOE_CA
-  use FMCBA_FAMILY_MOD, only: FMCBA_FAMILY, PNFGS_FAMILY, PNWET_FAMILY, SNGCOE_FAMILY
+  use FMCBA_SHARED_MOD, only: FMCBA_SHARED, PNFGS_SHARED, PNWET_SHARED, SNGCOE_SHARED
   use FMCBA_MOD, only: FMCBA_BIND, FMCBA_IFACE, PNFGS_BIND, PNFGS_IFACE, PNWET_BIND, PNWET_IFACE, SNGCOE_BIND, &
        &SNGCOE_IFACE
   use FMCBA_SN_MOD, only: FMCBA_SN, SNGCOE_SN
@@ -270,7 +270,7 @@ module VARIANT_DEFAULTS_MOD
   use FMCFMD_AK_MOD, only: FMCFMD_AK
   use FMCFMD_BASE_MOD, only: FMCFMD_BASE
   use FMCFMD_BM_MOD, only: FMCFMD_BM
-  use FMCFMD_FAMILY_MOD, only: FMCFMD_FAMILY
+  use FMCFMD_SHARED_MOD, only: FMCFMD_SHARED
   use FMCFMD_CI_MOD, only: FMCFMD_CI
   use FMCFMD_CS_MOD, only: FMCFMD_CS
   use FMCFMD_EC_MOD, only: FMCFMD_EC
@@ -280,23 +280,23 @@ module VARIANT_DEFAULTS_MOD
   use FMCFMD_MOD, only: FMCFMD_BIND, FMCFMD_IFACE
   use FMCFMD_SO_MOD, only: FMCFMD_SO
   use FMCFMD_VUT_MOD, only: FMCFMD_VUT
-  use FMCONS_FAMILY_MOD, only: FMCONS_FAMILY
+  use FMCONS_SHARED_MOD, only: FMCONS_SHARED
   use FMCONS_MOD, only: FMCONS_BIND, FMCONS_IFACE
   use FMCONS_SO_MOD, only: FMCONS_SO
-  use FMCROWW_FAMILY_MOD, only: FMCROWW_FAMILY
+  use FMCROWW_SHARED_MOD, only: FMCROWW_SHARED
   use FMCROWW_MOD, only: FMCROWW_BIND, FMCROWW_IFACE
   use FMCROW_BASE_MOD, only: FMCROW_BASE
-  use FMCROW_FAMILY_MOD, only: FMCROW_FAMILY
+  use FMCROW_SHARED_MOD, only: FMCROW_SHARED
   use FMCROW_MOD, only: FMCROW_BIND, FMCROW_IFACE
   use FMCROW_VBASE_MOD, only: FMCROW_VBASE
-  use FMSFALL_FAMILY_MOD, only: FMSFALL_FAMILY
+  use FMSFALL_SHARED_MOD, only: FMSFALL_SHARED
   use FMSFALL_MOD, only: FMSFALL_BIND, FMSFALL_IFACE
   use FMSFALL_SO_MOD, only: FMSFALL_SO
   use FMSFALL_VUT_MOD, only: FMSFALL_VUT
   use FMSVOL_BASE_MOD, only: FMSVL2_BASE, FMSVOL_BASE
   use FMSVOL_BC_MOD, only: FMSVL2_BC, FMSVOL_BC
   use FMSVOL_MOD, only: FMSVL2_BIND, FMSVL2_IFACE, FMSVOL_BIND, FMSVOL_IFACE
-  use FMVINIT_FAMILY_MOD, only: FMVINIT_FAMILY
+  use FMVINIT_SHARED_MOD, only: FMVINIT_SHARED
   use FMVINIT_MOD, only: FMVINIT_BIND, FMVINIT_IFACE
   use FMVINIT_SO_MOD, only: FMVINIT_SO
   use FNDAG_CR_MOD, only: FNDAG_CR
@@ -304,12 +304,12 @@ module VARIANT_DEFAULTS_MOD
   use FNDAG_UT_MOD, only: FNDAG_UT
   use FORKOD_AK_MOD, only: FORKOD_AK
   use FORKOD_BC_MOD, only: FORKOD_BC
-  use FORKOD_FAMILY_MOD, only: FORKOD_FAMILY
+  use FORKOD_SHARED_MOD, only: FORKOD_SHARED
   use FORKOD_KT_MOD, only: FORKOD_KT
   use FORKOD_MOD, only: FORKOD_BIND, FORKOD_IFACE
   use FORKOD_SN_MOD, only: FORKOD_SN
   use FORMCL_BASE_MOD, only: FORMCL_BASE
-  use FORMCL_FAMILY_MOD, only: FORMCL_FAMILY
+  use FORMCL_SHARED_MOD, only: FORMCL_SHARED
   use FORMCL_MOD, only: FORMCL_BIND, FORMCL_IFACE
   use FVSVOL_VVOLUME_MOD, only: NATCRS_VVOLUME, OBFVOL_VVOLUME, OCFVOL_VVOLUME
   use GETORGV_ORGANON_MOD, only: GETORGV_ORGANON
@@ -318,7 +318,7 @@ module VARIANT_DEFAULTS_MOD
   use HABTYP_CI_MOD, only: HABTYP_CI
   use HABTYP_CR_MOD, only: HABTYP_CR
   use HABTYP_EM_MOD, only: HABTYP_EM
-  use HABTYP_FAMILY_MOD, only: HABTYP_FAMILY
+  use HABTYP_SHARED_MOD, only: HABTYP_SHARED
   use HABTYP_IE_MOD, only: HABTYP_IE
   use HABTYP_KT_MOD, only: HABTYP_KT
   use HABTYP_MOD, only: HABTYP_LEN10_BIND, HABTYP_LEN10_IFACE, HABTYP_LEN20_BIND, HABTYP_LEN20_IFACE
@@ -327,7 +327,7 @@ module VARIANT_DEFAULTS_MOD
   use HTCALC_BM_MOD, only: HTCALC_BM
   use HTCALC_CA_MOD, only: HTCALC_CA
   use HTCALC_EC_MOD, only: HTCALC_EC
-  use HTCALC_FAMILY_MOD, only: HTCALC_FAMILY
+  use HTCALC_SHARED_MOD, only: HTCALC_SHARED
   use HTCALC_LS_MOD, only: HTCALC_LS
   use HTCALC_MOD, only: HTCALC_ARGS11_BIND, HTCALC_ARGS11_IFACE, HTCALC_ARGS14_BIND, HTCALC_ARGS14_IFACE, &
        &HTCALC_ARGS6_BIND, HTCALC_ARGS6_IFACE, HTCALC_ARGS7_BIND, HTCALC_ARGS7_IFACE, HTCALC_ARGS8_BIND, &
@@ -337,16 +337,16 @@ module VARIANT_DEFAULTS_MOD
   use HTCALC_SN_MOD, only: HTCALC_SN
   use HTCALC_SO_MOD, only: HTCALC_SO
   use HTCALC_WS_MOD, only: HTCALC_WS
-  use HTDBH_EAST_FAMILY_MOD, only: HTDBH_EAST
+  use HTDBH_EAST_SHARED_MOD, only: HTDBH_EAST
   use HTDBH_MOD, only: HTDBH_BIND, HTDBH_IFACE
   use HTDBH_SN_MOD, only: HTDBH_SN
   use HTDBH_STUB_MOD, only: HTDBH_STUB
-  use HTDBH_WEST_FAMILY_MOD, only: HTDBH_BM, HTDBH_CA, HTDBH_EC, HTDBH_NC, &
+  use HTDBH_WEST_SHARED_MOD, only: HTDBH_BM, HTDBH_CA, HTDBH_EC, HTDBH_NC, &
        &HTDBH_PN, HTDBH_SO, HTDBH_WC, HTDBH_WS
   use HTGF_AK_MOD, only: HTCONS_AK, HTGF_AK
   use HTGF_BC_MOD, only: HTCONS_BC, HTGF_BC
   use HTGF_BM_MOD, only: HTCONS_BM, HTGF_BM
-  use HTGF_FAMILY_MOD, only: HTGF_CALIFORNIA, HTGF_PACIFIC, HTCONS_FAMILY
+  use HTGF_SHARED_MOD, only: HTGF_CALIFORNIA, HTGF_PACIFIC, HTCONS_SHARED
   use HTGF_CI_MOD, only: HTCONS_CI, HTGF_CI
   use HTGF_CR_MOD, only: HTCONS_CR, HTGF_CR
   use HTGF_EC_MOD, only: HTCONS_EC, HTGF_EC
@@ -363,13 +363,13 @@ module VARIANT_DEFAULTS_MOD
   use HTGF_UT_MOD, only: HTCONS_UT, HTGF_UT
   use HTGF_WS_MOD, only: HTCONS_WS, HTGF_WS
   use LOGS_EM_MOD, only: LOGS_EM
-  use LOGS_FAMILY_MOD, only: LOGS_FAMILY
+  use LOGS_SHARED_MOD, only: LOGS_SHARED
   use LOGS_MOD, only: LOGS_ARGS10_BIND, LOGS_ARGS10_IFACE, LOGS_ARGS7_BIND, LOGS_ARGS7_IFACE
   use LOGS_NC_MOD, only: LOGS_NC
   use MAICAL_AK_MOD, only: MAICAL_AK
   use MAICAL_BM_MOD, only: MAICAL_BM
   use MAICAL_CR_MOD, only: MAICAL_CR
-  use MAICAL_FAMILY_MOD, only: MAICAL_FAMILY
+  use MAICAL_SHARED_MOD, only: MAICAL_SHARED
   use MAICAL_MOD, only: MAICAL_BIND, MAICAL_IFACE
   use MISACT_MISTOE_MOD, only: MISACT_MISTOE
   use MISCNT_MISTOE_MOD, only: MISCNT_MISTOE
@@ -382,7 +382,7 @@ module VARIANT_DEFAULTS_MOD
   use MISINF_MISTOE_MOD, only: MISINF_MISTOE
   use MISINT_CR_MOD, only: MISINT_CR
   use MISMRT_MISTOE_MOD, only: MISMRT_MISTOE
-  use MISPRT_FAMILY_MOD, only: MISPRT_FAMILY
+  use MISPRT_SHARED_MOD, only: MISPRT_SHARED
   use MISPUTZ_BC_MOD, only: MISPUTZ_BC, MISPUT_BC
   use MISPUTZ_MISTOE_MOD, only: MISPUTZ_MISTOE, MISPUT_MISTOE
   use MISRAN_MISTOE_MOD, only: MISRAN_MISTOE
@@ -393,12 +393,12 @@ module VARIANT_DEFAULTS_MOD
   use MSPPPT_MISTOE_MOD, only: MSCHPUT_MISTOE, MSPPPT_MISTOE
   use NATCRS_MOD, only: NATCRS_ARGS13_BIND, NATCRS_ARGS13_IFACE, NATCRS_BIND, NATCRS_IFACE, OBFVOL_BIND, OBFVOL_IFACE, OCFVOL_BIND, &
        &OCFVOL_IFACE
-  use NBOLT_FAMILY_MOD, only: NBOLT_FAMILY
+  use NBOLT_SHARED_MOD, only: NBOLT_SHARED
   use NBOLT_MOD, only: NBOLT_BIND, NBOLT_IFACE
   use ORGTAB_VORGANON_MOD, only: ORGTAB_VORGANON
   use ORGTRIP_ORGANON_MOD, only: ORGTRIP_ORGANON
   use ORIN_VORGANON_MOD, only: ORIN_VORGANON
-  use PVREF1_FAMILY_MOD, only: PVREF1_FAMILY
+  use PVREF1_SHARED_MOD, only: PVREF1_SHARED
   use PVREF1_IE_MOD, only: PVREF1_IE
   use PVREF1_MOD, only: PVREF1_ARGS3_BIND, PVREF1_ARGS3_IFACE, PVREF1_ARGS6_BIND, PVREF1_ARGS6_IFACE
   use PVREF4_CI_MOD, only: PVREF4_CI
@@ -430,7 +430,7 @@ module VARIANT_DEFAULTS_MOD
   use RDTRIP_RD_MOD, only: RDTRIP_RD
   use RDTRP_RD_MOD, only: RDTRP_RD
   use SICHG_CA_MOD, only: SICHG_CA
-  use SICHG_FAMILY_MOD, only: SICHG_FAMILY
+  use SICHG_SHARED_MOD, only: SICHG_SHARED
   use SICHG_MOD, only: SICHG_ARGS3_BIND, SICHG_ARGS3_IFACE, SICHG_ARGS4_BIND, SICHG_ARGS4_IFACE
   use SICHG_NC_MOD, only: SICHG_NC
   use SITSET_AK_MOD, only: SITSET_AK
@@ -441,7 +441,7 @@ module VARIANT_DEFAULTS_MOD
   use SITSET_CS_MOD, only: SITSET_CS
   use SITSET_EC_MOD, only: SITSET_EC
   use SITSET_EM_MOD, only: SITSET_EM
-  use SITSET_FAMILY_MOD, only: SITSET_CALIFORNIA, SITSET_PACIFIC, SITSET_TETONS_UTAH
+  use SITSET_SHARED_MOD, only: SITSET_CALIFORNIA, SITSET_PACIFIC, SITSET_TETONS_UTAH
   use SITSET_IE_MOD, only: SITSET_IE
   use SITSET_KT_MOD, only: SITSET_KT
   use SITSET_LS_MOD, only: SITSET_LS
@@ -473,7 +473,7 @@ module VARIANT_DEFAULTS_MOD
   use SPCTRN_ON_MOD, only: SPCTRN_ON
   use SPCTRN_VIE_MOD, only: SPCTRN_VIE
   use SPCTRN_VLS_MOD, only: SPCTRN_VLS
-  use VARMRT_FAMILY_MOD, only: VARMRT_FAMILY
+  use VARMRT_SHARED_MOD, only: VARMRT_SHARED
   use VARMRT_MOD, only: VARMRT_ARGS3_BIND, VARMRT_ARGS3_IFACE, VARMRT_ARGS4_BIND, VARMRT_ARGS4_IFACE
   use VARMRT_ON_MOD, only: VARMRT_ON
   use VARVOL_ON_MOD, only: NATCRS_ON, OBFVOL_ON, OCFVOL_ON
@@ -481,7 +481,7 @@ module VARIANT_DEFAULTS_MOD
   use VOLEQDEF_MOD, only: VOLEQDEF_BIND, VOLEQDEF_IFACE
   use VOLEQDEF_NVEL_MOD, only: VOLEQDEF_NVEL
   use VOLS_BC_MOD, only: VOLS_BC
-  use VOLS_FAMILY_MOD, only: VOLS_FAMILY
+  use VOLS_SHARED_MOD, only: VOLS_SHARED
   use VOLS_MOD, only: VOLS_BIND, VOLS_IFACE
   use VOLS_ON_MOD, only: VOLS_ON
 
@@ -792,11 +792,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_AK, &
            &CCFCAL=CCFCAL_AK, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
            &CLGET=CLGET_STUB, &
@@ -809,7 +809,7 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
            &CRCONS=CRCONS_AK, &
            &CROWN=CROWN_AK, &
            &CVBROW=CVBROW_VCOVR, &
@@ -856,16 +856,16 @@ contains
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_AK, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_AK, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FORKOD=FORKOD_AK, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -875,7 +875,7 @@ contains
            &HTCONS=HTCONS_AK, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_AK, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
            &MAICAL=MAICAL_AK, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -884,17 +884,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_AK, &
            &MORTS=MORTS_AK, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -932,11 +932,11 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SITSET=SITSET_AK, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('BC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_BC, trees=4000, plots=200, &
@@ -945,7 +945,7 @@ contains
            &fertilization=.false., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.true., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_BC, &
            &CFVOL=CFVOL_BC, &
@@ -961,7 +961,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
            &CRCONS=CRCONS_BC, &
            &CROWN=CROWN_BC, &
            &CVBROW=CVBROW_STUB, &
@@ -992,23 +992,23 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_STUB, &
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_IE, &
            &FMCANC=FMCANC_BC, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_BC, &
            &FMCFMD=FMCFMD_IE, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BC, &
            &FMSVOL=FMSVOL_BC, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FORKOD=FORKOD_BC, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_STUB, &
            &GETORGV=GETORGV_STUB, &
@@ -1023,17 +1023,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_BC, &
            &MISPUTZ=MISPUTZ_BC, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -1068,7 +1068,7 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_BC, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_BC, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_BC, &
@@ -1081,11 +1081,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_BM, &
            &CCFCAL=CCFCAL_BM, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1098,9 +1098,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1123,35 +1123,35 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_BM, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BM, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS6=HTCALC_BM, &
            &HTCONS=HTCONS_BM, &
            &HTDBH=HTDBH_BM, &
@@ -1165,17 +1165,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -1211,14 +1211,14 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_BM, &
            &SMHTGF_ARGS8=SMHTGF_BM, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('CA')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CA, trees=3000, plots=500, &
@@ -1227,11 +1227,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1244,9 +1244,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1269,7 +1269,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -1277,7 +1277,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_CA, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -1285,26 +1285,26 @@ contains
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_CA, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_FAMILY, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCFMD=FMCFMD_SHARED, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS7=HTCALC_CA, &
-           &HTCONS=HTCONS_FAMILY, &
+           &HTCONS=HTCONS_SHARED, &
            &HTDBH=HTDBH_CA, &
            &HTGF=HTGF_CALIFORNIA, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -1312,17 +1312,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -1365,9 +1365,9 @@ contains
            &SNGCOE=SNGCOE_CA, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('CI')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CI, trees=3000, plots=500, &
@@ -1376,11 +1376,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_CI, &
            &CCFCAL=CCFCAL_CI, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1393,7 +1393,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
            &CRCONS=CRCONS_CI, &
            &CROWN=CROWN_CI, &
            &CVBROW=CVBROW_VCOVR, &
@@ -1423,35 +1423,35 @@ contains
            &ECVOL=ECVOL_ECON, &
            &ESADVH_ARGS9=ESADVH_CI, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_FAMILY, &
-           &ESFIXH=ESFIXH_FAMILY, &
+           &ESDLAY=ESDLAY_SHARED, &
+           &ESFIXH=ESFIXH_SHARED, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
            &ESPADV_ARGS0=ESPADV_CI, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
-           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
+           &ESPSUB_ARGS0=ESPSUB_SHARED, &
+           &ESPXCS_ARGS0=ESPXCS_SHARED, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
            &ESSUBH_ARGS9=ESSUBH_CI, &
            &ESTAB=ESTAB_ESTB, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
+           &ESXCSH_ARGS6=ESXCSH_SHARED, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CI, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_CI, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
@@ -1459,8 +1459,8 @@ contains
            &HTCONS=HTCONS_CI, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_CI, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -1468,17 +1468,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -1517,11 +1517,11 @@ contains
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_CI, &
            &SMHTGF_ARGS7=SMHTGF_CI, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('CR')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CR, trees=3000, plots=500, &
@@ -1530,12 +1530,12 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BADIST=BADIST_CR, &
-           &BFVOL=BFVOL_FAMILY, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_ROCKIES, &
            &CCFCAL=CCFCAL_CR, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1548,7 +1548,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
            &CRCONS=CRCONS_CR, &
            &CROWN=CROWN_CR, &
            &CVBROW=CVBROW_VCOVR, &
@@ -1579,25 +1579,25 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CR, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_VUT, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
            &FMSFALL=FMSFALL_VUT, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FNDAG_ARGS7=FNDAG_CR, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
@@ -1605,7 +1605,7 @@ contains
            &HTCONS=HTCONS_CR, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_CR, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
            &MAICAL=MAICAL_CR, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -1614,17 +1614,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_CR, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -1661,12 +1661,12 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_CR, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('CS')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CS, trees=3000, plots=500, &
@@ -1675,7 +1675,7 @@ contains
            &fertilization=.true., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BALMOD_ARGS6=BALMOD_CS, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_KT, &
@@ -1693,9 +1693,9 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -1723,23 +1723,23 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS11=ESSUBH_SITE_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CS, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_CS, &
-           &FMCONS=FMCONS_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
            &FMCROW=FMCROW_VBASE, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
@@ -1749,7 +1749,7 @@ contains
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
            &LOGS_ARGS10=LOGS_NC, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
            &MISCPF=MISCPF_STUB, &
@@ -1775,7 +1775,7 @@ contains
            &MSPPGT=MSPPGT_STUB, &
            &MSPPPT=MSPPPT_STUB, &
            &NATCRS=NATCRS_VVOLUME, &
-           &NBOLT=NBOLT_FAMILY, &
+           &NBOLT=NBOLT_SHARED, &
            &NSPREC=NSPREC_VSTRP, &
            &OBFVOL=OBFVOL_VVOLUME, &
            &OCFVOL=OCFVOL_VVOLUME, &
@@ -1805,12 +1805,12 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SITSET=SITSET_CS, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('EC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_EC, trees=3000, plots=500, &
@@ -1819,11 +1819,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_EC, &
            &CCFCAL=CCFCAL_EC, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1836,9 +1836,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -1861,41 +1861,41 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_EC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_EC, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS6=HTCALC_EC, &
            &HTCONS=HTCONS_EC, &
            &HTDBH=HTDBH_EC, &
            &HTGF=HTGF_EC, &
            &LOGS_ARGS7=LOGS_EM, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -1903,17 +1903,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -1950,15 +1950,15 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_EC, &
            &SMHTGF_ARGS8_EC=SMHTGF_EC, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('EM')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_EM, trees=3000, plots=500, &
@@ -1967,12 +1967,12 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BADIST=BADIST_CR, &
-           &BFVOL=BFVOL_FAMILY, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_EM, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1985,9 +1985,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2015,34 +2015,34 @@ contains
            &ECVOL=ECVOL_ECON, &
            &ESADVH_ARGS9=ESADVH_EM, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_FAMILY, &
+           &ESDLAY=ESDLAY_SHARED, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESPADV_ARGS0=ESPADV_FAMILY, &
+           &ESPADV_ARGS0=ESPADV_SHARED, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
-           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
+           &ESPSUB_ARGS0=ESPSUB_SHARED, &
+           &ESPXCS_ARGS0=ESPXCS_SHARED, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
            &ESSUBH_ARGS9=ESSUBH_EM, &
            &ESTAB=ESTAB_ESTB, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
+           &ESXCSH_ARGS6=ESXCSH_SHARED, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_EM, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_EM, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
@@ -2051,7 +2051,7 @@ contains
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_EM, &
            &LOGS_ARGS7=LOGS_EM, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -2059,17 +2059,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -2083,7 +2083,7 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &PVREF1_ARGS3=PVREF1_FAMILY, &
+           &PVREF1_ARGS3=PVREF1_SHARED, &
            &RCON=RCON_EM, &
            &RDATV=RDATV_RD, &
            &RDCMPR=RDCMPR_RD, &
@@ -2109,11 +2109,11 @@ contains
            &SITSET=SITSET_EM, &
            &SMDGF=SMDGF_EM, &
            &SMHTGF_ARGS5=SMHTGF_EM, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('IE')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_IE, trees=3000, plots=500, &
@@ -2122,12 +2122,12 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BADIST=BADIST_CR, &
-           &BFVOL=BFVOL_FAMILY, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_IE, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2140,7 +2140,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
            &CRCONS=CRCONS_IE, &
            &CROWN=CROWN_IE, &
            &CVBROW=CVBROW_VCOVR, &
@@ -2168,46 +2168,46 @@ contains
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
-           &ESADVH_ARGS9=ESADVH_FAMILY, &
+           &ESADVH_ARGS9=ESADVH_SHARED, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_FAMILY, &
-           &ESFIXH=ESFIXH_FAMILY, &
+           &ESDLAY=ESDLAY_SHARED, &
+           &ESFIXH=ESFIXH_SHARED, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESPADV_ARGS0=ESPADV_FAMILY, &
+           &ESPADV_ARGS0=ESPADV_SHARED, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
-           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
+           &ESPSUB_ARGS0=ESPSUB_SHARED, &
+           &ESPXCS_ARGS0=ESPXCS_SHARED, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
            &ESTAB=ESTAB_ESTB, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
+           &ESXCSH_ARGS6=ESXCSH_SHARED, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_IE, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_IE, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &HABTYP_LEN10=HABTYP_IE, &
            &HTCONS=HTCONS_IE, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_IE, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -2215,17 +2215,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -2264,11 +2264,11 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_IE, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('KT')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_KT, trees=3000, plots=500, &
@@ -2277,11 +2277,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_KT, &
            &CCFCAL=CCFCAL_KT, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2294,9 +2294,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2322,35 +2322,35 @@ contains
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
-           &ESADVH_ARGS9=ESADVH_FAMILY, &
+           &ESADVH_ARGS9=ESADVH_SHARED, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_FAMILY, &
+           &ESDLAY=ESDLAY_SHARED, &
            &ESNSPE_ARGS5=ESNSPE_ESTB, &
-           &ESPADV_ARGS0=ESPADV_FAMILY, &
+           &ESPADV_ARGS0=ESPADV_SHARED, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
-           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
+           &ESPSUB_ARGS0=ESPSUB_SHARED, &
+           &ESPXCS_ARGS0=ESPXCS_SHARED, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
            &ESTAB=ESTAB_ESTB, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
+           &ESXCSH_ARGS6=ESXCSH_SHARED, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_KT, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_IE, &
-           &FMCONS=FMCONS_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
            &FMCROW=FMCROW_BASE, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FORKOD=FORKOD_KT, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -2358,8 +2358,8 @@ contains
            &HABTYP_LEN10=HABTYP_KT, &
            &HTCONS=HTCONS_KT, &
            &HTGF=HTGF_KT, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -2367,17 +2367,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -2391,7 +2391,7 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &PVREF1_ARGS3=PVREF1_FAMILY, &
+           &PVREF1_ARGS3=PVREF1_SHARED, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_RD, &
@@ -2416,11 +2416,11 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_KT, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VESTB, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('LS')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_LS, trees=3000, plots=500, &
@@ -2429,7 +2429,7 @@ contains
            &fertilization=.true., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BALMOD_ARGS6=BALMOD_LS, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_LS, &
@@ -2447,9 +2447,9 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -2477,33 +2477,33 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS11=ESSUBH_SITE_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CS, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_LS, &
-           &FMCONS=FMCONS_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
            &FMCROW=FMCROW_VBASE, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
            &LOGS_ARGS10=LOGS_NC, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
            &MISCPF=MISCPF_STUB, &
@@ -2529,7 +2529,7 @@ contains
            &MSPPGT=MSPPGT_STUB, &
            &MSPPPT=MSPPPT_STUB, &
            &NATCRS=NATCRS_VVOLUME, &
-           &NBOLT=NBOLT_FAMILY, &
+           &NBOLT=NBOLT_SHARED, &
            &NSPREC=NSPREC_VSTRP, &
            &OBFVOL=OBFVOL_VVOLUME, &
            &OCFVOL=OCFVOL_VVOLUME, &
@@ -2559,12 +2559,12 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SITSET=SITSET_LS, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('NC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_NC, trees=3000, plots=500, &
@@ -2573,11 +2573,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_NC, &
            &CCFCAL=CCFCAL_NC, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2590,9 +2590,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2615,42 +2615,42 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_FAMILY, &
-           &FMCONS=FMCONS_FAMILY, &
+           &FMCFMD=FMCFMD_SHARED, &
+           &FMCONS=FMCONS_SHARED, &
            &FMCROW=FMCROW_BASE, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS6=HTCALC_NC, &
            &HTCONS=HTCONS_NC, &
            &HTDBH=HTDBH_NC, &
            &HTGF=HTGF_NC, &
            &LOGS_ARGS10=LOGS_NC, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -2658,17 +2658,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -2707,11 +2707,11 @@ contains
            &RDTRP=RDTRP_RD, &
            &SICHG_ARGS4=SICHG_NC, &
            &SITSET=SITSET_NC, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('NE')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_NE, trees=3000, plots=500, &
@@ -2740,8 +2740,8 @@ contains
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
            &CLSSTK=CLSSTK_NE, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -2769,23 +2769,23 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS11=ESSUBH_SITE_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NE, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_AK, &
-           &FMCONS=FMCONS_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
            &FMCROW=FMCROW_VBASE, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
@@ -2794,8 +2794,8 @@ contains
            &HTCONS=HTCONS_LS, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
            &MISCPF=MISCPF_STUB, &
@@ -2821,7 +2821,7 @@ contains
            &MSPPGT=MSPPGT_STUB, &
            &MSPPPT=MSPPPT_STUB, &
            &NATCRS=NATCRS_VVOLUME, &
-           &NBOLT=NBOLT_FAMILY, &
+           &NBOLT=NBOLT_SHARED, &
            &NSPREC=NSPREC_VSTRP, &
            &OBFVOL=OBFVOL_VVOLUME, &
            &OCFVOL=OCFVOL_VVOLUME, &
@@ -2851,12 +2851,12 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SITSET=SITSET_NE, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('OC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_OC, trees=3000, plots=500, &
@@ -2865,11 +2865,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.true., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2882,9 +2882,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -2907,7 +2907,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -2915,7 +2915,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_CA, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2923,26 +2923,26 @@ contains
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_CA, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_FAMILY, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCFMD=FMCFMD_SHARED, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_ORGANON, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS7=HTCALC_CA, &
-           &HTCONS=HTCONS_FAMILY, &
+           &HTCONS=HTCONS_SHARED, &
            &HTDBH=HTDBH_CA, &
            &HTGF=HTGF_CALIFORNIA, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -2950,17 +2950,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -3003,9 +3003,9 @@ contains
            &SNGCOE=SNGCOE_CA, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('ON')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_ON, trees=6000, plots=200, &
@@ -3014,7 +3014,7 @@ contains
            &fertilization=.false., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.true., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BALMOD_ARGS6=BALMOD_ON, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_ON, &
@@ -3032,9 +3032,9 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -3062,23 +3062,23 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_STUB, &
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_ON, &
            &FMCANC=FMCANC_BC, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_BC, &
            &FMCFMD=FMCFMD_LS, &
-           &FMCONS=FMCONS_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
            &FMCROW=FMCROW_VBASE, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_STUB, &
            &GETORGV=GETORGV_STUB, &
@@ -3087,7 +3087,7 @@ contains
            &HTCONS=HTCONS_ON, &
            &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_ON, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
            &MISCPF=MISCPF_STUB, &
@@ -3113,7 +3113,7 @@ contains
            &MSPPGT=MSPPGT_STUB, &
            &MSPPPT=MSPPPT_STUB, &
            &NATCRS_ARGS13=NATCRS_ON, &
-           &NBOLT=NBOLT_FAMILY, &
+           &NBOLT=NBOLT_SHARED, &
            &NSPREC=NSPREC_VSTRP, &
            &OBFVOL=OBFVOL_ON, &
            &OCFVOL=OCFVOL_ON, &
@@ -3143,7 +3143,7 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SITSET=SITSET_ON, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_ON, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VARMRT_ARGS4=VARMRT_ON, &
@@ -3157,11 +3157,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.true., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3174,9 +3174,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3199,7 +3199,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -3207,33 +3207,33 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_ORGANON, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
-           &HTCALC_ARGS6=HTCALC_FAMILY, &
-           &HTCONS=HTCONS_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
+           &HTCALC_ARGS6=HTCALC_SHARED, &
+           &HTCONS=HTCONS_SHARED, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_PACIFIC, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -3241,17 +3241,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -3265,8 +3265,8 @@ contains
            &ORGTAB=ORGTAB_VORGANON, &
            &ORGTRIP=ORGTRIP_ORGANON, &
            &ORIN=ORIN_VORGANON, &
-           &PNFGS=PNFGS_FAMILY, &
-           &PNWET=PNWET_FAMILY, &
+           &PNFGS=PNFGS_SHARED, &
+           &PNWET=PNWET_SHARED, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_STUB, &
@@ -3290,13 +3290,13 @@ contains
            &RDTRES=RDTRES_STUB, &
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_OP, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('PN')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_PN, trees=3000, plots=500, &
@@ -3305,11 +3305,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3322,9 +3322,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3347,7 +3347,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -3355,33 +3355,33 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
-           &HTCALC_ARGS6=HTCALC_FAMILY, &
-           &HTCONS=HTCONS_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
+           &HTCALC_ARGS6=HTCALC_SHARED, &
+           &HTCONS=HTCONS_SHARED, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_PACIFIC, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -3389,17 +3389,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -3413,8 +3413,8 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &PNFGS=PNFGS_FAMILY, &
-           &PNWET=PNWET_FAMILY, &
+           &PNFGS=PNFGS_SHARED, &
+           &PNWET=PNWET_SHARED, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_RD, &
@@ -3438,13 +3438,13 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_PACIFIC, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('SN')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_SN, trees=3000, plots=500, &
@@ -3453,7 +3453,7 @@ contains
            &fertilization=.true., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_SN, &
            &CCFCAL=CCFCAL_LS, &
@@ -3470,9 +3470,9 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_STUB, &
            &CVCNOP=CVCNOP_STUB, &
            &CVGET=CVGET_STUB, &
@@ -3502,7 +3502,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_SN, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -3511,12 +3511,12 @@ contains
            &FMCBA=FMCBA_SN, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_CS, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FORKOD=FORKOD_SN, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -3527,7 +3527,7 @@ contains
            &HTDBH=HTDBH_SN, &
            &HTGF=HTGF_SN, &
            &LOGS_ARGS10=LOGS_NC, &
-           &MAICAL=MAICAL_FAMILY, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
            &MISCPF=MISCPF_STUB, &
@@ -3553,7 +3553,7 @@ contains
            &MSPPGT=MSPPGT_STUB, &
            &MSPPPT=MSPPPT_STUB, &
            &NATCRS=NATCRS_VVOLUME, &
-           &NBOLT=NBOLT_FAMILY, &
+           &NBOLT=NBOLT_SHARED, &
            &NSPREC=NSPREC_VSTRP, &
            &OBFVOL=OBFVOL_VVOLUME, &
            &OCFVOL=OCFVOL_VVOLUME, &
@@ -3586,9 +3586,9 @@ contains
            &SNGCOE=SNGCOE_SN, &
            &SPCTRN=SPCTRN_VLS, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('SO')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_SO, trees=3000, plots=500, &
@@ -3597,11 +3597,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_SO, &
            &CCFCAL=CCFCAL_SO, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3614,9 +3614,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3639,7 +3639,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -3647,7 +3647,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_SO, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -3657,23 +3657,23 @@ contains
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_SO, &
            &FMCONS=FMCONS_SO, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
            &FMSFALL=FMSFALL_SO, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_SO, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS7=HTCALC_SO, &
            &HTCONS=HTCONS_SO, &
            &HTDBH=HTDBH_SO, &
            &HTGF=HTGF_SO, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -3681,17 +3681,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -3728,14 +3728,14 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_SO, &
            &SMHTGF_ARGS10_SO=SMHTGF_SO, &
            &SNGCOE=SNGCOE_SO, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('TT')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_TT, trees=3000, plots=200, &
@@ -3744,12 +3744,12 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BADIST=BADIST_CR, &
-           &BFVOL=BFVOL_FAMILY, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_ROCKIES, &
-           &CCFCAL=CCFCAL_FAMILY, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CCFCAL=CCFCAL_SHARED, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3762,9 +3762,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3793,29 +3793,29 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
-           &FINDAG=FINDAG_FAMILY, &
+           &FINDAG=FINDAG_SHARED, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_VUT, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
            &FMSFALL=FMSFALL_VUT, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FNDAG_ARGS5=FNDAG_UT, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCONS=HTCONS_TT, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_TT, &
@@ -3828,17 +3828,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -3878,11 +3878,11 @@ contains
            &SITSET=SITSET_TETONS_UTAH, &
            &SMDGF=SMDGF_TT, &
            &SMHTGF_ARGS7=SMHTGF_TT, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('UT')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_UT, trees=3000, plots=500, &
@@ -3891,12 +3891,12 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BADIST=BADIST_CR, &
-           &BFVOL=BFVOL_FAMILY, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_ROCKIES, &
-           &CCFCAL=CCFCAL_FAMILY, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CCFCAL=CCFCAL_SHARED, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3909,9 +3909,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -3940,34 +3940,34 @@ contains
            &ESASID=ESASID_VSTRP, &
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
-           &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESSUBH_ARGS9=ESSUBH_SHARED, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
-           &FINDAG=FINDAG_FAMILY, &
+           &FINDAG=FINDAG_SHARED, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_VUT, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
            &FMSFALL=FMSFALL_VUT, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
            &FNDAG_ARGS5=FNDAG_UT, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCONS=HTCONS_UT, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_UT, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -3975,17 +3975,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -4023,11 +4023,11 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SITSET=SITSET_TETONS_UTAH, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('WC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_WC, trees=3000, plots=500, &
@@ -4036,11 +4036,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
-           &BFVOL=BFVOL_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
+           &BFVOL=BFVOL_SHARED, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_WC, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4053,9 +4053,9 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
-           &CRCONS=CRCONS_FAMILY, &
-           &CROWN=CROWN_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
+           &CRCONS=CRCONS_SHARED, &
+           &CROWN=CROWN_SHARED, &
            &CVBROW=CVBROW_VCOVR, &
            &CVCNOP=CVCNOP_COVR, &
            &CVGET=CVGET_PG, &
@@ -4078,7 +4078,7 @@ contains
            &ECKEY=ECKEY_ECON, &
            &ECNGET=ECNGET_PG, &
            &ECNPUT=ECNPUT_PG, &
-           &ECOCLS=ECOCLS_FAMILY, &
+           &ECOCLS=ECOCLS_SHARED, &
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
@@ -4086,33 +4086,33 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
-           &FORMCL=FORMCL_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
+           &FORMCL=FORMCL_SHARED, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
-           &HTCALC_ARGS6=HTCALC_FAMILY, &
-           &HTCONS=HTCONS_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
+           &HTCALC_ARGS6=HTCALC_SHARED, &
+           &HTCONS=HTCONS_SHARED, &
            &HTDBH=HTDBH_WC, &
            &HTGF=HTGF_PACIFIC, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -4120,17 +4120,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -4144,8 +4144,8 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &PNFGS=PNFGS_FAMILY, &
-           &PNWET=PNWET_FAMILY, &
+           &PNFGS=PNFGS_SHARED, &
+           &PNWET=PNWET_SHARED, &
            &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_RD, &
@@ -4169,13 +4169,13 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_PACIFIC, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case ('WS')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_WS, trees=3000, plots=500, &
@@ -4184,11 +4184,11 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_FAMILY, &
+           &AUTSTK=AUTSTK_SHARED, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_WS, &
            &CCFCAL=CCFCAL_WS, &
-           &CFVOL=CFVOL_FAMILY, &
+           &CFVOL=CFVOL_SHARED, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4201,7 +4201,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_FAMILY, &
+           &CLSSTK=CLSSTK_SHARED, &
            &CRCONS=CRCONS_WS, &
            &CROWN=CROWN_WS, &
            &CVBROW=CVBROW_VCOVR, &
@@ -4233,34 +4233,34 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WS, &
-           &ESTAB=ESTAB_FAMILY, &
+           &ESTAB=ESTAB_SHARED, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WS, &
            &FMCANC=FMCANC_STUB, &
-           &FMCBA=FMCBA_FAMILY, &
+           &FMCBA=FMCBA_SHARED, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_FAMILY, &
-           &FMCONS=FMCONS_FAMILY, &
-           &FMCROW=FMCROW_FAMILY, &
-           &FMCROWW=FMCROWW_FAMILY, &
-           &FMSFALL=FMSFALL_FAMILY, &
+           &FMCFMD=FMCFMD_SHARED, &
+           &FMCONS=FMCONS_SHARED, &
+           &FMCROW=FMCROW_SHARED, &
+           &FMCROWW=FMCROWW_SHARED, &
+           &FMSFALL=FMSFALL_SHARED, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
-           &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_FAMILY, &
+           &FMVINIT=FMVINIT_SHARED, &
+           &FORKOD=FORKOD_SHARED, &
            &FORMCL=FORMCL_BASE, &
            &GETDUNN=GETDUNN_WS, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
-           &HABTYP_LEN10=HABTYP_FAMILY, &
+           &HABTYP_LEN10=HABTYP_SHARED, &
            &HTCALC_ARGS7=HTCALC_WS, &
            &HTCONS=HTCONS_WS, &
            &HTDBH=HTDBH_WS, &
            &HTGF=HTGF_WS, &
-           &LOGS_ARGS7=LOGS_FAMILY, &
-           &MAICAL=MAICAL_FAMILY, &
+           &LOGS_ARGS7=LOGS_SHARED, &
+           &MAICAL=MAICAL_SHARED, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
            &MISCPF=MISCPF_MISTOE, &
@@ -4268,17 +4268,17 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_FAMILY, &
-           &MISIN0=MISIN0_FAMILY, &
+           &MISIN=MISIN_SHARED, &
+           &MISIN0=MISIN0_SHARED, &
            &MISINF=MISINF_MISTOE, &
-           &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_FAMILY, &
+           &MISINT=MISINT_SHARED, &
+           &MISKEY=MISKEY_SHARED, &
            &MISMRT=MISMRT_MISTOE, &
-           &MISPRT=MISPRT_FAMILY, &
+           &MISPRT=MISPRT_SHARED, &
            &MISPUT=MISPUT_MISTOE, &
            &MISPUTZ=MISPUTZ_MISTOE, &
            &MISRAN=MISRAN_MISTOE, &
-           &MISTOE=MISTOE_FAMILY, &
+           &MISTOE=MISTOE_SHARED, &
            &MORCON=MORCON_VBASE, &
            &MORTS=MORTS_VBASE, &
            &MSCHGET=MSCHGET_MISTOE, &
@@ -4314,15 +4314,15 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_FAMILY, &
+           &SICHG_ARGS3=SICHG_SHARED, &
            &SITSET=SITSET_WS, &
            &SMHTGF_ARGS10=SMHTGF_WS, &
-           &SNGCOE=SNGCOE_FAMILY, &
+           &SNGCOE=SNGCOE_SHARED, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
-           &VARMRT_ARGS3=VARMRT_FAMILY, &
+           &VARMRT_ARGS3=VARMRT_SHARED, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_FAMILY)
+           &VOLS=VOLS_SHARED)
     case default
       FOUND = .false.
       return

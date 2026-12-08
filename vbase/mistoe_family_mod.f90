@@ -10,14 +10,14 @@
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   MISTOE_BC      canada/newmist/mistoe.f  BC
 !   MISTOE_MISTOE  mistoe/mistoe.f          AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
-module MISTOE_FAMILY_MOD
+module MISTOE_SHARED_MOD
   implicit none
   private
-  public :: MISTOE_FAMILY
+  public :: MISTOE_SHARED
 
 contains
 
-  subroutine MISTOE_FAMILY
+  subroutine MISTOE_SHARED
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -28,7 +28,7 @@ contains
     case ('AK','BM','CA','CI','CR','EC','EM','IE','KT','NC','OC','OP','PN','SO','TT','UT','WC','WS')
       call SPREAD_MISTLETOE(.false.)
     case default
-      call DISPATCH_UNBOUND('MISTOE_FAMILY')
+      call DISPATCH_UNBOUND('MISTOE_SHARED')
     end select
 
   contains
@@ -609,6 +609,6 @@ contains
       return
     end subroutine SPREAD_MISTLETOE
 
-  end subroutine MISTOE_FAMILY
+  end subroutine MISTOE_SHARED
 
-end module MISTOE_FAMILY_MOD
+end module MISTOE_SHARED_MOD

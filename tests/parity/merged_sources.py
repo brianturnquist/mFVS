@@ -129,6 +129,25 @@ def provenance(family: str, source: str) -> list[tuple[str, str, list[str]]]:
     return rows
 
 
+def merged_modules() -> dict[str, tuple[str, bool]]:
+    """Source of each merged module -> (its name, whether it is called directly).
+
+    NAME_SHARED_MOD holds a routine that has other implementations too. NAME_MOD holds
+    the only one, and its header gives the provenance of the routines it replaced.
+    """
+    found = {}
+    for path in sorted((ROOT / "vbase").glob("*.f90")):
+        header, name = [], ""
+        for line in path.read_text().splitlines():
+            if match := re.fullmatch(r"module (\w+)_MOD", line):
+                name = match[1]
+                break
+            header.append(line)
+        if name.endswith("_SHARED") or name and "provenance" in "\n".join(header).lower():
+            found[path.relative_to(ROOT).as_posix()] = (name.removesuffix("_SHARED"), not name.endswith("_SHARED"))
+    return found
+
+
 def gcov_command() -> str:
     """The gcov of the GCC that gfortran belongs to (macOS's gcov is LLVM's)."""
     major = subprocess.check_output(["gfortran", "-dumpversion"], text=True).strip().split(".")[0]

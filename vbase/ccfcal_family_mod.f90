@@ -3,14 +3,14 @@
 !===============================================!
 ! TT and UT share the CCF equations with native coefficient and break tables.
 ! Source: tt/ccfcal.f and ut/ccfcal.f.
-module CCFCAL_FAMILY_MOD
+module CCFCAL_SHARED_MOD
   implicit none
   private
-  public :: CCFCAL_FAMILY
+  public :: CCFCAL_SHARED
 
 contains
 
-  subroutine CCFCAL_FAMILY(ISPC,D,H,JCR,P,LTHIN,CCFT,CRWDTH,MODE)
+  subroutine CCFCAL_SHARED(ISPC,D,H,JCR,P,LTHIN,CCFT,CRWDTH,MODE)
     use CONTRL_MOD, only: VARACD
     implicit none
 
@@ -164,6 +164,6 @@ contains
     CCFT = CCFT * P
 
     return
-  end subroutine CCFCAL_FAMILY
+  end subroutine CCFCAL_SHARED
 
-end module CCFCAL_FAMILY_MOD
+end module CCFCAL_SHARED_MOD

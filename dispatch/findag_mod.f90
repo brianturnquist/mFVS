@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for FINDAG (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! TT and UT share FINDAG_FAMILY. Other implementations retain their native
+! TT and UT share FINDAG_SHARED. Other implementations retain their native
 ! names.
 module FINDAG_MOD
   implicit none

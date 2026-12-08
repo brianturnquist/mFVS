@@ -5,9 +5,9 @@
 ! merge, seven implementations (ECOCLS_BM ... ECOCLS_WC) had the same
 ! lookup and different plant-association tables. Each table is now a
 ! named constant below, transcribed row for row, with its comments, from
-! the original DATA statements. ECOCLS_FAMILY selects the table of the
+! the original DATA statements. ECOCLS_SHARED selects the table of the
 ! variant chosen for the run (CFG_VARIANTCD) and runs the lookup, which
-! is unchanged. The SP15 table binds ECOCLS_FAMILY for these nine
+! is unchanged. The SP15 table binds ECOCLS_SHARED for these nine
 ! variants.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
@@ -21,10 +21,10 @@
 !   ECOCLS_PN  pn/ecocls.f   OP, PN
 !   ECOCLS_SO  so/ecocls.f   SO
 !   ECOCLS_WC  wc/ecocls.f   WC
-module ECOCLS_FAMILY_MOD
+module ECOCLS_SHARED_MOD
   implicit none
   private
-  public :: ECOCLS_FAMILY
+  public :: ECOCLS_SHARED
 
   ! One plant association, in the column order of the original DATA
   ! statements. SCIEN is not used by the lookup; it is kept with its row.
@@ -4069,7 +4069,7 @@ module ECOCLS_FAMILY_MOD
 
 contains
 
-  subroutine ECOCLS_FAMILY(APASS,ASPEC,RSDI,RSI,ISFLAG,NUM,INDEX,ISEQ)
+  subroutine ECOCLS_SHARED(APASS,ASPEC,RSDI,RSI,ISFLAG,NUM,INDEX,ISEQ)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -4183,6 +4183,6 @@ contains
       return
     end subroutine ECOCLS_LOOKUP
 
-  end subroutine ECOCLS_FAMILY
+  end subroutine ECOCLS_SHARED
 
-end module ECOCLS_FAMILY_MOD
+end module ECOCLS_SHARED_MOD

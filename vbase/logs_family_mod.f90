@@ -12,12 +12,12 @@
 !   LOGS_UT  ut/logs.f  UT
 !   LOGS_VBASE  vbase/logs.f  CA, CI, CR, IE, NE, OC, OP, PN, SO, WC
 !   LOGS_WS  ws/logs.f  WS
-module LOGS_FAMILY_MOD
+module LOGS_SHARED_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD
   use NATIVE_EXTENTS_MOD, only: MAXSP_AK, MAXSP_NE, MAXSP_UT, MAXSP_WS
   implicit none
   private
-  public :: LOGS_FAMILY
+  public :: LOGS_SHARED
 
   ! Species with a volume formula instead of a taper model.
   integer, parameter :: SEQUOIA = 7, OAK = 8
@@ -54,7 +54,7 @@ module LOGS_FAMILY_MOD
 
 contains
 
-  subroutine LOGS_FAMILY(DBH,HT,IBCD,BDMIN,ISP,STMP,BV)
+  subroutine LOGS_SHARED(DBH,HT,IBCD,BDMIN,ISP,STMP,BV)
     implicit none
 
     !  REGION 5 BOARD FOOT VOLUME MODELS.
@@ -190,6 +190,6 @@ contains
     go to 60
     100 continue
     return
-  end subroutine LOGS_FAMILY
+  end subroutine LOGS_SHARED
 
-end module LOGS_FAMILY_MOD
+end module LOGS_SHARED_MOD

@@ -16,7 +16,7 @@ module CROWN_BC_MOD
 contains
 
   subroutine CROWN_BC
-    use CROWN_FAMILY_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
+    use CROWN_SHARED_MOD, only: CRNMLT => CRMULT, DLOW => CRDLOW, DHI => CRDHI, ICFLG => ICRFLG
     use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTP1, CFG_MAXTRE
     use BACHLO_MOD, only: BACHLO
     use RANN_MOD, only: RANN

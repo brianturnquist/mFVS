@@ -601,7 +601,7 @@ def owner_report(tree: Path, data: dict) -> tuple[list[dict], list[str]]:
                 writers.setdefault(name, set()).update(a.upper() for a in user["assignments"])
         chosen = {name for name in writers if name in selection}
         # A contained helper reached from an initializer writes for its host
-        # (COPY_TABLES in CUBRDS_FAMILY, MRG02); list the host.
+        # (COPY_TABLES in CUBRDS, MRG02); list the host.
         hosts = {}
         for name in chosen:
             for uid in named.get(name, []):

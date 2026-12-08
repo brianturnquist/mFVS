@@ -18,10 +18,10 @@
 !   HABTYP_UT  ut/habtyp.f  TT, UT
 !   HABTYP_WC  wc/habtyp.f  WC
 !   HABTYP_WS  ws/habtyp.f  WS
-module HABTYP_FAMILY_MOD
+module HABTYP_SHARED_MOD
   implicit none
   private
-  public :: HABTYP_FAMILY
+  public :: HABTYP_SHARED
 
   ! Plant association codes.
   character(len=8), parameter :: PCOML_BM(92) = [&
@@ -236,7 +236,7 @@ module HABTYP_FAMILY_MOD
 
 contains
 
-  subroutine HABTYP_FAMILY (KARD2,ARRAY2)
+  subroutine HABTYP_SHARED (KARD2,ARRAY2)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DBCHK_MOD, only: DBCHK
     use PLOT_MOD, only: CPVREF, KODFOR, KODTYP
@@ -275,7 +275,7 @@ contains
     case ('WS')
        call HABITAT_TYPE(size(R5HABT),R5HABT,KARD2,ARRAY2,DEBUG)
     end select
-  end subroutine HABTYP_FAMILY
+  end subroutine HABTYP_SHARED
 
   ! REPORT A PV CODE/PV REFERENCE CODE COMBINATION THAT COULD NOT BE TRANSLATED.
 
@@ -604,4 +604,4 @@ contains
          &,KODTYP,ITYPE,ICL5,KARD2
   end subroutine HABITAT_TYPE
 
-end module HABTYP_FAMILY_MOD
+end module HABTYP_SHARED_MOD

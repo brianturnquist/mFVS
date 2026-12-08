@@ -14,7 +14,7 @@ contains
 
   subroutine FMCFMD_EM (IYR, FMD)
     use ALGSLP_MOD, only: ALGSLP
-    use FMCBA_FAMILY_MOD, only: EMMD
+    use FMCBA_SHARED_MOD, only: EMMD
     use FMDYN_MOD, only: FMDYN
     use DBCHK_MOD, only: DBCHK
     use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT

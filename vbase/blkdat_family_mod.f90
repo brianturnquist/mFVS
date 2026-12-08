@@ -27,7 +27,7 @@
 !   BLKDAT_WS ws/blkdat.f WS | ws/blkdat_ws.f90
 ! These tables initialize the same native array sections as the original
 ! block data. A call still occurs once at the start of each BLKINIT.
-module BLKDAT_FAMILY_MOD
+module BLKDAT_MOD
   use BCPLOT_MOD, only: LV2HTCP
   use BRATIO_KT_MOD, only: KT_BARK_RATIO
   use CICOM_MOD, only: ICITYP
@@ -61,7 +61,7 @@ module BLKDAT_FAMILY_MOD
   use VARCOM_MOD, only: B0ACCF, B0ASTD, B0BCCF, B1ACCF, B1BCCF, B1BSTD, HTT1, HTT11, HTT12, HTT13, HTT2
   implicit none
   private
-  public :: BLKDAT_FAMILY
+  public :: BLKDAT
 
   include 'PRGPRM.f90'
 
@@ -4441,7 +4441,7 @@ module BLKDAT_FAMILY_MOD
 
 contains
 
-  subroutine BLKDAT_FAMILY
+  subroutine BLKDAT
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -4659,9 +4659,9 @@ contains
        &PLNJSP_TABLE=PLANTS_WS, RCOR2_TABLE=BLKDAT_RCOR2_WS, SIGMAR_TABLE=BLKDAT_SIGMAR_WS,&
        &XMIN_TABLE=BLKDAT_XMIN_WS)
     case default
-       call DISPATCH_UNBOUND('BLKDAT_FAMILY')
+       call DISPATCH_UNBOUND('BLKDAT')
     end select
-  end subroutine BLKDAT_FAMILY
+  end subroutine BLKDAT
 
   subroutine LOAD_STAND_DEFAULTS(SETTINGS, B0ACCF_TABLE, B0ASTD_TABLE, B0BCCF_TABLE, B1ACCF_TABLE,&
        &B1BCCF_TABLE, B1BSTD_TABLE, BKRAT_TABLE, BNORML_TABLE, BREAK_TABLE, COR2_TABLE, DBHMID_TABLE,&
@@ -4896,4 +4896,4 @@ contains
     FSTOPEN = .false.
   end subroutine LOAD_STAND_DEFAULTS
 
-end module BLKDAT_FAMILY_MOD
+end module BLKDAT_MOD

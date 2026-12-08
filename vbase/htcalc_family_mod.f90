@@ -4,14 +4,14 @@
 ! OP, PN and WC share the height curves. WC uses different curves
 ! for a few species and a different operation order for Pacific silver fir.
 ! Source: pn/htcalc.f and wc/htcalc.f.
-module HTCALC_FAMILY_MOD
+module HTCALC_SHARED_MOD
   implicit none
   private
-  public :: HTCALC_FAMILY
+  public :: HTCALC_SHARED
 
 contains
 
-  subroutine HTCALC_FAMILY(SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG)
+  subroutine HTCALC_SHARED(SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG)
     use CONTRL_MOD, only: VARACD
     implicit none
 
@@ -236,6 +236,6 @@ contains
     if (DEBUG)write(JOSTND,*)' LEAVING HTCALC'
 
     return
-  end subroutine HTCALC_FAMILY
+  end subroutine HTCALC_SHARED
 
-end module HTCALC_FAMILY_MOD
+end module HTCALC_SHARED_MOD

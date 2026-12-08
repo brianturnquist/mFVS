@@ -1,5 +1,5 @@
 !===========================!
-!   vbase : varmrt_family   !
+!   vbase : varmrt_shared   !
 !===========================!
 ! Provenance (USFS FVS c2105365):
 !   VARMRT_CA    ca/varmrt.f CA, OC
@@ -10,12 +10,12 @@
 !   VARMRT_VBASE cs/varmrt.f CS, LS, NE | vbase/varmrt_vbase_mod.f90
 ! The other VBASE banks are from ls/varmrt.f and ne/varmrt.f.
 ! ON retains its own shade-tolerance and allocation implementation.
-module VARMRT_FAMILY_MOD
+module VARMRT_SHARED_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_CA, MAXSP_CR, MAXSP_CS, MAXSP_EC, &
        &MAXSP_LS, MAXSP_NE, MAXSP_SN, MAXSP_WS
   implicit none
   private
-  public :: VARMRT_FAMILY
+  public :: VARMRT_SHARED
 
   integer, parameter :: PERCENTILE = 1, CROWN_RATIO = 2, MIXED_CROWN = 3, RELATIVE_HEIGHT = 4
 
@@ -241,7 +241,7 @@ module VARMRT_FAMILY_MOD
 
 contains
 
-  subroutine VARMRT_FAMILY(TOKILL,DEBUG,SUMKIL)
+  subroutine VARMRT_SHARED(TOKILL,DEBUG,SUMKIL)
     use VARCFG_MOD, only: CFG_VARIANTCD
     use DISPATCH_MOD, only: DISPATCH_UNBOUND
     implicit none
@@ -267,9 +267,9 @@ contains
     case ('WS')
        call DISTRIBUTE_MORTALITY(TOKILL,DEBUG,SUMKIL,VARADJ_WS,MIXED_CROWN)
     case default
-       call DISPATCH_UNBOUND('VARMRT_FAMILY')
+       call DISPATCH_UNBOUND('VARMRT_SHARED')
     end select
-  end subroutine VARMRT_FAMILY
+  end subroutine VARMRT_SHARED
 
   subroutine DISTRIBUTE_MORTALITY(TOKILL,DEBUG,SUMKIL,VARADJ,FORM)
     use MORTALLOC_MOD, only: MORTALLOC
@@ -379,4 +379,4 @@ contains
     return
   end subroutine DISTRIBUTE_MORTALITY
 
-end module VARMRT_FAMILY_MOD
+end module VARMRT_SHARED_MOD
