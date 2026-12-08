@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 168 entries. The tasks below cover 122. The other 46 were
+FOUND_BUGS.md has 169 entries. The tasks below cover 123. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -525,6 +525,9 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   mistletoe report values change, and two restart files record the new threshold. In `BCLimit`,
   the reported aspen mean DMR in 2028 goes from 0.0 to 0.1. The MISIN reader and the VOLS, FORKOD
   and HABTYP direct checks pass. The last repair commit, `12424a35`, is now `CORRECTED_REFERENCE`.
+
+- [ ] **FIX15: habitat input outside integer range.**
+  - [ ] 169: validate numeric habitats in STDINFO and SETSITE before converting to an integer.
 
 ## Phase 2: finish the merges
 

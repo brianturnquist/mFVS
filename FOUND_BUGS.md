@@ -1,7 +1,7 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one test
-method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except three.** 169 waits for FIX15. 63 is a compiler limit
+on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4554,3 +4554,17 @@ PN's, for the same trees, stays at 597. The cubic part is by source.
 cubic-foot defect from the tree record reduces merchantable cubic volume, and board-foot defect
 reduces board-foot volume. The FIA sawlog cubic volume is independent of board-foot defect. The OC,
 OP and PN checks exercise each defect separately.
+
+## 169. A habitat number outside integer range stops keyword input
+
+**Variants.** UT confirmed. U.S. variants share the reader. The same conversions are in official FVS
+(`vbase/initre.f:897, 5711` at `5d725206`).
+
+**Location.** `vbase/initre_family_mod.f90`. STDINFO and SETSITE convert the optional habitat field with
+`IFIX(ARRAY(2))` before calling HABTYP. A value outside the integer range traps before habitat validation.
+
+**Confirmation.** In UT, `-1.0E+30` and `1.0E+30` in field 2 of either keyword stopped the GNU Make build.
+STDINFO also stopped before FIX14.
+
+**Status.** Open (FIX15). Check the numeric range before converting it to an integer, including the
+fallback conversion in HABTYP. Preserve lookup of habitat names.

@@ -405,6 +405,15 @@ exponential term is too small to change PP1 at that point.
 
 **Suggested fix:** also require `IHB.GT.0`. In CA, NC and SO, use this only for the Region 5 list.
 
+### 147. A habitat number outside integer range stops keyword input
+
+**Variants:** U.S. variants share the reader. **Evidence:** mFVS (UT). **Fix:** Proposed. **mFVS:** 169.
+
+`vbase/initre.f:897, 5711`. STDINFO and SETSITE convert field 2 with IFIX before calling HABTYP.
+An out-of-range value such as `1.0E+30` or `-1.0E+30` can stop the run.
+
+**Suggested fix:** check the range before converting. Preserve the lookup path for habitat names.
+
 ### 15. Reading continues after an invalid COMPUTE name
 
 **Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 76.
