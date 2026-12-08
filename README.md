@@ -29,7 +29,8 @@ Defects found along the way were fixed separately in December 2026, because a fi
 *As of December 2026.*
 
 - **Free-form conversion: done.** All Fortran source compiled by the build has been converted from fixed-form `.f` to free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
-- **Consolidation: in progress.** So far, 122 duplicate source files have been merged into single shared routines, removing about 21,000 lines of code.
+- **Consolidation: done.** By mid-November, 122 duplicate source files had been merged into single shared routines, removing about 21,000 lines of code. Later merges combined more of the per-variant copies. [COMPLETION_PLAN.md](COMPLETION_PLAN.md) gives the reasons that the remaining copies stay separate.
+- **File names: done.** Each file is named after its module, without `_MOD`. [Contributing.md](Contributing.md#how-the-build-works) gives the rule, and [FOUND_BUGS.md](FOUND_BUGS.md#old-file-names) explains how to translate an old name.
 - **Module migration and the single program are complete.** One `FVS` program and
   library run all 24 variants as runtime defaults. Internal model calls use
   checked interfaces, and simulation state lives in owner modules. The
@@ -49,12 +50,7 @@ Defects found along the way were fixed separately in December 2026, because a fi
   cross-builds still link. See [FOUND_BUGS.md](FOUND_BUGS.md) for repairs and
   remaining coverage limits.
 
-Planned next steps:
-
-1. Finish merging duplicated routines, including the remaining metric copies used by BC and ON.
-2. Remove `_mod` and `_family` from the source file names.
-
-The tasks are in [COMPLETION_PLAN.md](COMPLETION_PLAN.md).
+The tasks and their results are in [COMPLETION_PLAN.md](COMPLETION_PLAN.md).
 
 ## Variants
 

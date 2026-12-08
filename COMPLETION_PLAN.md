@@ -3,6 +3,8 @@
 Created 7 December 2026 at `48de2325`. It replaces `MODERNIZATION_PLAN.md`,
 which stays readable with `git show 48de2325:MODERNIZATION_PLAN.md`.
 
+**All tasks were complete on 8 December 2026.**
+
 The work runs in three phases:
 
 1. **FIX**: fix every open bug in [FOUND_BUGS.md](FOUND_BUGS.md).
@@ -984,11 +986,22 @@ new name is the old path, so one command shows both periods.
   reports match those from `6df5f6e1` (before NAM03) except for the names. The reader, donor, binding, API,
   bug repair and database checks pass. State images for IE and ON match `a9c028e6` and `93324025`, and IE,
   BC and ON match with poisoned storage.
-- [ ] **NAM06: verify and close.** Run all 24 defaults with clean Make and
+- [x] **NAM06: verify and close.** Run all 24 defaults with clean Make and
   CMake builds, an incremental build, the API clients and the inventory tests.
   Confirm that no `_mod.f90` or `_family` file name remains outside NVEL, and
   that `git log --follow` crosses the rename for every renamed file.
-- [ ] **NAM07: delete empty folders.** Do this last, because the merges may
+
+  *Done 8 December 2026.* From an empty cache, all 24 defaults match `6df5f6e1` (before NAM03) and the
+  corrected reference with Make and CMake. No `_mod.f90` or `_family` file name remains outside NVEL.
+  `git log --follow` crosses the rename for all 1,034 files and the ten wrappers. All 39 tool tests pass,
+  and so do the API check and the Python and R memory-table clients. The rFVS client prints the same as at
+  `6df5f6e1` except for the random case IDs.
+
+  Existing Make and CMake builds from `6df5f6e1` update in one run, and the library exports the same symbols.
+  With Make, that first run prints "Circular ... dependency dropped" messages, because the old dependency
+  files describe the former wrappers. The next run compiles 59 files again and gives the same program, and
+  later runs compile nothing. README now says that the merges and renaming are done.
+- [x] **NAM07: delete empty folders.** Do this last, because the merges may
   empty more. On 7 December 2026 there were 34, mostly the variants' old
   `common/` folders and some under `fire/`. Git does not track empty folders,
   so this cleans the local checkout and needs no commit. List them, check the
@@ -998,3 +1011,6 @@ new name is the old path, so one command shows both periods.
   find . \( -name .git -o -path ./bin \) -prune -o -type d -empty -print
   find . -depth -type d -empty -not -path '*/.git/*' -not -path './bin/*' -delete
   ```
+
+  *Done 8 December 2026.* Deleted 40 empty folders, and then `oc/` and `metric/fire/`, which held nothing
+  else. Make and CMake build, and the API check and all 39 tool tests pass.
