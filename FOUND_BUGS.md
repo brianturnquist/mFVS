@@ -1,7 +1,7 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one test method,
-and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except three.** 170 waits for FIX16. 63 is a compiler limit
+on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4571,3 +4571,16 @@ conversion. A value outside the integer range follows the usual habitat lookup w
 In UT, both extremes now get FVS14 and STDINFO uses the unknown habitat. SETSITE keeps the stand
 habitat when the override does not resolve. UT habitat 41970 still resolves to code 40 by name or
 sequence number, and SN still resolves its named ecological units.
+
+## 170. CR accepts negative Region 2 habitat list positions
+
+**Variants.** CR in Region 2 forests. Also in official FVS (`cr/habtyp.f:360` at `5d725206`).
+
+**Location.** `cr/habtyp_cr_mod.f90`. If no habitat name matches, the Region 2 fallback only checks that the
+sequence number is at most `NR2`. It then uses a negative number as the subscript of `R2HABT`.
+
+**Confirmation.** In CR, STDINFO with forest 201 and habitat -40 prints a habitat with code -40 and gives
+no unknown-habitat warning. UT takes the unknown-habitat path for -40 after FIX14.
+
+**Status.** Open (FIX16). Require a positive sequence number in the Region 2 list, as in the other habitat
+decoders repaired for bug 166.

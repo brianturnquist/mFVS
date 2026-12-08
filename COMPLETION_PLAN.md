@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 169 entries. The tasks below cover 123. The other 46 were
+FOUND_BUGS.md has 170 entries. The tasks below cover 124. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -533,6 +533,9 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   continues. Habitat names and valid sequence numbers still resolve. All 24 defaults match
   `95da0a92` with Make and CMake. The focused check and the INITRE management reader comparison
   pass. The repair commit, `1bfb8919`, is now `CORRECTED_REFERENCE`.
+
+- [ ] **FIX16: negative habitat list positions in CR.**
+  - [ ] 170 (CR): reject negative sequence numbers in the Region 2 habitat list.
 
 ## Phase 2: finish the merges
 

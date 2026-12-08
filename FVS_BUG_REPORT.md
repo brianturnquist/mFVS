@@ -405,6 +405,15 @@ exponential term is too small to change PP1 at that point.
 
 **Suggested fix:** also require `IHB.GT.0`. In CA, NC and SO, use this only for the Region 5 list.
 
+### 148. CR accepts negative Region 2 habitat list positions
+
+**Variants:** CR. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 170.
+
+`cr/habtyp.f:360, 375`. The Region 2 fallback accepts negative sequence numbers because it checks only
+the upper bound. With forest 201 and habitat -40, it indexes `R2HABT` below the lower bound.
+
+**Suggested fix:** also require `IHB.GT.0`, as with the other sequence-number lookups in entry 143.
+
 ### 147. A habitat number outside integer range stops keyword input
 
 **Variants:** U.S. variants share the reader. **Evidence:** mFVS (UT). **Fix:** Used in mFVS. **mFVS:** 169.
