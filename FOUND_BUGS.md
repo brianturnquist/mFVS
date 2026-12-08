@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except eight.** 163 to 168 wait for FIX14. 63 is a
+**As of 8 December 2026, every entry is closed except seven.** 164 to 168 wait for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4488,7 +4488,8 @@ of a run and after a stand that sets 5 cm.
 
 **Confirmation.** OC ran with ORGVOLS. With ECON as well, it stopped with a segmentation fault.
 
-**Status.** Open (FIX14). Found in MRG04d.
+**Status.** Repaired 8 December 2026 (FIX14). VOLS sets the current tree index before either volume
+path, so ECON receives it with both cubic- and board-foot volume. The OC and OP check decks finish.
 
 ## 164. CI uses the wrong forest for two reservations
 

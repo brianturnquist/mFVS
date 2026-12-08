@@ -381,7 +381,7 @@ and other data is overwritten.
 
 ### 141. ORGVOLS with ECON crashes
 
-**Variants:** OC, OP. **Evidence:** mFVS (OC). **Fix:** Proposed. **mFVS:** 163.
+**Variants:** OC, OP. **Evidence:** mFVS (OC). **Fix:** Used in mFVS. **mFVS:** 163.
 
 `organon/vols.f:290-291`. The ORGANON branch calls ECVOL with tree number `IT`, which only the other branches set.
 

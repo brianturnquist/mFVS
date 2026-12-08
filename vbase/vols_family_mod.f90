@@ -154,6 +154,7 @@ contains
        P = PROB(I)
        if (P.le.0.0) go to 200
        ISPC = ISP(I)
+       IT = I
 
        !  CLEAR THE LOGS PASSED TO ECON SO A TREE WITHOUT NVEL VOLUMES
        !  ISN'T PRICED ON ANOTHER TREE'S LOGS.
@@ -319,7 +320,6 @@ contains
 
        !  CALCULATE TOTAL CUBIC FOOT VOLUME. CORRECT FOR TOP KILL IF NEEDED.
 
-       IT = I
        if ((METHC(ISPC).eq.6.or. METHC(ISPC).eq.10) .or.&
             &(METHC(ISPC).eq.5.and.&
             &(VARACD.eq.'CS' .or. VARACD.eq.'LS' .or. VARACD.eq.'NE'))) then

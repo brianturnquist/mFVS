@@ -407,10 +407,16 @@ def repair_misin0_bc(text: str) -> str:
     return replace_once(text, "    PRTMIS = .false.", "    DMRMIN = 1.0\n    PRTMIS = .false.")
 
 
+def repair_vols_organon(text: str) -> str:
+    """Bug 163: pass the current tree index to ECON with ORGANON volumes."""
+    return replace_once(text, "if ( LORGVOLS ) then\n", "if ( LORGVOLS ) then\n          IT = I\n")
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
     "canada/newmist/misin0_bc_mod.f90": repair_misin0_bc,
+    "organon/vols_organon_mod.f90": repair_vols_organon,
     "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
     "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
@@ -8758,15 +8764,13 @@ end module BFTOPK_MOD
 
 module EXECON_MOD
   use DICE_MOD, only: RECORD
-  use ORGANON_MOD, only: LORGVOLS
   implicit none
 contains
-  ! With ORGANON volumes the tree number is undefined (bug 163).
   subroutine ECVOL(TREEID, LOGDIA, LOGVOL, ISCUBIC)
     integer :: TREEID
     real :: LOGDIA(21,3), LOGVOL(7,20)
     logical :: ISCUBIC
-    call RECORD([10, merge(0, TREEID, LORGVOLS), merge(1, 0, ISCUBIC)])
+    call RECORD([10, TREEID, merge(1, 0, ISCUBIC)])
   end subroutine ECVOL
 end module EXECON_MOD
 
