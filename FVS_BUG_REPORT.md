@@ -1321,7 +1321,7 @@ These calls work today but are not valid Fortran. All are repaired in mFVS.
 
 ### 105. SN's site-setup trace prints a stale status for NVB equations
 
-**Variants:** SN. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 171.
+**Variants:** SN. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 171.
 
 In `sn/sitset.f:644-647`, the method-10 trace prints `ERRFLAG` after `NVBEQDEF`, which has no
 status argument. The reported value is unset or left over from a prior NVEL lookup. Omit the

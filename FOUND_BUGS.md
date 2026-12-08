@@ -4600,5 +4600,6 @@ different return statuses on separate runs. The method-10 trace repeated the ear
 run while the NVB equation name stayed the same. A method-10 trace before any NVEL lookup printed
 different unset values across runs.
 
-**Suggested fix.** Omit the NVEL status from the method-10 debug line. Leave the NVEL trace and the
-volume equation lookup as they are.
+**Status.** Repaired 8 December 2026 (FIX17). With SITSET debugging enabled, method 10 reports
+the NVB equation name and the NVEL lookup still reports its own status. The focused check runs
+SN with both volume options and checks that debug output is absent when debugging is off.

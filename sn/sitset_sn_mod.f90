@@ -654,8 +654,9 @@ contains
        else if (METHC(ISPC).eq.10) then
           call NVBEQDEF(IFIASP, VOLEQ)
           VEQNNC(ISPC) = VOLEQ
-          if (DEBUG)write(16,*)'VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,',&
-               &'ERRFLAG= ',VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG
+          ! NVBEQDEF returns the equation name without an NVEL status.
+          if (DEBUG)write(16,*)'VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ= ',&
+               &VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ
 
        end if
        if (VEQNNC(ISPC)(11:11) .eq. CHAR(0)) VEQNNC(ISPC)(11:11) = " "
