@@ -812,7 +812,7 @@ subroutine SCRIB_VOL(VERSION,ISP,SPGRP,SVOL,LOGLL,LOGTD,LOGSH,&
   integer*4 :: NDI,NLOGTD,NW,I,J,II
   real*4  :: LOGTD,LOGSH,LOGTA,LOGML,DOB,HT,CR,VALU
   real*4  :: D,TLL,EX,HCB,HABH,PDIB,AA1,AA2,A3,A4,ALP,WLT,PP1,PP2,H,DI,VOLG,NL(40,4),LVOL(40,4),&
-       &TOTS(2,4),A,B,C,ROOT,MH,HM1,HM2
+       &TOTS(2,4),A,B,C,ROOT,MH,HM1,HM2,TAPER_EXP
 
   D = 0.0
   TLL = 0.0
@@ -844,7 +844,11 @@ subroutine SCRIB_VOL(VERSION,ISP,SPGRP,SVOL,LOGLL,LOGTD,LOGSH,&
      call RAP_TAPER(SPGRP,AA1,AA2,A3,A4,ALP)
   end select
   WLT = (ALP*HCB-4.5)/HABH
-  PP1 = AA1+AA2*EXP(A3*(HABH/DOB)**2)
+  ! At this cutoff the exponential term is too small to change PP1.
+  ! Skip it for thin, tall stems so EXP cannot trap on underflow.
+  TAPER_EXP = A3*(HABH/DOB)**2
+  PP1 = AA1
+  if (TAPER_EXP.gt.-80.0) PP1 = AA1+AA2*EXP(TAPER_EXP)
   PP2 = A4
   if (PDIB.le.LOGTD) go to 10
 

@@ -389,11 +389,12 @@ and other data is overwritten.
 
 ### 142. ORGVOLS can stop on a thin, tall tree
 
-**Variants:** OP, and by its source OC. **Evidence:** mFVS (OP). **Fix:** Proposed. **mFVS:** 167.
+**Variants:** OP, and by its source OC. **Evidence:** mFVS (OP). **Fix:** Used in mFVS. **mFVS:** 167.
 
 `organon/voleqns.f:844`. `EXP(A3*(HABH/DOB)**2)` underflows, and the makefile traps underflow.
 
-**Suggested fix:** limit the exponent, for example to -80.
+**Suggested fix:** when the exponent is -80 or smaller, use AA1 for PP1. At single precision the
+exponential term is too small to change PP1 at that point.
 
 ### 143. A negative habitat number reads outside the code list
 

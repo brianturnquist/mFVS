@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except four.** 167 to 168 wait for FIX14. 63 is a
+**As of 8 December 2026, every entry is closed except three.** 168 waits for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4536,7 +4536,9 @@ underflow stops the run.
 
 **Confirmation.** The `OPFix08b` trees with `ORGVOLS 1` stop at inventory. No test deck uses ORGVOLS.
 
-**Status.** Open (FIX14). Found in MRG04d.
+**Status.** Repaired 8 December 2026 (FIX14). For a taper exponent of -80 or smaller, SCRIB_VOL uses
+the limiting coefficient AA1. The exponential term is too small to change it at single precision.
+An OP check with a 10-inch, 100-foot Douglas-fir now finishes with a positive Scribner volume.
 
 ## 168. With FIAVBC, ORGANON variants apply defect differently
 
