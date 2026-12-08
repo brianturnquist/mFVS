@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except six.** 173 to 175 and 177 are open (FIX19, FIX20 and FIX22).
+**As of 8 December 2026, every entry is closed except five.** 174, 175 and 177 are open (FIX20 and FIX22).
 63 is a compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119
 is in official FVS only.
 
@@ -4636,7 +4636,9 @@ keep them between calls. Once a valid code sets `FORFOUND`, a later invalid code
 **Confirmation.** A stand with forest code 999 gets FVS03 and the message that 1005 is used. The same stand
 after one with code 1005 gets neither, and still uses 1005.
 
-**Status.** Open (FIX19). Set both flags at the start of each call.
+**Status.** Repaired 8 December 2026 (FIX19). FORKOD sets both flags at the start of each call. A stand with
+an invalid code gets FVS03 whichever stand comes before it. So does a stand with no code when DESIGN or a
+database calls FORKOD, as in most other variants. The forest used does not change.
 
 ## 174. Resumed BC runs of two decks differ from the full run
 

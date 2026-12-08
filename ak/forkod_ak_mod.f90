@@ -65,7 +65,10 @@ contains
     data JFOR/1004,1005,703,713,720,7400, 7401,7402,7403,7404,7405, &
          & 7406,7407,7408,8134,8135,8112/
     data NUMFOR/17/,KFOR/1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1/
-    logical :: FORFOUND = .false.,USEIGL = .true.
+    logical :: FORFOUND,USEIGL
+
+    FORFOUND = .false.
+    USEIGL = .true.
 
     select case (KODFOR)
        !       CROSSWALK FOR OLD TONGASS CODES

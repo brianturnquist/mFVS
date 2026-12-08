@@ -1110,7 +1110,7 @@ separate totals, so its unused per-species arguments can be valid placeholders.
 ### 150. AK stops warning about invalid forest codes after a valid one
 
 **Variants:** AK, with more than one stand. **Evidence:** mFVS.
-**Fix:** Proposed. **mFVS:** 173.
+**Fix:** Used in mFVS. **mFVS:** 173.
 
 `ak/forkod.f:71`. `FORFOUND` and `USEIGL` are initialized in the declaration, so
 they keep their values between stands. After a stand with a valid forest code, a

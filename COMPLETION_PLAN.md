@@ -561,9 +561,14 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   variants, and all 24 defaults match `345510a3` with Make and CMake. Writing the check turned up 176 (FIX21).
   Committed as `e87fd2fe`, now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX19: AK forest-code warning.**
-  - [ ] 173 (AK): reset FORKOD's two flags on each call. Check a stand with an invalid
+- [x] **FIX19: AK forest-code warning.**
+  - [x] 173 (AK): reset FORKOD's two flags on each call. Check a stand with an invalid
     code alone and after a stand with a valid one.
+
+  *Done 8 December 2026.* `tests/parity/check_fix19.py` fails at `3ac2abdb` and passes after the repair with Make
+  and CMake. A stand with an invalid code now gets FVS03 whichever stand comes before it. So does a stand
+  that calls FORKOD with no code, as in most other variants. All 24 defaults match `3ac2abdb` in both builds.
+  `CORRECTED_REFERENCE` stays at `3ac2abdb` (FIX21) until the repair is committed.
 
 - [ ] **FIX20: restarts in BC.**
   - [ ] 174 (BC): find what `BCFix06` and `BCLimit` lose in a restart. Let
@@ -578,7 +583,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   pine and redcedar no longer stop the run. The heights of the three species match their equations, and no
   longer depend on the number of cycles or on debugging. The other 31 species keep their tally heights. All
   24 defaults match `e87fd2fe` with Make and CMake. Reading SMHTGF turned up 177 (FIX22).
-  `CORRECTED_REFERENCE` stays at `e87fd2fe` (FIX18) until the repair is committed.
+  Committed as `3ac2abdb`, now `CORRECTED_REFERENCE`.
 
 - [ ] **FIX22: black oak growth in SO.**
   - [ ] 177 (SO): use the tree's own percentile in SMHTGF. Check that a small black oak's growth
