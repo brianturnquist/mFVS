@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06 BCFix08 BCFix08b
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06 BCFix08 BCFix08b BCFix10
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -218,6 +218,12 @@ BCFix08b :
 	rm -f BCFix08b.db BCFix08b.out BCFix08b.sum
 	-../../bin/FVS --variant=bc --keywordfile=BCFix08b.key
 	@echo "Test BCFix08b ended"
+
+BCFix10 :
+	@echo "Test BCFix10 (FIX10: bugs 146, 148 and 149)"
+	rm -f BCFix10.db BCFix10.out BCFix10.sum BCFix10.fst CFIMdebug.txt
+	-../../bin/FVS --variant=bc --keywordfile=BCFix10.key
+	@echo "Test BCFix10 ended"
 
 clean:
 # Do nothing, no rule

@@ -1,5 +1,5 @@
 
-all : lst01 lst02 LSRegen
+all : lst01 lst02 LSRegen LSFix10
 
 lst01 : 
 	@echo Test lst01, basic functionality 
@@ -26,6 +26,12 @@ LSRegen :
 	rm -f LSRegen.out LSRegen.sum
 	-../../bin/FVS --variant=ls --keywordfile=LSRegen.key
 	@echo "Test LSRegen ended"
+
+LSFix10 :
+	@echo "Test LSFix10 (FIX10: bug 150)"
+	rm -f LSFix10.db LSFix10.out LSFix10.sum
+	-../../bin/FVS --variant=ls --keywordfile=LSFix10.key
+	@echo "Test LSFix10 ended"
 
 clean : 
 	rm -rfv lst.stop lst01.out lst01.sng lst01.sum FVS_Data.db FVSOut.db

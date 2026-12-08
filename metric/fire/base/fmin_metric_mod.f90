@@ -1328,7 +1328,7 @@ contains
     if (LKECHO)write(JOSTND,5510) KEYWRD,(PRMS(I),I = 1,7)
     5510 format(/A8,'   THE CFIM MODEL WILL BE USED FOR FIRE ',&
          &'CALCULATIONS.', /T12,&
-         &'BULK DENSITY=',F4.0, '; DROUGHT CODE=',I3/T12,&
+         &'BULK DENSITY=',F4.0, '; DROUGHT CODE=',F5.0/T12,&
          &'FUEL DENS(KG/M3)=',F5.1,&
          &'; SAV SURF=',F5.0,'; SAV CANOPY=',F5.0/T12,&
          &'CAN. PARTICLE DIAM (M)=',F7.5,&

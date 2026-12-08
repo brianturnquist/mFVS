@@ -18,7 +18,6 @@
 #ifndef unix
 #include <conio.h>
 #endif
-#include <sys/timeb.h>
 
 
 #define NRANSI
@@ -175,6 +174,7 @@ int CFIM_DRIVER (
    int flag=0;
 	float ukm, ROSmin;
 	double surfuel;
+	int fuel,plume;
 
 	//INSTEAD OF READING INPUT FROM A FILE, IT HAS BEEN PASSED IN AS AN ARRAY
    in.u10 = CFIM_Input[0];
@@ -261,23 +261,39 @@ int CFIM_DRIVER (
 
 	}
 	
+	//A fire needs fuel. The plume equations also need wind and trees; without them
+	//they divide by zero, and the surface fire cannot ignite a canopy.
+	fuel = surfuel > 0.0 && FuelModel[0] > 0.0;
+	plume = fuel && in.u10 > 0.0 && in.sh > 0.0;
+	Tp = in.Ta;
+	x2 = 4.0;                               //do not start from another stand's plume length
+	maxparttemp = 0.0;
+	if (plume)
+	{
     ucantop=windprofile(in,in.sh);          //windspeed at the canopy top
     umid=windprofile(in,0.1*in.sh);         //surface fire midflame windspeed
+    ROS=behave(umid,in,&FirelineIntensity,&FlameLength,&HeatPerUnitArea);	//original CFIM ROS equation
+	}
 	ukm = in.u10 * 60. * 60. / 1000.;		//change from m/s to km/h
 
-    ROS=behave(umid,in,&FirelineIntensity,&FlameLength,&HeatPerUnitArea);	//original CFIM ROS equation
 	ROSmin = 0.4666 + 0.0703*ukm + .0044*ukm*ukm;		//ROS in m/min (new equation)		
 	ROS = ROSmin / 60.0;								    //ROS in m/sec  NOTE: we are replacing the BEHAVE ROS with a new ROS
 	FirelineIntensity = 300 * surfuel * ROSmin;				//SFI = 300*SFC*ROS NOTE:we are replacing the BEHAVE FirelineIntensity with a new FireLineIntensity
 															//BUT NOTE: this produces a value that is 1000x higher than the one from BEHAVE but there is no
 															//impact because the fireline intensity is never used.
     avail_surf_fuel=0.2242*FuelModel[0];        //0.2242 converts to correct units
-    maxflmtemp=maxflametemp(umid,in);
     FirelineIntensity*=3461.4693327428;             //convert to W/m
     FlameLength*=0.3048;                            //convert to m
     HeatPerUnitArea*=11356.526682227;               //convert to j/m^2
     iByram=combust_efficiency*ROS*avail_surf_fuel*in.hc;
 	FlameLength = 0.0775 * pow(iByram, 0.46);
+	if (!fuel)
+		ROS = iByram = FlameLength = 0.0;
+	taur = flamedepth = 0.0;
+	flameheight = FlameLength;
+	if (plume)
+	{
+    maxflmtemp=maxflametemp(umid,in);
     beta_surf=avail_surf_fuel/(FuelModel[11]*in.rho_surf*(1.0-gamm));  //packing ratio for surface fuel bed
     taur=reaction_time(ROS,umid,beta_surf,gamm,in);					//original CFIM equation
 	taur = 0.39 * pow(surfuel,.25) * pow(ucantop,1.51) / ROS;			//new equation (overwrites origina)
@@ -310,6 +326,9 @@ int CFIM_DRIVER (
 		}
 		free_matrix(convect,1,3,1,NPTS+1);
 	}
+    free_matrix(rawplume,1,6,1,NSTEP+1);
+    free_vector(xx,1,NSTEP+1);
+	}
 
 	CFIM_output[0] = maxparttemp;
 	CFIM_output[1] = flag;
@@ -333,9 +352,6 @@ int CFIM_DRIVER (
 //    }else{
 //        printf("\n\n****The canopy DID ignite.****\n");
 //    }
-
-    free_matrix(rawplume,1,6,1,NSTEP+1);
-    free_vector(xx,1,NSTEP+1);
 
 	return (0);
 }
@@ -916,6 +932,11 @@ int plumemodel(void)
 
     calc_xplumert();
 
+    if(px2!=x2)                                         //free this plume before trying a longer one
+    {
+        free_matrix(rawplume,1,6,1,NSTEP+1);
+        free_vector(xx,1,NSTEP+1);
+    }
    }while(px2!=x2);
 
     calc_xplumelt();
@@ -1012,16 +1033,11 @@ double getrad(double Dx,double Tp)
 	double *regn;                       //Dx is distance from flame leading edge to particle center; Tp is particle temperature.
     double temp;
     long i;
-    timeb t;        //from the header file <sys/timeb.h>
 
 	regn=vector(1,8);
 //	printf("IDUM=\n");
 //	scanf("%ld",&idum);
-    ftime(&t);                //set seed (idum) for rand2 using time from the system
-	srand(t.time+t.millitm);
-    idum=-((rand()%10000)+1);
-
-	if (idum > 0) idum = -idum;
+    idum=-1;                  //fixed seed for ran2, so that a run can be repeated
 
 //		printf("ENTER NCALL,ITMAX,NPRN\n");
 //		if (scanf("%d %d %d",&ncall,&itmax,&nprn) == EOF) break;

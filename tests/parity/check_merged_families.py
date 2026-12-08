@@ -265,8 +265,27 @@ def repair_fvsstd(text: str) -> str:
 
 
 def repair_fvsstd_metric(text: str) -> str:
-    """Not a fix: BC and ON's message had a leading blank that the merged routine leaves out."""
+    """Bug 146: the format depends on the trees per hectare that it prints.
+
+    Not a fix: BC and ON's message had a leading blank that the merged routine leaves out.
+    """
+    limit = "if (P.lt.9999.9995.and. DP.lt.9999.9995)"
+    assert text.count(limit) == 2
+    text = text.replace(limit, "if (P/ACRtoHA.lt.9999.9995.and. DP/ACRtoHA.lt.9999.9995)")
     return replace_once(text, "' FVSSTAND FILE DID NOT OPEN'", "'FVSSTAND FILE DID NOT OPEN'")
+
+
+def repair_fmpofl(text: str) -> str:
+    """Bug 152: a fire without intensity scorches nothing, with or without wind."""
+    scorch = "       SCH = (63.0 / (140.0 - POTEMP(IDPL))) * (BYRAM"
+    return replace_once(text, scorch, "       SCH = 0.0\n" + scorch.replace("SCH =", "if (BYRAM .gt.0.0) SCH ="))
+
+
+def repair_fmpofl_metric(text: str) -> str:
+    """Bugs 147 and 149: one top-height limit, and no build-up index (BUI) without duff moisture code."""
+    text = replace_once(repair_fmpofl(text), "P = 40.57-SSUM", "P = 40.47-SSUM")
+    return replace_once(text, "          if (DMC .le.0.4*CFIM_DC) then\n",
+                        "          if (DMC .le.0.0) then\n             BUI = 0.0\n          else if (DMC .le.0.4*CFIM_DC) then\n")
 
 
 def repair_dbsfmpf(text: str) -> str:
@@ -298,6 +317,8 @@ REPAIRS = {
     "em/bfvol_em_mod.f90": repair_bfvol_em,
     "vbase/fvsstd_vbase_mod.f90": repair_fvsstd,
     "metric/vbase/fvsstd_metric_mod.f90": repair_fvsstd_metric,
+    "fire/vbase/fmpofl_vbase_mod.f90": repair_fmpofl,
+    "metric/fire/vbase/fmpofl_metric_mod.f90": repair_fmpofl_metric,
     "oc/grinit_oc_mod.f90": repair_grinit,
     "op/grinit_op_mod.f90": repair_grinit,
     **{f"{v}/maical_{v}_mod.f90": repair_maical for v in ("em", "ie", "so", "ut")},
@@ -8375,8 +8396,7 @@ def fmpofl_static(tables, revision: str, work: Path) -> list[str]:
     fire.remove("USE_CFIM=CFG_LMETRICVAR.and.CFIM_ON")
     torch = routine_statements("fmpofl_family_mod.f90", module, work, "PTR1 = 0.", "end subroutine FMPOFL_FMPTRH_FAMILY")
     normal = routine_statements("fmpofl_family_mod.f90", module, work, "ZABS = ABS(Z)", "end subroutine FMPOFL_NPROB_FAMILY")
-    limits = list(map(squeeze, ["TOP_TPA = 40.0", "TOP_SUM = 40.0", "if (CFG_LMETRICVAR) then", "TOP_TPA = 40.47",
-                                "TOP_SUM = 40.57", "end if"]))
+    limits = list(map(squeeze, ["TOP_TPA = 40.0", "if (CFG_LMETRICVAR) TOP_TPA = 40.47"]))
     start = torch.index(limits[0])
     if torch[start:start + len(limits)] != limits:
         errors.append("FMPOFL: changed top-height limits (check 3)")
@@ -8400,11 +8420,11 @@ def fmpofl_static(tables, revision: str, work: Path) -> list[str]:
             # Only CS and SN leave the fire type blank.
             after = fold(fire, ("USE_CFIM", "CFIM_ON"), ("CFTYPE(FMOIS)=' '\n", ""),
                          ("elseif(CFTYPE(FMOIS).eq.' ')then\nPOTTYP(IK)=0\n", ""))
-            top = fold(torch, ("gt.TOP_TPA", "gt.40.47"), ("ge.TOP_TPA", "ge.40.47"), ("TOP_SUM", "40.57"),
+            top = fold(torch, ("TOP_TPA", "40.47"),
                        ("\n".join(flag), "if(PRB(I).gt.1000..or.RAN.gt.EXP(-PRB(I)*PSIZE))then"))
         else:
             after = fold(resolve_flags(fire, {"USE_CFIM": False}), ("'LS','ON','SN'", "'LS','SN'"))
-            top = fold(torch, ("TOP_TPA", "40.0"), ("TOP_SUM", "40.0"))
+            top = fold(torch, ("TOP_TPA", "40.0"))
         if after != before:
             errors.append(f"FMPOFL_{table}: projected statements differ from the original (check 3)")
         if top != old("PTR1 = 0.", f"end subroutine FMPOFL_FMPTRH_{table}"):
@@ -8515,13 +8535,13 @@ contains
     real :: MOIS(2,5)
     call RECORD([8, FMOIS])
     do I = 1, 5
-      MOIS(:,I) = [DRAW(0.02, 2.5), DRAW(0.5, 2.0)]
+      MOIS(:,I) = [DRAW(0.02, 3.5), DRAW(0.5, 2.0)]
     end do
   end subroutine FMMOIS
 end module FMMOIS_MOD
 
 module FMFINT_MOD
-  use DICE_MOD, only: RECORD, DRAW
+  use DICE_MOD, only: RECORD, ROLL, DRAW
   use FMFCOM_MOD, only: FWIND, MOIS, RFINAL, SFRATE, SXIR, TCLOAD
   implicit none
 contains
@@ -8529,7 +8549,7 @@ contains
     integer :: IYR, FTYP, ICALL
     real :: BYRAM, FLAME, HPA
     call RECORD([9, IYR, FTYP, ICALL, transfer(FWIND, 0), transfer(MOIS, [0])])
-    BYRAM = DRAW(1.0, 90000.0); FLAME = DRAW(0.0, 40.0); HPA = DRAW(1.0, 3000.0)
+    BYRAM = merge(0.0, DRAW(1.0, 90000.0), ROLL(8) == 0); FLAME = DRAW(0.0, 40.0); HPA = DRAW(1.0, 3000.0)
     SFRATE(FTYP) = DRAW(0.0, 90.0); SXIR(FTYP) = DRAW(0.0, 9000.0)
     RFINAL = DRAW(1.0, 90.0); TCLOAD = DRAW(0.0, 1.0)
   end subroutine FMFINT
@@ -8680,7 +8700,7 @@ contains
     NFMODS = 1 + ROLL(4); FMOD = 0; FWT = 0.0
     FMOD(:4) = [9, 10, 161, 12]; FWT(:4) = 1.0 / NFMODS
     IFLOGIC = ROLL(2); IDPFLM = merge(0, 43, ROLL(8) == 0); IPFPAS = ROLL(2)
-    PREWND = [DRAW(0.0, 60.0), DRAW(0.0, 20.0)]; POTEMP = [DRAW(20.0, 120.0), DRAW(20.0, 90.0)]; POTSEAS = [1, 3]
+    PREWND = [DRAW(0.0, 60.0), merge(0.0, DRAW(0.0, 20.0), ROLL(4) == 0)]; POTEMP = [DRAW(20.0, 120.0), DRAW(20.0, 90.0)]; POTSEAS = [1, 3]
     do I = 1, size(PRESVL, 2)
       PRESVL(:,I) = DRAW(0.03, 2.0)
     end do

@@ -372,6 +372,7 @@ contains
     HTMAX = (B1*SI**B2)
     if (DEBUG)write(JOSTND,*)' In HTCALC 2: HTMAX=', HTMAX
 
+    HTG1 = 0.0
     if (HTMAX-H.le.1.) go to 900
 
     !  CALCUALTE TREE AGE IF N<=0

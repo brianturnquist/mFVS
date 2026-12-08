@@ -54,7 +54,7 @@ FORMATS = [
     ("fire/base/fmsrecord_mod.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
     ("metric/fire/base/fmin_metric_mod.f90", "5610", 1371, "metric/fire/base/fmin.f", "5610"),
     ("vbase/fmfout_family_mod.f90", "318", 417, "metric/fire/vbase/fmfout.f", "318"),
-    ("vbase/fmpofl_family_mod.f90", "132", 461, "metric/fire/vbase/fmpofl.f", "132"),
+    ("vbase/fmpofl_family_mod.f90", "132", 464, "metric/fire/vbase/fmpofl.f", "132"),
     ("vbase/misprt_family_mod.f90", "2905", 1128, "metric/newmist/misprt.f", "905"),
     ("vbase/morts_vbase_mod.f90", "351", 3181, "canada/on/morts.f", "351"),
 ]

@@ -330,6 +330,16 @@ as division first. `BTPA /= 5` gives FVS12. `!=` works.
 **Suggested fix:** test for `/=` before the division symbol, or remove it from
 the table and from the comment in `algcmp.f`.
 
+### 130. A fire without intensity or wind crashes
+
+**Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 152.
+
+`fire/vbase/fmpofl.f:162`, `fire/vbase/fmburn.f:472`, `metric/fire/vbase/fmpofl.f:199`. With fuels too wet
+to burn and no wind, scorch height is 0/0. POTFWIND with zero speeds and POTFMOIS with 200% dead fuel
+moistures show it.
+
+**Suggested fix:** set `SCH=0.0` when `BYRAM` is zero.
+
 ### 123. FVSSTAND stops on a dense live-tree record
 
 **Variants:** U.S. variants. **Evidence:** mFVS (IE, SN). **Fix:** Used in mFVS.
@@ -672,6 +682,17 @@ and OP reports 0 for both.
 
 **Suggested fix:** use `CUBSAW_CARB(I) = 0`, and add `SCFV(I) = SCF` after `IF(LFIANVB) THEN`
 on line 343.
+
+### 128. Height calibration uses another tree's growth
+
+**Variants:** CS, LS, NE, ON. **Evidence:** mFVS (LS). **Fix:** Used in mFVS.
+**mFVS:** 150.
+
+`ls/htcalc.f:389`, `canada/on/htcalc.f:362`. For a tree within a foot of the maximum height for
+its site, HTCALC returns without setting `HTG1`. REGENT's calibration then uses the growth of the
+tree before. In a test with six such trees, the small-tree height factor was 0.31 instead of 1.92.
+
+**Suggested fix:** set `HTG1=0.0` before the test. REGENT already raises it to 0.1 foot.
 
 ### 120. Tripling copies biomass and carbon to the wrong record
 
@@ -1092,10 +1113,11 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 117 | BC, ON | `metric/dbsqlite/dbsmis.f:450` | `FVS_DM_Stnd_Sum_Metric` gets one row per stand. DBSMIS2 runs `Commit;` without a `Begin;`, and the error turns the table off. Remove the Commit | mFVS | Used in mFVS | 66 |
 | 118 | BC | `canada/newmist/misputz.f:103-119` | MISPUT copies mistletoe infections from `DMKLDG`, which nothing fills, so tripled, compressed and moved records lose them. Copy the arrays directly in TRIPLE and COMPRS, and exchange them in TREMOV. Filling `DMKLDG` in MISGET is not enough, because MISPUTZ falls through to MISPUT and would infect new trees | mFVS | Used in mFVS | 139 |
 | 122 | ON | `metric/vbase/disply.f:520` | The last mean annual increment adds total standing volume to merchantable removals. Use `IOSUM(5,IKNT)`, as for the other rows | mFVS | Used in mFVS | 144 |
-| 124 | BC, ON | `metric/vbase/fvsstd.f` | FVSSTAND prints records of 10,000 to 24,710 trees per hectare as asterisks, because the format is chosen by trees per acre. Compare `P/ACRtoHA` and `DP/ACRtoHA` with the limit | mFVS | Proposed | 146 |
-| 125 | BC, ON | `metric/fire/vbase/fmpofl.f:670` | The torching top height cuts the last record to a sum of 40.57 trees per acre, not 40.47. Use 40.47 | Source | Proposed | 147 |
-| 126 | BC, ON | `metric/fire/base/fmin.f:2628` | USECFIM stops the run when keywords are echoed, because the real drought code has an `I3` field. Use `F4.0` | mFVS | Proposed | 148 |
-| 127 | BC | `fire/cfim/cfim.cpp` | USECFIM can stop on a floating-point trap in `derivs`. Cause not found | mFVS | None yet | 149 |
+| 124 | BC, ON | `metric/vbase/fvsstd.f` | FVSSTAND prints records of 10,000 to 24,710 trees per hectare as asterisks, because the format is chosen by trees per acre. Compare `P/ACRtoHA` and `DP/ACRtoHA` with the limit | mFVS | Used in mFVS | 146 |
+| 125 | BC, ON | `metric/fire/vbase/fmpofl.f:670` | The torching top height cuts the last record to a sum of 40.57 trees per acre, not 40.47. Use 40.47 | Source | Used in mFVS | 147 |
+| 126 | BC, ON | `metric/fire/base/fmin.f:2628` | USECFIM stops the run when keywords are echoed, because the real drought code has an `I3` field. Use `F5.0` | mFVS | Used in mFVS | 148 |
+| 127 | BC, ON | `fire/cfim/cfim.cpp`, `canada/fire/bc/fmcons.f:256` | USECFIM divides zero by zero when there is no surface fuel, wind or trees, for example after a fire has burned the fuel. Skip the plume model in these cases, and do not let `FFC` go below zero | mFVS | Used in mFVS | 149 |
+| 129 | BC, ON | `fire/cfim/cfim.cpp` | USECFIM seeds its random numbers from the clock and keeps `x2` from earlier stands, so identical runs can differ. Fix the seed and reset `x2` on each call | mFVS | Used in mFVS | 151 |
 
 #### Entry 73: event-monitor units
 
@@ -1141,7 +1163,6 @@ Model results are not affected. The fixes are used in mFVS.
 | 92 | All | `estb/esnutr.f:395`, `strp/esnutr.f:315` | Prints `IDT` unset for automatic tallies | 100 |
 | 93 | TT, UT, WS | `tt/crown.f:401`, `ut/crown.f:389`, `ws/crown.f:543` | Prints `HF` instead of `H` for dead trees | 109 |
 | 94 | IE | `ie/maical.f:41` | Reads `SITEAR(0)` when no site species is set | 117 |
-| 128 | CS, NE | `ls/htcalc.f:421` | Prints `HTG1` unset when an age is requested. Not yet fixed in mFVS | 150 |
 
 ### Argument mismatches with no known effect
 

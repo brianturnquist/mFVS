@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 150 entries. The tasks below cover 104. The other 46 were
+FOUND_BUGS.md has 152 entries. The tasks below cover 106. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -459,16 +459,22 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   pairs match. **After the commit, set `CORRECTED_REFERENCE` to it.** That is the reference
   for phase 2.
 
-- [ ] **FIX10: defects found during the merges.**
+- [x] **FIX10: defects found during the merges.**
   - [x] 145 (U.S.): list three volumes for a dense live-tree record in FVSSTAND.
-  - [ ] 146 (BC, ON): choose the FVSSTAND format by trees per hectare.
-  - [ ] 147 (BC, ON): use 40.47 trees per acre for the torching top height.
-  - [ ] 148 (BC, ON): echo USECFIM's drought code as a real number. Do this before MRG03v.
-  - [ ] 149 (BC): find why USECFIM stops in the fire model.
-  - [ ] 150 (CS, NE): do not print an unset height increment in HTCALC's debug line.
+  - [x] 146 (BC, ON): choose the FVSSTAND format by trees per hectare.
+  - [x] 147 (BC, ON): use 40.47 trees per acre for the torching top height.
+  - [x] 148 (BC, ON): echo USECFIM's drought code as a real number.
+  - [x] 149 (BC, ON): run USECFIM without fuel, wind or trees.
+  - [x] 150 (CS, LS, NE, ON): do not calibrate height growth with another tree's growth.
+  - [x] 151 (BC, ON): make USECFIM independent of the clock and of earlier stands.
+  - [x] 152: allow a fire without intensity or wind.
 
-  *145 done 7 December 2026.* The run used to stop, so no other output changes. 146 to 150
-  are left for their own commits.
+  *Done 7 December 2026.* No existing deck changes: all 24 defaults match `91fd1aff` with Make
+  and CMake, and all state checkpoints and merged families pass. New decks `BCFix10`, `IEFix10`
+  and `LSFix10` cover 146, 148 to 150 and 152. In `LSFix10`, the small-tree height factor is
+  1.92 instead of 0.31. BC and IE stopped before. 151 and 152 were found while fixing 149.
+  **After the commit, set `CORRECTED_REFERENCE` to it,** because two of the new decks crash
+  older builds.
 
 ## Phase 2: finish the merges
 

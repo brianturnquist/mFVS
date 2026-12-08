@@ -1,8 +1,7 @@
 # Found Bugs
 
-**As of 7 December 2026, every entry is closed except seven.** 63 is a compiler limit on one
-test method, and 85 is a defect in the Windows runtime, with a workaround. 146 to
-150 were found during the merges. 119 is in official FVS only.
+**As of 7 December 2026, every entry is closed except two.** 63 is a compiler limit on one
+test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4258,7 +4257,8 @@ do not fit the field.
 
 **Confirmation.** A BC record of 12,870 trees per hectare printed `********`.
 
-**Status.** Open. Suggested fix: compare the trees per hectare with the limit.
+**Status.** Repaired 7 December 2026 (FIX10). The limit applies to trees per hectare. `BCFix10` now
+prints 12870.00.
 
 ## 147. BC and ON torching uses 40.57 trees per acre for top height
 
@@ -4270,7 +4270,8 @@ to 40.57 instead, and the two other uses of the limit have 40.47.
 
 **Confirmation.** Found by reading the source. The probability of torching can change slightly.
 
-**Status.** Open. Suggested fix: use 40.47 in all three places.
+**Status.** Repaired 7 December 2026 (FIX10). All three uses have 40.47. No test deck
+changes.
 
 ## 148. USECFIM stops the run when keywords are echoed
 
@@ -4282,27 +4283,62 @@ its field is `I3`.
 **Confirmation.** USECFIM stops BC and ON with "Expected INTEGER ... got REAL". After NOECHO it
 does not.
 
-**Status.** Open. Suggested fix: `F4.0`.
+**Status.** Repaired 7 December 2026 (FIX10) with `F5.0`. `BCFix10` covers it.
 
-## 149. USECFIM stops BC in the fire model
+## 149. USECFIM stops when there is no fuel, wind or trees
 
-**Variants.** Seen in BC. Official FVS has the same code.
+**Variants.** BC and ON. Also in official FVS (`fire/cfim/cfim.cpp`).
 
-**Location.** `fire/cfim/cfim.cpp`, `derivs`.
+**Location.** `cfim_driver` in `fire/cfim/cfim.cpp`. Without surface fuel to burn, wind or trees, the
+plume starts with no mass and the model divides zero by zero. Very wet duff (about 265% moisture
+with the default drought code) also gave negative litter and duff consumption in
+`canada/fire/bc/fmcons_bc_mod.f90`.
 
-**Confirmation.** `BCFire` with FVSSTAND, NOECHO and USECFIM stops on a floating-point trap. `ONFocused`
-with the same keywords finishes.
+**Confirmation.** `BCFire` with USECFIM and NOECHO stopped in `derivs` after the 2030 fire burned all
+the fuel. Run alone with 80 sets of inputs, the model stopped for zero and negative fuel, zero wind and
+zero height.
 
-**Status.** Open. The cause has not been found.
+**Status.** Repaired 7 December 2026 (FIX10). Without fuel there is no fire. Without wind or trees the
+surface fire keeps its spread rate, intensity and flame length, and cannot ignite a canopy. Consumption
+cannot be negative. `BCFix10` covers no fuel, no wind and no trees. In the 74 sets that worked before,
+canopy ignition and the surface fire are unchanged. One set still stops, with a crown base above the tree tops.
 
-## 150. HTCALC's debug line prints an unset height increment
+## 150. Height calibration uses another tree's growth
 
-**Variants.** CS and NE were seen. Also in official FVS (`ls/htcalc.f:421`).
+**Variants.** CS, LS, NE and ON. Also in official FVS (`ls/htcalc.f:389`, `canada/on/htcalc.f:362`).
 
-**Location.** The shared eastern HTCALC (HTCALC_LS). When it is asked for an age, it prints HTG1 before
-anything sets it.
+**Location.** `ls/htcalc_ls_mod.f90` and `canada/on/htcalc_on_mod.f90`. For a tree within a foot of the
+maximum height for its site, HTCALC returns without setting the height growth. When projecting, REGENT
+tests for this, but its calibration does not. It then used the growth of the tree before. A
+debug line also printed the unset value.
 
-**Confirmation.** Two runs of one CS deck with DEBUG printed different values. Model results
-are not affected.
+**Confirmation.** `LSFix10` has six red pines at the maximum height, with 1 foot of measured growth each.
+They were given 4.1 feet of predicted growth, and the calibration factor was 0.31.
 
-**Status.** Open. Suggested fix: leave HTG1 out of that line, or zero it first.
+**Status.** Repaired 7 December 2026 (FIX10). HTCALC returns zero, which REGENT raises to 0.1 foot, as
+when projecting. The factor is 1.92.
+
+## 151. USECFIM depends on the clock and on earlier stands
+
+**Variants.** BC and ON. Also in official FVS (`fire/cfim/cfim.cpp`).
+
+**Location.** `fire/cfim/cfim.cpp`. The radiation calculation took its random seed from the clock. The
+length of the plume calculation, which grows for tall stands, was kept for later stands. Each increase
+also leaked memory.
+
+**Confirmation.** Three identical runs gave maximum fuel temperatures of 567.99, 567.91 and 567.87 K. A
+canopy ignites at 600 K, so a stand near the limit could change fire type between runs.
+
+**Status.** Repaired 7 December 2026 (FIX10). The seed is fixed, the length starts at its initial value
+and the memory is released.
+
+## 152. A fire without intensity or wind stops the run
+
+**Variants.** All 24. Also in official FVS (`fire/vbase/fmpofl.f:162`, `fire/vbase/fmburn.f:472`).
+
+**Location.** `vbase/fmpofl_family_mod.f90` and `fire/vbase/fmburn_mod.f90`. Scorch height divides by the
+square root of intensity plus wind cubed, so fuels too wet to burn and no wind give 0/0.
+
+**Confirmation.** `IEFix10` stopped in FMPOFL.
+
+**Status.** Repaired 7 December 2026 (FIX10). Scorch height is zero when there is no intensity.

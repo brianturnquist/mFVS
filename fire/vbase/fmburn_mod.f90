@@ -484,7 +484,8 @@ contains
     !  BUT FIRST CONVERT BYRAM TO BTU/FT/SECOND (RATHER THAN MIN)
 
     BYRAM = BYRAM / 60.0
-    SCH = (63.0 / (140.0 - ATEMP)) * (BYRAM ** (7.0 / 6.0)&
+    SCH = 0.0
+    if (BYRAM .gt.0.0) SCH = (63.0 / (140.0 - ATEMP)) * (BYRAM ** (7.0 / 6.0)&
          &/ (BYRAM + FWIND ** 3.0) ** 0.5)
 
     if (FLAG(1) .eq.1) goto 500

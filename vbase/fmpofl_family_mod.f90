@@ -217,7 +217,8 @@ contains
        !       BUT FIRST CONVERT BYRAM TO BTU/FT/SECOND (RATHER THAN MIN)
 
        BYRAM = BYRAM / 60.0
-       SCH = (63.0 / (140.0 - POTEMP(IDPL))) * (BYRAM ** (7.0 / 6.0)&
+       SCH = 0.0
+       if (BYRAM .gt.0.0) SCH = (63.0 / (140.0 - POTEMP(IDPL))) * (BYRAM ** (7.0 / 6.0)&
             &/ (BYRAM + FWIND ** 3.0) ** 0.5)
 
        !       CALL ROUTINE FOR CALCULATING CROWN FIRE INFORMATION IN WESTERN VARIANTS
@@ -414,7 +415,9 @@ contains
              end if
              if (DMC .le.0) DMC = 0
 
-             if (DMC .le.0.4*CFIM_DC) then
+             if (DMC .le.0.0) then
+                BUI = 0.0
+             else if (DMC .le.0.4*CFIM_DC) then
                 BUI = 0.8*DMC*CFIM_DC / (DMC + 0.4*CFIM_DC)
              else
                 BUI = DMC - ((1 - (0.8*CFIM_DC) / (DMC + 0.4*CFIM_DC)) *&
@@ -633,10 +636,9 @@ contains
 
     logical :: CHKFLG
 
-    !     TOP HEIGHT USES THE FIRST 40 TREES PER ACRE, OR 100 PER HECTARE. BC AND
-    !     ON CUT THE LAST RECORD TO REACH TOP_SUM INSTEAD OF TOP_TPA (BUG 147).
+    !     TOP HEIGHT USES THE FIRST 40 TREES PER ACRE, OR 100 PER HECTARE.
 
-    real    :: TOP_TPA,TOP_SUM
+    real    :: TOP_TPA
 
     PTR1 = 0.
     PTR2 = 0.
@@ -662,16 +664,12 @@ contains
     !     THAT THE FLM1S MUST REACH.
 
     TOP_TPA = 40.0
-    TOP_SUM = 40.0
-    if (CFG_LMETRICVAR) then
-       TOP_TPA = 40.47
-       TOP_SUM = 40.57
-    end if
+    if (CFG_LMETRICVAR) TOP_TPA = 40.47
     AVHT = 0.
     SSUM = 0.
     do I = 1,MXI
        P = PRB(I)
-       if (SSUM+P.gt.TOP_TPA) P = TOP_SUM-SSUM
+       if (SSUM+P.gt.TOP_TPA) P = TOP_TPA-SSUM
        SSUM = SSUM+P
        AVHT = AVHT+HT(I)*P
        if (SSUM.ge.TOP_TPA) exit

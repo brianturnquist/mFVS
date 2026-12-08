@@ -124,7 +124,9 @@ contains
     end if
     if (DMC .le.0) DMC = 0
 
-    if (DMC .le.0.4*CFIM_DC) then
+    if (DMC .le.0.0) then
+       BUI = 0.0
+    else if (DMC .le.0.4*CFIM_DC) then
        BUI = 0.8*DMC*CFIM_DC / (DMC + 0.4*CFIM_DC)
     else
        BUI = DMC - ((1 - (0.8*CFIM_DC) / (DMC + 0.4*CFIM_DC)) *&
@@ -268,6 +270,7 @@ contains
        !       FOR LITTER AND DUFF
        if (CFIM_ON) then
           FFC = -.216 * .009*CFIM_BD + 0.014*BUI
+          if (FFC .lt.0.0) FFC = 0.0
           ACTFFC = BURNZ(1,11)+BURNZ(1,10)+ BURNZ(2,11)+BURNZ(2,10)
           ACTFFC = ACTFFC * TA2KGM2
 
