@@ -50,8 +50,19 @@ PHASE2_REFERENCE = "476be7a3229799111ab2e69074a5a3a04816e7c2"
 MRG03V_REFERENCE = "7c60599e7c607895cae561a2c232b5b8f559f6dd"
 # MRG04 starts after FIX12.
 MRG04_REFERENCE = "98060fe40782a4c00c537e56f24cb900f40912d3"
+# MRG04c and later start after FIX13.
+MRG04C_REFERENCE = "df5f76d6abe37a2ee4461f01d0da17aa3bf06f38"
 # Family -> (module source, pre-merge revision).
 FAMILIES = {
+    "FORKOD": ("vbase/forkod_family_mod.f90", MRG04C_REFERENCE),
+    "HABTYP": ("vbase/habtyp_family_mod.f90", MRG04C_REFERENCE),
+    "SICHG": ("vbase/sichg_family_mod.f90", MRG04C_REFERENCE),
+    "CFVOL": ("vbase/cfvol_family_mod.f90", MRG04C_REFERENCE),
+    "VOLS": ("vbase/vols_family_mod.f90", MRG04C_REFERENCE),
+    "LOGS": ("vbase/logs_family_mod.f90", MRG04C_REFERENCE),
+    "FORMCL": ("vbase/formcl_family_mod.f90", MRG04C_REFERENCE),
+    "MISIN": ("vbase/misin_family_mod.f90", MRG04C_REFERENCE),
+    "MISIN0": ("vbase/misin0_family_mod.f90", MRG04C_REFERENCE),
     "DISPLY": ("vbase/disply_family_mod.f90", MRG04_REFERENCE),
     "FMSOUT": ("vbase/fmsout_family_mod.f90", MRG04_REFERENCE),
     "FMIN": ("vbase/fmin_family_mod.f90", MRG03V_REFERENCE),
@@ -99,6 +110,15 @@ FAMILIES = {
 CUBRDS_ARRAYS = ["CFVEQS", "CFVEQL", "ICTRAN", "CTRAN", "BFVEQS", "BFVEQL", "IBTRAN", "BTRAN"]
 # ESINIT and its former ENTRY point share one family module but two SP15 fields.
 DISPATCH_FIELDS = {
+    "FORKOD": ("FORKOD",),
+    "HABTYP": ("HABTYP_LEN10",),
+    "SICHG": ("SICHG_ARGS3",),
+    "CFVOL": ("CFVOL",),
+    "VOLS": ("VOLS",),
+    "LOGS": ("LOGS_ARGS7",),
+    "FORMCL": ("FORMCL",),
+    "MISIN": ("MISIN", "MISKEY"),
+    "MISIN0": ("MISIN0",),
     "DISPLY": ("DISPLY",),
     "FMSOUT": ("FMSOUT",),
     "FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"),
@@ -354,9 +374,38 @@ def repair_disply_metric(text: str) -> str:
                         "            &(OSPBR(I),IOSPBR(I),I = 1,4)\n    end select")
 
 
+# Forest-code messages that now have the wording and spacing of the others.
+FORKOD_MESSAGES = {
+    "bm/forkod_bm_mod.f90": (("PROCESSING!", "PROCESSING."),),
+    "ca/forkod_ca_mod.f90": (("MAPPEDTO", "MAPPED TO"), ("FURTHER ',&\n            &' PROCESSING.'", "FURTHER ',&\n            &'PROCESSING.'")),
+    "cr/forkod_cr_mod.f90": (("(7113) BEING '", "(7113) BEING'"),),
+    "cs/forkod_cs_mod.f90": (("KAW OTSA (7210) BEING MAPPED'", "KAW OTSA (7210) BEING MAPPED '"),),
+    "ec/forkod_ec_mod.f90": (("(699)',", "(699) ',"),),
+    "ls/forkod_ls_mod.f90": (("PORTAGE RESERVATION (7513) '", "PORTAGE RESERVATION (7513)'"),
+                             ("COMMUNITY (7525) '", "COMMUNITY (7525) BEING '")),
+    "nc/forkod_nc_mod.f90": (("(715) IS BEING", "(715) BEING"),),
+    "so/forkod_so_mod.f90": (("(702) IS BEING", "(702) BEING"),),
+}
+
+
+def repair_nbolt_sn(text: str) -> str:
+    """The debug lines name the coefficients B1 to B6, as in the other variants."""
+    for number in range(1, 7):
+        assert f"' C{number}='" in text
+        text = text.replace(f"' C{number}='", f"' B{number}='")
+    return text
+
+
+def repair_misin(text: str) -> str:
+    """Every variant now starts this debug line with a blank, as BC did."""
+    return replace_once(text, "format('End MISIN", "format(' End MISIN")
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
+    "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
+    "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
     "fire/base/fmin_base_mod.f90": repair_fmin,
     "metric/fire/base/fmin_metric_mod.f90": repair_fmin_metric,
@@ -395,6 +444,8 @@ REPAIRS = {
 
 def git_show(revision: str, path: str) -> str:
     text = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{revision}:{path}"], text=True)
+    for old, new in FORKOD_MESSAGES.get(path, ()):
+        text = replace_once(text, old, new)
     return REPAIRS[path](text) if path in REPAIRS else text
 
 
@@ -484,7 +535,7 @@ def check_callers(family: str, tables, revision: str, work: Path) -> list[str]:
     covered = set()
     for field, old, new in pairs:
         # A variant with an overloaded routine binds its own arity only.
-        routine = field.split("_ARGS", 1)[0]
+        routine = re.split("_ARGS|_LEN", field)[0]
         replaced = {f"{routine}_{t}" for t, _, _ in tables}
         active = {v: t for v, t in served.items() if v in old}
         expected = {v: merged_symbol(routine, t) for v, t in active.items()}
@@ -3093,6 +3144,12 @@ def nbolt_static(tables, revision: str, work: Path) -> list[str]:
     worker = list(map(squeeze, module[module.index(first):module.index("end subroutine COUNT_BOLTS")]))
     cases = ["select case (CFG_VARIANTCD)"]
     for table, original, variants in tables:
+        if table == "SN":
+            # Two sets of tables, which the probe compares for every species.
+            arrays = [",".join(f"NBOLT_B{n}_SN_{region}" for n in range(1, 7)) for region in ("R8", "R9")]
+            cases += ["case ('SN')", "if (KODFOR .lt.900) then", f"call COUNT_BOLTS({arrays[0]},.false.)", "else",
+                      f"call COUNT_BOLTS({arrays[1]},.false.)", "end if"]
+            continue
         source = file_statements(work, f"old/{original}", git_show(revision, original))
         body = [squeeze(s) for s in source[source.index(first):source.index(f"end subroutine NBOLT_{table}")]]
         # The six DATA statements moved to the module with the table names.
@@ -3124,7 +3181,7 @@ program CHECK_NBOLT
   use VARCFG_MOD, only: CFG_VARIANTCD
   use DISPATCH_MOD, only: UNBOUND_CALLS
   use NATIVE_EXTENTS_MOD
-  use PLOT_MOD, only: BA
+  use PLOT_MOD, only: BA, KODFOR
   use NBOLT_FAMILY_MOD, only: NBOLT_FAMILY
 {imports}
   implicit none
@@ -3178,6 +3235,7 @@ contains
     ! Both orders of site index for species 4 run in sequence, so the NE
     ! poor-site coefficients (bug 96) cannot persist between calls unseen.
     do ORDER = 1, 2
+      KODFOR = merge(801, 908, ORDER == 1)
       do ISPC = 1, NATIVE_SPECIES
         do I = 1, size(DS)
           do J = 1, size(SITES)
@@ -8415,6 +8473,483 @@ end program CHECK_DISPLY
     return sources, driver
 
 
+def dice_probe(family: str, tables, revision: str, fixtures: str, uses: str, setup: str, results: str,
+               arguments: str = "", declare: str = "", cases: str = "2000",
+               unlisted: str = ".false.") -> tuple[list[str], str]:
+    """Call each original and the merged routine with the same seeded state, and compare results, calls and listing.
+
+    SETUP can use CASE, VARIANT and NSP (the variant's number of species). The listing of UNLISTED cases is ignored."""
+    sources = [fixtures, *(git_show(revision, original) for _, original, _ in tables)]
+    imports = "\n".join(f"  use {family}_{t}_MOD, only: {family}_{t}" for t, _, _ in tables)
+    calls = "\n".join(f"  call COMPARE({family}_{t}, '{v}', MAXSP_{v})"
+                      for t, _, variants in tables for v in variants)
+    return sources, f"""\
+program CHECK_{family}
+  use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXSP, CFG_MAXTRE
+  use DICE_MOD
+  use NATIVE_EXTENTS_MOD
+  use CONTRL_MOD, only: JOSTND
+{uses}
+  use {family}_FAMILY_MOD, only: {family}_FAMILY
+{imports}
+  implicit none
+  integer :: CALLS = 0, FAILED = 0
+
+{calls}
+  print '(a,i0,a,i0)', '{family} calls ', CALLS, ' failures ', FAILED
+  if (FAILED /= 0) error stop 1
+
+contains
+
+{read_back_source()}
+  subroutine RUN(ROUTINE, CASE, VARIANT, NSP, BITS, TEXT)
+    external :: ROUTINE
+    integer, intent(in) :: CASE, NSP
+    character(len=2), intent(in) :: VARIANT
+    integer, allocatable, intent(out) :: BITS(:)
+    character(len=:), allocatable, intent(out) :: TEXT
+    integer :: I, J
+{declare}
+    SEED = 1000 + 7919 * CASE
+    NLOG = 0
+    DEBUG_ON = ROLL(4) == 0
+{setup}
+    open(newunit=JOSTND, file='listing.txt', status='replace')
+    call ROUTINE({arguments})
+    close(JOSTND)
+    BITS = [NLOG, CALL_LOG(:NLOG), SEED, {results}]
+    TEXT = READ_BACK('listing.txt')
+    if ({unlisted}) TEXT = ''
+  end subroutine RUN
+
+  subroutine COMPARE(OLD, VARIANT, NSP)
+    external :: OLD
+    character(len=2), intent(in) :: VARIANT
+    integer, intent(in) :: NSP
+    integer, allocatable :: OLD_BITS(:), NEW_BITS(:)
+    character(len=:), allocatable :: OLD_TEXT, NEW_TEXT
+    integer :: CASE, I
+    logical :: SAME
+    CFG_VARIANTCD = VARIANT; CFG_MAXSP = NSP
+    do CASE = 1, {cases}
+      call RUN(OLD, CASE, VARIANT, NSP, OLD_BITS, OLD_TEXT)
+      call RUN({family}_FAMILY, CASE, VARIANT, NSP, NEW_BITS, NEW_TEXT)
+      CALLS = CALLS + 1
+      SAME = size(OLD_BITS) == size(NEW_BITS) .and. len(OLD_TEXT) == len(NEW_TEXT) .and. OLD_TEXT == NEW_TEXT
+      if (SAME) SAME = all(OLD_BITS == NEW_BITS)
+      if (.not. SAME) then
+        FAILED = FAILED + 1
+        I = min(size(OLD_BITS), size(NEW_BITS))
+        if (FAILED < 10) print *, '{family} ', VARIANT, CASE, ': results, calls or listing differ', size(OLD_BITS), &
+                                  size(NEW_BITS), findloc(OLD_BITS(:I) /= NEW_BITS(:I), .true.), OLD_TEXT == NEW_TEXT
+      end if
+    end do
+  end subroutine COMPARE
+
+end program CHECK_{family}
+"""
+
+
+VOLUME_FIXTURES = DICE_FIXTURE + """
+module FORMCL_MOD
+  use DICE_MOD, only: RECORD, DRAW
+  implicit none
+contains
+  subroutine FORMCL(ISPC, IFOR, D, FC)
+    integer :: ISPC, IFOR
+    real :: D, FC
+    call RECORD([1, ISPC, IFOR, transfer(D, 0)])
+    FC = DRAW(60.0, 90.0)
+  end subroutine FORMCL
+end module FORMCL_MOD
+
+module RXDIBS_MOD
+  use DICE_MOD, only: RECORD, DRAW, ROLL
+  implicit none
+contains
+  subroutine RXDIBS(D, FC, H, TD, SMDIA, GLOGLN, NUMLOG, JOSTND)
+    real :: D, FC, H, TD, SMDIA(20), GLOGLN(20)
+    integer :: NUMLOG, JOSTND, I
+    call RECORD([2, transfer([D, FC, H, TD], [0])])
+    NUMLOG = min(19, max(2, int(H / 16.0)))
+    do I = 1, 20
+      GLOGLN(I) = DRAW(8.0, 17.0)
+      SMDIA(I) = D * (1.0 - 0.6 * I / (NUMLOG + 1.0))
+    end do
+    if (ROLL(8) == 0) SMDIA = SMDIA + 125.0
+  end subroutine RXDIBS
+end module RXDIBS_MOD
+
+module RCDSET_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine RCDSET(CODE, RETURNS)
+    integer :: CODE
+    logical :: RETURNS
+    call RECORD([3, CODE])
+  end subroutine RCDSET
+end module RCDSET_MOD
+
+module KTFCTR_MOD
+  use DICE_MOD, only: RECORD, DRAW
+  implicit none
+contains
+  subroutine KTFCTR(ISPC, TOP, D, FACTOR)
+    integer :: ISPC
+    real :: TOP, D, FACTOR
+    call RECORD([4, ISPC, transfer([TOP, D], [0])])
+    FACTOR = max(0.0, DRAW(-1.0, 1.0))
+  end subroutine KTFCTR
+end module KTFCTR_MOD
+"""
+
+
+def cfvol_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    return dice_probe("CFVOL", tables, revision, VOLUME_FIXTURES, """\
+  use COEFFS_MOD, only: AHAT, BHAT
+  use VOLSTD_MOD, only: ICTRAN, CFVEQL, CFVEQS, CTRAN
+  use PLOT_MOD, only: IFOR
+  use CONTRL_MOD, only: METHC, DBHMIN, STMP, TOPD""", """\
+    ISPC = 1 + ROLL(NSP); IFOR = 1 + ROLL(11)
+    METHC(ISPC) = 1 + ROLL(4); DBHMIN(ISPC) = DRAW(1.0, 9.0); TOPD(ISPC) = DRAW(2.0, 8.0); STMP(ISPC) = DRAW(0.5, 2.0)
+    ICTRAN(ISPC) = ROLL(2); CTRAN(ISPC) = merge(3000.0, 15.0, ICTRAN(ISPC) == 1)
+    CFVEQS(:,ISPC) = [DRAW(-2.0, 2.0), 0.02, 0.001, DRAW(0.001, 0.003), 0.0003, 1.5, 0.75]
+    CFVEQL(:,ISPC) = [DRAW(-9.0, 2.0), 0.03, 0.001, DRAW(0.001, 0.003), 0.0004, 1.25, 0.9]
+    D = DRAW(0.9, 50.0); H = DRAW(20.0, 200.0); D2H = D * D * H; BARK = DRAW(0.8, 1.0)
+    VN = 0.0; VM = 0.0; VMAX = 0.0; TKILL = ROLL(2) == 0; LCONE = .false.; CTKFLG = .false.
+    ITHT = int(100.0 * H * DRAW(0.1, 1.0)); AHAT = 0.0; BHAT = 0.0""",
+                      "transfer([VN, VM, VMAX, D, H, AHAT, BHAT], [0]), merge(1, 0, LCONE), merge(1, 0, CTKFLG)",
+                      "ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,CTKFLG",
+                      "    integer :: ISPC, ITHT\n    real :: D, H, D2H, VN, VM, VMAX, BARK\n    logical :: TKILL, LCONE, CTKFLG",
+                      "6000")
+
+
+def logs_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    return dice_probe("LOGS", tables, revision, DICE_FIXTURE, "", """\
+    ISPC = 1 + mod(CASE, NSP); IBCD = 4 + ROLL(6)
+    D = DRAW(1.0, 60.0); H = DRAW(10.0, 220.0); BDMIN = DRAW(5.0, 12.0); STUMP = DRAW(0.0, 2.0); BV = -1.0""",
+                      "transfer(BV, 0)", "D,H,IBCD,BDMIN,ISPC,STUMP,BV",
+                      "    integer :: ISPC, IBCD\n    real :: D, H, BDMIN, STUMP, BV", "100 * NSP")
+
+
+def formcl_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    return dice_probe("FORMCL", tables, revision, DICE_FIXTURE, "  use CONTRL_MOD, only: FRMCLS", """\
+    ISPC = 1 + mod(CASE, NSP); IFOR = mod(CASE / NSP, 13); D = DS(1 + CASE / NSP / 13)
+    FRMCLS = 0.0
+    if (ROLL(9) == 0) FRMCLS(ISPC) = DRAW(-5.0, 90.0)
+    FC = -1.0""", "transfer(FC, 0)", "ISPC,IFOR,D,FC",
+                      "    integer :: ISPC, IFOR\n    real :: D, FC\n"
+                      "    real, parameter :: DS(8) = [0.0, 5.0, 10.99, 11.0, 25.0, 35.0, 40.95, 60.0]", "8 * 13 * NSP - 1")
+
+
+VOLS_FIXTURES = DICE_FIXTURE + """
+module VOLKEY_MOD
+  implicit none
+contains
+  subroutine VOLKEY(DEBUG)
+    logical :: DEBUG
+  end subroutine VOLKEY
+end module VOLKEY_MOD
+
+module BRATIO_MOD
+  use DICE_MOD, only: RECORD, DRAW
+  implicit none
+contains
+  real function BRATIO(ISPC, D, H)
+    integer :: ISPC
+    real :: D, H
+    call RECORD([2, ISPC, transfer([D, H], [0])])
+    BRATIO = DRAW(0.8, 1.0)
+  end function BRATIO
+end module BRATIO_MOD
+
+module NATCRS_MOD
+  use DICE_MOD, only: RECORD, DRAW, ROLL
+  implicit none
+contains
+  subroutine NATCRS(TCF, MCF, SCF, BBFV, ISPC, D, H, TKILL, CRATIO, BARK, ITRNC, VMAX, BFMAX, RCULL, DECAY, WDSTMS, &
+                    BIODRYIN, LIVEDEAD, CTKFLG, BTKFLG, IT)
+    real :: TCF, MCF, SCF, BBFV, D, H, BARK, VMAX, BFMAX, BIODRYIN(15), RCULL
+    integer :: ISPC, CRATIO, ITRNC, DECAY, WDSTMS, IT, K
+    logical :: TKILL, CTKFLG, BTKFLG
+    character(len=1) :: LIVEDEAD
+    call RECORD([3, ISPC, CRATIO, ITRNC, DECAY, WDSTMS, IT, ichar(LIVEDEAD), transfer([D, H, BARK, RCULL], [0])])
+    TCF = max(0.0, DRAW(-10.0, 200.0)); MCF = TCF * DRAW(0.0, 1.0); SCF = MCF * max(0.0, DRAW(-0.3, 1.0))
+    BBFV = SCF * 5.0; VMAX = TCF; BFMAX = BBFV; CTKFLG = ROLL(2) == 0; BTKFLG = ROLL(2) == 0
+    do K = 1, 15
+      BIODRYIN(K) = DRAW(0.0, 900.0)
+    end do
+  end subroutine NATCRS
+  subroutine OCFVOL(VN, VM, ISPC, D, H, TKILL, BARK, ITRNC, VMAX, LCONE, CTKFLG, IT)
+    real :: VN, VM, D, H, BARK, VMAX
+    integer :: ISPC, ITRNC, IT
+    logical :: TKILL, LCONE, CTKFLG
+    call RECORD([4, ISPC, ITRNC, IT, transfer([D, H, BARK], [0])])
+    VN = DRAW(0.0, 90.0); VM = VN; VMAX = VN; LCONE = ROLL(2) == 0; CTKFLG = ROLL(2) == 0
+  end subroutine OCFVOL
+  subroutine OBFVOL(BBFV, ISPC, D, H, TKILL, BARK, ITRNC, VMAX, LCONE, BTKFLG, IT)
+    real :: BBFV, D, H, BARK, VMAX
+    integer :: ISPC, ITRNC, IT
+    logical :: TKILL, LCONE, BTKFLG
+    call RECORD([5, ISPC, ITRNC, IT, transfer([D, H, BARK], [0])])
+    BBFV = DRAW(-9.0, 900.0); VMAX = BBFV; LCONE = ROLL(2) == 0; BTKFLG = ROLL(2) == 0
+  end subroutine OBFVOL
+end module NATCRS_MOD
+
+module CFVOL_MOD
+  use DICE_MOD, only: RECORD, DRAW, ROLL
+  implicit none
+contains
+  subroutine CFVOL(ISPC, D, H, D2H, VN, VM, VMAX, TKILL, LCONE, BARK, ITHT, CTKFLG)
+    integer :: ISPC, ITHT
+    real :: D, H, D2H, VN, VM, VMAX, BARK
+    logical :: TKILL, LCONE, CTKFLG
+    call RECORD([6, ISPC, ITHT, transfer([D, H, D2H, BARK], [0])])
+    VN = DRAW(0.0, 90.0); VM = VN; VMAX = VN; LCONE = ROLL(2) == 0; CTKFLG = ROLL(2) == 0
+  end subroutine CFVOL
+end module CFVOL_MOD
+
+module BFVOL_MOD
+  use DICE_MOD, only: RECORD, DRAW, ROLL
+  implicit none
+contains
+  subroutine BFVOL(ISPC, D, H, D2H, BBFV, TKILL, LCONE, BARK, VMAX, ITHT, BTKFLG)
+    integer :: ISPC, ITHT
+    real :: D, H, D2H, BBFV, BARK, VMAX
+    logical :: TKILL, LCONE, BTKFLG
+    call RECORD([7, ISPC, ITHT, transfer([D, H, D2H, BARK], [0])])
+    BBFV = DRAW(-9.0, 900.0); VMAX = BBFV; BTKFLG = ROLL(2) == 0
+  end subroutine BFVOL
+end module BFVOL_MOD
+
+module CFTOPK_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine CFTOPK(ISPC, D, H, TCF, MCF, SCF, VMAX, LCONE, BARK, ITHT)
+    integer :: ISPC, ITHT
+    real :: D, H, TCF, MCF, SCF, VMAX, BARK
+    logical :: LCONE
+    call RECORD([8, ISPC, ITHT, transfer([D, H, VMAX], [0])])
+    TCF = 0.9 * TCF; MCF = 0.8 * MCF; SCF = 0.7 * SCF
+  end subroutine CFTOPK
+end module CFTOPK_MOD
+
+module BFTOPK_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine BFTOPK(ISPC, D, H, BBFV, LCONE, BARK, VMAX, ITHT)
+    integer :: ISPC, ITHT
+    real :: D, H, BBFV, BARK, VMAX
+    logical :: LCONE
+    call RECORD([9, ISPC, ITHT, transfer([D, H, VMAX], [0])])
+    BBFV = 0.6 * BBFV
+  end subroutine BFTOPK
+end module BFTOPK_MOD
+
+module EXECON_MOD
+  use DICE_MOD, only: RECORD
+  use ORGANON_MOD, only: LORGVOLS
+  implicit none
+contains
+  ! With ORGANON volumes the tree number is undefined (bug 163).
+  subroutine ECVOL(TREEID, LOGDIA, LOGVOL, ISCUBIC)
+    integer :: TREEID
+    real :: LOGDIA(21,3), LOGVOL(7,20)
+    logical :: ISCUBIC
+    call RECORD([10, merge(0, TREEID, LORGVOLS), merge(1, 0, ISCUBIC)])
+  end subroutine ECVOL
+end module EXECON_MOD
+
+module COMP_MOD
+  use DICE_MOD, only: RECORD
+  use VARCFG_MOD, only: CFG_MAXSP
+  use CONTRL_MOD, only: ITRN
+  implicit none
+  include 'PRGPRM.f90'
+contains
+  subroutine COMP(CMP, ICMP, ATTR)
+    real :: CMP(4), ATTR(MAXSP,3)
+    character(len=3) :: ICMP(4)
+    call RECORD([11])
+    if (ITRN > 0) call RECORD(transfer(ATTR(:CFG_MAXSP,:), [0]))  ! Not set without trees.
+  end subroutine COMP
+end module COMP_MOD
+
+module PCTILE_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine PCTILE(N, INDEX, CHAR, PERCNT, TOT)
+    integer :: N, INDEX(*)
+    real :: CHAR(*), PERCNT(*), TOT
+    call RECORD([12, N])
+  end subroutine PCTILE
+end module PCTILE_MOD
+
+module DIST_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine DIST(N, ATTR, PCTWK)
+    integer :: N
+    real :: ATTR(*), PCTWK(*)
+    call RECORD([13, N])
+  end subroutine DIST
+end module DIST_MOD
+
+subroutine ORGSPC(INSPEC, OUTSPC)
+  use DICE_MOD, only: RECORD, ROLL
+  implicit none
+  integer :: INSPEC, OUTSPC
+  call RECORD([14, INSPEC])
+  OUTSPC = merge(202, 312, ROLL(2) == 0)
+end subroutine ORGSPC
+
+subroutine VOLCAL(VERSION, SPP, CFTD, CFSH, LOGLL, LOGML, LOGTD, LOGSH, LOGTA, D, H, CR, VERROR, TERROR, VWARNING, &
+                  TWARNING, IERROR, CFVOL, BFVOL)
+  use DICE_MOD, only: RECORD, DRAW, ROLL
+  implicit none
+  integer :: VERSION, SPP, VERROR(5), TERROR(4), VWARNING(5), TWARNING, IERROR
+  real :: CFTD, CFSH, LOGLL, LOGML, LOGTD, LOGSH, LOGTA, D, H, CR, CFVOL, BFVOL
+  call RECORD([15, VERSION, SPP, transfer([CFTD, CFSH, LOGLL, LOGML, LOGTD, LOGSH, LOGTA, D, H, CR], [0])])
+  VERROR = ROLL(2); TERROR = ROLL(2); VWARNING = ROLL(2); TWARNING = ROLL(2); IERROR = ROLL(2)
+  CFVOL = max(0.0, DRAW(-20.0, 99.0)); BFVOL = max(0.0, DRAW(-200.0, 999.0))
+end subroutine VOLCAL
+"""
+
+
+def vols_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    reals = "BFV CFV MCFV SCFV WK5 ABVGRD_BIO MERCH_BIO CUBSAW_BIO ABVGRD_CARB MERCH_CARB CUBSAW_CARB CARB_FRAC FOLI_BIO FOLI_CARB"
+    return dice_probe("VOLS", tables, revision, VOLS_FIXTURES, """\
+  use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
+  use VOLSTD_MOD, only: VEQNNC, BFMIND, BFTOPD, CFLDIA, CFLVOL, BFLDIA, BFLVOL
+  use ORGANON_MOD, only: LORGVOLS, CFSH, CFTD, CFTDHW, LOGLL, LOGML, LOGSH, LOGTA, LOGTD
+  use ARRAYS_MOD
+  use PLOT_MOD, only: FIAJSP, IMODTY, FINT
+  use CONTRL_MOD, only: VARACD, LBVOLS, LCVOLS, LSTART, LFIANVB, ICYC, IREC2, ITRN, METHB, METHC, DBHMIN, SCFMIND""", f"""\
+    CFG_MAXTRE = 30; VARACD = VARIANT; ICYC = 1; FINT = 10.0; IMODTY = 1
+    LSTART = ROLL(2) == 0; LFIANVB = ROLL(3) == 0; LCVOLS = ROLL(2) == 0; LBVOLS = ROLL(2) == 0
+    LORGVOLS = (VARIANT == 'OC' .or. VARIANT == 'OP') .and. ROLL(3) == 0
+    CFSH = 0.5; CFTD = 4.0; CFTDHW = 5.0; LOGLL = 32.0; LOGML = 8.0; LOGSH = 0.5; LOGTA = 8.0; LOGTD = 6.0
+    ITRN = merge(0, 12, ROLL(20) == 0); IREC2 = 28 + ROLL(4)
+    do I = 1, NSP
+      METHC(I) = 1 + ROLL(10); METHB(I) = 1 + ROLL(9); DBHMIN(I) = DRAW(1.0, 9.0); SCFMIND(I) = DRAW(6.0, 12.0)
+      BFMIND(I) = DRAW(1.0, 12.0); BFTOPD(I) = DRAW(1.0, 8.0); VEQNNC(I) = merge('NVB0000202', 'I00FW2W202', ROLL(2) == 0)
+      FIAJSP(I) = merge('202 ', merge('122 ', '62  ', ROLL(2) == 0), ROLL(2) == 0)
+      BFLA0(I) = merge(0.0, DRAW(-0.1, 0.1), ROLL(2) == 0); BFLA1(I) = merge(1.0, 0.98, BFLA0(I) == 0.0)
+      CFLA0(I) = merge(0.0, DRAW(-0.1, 0.1), ROLL(2) == 0); CFLA1(I) = merge(1.0, 0.98, CFLA0(I) == 0.0)
+      do J = 1, 9
+        BFDEFT(J,I) = max(0.0, DRAW(-1.0, 1.1)); CFDEFT(J,I) = max(0.0, DRAW(-1.0, 1.1))
+      end do
+    end do
+    do I = 1, 30
+      ISP(I) = 1 + ROLL(NSP); PROB(I) = merge(0.0, DRAW(0.1, 50.0), ROLL(9) == 0); DBH(I) = DRAW(0.5, 40.0)
+      HT(I) = DRAW(2.0, 150.0); DG(I) = DRAW(0.0, 3.0); IMC(I) = 1 + ROLL(3) + merge(0, 5, I <= 12); ICR(I) = 10 + ROLL(80); IND(I) = I
+      ITRUNC(I) = merge(0, 1000 + ROLL(5000), ROLL(2) == 0); NORMHT(I) = 2000 + ROLL(9000); DECAYCD(I) = ROLL(6)
+      CULL(I) = ROLL(50); WDLDSTEM(I) = ROLL(3)
+      DEFECT(I) = merge(0, (ROLL(100) * 100 + ROLL(100)) * 10000, ROLL(2) == 0)
+    end do
+    HT2TD(:30,:) = 5.0
+{"".join(f"    {name}(:30) = 0.0" + chr(10) for name in reals.split())}    CFV(1:30:3) = 90.0; CFLDIA = 1.0; CFLVOL = 1.0; BFLDIA = 1.0; BFLVOL = 1.0""",
+                      ", &\n            ".join(f"transfer({name}(:30), [0])" for name in reals.split())
+                      + ", &\n            DEFECT(:30), DECAYCD(:30), transfer(HT2TD(:30,:), [0]), transfer([BFMIND(:NSP), BFTOPD(:NSP)], [0]), &\n"
+                      "            transfer([CFLDIA(1,1), CFLVOL(1,1), BFLDIA(1,1), BFLVOL(1,1)], [0])",
+                      # The ORGANON debug line prints VM, and the others species totals that are not set without live trees.
+                      unlisted="LORGVOLS .or. ITRN == 0")
+
+
+ERRGRO_FIXTURE = """
+module ERRGRO_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine ERRGRO(WARNING, CODE)
+    logical :: WARNING
+    integer :: CODE
+    call RECORD([1, merge(1, 0, WARNING), CODE])
+  end subroutine ERRGRO
+end module ERRGRO_MOD
+"""
+
+
+def forkod_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    return dice_probe("FORKOD", tables, revision, DICE_FIXTURE + ERRGRO_FIXTURE,
+                      "  use PLOT_MOD, only: ELEV, IFOR, IGL, IMODTY, KODFOR, TLAT, TLONG", """\
+    ! Every code below 1000 and from 7000 to 8499, then WS codes with a district and other long codes.
+    KODFOR = CASE - 1
+    if (CASE > 1000) KODFOR = CASE + 5999
+    if (CASE > 2500) KODFOR = 40000 + ROLL(15000)
+    if (CASE > 7000) KODFOR = ROLL(1000000)
+    IFOR = merge(ROLL(7), 1 + ROLL(3), VARIANT == 'CR'); IMODTY = ROLL(6)
+    IGL = merge(1, 2, VARIANT == 'BM' .or. VARIANT == 'CR')
+    TLAT = merge(0.0, 41.0, ROLL(2) == 0); TLONG = merge(0.0, 99.0, ROLL(2) == 0); ELEV = merge(0.0, 7.0, ROLL(2) == 0)""",
+                      "KODFOR, IFOR, IGL, transfer([TLAT, TLONG, ELEV], [0])", cases="7500")
+
+
+def habtyp_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    pvref = "".join(f"""
+module PVREF{region}_MOD
+  use DICE_MOD, only: RECORD, ROLL
+  use CODES_MOD, only: ANY_CODE
+  implicit none
+contains
+  subroutine PVREF{region}(KARD2, ARRAY2, LPVCOD, LPVREF)
+    character(len=10) :: KARD2
+    real :: ARRAY2
+    logical :: LPVCOD, LPVREF
+    call RECORD([{region}, transfer(KARD2 // '  ', [0]), transfer(ARRAY2, 0)])
+    LPVCOD = ROLL(3) /= 0; LPVREF = ROLL(3) /= 0
+    KARD2 = merge(ANY_CODE(), '        ', LPVCOD .and. LPVREF .and. ROLL(4) /= 0)
+    ARRAY2 = 0.0
+  end subroutine PVREF{region}
+end module PVREF{region}_MOD
+""" for region in (4, 5, 6, 9))
+    codes = re.findall(r"'([^']{8})'", (ROOT / FAMILIES["HABTYP"][0]).read_text().split("contains", 1)[0])
+    rows = ",&\n    ".join(", ".join(f"'{code}'" for code in codes[i:i + 8]) for i in range(0, len(codes), 8))
+    fixtures = DICE_FIXTURE + ERRGRO_FIXTURE + f"""
+module CODES_MOD
+  use DICE_MOD, only: ROLL
+  implicit none
+  character(len=8), parameter :: CODES({len(codes)}) = [&
+    {rows}]
+contains
+  character(len=8) function ANY_CODE()
+    ANY_CODE = CODES(1 + ROLL(size(CODES)))
+  end function ANY_CODE
+end module CODES_MOD
+""" + pvref
+    return dice_probe("HABTYP", tables, revision, fixtures, """\
+  use CODES_MOD, only: ANY_CODE
+  use VARCOM_MOD, only: PCOM, PCOMX
+  use PLOT_MOD, only: CPVREF, ITYPE, KODFOR, KODTYP
+  use CONTRL_MOD, only: LSTART, ICL5, ICYC""", """\
+    ICYC = 0; LSTART = ROLL(4) /= 0; CPVREF = merge('          ', '601       ', ROLL(3) /= 0)
+    KODFOR = FORESTS(1 + ROLL(size(FORESTS))); KODTYP = merge(0, ROLL(60), ROLL(4) /= 0); ITYPE = KODTYP; ICL5 = -7
+    PCOM = merge('2NDPASS ', 'UNKNOWN ', ROLL(4) == 0); PCOMX = merge('2NDPASS ', '        ', ROLL(4) == 0)
+    KARD2 = ANY_CODE()
+    if (ROLL(4) == 0) KARD2 = '  ' // KARD2(:8)
+    if (ROLL(8) == 0) KARD2 = merge('NOTACODE  ', 'UNKNOWN   ', ROLL(2) == 0)
+    if (ROLL(8) == 0) KARD2 = ' '
+    ARRAY2 = real(ROLL(600))
+    if (ROLL(6) == 0) write(KARD2, '(i10)') int(ARRAY2)
+    if (verify(trim(adjustl(KARD2)), '0123456789') == 0 .and. KARD2 /= ' ') read(KARD2, *) ARRAY2""",
+                      "KODTYP, ITYPE, ICL5, transfer(KARD2 // PCOM // PCOMX // '  ', [0])", "KARD2,ARRAY2",
+                      "    character(len=10) :: KARD2\n    real :: ARRAY2\n    integer, parameter :: FORESTS(*) = &\n"
+                      "         [0, 505, 506, 509, 511, 514, 601, 602, 610, 611, 620, 701, 705, 710, 712, 799, 800]", "20000",
+                      # The debug lines are no longer the same. With a reference code, BM and EC could print them
+                      # from an unset flag.
+                      unlisted="DEBUG_ON .or. ((VARIANT == 'BM' .or. VARIANT == 'EC') .and. CPVREF /= ' ')")
+
+
+def sichg_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    return dice_probe("SICHG", tables, revision, DICE_FIXTURE, "", """\
+    ISISP = 1 + mod(CASE, NSP); SSITE = DRAW(5.0, 200.0); SIAGE = -1.0""", "transfer(SIAGE, [0])", "ISISP,SSITE,SIAGE",
+                      "    include 'PRGPRM.f90'\n    integer :: ISISP\n    real :: SSITE, SIAGE(MAXSP)")
+
+
 def esnutr_static(tables, revision: str, work: Path) -> list[str]:
     errors = []
     module = (ROOT / FAMILIES["ESNUTR"][0]).read_text()
@@ -9676,6 +10211,13 @@ STATIC_CHECKS = {
     "FMCROW": fmcrow_static,
 }
 PROBES = {
+    "FORKOD": forkod_probe,
+    "HABTYP": habtyp_probe,
+    "SICHG": sichg_probe,
+    "CFVOL": cfvol_probe,
+    "VOLS": vols_probe,
+    "LOGS": logs_probe,
+    "FORMCL": formcl_probe,
     "ESNUTR": esnutr_probe,
     "FMPOFL": fmpofl_probe,
     "DISPLY": disply_probe,
@@ -9739,6 +10281,7 @@ GCOV_UNREACHABLE = {
 }
 # Include files a probe needs besides PRGPRM.f90; copied, not compiled.
 PROBE_INCLUDES = {
+    "VOLS": ("volume/NVEL/wdbkwtdata.inc",),
     "FMSOUT": ("fire/base/common/FMPARM.f90",),
     "FMPOFL": ("fire/base/common/FMPARM.f90",),
     "FMCBA": ("fire/base/common/FMPARM.f90",),
@@ -9749,6 +10292,39 @@ PROBE_INCLUDES = {
 }
 FIRE_PROPERTIES = ("base/native_extents_mod.f90", "fire/base/fmprop_mod.f90")
 PROBE_DEPENDENCIES = {
+    "FORKOD": ("base/native_extents_mod.f90", "base/contrl_mod.f90", "base/plot_mod.f90"),
+    "HABTYP": (
+        "base/native_extents_mod.f90",
+        "base/contrl_mod.f90",
+        "base/plot_mod.f90",
+        "base/varcom_mod.f90",
+        "base/upcase_mod.f90",
+        "base/hbdecd_mod.f90",
+        "cr/crdecd_mod.f90",
+    ),
+    "SICHG": ("base/native_extents_mod.f90", "base/contrl_mod.f90"),
+    "CFVOL": (
+        "base/native_extents_mod.f90",
+        "base/contrl_mod.f90",
+        "base/plot_mod.f90",
+        "base/coeffs_mod.f90",
+        "base/volstd_mod.f90",
+        "base/behprm_mod.f90",
+        "base/behre_mod.f90",
+    ),
+    "VOLS": (
+        "base/native_extents_mod.f90",
+        "base/contrl_mod.f90",
+        "base/plot_mod.f90",
+        "base/coeffs_mod.f90",
+        "base/volstd_mod.f90",
+        "base/arrays_mod.f90",
+        "base/outcom_mod.f90",
+        "vorganon/organon_mod.f90",
+        "base/algslp_mod.f90",
+    ),
+    "LOGS": ("base/native_extents_mod.f90", "base/contrl_mod.f90"),
+    "FORMCL": ("base/native_extents_mod.f90", "base/contrl_mod.f90"),
     "DISPLY": (
         "base/arrays_mod.f90",
         "base/contrl_mod.f90",
@@ -10039,7 +10615,7 @@ def run_probe(family: str, tables, revision: str, work: Path) -> list[str]:
 
 
 # Compared inside a live library, not by a static check and a probe.
-LIVE_READERS = ("FMIN", "DBSSTANDIN")
+LIVE_READERS = ("FMIN", "DBSSTANDIN", "MISIN", "MISIN0")
 
 
 def main() -> None:
@@ -10058,9 +10634,12 @@ def main() -> None:
                 print(f"{family}: callers {'PASS' if not found else 'FAIL'}; check_reader_families.py compares the code")
                 errors += found
                 continue
-            found += STATIC_CHECKS[family](tables, revision, work)
+            title = "callers"
+            if family in STATIC_CHECKS:
+                title = "transcription and folding"
+                found += STATIC_CHECKS[family](tables, revision, work)
             print(f"{family}: {len(tables)} tables for {sum(len(t[2]) for t in tables)} variants; "
-                  f"transcription and folding {'PASS' if not found else 'FAIL'}")
+                  f"{title} {'PASS' if not found else 'FAIL'}")
             if not args.static_only:
                 if family == "INITRE":
                     print("  INITRE direct probe uses the live library: check_initre_family.py")

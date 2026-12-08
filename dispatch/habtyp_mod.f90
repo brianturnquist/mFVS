@@ -5,14 +5,13 @@
 ! Per-variant dispatcher for HABTYP (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: HABTYP_AK (AK, CS, NE, ON); HABTYP_BC (BC); HABTYP_BM (BM);
-! HABTYP_CA (CA, OC); HABTYP_CI (CI); HABTYP_CR (CR); HABTYP_EC (EC);
-! HABTYP_EM (EM); HABTYP_IE (IE); HABTYP_KT (KT); HABTYP_LS (LS); HABTYP_NC
-! (NC); HABTYP_PN (OP, PN); HABTYP_SN (SN); HABTYP_SO (SO); HABTYP_UT (TT,
-! UT); HABTYP_WC (WC); HABTYP_WS (WS). HABTYP's implementations differ only in
-! the declared length of a character argument; the dispatcher passes the
-! caller's string to whichever is bound. dispatch/habtyp_ext.f90 keeps the
-! legacy external symbols (HABTYP) for callers outside the model.
+! Implementations: HABTYP_AK (AK, CS, NE, ON); HABTYP_BC (BC); HABTYP_CI
+! (CI); HABTYP_CR (CR); HABTYP_EM (EM); HABTYP_FAMILY (BM, CA, EC, LS, NC,
+! OC, OP, PN, SO, TT, UT, WC, WS); HABTYP_IE (IE); HABTYP_KT (KT); HABTYP_SN
+! (SN). HABTYP's implementations differ only in the declared length of a
+! character argument; the dispatcher passes the caller's string to whichever
+! is bound. dispatch/habtyp_ext.f90 keeps the legacy external symbols
+! (HABTYP) for callers outside the model.
 module HABTYP_MOD
   implicit none
   private

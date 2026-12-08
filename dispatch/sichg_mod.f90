@@ -5,11 +5,11 @@
 ! Per-variant dispatcher for SICHG (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: SICHG_BM (BM); SICHG_CA (CA, OC); SICHG_EC (EC); SICHG_NC
-! (NC); SICHG_PN (OP, PN); SICHG_SO (SO); SICHG_WC (WC); SICHG_WS (WS). SICHG
-! has implementations with different argument lists, so its name is a generic
-! interface with one specific per argument list and no legacy external symbol;
-! each variant binds only the specific its implementation has.
+! Implementations: SICHG_CA (CA, OC); SICHG_FAMILY (BM, EC, OP, PN, SO, WC,
+! WS); SICHG_NC (NC). SICHG has implementations with different argument
+! lists, so its name is a generic interface with one specific per argument
+! list and no legacy external symbol; each variant binds only the specific
+! its implementation has.
 module SICHG_MOD
   implicit none
   private

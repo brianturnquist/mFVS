@@ -5,9 +5,8 @@
 ! Per-variant dispatcher for NBOLT (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: NBOLT_CS (CS); NBOLT_LS (LS); NBOLT_NE (NE); NBOLT_ON (ON);
-! NBOLT_SN (SN). dispatch/nbolt_ext.f90 keeps the legacy external symbols
-! (NBOLT) for callers outside the model.
+! Implementations: NBOLT_FAMILY (CS, LS, NE, ON, SN). dispatch/nbolt_ext.f90
+! keeps the legacy external symbols (NBOLT) for callers outside the model.
 module NBOLT_MOD
   implicit none
   private

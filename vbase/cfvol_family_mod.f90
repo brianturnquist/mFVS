@@ -1,22 +1,25 @@
-!================!
-!   ie : cfvol   !
-!================!
-! IE $Id$
-! AK, BM, CA, CI, CR, EC, EM, IE, NC, OC, OP, PN, SO, TT, UT, WC, WS
-! implementation of CFVOL (MOD12 + SP10), renamed CFVOL_IE. Each of these
-! variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/cfvol_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module CFVOL_IE_MOD
+!===============================!
+!   Compute cubic-foot volume   !
+!===============================!
+! KT uses its own merchantable volume factors for some species. BC and LS have
+! separate CFVOL routines.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG04d).
+!   CFVOL_IE  ie/cfvol.f  AK, BM, CA, CI, CR, EC, EM, IE, NC, OC, OP, PN, SO, TT, UT, WC, WS
+!   CFVOL_KT  kt/cfvol.f  KT
+module CFVOL_FAMILY_MOD
   implicit none
   private
-  public :: CFVOL_IE
+  public :: CFVOL_FAMILY
 
 contains
 
-  subroutine CFVOL_IE(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,&
+  subroutine CFVOL_FAMILY(ISPC,D,H,D2H,VN,VM,VMAX,TKILL,LCONE,BARK,ITHT,&
        &CTKFLG)
     use FORMCL_MOD, only: FORMCL
+    use VARCFG_MOD, only: CFG_VARIANTCD
+    use KTFCTR_MOD, only: KTFCTR
     use RXDIBS_MOD, only: RXDIBS
     use RCDSET_MOD, only: RCDSET
     use BEHPRM_MOD, only: BEHPRM
@@ -37,11 +40,11 @@ contains
 
     ! Variables
     real    :: SMDIA(20),GLOGLN(20)
-    real    :: VM,VN,D2H,H,D,TSIZE,VOLT,STUMP,DMRCH,HTMRCH,VOLM,S3
-    real    :: TD,DIB,FC,HTRUNC,D1SQ,TLOG,D2SQ,XLOG,PLEFT,VOLLOG,DTSQ,PK
-    real    :: BARK,VMAX
-    integer :: ITHT,ISPC,NUMLOG,I,INC,LAST
     logical :: TKILL,LCONE,LOGOK,LMRCH,CTKFLG
+    integer :: INC,ITHT,ISPC,I,LAST,NUMLOG
+    real    :: BARK,VMAX,VM,VN,D2H,H,D,TSIZE,VOLT,STUMP,DMRCH,HTMRCH
+    real    :: RCF,VOLM,S3,TD,DIB,FC,HTRUNC,D1SQ,TLOG,D2SQ,XLOG
+    real    :: PLEFT,VOLLOG,DTSQ,PK
 
     !  METHC = 1: VOLUME COMPUTED USING REGRESSION MODEL WITH EITHER DEFAULT
     !  (SEE **CUBRDS**) OR USER SUPPLIED PARAMETERS (SEE CFVOLEQ KEYWORD).
@@ -91,6 +94,19 @@ contains
        else
           DMRCH = TOPD(ISPC)/D
           HTMRCH = ((BHAT*DMRCH)/(1.0-(AHAT*DMRCH)))
+
+          !  KT COMPUTES MERCHANTABLE CUBIC-FOOT VOLUME BY MULTIPLYING TOTAL
+          !  CUBIC-FOOT VOLUME BY A REDUCTION FACTOR FOR WP, WL, DF, GF, LP,
+          !  AND PP.
+
+          if (CFG_VARIANTCD.eq.'KT') then
+             call KTFCTR(ISPC,TOPD(ISPC),D,RCF)
+             if (RCF .gt.0.) then
+                VM = RCF*VN
+                return
+             end if
+          end if
+
           if (.not.LCONE) then
              VOLM = BEHRE(HTMRCH,STUMP)
              VM = VMAX*VOLM/VOLT
@@ -273,6 +289,6 @@ contains
     end if
     220 continue
     return
-  end subroutine CFVOL_IE
+  end subroutine CFVOL_FAMILY
 
-end module CFVOL_IE_MOD
+end module CFVOL_FAMILY_MOD

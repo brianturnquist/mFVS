@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 161 entries. The tasks below cover 115. The other 46 were
+FOUND_BUGS.md has 168 entries. The tasks below cover 122. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -506,8 +506,18 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   *Done 8 December 2026.* With Make and CMake, the 22 U.S. defaults match `2ce239d8`. In BC and ON, only the
   merchantable and net volume rows after a thinning change, in 12 listings. In `BCLimit`, 28 percent of the
   merchantable volume removed is now `PL3`, not `AT1`. In `Hardwood`, the net volume removed is 37 instead of 84
-  m3/ha, as in the summary. The existing decks cover both bugs. The direct DISPLY check passes. **After the commit, set
-  `CORRECTED_REFERENCE` to it.**
+  m3/ha, as in the summary. The existing decks cover both bugs. The direct DISPLY check passes. Committed as
+  `df5f76d6`, now `CORRECTED_REFERENCE`.
+
+- [ ] **FIX14: defects found in MRG04c–e.**
+  - [ ] 162 (BC): reset the mistletoe DBH threshold for every stand.
+  - [ ] 163 (OC, OP): pass ECON the tree number with ORGANON volumes.
+  - [ ] 164 (CI): send Duck Valley to Boise and Fort Hall to Sawtooth.
+  - [ ] 165 (NC): do not repeat the warning about the vegetation reference code.
+  - [ ] 166 (CA, NC, OC, SO, TT, UT, WS): reject negative habitat numbers.
+  - [ ] 167 (OP): keep ORGANON's board-foot volume from underflowing.
+  - [ ] 168 (OC, OP or the other western variants): **needs your decision.** With FIAVBC, OC and OP apply
+    board-foot defect to sawlog cubic volume and leave out cubic defect. The others do the opposite.
 
 ## Phase 2: finish the merges
 
@@ -647,9 +657,28 @@ six single files.
   FMSOUT and 9,600 DISPLY calls. DISPLY no longer saves the stand density index with the sample trees, because
   nothing read it. Bugs 160 and 161 were kept for FIX13.
 
-- [ ] MRG04c
-- [ ] MRG04d
-- [ ] MRG04e
+- [x] MRG04c
+
+  *Done 8 December 2026.* MISIN and MISIN0 have one file each instead of two. BC's extra keywords follow the shared ones.
+  516 generated keyword files give the same output and storage with the old and new readers.
+
+- [x] MRG04d
+
+  *Done 8 December 2026.* CFVOL, VOLS, LOGS and FORMCL: 17 files became four. SN's coefficients joined NBOLT. Direct checks
+  match in 303,226 calls. Bugs 163, 167 and 168 were kept.
+
+- [x] MRG04e
+
+  *Done 8 December 2026.* FORKOD, HABTYP and SICHG: 34 files became three. FORKOD is now a list of forests for each variant
+  and a list of the codes mapped to them. CA, NC, SO and WS share one list of Region 5 habitat types. Direct checks match
+  in 424,000 calls. Bugs 164 to 166 were kept.
+  - Ten FORKOD messages now have the wording and spacing of the others, such as `MAPPED TO` for `MAPPEDTO`.
+  - HABTYP's debug lines are the same in every variant. BM and EC no longer print them from an unset flag.
+
+  *MRG04c–e together:* 56 files became nine, with about 8,100 fewer lines. All 24
+  defaults match `df5f76d6` with Make and CMake, and so do all 16,430 state checkpoints. All merged
+  families, and the API, memory-table and donor checks pass.
+
 - [ ] MRG04f
 - [ ] MRG04g
 - [ ] MRG04h (BRATIO, HTDBH and CWCALC supply component donors, so rerun the

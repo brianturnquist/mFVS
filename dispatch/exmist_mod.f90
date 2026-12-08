@@ -10,10 +10,8 @@
 ! implementation that the variant table binds at selection: a variant
 ! that links the extension binds its real routines, and one that does not binds
 ! the stubs that reproduce the former stub library. Implementations by suffix:
-! _BC (BC); _MISTOE (AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN,
-! SO, TT, UT, WC, WS); _AK (AK); _BM (BM); _CA (CA, OC); _CI (CI); _CR (CR);
-! _EC (EC); _EM (EM); _IE (IE); _KT (KT); _NC (NC); _PN (OP, PN); _SO (SO); _TT
-! (TT); _UT (UT); _WC (WC); _WS (WS); the stubs (CS, LS, NE, ON, SN).
+! _MISTOE and _BC (BC only) in mistoe/ and canada/newmist/; _CR (MISINT for CR);
+! _FAMILY, the merged routines in vbase/; the stubs (CS, LS, NE, ON, SN).
 ! dispatch/exmist_ext.f90 keeps the legacy external symbols for callers outside
 ! the model.
 module EXMIST_MOD

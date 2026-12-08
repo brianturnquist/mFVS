@@ -1,9 +1,10 @@
-"""Compare the merged FMIN and DBSSTANDIN with the routines they replaced.
+"""Compare the merged FMIN, DBSSTANDIN, MISIN and MISIN0 with the routines they replaced.
 
 Each case is a keyword file that the stand keyword reader of a live FVS library
 reads twice: once with the original routine bound to the dispatcher, once with
 the merged one. FMIN decks hold generated fire keyword records. DBSSTANDIN decks
-query generated SQLite stand tables. As in check_initre_family.py, the two runs
+query generated SQLite stand tables. MISIN decks hold generated mistletoe records, and
+also run MISIN0 before each stand. As in check_initre_family.py, the two runs
 must leave the same output files and return codes, and the same bytes in the
 library's storage after every stand. With gcov, every executable line of the
 merged routines must run, except those in UNREACHABLE.
@@ -30,7 +31,10 @@ from compare_outputs import compare_directories
 from initre_decks import GROUPS, card
 
 METRIC = ("BC", "ON")
-ROUTINES = {"FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"), "DBSSTANDIN": ("DBSSTANDIN",)}
+ROUTINES = {"FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"), "DBSSTANDIN": ("DBSSTANDIN",),
+            "MISIN": ("MISIN", "MISKEY", "MISIN0")}
+MODULES = ("FMIN", "DBSSTANDIN", "MISIN", "MISIN0")
+NO_MISTLETOE = ("CS", "LS", "NE", "ON", "SN")
 HEAD = ["STDIDENT", "PROBE    READER DIRECT PARITY", card("INVYEAR", 2001), card("NUMCYCLE", 2), *GROUPS]
 
 DRIVER = """\
@@ -76,6 +80,13 @@ program CHECK_READERS
   use DBSSTANDIN_FAMILY_MOD, only: DBSSTANDIN_FAMILY
   use DBSSTANDIN_VDBSQLITE_MOD, only: DBSSTANDIN_VDBSQLITE
   use DBSSTANDIN_METRIC_MOD, only: DBSSTANDIN_METRIC
+  use EXMIST_MOD, only: MISIN_BIND, MISIN0_BIND, MISKEY_BIND, MISKEY
+  use MISIN_FAMILY_MOD, only: MISIN_FAMILY, MISKEY_FAMILY
+  use MISIN_BC_MOD, only: MISIN_BC, MISKEY_BC
+  use MISIN_MISTOE_MOD, only: MISIN_MISTOE, MISKEY_MISTOE
+  use MISIN0_FAMILY_MOD, only: MISIN0_FAMILY
+  use MISIN0_BC_MOD, only: MISIN0_BC
+  use MISIN0_MISTOE_MOD, only: MISIN0_MISTOE
   implicit none
   character(len=2) :: VARIANT
   character(len=8) :: TEXT
@@ -114,6 +125,21 @@ program CHECK_READERS
      call FMKEYRDR_BIND(FMKEYRDR_BASE)
      call DBSSTANDIN_BIND(DBSSTANDIN_VDBSQLITE)
   end if
+  if (all(VARIANT /= ['CS','LS','NE','ON','SN'])) then
+     if (WHICH == 'new') then
+        call MISIN_BIND(MISIN_FAMILY)
+        call MISKEY_BIND(MISKEY_FAMILY)
+        call MISIN0_BIND(MISIN0_FAMILY)
+     else if (VARIANT == 'BC') then
+        call MISIN_BIND(MISIN_BC)
+        call MISKEY_BIND(MISKEY_BC)
+        call MISIN0_BIND(MISIN0_BC)
+     else
+        call MISIN_BIND(MISIN_MISTOE)
+        call MISKEY_BIND(MISKEY_MISTOE)
+        call MISIN0_BIND(MISIN0_MISTOE)
+     end if
+  end if
   call fvsSetCmdLine(COMMAND,len(COMMAND),STATUS)
   if (STATUS /= 0) error stop 'cmdline'
   call fvsRestart(RESTART)
@@ -122,6 +148,11 @@ program CHECK_READERS
   open(newunit=UNIT,file='probe.state',status='replace',access='stream',form='unformatted')
   do I = 1,merge(56,54,METRIC)
      call FMKEY(I,TEXT)
+     write(UNIT) TEXT
+  end do
+  do I = 1,merge(30,11,VARIANT == 'BC')
+     TEXT = ' '
+     call MISKEY(I,TEXT)
      write(UNIT) TEXT
   end do
   do I = 1,10
@@ -142,6 +173,11 @@ end program
 
 # Lines that no input reaches.
 UNREACHABLE = {
+    "call ERRGRO(.true.,6)": "KEYRDR never returns code 1",
+    "if (IPRMPT.ne.2) then": "MISIN's IPRMPT is always 0",
+    "call KEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD)": "MISIN's IPRMPT is always 0",
+    "call ERRGRO (.true.,25)": "MISIN's IPRMPT is always 0",
+    "&IPRMPT,IRECNT,ICYC)": "MISIN's IPRMPT is always 0",
     "call ERRGRO (.true.,6)": "FMKEYRDR never returns code 1",
     "call GROHED (IOUT)": "the stand reader has printed the heading",
     "write (IOUT,12)": "the stand reader has printed the heading",
@@ -288,7 +324,77 @@ def stand_decks(variant: str) -> dict[str, list]:
     return decks
 
 
-DECKS = {"FMIN": fire_decks, "DBSSTANDIN": stand_decks}
+# ------------------------------------------------------------ mistletoe decks
+
+MISTLETOE = ("MISTMULT", "MISTHMOD", "MISTPREF", "MISTMORT", "MISTPRT", "MISTGMOD", "MISTOFF", "MISTPINF", "MISTABLE")
+SPATIAL = ("NEWSPRED", "DMCRTHRD", "DMSED", "DMOPAQ", "DMKTUNE", "DMSTUNE", "DMITUNE", "DMETUNE", "DMLIGHT", "DMDEATH",
+           "DMCAP", "DMCLUMP", "DMAUTO", "DMTABLE", "DMOPQMLT", "DMFLOWER", "DMBCI", "DMBCA")
+
+
+def mistletoe_record(rng, name: str) -> list[str]:
+    values = [None if rng.random() < 0.3 else rng.choice((0, 0.5, 1, 1.5, 2, 4, 6, 7, -1)) for _ in range(6)]
+    species = rng.choice((None, 0, 1, 2, 3, "ALL", "PL", "DF", "GRP", "ZZ", 99, -2))
+    if name in MISTLETOE:
+        values[:2] = [rng.choice((None, 0, 1, 2, 2005)), species]
+        if name == "MISTPRT":
+            values[0] = rng.choice((None, 0, 2.5, 5, -1))
+        follow = [" ".join(str(rng.choice((0, 0.5, 0.9, 1, 20))) for _ in range(6))]
+        valid = species in (None, 0, 1, 2, 3, "ALL", "GRP", "PL", "DF")
+        # A rejected species leaves the supplemental record to be read as a keyword.
+        return [card(name, *values), *(follow if name in ("MISTHMOD", "MISTPREF", "MISTGMOD") and valid else [])]
+    if name == "DMCRTHRD":
+        rows = rng.choice(([(0, 0, 1), (0, 1, 1), (1, 1, 1), (1, 1, 2), (1, 2, 2)], [(0, 0, 1)] * 5))
+        return [name, *("".join(str(v).rjust(10) for v in row) for row in rows)]
+    if name == "DMSED":
+        return [card(name, rng.choice((889347, 17, 3)))]
+    if name == "DMLIGHT":
+        rows = []
+        for step in range(rng.choice((1, 2, 4))):
+            x = rng.choice((step / 4, step / 4, step / 4, 1.5, 0))
+            rows.append(card("", x, rng.choice((0, 0.5, 1)), None if rng.random() < 0.2 else x, rng.choice((0, 1, 2))))
+        return [card(name, species), *rows, *([rng.choice(("-999", " "))] if len(rows) < 4 else [])]
+    if name in ("DMCLUMP", "DMAUTO", "DMBCA"):
+        values[0] = rng.choice((None, 1, 2, 2005))
+        if name == "DMAUTO":
+            values[1:3] = [rng.choice((None, 0.4, -0.2, -1)) for _ in range(2)]
+        return [card(name, *values)]
+    if name == "DMBCI":
+        values[:2] = [rng.choice((1, 2, None, 99)), rng.choice((1, 2, 3, "PL"))]
+        follow = ["".join(str(rng.choice((0, 10.5, 50, 120, 3))).rjust(10) for _ in range(4)) for _ in range(3)]
+        return [card(name, *values), *(follow if values[0] in (1, 2) else [])]
+    if name not in ("NEWSPRED", "DMTABLE", "DMOPQMLT"):
+        values[0] = species
+    return [card(name, *values)]
+
+
+def mistletoe_decks(variant: str) -> dict[str, list]:
+    if variant in NO_MISTLETOE:
+        return {}
+    # The U.S. variants must reject the keywords of the spatial model.
+    decks = {}
+    names = [*MISTLETOE, *(SPATIAL if variant == "BC" else ("NEWSPRED", "DMTABLE", "DMCAP"))]
+    for number in range(40 if variant == "BC" else 20):
+        rng = random.Random(f"{variant}{number}")
+        body = [record for _ in range(3) for name in rng.sample(names, len(names)) for record in mistletoe_record(rng, name)]
+        decks[f"mistletoe-{number}/1"] = [*HEAD, "NOTREES", *(["NOECHO"] if number % 4 == 3 else []),
+                                          *(["DEBUG"] if number % 5 == 4 else []), "MISTOE", *body, "END",
+                                          "PROCESS", *HEAD, "NOTREES", "MISTOE", "MISTPRT", "END"]
+    decks["mistletoe-eof/1"] = [*HEAD, "NOTREES", "MISTOE", "MISTOFF", None]
+    for name in ("MISTHMOD", "MISTPREF", "MISTGMOD", *(("DMLIGHT", "DMBCI") if variant == "BC" else ())):
+        decks[f"mistletoe-eof-{name}/1"] = [*HEAD, "NOTREES", "MISTOE", card(name, 1, 1), None]
+    decks["mistletoe-blank/1"] = [*HEAD, "NOTREES", "MISTOE", " MISTOFF", "NOTAKEY", "MISTOFF", "END"]
+    decks["mistletoe-full/1"] = [*HEAD, "NOTREES", "NOECHO", *[card("THINPRSC", 1, 0.9)] * 4100, "ECHO", "MISTOE",
+                                 *(record for name in names for record in mistletoe_record(random.Random(name), name)),
+                                 card("DMCLUMP", 1, 2), "END"]
+    return decks
+
+
+DECKS = {"FMIN": fire_decks, "DBSSTANDIN": stand_decks, "MISIN": mistletoe_decks}
+
+
+def names_written(variant: str) -> int:
+    """Keyword names that the driver writes before the first stand."""
+    return (56 if variant in METRIC else 54) + (30 if variant == "BC" else 11)
 
 
 def text(records: list) -> str:
@@ -338,7 +444,7 @@ def coverage(build: Path, source: Path) -> list[str]:
     missed = [(int(n), code.strip()) for count, n, code in rows if count.strip().startswith("#")]
     ran = sum(count.strip().rstrip("*").isdigit() for count, _, _ in rows)
     skipped = {n for n, code in missed if code in UNREACHABLE}
-    skipped |= {n for n, code in missed if code == "goto 10" and n - 1 in skipped}
+    skipped |= {n for n, code in missed if code in ("goto 10", "go to 50") and {n - 1, n - 2} & skipped}
     print(f"  {source.name}: {ran} lines ran, {len(skipped)} cannot", flush=True)
     return [f"{source.name}:{n}: not run: {code}" for n, code in missed if n not in skipped]
 
@@ -351,10 +457,10 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
         (work / "driver.f90").write_text(DRIVER)
         table, sources, everyone = work / "symbols.txt", {}, []
         names = symbol_table(library, table)
-        for family in ROUTINES:
+        for family in MODULES:
             source, revision = FAMILIES[family]
             rows = provenance(family, source)
-            everyone = sorted(v for _, _, served in rows for v in served)
+            everyone = sorted({*everyone, *(v for _, _, served in rows for v in served)})
             sources[family] = [ROOT / source]
             for _, path, _ in rows:
                 (work / Path(path).name).write_text(git_show(revision, path))
@@ -391,7 +497,7 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
             stable = [i for i, name in enumerate(names)
                       if not UNSTABLE.search(name) and re.match(r"__\w+_MOD_|[a-z_0-9]+\.\d+$|equiv", name)
                       and all(r[at + 1 + i] == group[0][at + 1 + i] for metric, group in repeats.items() for r in group
-                              for at in range(56 if metric else 54, len(r), width))]
+                              for at in range(names_written("BC" if metric else "IE"), len(r), width))]
             for path in build.glob("*.gcda"):
                 path.unlink()
             for family in families:
@@ -401,7 +507,7 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
                     variant, name, deck = job
                     return compare_case(f"{variant} {name}", launcher(variant, name, deck),
                                         build / variant / name.replace("/", "_"), names, stable,
-                                        56 if variant in METRIC else 54)
+                                        names_written(variant))
 
                 with ThreadPoolExecutor(8) as pool:
                     errors = [error for error in pool.map(compare, cases) if error]
@@ -409,8 +515,9 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
                     raise SystemExit("\n".join(errors[:12] + [f"{len(errors)} of {len(cases)} {family} {setting} cases failed"]))
                 print(f"PASS {family} {setting}: {len(cases)} cases, {len(stable)} storage symbols after every stand", flush=True)
                 if setting == "gcov" and selected == everyone:
-                    if problems := coverage(build, sources[family][0]):
-                        raise SystemExit("\n".join(problems))
+                    for module in (m for m in MODULES if m.rstrip("0") == family):
+                        if problems := coverage(build, sources[module][0]):
+                            raise SystemExit("\n".join(problems))
 
 
 def main() -> None:

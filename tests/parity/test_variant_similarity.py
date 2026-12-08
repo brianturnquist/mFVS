@@ -86,7 +86,6 @@ class LiveReport(unittest.TestCase):
 
     def test_dispatched_names_join_their_files(self) -> None:
         families = {f["family"]: f for f in self.report["families"]}
-        self.assertIn("formcl+formcl_fvs", families)
         self.assertIn("fvsvol+varvol", families)
 
     def test_merged_families_are_listed_not_measured(self) -> None:

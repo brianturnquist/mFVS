@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except two.** 63 is a
+**As of 8 December 2026, every entry is closed except nine.** 162 to 168 wait for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4466,3 +4466,80 @@ NMV distribution but the last is 0, and the total is still 50 m3/ha.
 **Status.** Repaired 8 December 2026 (FIX13). The row prints `OBFREM` and its species. In `Hardwood`, the total is 37
 instead of 84 m3/ha. With a board-foot method other than 8, the row now shows board feet per hectare, still labeled
 `CU M`, as the current-stand row and the summary already did. VOLS scales them for this on purpose.
+
+## 162. BC keeps the mistletoe DBH threshold from the previous stand
+
+**Variants.** BC. Also in official FVS (`canada/newmist/misin0.f`).
+
+**Location.** `vbase/misin0_family_mod.f90`. The U.S. variants set `DMRMIN`, the smallest tree counted in the mistletoe
+reports, to 1 inch for every stand. BC does not set it.
+
+**Confirmation.** MISTPRT without a value used 0 in the first stand. After a stand with `MISTPRT 5`, it used 5 cm.
+
+**Status.** Open (FIX14). Found in MRG04c.
+
+## 163. ECON gets an unset tree number with ORGANON volumes
+
+**Variants.** OC and OP with ORGVOLS and ECON. Also in official FVS (`organon/vols.f:290`).
+
+**Location.** `vbase/vols_family_mod.f90`. The ORGANON branch passes `IT` to ECVOL, but only the other branches set it.
+
+**Confirmation.** OC ran with ORGVOLS. With ECON as well, it stopped with a segmentation fault.
+
+**Status.** Open (FIX14). Found in MRG04d.
+
+## 164. CI uses the wrong forest for two reservations
+
+**Variants.** CI. Also in official FVS (`ci/forkod.f:56, 61`).
+
+**Location.** `vbase/forkod_family_mod.f90`. Duck Valley (7721) and Fort Hall (8107) both become Payette (406). The messages
+and comments say Boise (402) and Sawtooth (414).
+
+**Confirmation.** Both stands report location 406 right after the message that names the other forest.
+
+**Status.** Open (FIX14). Found in MRG04e.
+
+## 165. NC repeats a warning about the vegetation reference code
+
+**Variants.** NC. Also in official FVS (`nc/habtyp.f:209-225`).
+
+**Location.** `vbase/habtyp_family_mod.f90`. CA and SO test `PCOMX` to keep a second call from repeating the warnings. NC
+tests `PCOM`, which never holds that mark.
+
+**Confirmation.** An unknown code and reference give three warnings in NC and two in CA. Results do not change.
+
+**Status.** Open (FIX14). Found in MRG04e.
+
+## 166. A negative habitat number reads outside the code list
+
+**Variants.** CA, NC, OC, SO (Region 5 forests), TT, UT and WS. Also in official FVS (`ut/habtyp.f:215`).
+
+**Location.** `vbase/habtyp_family_mod.f90`. A code that is not found is used as a position in the list if it is not above
+the list's length. Negative numbers pass this test.
+
+**Confirmation.** In UT, habitat -40 was accepted, and the listing showed unreadable characters as its code.
+
+**Status.** Open (FIX14). Found in MRG04e.
+
+## 167. ORGANON board-foot volume can stop the run
+
+**Variants.** OP with ORGVOLS. OC ran with the same trees. Also in official FVS, by its source (`organon/voleqns.f:844`).
+
+**Location.** `organon/voleqns.f90`, SCRIB_VOL. `EXP(A3*(HABH/DOB)**2)` underflows for a thin, tall stem, and
+underflow stops the run.
+
+**Confirmation.** The `OPFix08b` trees with `ORGVOLS 1` stop at inventory. No test deck uses ORGVOLS.
+
+**Status.** Open (FIX14). Found in MRG04d.
+
+## 168. With FIAVBC, ORGANON variants apply defect differently
+
+**Variants.** OC and OP, or the other western variants. Also in official FVS (`organon/vols.f:452, 537`, `ie/vols.f:424`).
+
+**Location.** `vbase/vols_family_mod.f90`. With FIAVBC, OC and OP reduce sawlog cubic volume by the board-foot defect, and
+leave out the cubic defect. The other western variants do the opposite. Which is intended is not known.
+
+**Confirmation.** With a 40 percent BFDEFECT, OP's sawlog volume at inventory falls from 597 to 358 cubic feet per acre.
+PN's, for the same trees, stays at 597. The cubic part is by source.
+
+**Status.** Open (FIX14, needs a decision). Found in MRG04d.

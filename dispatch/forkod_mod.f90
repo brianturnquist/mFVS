@@ -5,13 +5,10 @@
 ! Per-variant dispatcher for FORKOD (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: FORKOD_AK (AK); FORKOD_BC (BC); FORKOD_BM (BM); FORKOD_CA
-! (CA, OC); FORKOD_CI (CI); FORKOD_CR (CR); FORKOD_CS (CS); FORKOD_EC (EC);
-! FORKOD_EM (EM); FORKOD_IE (IE); FORKOD_KT (KT); FORKOD_LS (LS); FORKOD_NC
-! (NC); FORKOD_NE (NE); FORKOD_ON (ON); FORKOD_PN (OP, PN); FORKOD_SN (SN);
-! FORKOD_SO (SO); FORKOD_TT (TT); FORKOD_UT (UT); FORKOD_WC (WC); FORKOD_WS
-! (WS). dispatch/forkod_ext.f90 keeps the legacy external symbols (FORKOD) for
-! callers outside the model.
+! Implementations: FORKOD_AK (AK); FORKOD_BC (BC); FORKOD_FAMILY (BM, CA, CI,
+! CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS);
+! FORKOD_KT (KT); FORKOD_SN (SN). dispatch/forkod_ext.f90 keeps the legacy
+! external symbols (FORKOD) for callers outside the model.
 module FORKOD_MOD
   implicit none
   private

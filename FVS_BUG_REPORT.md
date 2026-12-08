@@ -379,6 +379,31 @@ and other data is overwritten.
 
 **Suggested fix:** list `RTCUFV,RMCUFV,BFV(I)`, as line 383 does.
 
+### 141. ORGVOLS with ECON crashes
+
+**Variants:** OC, OP. **Evidence:** mFVS (OC). **Fix:** Proposed. **mFVS:** 163.
+
+`organon/vols.f:290-291`. The ORGANON branch calls ECVOL with tree number `IT`, which only the other branches set.
+
+**Suggested fix:** set `IT=I` at the start of the branch.
+
+### 142. ORGVOLS can stop on a thin, tall tree
+
+**Variants:** OP, and by its source OC. **Evidence:** mFVS (OP). **Fix:** Proposed. **mFVS:** 167.
+
+`organon/voleqns.f:844`. `EXP(A3*(HABH/DOB)**2)` underflows, and the makefile traps underflow.
+
+**Suggested fix:** limit the exponent, for example to -80.
+
+### 143. A negative habitat number reads outside the code list
+
+**Variants:** CA, NC, OC, SO, TT, UT, WS. **Evidence:** mFVS (UT). **Fix:** Proposed. **mFVS:** 166.
+
+`ut/habtyp.f:215` and the same test in the other variants. A code that is not found is used as a list position if
+`IHB.LE.NR4`, so negative numbers are accepted.
+
+**Suggested fix:** also require `IHB.GT.0`. In CA, NC and SO, use this only for the Region 5 list.
+
 ### 15. Reading continues after an invalid COMPUTE name
 
 **Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 76.
@@ -730,6 +755,23 @@ biomass and carbon are calculated with it. The keyword guide says VOLEQNUM has n
 
 **Suggested fix:** remove the test of `VEQNNC(ISPC)` from the method 10 branch, as in the other variants.
 
+### 144. CI uses the wrong forest for two reservations
+
+**Variants:** CI. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 164.
+
+`ci/forkod.f:56, 61`. Duck Valley (7721) and Fort Hall (8107) both get `IFOR=3`, Payette (406). The messages and comments
+say Boise (402) and Sawtooth (414).
+
+**Suggested fix:** use `IFOR=2` and `IFOR=6`.
+
+### 145. With FIAVBC, OC and OP apply defect differently from other western variants
+
+**Variants:** western U.S. variants. **Evidence:** mFVS (OP, PN) for sawlog volume, source for the rest.
+**Fix:** none suggested. **mFVS:** 168.
+
+`organon/vols.f:452, 537`, `ie/vols.f:424`. With FIAVBC, OC and OP reduce sawlog cubic volume by the board-foot defect and
+leave out the cubic defect. The other western variants do the opposite. One of the two must be unintended.
+
 ### 136. FMORTMLT without a multiplier prevents all fire mortality
 
 **Variants:** U.S. variants. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 158.
@@ -994,6 +1036,15 @@ every later row is lost.
 **Suggested fix:** roll back before each early return, if the writer began the
 transaction. Double the apostrophes in stand IDs, or bind the IDs as parameters.
 
+### 146. NC repeats a warning about the vegetation reference code
+
+**Variants:** NC. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 165.
+
+`nc/habtyp.f:209-225`. CA and SO test `PCOMX` so that a second call does not repeat the warnings. NC tests `PCOM`, which
+never holds `2NDPASS`.
+
+**Suggested fix:** use `PCOMX` in the four tests.
+
 ### 46. TT reads its location code from an empty table
 
 **Variants:** TT. **Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 11.
@@ -1176,6 +1227,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Used in mFVS | 153 |
 | 138 | BC, ON | `metric/vbase/disply.f:153, 163` | After a thinning, the merchantable removal row prints its species shares with the species codes of the total volume. Use `IOSPMR` | mFVS | Used in mFVS | 160 |
 | 139 | ON | `metric/vbase/disply.f:166` | After a thinning, the net volume (NMV) total is the merchantable total. Use `OBFREM(7)`, and add `(OSPBR(I),IOSPBR(I),I=1,4)` to list the species | mFVS | Used in mFVS | 161 |
+| 140 | BC | `canada/newmist/misin0.f` | `DMRMIN` is not reset, so MISTPRT without a value uses 0 in the first stand and the previous stand's threshold later. Set `DMRMIN = 1.0`, as in `mistoe/misin0.f` | mFVS | Proposed | 162 |
 
 #### Entry 73: event-monitor units
 

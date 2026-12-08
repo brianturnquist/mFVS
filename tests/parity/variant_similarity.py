@@ -12,7 +12,7 @@ Implementations and families
   or shared-directory tag (htgf_ie_mod.f90, fmcblk_base_mod.f90) or if fewer
   than all 24 defaults reach it (fire/sn/fmcblk_mod.f90). Its family is the
   file stem without that tag and without `_mod`; families whose files bind
-  the same dispatched name are joined (FORMCL_BASE and FORMCL_FVS_BM).
+  the same dispatched name are joined (VARVOL_ON and FVSVOL_VVOLUME).
   Dispatchers, stubs, native initializer wrappers and legacy `_CHECKED`
   wrappers are not candidates: a
   stub is the absence of an extension, and a wrapper only forwards to the
@@ -273,7 +273,7 @@ def build_report(index: dict | None = None) -> dict:
             candidates.append((key, path))
 
     # Files that implement the same dispatched name belong to one family
-    # (FORMCL_BASE beside FORMCL_FVS_BM; VARVOL_ON beside FVSVOL_VVOLUME).
+    # (VARVOL_ON beside FVSVOL_VVOLUME).
     parent = {key: key for key, _ in candidates}
 
     def find(key: str) -> str:

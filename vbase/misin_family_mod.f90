@@ -1,25 +1,38 @@
-!============================!
-!   metric/newmist : misin   !
-!============================!
-! METRIC-NEWMIST $Id$
-! BC implementation of MISIN, MISKEY (SP08 + MOD14), renamed MISIN_BC,
-! MISKEY_BC. The BC BINDIMPL routine binds them to the dispatcher in
-! dispatch/exmist_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module MISIN_BC_MOD
+!=============================!
+!   Read mistletoe keywords   !
+!=============================!
+! MISIN reads the keywords between MISTOE and END. MISKEY returns a keyword's
+! name. BC also has the keywords of the spatial spread model (NEWSPRED) and of
+! biological control.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG04c).
+!   MISIN_BC  metric/newmist/misin.f  BC
+!   MISIN_MISTOE  mistoe/misin.f  AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
+module MISIN_FAMILY_MOD
   implicit none
   private
-  public :: MISIN_BC, MISKEY_BC
+  public :: MISIN_FAMILY, MISKEY_FAMILY
+
+  ! The U.S. variants use the first 11 keywords.
+  integer, parameter :: ISIZE = 30, ISIZE_US = 11
+  character(len=8), parameter :: TABLE(ISIZE) = (/&
+       &'MISTMULT','MISTHMOD','END     ','MISTPREF','MISTMORT',&
+       &'MISTPRT ','MISTGMOD','MISTOFF ','        ','MISTPINF',&
+       &'MISTABLE','NEWSPRED','DMCRTHRD','DMSED   ','DMOPAQ  ',&
+       &'DMKTUNE ','DMSTUNE ','DMITUNE ','DMETUNE ','DMLIGHT ',&
+       &'DMDEATH ','DMCAP   ','DMCLUMP ','DMAUTO  ','DMTABLE ',&
+       &'        ','DMOPQMLT','DMFLOWER','DMBCI   ','DMBCA   '/)
 
 contains
 
-  subroutine MISIN_BC(PASKEY,ARRAY,LNOTBK,LKECHO)
+  subroutine MISIN_FAMILY(PASKEY,ARRAY,LNOTBK,LKECHO)
     use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use KEYRDR_MOD, only: KEYRDR
     use FNDKEY_MOD, only: FNDKEY
     use MISTPRT_MOD, only: MISTPRT
-    use VARCFG_MOD, only: CFG_MAXSP
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     use DMRANN_MOD, only: DMRNSD
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
@@ -31,7 +44,7 @@ contains
     use DMCOM_MOD, only: ACTIVE, MESH, MXHT, DMTINY, MAXBC, LDETAIL, NEWMOD, DMDMR, DMOPQM, &
          &DMOPAQ, DMLTRX, DMLTNP, DMKTUN, DMETUN, DMSTUN, DMITUN, DMFLWR, DMCAP, DMDETH, BC
     use PLOT_MOD, only: NSP, ITYPE
-    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, YR
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     !  Purpose:
@@ -46,14 +59,12 @@ contains
     !  Local variable definitions:
     !     DEBUG:  Logical flag to turn debug on and off.
     !     IDT:    Temporary variable to hold date from keyword.
-    !     ISIZE:  Size of a keyword entry (10 bytes).
     !     ISPL:   Numeric species code.
     !     KARD:   Character buffer returned from KEYRDR.
-    !     KEY:    Keyword number used in MISKEY entry point call list.
     !     KEYWRD: Character buffer to hold local copy of PASKEY.
     !     KODE:   Error code passed back from keyword reading routines.
     !     NUMBER: Keyword number passed back from FNDKEY.
-    !     TABLE:  Character array of possible keywords.
+    !     NKEYS:  Number of keywords in TABLE that the variant uses.
 
     !  Common block variables and parameters:
 
@@ -137,37 +148,28 @@ contains
 
 
     !.... Variable declarations.
-
     ! Variables
-    integer :: ISIZE
-    parameter (ISIZE = 30)
-
+    integer :: NKEYS
     logical :: LNOTBK(12),DEBUG,LCHK(2),LOK,LKECHO
-    integer :: I,IDT,ISPL,KEY,KODE,NUMBR,IKD,IPRMPT
+    integer :: I,IDT,ISPL,KODE,NUMBR,IKD,IPRMPT
     integer :: LTNP(2),ERRT(2),J,K,M,N,P,IRTNCD
     integer :: DMT(5,3)
     real    :: DMLRX(2,2,4),X
     real    :: ARRAY(12)
-    character(len=8) :: TABLE(ISIZE)
     character(len=8) :: KEYWRD
     character(len=8) :: PASKEY
     character(len=8) :: LTNM
     character(len=10) :: KARD(12)
     character(len=8) :: RTYPE(2)
 
-    !.... Data statements.
+    !.... BC also uses the spatial model's keywords.
 
-    data TABLE/&
-         &'MISTMULT','MISTHMOD','END     ','MISTPREF','MISTMORT',&
-         &'MISTPRT ','MISTGMOD','MISTOFF ','        ','MISTPINF',&
-         &'MISTABLE','NEWSPRED','DMCRTHRD','DMSED   ','DMOPAQ  ',&
-         &'DMKTUNE ','DMSTUNE ','DMITUNE ','DMETUNE ','DMLIGHT ',&
-         &'DMDEATH ','DMCAP   ','DMCLUMP ','DMAUTO  ','DMTABLE ',&
-         &'        ','DMOPQMLT','DMFLOWER','DMBCI   ','DMBCA   '/
-
-    !.... Initialize variable NEWMOD.
-
-    NEWMOD = .false.
+    if (CFG_VARIANTCD.eq.'BC') then
+       NKEYS = ISIZE
+       NEWMOD = .false.
+    else
+       NKEYS = ISIZE_US
+    end if
 
     !.... See 'OPLIST' for arrays with OPNEW values and all that
     !.... weird stuff in arrays ITRSL1() and ITRSL2().
@@ -202,7 +204,7 @@ contains
        go to 50
     end if
 
-    call FNDKEY(NUMBR,KEYWRD,TABLE,ISIZE,KODE,DEBUG,JOSTND)
+    call FNDKEY(NUMBR,KEYWRD,TABLE,NKEYS,KODE,DEBUG,JOSTND)
 
     !.... Return codes; 0=no error, 1=keyword not found.
 
@@ -224,7 +226,7 @@ contains
     70 continue
     go to( 100, 200, 300, 400, 500, 600, 700, 800, 900,1000,&
          &1100,1200,1300,1400,1500,1600,1700,1800,1900,2000,&
-         &2100,2200,2300,2400,2500,2600,2700,2800,2900,3000),&
+         &2100,2200,2300,2400,2500, 900,2700,2800,2900,3000),&
          &NUMBR
 
     !.... Option number 1: MISTMULT.
@@ -511,7 +513,7 @@ contains
 
     go to 50
 
-    !.... Option  number 9: ** OPEN SPOT
+    !.... Options number 9 and 26: ** OPEN SPOTS
 
     900 continue
 
@@ -1298,16 +1300,6 @@ contains
     2501 format(/A8,'  DM-Treelist table printing is on')
     go to 50
 
-    !     Option 26: SAREA
-    !     The area of the stand, used for selecting the likelihood of being
-    !     selected as a target record.
-
-    2600 continue
-
-    ! >> DEFUNCT <<
-
-    go to 50
-
     !     Option 27: DMOPQMLT
     !     Change the relative default opacity of all species. Use this to
     !     calibrate the relative values of DMOPAQ().
@@ -1494,15 +1486,17 @@ contains
 
     if (DEBUG)write(JOSTND,9010)ICYC
     9010 format(' End MISIN: Cycle = ',I5)
-    go to 9020
 
-    !.... Special entry to retrieve keywords.
-
-    entry MISKEY_BC(KEY,PASKEY)
-    PASKEY = TABLE(KEY)
-
-    9020 continue
     return
-  end subroutine MISIN_BC
+  end subroutine MISIN_FAMILY
 
-end module MISIN_BC_MOD
+  subroutine MISKEY_FAMILY(KEY,PASKEY)
+    implicit none
+
+    integer :: KEY
+    character(len=8) :: PASKEY
+
+    PASKEY = TABLE(KEY)
+  end subroutine MISKEY_FAMILY
+
+end module MISIN_FAMILY_MOD

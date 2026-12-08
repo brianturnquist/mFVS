@@ -77,7 +77,7 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     merged = {(f"{routine}_{table}", variant): merged_symbol(routine, table)
               for family, (source, _) in FAMILIES.items()
               for field in DISPATCH_FIELDS.get(family, ())
-              for routine in (field.split("_ARGS", 1)[0],)
+              for routine in (re.split("_ARGS|_LEN", field)[0],)
               for table, _, served in provenance(family, source) for variant in served}
     for code, row in rows.items():
         lower = code.lower()
@@ -86,6 +86,9 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         binder = Path(native).parent.parent / f"bindimpl_{lower}_mod.f90"
         bindings = git(ROOT, "show", f"{SP14}:{binder.as_posix()}")
         expected = dict(re.findall(r"(?m)^ *call (\w+)_BIND\((\w+)\)", bindings))
+        # Unused routines that later tasks removed.
+        for name in ("CUTSTK", "GETEQN_LEN10", "GETEQN_LEN11"):
+            expected.pop(name, None)
         # MRG02 onwards: a merged family replaces the implementations its
         # provenance header lists, for exactly the variants listed there.
         expected = {key: merged.get((value, code), value) for key, value in expected.items()}

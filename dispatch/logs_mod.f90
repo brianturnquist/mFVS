@@ -5,12 +5,11 @@
 ! Per-variant dispatcher for LOGS (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: LOGS_AK (AK); LOGS_EM (BM, EC, EM, TT); LOGS_KT (KT);
-! LOGS_NC (CS, LS, NC, SN); LOGS_UT (UT); LOGS_VBASE (CA, CI, CR, IE, NE, OC,
-! OP, PN, SO, WC); LOGS_WS (WS). LOGS has implementations with different
-! argument lists, so its name is a generic interface with one specific per
-! argument list and no legacy external symbol; each variant binds only the
-! specific its implementation has.
+! Implementations: LOGS_EM (BM, EC, EM, TT); LOGS_FAMILY (AK, CA, CI, CR, IE,
+! KT, NE, OC, OP, PN, SO, UT, WC, WS); LOGS_NC (CS, LS, NC, SN). LOGS has
+! implementations with different argument lists, so its name is a generic
+! interface with one specific per argument list and no legacy external
+! symbol; each variant binds only the specific its implementation has.
 module LOGS_MOD
   implicit none
   private

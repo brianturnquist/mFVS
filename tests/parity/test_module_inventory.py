@@ -130,7 +130,7 @@ class ModuleInventoryChecks(unittest.TestCase):
         self.assertNotIn("MODEL", debug["declarations"])
 
     def test_statement_functions_and_entry_dummies_are_scoped(self) -> None:
-        logs = self.unit("ak/logs_ak_mod.f90", "LOGS_AK")
+        logs = self.unit("vbase/logs_family_mod.f90", "LOGS_FAMILY")
         self.assertIn("DIBAHI", {f["name"] for f in logs["statement_functions"]})
         self.assertTrue(any(c["name"] == "DIBAHI" and c["boundary"] == "statement-function" for c in logs["calls"]))
         crown = self.unit("canada/bc/crown_bc_mod.f90", "CRNMD")

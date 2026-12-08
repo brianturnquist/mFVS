@@ -1,28 +1,21 @@
-!=============================!
-!   canada/newmist : misin0   !
-!=============================!
-! CANADA-NEWMIST $Id$
-! BC implementation of MISIN0 (SP08 + MOD14), renamed MISIN0_BC. The BC
-! BINDIMPL routine binds it to the dispatcher in dispatch/exmist_mod.f90 when
-! the program is loaded; callers use the dispatcher. The bodies are unchanged.
-module MISIN0_BC_MOD
+!=====================================!
+!   Initialize mistletoe parameters   !
+!=====================================!
+! BC also initializes its spatial spread model and biological control agents.
+! It keeps DMRMIN from the previous stand (bug 162).
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG04c).
+!   MISIN0_BC  canada/newmist/misin0.f  BC
+!   MISIN0_MISTOE  mistoe/misin0.f  AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS
+module MISIN0_FAMILY_MOD
   implicit none
   private
-  public :: MISIN0_BC
+  public :: MISIN0_FAMILY
 
 contains
 
-  subroutine MISIN0_BC
-    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
-    use DMINITBC_MOD, only: DMINIT
-    use DMCOM_MOD, only: ACTIVE, MAXBC, NEWMOD, BC
-    use MISCOM_MOD, only: FSTMIS, FSTTBL, MISFLG, PRTMIS, USEMRT, MISCYC, IMOUT1, IMOUT2, &
-         &IMOUT3, IMOUT4, JRAN, IDMSOUT, IMIST, DMMMLT, DMMTPA, PRFMST, YNGMLT, YPLMLT
-    use CONTRL_MOD, only: YR
-    implicit none
-
-    !  **MISIN0--    Date of last revision:  04/01/11
-    !                Spatial model
+  subroutine MISIN0_FAMILY
 
     !  Purpose:
     !     Mistletoe parameter initialization routine. This routine is
@@ -42,11 +35,11 @@ contains
     !     ICYC:   From CONTRL; cycle index number.
     !     IMIST:  From MISCOM; array containing current tree DMR.
     !     JOSTND: From CONTRL; logical unit number for stand output.
-    !     JRAN:   From MISCOM; seed value for random number generator.
+    !     JRAN:   From MISCOM; seed for DM random number generator.
     !     MAXCYC: From PRGPRM; maximum # cycles.
     !     MAXSP:  From PRGPRM; maximum # species.
     !     MAXTRE: From PRGPRM; maximum # tree records.
-    !     MISCYC: From MISCOM; logical array used in MISDGF and MISHGF
+    !     MISCYC: From MISCOM; logical array used in MISDGF and MISHGF.
     !     MISFLG: From MISCOM; logical flag for turning mistletoe on/off.
     !     PRFMST: From MISCOM; species removal preference due to DM array.
     !     PRTMIS: From MISCOM; log. flag for turning DM printing on/off.
@@ -54,7 +47,7 @@ contains
     !     YNGMLT: From MISCOM; DM spread probability(-) multplier.
     !     YPLMLT: From MISCOM; DM spread probability(+) multplier.
 
-    !   Revision History :
+    !  Revision History :
     !     03/01/95 - Lance R. David (MAG)
     !                Initialization of real variable array DMGMLT (size
     !                MAXSP) to 1.0 removed due to change MISTGMOD keyword.
@@ -72,6 +65,13 @@ contains
     !                Don Robinson)
     !     04/01/11 - Lance R. David (FMSC)
     !                Added dimension of MISCYC array.
+
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE, CFG_VARIANTCD
+    use DMINITBC_MOD, only: DMINIT
+    use DMCOM_MOD, only: ACTIVE, MAXBC, BC
+    use MISCOM_MOD, only: FSTMIS, FSTTBL, MISFLG, PRTMIS, USEMRT, MISCYC, IMOUT1, IMOUT2, &
+         &IMOUT3, IMOUT4, JRAN, IDMSOUT, IMIST, DMRMIN, DMMMLT, DMMTPA, PRFMST, YNGMLT, YPLMLT
+    implicit none
 
     !.... Parameter statements.
 
@@ -94,8 +94,8 @@ contains
 
     !.... Mistletoe model initializations.
 
+    if (CFG_VARIANTCD.ne.'BC') DMRMIN = 1.0
     PRTMIS = .false.
-    NEWMOD = .false.
     FSTMIS = .true.
     FSTTBL = .true.
     MISFLG = .true.
@@ -131,23 +131,28 @@ contains
     IMOUT3 = 0
     IMOUT4 = 0
 
-    !     INITIALIZE THE BIOLOGICAL CONTROL AGENTS
+    if (CFG_VARIANTCD.eq.'BC') then
 
-    do I = 1,MAXBC
-       BC(I)%Spp = 0
-       do J = 1,ACTIVE
-          BC(I)%Mort(J) = 0.0
-          BC(I)%Suprs(J) = 0.0
-          BC(I)%Yr(J) = 0.0
-          BC(I)%HfLf(J) = 0.0
+       !.... Initialize the biological control agents.
+
+       do I = 1,MAXBC
+          BC(I)%Spp = 0
+          do J = 1,ACTIVE
+             BC(I)%Mort(J) = 0.0
+             BC(I)%Suprs(J) = 0.0
+             BC(I)%Yr(J) = 0.0
+             BC(I)%HfLf(J) = 0.0
+          end do
        end do
-    end do
 
-    !.... Initial new spread and intensification model
+       !.... Initialize the spatial model, including NEWMOD.
 
-    call DMINIT
+       call DMINIT
+    end if
+
+    !.... Common return.
 
     return
-  end subroutine MISIN0_BC
+  end subroutine MISIN0_FAMILY
 
-end module MISIN0_BC_MOD
+end module MISIN0_FAMILY_MOD

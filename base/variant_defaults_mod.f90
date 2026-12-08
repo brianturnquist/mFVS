@@ -5,7 +5,9 @@
 !   together. An omitted specific has no implementation in that default.
 !   The table is consulted once, before any model or keyword code runs.
 module VARIANT_DEFAULTS_MOD
+  use MISIN0_FAMILY_MOD, only: MISIN0_FAMILY
   use MISINT_FAMILY_MOD, only: MISINT_FAMILY
+  use MISIN_FAMILY_MOD, only: MISIN_FAMILY, MISKEY_FAMILY
   use MISTOE_FAMILY_MOD, only: MISTOE_FAMILY
   use VARCFG_MOD, only: SET_VARIANT_CONFIG
   use NATIVE_EXTENTS_MOD
@@ -62,8 +64,7 @@ module VARIANT_DEFAULTS_MOD
   use CFTOPK_FAMILY_MOD, only: CFTOPK_FAMILY
   use CFTOPK_MOD, only: CFTOPK_BIND, CFTOPK_IFACE
   use CFVOL_BC_MOD, only: CFVOL_BC
-  use CFVOL_IE_MOD, only: CFVOL_IE
-  use CFVOL_KT_MOD, only: CFVOL_KT
+  use CFVOL_FAMILY_MOD, only: CFVOL_FAMILY
   use CFVOL_LS_MOD, only: CFVOL_LS
   use CFVOL_MOD, only: CFVOL_BIND, CFVOL_IFACE
   use CLAUESTB_BASE_MOD, only: CLAUESTB_BASE, CLSPVIAB_BASE
@@ -355,37 +356,13 @@ module VARIANT_DEFAULTS_MOD
   use FNDAG_UT_MOD, only: FNDAG_UT
   use FORKOD_AK_MOD, only: FORKOD_AK
   use FORKOD_BC_MOD, only: FORKOD_BC
-  use FORKOD_BM_MOD, only: FORKOD_BM
-  use FORKOD_CA_MOD, only: FORKOD_CA
-  use FORKOD_CI_MOD, only: FORKOD_CI
-  use FORKOD_CR_MOD, only: FORKOD_CR
-  use FORKOD_CS_MOD, only: FORKOD_CS
-  use FORKOD_EC_MOD, only: FORKOD_EC
-  use FORKOD_EM_MOD, only: FORKOD_EM
-  use FORKOD_IE_MOD, only: FORKOD_IE
+  use FORKOD_FAMILY_MOD, only: FORKOD_FAMILY
   use FORKOD_KT_MOD, only: FORKOD_KT
-  use FORKOD_LS_MOD, only: FORKOD_LS
   use FORKOD_MOD, only: FORKOD_BIND, FORKOD_IFACE
-  use FORKOD_NC_MOD, only: FORKOD_NC
-  use FORKOD_NE_MOD, only: FORKOD_NE
-  use FORKOD_ON_MOD, only: FORKOD_ON
-  use FORKOD_PN_MOD, only: FORKOD_PN
   use FORKOD_SN_MOD, only: FORKOD_SN
-  use FORKOD_SO_MOD, only: FORKOD_SO
-  use FORKOD_TT_MOD, only: FORKOD_TT
-  use FORKOD_UT_MOD, only: FORKOD_UT
-  use FORKOD_WC_MOD, only: FORKOD_WC
-  use FORKOD_WS_MOD, only: FORKOD_WS
   use FORMCL_BASE_MOD, only: FORMCL_BASE
-  use FORMCL_FVS_BM_MOD, only: FORMCL_FVS_BM
-  use FORMCL_FVS_CA_MOD, only: FORMCL_FVS_CA
-  use FORMCL_FVS_EC_MOD, only: FORMCL_FVS_EC
-  use FORMCL_FVS_PN_MOD, only: FORMCL_FVS_PN
-  use FORMCL_FVS_SO_MOD, only: FORMCL_FVS_SO
-  use FORMCL_FVS_WC_MOD, only: FORMCL_FVS_WC
-  use FORMCL_IE_MOD, only: FORMCL_IE
+  use FORMCL_FAMILY_MOD, only: FORMCL_FAMILY
   use FORMCL_MOD, only: FORMCL_BIND, FORMCL_IFACE
-  use FORMCL_NC_MOD, only: FORMCL_NC
   use FVSSTD_FAMILY_MOD, only: FVSSTD_FAMILY
   use FVSSTD_MOD, only: FVSSTD_BIND, FVSSTD_IFACE
   use FVSVOL_VVOLUME_MOD, only: NATCRS_VVOLUME, OBFVOL_VVOLUME, OCFVOL_VVOLUME
@@ -394,23 +371,14 @@ module VARIANT_DEFAULTS_MOD
   use GRINIT_MOD, only: GRINIT_BIND, GRINIT_IFACE
   use HABTYP_AK_MOD, only: HABTYP_AK
   use HABTYP_BC_MOD, only: HABTYP_BC
-  use HABTYP_BM_MOD, only: HABTYP_BM
-  use HABTYP_CA_MOD, only: HABTYP_CA
   use HABTYP_CI_MOD, only: HABTYP_CI
   use HABTYP_CR_MOD, only: HABTYP_CR
-  use HABTYP_EC_MOD, only: HABTYP_EC
   use HABTYP_EM_MOD, only: HABTYP_EM
+  use HABTYP_FAMILY_MOD, only: HABTYP_FAMILY
   use HABTYP_IE_MOD, only: HABTYP_IE
   use HABTYP_KT_MOD, only: HABTYP_KT
-  use HABTYP_LS_MOD, only: HABTYP_LS
   use HABTYP_MOD, only: HABTYP_LEN10_BIND, HABTYP_LEN10_IFACE, HABTYP_LEN20_BIND, HABTYP_LEN20_IFACE
-  use HABTYP_NC_MOD, only: HABTYP_NC
-  use HABTYP_PN_MOD, only: HABTYP_PN
   use HABTYP_SN_MOD, only: HABTYP_SN
-  use HABTYP_SO_MOD, only: HABTYP_SO
-  use HABTYP_UT_MOD, only: HABTYP_UT
-  use HABTYP_WC_MOD, only: HABTYP_WC
-  use HABTYP_WS_MOD, only: HABTYP_WS
   use HTCALC_AK_MOD, only: HTCALC_AK
   use HTCALC_BM_MOD, only: HTCALC_BM
   use HTCALC_CA_MOD, only: HTCALC_CA
@@ -464,14 +432,10 @@ module VARIANT_DEFAULTS_MOD
   use HTGF_WS_MOD, only: HTCONS_WS, HTGF_WS
   use INITRE_MOD, only: INITRE_BIND, INITRE_IFACE
   use INITRE_FAMILY_MOD, only: INITRE_FAMILY
-  use LOGS_AK_MOD, only: LOGS_AK
   use LOGS_EM_MOD, only: LOGS_EM
-  use LOGS_KT_MOD, only: LOGS_KT
+  use LOGS_FAMILY_MOD, only: LOGS_FAMILY
   use LOGS_MOD, only: LOGS_ARGS10_BIND, LOGS_ARGS10_IFACE, LOGS_ARGS7_BIND, LOGS_ARGS7_IFACE
   use LOGS_NC_MOD, only: LOGS_NC
-  use LOGS_UT_MOD, only: LOGS_UT
-  use LOGS_VBASE_MOD, only: LOGS_VBASE
-  use LOGS_WS_MOD, only: LOGS_WS
   use MAICAL_AK_MOD, only: MAICAL_AK
   use MAICAL_BM_MOD, only: MAICAL_BM
   use MAICAL_CR_MOD, only: MAICAL_CR
@@ -485,12 +449,8 @@ module VARIANT_DEFAULTS_MOD
   use MISDGF_MISTOE_MOD, only: MISDGF_MISTOE
   use MISGET_MISTOE_MOD, only: MISGET_MISTOE
   use MISHGF_MISTOE_MOD, only: MISHGF_MISTOE
-  use MISIN0_BC_MOD, only: MISIN0_BC
-  use MISIN0_MISTOE_MOD, only: MISIN0_MISTOE
   use MISINF_MISTOE_MOD, only: MISINF_MISTOE
   use MISINT_CR_MOD, only: MISINT_CR
-  use MISIN_BC_MOD, only: MISIN_BC, MISKEY_BC
-  use MISIN_MISTOE_MOD, only: MISIN_MISTOE, MISKEY_MISTOE
   use MISMRT_MISTOE_MOD, only: MISMRT_MISTOE
   use MISPRT_FAMILY_MOD, only: MISPRT_FAMILY
   use MISPUTZ_BC_MOD, only: MISPUTZ_BC, MISPUT_BC
@@ -505,7 +465,6 @@ module VARIANT_DEFAULTS_MOD
        &OCFVOL_IFACE
   use NBOLT_FAMILY_MOD, only: NBOLT_FAMILY
   use NBOLT_MOD, only: NBOLT_BIND, NBOLT_IFACE
-  use NBOLT_SN_MOD, only: NBOLT_SN
   use ORGTAB_VORGANON_MOD, only: ORGTAB_VORGANON
   use ORGTRIP_ORGANON_MOD, only: ORGTRIP_ORGANON
   use ORIN_VORGANON_MOD, only: ORIN_VORGANON
@@ -541,15 +500,10 @@ module VARIANT_DEFAULTS_MOD
   use RDTRES_RD_MOD, only: RDTRES_RD
   use RDTRIP_RD_MOD, only: RDTRIP_RD
   use RDTRP_RD_MOD, only: RDTRP_RD
-  use SICHG_BM_MOD, only: SICHG_BM
   use SICHG_CA_MOD, only: SICHG_CA
-  use SICHG_EC_MOD, only: SICHG_EC
+  use SICHG_FAMILY_MOD, only: SICHG_FAMILY
   use SICHG_MOD, only: SICHG_ARGS3_BIND, SICHG_ARGS3_IFACE, SICHG_ARGS4_BIND, SICHG_ARGS4_IFACE
   use SICHG_NC_MOD, only: SICHG_NC
-  use SICHG_PN_MOD, only: SICHG_PN
-  use SICHG_SO_MOD, only: SICHG_SO
-  use SICHG_WC_MOD, only: SICHG_WC
-  use SICHG_WS_MOD, only: SICHG_WS
   use SITSET_AK_MOD, only: SITSET_AK
   use SITSET_BC_MOD, only: SITSET_BC
   use SITSET_BM_MOD, only: SITSET_BM
@@ -604,10 +558,9 @@ module VARIANT_DEFAULTS_MOD
   use VOLEQDEF_MOD, only: VOLEQDEF_BIND, VOLEQDEF_IFACE
   use VOLEQDEF_NVEL_MOD, only: VOLEQDEF_NVEL
   use VOLS_BC_MOD, only: VOLS_BC
-  use VOLS_IE_MOD, only: VOLS_IE
+  use VOLS_FAMILY_MOD, only: VOLS_FAMILY
   use VOLS_MOD, only: VOLS_BIND, VOLS_IFACE
   use VOLS_ON_MOD, only: VOLS_ON
-  use VOLS_ORGANON_MOD, only: VOLS_ORGANON
 
   implicit none
   private
@@ -948,7 +901,7 @@ contains
            &BRATIO=BRATIO_AK, &
            &CCFCAL=CCFCAL_AK, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_STUB, &
            &CLAUESTB=CLAUESTB_STUB, &
            &CLGET=CLGET_STUB, &
@@ -1052,7 +1005,7 @@ contains
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_AK, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_AK, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_AK, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -1061,11 +1014,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -1114,7 +1067,7 @@ contains
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('BC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_BC, trees=4000, plots=200, &
@@ -1227,11 +1180,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_BC, &
-           &MISIN0=MISIN0_BC, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_BC, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_BC, &
@@ -1291,7 +1244,7 @@ contains
            &BRATIO=BRATIO_BM, &
            &CCFCAL=CCFCAL_BM, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1375,13 +1328,13 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_BM, &
-           &FORMCL=FORMCL_FVS_BM, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_BM, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_BM, &
            &HTCONS=HTCONS_BM, &
            &HTDBH=HTDBH_BM, &
@@ -1396,11 +1349,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -1442,7 +1395,7 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_BM, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_BM, &
            &SMHTGF_ARGS8=SMHTGF_BM, &
            &SNGCOE=SNGCOE_FAMILY, &
@@ -1450,7 +1403,7 @@ contains
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('CA')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CA, trees=3000, plots=500, &
@@ -1464,7 +1417,7 @@ contains
            &BRATIO=BRATIO_CA, &
            &CCFCAL=CCFCAL_CA, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1548,20 +1501,20 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_CA, &
-           &FORMCL=FORMCL_FVS_CA, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_CA, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_CA, &
            &HTCONS=HTCONS_CA, &
            &HTDBH=HTDBH_CA, &
            &HTGF=HTGF_CA, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -1570,11 +1523,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -1626,7 +1579,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('CI')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CI, trees=3000, plots=500, &
@@ -1640,7 +1593,7 @@ contains
            &BRATIO=BRATIO_CI, &
            &CCFCAL=CCFCAL_CI, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1733,7 +1686,7 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_CI, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -1744,7 +1697,7 @@ contains
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_CI, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -1753,11 +1706,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -1807,7 +1760,7 @@ contains
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('CR')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CR, trees=3000, plots=500, &
@@ -1822,7 +1775,7 @@ contains
            &BRATIO=BRATIO_CR, &
            &CCFCAL=CCFCAL_CR, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -1906,7 +1859,7 @@ contains
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FNDAG_ARGS7=FNDAG_CR, &
-           &FORKOD=FORKOD_CR, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -1917,7 +1870,7 @@ contains
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_CR, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_CR, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -1926,11 +1879,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_CR, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -1979,7 +1932,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('CS')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_CS, trees=3000, plots=500, &
@@ -2075,7 +2028,7 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_CS, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -2150,7 +2103,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('EC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_EC, trees=3000, plots=500, &
@@ -2164,7 +2117,7 @@ contains
            &BRATIO=BRATIO_EC, &
            &CCFCAL=CCFCAL_EC, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2248,13 +2201,13 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_EC, &
-           &FORMCL=FORMCL_FVS_EC, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_EC, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_EC, &
            &HTCONS=HTCONS_EC, &
            &HTDBH=HTDBH_EC, &
@@ -2269,11 +2222,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -2316,7 +2269,7 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_EC, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_EC, &
            &SMHTGF_ARGS8_EC=SMHTGF_EC, &
            &SNGCOE=SNGCOE_FAMILY, &
@@ -2325,7 +2278,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('EM')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_EM, trees=3000, plots=500, &
@@ -2340,7 +2293,7 @@ contains
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_EM, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2432,7 +2385,7 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_EM, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -2452,11 +2405,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -2507,7 +2460,7 @@ contains
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('IE')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_IE, trees=3000, plots=500, &
@@ -2522,7 +2475,7 @@ contains
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_IE, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2615,8 +2568,8 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_IE, &
-           &FORMCL=FORMCL_IE, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
@@ -2626,7 +2579,7 @@ contains
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_IE, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -2635,11 +2588,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -2689,7 +2642,7 @@ contains
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('KT')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_KT, trees=3000, plots=500, &
@@ -2703,7 +2656,7 @@ contains
            &BRATIO=BRATIO_KT, &
            &CCFCAL=CCFCAL_KT, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_KT, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -2805,7 +2758,7 @@ contains
            &HTCONS=HTCONS_KT, &
            &HTGF=HTGF_KT, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_KT, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -2814,11 +2767,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -2868,7 +2821,7 @@ contains
            &SPRTHT=SPRTHT_VESTB, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('LS')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_LS, trees=3000, plots=500, &
@@ -2964,13 +2917,13 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_LS, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_LS, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
            &HTDBH=HTDBH_LS, &
@@ -3039,7 +2992,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('NC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_NC, trees=3000, plots=500, &
@@ -3053,7 +3006,7 @@ contains
            &BRATIO=BRATIO_NC, &
            &CCFCAL=CCFCAL_NC, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3137,14 +3090,14 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_NC, &
-           &FORMCL=FORMCL_NC, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_NC, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_NC, &
            &HTCONS=HTCONS_NC, &
            &HTDBH=HTDBH_NC, &
@@ -3159,11 +3112,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -3213,7 +3166,7 @@ contains
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('NE')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_NE, trees=3000, plots=500, &
@@ -3310,7 +3263,7 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_NE, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
@@ -3322,7 +3275,7 @@ contains
            &HTDBH=HTDBH_NE, &
            &HTGF=HTGF_LS, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_STUB, &
            &MISCNT=MISCNT_STUB, &
@@ -3385,7 +3338,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('OC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_OC, trees=3000, plots=500, &
@@ -3399,7 +3352,7 @@ contains
            &BRATIO=BRATIO_CA, &
            &CCFCAL=CCFCAL_CA, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3483,20 +3436,20 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_CA, &
-           &FORMCL=FORMCL_FVS_CA, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_VBASE, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_ORGANON, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_CA, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_CA, &
            &HTCONS=HTCONS_OC, &
            &HTDBH=HTDBH_CA, &
            &HTGF=HTGF_OC, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -3505,11 +3458,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -3561,7 +3514,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_ORGANON)
+           &VOLS=VOLS_FAMILY)
     case ('ON')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_ON, trees=6000, plots=200, &
@@ -3657,7 +3610,7 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_ON, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_STUB, &
@@ -3745,7 +3698,7 @@ contains
            &BRATIO=BRATIO_PN, &
            &CCFCAL=CCFCAL_PN, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -3829,19 +3782,19 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_PN, &
-           &FORMCL=FORMCL_FVS_PN, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_ORGANON, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_PN, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_PN, &
            &HTCONS=HTCONS_OP, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_OP, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -3850,11 +3803,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -3899,14 +3852,14 @@ contains
            &RDTRES=RDTRES_STUB, &
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
-           &SICHG_ARGS3=SICHG_PN, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_OP, &
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_ORGANON)
+           &VOLS=VOLS_FAMILY)
     case ('PN')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_PN, trees=3000, plots=500, &
@@ -3920,7 +3873,7 @@ contains
            &BRATIO=BRATIO_PN, &
            &CCFCAL=CCFCAL_PN, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4004,19 +3957,19 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_PN, &
-           &FORMCL=FORMCL_FVS_PN, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_PN, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_PN, &
            &HTCONS=HTCONS_WC, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_WC, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -4025,11 +3978,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -4074,14 +4027,14 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_PN, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_PN, &
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('SN')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_SN, trees=3000, plots=500, &
@@ -4216,7 +4169,7 @@ contains
            &MSPPGT=MSPPGT_STUB, &
            &MSPPPT=MSPPPT_STUB, &
            &NATCRS=NATCRS_VVOLUME, &
-           &NBOLT=NBOLT_SN, &
+           &NBOLT=NBOLT_FAMILY, &
            &NSPREC=NSPREC_VSTRP, &
            &OBFVOL=OBFVOL_VVOLUME, &
            &OCFVOL=OCFVOL_VVOLUME, &
@@ -4252,7 +4205,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('SO')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_SO, trees=3000, plots=500, &
@@ -4266,7 +4219,7 @@ contains
            &BRATIO=BRATIO_SO, &
            &CCFCAL=CCFCAL_SO, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4350,19 +4303,19 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_SO, &
-           &FORKOD=FORKOD_SO, &
-           &FORMCL=FORMCL_FVS_SO, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_SO, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_SO, &
            &HTCONS=HTCONS_SO, &
            &HTDBH=HTDBH_SO, &
            &HTGF=HTGF_SO, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -4371,11 +4324,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -4418,7 +4371,7 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_SO, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_SO, &
            &SMHTGF_ARGS9=SMHTGF_SO, &
            &SNGCOE=SNGCOE_SO, &
@@ -4426,7 +4379,7 @@ contains
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('TT')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_TT, trees=3000, plots=200, &
@@ -4441,7 +4394,7 @@ contains
            &BRATIO=BRATIO_TT, &
            &CCFCAL=CCFCAL_TT, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4525,13 +4478,13 @@ contains
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FNDAG_ARGS5=FNDAG_UT, &
-           &FORKOD=FORKOD_TT, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_UT, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCONS=HTCONS_TT, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_TT, &
@@ -4545,11 +4498,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -4600,7 +4553,7 @@ contains
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('UT')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_UT, trees=3000, plots=500, &
@@ -4615,7 +4568,7 @@ contains
            &BRATIO=BRATIO_UT, &
            &CCFCAL=CCFCAL_UT, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4699,18 +4652,18 @@ contains
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
            &FNDAG_ARGS5=FNDAG_UT, &
-           &FORKOD=FORKOD_UT, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_UT, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCONS=HTCONS_UT, &
            &HTDBH=HTDBH_STUB, &
            &HTGF=HTGF_UT, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_UT, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -4719,11 +4672,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -4772,7 +4725,7 @@ contains
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('WC')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_WC, trees=3000, plots=500, &
@@ -4786,7 +4739,7 @@ contains
            &BRATIO=BRATIO_WC, &
            &CCFCAL=CCFCAL_WC, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -4870,19 +4823,19 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_WC, &
-           &FORMCL=FORMCL_FVS_WC, &
+           &FORKOD=FORKOD_FAMILY, &
+           &FORMCL=FORMCL_FAMILY, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_WC, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_WC, &
            &HTCONS=HTCONS_WC, &
            &HTDBH=HTDBH_WC, &
            &HTGF=HTGF_WC, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_VBASE, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -4891,11 +4844,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -4940,14 +4893,14 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_WC, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_WC, &
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
            &SUMOUT=SUMOUT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case ('WS')
       DEFAULT = VARIANT_DEFAULT( &
            &species=MAXSP_WS, trees=3000, plots=500, &
@@ -4961,7 +4914,7 @@ contains
            &BRATIO=BRATIO_WS, &
            &CCFCAL=CCFCAL_WS, &
            &CFTOPK=CFTOPK_FAMILY, &
-           &CFVOL=CFVOL_IE, &
+           &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
            &CLAUESTB=CLAUESTB_BASE, &
            &CLGET=CLGET_BASE, &
@@ -5044,20 +4997,20 @@ contains
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
-           &FORKOD=FORKOD_WS, &
+           &FORKOD=FORKOD_FAMILY, &
            &FORMCL=FORMCL_BASE, &
            &FVSSTD=FVSSTD_FAMILY, &
            &GETDUNN=GETDUNN_WS, &
            &GETISPRETENDACTIVE=GETISPRETENDACTIVE_ECON, &
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
-           &HABTYP_LEN10=HABTYP_WS, &
+           &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_WS, &
            &HTCONS=HTCONS_WS, &
            &HTDBH=HTDBH_WS, &
            &HTGF=HTGF_WS, &
            &INITRE=INITRE_FAMILY, &
-           &LOGS_ARGS7=LOGS_WS, &
+           &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
            &MISACT=MISACT_MISTOE, &
            &MISCNT=MISCNT_MISTOE, &
@@ -5066,11 +5019,11 @@ contains
            &MISDGF=MISDGF_MISTOE, &
            &MISGET=MISGET_MISTOE, &
            &MISHGF=MISHGF_MISTOE, &
-           &MISIN=MISIN_MISTOE, &
-           &MISIN0=MISIN0_MISTOE, &
+           &MISIN=MISIN_FAMILY, &
+           &MISIN0=MISIN0_FAMILY, &
            &MISINF=MISINF_MISTOE, &
            &MISINT=MISINT_FAMILY, &
-           &MISKEY=MISKEY_MISTOE, &
+           &MISKEY=MISKEY_FAMILY, &
            &MISMRT=MISMRT_MISTOE, &
            &MISPRT=MISPRT_FAMILY, &
            &MISPUT=MISPUT_MISTOE, &
@@ -5112,7 +5065,7 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SICHG_ARGS3=SICHG_WS, &
+           &SICHG_ARGS3=SICHG_FAMILY, &
            &SITSET=SITSET_WS, &
            &SMHTGF_ARGS10=SMHTGF_WS, &
            &SNGCOE=SNGCOE_FAMILY, &
@@ -5121,7 +5074,7 @@ contains
            &SUMOUT=SUMOUT_FAMILY, &
            &VARMRT_ARGS3=VARMRT_FAMILY, &
            &VOLEQDEF=VOLEQDEF_NVEL, &
-           &VOLS=VOLS_IE)
+           &VOLS=VOLS_FAMILY)
     case default
       FOUND = .false.
       return

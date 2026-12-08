@@ -361,7 +361,8 @@ including all keyword handlers and report formats.
 
 FMIN and DBSSTANDIN (MRG03v and MRG03x) are checked in the same way. Generated
 fire keyword decks and SQLite stand tables go to the original and merged
-routines, which take turns in the library's dispatcher:
+routines, which take turns in the library's dispatcher. Mistletoe keyword
+decks do the same for MISIN and MISIN0 (MRG04c):
 
 ```sh
 python3 -B tests/parity/check_reader_families.py /path/to/build/bin

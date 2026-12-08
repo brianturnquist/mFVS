@@ -1,22 +1,24 @@
-!===============!
-!   ie : vols   !
-!===============!
-! IE $Id$
-! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, PN, SN, SO, TT, UT, WC,
-! WS implementation of VOLS (SP12), renamed VOLS_IE. Each of these variants'
-! BINDIMPL routine binds it to the dispatcher in dispatch/vols_mod.f90 when the
-! program is loaded; callers use the dispatcher. The body is unchanged.
-module VOLS_IE_MOD
+!==========================!
+!   Compute tree volumes   !
+!==========================!
+! OC and OP can compute volumes with the ORGANON volume library instead. BC and
+! ON have separate VOLS routines.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG04d).
+!   VOLS_IE  ie/vols.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, PN, SN, SO, TT, UT, WC, WS
+!   VOLS_ORGANON  organon/vols.f  OC, OP
+module VOLS_FAMILY_MOD
   implicit none
   private
-  public :: VOLS_IE
+  public :: VOLS_FAMILY
 
 contains
 
-  subroutine VOLS_IE
+  subroutine VOLS_FAMILY
     use ALGSLP_MOD, only: ALGSLP
     use PCTILE_MOD, only: PCTILE
-    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE, CFG_VARIANTCD
     use BRATIO_MOD, only: BRATIO
     use CFTOPK_MOD, only: CFTOPK
     use BFVOL_MOD, only: BFVOL
@@ -32,10 +34,11 @@ contains
          &OSPMC, OSPSC
     use COEFFS_MOD, only: BFDEFT, BFLA0, BFLA1, CFDEFT, CFLA0, CFLA1
     use VOLSTD_MOD, only: VEQNNC, BFMIND, BFTOPD, CFLDIA, CFLVOL, BFLDIA, BFLVOL
+    use ORGANON_MOD, only: LORGVOLS, CFSH, CFTD, CFTDHW, LOGLL, LOGML, LOGSH, LOGTA, LOGTD
     use ARRAYS_MOD, only: BFV, CFV, DBH, DEFECT, DG, HT, HT2TD, ICR, IMC, IND, ISP, ITRUNC, &
          &NORMHT, PROB, WK3, WK5, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, &
          &CUBSAW_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
-    use PLOT_MOD, only: FIAJSP, FINT
+    use PLOT_MOD, only: FIAJSP, IMODTY, FINT
     use CONTRL_MOD, only: VARACD, LBVOLS, LCVOLS, LSTART, LFIANVB, ICYC, IREC2, ITRN, JOSTND, &
          &METHB, METHC, DBHMIN, SCFMIND
     implicit none
@@ -79,11 +82,23 @@ contains
     real    :: SPCCC(MAXSP,3),SPCAC(MAXSP,3),SPCBV(MAXSP,3),SPCMC(MAXSP,3)
     real    :: SPCSC(MAXSP,3)
     real    :: DBHCLS(9),P,D,H,BARK,CARBFACTOR
-    real    :: D2H,VM,VN,VMAX,BFMAX,BBFV,VOLCOR,TEMVOL,PULPV
+    real    :: D2H,VM,VN,VMAX,BFMAX,BBFV,VOLCOR,TEMVOL,PULPV,TCFTD
     real    :: TCF,MCF,SCF,BIOMAS(15)
-    integer :: I,J,K,IPASS,ILOW,IHI,ISPC,IT,IM,ICDF,IBDF,IFIASP
-    logical :: TKILL,LCONE,BTKFLG,CTKFLG
+    integer :: I,J,K,IPASS,ILOW,IHI,ISPC,IT,IM,ICDF,IBDF,IFIASP,ORGFIA
+    logical :: TKILL,LCONE,BTKFLG,CTKFLG,LORGAN
     character(len=1) :: LIVEDEAD
+
+    !  ORGANON: DEFINE THE VARIABLES REQUIRED BY THE ORGANON ORGVOLS DLL
+    !           AND THE VOLCAL INTERFACE FUNCTION
+
+    integer*4 :: SPP ! SPECIES CODE FOR TREE RECORD
+    real*4  :: FCR ! FLOATING POINT CROWN RATIO, UNITLESS.
+    integer*4 :: ORGVOL_VERROR(5) ! VOLUME ERROR FLAGS
+    integer*4 :: ORGVOL_TERROR(4) ! TREE ERROR FLAGS
+    integer*4 :: ORGVOL_VWARNING(5) ! TREE WARNING FLAGS
+    integer*4 :: ORGVOL_TWARNING ! TREE THREW A WARNING
+    integer*4 :: ORGVOL_IERROR ! SOME GENERIC ERROR FLAG
+    integer*4 :: Z ! TEMP COUNTER FOR WARNING/ERRORS
 
     !  INITIALIZE DBH CLASSES.
 
@@ -92,6 +107,7 @@ contains
     !  CHECK FOR DEBUG.
 
     call DBCHK (DEBUG,'VOLS',4,ICYC)
+    LORGAN = CFG_VARIANTCD.eq.'OC' .or. CFG_VARIANTCD.eq.'OP'
     do J = 1,2
        do I = 1,CFG_MAXTRE
           HT2TD(I,J) = 0.
@@ -165,6 +181,122 @@ contains
        BARK = BRATIO(ISPC,D,H)
        if (.not.LSTART) D = D+DG(I)/BARK
        D2H = D*D*H
+
+       !  ORGANON: IF USING THE ORGVOLS DLL,
+       !  COMPUTE THE VOLUMES USING THE VOLCAL SUBROUTINE
+       !  USE HT(I) INSTEAD OF NORMHT(I) FOR TRUNCATED TREES  GED 11/24/17
+
+       if (LORGAN .and. LORGVOLS) then
+          H = HT(I)
+          TCF = 0.
+          MCF = 0.
+          SCF = 0.
+          VMAX = 0.
+          BFMAX = 0.
+          CFV(I) = 0.
+          MCFV(I) = 0.
+          SCFV(I) = 0.
+          BFV(I) = 0.
+
+          ! SET FIA SPECIES CODE (ACTUAL FOR VALID ORGANON SPECIES, SURROGATE
+          ! FOR NON-VALID SPECIES.
+
+          call ORGSPC(ISP(I),ORGFIA)
+          SPP = ORGFIA
+
+          !  GET THE SPECIES GROUP FOR THE TREE RECORD.
+          !  EXTRACT THE FIA SPECIES CODE FROM THE FVS DATA.
+
+          if (DEBUG) write(JOSTND,*)' CALLING VOLCAL SPP= ',SPP
+
+          !  CONVERT THE CROWN RATIO FROM THE INTEGER (FVS) TO ORGANON'S REQUIRED FLOAT
+
+          FCR = real(ICR(I)) / 100.0 ! MEASURED/PREDICTED CROWN RATIO
+
+          !  SET TEMPORARY VARIABLE FOR CUBIC FOOT TOP DIAMETER DEPENDING ON
+          !  WHETHER THE TREE IS A SOFTWOOD OR HARDWOOD.
+
+          TCFTD = CFTD
+          if (SPP .ge.300) TCFTD = CFTDHW
+
+          !  ORGANON: CALL THE ORGVOL.DLL VOLCALC SUBROUTINE
+
+          IF(DEBUG)WRITE(JOSTND,*)' CALLING VOLCAL TCFTD,CFSH,LOGTD,LOGTA,&
+               &   LOGSH,LOGLL,LOGML= ',TCFTD,CFSH,LOGTD,LOGTA,LOGSH,LOGLL,LOGML
+          if (DEBUG)write(JOSTND,*)' I,D,H,FCR= ',I,D,H,FCR
+          call VOLCAL(      IMODTY,SPP,&
+               &TCFTD,CFSH,&
+               &LOGLL,LOGML,LOGTD,LOGSH,LOGTA,&
+               &D,H,FCR,&
+               &ORGVOL_VERROR,ORGVOL_TERROR,ORGVOL_VWARNING,&
+               &ORGVOL_TWARNING,ORGVOL_IERROR,&
+               &MCF,BBFV)
+
+          !  ORGANON: PERFORM A BASIC ERROR CHECK.
+          !         INTEGER*4   VERROR(5)  ! VOLUME ERROR FLAG BUFFER
+          !         INTEGER*4   TERROR(4)  ! TREE ERROR FLAG BUFFER
+          !         INTEGER*4   VWARNING(5) ! VOLUME WARNING FLAG BUFFER
+          !         INTEGER*4   TWARNING   ! TREE VARIABLE WARNING FLAG
+          !         INTEGER*4   IERROR     ! SOME GENERIC ERROR FLAG
+
+          !  ORGANON: PROCESS THE TWARNING FLAG
+
+          if ( ORGVOL_TWARNING .eq.1 ) then
+             if (DEBUG) write(JOSTND,12) ICYC, I, ORGVOL_TWARNING
+             12 format(' CALLING ORGANON DLL::VOLCAL::BETA, CYCLE=',I2,&
+                  &' IDX=',I2,&
+                  &' TWARNING=',I2 )
+          end if
+          if ( ORGVOL_IERROR .eq.1 ) then
+             if (DEBUG) write(JOSTND,13) ICYC, ORGVOL_IERROR
+             13 format(' CALLING ORGANON.DLL::VOLCAL::BETA, CYCLE=',I2,&
+                  &' ORGVOL_IERROR=',I2 )
+
+             !  ORGANON: PROCESS THE VOLUME WARNINGS AND ERRORS ARRAYS
+             !           VWARNING(5) AND VERROR(5)
+
+             do Z = 1, 5
+                if ( ORGVOL_VERROR(Z) .eq.1 ) then
+                   if (DEBUG) write(JOSTND,14) ICYC, I, ORGVOL_VERROR(Z),&
+                        &ORGVOL_VWARNING(Z)
+                   14 format(' CALLING ORGANON DLL::VOLCAL::BETA, CYCLE=',I2,&
+                        &' IDX=',I2,&
+                        &' VERROR=',I2,&
+                        &' VWARNING=',I2 )
+                end if
+             end do
+
+             !  ORGANON: PROCESS THE TREE WARNING/ERRORS
+             !           TWARNING AND TERROR(4)
+
+             do Z = 1, 4
+                if ( ORGVOL_TERROR(Z) .eq.1 ) then
+                   if (DEBUG) write(JOSTND,16) ICYC, I, ORGVOL_TERROR(Z)
+                   16 format(' CALLING ORGANON DLL::VOLCAL::BETA, CYCLE=',I2,&
+                        &' IDX=',I2,&
+                        &' TERROR=',I2 )
+                end if
+             end do
+          end if
+
+          !  ORGANON: ASSIGN THE FVS INTERNAL VARIABLES
+          !           TO THE VALUES SET BY THE ORGANON DLL
+
+          TCF = MCF
+          CFV(I) = TCF
+          MCFV(I) = MCF
+          BFV(I) = BBFV
+          if (DEBUG)write(JOSTND,*)' IN VOLS AFTER VOLCAL I,VM,BBFV= ',&
+               &I,VM,BBFV
+
+          !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION
+
+          if (MCFV(I) .gt.0.0) call ECVOL(IT,CFLDIA,CFLVOL,.true.)
+          if (BFV(I) .gt.0.0) call ECVOL(IT,BFLDIA,BFLVOL,.false.)
+          go to 200
+       end if
+
+       !  ORGANON: END OF ORGANON
 
        !              CUBIC VOLUME SECTION               *
 
@@ -338,7 +470,7 @@ contains
           end if
        else
           if (ICDF.lt.99) then
-             MCFV(I) = MCFV(I)*(1.-FLOAT(ICDF)/100.)
+             if (.not.(LORGAN.and.LFIANVB)) MCFV(I) = MCFV(I)*(1.-FLOAT(ICDF)/100.)
           else
              MCFV(I) = 0.
           end if
@@ -424,10 +556,10 @@ contains
 
        if (IBDF.lt.99) then
           BFV(I) = BFV(I)*(1.-FLOAT(IBDF)/100.)
-          if (.not.LFIANVB) SCFV(I) = SCFV(I)*(1.-FLOAT(IBDF)/100.)
+          if (LORGAN.or..not.LFIANVB) SCFV(I) = SCFV(I)*(1.-FLOAT(IBDF)/100.)
        else
           BFV(I) = 0.
-          if (.not.LFIANVB) SCFV(I) = 0.
+          if (LORGAN.or..not.LFIANVB) SCFV(I) = 0.
        end if
 
        !  CALL ECON EXTENSION TO PROCESS VOLUME INFORMATION
@@ -513,6 +645,6 @@ contains
             &I,CFV(I),BFV(I)
     end do
     return
-  end subroutine VOLS_IE
+  end subroutine VOLS_FAMILY
 
-end module VOLS_IE_MOD
+end module VOLS_FAMILY_MOD
