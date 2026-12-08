@@ -1,18 +1,20 @@
-!===============================!
-!   metric/fire/base : fmsout   !
-!===============================!
-! BC, ON implementation of FMSOUT (SP11 + MOD14), renamed FMSOUT_METRIC. Each
-! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmsout_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module FMSOUT_METRIC_MOD
+!====================================!
+!   Print the detailed snag report   !
+!====================================!
+! FMSRECORD converts the totals to metric units for BC and ON.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG04b).
+!   FMSOUT_BASE  fire/base/fmsout.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
+!   FMSOUT_METRIC  metric/fire/base/fmsout.f  BC, ON
+module FMSOUT_FAMILY_MOD
   implicit none
   private
-  public :: FMSOUT_METRIC
+  public :: FMSOUT_FAMILY
 
 contains
 
-  subroutine FMSOUT_METRIC (IYR)
+  subroutine FMSOUT_FAMILY (IYR)
     use FMSRECORD_MOD, only: FMSRECORD
     use VARCFG_MOD, only: CFG_MAXSP
     use FMSVOL_MOD, only: FMSVOL
@@ -23,8 +25,6 @@ contains
     use FMFCOM_MOD, only: ISNAGB, ISNAGE, JSNOUT
     use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
-
-    ! METRIC-FIRE-BASE
 
     !     SINGLE-STAND VERSION
     !     CALLED FROM: FMMAIN
@@ -65,29 +65,16 @@ contains
     ! Variables
     integer :: YRLAST,JYR,II
     real    :: SNVOLS,SNVOLH,TEMPV
-
-    real,ALLOCATABLE:: TOTDH(:,:,:)
-    real,ALLOCATABLE:: TOTDS(:,:,:)
-    real,ALLOCATABLE:: TOTHTH(:,:,:)
-    real,ALLOCATABLE:: TOTHTS(:,:,:)
-    real,ALLOCATABLE:: TOTVLS (:,:,:)
-    real,ALLOCATABLE:: TOTVLH(:,:,:)
-    real,ALLOCATABLE:: TOTDBH (:,:,:)
-
+    real    :: TOTDH(MAXSP,100,6),TOTDS(MAXSP,100,6)
+    real    :: TOTHTH(MAXSP,100,6),TOTHTS(MAXSP,100,6)
+    real    :: TOTVLS(MAXSP,100,6),TOTVLH(MAXSP,100,6)
+    real    :: TOTDBH(MAXSP,100,6)
     real    :: TOTN
     real    :: PRMS(4)
-    logical :: DEBUG,LOK
+    logical :: DEBUG
     integer :: MYACT(1)
     data MYACT/2512/
-    integer :: IYR,NTODO,JDO,NPRM,IACTK,IDC,JCL,DBSKODE
-
-    ALLOCATE(TOTDH(MAXSP,100,6))
-    ALLOCATE(TOTDS(MAXSP,100,6))
-    ALLOCATE(TOTHTH(MAXSP,100,6))
-    ALLOCATE(TOTHTS(MAXSP,100,6))
-    ALLOCATE(TOTVLS(MAXSP,100,6))
-    ALLOCATE(TOTVLH(MAXSP,100,6))
-    ALLOCATE(TOTDBH(MAXSP,100,6))
+    integer :: IYR,NTODO,JDO,NPRM,IACTK,IDC,JCL
 
     !     CHECK FOR DEBUG.
 
@@ -108,7 +95,6 @@ contains
        LSHEAD = PRMS(4).eq.0
        call OPDONE(JDO,IYR)
        goto 6
-       5 continue
     end do
     6 continue
     if (DEBUG) write(JOSTND,9) ISNAGB,ISNAGE
@@ -118,7 +104,7 @@ contains
     !     PERIOD AND THAT IT IS A VALID YEAR (IF WE ARE USING A PRINTING INTERVAL)
 
     if (IYR .eq.0.and. IYR.eq. ISNAGB) goto 10
-    if (IYR .lt. ISNAGB .or. IYR .gt. ISNAGE) goto 999
+    if (IYR .lt. ISNAGB .or. IYR .gt. ISNAGE) return
 
     10 continue
 
@@ -179,7 +165,6 @@ contains
 
        do JCL = 1,5
           if (DBHS(II) .lt. SNPRCL(JCL+1)) goto 81
-          80 continue
        end do
        JCL = 6
        81 continue
@@ -231,26 +216,13 @@ contains
 
              110 continue
           end do
-          120 continue
        end do
-       130 continue
     end do
 
-    ! Shared output leaves allocation and all snag accumulation in this caller.
     call FMSRECORD(IYR,YRLAST,TOTDBH,TOTHTH,TOTHTS,&
          &TOTVLH,TOTVLS,TOTDH,TOTDS)
 
-    999 continue
-
-    DEALLOCATE(TOTDH)
-    DEALLOCATE(TOTDS)
-    DEALLOCATE(TOTHTH)
-    DEALLOCATE(TOTHTS)
-    DEALLOCATE(TOTVLS)
-    DEALLOCATE(TOTVLH)
-    DEALLOCATE(TOTDBH)
-
     return
-  end subroutine FMSOUT_METRIC
+  end subroutine FMSOUT_FAMILY
 
-end module FMSOUT_METRIC_MOD
+end module FMSOUT_FAMILY_MOD

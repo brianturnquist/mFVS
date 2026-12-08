@@ -112,9 +112,8 @@ module VARIANT_DEFAULTS_MOD
   use DGBND_WC_MOD, only: DGBND_WC
   use DGBND_WS_MOD, only: DGBND_WS
   use DISPATCH_MOD, only: 
-  use DISPLY_METRIC_MOD, only: DISPLY_METRIC
+  use DISPLY_FAMILY_MOD, only: DISPLY_FAMILY
   use DISPLY_MOD, only: DISPLY_BIND, DISPLY_IFACE
-  use DISPLY_VBASE_MOD, only: DISPLY_VBASE
   use DUBSCR_AK_MOD, only: DUBSCR_AK
   use DUBSCR_BC_MOD, only: DUBSCR_BC
   use DUBSCR_BM_MOD, only: DUBSCR_BM
@@ -343,8 +342,7 @@ module VARIANT_DEFAULTS_MOD
   use FMSFALL_MOD, only: FMSFALL_BIND, FMSFALL_IFACE
   use FMSFALL_SO_MOD, only: FMSFALL_SO
   use FMSFALL_VUT_MOD, only: FMSFALL_VUT
-  use FMSOUT_BASE_MOD, only: FMSOUT_BASE
-  use FMSOUT_METRIC_MOD, only: FMSOUT_METRIC
+  use FMSOUT_FAMILY_MOD, only: FMSOUT_FAMILY
   use FMSOUT_MOD, only: FMSOUT_BIND, FMSOUT_IFACE
   use FMSVOL_BASE_MOD, only: FMSVL2_BASE, FMSVOL_BASE
   use FMSVOL_BC_MOD, only: FMSVL2_BC, FMSVOL_BC
@@ -981,7 +979,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_AK, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1038,7 +1036,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -1160,7 +1158,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_METRIC, &
            &DBSSUMRY_ARGS28=DBSSUMRY_METRIC, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_METRIC, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8_BC=DUBSCR_BC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_STUB, &
@@ -1208,7 +1206,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_METRIC, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BC, &
            &FMSVOL=FMSVOL_BC, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -1324,7 +1322,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_BM, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1373,7 +1371,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -1497,7 +1495,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_CA, &
            &DUNN=DUNN_VBASE, &
            &ECCALC=ECCALC_ECON, &
@@ -1546,7 +1544,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -1673,7 +1671,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_CI, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1731,7 +1729,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -1855,7 +1853,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_CR, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -1903,7 +1901,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_VUT, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -2027,7 +2025,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
            &ECHARV=ECHARV_ECON, &
@@ -2073,7 +2071,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -2197,7 +2195,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_EC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2246,7 +2244,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -2373,7 +2371,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_EM, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2430,7 +2428,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -2555,7 +2553,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_IE, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2613,7 +2611,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -2736,7 +2734,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS5=DUBSCR_KT, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -2793,7 +2791,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -2916,7 +2914,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
            &ECHARV=ECHARV_ECON, &
@@ -2962,7 +2960,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -3086,7 +3084,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_NC, &
            &DUNN=DUNN_VBASE, &
            &ECCALC=ECCALC_ECON, &
@@ -3135,7 +3133,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -3262,7 +3260,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
            &ECHARV=ECHARV_ECON, &
@@ -3308,7 +3306,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -3432,7 +3430,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_CA, &
            &DUNN=DUNN_VBASE, &
            &ECCALC=ECCALC_ECON, &
@@ -3481,7 +3479,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -3609,7 +3607,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_METRIC, &
            &DBSSUMRY_ARGS28=DBSSUMRY_METRIC, &
            &DGBND=DGBND_ON, &
-           &DISPLY=DISPLY_METRIC, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUNN=DUNN_ON, &
            &ECCALC=ECCALC_STUB, &
            &ECHARV=ECHARV_STUB, &
@@ -3655,7 +3653,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_METRIC, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -3778,7 +3776,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WC, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -3827,7 +3825,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -3953,7 +3951,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WC, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4002,7 +4000,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -4128,7 +4126,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_SN, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS2=DUBSCR_SN, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4175,7 +4173,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -4299,7 +4297,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_SO, &
            &DUNN=DUNN_SO, &
            &ECCALC=ECCALC_ECON, &
@@ -4348,7 +4346,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_SO, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_SO, &
@@ -4474,7 +4472,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_TT, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4522,7 +4520,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_VUT, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -4648,7 +4646,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_IE, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS6=DUBSCR_UT, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4696,7 +4694,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_VUT, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -4819,7 +4817,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WC, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WC, &
            &DUNN=DUNN_IE, &
            &ECCALC=ECCALC_ECON, &
@@ -4868,7 +4866,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &
@@ -4994,7 +4992,7 @@ contains
            &DBSSUMRY2=DBSSUMRY2_VDBSQLITE, &
            &DBSSUMRY_ARGS30=DBSSUMRY_VDBSQLITE, &
            &DGBND=DGBND_WS, &
-           &DISPLY=DISPLY_VBASE, &
+           &DISPLY=DISPLY_FAMILY, &
            &DUBSCR_ARGS8=DUBSCR_WS, &
            &DUNN=DUNN_WS, &
            &ECCALC=ECCALC_ECON, &
@@ -5042,7 +5040,7 @@ contains
            &FMPOFL_FMPTRH=FMPOFL_FMPTRH_FAMILY, &
            &FMPOFL_NPROB=FMPOFL_NPROB_FAMILY, &
            &FMSFALL=FMSFALL_FAMILY, &
-           &FMSOUT=FMSOUT_BASE, &
+           &FMSOUT=FMSOUT_FAMILY, &
            &FMSVL2=FMSVL2_BASE, &
            &FMSVOL=FMSVOL_BASE, &
            &FMVINIT=FMVINIT_FAMILY, &

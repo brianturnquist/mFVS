@@ -5,10 +5,9 @@
 ! Per-variant dispatcher for DISPLY (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: DISPLY_METRIC (BC, ON); DISPLY_VBASE (AK, BM, CA, CI, CR,
-! CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS).
-! dispatch/disply_ext.f90 keeps the legacy external symbols (DISPLY) for
-! callers outside the model.
+! Implementation: DISPLY_FAMILY (vbase/disply_family_mod.f90) for all 24
+! variants. dispatch/disply_ext.f90 keeps the legacy external symbols (DISPLY)
+! for callers outside the model.
 module DISPLY_MOD
   implicit none
   private

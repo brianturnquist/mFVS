@@ -180,7 +180,7 @@
 ../vso/r6crwd_vso_mod.f90
 ../vws/r5crwd_mod.f90
 ../vbase/cuts_mod.f90
-../vbase/disply_vbase_mod.f90
+../vbase/disply_family_mod.f90
 ../vbase/disptrees_mod.f90
 ../vbase/evpred_mod.f90
 ../vbase/evtstv_mod.f90
@@ -755,7 +755,7 @@
 ../fire/base/fmscut_mod.f90
 ../fire/base/fmsdit_mod.f90
 ../fire/base/fmsrecord_mod.f90
-../fire/base/fmsout_base_mod.f90
+../vbase/fmsout_family_mod.f90
 ../fire/base/fmssee_mod.f90
 ../fire/base/fmssum_mod.f90
 ../fire/base/fmsvfl_mod.f90
@@ -856,7 +856,6 @@
 ../canada/bc/spctrn_bc_mod.f90
 ../canada/bc/vols_bc_mod.f90
 ../ie/findag_ie_mod.f90
-../metric/vbase/disply_metric_mod.f90
 ../base/excov_stub_mod.f90
 ../base/execon_stub_mod.f90
 ../base/exfert_stub_mod.f90
@@ -885,7 +884,6 @@
 ../canada/fire/bc/fmsvol_bc_mod.f90
 ../vbase/fmvinit_family_mod.f90
 ../fire/ie/fmcfmd_ie_mod.f90
-../metric/fire/base/fmsout_metric_mod.f90
 ../fire/cfim/cfim.cpp
 ../fire/cfim/nr.h
 ../fire/cfim/nrutilcpp.cpp

@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 159 entries. The tasks below cover 113. The other 46 were
+FOUND_BUGS.md has 161 entries. The tasks below cover 115. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -496,7 +496,12 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   *Done 8 December 2026.* No existing deck changes: all 24 defaults match `179b8b04` with Make and CMake, apart
   from the output of the new decks `AKFix12`, `BMFix12`, `CAFix12`, `CIFix12` and `LSFix12`. In these, volumes,
   biomass and carbon no longer depend on the keyword order. With VOLEQNUM first, CA's merchantable volume at
-  inventory is 1,279 cubic feet per acre instead of 997. **After the commit, set `CORRECTED_REFERENCE` to it.**
+  inventory is 1,279 cubic feet per acre instead of 997. Committed as `98060fe4`, now
+  `CORRECTED_REFERENCE`.
+
+- [ ] **FIX13: defects found in MRG04b.**
+  - [ ] 160 (BC, ON): label the merchantable volume removed with its own species.
+  - [ ] 161 (ON): print the net volume removed, and its species.
 
 ## Phase 2: finish the merges
 
@@ -629,7 +634,13 @@ six single files.
   13 files also clear a null character from the equation name. It never occurs, because VOLEQDEF returns 10
   characters into a blank name, so the shared block can leave this out.
 
-- [ ] MRG04b
+- [x] MRG04b
+
+  *Done 8 December 2026.* FMSOUT and DISPLY have one file each instead of two, and 786 fewer lines in all. All 24
+  defaults match `98060fe4` with Make and CMake, and so do all 16,430 state checkpoints. Direct checks match in 3,000
+  FMSOUT and 9,600 DISPLY calls. DISPLY no longer saves the stand density index with the sample trees, because
+  nothing read it. Bugs 160 and 161 are kept for FIX13.
+
 - [ ] MRG04c
 - [ ] MRG04d
 - [ ] MRG04e

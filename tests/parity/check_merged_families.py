@@ -48,8 +48,12 @@ MRG03_REFERENCE = "69c50936f48dbe64faeda3656771cd30dff0aaa6"
 PHASE2_REFERENCE = "476be7a3229799111ab2e69074a5a3a04816e7c2"
 # MRG03v and MRG03x start after FIX10.
 MRG03V_REFERENCE = "7c60599e7c607895cae561a2c232b5b8f559f6dd"
+# MRG04 starts after FIX12.
+MRG04_REFERENCE = "98060fe40782a4c00c537e56f24cb900f40912d3"
 # Family -> (module source, pre-merge revision).
 FAMILIES = {
+    "DISPLY": ("vbase/disply_family_mod.f90", MRG04_REFERENCE),
+    "FMSOUT": ("vbase/fmsout_family_mod.f90", MRG04_REFERENCE),
     "FMIN": ("vbase/fmin_family_mod.f90", MRG03V_REFERENCE),
     "DBSSTANDIN": ("vbase/dbsstandin_family_mod.f90", MRG03V_REFERENCE),
     "ESNUTR": ("vbase/esnutr_family_mod.f90", PHASE2_REFERENCE),
@@ -95,6 +99,8 @@ FAMILIES = {
 CUBRDS_ARRAYS = ["CFVEQS", "CFVEQL", "ICTRAN", "CTRAN", "BFVEQS", "BFVEQL", "IBTRAN", "BTRAN"]
 # ESINIT and its former ENTRY point share one family module but two SP15 fields.
 DISPATCH_FIELDS = {
+    "DISPLY": ("DISPLY",),
+    "FMSOUT": ("FMSOUT",),
     "FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"),
     "DBSSTANDIN": ("DBSSTANDIN",),
     "ESNUTR": ("ESNUTR",),
@@ -7971,6 +7977,433 @@ end module DBCHK_MOD
 """
 
 
+def fmsout_static(tables, revision: str, work: Path) -> list[str]:
+    """BC and ON allocated the work arrays, which changes no result."""
+    errors = []
+    module = (ROOT / FAMILIES["FMSOUT"][0]).read_text()
+    first = "call DBCHK (DEBUG,'FMSOUT',6,ICYC)"
+    body = routine_statements("fmsout_family_mod.f90", module, work, first, "end subroutine FMSOUT_FAMILY")
+    for table, original, _ in tables:
+        code = routine_statements(f"old/{original}", git_show(revision, original), work, first, f"end subroutine FMSOUT_{table}")
+        if table == "METRIC":
+            code = fold([line for line in code if not line.startswith("DEALLOCATE(")], ("goto999", "return"))
+        if [line for line in code if line != "continue"] != [line for line in body if line != "continue"]:
+            errors.append(f"FMSOUT_{table}: statements differ from the original (check 3)")
+    return errors
+
+
+FMSOUT_FIXTURES = DICE_FIXTURE + """
+module OPFIND_MOD
+  use DICE_MOD, only: RECORD, ROLL
+  implicit none
+contains
+  subroutine OPFIND(NMYA, MYACTS, NTODO)
+    integer :: NMYA, MYACTS(*), NTODO
+    call RECORD([1, NMYA, MYACTS(1)])
+    NTODO = ROLL(3)
+  end subroutine OPFIND
+  subroutine OPGET(I, NPARMS, IDATE, IACTK, NP, PRM)
+    integer :: I, NPARMS, IDATE, IACTK, NP
+    real :: PRM(*)
+    call RECORD([2, I, NPARMS])
+    IDATE = 2000; IACTK = 2512; NP = 4
+    PRM(:4) = [real(ROLL(3) * 10), 1.0, real(13 + ROLL(2)), real(ROLL(2))]
+  end subroutine OPGET
+  subroutine OPDONE(I, IDATE)
+    integer :: I, IDATE
+    call RECORD([3, I, IDATE])
+  end subroutine OPDONE
+end module OPFIND_MOD
+
+module FMSVOL_MOD
+  use DICE_MOD, only: RECORD, DRAW
+  implicit none
+contains
+  subroutine FMSVOL(II, XHT, VOL2HT, DEBUG, IOUT)
+    integer :: II, IOUT
+    real :: XHT, VOL2HT
+    logical :: DEBUG
+    call RECORD([4, II, transfer(XHT, 0), merge(1, 0, DEBUG), IOUT])
+    VOL2HT = DRAW(0.0, 300.0)
+  end subroutine FMSVOL
+end module FMSVOL_MOD
+
+module FMSRECORD_MOD
+  use DICE_MOD, only: RECORD
+  use VARCFG_MOD, only: CFG_MAXSP
+  implicit none
+contains
+  subroutine FMSRECORD(IYR, YRLAST, A, B, C, D, E, F, G)
+    include 'PRGPRM.f90'
+    integer :: IYR, YRLAST, I, J, K
+    real, dimension(MAXSP,100,6) :: A, B, C, D, E, F, G
+    call RECORD([5, IYR, YRLAST])
+    do I = 1, CFG_MAXSP
+      do J = 1, YRLAST
+        do K = 1, 6
+          if (F(I,J,K) + G(I,J,K) > 0.0) call RECORD([I, J, K, transfer([A(I,J,K), B(I,J,K), C(I,J,K), D(I,J,K), &
+               E(I,J,K), F(I,J,K), G(I,J,K)], [0])])
+        end do
+      end do
+    end do
+  end subroutine FMSRECORD
+end module FMSRECORD_MOD
+"""
+
+
+def fmsout_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    sources = [FMSOUT_FIXTURES, *(git_show(revision, original) for _, original, _ in tables)]
+    imports = "\n".join(f"  use FMSOUT_{t}_MOD, only: FMSOUT_{t}" for t, _, _ in tables)
+    calls = "\n".join(f"  call COMPARE(FMSOUT_{t})" for t, _, _ in tables)
+    driver = f"""\
+program CHECK_FMSOUT
+  use VARCFG_MOD, only: CFG_MAXSP
+  use DICE_MOD
+  use FMCOM_MOD, only: DBHS, DENIH, DENIS, HARD, HTIH, HTIS, LSHEAD, NSNAG, SNPRCL, SPS, YRDEAD
+  use FMFCOM_MOD, only: ISNAGB, ISNAGE, JSNOUT
+  use CONTRL_MOD, only: ICYC, JOSTND
+  use FMSOUT_FAMILY_MOD, only: FMSOUT_FAMILY
+{imports}
+  implicit none
+  integer :: CALLS = 0, REPORTS = 0, FAILED = 0
+
+{calls}
+  print '(a,i0,a,i0,a,i0)', 'FMSOUT calls ', CALLS, ' reports ', REPORTS, ' failures ', FAILED
+  if (FAILED /= 0 .or. REPORTS == 0) error stop 1
+
+contains
+
+{read_back_source()}
+  subroutine RUN(ROUTINE, CASE, BITS, TEXT)
+    external :: ROUTINE
+    integer, intent(in) :: CASE
+    integer, allocatable, intent(out) :: BITS(:)
+    character(len=:), allocatable, intent(out) :: TEXT
+    integer :: I, IYR
+    SEED = 1000 + 7919 * CASE
+    NLOG = 0
+    DEBUG_ON = ROLL(2) == 0
+    CFG_MAXSP = 11
+    ICYC = 1 + ROLL(9)
+    IYR = merge(0, 2000 + 10 * ROLL(3), ROLL(10) == 0)
+    ISNAGB = merge(0, 1990 + 10 * ROLL(4), IYR == 0); ISNAGE = ISNAGB + 10 * ROLL(4) - 10
+    JSNOUT = -7; LSHEAD = .false.
+    SNPRCL = [0.0, 12.0, 18.0, 24.0, 30.0, 36.0]
+    if (ROLL(2) == 0) SNPRCL(1) = 5.0
+    NSNAG = ROLL(4) * 15
+    do I = 1, 60
+      SPS(I) = 1 + ROLL(11); YRDEAD(I) = IYR - ROLL(130); HARD(I) = ROLL(2) == 0
+      DBHS(I) = DRAW(0.5, 45.0); HTIH(I) = DRAW(0.0, 150.0); HTIS(I) = DRAW(0.0, 150.0)
+      DENIH(I) = merge(0.0, DRAW(0.0, 50.0), ROLL(3) == 0); DENIS(I) = merge(0.0, DRAW(0.0, 50.0), ROLL(3) == 0)
+    end do
+    open(newunit=JOSTND, file='listing.txt', status='replace')
+    call ROUTINE(IYR)
+    close(JOSTND)
+    BITS = [NLOG, CALL_LOG(:NLOG), SEED, ISNAGB, ISNAGE, JSNOUT, merge(1, 0, LSHEAD)]
+    TEXT = READ_BACK('listing.txt')
+  end subroutine RUN
+
+  subroutine COMPARE(OLD)
+    external :: OLD
+    integer, allocatable :: OLD_BITS(:), NEW_BITS(:)
+    character(len=:), allocatable :: OLD_TEXT, NEW_TEXT
+    integer :: CASE
+    logical :: SAME
+    do CASE = 1, 1500
+      call RUN(OLD, CASE, OLD_BITS, OLD_TEXT)
+      call RUN(FMSOUT_FAMILY, CASE, NEW_BITS, NEW_TEXT)
+      CALLS = CALLS + 1
+      if (NLOG > 200) REPORTS = REPORTS + 1
+      SAME = size(OLD_BITS) == size(NEW_BITS) .and. len(OLD_TEXT) == len(NEW_TEXT) .and. OLD_TEXT == NEW_TEXT
+      if (SAME) SAME = all(OLD_BITS == NEW_BITS)
+      if (.not. SAME) then
+        FAILED = FAILED + 1
+        if (FAILED < 10) print *, 'FMSOUT ', CASE, ': calls, state or listing differ'
+      end if
+    end do
+  end subroutine COMPARE
+
+end program CHECK_FMSOUT
+"""
+    return sources, driver
+
+
+def disply_static(tables, revision: str, work: Path) -> list[str]:
+    """Compare the summary calculations. The probe compares the reports' bytes."""
+    errors = []
+    module = (ROOT / FAMILIES["DISPLY"][0]).read_text()
+    part = ("IKNT = ICYC+1", "do I = 7,10")
+    body = routine_statements("disply_family_mod.f90", module, work, *part)
+    for table, original, _ in tables:
+        if resolve_flags(body, {"CFG_LMETRICVAR": table == "METRIC"}) != routine_statements(
+                f"old/{original}", git_show(revision, original), work, *part):
+            errors.append(f"DISPLY_{table}: projected statements differ from the original (check 3)")
+    return errors
+
+
+def logger(module: str, name: str, code: int) -> str:
+    """A collaborator without arguments that logs its call."""
+    return f"""
+module {module}
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine {name}
+    call RECORD([{code}])
+  end subroutine {name}
+end module {module}
+"""
+
+
+DISPLY_FIXTURES = (DICE_FIXTURE + logger("DBSCARBBIOSUMRY_MOD", "DBSCARBBIOSUMRY", 1) + logger("SUMHED_MOD", "SUMHED", 2)
+                   + logger("DBSSUMRY_MOD", "DBSSUMRY2", 3) + """
+module CMDLINE_MOD
+  use DICE_MOD, only: ROLL
+  implicit none
+contains
+  subroutine fvsGetRtnCode(CODE)
+    integer :: CODE
+    CODE = merge(1, 0, ROLL(8) == 0)
+  end subroutine fvsGetRtnCode
+end module CMDLINE_MOD
+
+module ECVOLS_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine ECEND
+    call RECORD([4])
+  end subroutine ECEND
+  subroutine ECLBL
+    call RECORD([5])
+  end subroutine ECLBL
+end module ECVOLS_MOD
+
+module SUMOUT_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine SUMOUT(IOSUM, I20, ICALLF, JOPRT, JSTND2, JSUM2, LENG, MGMID, NPLT, SAMWT, ITITLE, IPTINV)
+    integer :: I20, IOSUM(I20,*), ICALLF, JOPRT, JSTND2, JSUM2, LENG, IPTINV
+    character(len=*) :: MGMID, NPLT, ITITLE
+    real :: SAMWT
+    call RECORD([6, I20, ICALLF, merge(1, 0, JOPRT == 0), merge(1, 0, JSTND2 == 0), JSUM2, LENG, transfer(SAMWT, 0), &
+                 IPTINV, IOSUM(:,LENG)])
+  end subroutine SUMOUT
+end module SUMOUT_MOD
+
+module LBSPLW_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine LBSPLW(JOSTND)
+    integer :: JOSTND
+    call RECORD([7])
+  end subroutine LBSPLW
+end module LBSPLW_MOD
+
+module GROHED_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine GROHED(IUNIT)
+    integer :: IUNIT
+    call RECORD([8])
+  end subroutine GROHED
+end module GROHED_MOD
+
+module OPLIST_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine OPLIST(LFIRST, NPLT, MGMID, ITITLE)
+    logical :: LFIRST
+    character(len=*) :: NPLT, MGMID, ITITLE
+    call RECORD([9, merge(1, 0, LFIRST)])
+  end subroutine OPLIST
+end module OPLIST_MOD
+
+module PRTEXM_MOD
+  use DICE_MOD, only: RECORD
+  implicit none
+contains
+  subroutine PRTEXM(INPUT, IPRINT, ITITLE)
+    integer :: INPUT, IPRINT
+    character(len=*) :: ITITLE
+    call RECORD([10])
+  end subroutine PRTEXM
+end module PRTEXM_MOD
+
+module FORTYP_MOD
+  use DICE_MOD, only: RECORD, ROLL
+  use PLOT_MOD, only: IFORTP, ISZCL, ISTCL
+  implicit none
+contains
+  subroutine FORTYP(IXF, SDIFIA)
+    integer :: IXF
+    real :: SDIFIA
+    call RECORD([11, IXF, transfer(SDIFIA, 0)])
+    IFORTP = 101 + ROLL(900); ISZCL = ROLL(6); ISTCL = 1 + ROLL(5)
+  end subroutine FORTYP
+end module FORTYP_MOD
+""")
+
+
+def disply_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    sources = [DISPLY_FIXTURES, (ROOT / "vbase/disptrees_mod.f90").read_text(),
+               *(git_show(revision, original) for _, original, _ in tables)]
+    imports = "\n".join(f"  use DISPLY_{t}_MOD, only: DISPLY_{t}" for t, _, _ in tables)
+    calls = "\n".join(f"  call COMPARE(DISPLY_{t}, '{v}', {'.true.' if t == 'METRIC' else '.false.'})"
+                      for t, _, variants in tables for v in variants)
+    driver = f"""\
+program CHECK_DISPLY
+  use VARCFG_MOD, only: CFG_VARIANTCD, CFG_LMETRICVAR
+  use DICE_MOD
+  use SCREEN_MOD, only: JOSCRN, LSCRN
+  use OUTCOM_MOD
+  use SUMTAB_MOD, only: MAIFLG, IBTAVH, IBTCCF, IOLDBA, ISDI, ISDIAT, TOTREM, BCYMAI, QDBHAT, QSDBT
+  use ECON_MOD, only: LECON
+  use ARRAYS_MOD, only: ABIRTH, DBH, ISP, PROB
+  use PLOT_MOD, only: MGMID, NPLT, FIAJSP, IAGE, ICAGE, IFINT, IFORTP, IPTINV, ISTCL, ISZCL, ATAVD, ATAVH, ATBA, &
+       ATCCF, ATTPA, GROSPC, OLDAVH, OLDBA, OLDTPA, ORMSQD, RELDM1, SAMWT, SDIAC, SDIAC2, SDIBC, SDIBC2
+  use CONTRL_MOD, only: VARACD, LBVOLS, LCVOLS, LMORT, LSTART, LSUMRY, LZEIDE, ICL6, ICYC, IFST, ITRN, JOSTND, JOSUM, &
+       JOTREE, NCYC, ITABLE, IY
+  use DISPLY_FAMILY_MOD, only: DISPLY_FAMILY
+{imports}
+  implicit none
+  integer :: CALLS = 0, FAILED = 0
+
+{calls}
+  print '(a,i0,a,i0)', 'DISPLY calls ', CALLS, ' failures ', FAILED
+  if (FAILED /= 0) error stop 1
+
+contains
+
+{read_back_source()}
+  subroutine AMOUNTS(A, HIGH)
+    real, intent(out) :: A(7)
+    real, intent(in) :: HIGH
+    integer :: K
+    do K = 1, 6
+      A(K) = DRAW(0.0, 60.0)
+    end do
+    A(7) = DRAW(0.0, HIGH)
+  end subroutine AMOUNTS
+
+  subroutine SHARES(A, NAMES)
+    real, intent(out) :: A(4)
+    character(len=3), intent(out) :: NAMES(4)
+    integer :: K
+    do K = 1, 4
+      A(K) = DRAW(0.0, 100.0)
+      NAMES(K) = achar(65 + ROLL(26)) // achar(65 + ROLL(26)) // achar(49 + ROLL(3))
+    end do
+  end subroutine SHARES
+
+  ! Log the sample tree records as PRTEXM reads them. It never reads the stand
+  ! density index that the originals put after the other stand statistics.
+  subroutine LOG_TREES
+    ! Bytes after the record type: names only, two kinds of stand, the year and the trees.
+    integer, parameter :: LENGTHS(0:5) = [0, 24, 24, 20, 8, 138]
+    integer :: UNIT, KIND, STATUS, K
+    character(len=138) :: BYTES
+    open(newunit=UNIT, file='trees.bin', form='unformatted', status='old', position='rewind')
+    do
+      read(UNIT, iostat=STATUS) KIND
+      if (STATUS /= 0) exit
+      backspace(UNIT)
+      read(UNIT) KIND, BYTES(:LENGTHS(KIND))
+      call RECORD([KIND, (ichar(BYTES(K:K)), K = 1, LENGTHS(KIND))])
+    end do
+    close(UNIT)
+  end subroutine LOG_TREES
+
+  subroutine RUN(ROUTINE, CASE, BITS, TEXT)
+    external :: ROUTINE
+    integer, intent(in) :: CASE
+    integer, allocatable, intent(out) :: BITS(:)
+    character(len=:), allocatable, intent(out) :: TEXT
+    integer :: I
+    SEED = 1000 + 7919 * CASE
+    NLOG = 0
+    LSTART = ROLL(4) == 0
+    ICYC = merge(0, 1 + ROLL(6), LSTART)
+    NCYC = 5
+    ICL6 = merge(1, ROLL(3) - 1, LSTART .or. ROLL(3) == 0)
+    if (LSTART .and. ROLL(5) == 0) ICL6 = 0
+    ITABLE = [(merge(1, 0, ROLL(5) == 0), I = 1, size(ITABLE))]
+    IY = [(1990 + 10 * I, I = 0, size(IY) - 1)]
+    LCVOLS = ROLL(2) == 0; LBVOLS = ROLL(2) == 0; LMORT = ROLL(2) == 0; LZEIDE = ROLL(2) == 0
+    LSUMRY = ROLL(2) == 0; LSCRN = ROLL(2) == 0; LECON = ROLL(2) == 0
+    IFST = 99 * ROLL(2); IFINT = 10; IAGE = ROLL(3) * 40; ICAGE = -7; IPTINV = 1 + ROLL(20); MAIFLG = ROLL(2)
+    MGMID = 'MGMT'; NPLT = 'STAND'; ITITLE = 'TITLE'; JOSUM = 4
+    GROSPC = merge(1.0, 0.8, ROLL(2) == 0); SAMWT = merge(DRAW(0.0, 0.9), DRAW(1.0, 50.0), ROLL(2) == 0)
+    call AMOUNTS(ONTREM, 900.0); if (ROLL(2) == 0) ONTREM(7) = 0.0
+    call AMOUNTS(ONTRES, 900.0); call AMOUNTS(ONTCUR, 9000.0)
+    call AMOUNTS(OCVREM, 9000.0); call AMOUNTS(OMCREM, 9000.0); call AMOUNTS(OSCREM, 9000.0); call AMOUNTS(OBFREM, 90000.0)
+    call AMOUNTS(OCVCUR, 20000.0); call AMOUNTS(OMCCUR, 20000.0); call AMOUNTS(OSCCUR, 20000.0); call AMOUNTS(OBFCUR, 200000.0)
+    call AMOUNTS(OACC, 400.0); call AMOUNTS(OMORT, 400.0)
+    call SHARES(OSPTT, IOSPTT); call SHARES(OSPRT, IOSPRT); call SHARES(OSPCT, IOSPCT); call SHARES(OSPTV, IOSPTV)
+    call SHARES(OSPMR, IOSPMR); call SHARES(OSPSR, IOSPSR); call SHARES(OSPBR, IOSPBR); call SHARES(OSPCV, IOSPCV)
+    call SHARES(OSPMC, IOSPMC); call SHARES(OSPSC, IOSPSC); call SHARES(OSPBV, IOSPBV); call SHARES(OSPAC, IOSPAC)
+    call SHARES(OSPMO, IOSPMO)
+    do I = 1, 6
+      IONSP(I) = achar(64 + I) // 'X1'
+      IOICR(I) = ROLL(99)
+      DBHIO(I) = DRAW(0.1, 60.0); HTIO(I) = DRAW(1.0, 200.0); DGIO(I) = DRAW(0.0, 5.0); PCTIO(I) = DRAW(0.0, 100.0)
+      PRBIO(I) = DRAW(0.0, 500.0)
+    end do
+    TRTPA = DRAW(0.0, 900.0); TRTCUFT = DRAW(0.0, 900.0); TRMCUFT = DRAW(0.0, 900.0); TRSCUFT = DRAW(0.0, 900.0)
+    TRBDFT = DRAW(0.0, 900.0); TOTREM = DRAW(0.0, 900.0)
+    ORMSQD = DRAW(0.0, 40.0); OLDTPA = DRAW(0.0, 3000.0); OLDBA = DRAW(0.0, 400.0); OLDAVH = DRAW(0.0, 200.0)
+    RELDM1 = DRAW(0.0, 500.0); ATAVD = DRAW(0.0, 40.0); ATTPA = DRAW(0.0, 3000.0); ATBA = DRAW(0.0, 400.0)
+    ATAVH = DRAW(0.0, 200.0); ATCCF = DRAW(0.0, 500.0)
+    SDIAC = DRAW(0.0, 900.0); SDIAC2 = DRAW(0.0, 900.0); SDIBC = DRAW(0.0, 900.0); SDIBC2 = DRAW(0.0, 900.0)
+    FIAJSP(1:4) = ['202 ', '746 ', '--  ', '122 ']
+    ITRN = 12 * ROLL(3)
+    do I = 1, 24
+      ISP(I) = 1 + ROLL(4); DBH(I) = DRAW(0.5, 20.0); ABIRTH(I) = DRAW(1.0, 200.0); PROB(I) = DRAW(0.1, 50.0)
+    end do
+    IOSUM = 7; ISDI = -7; ISDIAT = -7; IOLDBA = -7; IBTAVH = -7; IBTCCF = -7; BCYMAI = -7.0; QDBHAT = -7.0; QSDBT = -7.0
+    open(newunit=JOSTND, file='listing.txt', status='replace')
+    open(newunit=JOSCRN, file='screen.txt', status='replace')
+    open(newunit=JOTREE, file='trees.bin', form='unformatted', status='replace')
+    call ROUTINE()
+    close(JOSTND); close(JOSCRN); close(JOTREE)
+    call LOG_TREES
+    BITS = [NLOG, CALL_LOG(:NLOG), SEED, IOSUM, ISDI, ISDIAT, IOLDBA, IBTAVH, IBTCCF, transfer(BCYMAI, [0]), &
+            transfer(QDBHAT, [0]), transfer(QSDBT, [0]), ICAGE, IAGE, IFST, IFORTP, ISZCL, ISTCL, &
+            transfer([TRTPA, TRTCUFT, TRMCUFT, TRSCUFT, TRBDFT, TOTREM], [0])]
+    TEXT = READ_BACK('listing.txt') // '|' // READ_BACK('screen.txt')
+  end subroutine RUN
+
+  subroutine COMPARE(OLD, VARIANT, METRIC)
+    external :: OLD
+    character(len=2), intent(in) :: VARIANT
+    logical, intent(in) :: METRIC
+    integer, allocatable :: OLD_BITS(:), NEW_BITS(:)
+    character(len=:), allocatable :: OLD_TEXT, NEW_TEXT
+    integer :: CASE
+    logical :: SAME
+    CFG_VARIANTCD = VARIANT; VARACD = VARIANT; CFG_LMETRICVAR = METRIC
+    do CASE = 1, 400
+      call RUN(OLD, CASE, OLD_BITS, OLD_TEXT)
+      call RUN(DISPLY_FAMILY, CASE, NEW_BITS, NEW_TEXT)
+      CALLS = CALLS + 1
+      SAME = size(OLD_BITS) == size(NEW_BITS) .and. len(OLD_TEXT) == len(NEW_TEXT) .and. OLD_TEXT == NEW_TEXT
+      if (SAME) SAME = all(OLD_BITS == NEW_BITS)
+      if (.not. SAME) then
+        FAILED = FAILED + 1
+        if (FAILED < 10) print *, 'DISPLY ', VARIANT, CASE, ': calls, state or files differ'
+      end if
+    end do
+  end subroutine COMPARE
+
+end program CHECK_DISPLY
+"""
+    return sources, driver
+
+
 def esnutr_static(tables, revision: str, work: Path) -> list[str]:
     errors = []
     module = (ROOT / FAMILIES["ESNUTR"][0]).read_text()
@@ -9191,6 +9624,8 @@ end program CHECK_{family}
 STATIC_CHECKS = {
     "ESNUTR": esnutr_static,
     "FMPOFL": fmpofl_static,
+    "DISPLY": disply_static,
+    "FMSOUT": fmsout_static,
     "FVSSTD": fvsstd_static,
     "CUTSTK": cutstk_static,
     "ESUCKR": esuckr_static,
@@ -9232,6 +9667,8 @@ STATIC_CHECKS = {
 PROBES = {
     "ESNUTR": esnutr_probe,
     "FMPOFL": fmpofl_probe,
+    "DISPLY": disply_probe,
+    "FMSOUT": fmsout_probe,
     "FVSSTD": fvsstd_probe,
     "CUTSTK": cutstk_probe,
     "ESUCKR": esuckr_probe,
@@ -9291,6 +9728,7 @@ GCOV_UNREACHABLE = {
 }
 # Include files a probe needs besides PRGPRM.f90; copied, not compiled.
 PROBE_INCLUDES = {
+    "FMSOUT": ("fire/base/common/FMPARM.f90",),
     "FMPOFL": ("fire/base/common/FMPARM.f90",),
     "FMCBA": ("fire/base/common/FMPARM.f90",),
     "FMVINIT": ("fire/base/common/FMPARM.f90",),
@@ -9300,6 +9738,18 @@ PROBE_INCLUDES = {
 }
 FIRE_PROPERTIES = ("base/native_extents_mod.f90", "fire/base/fmprop_mod.f90")
 PROBE_DEPENDENCIES = {
+    "DISPLY": (
+        "base/arrays_mod.f90",
+        "base/contrl_mod.f90",
+        "econ/econ_mod.f90",
+        "base/metric_mod.f90",
+        "base/outcom_mod.f90",
+        "base/plot_mod.f90",
+        "base/screen_mod.f90",
+        "base/sumtab_mod.f90",
+        "base/units_mod.f90",
+    ),
+    "FMSOUT": ("base/contrl_mod.f90", "fire/base/fmcom_mod.f90", "fire/base/fmfcom_mod.f90"),
     "ESNUTR": (
         "base/arrays_mod.f90",
         "base/contrl_mod.f90",

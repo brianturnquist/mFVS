@@ -1174,6 +1174,8 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 127 | BC, ON | `fire/cfim/cfim.cpp`, `canada/fire/bc/fmcons.f:256` | USECFIM divides zero by zero when there is no surface fuel, wind or trees, for example after a fire has burned the fuel. Skip the plume model in these cases, and do not let `FFC` go below zero | mFVS | Used in mFVS | 149 |
 | 129 | BC, ON | `fire/cfim/cfim.cpp` | USECFIM seeds its random numbers from the clock and keeps `x2` from earlier stands, so identical runs can differ. Fix the seed and reset `x2` on each call | mFVS | Used in mFVS | 151 |
 | 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Used in mFVS | 153 |
+| 138 | BC, ON | `metric/vbase/disply.f:153, 163` | After a thinning, the merchantable removal row prints its species shares with the species codes of the total volume. Use `IOSPMR` | mFVS | Proposed | 160 |
+| 139 | ON | `metric/vbase/disply.f:166` | After a thinning, the net volume (NMV) total is the merchantable total. Use `OBFREM(7)`, and add `(OSPBR(I),IOSPBR(I),I=1,4)` to list the species | mFVS | Proposed | 161 |
 
 #### Entry 73: event-monitor units
 

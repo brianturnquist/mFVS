@@ -1,7 +1,7 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one
-test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except four.** 160 and 161 wait for FIX13. 63 is a
+compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4439,3 +4439,28 @@ FIAVBC is in effect. FVS ignores VOLEQNUM after FIAVBC, but not before it.
 
 **Status.** Repaired 8 December 2026 (FIX12). FIAVBC always sets the FIA equation, as in the other variants. In the
 five `Fix12` decks, both keyword orders give the same volumes, biomass and carbon.
+
+## 160. The metric removal report labels merchantable volume with other species
+
+**Variants.** BC and ON. Also in official FVS (`metric/vbase/disply.f:153, 163`).
+
+**Location.** `vbase/disply_family_mod.f90`. After a thinning, the merchantable row prints its own species shares
+(`OSPMR`) with the species codes of the total volume (`IOSPTV`). If the species rank differently by the two volumes,
+shares appear beside the wrong species.
+
+**Confirmation.** In `BCLimit`, the row lists `PL3` with 0 percent, copied from the row above, where the U.S.
+report shows `---`.
+
+**Status.** Open (FIX13). The merge (MRG04b) keeps it.
+
+## 161. ON's net volume removed is the merchantable volume
+
+**Variants.** ON. Also in official FVS (`metric/vbase/disply.f:166`).
+
+**Location.** `vbase/disply_family_mod.f90`. After a thinning, the net volume (NMV) row prints the total of
+`OMCREM`, not `OBFREM`. It also lists no species, unlike the same row for the current stand.
+
+**Confirmation.** In all ON test decks that thin, the NMV and GMV totals are equal. In `ONFix06`, every diameter of the
+NMV distribution but the last is 0, and the total is still 50 m3/ha.
+
+**Status.** Open (FIX13). The merge (MRG04b) keeps it.

@@ -351,7 +351,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `DBSSUMRY_ARGS28` | `DBSSUMRY_METRIC`: BC, ON; `unbound`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY_ARGS30` | `DBSSUMRY_VDBSQLITE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `unbound`: BC, ON |
 | `DGBND` | `DGBND_IE`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, SO, TT, UT; `DGBND_ON`: ON; `DGBND_SN`: SN; `DGBND_WC`: OP, PN, WC; `DGBND_WS`: WS |
-| `DISPLY` | `DISPLY_METRIC`: BC, ON; `DISPLY_VBASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
+| `DISPLY` | `DISPLY_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DUBSCR_ARGS2` | `DUBSCR_SN`: SN; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS |
 | `DUBSCR_ARGS5` | `DUBSCR_KT`: KT; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DUBSCR_ARGS6` | `DUBSCR_AK`: AK; `DUBSCR_BM`: BM; `DUBSCR_CR`: CR; `DUBSCR_EC`: EC; `DUBSCR_EM`: EM; `DUBSCR_SO`: SO; `DUBSCR_TT`: TT; `DUBSCR_UT`: UT; `unbound`: BC, CA, CI, CS, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS |
@@ -427,7 +427,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `FMPOFL_FMPTRH` | `FMPOFL_FMPTRH_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMPOFL_NPROB` | `FMPOFL_NPROB_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMSFALL` | `FMSFALL_FAMILY`: AK, BC, BM, CA, CI, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, WC, WS; `FMSFALL_SO`: SO; `FMSFALL_VUT`: CR, TT, UT |
-| `FMSOUT` | `FMSOUT_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMSOUT_METRIC`: BC, ON |
+| `FMSOUT` | `FMSOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMSVL2` | `FMSVL2_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS; `FMSVL2_BC`: BC |
 | `FMSVOL` | `FMSVOL_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS; `FMSVOL_BC`: BC |
 | `FMVINIT` | `FMVINIT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS; `FMVINIT_SO`: SO |
