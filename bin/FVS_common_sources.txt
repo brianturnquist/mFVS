@@ -168,7 +168,6 @@
 ../vbase/bfvol_family_mod.f90
 ../vbase/cftopk_family_mod.f90
 ../vbase/cfvol_family_mod.f90
-../ie/cutstk_ie_mod.f90
 ../ie/dgbnd_ie_mod.f90
 ../ie/dunn_ie_mod.f90
 ../ie/rcon_ie_mod.f90
@@ -702,7 +701,6 @@
 ../vbase/fmcblk_family_mod.f90
 ../fire/ak/fmcfmd_ak_mod.f90
 ../vbase/fmcrow_family_mod.f90
-../fire/ie/fmcons_ie_mod.f90
 ../fire/base/fmmois_mod.f90
 ../vbase/fmsfall_family_mod.f90
 ../fire/vbase/fmburn_mod.f90
@@ -1080,7 +1078,6 @@
 ../cr/blkdat_cr.f90
 ../cr/ccfcal_cr_mod.f90
 ../cr/crown_cr_mod.f90
-../cr/cutstk_cr_mod.f90
 ../cr/dubscr_cr_mod.f90
 ../cr/findag_cr_mod.f90
 ../cr/fndag_cr_mod.f90
@@ -1183,7 +1180,6 @@
 ../nc/nwcmrt_mod.f90
 ../nc/sichg_nc_mod.f90
 ../nc/sitset_nc_mod.f90
-../fire/nc/fmcfmd_nc_mod.f90
 ../rd/rdblk1nc_mod.f90
 ../ne/badist_ne_mod.f90
 ../ne/balmod_ne_mod.f90
@@ -1299,7 +1295,6 @@
 ../ws/sitset_ws_mod.f90
 ../ws/smhtgf_ws_mod.f90
 ../ws/essubh_ws_mod.f90
-../fire/ws/fmcfmd_ws_mod.f90
 ../rd/rdblk1ws_mod.f90
 ../base/native_extents_mod.f90
 ../base/native_species_mod.f90

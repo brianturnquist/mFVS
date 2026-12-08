@@ -1,19 +1,18 @@
-!=============================!
-!   canada/fire/bc : fmcons   !
-!=============================!
-! CANADA-FIRE-BC $Id$
-! BC, ON implementation of FMCONS (SP11 + MOD14), renamed FMCONS_BC. Each of
-! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmcons_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module FMCONS_BC_MOD
+!==================================!
+!   Consume fuels and emit smoke   !
+!==================================!
+! BC and ON keep the Canadian USECFIM calculations. They share the fuel
+! bookkeeping and smoke equations with the IE implementation.
+! Upstream sources at 5d725206: fire/ie/fmcons.f and canada/fire/bc/fmcons.f.
+module FMCONS_FAMILY_MOD
   implicit none
   private
-  public :: FMCONS_BC
+  public :: FMCONS_FAMILY
 
 contains
 
-  subroutine FMCONS_BC(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)
+  subroutine FMCONS_FAMILY(FMOIS,BTYPE,PLAREA,IYR,ICALL,PSMOKE,PSBURN)
+    use VARCFG_MOD, only: CFG_LMETRICVAR
     use EVTSTV_MOD, only: EVSET4
     use DBCHK_MOD, only: DBCHK
     use OPADD_MOD, only: OPADD, OPINCR
@@ -62,12 +61,14 @@ contains
     real    :: PDIA(6),EMMFAC(3,MXFLCL,2,2),EMFACL(4,2)
     real    :: BURNZ(2,MXFLCL),PRMS(1)
     real    :: PRBURN(2,MXFLCL),TSMOKE,PLVBRN(2)
-    logical :: DEBUG
+    logical :: DEBUG, LCFIM
     integer :: ICALL,IYR,IL,KODE,IM,IP,IPM
     real    :: PSMOKE,PLAREA,CONS,DIARED,PRDUF,PSBURN
     integer :: IDANUW
-    real    :: ACTWFC,ACTFFC,FFC,WFC,BUI,TA2KGM2
+    real    :: ACTWFC,ACTFFC,FFC,WFC,BUI
     real    :: DMC,PLGBURN
+    ! Convert tons per acre to kilograms per square meter for CFIM.
+    real, parameter :: TA2KGM2 = (0.90718 / 0.4046945) * (1000. / 10000.)
 
     !     PDIA IS MIDPOINT (APPROX) OF 6 LARGEST SIZE CLASSES (3-6, 6-12,
     !     12-20, 20-35, 35-50 INCHES)
@@ -106,31 +107,28 @@ contains
        call EVSET4(23,FLOAT(IYR))
     end if
 
-    !     MULTIPLIER FOR CHANGING TONS/ACRE TO KG/M2
-    !     TA2KGM2 = (TItoTM / ACRtoHA) * (1000. / 10000.)
-    TA2KGM2 = (0.90718 / 0.4046945) * (1000. / 10000.)
+    ! Keep the Canadian moisture conversion even when CFIM is disabled.
+    LCFIM = CFG_LMETRICVAR.and.CFIM_ON
+    BUI = 0.0
+    if (CFG_LMETRICVAR) then
+       !     TRANSFORM DUFF % MOISTURE CONTENT INTO DUFF MOISTURE CODE
+       !     MC=exp((244.7 - DMC)/43.4) + 20
+       !     DMC = 244.7 - 43.4*log(MC-20)
+       if (MOIS(1,5) .gt..20) then
+          DMC = 244.7 - 43.4*LOG(100*MOIS(1,5)-20)
+       else
+          DMC = 244.7 - 43.4*LOG(.5)
+       end if
+       if (DMC .le.0) DMC = 0
 
-    !     BD = 80.0
-    !     DC = 300
-    BUI = 90
-
-    !     TRANSFORM DUFF % MOISTURE CONTENT INTO DUFF MOISTURE CODE
-    !     MC=exp((244.7 - DMC)/43.4) + 20
-    !     DMC = 244.7 - 43.4*log(MC-20)
-    if (MOIS(1,5) .gt..20) then
-       DMC = 244.7 - 43.4*LOG(100*MOIS(1,5)-20)
-    else
-       DMC = 244.7 - 43.4*LOG(.5)
-    end if
-    if (DMC .le.0) DMC = 0
-
-    if (DMC .le.0.0) then
-       BUI = 0.0
-    else if (DMC .le.0.4*CFIM_DC) then
-       BUI = 0.8*DMC*CFIM_DC / (DMC + 0.4*CFIM_DC)
-    else
-       BUI = DMC - ((1 - (0.8*CFIM_DC) / (DMC + 0.4*CFIM_DC)) *&
-            &(0.92 + (0.0114*DMC)**1.7))
+       if (DMC .le.0.0) then
+          BUI = 0.0
+       else if (DMC .le.0.4*CFIM_DC) then
+          BUI = 0.8*DMC*CFIM_DC / (DMC + 0.4*CFIM_DC)
+       else
+          BUI = DMC - ((1 - (0.8*CFIM_DC) / (DMC + 0.4*CFIM_DC)) *&
+               &(0.92 + (0.0114*DMC)**1.7))
+       end if
     end if
 
     !     Map CWD into the BURNZ array. BURNZ holds the aggregated values before
@@ -188,12 +186,12 @@ contains
 
        !       NOW CALCULATE THE CONSUMPTION OF <3" CLASSES:
 
-       if (CFIM_ON) then
+       if (LCFIM) then
           !           IF USING CFIM MODEL, THEN CALCULATE AMOUNT THAT WOULD BURN
           WFC = 1.5 * (1 - EXP(-0.0201 * BUI))
 
           ACTWFC = BURNZ(1,1) + BURNZ(1,2) + BURNZ(2,1) + BURNZ(2,2)
-          !           NEED TO CHANGE TO KG/M3
+          !           CONVERT TO KG/M2
           ACTWFC = ACTWFC * TA2KGM2
 
           if (ACTWFC .gt.0) then
@@ -246,7 +244,7 @@ contains
           end if
           PRBURN(1,IL) = CONS
 
-          PLGBURN = PLGBURN + CONS*BURNZ(1,IL)*TA2KGM2
+          if (CFG_LMETRICVAR) PLGBURN = PLGBURN + CONS*BURNZ(1,IL)*TA2KGM2
        end do
 
        !       NOW FOR DUFF:
@@ -268,7 +266,7 @@ contains
 
        !       IF USING CFIM MODEL, THEN CALCULATE NEW PRBURN VALUES
        !       FOR LITTER AND DUFF
-       if (CFIM_ON) then
+       if (LCFIM) then
           FFC = -.216 * .009*CFIM_BD + 0.014*BUI
           if (FFC .lt.0.0) FFC = 0.0
           ACTFFC = BURNZ(1,11)+BURNZ(1,10)+ BURNZ(2,11)+BURNZ(2,10)
@@ -290,7 +288,7 @@ contains
 
        end if
 
-       if (CFIM_ON) then
+       if (LCFIM) then
           POTCONS(2,1) = PRBURN(1,1) * ACTWFC * 10
           POTCONS(2,2) = PLGBURN  * 10
           POTCONS(2,3) = PRBURN(1,11) * ACTFFC  * 10
@@ -475,6 +473,6 @@ contains
     30 format(' FMCONS CYCLE = ',I2,' PSMOKE=',F10.4)
 
     return
-  end subroutine FMCONS_BC
+  end subroutine FMCONS_FAMILY
 
-end module FMCONS_BC_MOD
+end module FMCONS_FAMILY_MOD

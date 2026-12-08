@@ -76,9 +76,7 @@ module VARIANT_DEFAULTS_MOD
   use CROWN_IE_MOD, only: CRCONS_IE, CROWN_IE
   use CROWN_MOD, only: CRCONS_BIND, CRCONS_IFACE, CROWN_BIND, CROWN_IFACE
   use CROWN_WS_MOD, only: CRCONS_WS, CROWN_WS
-  use CUTSTK_CR_MOD, only: AUTSTK_CR, CLSSTK_CR
   use CUTSTK_FAMILY_MOD, only: AUTSTK_FAMILY, CLSSTK_FAMILY
-  use CUTSTK_IE_MOD, only: AUTSTK_IE, CLSSTK_IE
   use CUTSTK_MOD, only: AUTSTK_BIND, AUTSTK_IFACE, CLSSTK_BIND, CLSSTK_IFACE
   use CUTSTK_NE_MOD, only: AUTSTK_NE, CLSSTK_NE
   use CVBROW_VCOVR_MOD, only: CVBROW_VCOVR
@@ -294,7 +292,7 @@ module VARIANT_DEFAULTS_MOD
   use FMCFMD_AK_MOD, only: FMCFMD_AK
   use FMCFMD_BASE_MOD, only: FMCFMD_BASE
   use FMCFMD_BM_MOD, only: FMCFMD_BM
-  use FMCFMD_CA_MOD, only: FMCFMD_CA
+  use FMCFMD_FAMILY_MOD, only: FMCFMD_FAMILY
   use FMCFMD_CI_MOD, only: FMCFMD_CI
   use FMCFMD_CS_MOD, only: FMCFMD_CS
   use FMCFMD_EC_MOD, only: FMCFMD_EC
@@ -302,12 +300,9 @@ module VARIANT_DEFAULTS_MOD
   use FMCFMD_IE_MOD, only: FMCFMD_IE
   use FMCFMD_LS_MOD, only: FMCFMD_LS
   use FMCFMD_MOD, only: FMCFMD_BIND, FMCFMD_IFACE
-  use FMCFMD_NC_MOD, only: FMCFMD_NC
   use FMCFMD_SO_MOD, only: FMCFMD_SO
   use FMCFMD_VUT_MOD, only: FMCFMD_VUT
-  use FMCFMD_WS_MOD, only: FMCFMD_WS
-  use FMCONS_BC_MOD, only: FMCONS_BC
-  use FMCONS_IE_MOD, only: FMCONS_IE
+  use FMCONS_FAMILY_MOD, only: FMCONS_FAMILY
   use FMCONS_MOD, only: FMCONS_BIND, FMCONS_IFACE
   use FMCONS_SO_MOD, only: FMCONS_SO
   use FMCROWW_FAMILY_MOD, only: FMCROWW_FAMILY
@@ -863,7 +858,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_AK, &
            &CCFCAL=CCFCAL_AK, &
@@ -881,7 +876,7 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_AK, &
            &CROWN=CROWN_AK, &
            &CVBROW=CVBROW_VCOVR, &
@@ -944,7 +939,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_AK, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -1043,7 +1038,7 @@ contains
            &fertilization=.false., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.true., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_BC, &
            &CFTOPK=CFTOPK_FAMILY, &
@@ -1060,7 +1055,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_BC, &
            &CROWN=CROWN_BC, &
            &CVBROW=CVBROW_STUB, &
@@ -1114,7 +1109,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_BC, &
            &FMCFMD=FMCFMD_IE, &
-           &FMCONS=FMCONS_BC, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -1206,7 +1201,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_BM, &
            &CCFCAL=CCFCAL_BM, &
@@ -1224,7 +1219,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -1279,7 +1274,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BM, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -1379,7 +1374,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
@@ -1397,7 +1392,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -1451,8 +1446,8 @@ contains
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_CA, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_CA, &
-           &FMCONS=FMCONS_IE, &
+           &FMCFMD=FMCFMD_FAMILY, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -1555,7 +1550,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_CI, &
            &CCFCAL=CCFCAL_CI, &
@@ -1573,7 +1568,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_CI, &
            &CROWN=CROWN_CI, &
            &CVBROW=CVBROW_VCOVR, &
@@ -1637,7 +1632,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_CI, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -1736,7 +1731,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_CR, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_ROCKIES, &
@@ -1755,7 +1750,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_CR, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_CR, &
            &CROWN=CROWN_CR, &
            &CVBROW=CVBROW_VCOVR, &
@@ -1809,7 +1804,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_VUT, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -1980,7 +1975,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_CS, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
            &FMFOUT=FMFOUT_FAMILY, &
            &FMIN=FMIN_FAMILY, &
@@ -2079,7 +2074,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_EC, &
            &CCFCAL=CCFCAL_EC, &
@@ -2097,7 +2092,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -2152,7 +2147,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_EC, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -2254,7 +2249,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
@@ -2273,7 +2268,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -2336,7 +2331,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_EM, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -2436,7 +2431,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
@@ -2455,7 +2450,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_IE, &
            &CROWN=CROWN_IE, &
            &CVBROW=CVBROW_VCOVR, &
@@ -2519,7 +2514,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_IE, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -2618,7 +2613,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VESTB, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_KT, &
            &CCFCAL=CCFCAL_KT, &
@@ -2636,7 +2631,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -2699,7 +2694,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_IE, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_BASE, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -2869,7 +2864,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_LS, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
            &FMFOUT=FMFOUT_FAMILY, &
            &FMIN=FMIN_FAMILY, &
@@ -2968,7 +2963,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_NC, &
            &CCFCAL=CCFCAL_NC, &
@@ -2986,7 +2981,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -3040,8 +3035,8 @@ contains
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_NC, &
-           &FMCONS=FMCONS_IE, &
+           &FMCFMD=FMCFMD_FAMILY, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_BASE, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -3215,7 +3210,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_AK, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
            &FMFOUT=FMFOUT_FAMILY, &
            &FMIN=FMIN_FAMILY, &
@@ -3314,7 +3309,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.true., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
@@ -3332,7 +3327,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -3386,8 +3381,8 @@ contains
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_CA, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_CA, &
-           &FMCONS=FMCONS_IE, &
+           &FMCFMD=FMCFMD_FAMILY, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -3562,7 +3557,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_BC, &
            &FMCFMD=FMCFMD_LS, &
-           &FMCONS=FMCONS_BC, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_VBASE, &
            &FMFOUT=FMFOUT_FAMILY, &
            &FMIN=FMIN_FAMILY, &
@@ -3660,7 +3655,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.true., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
@@ -3678,7 +3673,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -3733,7 +3728,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -3835,7 +3830,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
@@ -3853,7 +3848,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -3908,7 +3903,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -4010,7 +4005,7 @@ contains
            &fertilization=.true., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_SN, &
            &CCFCAL=CCFCAL_LS, &
@@ -4028,7 +4023,7 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_STUB, &
@@ -4082,7 +4077,7 @@ contains
            &FMCBA=FMCBA_SN, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_CS, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
            &FMIN=FMIN_FAMILY, &
@@ -4181,7 +4176,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_SO, &
            &CCFCAL=CCFCAL_SO, &
@@ -4199,7 +4194,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -4355,7 +4350,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_ROCKIES, &
@@ -4374,7 +4369,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -4428,7 +4423,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_VUT, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -4529,7 +4524,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_ROCKIES, &
@@ -4548,7 +4543,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -4602,7 +4597,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_VUT, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -4701,7 +4696,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_WC, &
@@ -4719,7 +4714,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_VCOVR, &
@@ -4774,7 +4769,7 @@ contains
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
            &FMCFMD=FMCFMD_BASE, &
-           &FMCONS=FMCONS_IE, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &
@@ -4876,7 +4871,7 @@ contains
            &fertilization=.true., mistletoe=.true., organon=.false., &
            &root_disease=.true., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_IE, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BFVOL=BFVOL_VBASE, &
            &BRATIO=BRATIO_WS, &
            &CCFCAL=CCFCAL_WS, &
@@ -4894,7 +4889,7 @@ contains
            &CLPUT=CLPUT_BASE, &
            &CLSETACTV=CLSETACTV_BASE, &
            &CLSPVIAB=CLSPVIAB_BASE, &
-           &CLSSTK=CLSSTK_IE, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_WS, &
            &CROWN=CROWN_WS, &
            &CVBROW=CVBROW_VCOVR, &
@@ -4947,8 +4942,8 @@ contains
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
-           &FMCFMD=FMCFMD_WS, &
-           &FMCONS=FMCONS_IE, &
+           &FMCFMD=FMCFMD_FAMILY, &
+           &FMCONS=FMCONS_FAMILY, &
            &FMCROW=FMCROW_FAMILY, &
            &FMCROWW=FMCROWW_FAMILY, &
            &FMFOUT=FMFOUT_FAMILY, &

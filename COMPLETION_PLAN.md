@@ -768,9 +768,33 @@ six single files.
   similarity report uses default bindings for dispatched routines, so optional
   donors and shared helpers no longer inflate their variant lists.
 
-- [ ] MRG04n
-- [ ] MRG04o
-- [ ] MRG04p
+- [x] MRG04n
+
+  *Done 8 December 2026.* The IE and Canadian FMCONS routines share the fuel and smoke
+  calculations. BC and ON retain USECFIM and its moisture, consumption and reporting
+  calculations. Direct checks match in 17,280 cases, and the two Canadian USECFIM
+  debug decks match. SO FMCONS and the other fire families keep the methods listed above.
+
+- [x] MRG04o
+
+  *Done 8 December 2026.* CA, NC, OC and WS share FMCFMD's CWHR lookup and dynamic
+  blending. CA and NC used identical Region 5 and Region 6 entries. NC keeps its
+  own row numbers, and WS keeps its own canopy breakpoints, forest rows and models
+  25 and 26. Direct checks match in 38,160 cases. The four fire debug decks match.
+
+- [x] MRG04p
+
+  *Done 8 December 2026.* IE and CR join CUTSTK. Twenty-three variants share
+  CLSSTK and keep their native AUTSTK equations. NE retains its stocking method,
+  and MORTS and ON VARMRT keep their separate equations. Direct checks match in
+  1,562,463 calls, including the Colorado model and user SDI cases. CR and IE
+  THINAUTO debug decks match.
+
+  *MRG04n–p together:* Eight Fortran sources became three, with 1,383 fewer lines.
+  All 24 defaults match `4de7aeb7` and the corrected reference with Make and CMake.
+  State images match at 16,430 checkpoints. The source inventory, bindings,
+  component tables, 835 donor configurations, and API and memory-table checks pass.
+
 - [x] MRG04q (nothing to merge)
 - [ ] **MRG04r: close the phase.** Check that every family has a merge or a
   recorded reason. Run every check from empty caches, then retire

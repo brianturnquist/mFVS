@@ -1,14 +1,17 @@
 !==================================!
 !   Stocking levels for thinning   !
 !==================================!
-! AUTSTK and CLSSTK for CS, LS and ON. LS and ON share tables; ON adds
-! species 69 to 72.
+! Shared class stocking for all variants except NE. The full-stocking
+! equations use eastern stocking categories, a basal-area weighted SDI,
+! or the Colorado SDI defaults by model type.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
-! Last reconciled upstream commit: 5d725206 (MRG03r).
+! Last reconciled upstream commit: 5d725206 (MRG04p).
 !   CUTSTK_CS  cs/cutstk.f  CS
 !   CUTSTK_LS  ls/cutstk.f  LS
 !   CUTSTK_ON  canada/on/cutstk.f  ON
+!   CUTSTK_CR  cr/cutstk.f  CR
+!   CUTSTK_IE  ie/cutstk.f  AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS
 module CUTSTK_FAMILY_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_CS, MAXSP_ON
   implicit none
@@ -60,6 +63,10 @@ contains
       call NORMAL_STOCKING(JJSP_CS,A1_CS,A2_CS,A3_CS,FSTOCK)
     case ('LS','ON')
       call NORMAL_STOCKING(JJSP_LS,A1_LS,A2_LS,A3_LS,FSTOCK)
+    case ('CR')
+      call COLORADO_STOCKING(FSTOCK)
+    case ('AK','BC','BM','CA','CI','EC','EM','IE','KT','NC','OC','OP','PN','SN','SO','TT','UT','WC','WS')
+      call WEIGHTED_SDI_STOCKING(FSTOCK)
     case default
       call DISPATCH_UNBOUND('AUTSTK_FAMILY')
     end select
@@ -127,6 +134,102 @@ contains
     FSTOCK = STTPA
     return
   end subroutine NORMAL_STOCKING
+
+  subroutine WEIGHTED_SDI_STOCKING (FSTOCK)
+    use ARRAYS_MOD, only: DBH, ISP, PROB
+    use PLOT_MOD, only: RMSQD, SDIDEF
+    use CONTRL_MOD, only: ITRN
+    implicit none
+
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
+
+    integer :: I,ISPC
+    real    :: FSTOCK,TOTBA,TEMBA,TBA,TMPMAX
+
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
+
+    !  CALCULATE MAXIMUM SDI WEIGHTED BY BASAL AREA
+    !  NOTE: 10.0 ** -1.605 = 0.02483133
+
+    TOTBA = 0.0
+    TEMBA = 0.0
+
+    do I = 1,ITRN
+       ISPC = ISP(I)
+       TBA = 0.0054542 * DBH(I) * DBH(I) * PROB(I)
+       TEMBA = TEMBA + TBA * SDIDEF(ISPC)
+       TOTBA = TOTBA + TBA
+       210 continue
+    end do
+
+    if (TOTBA.le.1..or. TEMBA.le.1) then
+       FSTOCK = 0.
+       go to 50
+    else
+       TMPMAX = TEMBA / TOTBA
+    end if
+
+    FSTOCK = 1./((0.02483133/TMPMAX) * 2.0**1.605)
+    if (RMSQD.gt.2.0)&
+         &FSTOCK = 1./((0.02483133/TMPMAX) *  RMSQD**1.605)
+    50 continue
+    return
+  end subroutine WEIGHTED_SDI_STOCKING
+
+  subroutine COLORADO_STOCKING (FSTOCK)
+    use VARCFG_MOD, only: CFG_MAXSP
+    use PLOT_MOD, only: IMODTY, RMSQD, SDIDEF
+    implicit none
+
+    !  CALCULATES STOCKING LEVELS FOR VARIOUS THINNING OPTIONS.
+
+    integer :: I
+    real    :: FSTOCK,SLP,TMPMAX,TEMP
+
+    !  AUTSTK CALCULATES NORMAL STOCKING FOR AUTOMATIC THINS.
+
+    !  USES EDMINSTERS SDI MAXIMUMS. IF USER SPECIFIED MAX
+    !  IS PRESENT USE IT (1ST ONE IN SDIDEF ARRAY).  LIMIT FULSTK CALC
+    !  TO QMD GE 2.0 INCHES FOR REASONABLE MAXIMUMS (APPROX 6000 TPA).
+
+    !  SET EXPONENT BY MODEL TYPE.
+
+    SLP = 1.70008
+    if (IMODTY.eq.2.or. IMODTY.eq.3) then
+       SLP = 1.65992
+    else if (IMODTY.eq.4) then
+       SLP = 1.66143
+    else if (IMODTY.eq.5) then
+       SLP = 1.68265
+    end if
+
+    !  SET SDI MAXIMUM BY USER ENTERED SDI, OR MODEL TYPE DEFAULT
+
+    do I = 1,CFG_MAXSP
+       if (SDIDEF(I) .eq.0.0) go to 210
+       TMPMAX = SDIDEF(I)
+       go to 220
+       210 continue
+    end do
+    TMPMAX = 473.
+    if (IMODTY.eq.2.or. IMODTY.eq.3) then
+       TMPMAX = 408.
+    else if (IMODTY.eq.4) then
+       TMPMAX = 625.
+    else if (IMODTY.eq.5) then
+       TMPMAX = 573.
+    end if
+    220 continue
+
+    !  CALCULATE FULL STOCKING
+
+    TEMP = 10.0 ** (-SLP)
+
+    FSTOCK = 1./((TEMP/TMPMAX) * 2.0**SLP)
+    if (RMSQD.gt.2.0)&
+         &FSTOCK = 1./((TEMP/TMPMAX) *  RMSQD**SLP)
+    return
+  end subroutine COLORADO_STOCKING
 
   subroutine CLSSTK_FAMILY (CSTOCK,JTYP,JSPCUT,DL,DU,HL,HU,JPNUM)
     use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, WK4

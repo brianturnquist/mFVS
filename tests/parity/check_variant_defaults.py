@@ -104,6 +104,8 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         "ESXCSH_CI": "ESXCSH_FAMILY", "ESXCSH_EM": "ESXCSH_FAMILY",
         "ESXCSH_IE": "ESXCSH_FAMILY", "ESXCSH_KT": "ESXCSH_FAMILY",
         "ESTAB_LS": "ESTAB_FAMILY", "ESTAB_STRP": "ESTAB_FAMILY",
+        "FMCONS_BC": "FMCONS_FAMILY", "FMCONS_IE": "FMCONS_FAMILY",
+        "FMCFMD_CA": "FMCFMD_FAMILY", "FMCFMD_NC": "FMCFMD_FAMILY", "FMCFMD_WS": "FMCFMD_FAMILY",
     }
     for code, row in rows.items():
         lower = code.lower()

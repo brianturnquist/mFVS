@@ -7921,6 +7921,16 @@ def cutstk_static(tables, revision: str, work: Path) -> list[str]:
         errors.append("CUTSTK: changed number of stocking categories (check 3)")
     for table, original, _ in tables:
         source = list(map(squeeze, file_statements(work, f"old/{original}", git_show(revision, original))))
+        if part(source, "CSTOCK = 0.0", f"end subroutine AUTSTK_{table}") != classes:
+            errors.append(f"CLSSTK_{table}: statements differ from the original (check 3)")
+        if table in ("CR", "IE"):
+            first, routine = (("SLP = 1.70008", "COLORADO_STOCKING") if table == "CR"
+                              else ("TOTBA = 0.0", "WEIGHTED_SDI_STOCKING"))
+            old = part(source, first, f"entry CLSSTK_{table}(CSTOCK,JTYP,JSPCUT,DL,DU,HL,HU,JPNUM)")
+            start = module.index(squeeze(f"subroutine {routine}(FSTOCK)"))
+            if part(module[start:], first, f"end subroutine {routine}") != old:
+                errors.append(f"AUTSTK_{table}: SDI calculation differs from the original (check 3)")
+            continue
         bank = "CS" if table == "CS" else "LS"
         for name in ("A1", "A2", "A3"):
             if values(module, f"{name}_{bank}") != values(source, name) + ["0."] * (table == "CS"):
@@ -7935,10 +7945,12 @@ def cutstk_static(tables, revision: str, work: Path) -> list[str]:
             projected = [s.replace("+BASP(6)*TPRED(6)", "") for s in projected]
         if part(source, f"do I = 1,{count}", f"entry CLSSTK_{table}(CSTOCK,JTYP,JSPCUT,DL,DU,HL,HU,JPNUM)") != projected:
             errors.append(f"AUTSTK_{table}: projected statements differ from the original (check 3)")
-        if part(source, "CSTOCK = 0.0", f"end subroutine AUTSTK_{table}") != classes:
-            errors.append(f"CLSSTK_{table}: statements differ from the original (check 3)")
+    ie_variants = next(variants for table, _, variants in tables if table == "IE")
+    ie_case = "(" + ",".join(f"'{variant}'" for variant in ie_variants) + ")"
     cases = ["select case (CFG_VARIANTCD)", "case ('CS')", "call NORMAL_STOCKING(JJSP_CS,A1_CS,A2_CS,A3_CS,FSTOCK)",
              "case ('LS','ON')", "call NORMAL_STOCKING(JJSP_LS,A1_LS,A2_LS,A3_LS,FSTOCK)",
+             "case ('CR')", "call COLORADO_STOCKING(FSTOCK)",
+             f"case {ie_case}", "call WEIGHTED_SDI_STOCKING(FSTOCK)",
              "case default", "call DISPATCH_UNBOUND('AUTSTK_FAMILY')"]
     if part(module, cases[0], "end select") != list(map(squeeze, cases)):
         errors.append("CUTSTK: changed variant dispatch (check 3)")
@@ -7951,11 +7963,11 @@ def cutstk_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
     calls = "\n".join(f"  call COMPARE(AUTSTK_{t}, CLSSTK_{t}, '{v}', MAXSP_{v})" for t, _, variants in tables for v in variants)
     driver = f"""\
 program CHECK_CUTSTK
-  use VARCFG_MOD, only: CFG_VARIANTCD
+  use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXSP
   use DISPATCH_MOD, only: UNBOUND_CALLS
   use NATIVE_EXTENTS_MOD
   use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
-  use PLOT_MOD, only: NONSTK, PI, RMSQD
+  use PLOT_MOD, only: IMODTY, NONSTK, PI, RMSQD, SDIDEF
   use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
   use CUTSTK_FAMILY_MOD, only: AUTSTK_FAMILY, CLSSTK_FAMILY
 {imports}
@@ -7991,6 +8003,7 @@ contains
     real :: OLD, NEW
     integer :: I, J, K, M, T, S, P
     CFG_VARIANTCD = VARIANT
+    CFG_MAXSP = NATIVE_SPECIES
     PI = 11.0; NONSTK = 2
     ISPGRP = 0
     ISPGRP(1,1:4) = [3, 2, 9, NATIVE_SPECIES]
@@ -8009,10 +8022,22 @@ contains
         ITRE(I) = 1 + mod(I, 4)
       end do
       RMSQD = 0.5 + 0.29 * mod(M, 101)
+      IMODTY = 1 + mod(M, 6)
+      SDIDEF = 0.0
+      select case (mod(M/6,3))
+      case (1)
+        SDIDEF(NATIVE_SPECIES) = 519.0
+      case (2)
+        SDIDEF(1:NATIVE_SPECIES) = [(380.0 + 2.0*I, I=1,NATIVE_SPECIES)]
+      end select
       OLD = -1.0; NEW = -2.0
       call OLD_AUTSTK(OLD)
       call AUTSTK_FAMILY(NEW)
       call CHECK(OLD, NEW, 'AUTSTK')
+      ! The class filter is identical across these implementations, as checked
+      ! by the source comparison. Exercise it using each native routine.
+      if (VARIANT /= 'CS' .and. VARIANT /= 'LS' .and. VARIANT /= 'ON' .and. &
+          VARIANT /= 'CR' .and. VARIANT /= 'IE') cycle
       if (mod(M, 5) /= 0) cycle
       do T = 1, 2
         do S = -1, NATIVE_SPECIES

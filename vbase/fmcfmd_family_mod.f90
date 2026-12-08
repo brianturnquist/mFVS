@@ -1,20 +1,75 @@
-!======================!
-!   fire/ca : fmcfmd   !
-!======================!
-! FIRE-CA $Id$
-! CA, OC implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_CA. Each of
-! these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module FMCFMD_CA_MOD
+!======================================!
+!   Select CWHR surface fuel models    !
+!======================================!
+! CA, OC, NC and WS use the same structural stages and dynamic blending.
+! The forest-type rows and canopy breakpoints come from the native variants.
+! Upstream sources at 5d725206: fire/{ca,nc,ws}/fmcfmd.f.
+module FMCFMD_FAMILY_MOD
   implicit none
   private
-  public :: FMCFMD_CA
+  public :: FMCFMD_FAMILY
+
+  integer, parameter :: CA_MODEL = 1, NC_MODEL = 2, WS_MODEL = 3
+  integer, parameter :: CWHRC = 18, MAX_FOREST_ROWS = 12, MAX_CLASSES = 15
+
+  ! CA and NC had separate Region 5 and Region 6 tables with identical
+  ! entries. NC uses these native rows of the California table.
+  integer, parameter :: NC_ROWS(9) = [1,2,3,4,5,7,9,10,11]
+  integer, parameter :: CA_FUEL(CWHRC,11) = RESHAPE([&
+       &5, 6, 6, 6, 6, 2, 2, 9, 9, 2, 2, 2, 9, 2, 2, 9, 9,10,& ! 1 pine
+       &5, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 2 red fir
+       &5, 5, 5, 8, 8,11,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 3 wh fir E
+       &5, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 4 wh fir W
+       &5, 5, 5, 6, 6, 6, 6, 8, 8,11,11, 9, 8,11,11, 9, 8,10,& ! 5 Douglas-fir
+       &5, 2, 2, 6, 6, 2, 2, 2, 9, 2, 2, 2, 9, 2, 2, 2, 9,10,& ! 6 Jeffrey pine
+       &5, 5, 5, 6, 6,11,11,11, 9, 9, 9, 9, 9, 9, 9, 9, 9,10,& ! 7 hardwoods
+       &8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 8 lodgepole pine
+       &5, 5, 5, 6, 6, 6, 6, 6, 9, 9, 9, 8, 8, 8, 8, 8, 8,10,& ! 9 mixed pine
+       &5, 5, 5, 6, 6, 6, 6, 6, 8, 6, 6, 8, 8, 6, 6, 8, 8,10,& ! 10 mixed conifer
+       &5, 5, 5, 6, 6, 6, 6, 6, 8, 6, 6, 8, 8, 6, 6, 8, 8,10 ], [CWHRC,11]) ! 11 other soft
+
+  integer, parameter :: WS_FUEL(CWHRC,12) = RESHAPE([&
+       &9, 2, 2, 9, 9, 2, 2, 2, 9, 2, 2, 8, 8, 2, 2, 8, 8,10,& ! 1 pine E
+       &9, 5, 5, 9, 9,26,26,25, 9,26,26, 8, 8,26,26, 8, 8,10,& ! 2 pine W
+       &8, 8, 8, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 3 red fir
+       &8, 8, 8, 8, 8,11,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 4 wh fir E
+       &8, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 5 wh fir W
+       &8, 5, 5, 8, 8, 5, 5, 8, 8,11,11, 9, 8,11,11, 9, 8,10,& ! 6 Douglas-fir
+       &8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,10,& ! 7 giant sequoia
+       &9, 9, 9, 9, 9, 2, 2, 2, 9, 2, 2, 2, 9, 2, 2, 2, 9,10,& ! 8 Jeffrey pine
+       &8, 5, 5, 9, 9,11,11,11, 9, 9, 9, 9, 9, 9, 9, 9, 9,10,& ! 9 hardwoods
+       &8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 10 lodgepole pine
+       &9, 5, 5, 9, 9,26,26,25, 9,26,26, 8, 8,26,26, 8, 8,10,& ! 11 mixed pine
+       &8, 9, 9, 8, 8,26,26,11, 8, 5, 5, 8, 8, 5, 5, 8, 8,10 ], [CWHRC,12]) ! 12 mixed conifer
+
+  ! The labels keep each variant's row numbers in the debug listing.
+  character(len=2), parameter :: CA_LABEL(0:11) = &
+       &["? ","P ","R ","WE","WW","D ","J ","H ","X ","MP","MC","OS"]
+  character(len=2), parameter :: NC_LABEL(0:9) = &
+       &["? ","P ","R ","WE","WW","D ","H ","MP","MC","OS"]
+  character(len=2), parameter :: WS_LABEL(0:12) = &
+       &["? ","E ","P ","R ","W ","F ","D ","G ","J ","H ","X ","MP","MC"]
+  character(len=2), parameter :: STAGE_LABEL(0:CWHRC) = &
+       &["? ","1 ","2S","2P","2M","2D","3S","3P","3M","3D","4S","4P","4M","4D","5S","5P","5M","5D","6 "]
+
+  ! Canopy-cover and diameter breakpoints for CWHR.
+  real, parameter :: CA_CWXPTS(4,2) = RESHAPE([10.3,45.0,88.3,185.0,195.0,225.0,265.0,185.0], [4,2])
+  real, parameter :: WS_CWXPTS(4,2) = RESHAPE([26.8,42.2,70.0,180.0,187.5,435.8,350.0,180.0], [4,2])
+  real, parameter :: CA_CCBP(3) = [10.0,40.0,70.0], WS_CCBP(3) = [25.0,40.0,60.0]
+  real, parameter :: CA_DBHBP(4) = [1.0,5.0,11.0,21.0], WS_DBHBP(4) = [1.0,6.0,11.0,24.0]
+
+  ! Intercepts for the small- and large-fuel axes, indexed by fuel model.
+  ! WS can also select models 25 and 26.
+  integer, parameter :: IPTR(MAX_CLASSES) = [1,2,3,4,5,6,7,8,9,10,11,12,13,25,26]
+  integer, parameter :: ITYP(MAX_CLASSES) = 0
+  real, parameter :: XPTS(MAX_CLASSES,2) = RESHAPE([&
+       &5.,5.,5.,5.,5.,5.,5.,5.,5.,15.,15.,30.,45.,5.,5.,&
+       &15.,15.,15.,15.,15.,15.,15.,15.,15.,30.,30.,60.,100.,15.,15. ], [MAX_CLASSES,2])
 
 contains
 
-  subroutine FMCFMD_CA (IYR, FMD)
-    use VARCFG_MOD, only: CFG_MAXSP
+  subroutine FMCFMD_FAMILY (IYR, FMD)
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     use CWHR_MOD, only: CWHR
     use FINDJSS_MOD, only: FINDJSS
     use FINDMOD_MOD, only: FINDMOD
@@ -22,169 +77,21 @@ contains
     use FMSHRUB_MOD, only: FMSHRUB
     use DBCHK_MOD, only: DBCHK
     use RCDSET_MOD, only: RCDSET
-    use FMFCOM_MOD, only: IDRYB, IDRYE, LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
+    use FMFCOM_MOD, only: LARGE, SMALL, LUSRFM, LATFUEL, SLCHNG, SLCRIT
     use FMCOM_MOD, only: FMICR, FMKOD, FMPROB, FMTBA, HARVYR, LDYNFM, PERCOV
     use ARRAYS_MOD, only: CRWDTH, DBH, HT, ISP
-    use PLOT_MOD, only: ISISP, KODFOR, SITEAR
     use CONTRL_MOD, only: ICYC, ITRN, JOSTND
     implicit none
 
-    !     SINGLE-STAND VERSION
-    !     CALLED FROM: FMBURN
-    !  PURPOSE:
-    !     THIS SUBROUTINE RETURNS TWO TYPES OF INFORMATION: THE FUEL MODEL
-    !     THAT WOULD BE USED IF THE STATIC FUEL MODEL OPTION IS SELECTED
-    !     (STORED AS IFMD(1), WITH A WEIGHT OF FWT(1)=1.0 AND THE CLOSEST
-    !     FUEL MODELS (UP TO 4) AND THEIR WEIGHTINGS FOR USE BY THE DYNAMIC
-    !     FUEL MODEL
-    !     THIS VARIANT IS VERY SIMILAR TO THE NC-FFE VERSION
-
-    !  CALL LIST DEFINITIONS:
-    !     FMD:     FUEL MODEL NUMBER
-
-    !  COMMON BLOCK VARIABLES AND PARAMETERS:
-    !     SMALL:   SMALL FUELS FROM DYNAMIC FUEL MODEL
-    !     LARGE:   LARGE FUELS FROM DYNAMIC FUEL MODEL
-
-    !.... PARAMETER INCLUDE FILES.
-
-    ! Common blocks
     include 'PRGPRM.f90'
-    include 'FMPARM.f90'
 
-    !.... COMMON INCLUDE FILES.
-
-
-    !     LOCAL VARIABLE DECLARATIONS
-
-    ! Variables
-    integer :: ICLSS,CWHRR,CWHRC
-    parameter(ICLSS = 13) ! NUMBER OF FUEL MODELS
-    parameter(CWHRR = 11) ! ROWS IN CWHR MATRIX
-    parameter(CWHRC = 18) ! COLS IN CWHR MATRIXC
-
-    character(len=3) :: SZDN
-    character(len=2) :: FTLABL(0:CWHRR)
-    character(len=2) :: SSLABL(0:CWHRC)
-    character(len=3) :: SDTMP
-
-    integer :: FMD,IFT,JSS
-    integer :: IYR,I,J
-    integer :: IPTR(ICLSS),ITYP(ICLSS)
-    integer :: CWHR_MOD(4),IMD(2)
-    integer :: FMD_R5(CWHRR,CWHRC),FMD_R6(CWHRR,CWHRC)
-    !      INTEGER, DIMENSION (:,:), POINTER :: CWHRFMD
-    integer :: CWHRFMD(CWHRR,CWHRC)
-    real    :: XPTS(ICLSS,2),EQWT(ICLSS)
-    real    :: BAPCT(MAXSP),STNDBA,AFWT,XMCON,XHARD
-    real    :: CWHR_WT(4),CWXPTS(4,2),CCBP(3),DBHBP(4)
-    logical :: DEBUG,LDRY
-
-
-    !     LABELS FOR DEBUG OUTPUT: FOREST TYPE CODES AND CWHR
-    !     STRUCTURAL STAGES
-
-    data     FTLABL /&
-         &"? ", "P ","R ","WE","WW","D ","J ","H ","X ","MP","MC",&
-         &"OS" /
-    data     SSLABL /&
-         &"? ",&
-         &"1 ",&
-         &"2S", "2P", "2M", "2D",&
-         &"3S", "3P", "3M", "3D",&
-         &"4S", "4P", "4M", "4D",&
-         &"5S", "5P", "5M", "5D",&
-         &"6 " /
-
-    !     OREGON (R5) CWHR FUEL MODEL CLASSIFICATION: ROWS ARE FOREST TYPE; COLUMNS ARE
-    !     STRUCTURAL STAGE DENSITY GROUPS:
-
-    !     Row labels: "P","R","WE","WW","D","J","H","X","MP","MC","OS"
-
-    data ((FMD_R5(I,J), J = 1,CWHRC), I = 1,CWHRR) /&
-         &5, 6, 6, 6, 6, 2, 2, 9, 9, 2, 2, 2, 9, 2, 2, 9, 9,10,& ! 1 pine
-         &5, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 2 red fir
-         &5, 5, 5, 8, 8,11,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 3 wh fir E
-         &5, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 4 wh fir W
-         &5, 5, 5, 6, 6, 6, 6, 8, 8,11,11, 9, 8,11,11, 9, 8,10,& ! 5 Douglas-fir
-         &5, 2, 2, 6, 6, 2, 2, 2, 9, 2, 2, 2, 9, 2, 2, 2, 9,10,& ! 6 Jeffrey pine
-         &5, 5, 5, 6, 6,11,11,11, 9, 9, 9, 9, 9, 9, 9, 9, 9,10,& ! 7 hardwoods
-         &8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 8 lodgepole pine
-         &5, 5, 5, 6, 6, 6, 6, 6, 9, 9, 9, 8, 8, 8, 8, 8, 8,10,& ! 9 mixed pine
-         &5, 5, 5, 6, 6, 6, 6, 6, 8, 6, 6, 8, 8, 6, 6, 8, 8,10,& !10 mixed conifer
-         &5, 5, 5, 6, 6, 6, 6, 6, 8, 6, 6, 8, 8, 6, 6, 8, 8,10 / !11 other soft
-
-    !     CALIFORNIA (R6) CWHR FUEL MODEL CLASSIFICATION: ROWS ARE FOREST TYPE; COLUMNS ARE
-    !     STRUCTURAL STAGE DENSITY GROUPS:
-
-    !     Row labels: "P","R","WE","WW","D","J","H","X","MP","MC","OS"
-
-    data ((FMD_R6(I,J), J = 1,CWHRC), I = 1,CWHRR) /&
-         &5, 6, 6, 6, 6, 2, 2, 9, 9, 2, 2, 2, 9, 2, 2, 9, 9,10,& ! 1 pine
-         &5, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 2 red fir
-         &5, 5, 5, 8, 8,11,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 3 wh fir E
-         &5, 5, 5, 8, 8,11,11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 4 wh fir W
-         &5, 5, 5, 6, 6, 6, 6, 8, 8,11,11, 9, 8,11,11, 9, 8,10,& ! 5 Douglas-fir
-         &5, 2, 2, 6, 6, 2, 2, 2, 9, 2, 2, 2, 9, 2, 2, 2, 9,10,& ! 6 Jeffrey pine
-         &5, 5, 5, 6, 6,11,11,11, 9, 9, 9, 9, 9, 9, 9, 9, 9,10,& ! 7 hardwoods
-         &8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,10,& ! 8 lodgepole pine
-         &5, 5, 5, 6, 6, 6, 6, 6, 9, 9, 9, 8, 8, 8, 8, 8, 8,10,& ! 9 mixed pine
-         &5, 5, 5, 6, 6, 6, 6, 6, 8, 6, 6, 8, 8, 6, 6, 8, 8,10,& !10 mixed conifer
-         &5, 5, 5, 6, 6, 6, 6, 6, 8, 6, 6, 8, 8, 6, 6, 8, 8,10 / !11 other soft
-
-    !     CWXPTS, CCBP & DBHBP ARE ALL USED BY **CWHR** AND ARE NOT UNDER
-    !     USER CONTROL
-
-    !     VALUES OF X-INTERCEPT AND Y-INTERCEPT FOR THE 4 CWHR MODELS
-    !     X-AXIS IS % CANOPY COVER; Y-AXIS IS % CORRECTED CANOPY COVER
-    !     THESE CORRESPOND TO SETTING THE HOCKEY-STICK FUNCTION
-    !     BREAKPOINTS TO 10, 40 & 70%
-
-    data (CWXPTS(J,1),J = 1,4) /  10.3,  45.0,  88.3, 185.0/
-    data (CWXPTS(J,2),J = 1,4) / 195.0, 225.0, 265.0, 185.0/
-    data CCBP  / 10.0, 40.0, 70.0 /
-    data DBHBP / 1.0, 5.0, 11.0, 21.0 /
-
-    !     THESE ARE THE INTEGER TAGS ASSOCIATED WITH EACH FIRE MODEL
-    !     CLASS. THEY ARE RETURNED WITH THE WEIGHT
-
-    data IPTR / 1,2,3,4,5,6,7,8,9,10,11,12,13/
-
-    !     THESE ARE 0 FOR REGULAR LINES, -1 FOR HORIZONTAL AND 1 FOR
-    !     VERTICAL LINES. IF ANY OF THE LINES DEFINED BY XPTS() ARE OF
-    !     AN UNUSUAL VARIETY, THIS MUST BE ENTERED HERE SO THAT
-    !     SPECIAL LOGIC CAN BE INVOKED.  IN THIS CASE, ALL THE LINE
-    !     SEGMENTS HAVE A |SLOPE| THAT IS > 0 AND LESS THAN INIF.
-
-    data ITYP / ICLSS * 0 /
-
-    !     XPTS: FIRST COLUMN ARE THE SMALL FUEL VALUES FOR EACH FIRE MODEL
-    !     WHEN LARGE FUEL= 0 (I.E. THE X-INTERCEPT OF THE LINE). SECOND
-    !     COLUMN CONTAINS THE LARGE FUEL VALUE FOR EACH FIRE MODEL WHEN
-    !     SMALL FUEL=0 (I.E. THE Y-INTERCEPT OF THE LINE).
-
-    data ((XPTS(I,J), J = 1,2), I = 1,ICLSS) /&
-         &5., 15.,& ! FMD   1
-         &5., 15.,& ! FMD   2
-         &5., 15.,& ! FMD   3
-         &5., 15.,& ! FMD   4
-         &5., 15.,& ! FMD   5
-         &5., 15.,& ! FMD   6
-         &5., 15.,& ! FMD   7
-         &5., 15.,& ! FMD   8
-         &5., 15.,& ! FMD   9
-         &15., 30.,& ! FMD  10 ! shares with 11
-         &15., 30.,& ! FMD  11
-         &30., 60.,& ! FMD  12
-         &45.,100./ ! FMD  13
-
-    !     INITIALLY SET ALL MODELS OFF; NO TWO CANDIDATE MODELS ARE COLINEAR, AND COLINEARITY
-    !     WEIGHTS ARE ZERO. IF TWO CANDIDATE MODELS ARE COLINEAR, THE WEIGHTS MUST BE SET, AND
-    !     MUST SUM TO 1, WRT EACH OTHER
-
-    do I = 1,ICLSS
-       EQWT(I) = 0.0
-    end do
+    character(len=3) :: SZDN,SDTMP
+    character(len=2) :: FTLABL(0:MAX_FOREST_ROWS)
+    integer :: IYR,FMD,IFT,JSS,I,MODEL,ICLSS,NROWS
+    integer :: CWHR_MOD(4),IMD(2),CWHRFMD(CWHRC,MAX_FOREST_ROWS)
+    real    :: BAPCT(MAXSP),STNDBA,AFWT,EQWT(MAX_CLASSES),CWHR_WT(4)
+    real    :: CWXPTS(4,2),CCBP(3),DBHBP(4)
+    logical :: DEBUG
 
     call DBCHK (DEBUG,'FMCFMD',6,ICYC)
 
@@ -201,34 +108,40 @@ contains
          &' LDYNFM=',L2,' PERCOV=',F7.2,' FMKOD=',I4,&
          &' SMALL=',F7.2,' LARGE=',F7.2)
 
-    !     ** BEGIN ROUTINE **
-
-    LDRY = .false.
-    if (IYR .ge. IDRYB .and. IYR .le. IDRYE) LDRY = .true.
-
-    !     COPY OREGON- (R5) OR CAL-SPECIFIC (R6) FUEL MODEL MATRIX TO MATRIX
-    !     THAT WILL ACTUALLY BE USED
-
-    if ((KODFOR .ge.500.and. KODFOR .lt.600)&
-         &.or. KODFOR .ge.700) then
-       do I = 1,CWHRR
-          do J = 1,CWHRC
-             CWHRFMD(I,J) = FMD_R5(I,J)
-          end do
-       end do
-    else
-       do I = 1,CWHRR
-          do J = 1,CWHRC
-             CWHRFMD(I,J) = FMD_R6(I,J)
-          end do
-       end do
-    end if
+    ! Select the native canopy and forest table before classifying the stand.
+    ! CA and OC use the same table. NC keeps its own row numbering.
+    CWXPTS = CA_CWXPTS
+    CCBP = CA_CCBP
+    DBHBP = CA_DBHBP
+    ICLSS = 13
+    select case (CFG_VARIANTCD)
+    case ('NC')
+       MODEL = NC_MODEL
+       NROWS = SIZE(NC_ROWS)
+       CWHRFMD(:,1:NROWS) = CA_FUEL(:,NC_ROWS)
+       FTLABL(0:NROWS) = NC_LABEL
+    case ('WS')
+       MODEL = WS_MODEL
+       NROWS = SIZE(WS_FUEL,2)
+       CWHRFMD(:,1:NROWS) = WS_FUEL
+       FTLABL(0:NROWS) = WS_LABEL
+       CWXPTS = WS_CWXPTS
+       CCBP = WS_CCBP
+       DBHBP = WS_DBHBP
+       ICLSS = MAX_CLASSES
+    case default
+       MODEL = CA_MODEL
+       NROWS = SIZE(CA_FUEL,2)
+       CWHRFMD(:,1:NROWS) = CA_FUEL
+       FTLABL(0:NROWS) = CA_LABEL
+    end select
+    EQWT = 0.0
 
     !     COMPUTE TOTAL STAND BASAL AREA AND PERCENTAGE IN EACH SPECIES
 
+    BAPCT = 0.0
     STNDBA = 0.0
     do I = 1, CFG_MAXSP
-       BAPCT(I) = 0.0
        STNDBA = STNDBA + FMTBA(I)
     end do
     if (STNDBA .gt.0.001) then
@@ -248,77 +161,21 @@ contains
 
     JSS = FINDJSS(SZDN)
 
-    !     FIND THE FOREST TYPE ROWS (IFT) FOR THE FIRE BEHAVIOUR MODEL TABLE
-
-    XMCON = 0.0 ! mixed conifers
-    do I = 1,3
-       XMCON = XMCON + BAPCT(I)
-    end do
-    do I = 8,11
-       XMCON = XMCON + BAPCT(I)
-    end do
-    do I = 13,14
-       XMCON = XMCON + BAPCT(I)
-    end do
-    do I = 16,17
-       XMCON = XMCON + BAPCT(I)
-    end do
-    do I = 19,25
-       XMCON = XMCON + BAPCT(I)
-    end do
-
-    XHARD = 0.0 ! total hardwoods
-    do I = 26,49
-       XHARD = XHARD + BAPCT(I)
-    end do
-
-    IFT = 0
-    if (BAPCT(18) .ge.80.0) then
-       IFT = 1 ! pine
-    else
-       if ((BAPCT(4)+BAPCT(5)+BAPCT(6)) .ge.80.0) then
-          if ((BAPCT(5)+BAPCT(6)) .ge. BAPCT(4)) then
-             IFT = 2 ! red fir
-          else
-             if (SITEAR(ISISP) .lt.55.0) then
-                IFT = 3 ! wh fir E
-             else
-                IFT = 4 ! wh fir W
-             end if
-          end if
-       else
-          if (BAPCT(7)      .ge.80.0) then ! Douglas-fir
-             IFT = 5
-          else if (BAPCT(15) .ge.80.0) then ! Jeffrey pine
-             IFT = 6
-          else if (XHARD     .ge.80.0) then ! hardwoods
-             IFT = 7
-          else if (BAPCT(12) .ge.80.0) then ! lodgepole pine
-             IFT = 8
-          else if (XMCON     .ge.80.0) then ! mixed conifer
-             IFT = 10
-          else
-             if (BAPCT(18) .gt. BAPCT(4)) then ! mixed pine
-                IFT = 9
-             else
-                IFT = 11 ! other softwood
-             end if
-          end if
-       end if
-    end if
+    IFT = FOREST_TYPE(MODEL,BAPCT)
 
     if (DEBUG) write(JOSTND,2) ICYC,IYR,&
-         &FTLABL(IFT),IFT,SSLABL(JSS),JSS
+         &FTLABL(IFT),IFT,STAGE_LABEL(JSS),JSS
     2 format(' FMCFMD CYCLE= ',I2,' IYR=',I4, ' IFT= ',A3,'(',I2,')'&
          &,  ' JSS= ',A3,'(',I2,')')
 
     !     TAKE FUEL MODEL FROM ROW (IFT) AND COLUMN (JSS) INDEX
-    !     FAILURE TO FIND A VALID ENTRY: SET FMD=8 AND EXIT CODE
+    !     WS assigns model 8 a weight when the structural stage is unknown.
 
-    if (IFT .gt.0.and. IFT .le. CWHRR .and.&
+    if (IFT .gt.0.and. IFT .le. NROWS .and.&
          &JSS .gt.0.and. JSS .le. CWHRC) then
-       EQWT(FINDMOD(CWHRFMD(IFT, JSS),IPTR,ICLSS)) = 1.0
+       EQWT(FINDMOD(CWHRFMD(JSS,IFT),IPTR,ICLSS)) = 1.0
     else
+       if (MODEL.eq.WS_MODEL) EQWT(8) = 1.0
        call RCDSET (2,.true.)
     end if
 
@@ -347,7 +204,7 @@ contains
                 case(40) ! D MODEL TYPE
                    SDTMP(3:3) = "D"
                 end select
-                IMD(I) = FINDMOD(CWHRFMD(IFT,FINDJSS(SDTMP)),IPTR,ICLSS)
+                IMD(I) = FINDMOD(CWHRFMD(FINDJSS(SDTMP),IFT),IPTR,ICLSS)
              end if
           end do
 
@@ -360,11 +217,9 @@ contains
              call RCDSET (2,.true.)
           else if (IMD(1) .ne.0.and. IMD(2) .ne.0.and.&
                &(IMD(1) .ne. IMD(2)) ) then
-             if (IMD(1) .ne. IMD(2)) then
-                do I = 1,2
-                   EQWT(IMD(I)) = CWHR_WT(I)
-                end do
-             end if
+             do I = 1,2
+                EQWT(IMD(I)) = CWHR_WT(I)
+             end do
           end if
        end select
     end if
@@ -400,7 +255,7 @@ contains
     !     CALL FMDYN TO RESOLVE WEIGHTS, SORT THE WEIGHTED FUEL MODELS
     !     FROM THE HIGHEST TO LOWEST, SET FMD (USING THE HIGHEST WEIGHT)
 
-    call FMDYN(SMALL,LARGE,ITYP,XPTS,EQWT,IPTR,ICLSS,LDYNFM,FMD)
+    call FMDYN(SMALL,LARGE,ITYP,XPTS(1:ICLSS,:),EQWT,IPTR,ICLSS,LDYNFM,FMD)
 
     !     DELAY SHRUB DELAY IN CALIFORNIA VARIANTS
 
@@ -410,6 +265,112 @@ contains
     8 format (' FMCFMD, FMD=',I4)
 
     return
-  end subroutine FMCFMD_CA
+  end subroutine FMCFMD_FAMILY
 
-end module FMCFMD_CA_MOD
+  integer function FOREST_TYPE (MODEL,BAPCT) result(IFT)
+    use PLOT_MOD, only: ISISP, SITEAR
+    implicit none
+
+    integer, intent(in) :: MODEL
+    real, intent(in) :: BAPCT(:)
+    integer :: CLASS,I
+    real    :: PINE,WHITE_FIR,RED_FIR,FIR,DOUGLAS,SEQUOIA,JEFFREY,LODGEPOLE,HARDWOOD,MIXED_CONIFER
+
+    integer, parameter :: PINE_TYPE=1, LOW_PINE_TYPE=2, RED_FIR_TYPE=3, LOW_WHITE_FIR_TYPE=4, WHITE_FIR_TYPE=5
+    integer, parameter :: DOUGLAS_TYPE=6, SEQUOIA_TYPE=7, JEFFREY_TYPE=8, HARDWOOD_TYPE=9, LODGEPOLE_TYPE=10
+    integer, parameter :: MIXED_PINE_TYPE=11, CONIFER_TYPE=12, OTHER_TYPE=13
+    integer, parameter :: TYPE_ROW(13,3) = RESHAPE([&
+         &1,1,2,3,4,5,0,6,7,8,9,10,11,& ! CA and OC
+         &1,1,2,3,4,5,0,0,6,0,7, 8, 9,& ! NC
+         &2,1,3,4,5,6,7,8,9,10,11,12,12 ], [13,3]) ! WS
+
+    ! Native species numbers in the mixed-conifer and hardwood groups.
+    ! Add in species order to retain the native rounding at the 80% boundary.
+    integer, parameter :: CA_CONIFERS(*) = [1,2,3,8,9,10,11,13,14,16,17,19,20,21,22,23,24,25]
+    integer, parameter :: WS_CONIFERS(*) = [1,5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,42]
+    integer, parameter :: CA_HARDWOODS(*) = [(I,I=26,49)]
+    integer, parameter :: WS_HARDWOODS(*) = [(I,I=28,41),43]
+
+    SEQUOIA = 0.0
+    JEFFREY = 0.0
+    LODGEPOLE = 0.0
+    select case (MODEL)
+    case (CA_MODEL)
+       PINE = BAPCT(18)
+       WHITE_FIR = BAPCT(4)
+       RED_FIR = BAPCT(5)+BAPCT(6)
+       FIR = WHITE_FIR+BAPCT(5)+BAPCT(6)
+       DOUGLAS = BAPCT(7)
+       JEFFREY = BAPCT(15)
+       LODGEPOLE = BAPCT(12)
+       HARDWOOD = GROUP_PERCENT(BAPCT,CA_HARDWOODS)
+       MIXED_CONIFER = GROUP_PERCENT(BAPCT,CA_CONIFERS)
+    case (NC_MODEL)
+       PINE = BAPCT(10)
+       WHITE_FIR = BAPCT(4)
+       RED_FIR = BAPCT(9)
+       FIR = RED_FIR+WHITE_FIR
+       DOUGLAS = BAPCT(1)+BAPCT(3)
+       HARDWOOD = BAPCT(5)+BAPCT(7)+BAPCT(8)+BAPCT(11)
+       MIXED_CONIFER = BAPCT(2)+BAPCT(6)
+    case default ! WS
+       PINE = BAPCT(8)
+       WHITE_FIR = BAPCT(3)
+       RED_FIR = BAPCT(7)
+       FIR = RED_FIR+WHITE_FIR
+       DOUGLAS = BAPCT(2)
+       SEQUOIA = BAPCT(4)
+       JEFFREY = BAPCT(6)
+       LODGEPOLE = BAPCT(9)
+       HARDWOOD = GROUP_PERCENT(BAPCT,WS_HARDWOODS)
+       MIXED_CONIFER = GROUP_PERCENT(BAPCT,WS_CONIFERS)
+    end select
+
+    if (PINE.ge.80.0) then
+       CLASS = PINE_TYPE
+       if (MODEL.eq.WS_MODEL) then
+          if (SITEAR(ISISP).lt.55.0) CLASS = LOW_PINE_TYPE
+       end if
+    else if (FIR.ge.80.0) then
+       if (RED_FIR.ge.WHITE_FIR) then
+          CLASS = RED_FIR_TYPE
+       else if (SITEAR(ISISP).lt.55.0) then
+          CLASS = LOW_WHITE_FIR_TYPE
+       else
+          CLASS = WHITE_FIR_TYPE
+       end if
+    else if (DOUGLAS.ge.80.0) then
+       CLASS = DOUGLAS_TYPE
+    else if (SEQUOIA.ge.80.0) then
+       CLASS = SEQUOIA_TYPE
+    else if (JEFFREY.ge.80.0) then
+       CLASS = JEFFREY_TYPE
+    else if (HARDWOOD.ge.80.0) then
+       CLASS = HARDWOOD_TYPE
+    else if (LODGEPOLE.ge.80.0) then
+       CLASS = LODGEPOLE_TYPE
+    else if (MIXED_CONIFER.ge.80.0) then
+       CLASS = CONIFER_TYPE
+    else if (PINE.gt.WHITE_FIR.or.(MODEL.eq.WS_MODEL.and.PINE.eq.WHITE_FIR)) then
+       ! WS includes a tie in its mixed-pine row. CA and NC require more pine.
+       CLASS = MIXED_PINE_TYPE
+    else
+       CLASS = OTHER_TYPE
+    end if
+    IFT = TYPE_ROW(CLASS,MODEL)
+  end function FOREST_TYPE
+
+  real function GROUP_PERCENT (BAPCT,SPECIES) result(PERCENT)
+    implicit none
+
+    real, intent(in) :: BAPCT(:)
+    integer, intent(in) :: SPECIES(:)
+    integer :: I
+
+    PERCENT = 0.0
+    do I = 1,SIZE(SPECIES)
+       PERCENT = PERCENT + BAPCT(SPECIES(I))
+    end do
+  end function GROUP_PERCENT
+
+end module FMCFMD_FAMILY_MOD

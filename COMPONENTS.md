@@ -302,7 +302,7 @@ implementation is chosen when the variant is selected. Routines marked
 | Family | Implementation: variants |
 |---|---|
 | `ASSPTN` | `ASSPTN_VESTB`: AK, CI, EM, IE, KT; `ASSPTN_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `AUTSTK` | `AUTSTK_CR`: CR; `AUTSTK_FAMILY`: CS, LS, ON; `AUTSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `AUTSTK_NE`: NE |
+| `AUTSTK` | `AUTSTK_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS; `AUTSTK_NE`: NE |
 | `BADIST` | `BADIST_CR`: CR, EM, IE, TT, UT; `BADIST_NE`: NE; `unbound`: AK, BC, BM, CA, CI, CS, EC, KT, LS, NC, OC, ON, OP, PN, SN, SO, WC, WS |
 | `BALMOD_ARGS3` | `BALMOD_NE`: NE; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `BALMOD_ARGS6` | `BALMOD_CS`: CS; `BALMOD_LS`: LS; `BALMOD_ON`: ON; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -323,7 +323,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `CLPUT` | `CLPUT_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLPUT_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLSETACTV` | `CLSETACTV_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLSETACTV_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLSPVIAB` | `CLSPVIAB_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLSPVIAB_STUB`: AK, CS, LS, NE, ON, SN |
-| `CLSSTK` | `CLSSTK_CR`: CR; `CLSSTK_FAMILY`: CS, LS, ON; `CLSSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `CLSSTK_NE`: NE |
+| `CLSSTK` | `CLSSTK_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS; `CLSSTK_NE`: NE |
 | `CRCONS` | `CRCONS_AK`: AK; `CRCONS_BC`: BC; `CRCONS_CI`: CI; `CRCONS_CR`: CR; `CRCONS_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC; `CRCONS_IE`: IE; `CRCONS_WS`: WS |
 | `CROWN` | `CROWN_AK`: AK; `CROWN_BC`: BC; `CROWN_CI`: CI; `CROWN_CR`: CR; `CROWN_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC; `CROWN_IE`: IE; `CROWN_WS`: WS |
 | `CVBROW` | `CVBROW_STUB`: BC, CS, LS, NE, ON, SN; `CVBROW_VCOVR`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS |
@@ -405,8 +405,8 @@ implementation is chosen when the variant is selected. Routines marked
 | `FMCANC` | `FMCANC_BC`: BC, ON; `FMCANC_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMCBA` | `FMCBA_CA`: CA, OC; `FMCBA_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC, WS; `FMCBA_SN`: SN; `FMCBA_SO`: SO |
 | `FMCFIM` | `FMCFIM_BC`: BC, ON; `FMCFIM_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMCFMD` | `FMCFMD_AK`: AK, NE; `FMCFMD_BASE`: OP, PN, WC; `FMCFMD_BM`: BM; `FMCFMD_CA`: CA, OC; `FMCFMD_CI`: CI; `FMCFMD_CS`: CS, SN; `FMCFMD_EC`: EC; `FMCFMD_EM`: EM; `FMCFMD_IE`: BC, IE, KT; `FMCFMD_LS`: LS, ON; `FMCFMD_NC`: NC; `FMCFMD_SO`: SO; `FMCFMD_VUT`: CR, TT, UT; `FMCFMD_WS`: WS |
-| `FMCONS` | `FMCONS_BC`: BC, ON; `FMCONS_IE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, TT, UT, WC, WS; `FMCONS_SO`: SO |
+| `FMCFMD` | `FMCFMD_AK`: AK, NE; `FMCFMD_BASE`: OP, PN, WC; `FMCFMD_BM`: BM; `FMCFMD_CI`: CI; `FMCFMD_CS`: CS, SN; `FMCFMD_EC`: EC; `FMCFMD_EM`: EM; `FMCFMD_FAMILY`: CA, NC, OC, WS; `FMCFMD_IE`: BC, IE, KT; `FMCFMD_LS`: LS, ON; `FMCFMD_SO`: SO; `FMCFMD_VUT`: CR, TT, UT |
+| `FMCONS` | `FMCONS_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS; `FMCONS_SO`: SO |
 | `FMCROW` | `FMCROW_BASE`: KT, NC; `FMCROW_FAMILY`: AK, BC, BM, CA, CI, CR, EC, EM, IE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMCROW_VBASE`: CS, LS, NE, ON |
 | `FMCROWW` | `FMCROWW_FAMILY`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `unbound`: CS, LS, NE, ON, SN |
 | `FMFOUT` | `FMFOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |

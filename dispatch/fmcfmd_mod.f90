@@ -6,9 +6,9 @@
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
 ! Implementations: FMCFMD_AK (AK, NE); FMCFMD_BASE (OP, PN, WC); FMCFMD_BM
-! (BM); FMCFMD_CA (CA, OC); FMCFMD_CI (CI); FMCFMD_CS (CS, SN); FMCFMD_EC (EC);
-! FMCFMD_EM (EM); FMCFMD_IE (BC, IE, KT); FMCFMD_LS (LS, ON); FMCFMD_NC (NC);
-! FMCFMD_SO (SO); FMCFMD_VUT (CR, TT, UT); FMCFMD_WS (WS).
+! (BM); FMCFMD_FAMILY (CA, NC, OC, WS); FMCFMD_CI (CI); FMCFMD_CS (CS, SN);
+! FMCFMD_EC (EC); FMCFMD_EM (EM); FMCFMD_IE (BC, IE, KT); FMCFMD_LS (LS, ON);
+! FMCFMD_SO (SO); FMCFMD_VUT (CR, TT, UT).
 ! dispatch/fmcfmd_ext.f90 keeps the legacy external symbols (FMCFMD) for
 ! callers outside the model.
 module FMCFMD_MOD
