@@ -1,7 +1,8 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one test method,
-and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except six.** 172 to 175 are open (FIX18 to FIX20).
+63 is a compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119
+is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4621,3 +4622,41 @@ the per-species arguments for this call.
 
 **Status.** Open (FIX18). Use valid arguments for the total row and preserve
 its counts, weighted height and percentages.
+
+## 173. AK warns about an invalid forest code only until a valid one is read
+
+**Variants.** AK, in runs with more than one stand. Also in official FVS (`ak/forkod.f:71` at `5d725206`).
+
+**Location.** `ak/forkod_ak_mod.f90`. `FORFOUND` and `USEIGL` get their values in the declaration, so they
+keep them between calls. Once a valid code sets `FORFOUND`, a later invalid code is taken as found.
+`USEIGL` stays false after an invalid code, which has no effect because AK's only `IGL` value is 1.
+
+**Confirmation.** A stand with forest code 999 gets FVS03 and the message that 1005 is used. The same stand
+after one with code 1005 gets neither, and still uses 1005.
+
+**Status.** Open (FIX19). Set both flags at the start of each call.
+
+## 174. Resumed BC runs of two decks differ from the full run
+
+**Variants.** BC. Not checked in official FVS, where BC does not link.
+
+**Location.** Not found yet. `check_restarts.py` skips decks whose makefile builds their input, so it had
+not tested these two.
+
+**Confirmation.** With the input databases in place, `BCFix06` differs at all seven stop points. Stopped at
+point 2 in 2023, its total volume in 2028 is 892 m3/ha instead of 889. The 50 cm trees grow slightly more.
+`BCLimit` differs at point 7, in 16 rows of the tree list. Both decks also differ at `73279917` (FIX07) and
+`476be7a3`, so the later merges did not cause this.
+
+**Status.** Open (FIX20).
+
+## 175. A resumed run overwrites CFIMdebug.txt
+
+**Variants.** BC and ON, with USECFIM debug output. Also in official FVS (`fire/cfim/cfim.cpp:212`).
+
+**Location.** `fire/cfim/cfim.cpp` opens the file with `w+` the first time each process writes to it.
+
+**Confirmation.** In `BCFix10`, stopped in 2030 at points 1 to 6 and resumed, the file lacks 14 to 24 of the
+full run's lines. All other output matches.
+
+**Status.** Open (FIX20). Open the file for appending when the run is a restart.

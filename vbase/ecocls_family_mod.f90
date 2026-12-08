@@ -8,8 +8,7 @@
 ! the original DATA statements. ECOCLS_FAMILY selects the table of the
 ! variant chosen for the run (CFG_VARIANTCD) and runs the lookup, which
 ! is unchanged. The SP15 table binds ECOCLS_FAMILY for these nine
-! variants; tests/parity/check_merged_families.py checks the tables and
-! compares the lookup with the original implementations.
+! variants.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365. Port an upstream change to

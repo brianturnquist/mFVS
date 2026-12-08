@@ -1088,6 +1088,17 @@ tries to pass index 109 from 108-element arrays. mFVS reproduces the stop
 with bounds checking on the NE regeneration deck. The total row uses
 separate totals, so its unused per-species arguments can be valid placeholders.
 
+### 150. AK stops warning about invalid forest codes after a valid one
+
+**Variants:** AK, with more than one stand. **Evidence:** mFVS.
+**Fix:** Proposed. **mFVS:** 173.
+
+`ak/forkod.f:71`. `FORFOUND` and `USEIGL` are initialized in the declaration, so
+they keep their values between stands. After a stand with a valid forest code, a
+stand with an invalid one gets the default forest (1005) without warning FVS03.
+
+**Suggested fix:** assign both flags at the start of the routine.
+
 ---
 
 ## Part 5. National Volume Estimator Library
@@ -1256,6 +1267,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 124 | BC, ON | `metric/vbase/fvsstd.f` | FVSSTAND prints records of 10,000 to 24,710 trees per hectare as asterisks, because the format is chosen by trees per acre. Compare `P/ACRtoHA` and `DP/ACRtoHA` with the limit | mFVS | Used in mFVS | 146 |
 | 125 | BC, ON | `metric/fire/vbase/fmpofl.f:670` | The torching top height cuts the last record to a sum of 40.57 trees per acre, not 40.47. Use 40.47 | Source | Used in mFVS | 147 |
 | 126 | BC, ON | `metric/fire/base/fmin.f:2628` | USECFIM stops the run when keywords are echoed, because the real drought code has an `I3` field. Use `F5.0` | mFVS | Used in mFVS | 148 |
+| 151 | BC, ON | `fire/cfim/cfim.cpp:212` | A resumed run overwrites `CFIMdebug.txt`. Open it for appending after a restart | mFVS | Proposed | 175 |
 | 127 | BC, ON | `fire/cfim/cfim.cpp`, `canada/fire/bc/fmcons.f:256` | USECFIM divides zero by zero when there is no surface fuel, wind or trees, for example after a fire has burned the fuel. Skip the plume model in these cases, and do not let `FFC` go below zero | mFVS | Used in mFVS | 149 |
 | 129 | BC, ON | `fire/cfim/cfim.cpp` | USECFIM seeds its random numbers from the clock and keeps `x2` from earlier stands, so identical runs can differ. Fix the seed and reset `x2` on each call | mFVS | Used in mFVS | 151 |
 | 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Used in mFVS | 153 |

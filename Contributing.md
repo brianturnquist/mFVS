@@ -143,8 +143,8 @@ Some families have been merged into one routine with a table per variant
 variant's values in its table, not in a new copy of the routine. The
 module's header lists the upstream USFS files that each table came from and
 the upstream commit last reconciled; a ported upstream change is a model
-change. After editing a family module, run
-`python3 -B tests/parity/check_merged_families.py`.
+change. After editing a family module, run the regression suite for every
+variant that the module serves.
 
 ## Commits and pull requests
 

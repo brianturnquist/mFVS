@@ -73,12 +73,27 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
     manifests = git(ROOT, "ls-tree", "--name-only", f"{SP14}:bin")
     variants = sorted(code.upper() for code in re.findall(r"(?m)^FVS([a-z]{2})_sourceList\.txt$", manifests))
     assert len(variants) == 24 and sorted(rows) == variants
-    from check_merged_families import DISPATCH_FIELDS, FAMILIES, merged_symbol, provenance
-    merged = {(f"{routine}_{table}", variant): merged_symbol(routine, table)
-              for family, (source, _) in FAMILIES.items()
-              for field in DISPATCH_FIELDS.get(family, ())
-              for routine in (re.split("_ARGS|_LEN", field)[0],)
-              for table, _, served in provenance(family, source) for variant in served}
+    from merged_sources import provenance
+    # Merged modules that hold other routines than the one they are named after.
+    routines = {
+        "CROWN": ("CROWN", "CRCONS"),
+        "CUTSTK": ("AUTSTK", "CLSSTK"),
+        "ESIN": ("ESIN", "ESKEY", "ESNOAU"),
+        "ESINIT": ("ESINIT", "ESEZCR"),
+        "FMCBA": ("FMCBA", "SNGCOE", "PNFGS", "PNWET"),
+        "FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"),
+        "FMPOFL": ("FMPOFL", "FMPOFL_FMPTRH", "FMPOFL_NPROB"),
+        "MISIN": ("MISIN", "MISKEY"),
+    }
+    merged = {}
+    for path in sorted((ROOT / "vbase").glob("*_family_mod.f90")):
+        family = path.name.removesuffix("_family_mod.f90").upper()
+        for table, _, served in provenance(family, path.relative_to(ROOT).as_posix()):
+            for routine in routines.get(family, (family,)):
+                symbol = f"{routine}_FAMILY"
+                if routine == "ESSUBH" and table in ("CS", "LS", "NE"):
+                    symbol = "ESSUBH_SITE_FAMILY"
+                merged.update(((f"{routine}_{table}", variant), symbol) for variant in served)
     # MRG04 groups that share only part of a dispatch family.
     # Every binding of a replaced implementation moves to the listed entry.
     replacements = {

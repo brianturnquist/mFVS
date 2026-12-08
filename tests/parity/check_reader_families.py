@@ -26,9 +26,9 @@ import tempfile
 sys.dont_write_bytecode = True
 
 from check_initre_family import CALIBRATIONS, HASH, UNSTABLE, symbol_table
-from check_merged_families import FAMILIES, FLAGS, ROOT, gcov_command, git_show, provenance
 from compare_outputs import compare_directories
 from initre_decks import GROUPS, card
+from merged_sources import FLAGS, READERS, ROOT, gcov_command, git_show, provenance
 
 METRIC = ("BC", "ON")
 ROUTINES = {"FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"), "DBSSTANDIN": ("DBSSTANDIN",),
@@ -191,7 +191,7 @@ UNREACHABLE = {
 # ---------------------------------------------------------------- fire decks
 
 def fire_keywords() -> list[str]:
-    text = (ROOT / FAMILIES["FMIN"][0]).read_text()
+    text = (ROOT / READERS["FMIN"][0]).read_text()
     table = text[text.index("TABLE(KWCNT) = (/"):text.index("contains")]
     return [name.strip() for name in re.findall(r"'([^']*)'", table)]
 
@@ -271,7 +271,7 @@ def fire_decks(variant: str) -> dict[str, list]:
 
 def columns(variant: str) -> dict[str, tuple]:
     """Column -> possible values. None is NULL."""
-    text = (ROOT / FAMILIES["DBSSTANDIN"][0]).read_text()
+    text = (ROOT / READERS["DBSSTANDIN"][0]).read_text()
     real, whole = (None, 0, -3, 0.5, 2.5, 6.2, 7, 55.25, 120, 3000), (None, 0, 1, 2, 5, 9)
     special = {
         "STAND_CN": (None, "", "  123", "9" * 45), "STAND_ID": (None, "", " STAND1", "S" * 30),
@@ -458,7 +458,7 @@ def check(bin_dir: Path, families: list[str], settings: list[str], variants: lis
         table, sources, everyone = work / "symbols.txt", {}, []
         names = symbol_table(library, table)
         for family in MODULES:
-            source, revision = FAMILIES[family]
+            source, revision = READERS[family]
             rows = provenance(family, source)
             everyone = sorted({*everyone, *(v for _, _, served in rows for v in served)})
             sources[family] = [ROOT / source]

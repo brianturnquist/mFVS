@@ -27,10 +27,10 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from check_merged_families import FAMILIES, FLAGS, ROOT, gcov_command, git_show, provenance
 from check_state_images import owner_symbols
 from compare_outputs import compare_directories
 from initre_decks import PACKETS, decks, files
+from merged_sources import FLAGS, READERS, ROOT, gcov_command, git_show, provenance
 
 ANCHOR = "__contrl_mod_MOD_icyc"
 UNSTABLE = re.compile(r"^jumptable|^A\.|_impl$|___vtab|_MOD_active_override$|_MOD_caseid$")
@@ -390,7 +390,7 @@ def compare_case(name: str, variant: str, launch, case: Path, names: list[str], 
 
 
 def check(bin_dir: Path, packets: list[str], settings: list[str], variants: list[str]) -> None:
-    source, revision = FAMILIES["INITRE"]
+    source, revision = READERS["INITRE"]
     family = ROOT / source
     tables = provenance("INITRE", source)
     served = {tag: set(names) for tag, _, names in tables}

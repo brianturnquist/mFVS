@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 172 entries. The tasks below cover 126. The other 46 were
+FOUND_BUGS.md has 175 entries. The tasks below cover 129. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -555,6 +555,15 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
     to the all-species DBSTALLY call. Check the NE regeneration deck with bounds
     checking and compare the U.S. and metric regeneration reports.
 
+- [ ] **FIX19: AK forest-code warning.**
+  - [ ] 173 (AK): reset FORKOD's two flags on each call. Check a stand with an invalid
+    code alone and after a stand with a valid one.
+
+- [ ] **FIX20: restarts in BC.**
+  - [ ] 174 (BC): find what `BCFix06` and `BCLimit` lose in a restart. Let
+    `check_restarts.py` test decks whose makefile builds their input.
+  - [ ] 175 (BC, ON): keep the earlier lines of `CFIMdebug.txt`.
+
 ## Phase 2: finish the merges
 
 **Method.** Write one routine per family, with each variant's coefficients in
@@ -796,9 +805,26 @@ six single files.
   component tables, 835 donor configurations, and API and memory-table checks pass.
 
 - [x] MRG04q (nothing to merge)
-- [ ] **MRG04r: close the phase.** Check that every family has a merge or a
+- [x] **MRG04r: close the phase.** Check that every family has a merge or a
   recorded reason. Run every check from empty caches, then retire
   `check_merged_families.py` (D13).
+
+  *Done 8 December 2026.* Of the 359 files in MRG04a's 61 families, 114 were merged, in 28 families, and
+  245 remain. SN NBOLT was merged too, and the other five single files remain. The table above gives the
+  reasons, except for these:
+  - FORKOD: BC's is empty. KT and SN codes include the district. AK skips the lookup for mapped codes
+    and has its own messages and default locations.
+  - FORMCL: the base file only returns the form class set for the species.
+
+  From empty caches, all 24 defaults match `bc32f8d9` (before MRG04f) and the corrected reference with Make
+  and CMake, and the state images match. All 24 also match with poisoned storage. That tool needed the path
+  of the merged INITRE. The last full merged-family run passed for its 52 families. It never covered the
+  16 modules from MRG04f–p. Their direct checks were temporary, and the modules have not changed since.
+
+  The INITRE and other keyword reader checks stay, with the helpers they need in
+  `tests/parity/merged_sources.py`. The other checks pass, except that three BC decks differ after a
+  restart. Two of them already did before phase 2 (174), and the third loses debug lines (175). Reading
+  FORKOD also turned up 173. FIX18 to FIX20 are open.
 
 ## Phase 3: file names
 

@@ -27,7 +27,7 @@ import sys
 
 sys.dont_write_bytecode = True  # keep the repository free of __pycache__
 
-from check_merged_families import gcov_command
+from merged_sources import gcov_command
 from check_suite import DEFAULT_PROGRAM, build_and_run, compare, inventory, make_command, snapshot, variants_in
 from dormant_code import SPECIFICATION, procedure_report
 from module_inventory import ROOT, STRINGS, build_index

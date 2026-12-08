@@ -311,30 +311,17 @@ script's docstring states the masking rules and how variant use is
 derived; `--family` lists the statements that differ and `--json` prints
 everything. It reads the source tree only and needs no build.
 
-## Merged variant families (MRG02 onward)
+## Merged keyword readers (MRG03 and MRG04)
 
-```sh
-python3 -B tests/parity/check_merged_families.py
-python3 -B tests/parity/check_merged_families.py --family ECOCLS --static-only
-```
+Two checks compare merged keyword readers with the routines they replaced,
+read from git at the revision before the merge. After a model fix in one of
+these readers, add the same fix for its frozen original to `REPAIRS` in
+`merged_sources.py`, so that the check still compares everything else. They
+need GNU Fortran and its matching `gcov`.
 
-The script checks each merged family (`vbase/*_family_mod.f90`) against
-the per-variant implementations it replaced, read from git at the
-family's pre-merge revision. It compares every table with the original
-values and literal text, checks the variant mapping against the pre-merge
-and current callers, and checks that the routine's statements are the
-original's. It then builds one probe program from the originals and the
-family module and compares every row, call result and state element bit
-for bit at `-O2 -ffp-contract=off`, at `-O0` with bounds checking and under
-gcov, which must show every executable line of the merged module run.
-Report probes compare file bytes. The close and open retry probes use
-fixtures to inject I/O failures and measure the requested delay. The
-full program suite exercises the live I/O routines. The checker needs
-GNU Fortran and its matching `gcov`. Add a family to `FAMILIES` with its
-reference revision and add the SP15 fields it replaces to
-`DISPATCH_FIELDS` when they apply. After a model fix in a merged routine, add
-the same fix for its frozen originals to `REPAIRS`, so that the check still
-compares everything else.
+`check_merged_families.py` compared the other routines merged up to MRG04e in
+a similar way. MRG04r retired it, and its last version is at `835840bd`.
+`check_suite.py` covers all the merged routines.
 
 INITRE's direct probe links the original and shared keyword readers to the
 same GNU Make library and gives both the decks in `initre_decks.py`:
@@ -498,7 +485,8 @@ python3 -B tests/parity/check_restarts.py /path/to/built/tree --points 2 6 --dec
 ```
 
 Each deck runs straight through, then stops and resumes in a new process. Both runs
-must write the same lines and database rows. The full check covers seven stop points
+must write the same lines and database rows. Use a tree whose decks have not been run,
+because leftover output files cause false differences. The full check covers seven stop points
 and takes about four minutes. If stored fields change, also raise `STOP_FORMAT` in
 `base/fvs_control_mod.f90`.
 

@@ -9,9 +9,7 @@
 ! column sections (SO, UT, WS), the sections are joined in column order.
 ! CUBRDS_FAMILY copies the tables of the variant chosen for the run
 ! (CFG_VARIANTCD) into VOLSTD_MOD, in the original order. Each BLKINIT
-! that called a CUBRDS_XX calls CUBRDS_FAMILY at the same point;
-! tests/parity/check_merged_families.py checks the tables and compares the
-! state with the original initializers.
+! that called a CUBRDS_XX calls CUBRDS_FAMILY at the same point.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365. Port an upstream change to

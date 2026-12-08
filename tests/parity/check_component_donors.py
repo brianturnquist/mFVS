@@ -243,7 +243,7 @@ def report_sections(stdout: str) -> dict[str, list[dict]]:
 
 
 def check(build: Path, reference: Path) -> None:
-    from check_merged_families import FAMILIES, provenance
+    from merged_sources import provenance
 
     rows, _ = binding_report()
     hd_donors, cw_donors = fortran_list("HEIGHT_DIAMETER_DONORS"), fortran_list("CROWN_WIDTH_DONORS")
@@ -253,7 +253,7 @@ def check(build: Path, reference: Path) -> None:
     # The qualification lists follow the binding table and the sources.
     assert stub_bases == sorted(v for v in VARIANTS if rows[v].get("HTDBH", "HTDBH_STUB") == "HTDBH_STUB")
     assert sorted(cw_donors) == sorted(v for v in VARIANTS if v not in ("CA", "OC", "NC", "SO", "WS")), cw_donors
-    family_path, _ = FAMILIES["FMVINIT"]
+    family_path = "vbase/fmvinit_family_mod.f90"
     origins = {v: tag for tag, _, variants in provenance("FMVINIT", family_path) for v in variants}
     assert sorted(eastern) == sorted(v for v in VARIANTS if origins.get(v) in ("CS", "LS", "NE", "SN"))
     source = (ROOT / family_path).read_text()
