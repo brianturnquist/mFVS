@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except seven.** 164 to 168 wait for FIX14. 63 is a
+**As of 8 December 2026, every entry is closed except six.** 165 to 168 wait for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4500,7 +4500,8 @@ and comments say Boise (402) and Sawtooth (414).
 
 **Confirmation.** Both stands report location 406 right after the message that names the other forest.
 
-**Status.** Open (FIX14). Found in MRG04e.
+**Status.** Repaired 8 December 2026 (FIX14). Duck Valley maps to Boise (402) and Fort Hall maps to
+Sawtooth (414), as their messages say.
 
 ## 165. NC repeats a warning about the vegetation reference code
 

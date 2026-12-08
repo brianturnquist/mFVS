@@ -66,12 +66,11 @@ module FORKOD_FAMILY_MOD
        &MAPPING(518,514,'TRINITY NF','SHASTA-TRINITY (514)')]
 
   ! CI
-  ! The two reservations go to Payette (406), not to the forests in their messages (bug 164).
   integer, parameter :: JFOR_CI(6) = [117,402,406,412,413,414]
   integer, parameter :: KFOR_CI(6) = [1,2,2,3,2,2]
   type(MAPPING), parameter :: MAP_CI(2) = [&
-       &MAPPING(7721,406,'DUCK VALLEY RESERVATION','BOISE NF (402)'),&
-       &MAPPING(8107,406,'FORT HALL RESERVATION','SAWTOOTH NF (414)')]
+       &MAPPING(7721,402,'DUCK VALLEY RESERVATION','BOISE NF (402)'),&
+       &MAPPING(8107,414,'FORT HALL RESERVATION','SAWTOOTH NF (414)')]
 
   ! CR
   integer, parameter :: JFOR_CR(29) = [&

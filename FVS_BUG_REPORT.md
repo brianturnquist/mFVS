@@ -757,7 +757,7 @@ biomass and carbon are calculated with it. The keyword guide says VOLEQNUM has n
 
 ### 144. CI uses the wrong forest for two reservations
 
-**Variants:** CI. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 164.
+**Variants:** CI. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 164.
 
 `ci/forkod.f:56, 61`. Duck Valley (7721) and Fort Hall (8107) both get `IFOR=3`, Payette (406). The messages and comments
 say Boise (402) and Sawtooth (414).

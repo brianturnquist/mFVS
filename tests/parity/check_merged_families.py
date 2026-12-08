@@ -412,11 +412,20 @@ def repair_vols_organon(text: str) -> str:
     return replace_once(text, "if ( LORGVOLS ) then\n", "if ( LORGVOLS ) then\n          IT = I\n")
 
 
+def repair_forkod_ci(text: str) -> str:
+    """Bug 164: map the two reservations to the forests named in the listing."""
+    for message, forest in (("BOISE NF (402)", 2), ("SAWTOOTH NF (414)", 6)):
+        line = f"BEING MAPPED TO {message} FOR FURTHER PROCESSING.')\n"
+        text = replace_once(text, line + "       IFOR = 3\n", line + f"       IFOR = {forest}\n")
+    return text
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
     "canada/newmist/misin0_bc_mod.f90": repair_misin0_bc,
     "organon/vols_organon_mod.f90": repair_vols_organon,
+    "ci/forkod_ci_mod.f90": repair_forkod_ci,
     "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
     "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
