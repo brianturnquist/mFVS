@@ -1,8 +1,8 @@
 # Found Bugs
 
-**As of 7 December 2026, every entry is closed except two.** 63 is a compiler limit on one
-test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in
-official FVS only.
+**As of 7 December 2026, every entry is closed except seven.** 63 is a compiler limit on one
+test method, and 85 is a defect in the Windows runtime, with a workaround. 146 to
+150 were found during the merges. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4232,3 +4232,77 @@ row, and the U.S. DISPLY for the last row too.
 
 **Status.** Repaired 7 December 2026 (FIX09), as the user decided. It is now 1.9. On the
 existing decks, nothing else changes. Noted under bug 125.
+
+## 145. FVSSTAND stops on a dense live-tree record
+
+**Variants.** The 22 U.S. variants. Also in official FVS (`vbase/fvsstd.f:306`).
+
+**Location.** `vbase/fvsstd_vbase_mod.f90`. A live record of 10,000 or more trees per acre
+uses a second format. Its WRITE listed four volumes, but the format has three, so the board-foot
+volume reached an integer field and the run stopped.
+
+**Confirmation.** An IE stand with one small tree counted 99 times on a 1/130-acre plot stopped with
+"Expected INTEGER ... for item 22 in formatted transfer, got REAL". FVS40 only warns about such
+records.
+
+**Status.** Repaired 7 December 2026 (FIX10). The WRITE lists the same volumes as the normal
+one. `check_bug_repairs.py` covers IE and SN.
+
+## 146. Metric FVSSTAND prints dense records as asterisks
+
+**Variants.** BC and ON. Also in official FVS (`metric/vbase/fvsstd.f`).
+
+**Location.** `vbase/fvsstd_family_mod.f90`, WRITE_RECORD. The writer keeps three decimals below 10,000
+trees per acre, but prints trees per hectare. Records of 10,000 to 24,710 trees per hectare
+do not fit the field.
+
+**Confirmation.** A BC record of 12,870 trees per hectare printed `********`.
+
+**Status.** Open. Suggested fix: compare the trees per hectare with the limit.
+
+## 147. BC and ON torching uses 40.57 trees per acre for top height
+
+**Variants.** BC and ON. Also in official FVS (`metric/fire/vbase/fmpofl.f:670`).
+
+**Location.** `vbase/fmpofl_family_mod.f90`, FMPOFL_FMPTRH_FAMILY. Top height should use
+the first 40.47 trees per acre (100 per hectare). The last record is cut to bring the sum
+to 40.57 instead, and the two other uses of the limit have 40.47.
+
+**Confirmation.** Found by reading the source. The probability of torching can change slightly.
+
+**Status.** Open. Suggested fix: use 40.47 in all three places.
+
+## 148. USECFIM stops the run when keywords are echoed
+
+**Variants.** BC and ON. Also in official FVS (`metric/fire/base/fmin.f:2628`).
+
+**Location.** `metric/fire/base/fmin_metric_mod.f90`, FORMAT 5510. The drought code is real, but
+its field is `I3`.
+
+**Confirmation.** USECFIM stops BC and ON with "Expected INTEGER ... got REAL". After NOECHO it
+does not.
+
+**Status.** Open. Suggested fix: `F4.0`.
+
+## 149. USECFIM stops BC in the fire model
+
+**Variants.** Seen in BC. Official FVS has the same code.
+
+**Location.** `fire/cfim/cfim.cpp`, `derivs`.
+
+**Confirmation.** `BCFire` with FVSSTAND, NOECHO and USECFIM stops on a floating-point trap. `ONFocused`
+with the same keywords finishes.
+
+**Status.** Open. The cause has not been found.
+
+## 150. HTCALC's debug line prints an unset height increment
+
+**Variants.** CS and NE were seen. Also in official FVS (`ls/htcalc.f:421`).
+
+**Location.** The shared eastern HTCALC (HTCALC_LS). When it is asked for an age, it prints HTG1 before
+anything sets it.
+
+**Confirmation.** Two runs of one CS deck with DEBUG printed different values. Model results
+are not affected.
+
+**Status.** Open. Suggested fix: leave HTG1 out of that line, or zero it first.

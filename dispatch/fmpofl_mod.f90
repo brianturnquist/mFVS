@@ -4,10 +4,11 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for FMPOFL, FMPOFL_FMPTRH, FMPOFL_NPROB (SP11 +
 ! MOD14). Callers import the names from this module, so the compiler checks
-! their arguments. Each call goes to the implementation that the variant table binds at selection. Implementations: FMPOFL_METRIC (BC, ON);
-! FMPOFL_VBASE (AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN,
-! SN, SO, TT, UT, WC, WS). dispatch/fmpofl_ext.f90 keeps the legacy external
-! symbols (FMPOFL, FMPOFL_FMPTRH, FMPOFL_NPROB) for callers outside the model.
+! their arguments. Each call goes to the implementation that the variant table
+! binds at selection. Implementation: the _FAMILY procedures in
+! vbase/fmpofl_family_mod.f90 for all 24 variants. dispatch/fmpofl_ext.f90 keeps
+! the legacy external symbols (FMPOFL, FMPOFL_FMPTRH, FMPOFL_NPROB) for callers
+! outside the model.
 module FMPOFL_MOD
   implicit none
   private

@@ -5,10 +5,9 @@
 ! Per-variant dispatcher for FVSSTD (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: FVSSTD_METRIC (BC, ON); FVSSTD_VBASE (AK, BM, CA, CI, CR,
-! CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS).
-! dispatch/fvsstd_ext.f90 keeps the legacy external symbols (FVSSTD) for
-! callers outside the model.
+! Implementation: FVSSTD_FAMILY (vbase/fvsstd_family_mod.f90) for all 24
+! variants. dispatch/fvsstd_ext.f90 keeps the legacy external symbols (FVSSTD)
+! for callers outside the model.
 module FVSSTD_MOD
   implicit none
   private

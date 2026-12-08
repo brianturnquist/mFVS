@@ -1,20 +1,21 @@
-!================================!
-!   metric/fire/vbase : fmpofl   !
-!================================!
-! METRIC-FIRE-VBASE $Id$
-! BC, ON implementation of FMPOFL, FMPOFL_FMPTRH, FMPOFL_NPROB (SP11 + MOD14),
-! renamed FMPOFL_METRIC, FMPOFL_FMPTRH_METRIC, FMPOFL_NPROB_METRIC. Each of
-! these variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/fmpofl_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module FMPOFL_METRIC_MOD
+!====================================================!
+!   Potential fire report and torching probability   !
+!====================================================!
+! BC and ON report metric units and can use the Canadian crown-fire model
+! (CFIM). CS and SN do not model crown fires.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG03u).
+!   FMPOFL_METRIC  metric/fire/vbase/fmpofl.f  BC, ON
+!   FMPOFL_VBASE  fire/vbase/fmpofl.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
+module FMPOFL_FAMILY_MOD
   implicit none
   private
-  public :: FMPOFL_METRIC, FMPOFL_FMPTRH_METRIC, FMPOFL_NPROB_METRIC
+  public :: FMPOFL_FAMILY, FMPOFL_FMPTRH_FAMILY, FMPOFL_NPROB_FAMILY
 
 contains
 
-  subroutine FMPOFL_METRIC (IYR, FMD, LNMOUT)
+  subroutine FMPOFL_FAMILY (IYR, FMD, LNMOUT)
     use CMDLINE_MOD, only: fvsGetRtnCode
     use EVTSTV_MOD, only: EVSET4
     use ALGSLP_MOD, only: ALGSLP
@@ -31,6 +32,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use GENRPT_MOD, only: GETLUN
     use METRIC_MOD, only: FTTOM, ACRTOHA, TITOTM, FT3PACRTOM3PHA, MITOKM, FTOC1, FTOC2
+    use VARCFG_MOD, only: CFG_LMETRICVAR
     use FMCOM_MOD, only: CRBURN, FMKOD, FMPROB, PERCOV
     use FMFCOM_MOD, only: ACTCBH, BURNSEAS, CANCLS, CORFAC, CBD, FMOD, FWIND, FWT, IFLOGIC, &
          &IDPFLM, IPFPAS, LARGE, SMALL, MOIS, NFMODS, PFLAM, POTSEAS, POTTYP, POTPAB, POTEMP, &
@@ -88,11 +90,25 @@ contains
     real    :: SFWT(MXFMOD)
     integer :: SFMOD(MXFMOD),SNFMODS
 
-    real    :: INTSTY,UWIND
-    real    :: ROS,CONV
-    real    :: PBYRAM(3),PINSTY(3),PROS(3)
-    integer :: CANBURN,PFCLS(3),FCLS
-    real    :: BUI,DMC
+    !     CANADIAN CROWN-FIRE MODEL
+
+    logical :: USE_CFIM
+    integer :: CANBURN,FCLS,PFCLS(3)
+    real    :: UWIND,ROS,INTSTY,PBYRAM(3),PROS(3)
+
+    !     UNITS AND LAYOUT OF THE REPORT. BC AND ON ALSO PRINT THREE FIRE WEATHER
+    !     INDICES: BUI, DMC AND DC.
+
+    integer :: NINDEX
+    real    :: BUI,DMC,FIRE_INDEX(3)
+    real    :: HEIGHT_UNIT,SPEED_UNIT,VOLUME_UNIT,SMOKE_UNIT,DEGREE,ZERO_DEGREES   ! 1 and 0 in the U.S.
+    character(len=8), parameter :: CONDITION(2) = ['SEVERE  ','MODERATE']
+    character(len=*), parameter :: ROW = '(1X,I5,1X,I4,2(1X,F5.1),2(1X,I3),&
+         &1X,A1,2X,A1,2(1X,F4.2),2(1X,F6.1),'
+    character(len=*), parameter :: US_ROW = ROW//'1X,I3,1X,F6.3,&
+         &2(2X,I3),1X,I5,1X,I6,1X,F4.2,1X,F5.2,2X,8(1X,I3))'
+    character(len=*), parameter :: METRIC_ROW = ROW//'1X,I4,1X,F5.3,&
+         &2(2X,I3),1X,I5,1X,I6,2X,F4.2,1X,F4.2,2X,8(1X,I3))'
 
     !     ROUTINE BEGINS
     !     CHECK FOR DEBUG
@@ -100,6 +116,8 @@ contains
     call DBCHK (DEBUG,'FMPOFL',6,ICYC)
     if (DEBUG) write(JOSTND,1) ICYC,IYR,FMD
     1 format(' ENTERING FMPOFL CYCLE = ',I2,' IYR=',I5,' FMD=',I4)
+
+    USE_CFIM = CFG_LMETRICVAR.and.CFIM_ON
 
     !     MODIFY WIND SPEED BASED ON CROWN CANOPY CLOSURE (IF CHANGE THIS, ALSO
     !     CHANGE THE CALCULATIONS IN FMBURN):
@@ -152,20 +170,6 @@ contains
 
        BURNSEAS = POTSEAS(IDPL)
 
-       if (PRESVL(IDPL,1) .eq.1) then
-          MOIS(1,1) = PRESVL(IDPL,2)
-          MOIS(1,2) = PRESVL(IDPL,3)
-          MOIS(1,3) = PRESVL(IDPL,4)
-          MOIS(1,4) = PRESVL(IDPL,5)
-          MOIS(1,5) = PRESVL(IDPL,6)
-          MOIS(2,1) = PRESVL(IDPL,7)
-          MOIS(2,2) = PRESVL(IDPL,8)
-       end if
-
-       FWIND = SWIND(FMOIS) * WMULT
-
-       BURNSEAS = POTSEAS(IDPL)
-
        !  CALL FIRE MODEL CALCULATIONS AGAIN FOR UT, CR, LS, CS, SN AND ON VARIANTS
        !  TT ADDED 06/03/10 SINCE THE EXPANDED VERSION NOW MODELS JUNIPER
 
@@ -189,7 +193,7 @@ contains
        call fvsGetRtnCode(IRTNCD)
        if (IRTNCD.ne.0) return
 
-       if (CFIM_ON) then
+       if (USE_CFIM) then
           UWIND = FLOAT(SWIND(FMOIS))
           IK = 1
           CANBURN = 0
@@ -220,6 +224,7 @@ contains
 
        if ((VARACD .eq. 'SN') .or. (VARACD .eq. 'CS')) then
           CRBURN = 0
+          CFTYPE(FMOIS) = ' '
           do K = 1,3
              OINIT1(K) = -1
              OACT1(K) = -1
@@ -230,9 +235,8 @@ contains
           call fvsGetRtnCode(IRTNCD)
           if (IRTNCD.ne.0) return
 
-          if (CFIM_ON) then
+          if (USE_CFIM) then
              call FMCANC(IYR,FMOIS,CFTYPE(FMOIS),CANBURN,ROS,INTSTY,FCLS)
-             PINSTY(FMOIS) = INTSTY
              PFCLS(FMOIS) = FCLS
              OINIT1(FMOIS) = -1
              OACT1(FMOIS) = -1
@@ -275,6 +279,8 @@ contains
           POTTYP(IK) = 2
        else if (CFTYPE(FMOIS).eq.'ACTIVE') then
           POTTYP(IK) = 3
+       else if (CFTYPE(FMOIS).eq.' ') then
+          POTTYP(IK) = 0 ! CS and SN do not model crown fires
        end if
        POTFSR(IK) = SFRATE(FMOIS)
        POTFSR(IK+2) = RFINAL
@@ -332,20 +338,32 @@ contains
 
     if (.not.LNMOUT) return
 
-    !     DBS CALL FOR DUMPING DATA TO THE DATABASE
+    HEIGHT_UNIT = 1.0
+    SPEED_UNIT = 1.0
+    VOLUME_UNIT = 1.0
+    SMOKE_UNIT = 1.0
+    DEGREE = 1.0
+    ZERO_DEGREES = 0.0
+    if (CFG_LMETRICVAR) then
+       HEIGHT_UNIT = FTtoM
+       SPEED_UNIT = MItoKM
+       VOLUME_UNIT = FT3pACRtoM3pHA
+       SMOKE_UNIT = TItoTM / ACRtoHA
+       DEGREE = FtoC1
+       ZERO_DEGREES = FtoC2
+    end if
 
-    CONV = TItoTM / ACRtoHA
+    !     DBS CALL FOR DUMPING DATA TO THE DATABASE
     call FMPOTCOND
     DBSKODE = 1
-    call DBSFMPF(IYR, NPLT, PFLAM(2)*FTtoM, PFLAM(4)*FTtoM,&
-         &PFLAM(1)*FTtoM, PFLAM(3)*FTtoM,&
+    call DBSFMPF(IYR, NPLT, PFLAM(2)*HEIGHT_UNIT, PFLAM(4)*HEIGHT_UNIT,&
+         &PFLAM(1)*HEIGHT_UNIT, PFLAM(3)*HEIGHT_UNIT,&
          &CFTYPE(1), CFTYPE(3), PTORCH(1), PTORCH(2),&
-         &OINIT1(1)*MItoKM, OACT1(1)*MItoKM,&
-         &INT(ACTCBH*FTtoM), CBD, INT(POKILL(1)*100.),&
-         &INT(POKILL(3)*100.),&
-         &INT(POVOLK(1)*FT3pACRtoM3pHA),&
-         &INT(POVOLK(2)*FT3pACRtoM3pHA),&
-         &PSMOKE(1)*P2T*CONV,PSMOKE(2)*P2T*CONV,&
+         &OINIT1(1)*SPEED_UNIT, OACT1(1)*SPEED_UNIT,&
+         &INT(ACTCBH*HEIGHT_UNIT), CBD,&
+         &INT(POKILL(1)*100.), INT(POKILL(3)*100.),&
+         &INT(POVOLK(1)*VOLUME_UNIT), INT(POVOLK(2)*VOLUME_UNIT),&
+         &PSMOKE(1)*P2T*SMOKE_UNIT, PSMOKE(2)*P2T*SMOKE_UNIT,&
          &SFMOD,SFWT,FMOD,FWT,DBSKODE)
     if (DBSKODE.eq.0 .or. IDPFLM.eq.0) return
 
@@ -363,8 +381,13 @@ contains
 
        !       WRITE NEW HEADER INFORMATION GIVING THE SEVERE AND MODERATE CONDITIONS
 
-       write (JPOTFL,144) IDPFLM
-       write (JPOTFL,145) IDPFLM
+       if (CFG_LMETRICVAR) then
+          write (JPOTFL,1144) IDPFLM
+          write (JPOTFL,1145) IDPFLM
+       else
+          write (JPOTFL,144) IDPFLM
+          write (JPOTFL,145) IDPFLM
+       end if
        do IDPL = 1,2
           J = IDPL
           if (IDPL .eq.2) J = 3
@@ -382,33 +405,29 @@ contains
           !         THESE ARE THE CFIM CALCULATIONS FROM FMCONS.
           !         THEY ARE REPRODUCED HERE FOR PRINTING PURPOSES
 
-          if (MOIS(1,5) .gt..20) then
-             DMC = 244.7 - 43.4*LOG(100*MOIS(1,5)-20)
-          else
-             DMC = 244.7 - 43.4*LOG(.5)
-          end if
-          if (DMC .le.0) DMC = 0
+          NINDEX = 0
+          if (CFG_LMETRICVAR) then
+             if (MOIS(1,5) .gt..20) then
+                DMC = 244.7 - 43.4*LOG(100*MOIS(1,5)-20)
+             else
+                DMC = 244.7 - 43.4*LOG(.5)
+             end if
+             if (DMC .le.0) DMC = 0
 
-          if (DMC .le.0.4*CFIM_DC) then
-             BUI = 0.8*DMC*CFIM_DC / (DMC + 0.4*CFIM_DC)
-          else
-             BUI = DMC - ((1 - (0.8*CFIM_DC) / (DMC + 0.4*CFIM_DC)) *&
-                  &(0.92 + (0.0114*DMC)**1.7))
+             if (DMC .le.0.4*CFIM_DC) then
+                BUI = 0.8*DMC*CFIM_DC / (DMC + 0.4*CFIM_DC)
+             else
+                BUI = DMC - ((1 - (0.8*CFIM_DC) / (DMC + 0.4*CFIM_DC)) *&
+                     &(0.92 + (0.0114*DMC)**1.7))
+             end if
+             NINDEX = 3
+             FIRE_INDEX = [BUI, DMC, CFIM_DC]
           end if
 
-          if (IDPL .eq.1) then
-             write (JPOTFL,146) IDPFLM,PREWND(IDPL)*MItoKM,&
-                  &INT(POTEMP(IDPL)*FtoC1+FtoC2),&
-                  &((100.0*MOIS(1,I)),I = 1,5),&
-                  &(100.0*MOIS(2,1)),(100.0*MOIS(2,2)),&
-                  &BUI, DMC, CFIM_DC
-          else
-             write (JPOTFL,147) IDPFLM,PREWND(IDPL)*MItoKM,&
-                  &INT(POTEMP(IDPL)*FtoC1+FtoC2),&
-                  &((100.0*MOIS(1,I)),I = 1,5),&
-                  &(100.0*MOIS(2,1)),(100.0*MOIS(2,2)),&
-                  &BUI, DMC, CFIM_DC
-          end if
+          write (JPOTFL,146) IDPFLM,CONDITION(IDPL),PREWND(IDPL)*SPEED_UNIT,&
+               &INT(POTEMP(IDPL)*DEGREE+ZERO_DEGREES),&
+               &((100.0*MOIS(1,I)),I = 1,5),&
+               &(100.0*MOIS(2,1)),(100.0*MOIS(2,2)),(FIRE_INDEX(I),I = 1,NINDEX)
        end do
        write (JPOTFL,143) IDPFLM
 
@@ -420,11 +439,16 @@ contains
           write (JPOTFL,235) IDPFLM
           write (JPOTFL,237) IDPFLM
           write (JPOTFL,240) IDPFLM
-       else if (CFIM_ON) then
+       else if (USE_CFIM) then
           write (JPOTFL,333) IDPFLM
           write (JPOTFL,335) IDPFLM
           write (JPOTFL,337) IDPFLM
           write (JPOTFL,340) IDPFLM
+       else if (CFG_LMETRICVAR) then
+          write (JPOTFL,1133) IDPFLM
+          write (JPOTFL,1135) IDPFLM
+          write (JPOTFL,1137) IDPFLM
+          write (JPOTFL,1140) IDPFLM
        else
           write (JPOTFL,133) IDPFLM
           write (JPOTFL,135) IDPFLM
@@ -437,16 +461,29 @@ contains
        132 format (1X,I5,1X,40X,'POTENTIAL FIRE REPORT ',&
             &'(BASED ON STOCKABLE AREA)')
        44 format (1X,I5,' STAND ID: ',A26,4X,'MGMT ID: ',A4)
-       133 format (1X,I5,7X,' FLAME LENGTH  (M)',2X,&
-            &'FIRE  PROB OF  TORCH  CROWN ',&
+       133 format (1X,I5,7X,'FLAME LENGTH (FT)',2X,&
+            &'FIRE PROB OF   TORCH  CROWN ',&
             &'CNPY CANPY    POTENTIAL MORTALITY  POTEN. SMOKE')
-       135 format (1X,I5,7X,' SURFACE     TOTAL  TYPE TORCHING',&
+       135 format (1X,I5,7X,' SURFACE    TOTAL  TYPE TORCHING',&
             &2('  INDEX'),' BASE BULK   ',22('-'),1X,12('-'),&
             &11X,'FUEL MODELS')
        137 format (1X,I5,7X,10('-'),1X,7('-'),1X,4('-'),1X,9('-'),&
+            &' SEVERE SEVERE HT  DENSTY ',&
+            &'SEV. MOD. SEV.  MOD.   SEV.  MOD.   ',31('-'))
+       140 format (1X,I5,1X,'YEAR  SEV   MOD  SEV MOD S  M SEV   MOD',&
+            &1X,'MI/HR',2X,'MI/HR  FT  ',&
+            &'KG/M3   %BA  %BA (TOT CU VOL)  (T/A <2.5) ',&
+            &4(' MOD %WT'))
+       1133 format (1X,I5,7X,' FLAME LENGTH  (M)',2X,&
+            &'FIRE  PROB OF  TORCH  CROWN ',&
+            &'CNPY CANPY    POTENTIAL MORTALITY  POTEN. SMOKE')
+       1135 format (1X,I5,7X,' SURFACE     TOTAL  TYPE TORCHING',&
+            &2('  INDEX'),' BASE BULK   ',22('-'),1X,12('-'),&
+            &11X,'FUEL MODELS')
+       1137 format (1X,I5,7X,10('-'),1X,7('-'),1X,4('-'),1X,9('-'),&
             &' SEVERE SEVERE   HT DENSTY ',&
             &'SEV. MOD.  SEV.  MOD.  SEV. MOD.   ',31('-'))
-       140 format (1X,I5,1X,'YEAR   SEV   MOD SEV MOD S  M  SEV  MOD ',&
+       1140 format (1X,I5,1X,'YEAR   SEV   MOD SEV MOD S  M  SEV  MOD ',&
             &1X,'KM/HR',2X,'KM/HR    M ',&
             &'KG/M3  %BA  %BA (TOT CU VOL) (T/H <2.5)  ',&
             &4(' MOD %WT'))
@@ -456,15 +493,14 @@ contains
        235 format (1X,I5,7X,12('-'),' BASE BULK   ',&
             &1X,35('-'),7X,'FUEL MODELS (SEV.)',17X,&
             &'FUEL MODELS (MOD.)')
-       237 format (1X,I5,7X,'SEVERE MODER  HT  DENSTY ',2X,&
-            &'SEV. MOD. SEV.  ','MOD.   SEV. MOD.   ',&
+       237 format (1X,I5,7X,'SEVERE MODER HT  DENSTY ',2X,&
+            &'SEV. MOD. SEV.  ','MOD.   SEV.  MOD.   ',&
             &31('-'),3X,31('-'))
-       240 format (1X,I5,1X,'YEAR    M      M    M  KG/M3',&
-            &'   %BA  %BA (MER CU VOL)  (T/H <2.5) ',1X,&
+       240 format (1X,I5,1X,'YEAR   FT     FT   FT   KG/M3',&
+            &'   %BA  %BA (MER CU VOL)  (T/A <2.5) ',1X,&
             &4(' MOD %WT'),2X,4(' MOD %WT'))
 
        !       FORMAT STATEMENTS FOR CFIM FIRE MODEL
-       !       TEMPORARY DEBUGGING FORMAT STATEMENTS
        333 format (1X,I5,6X,'FL(M)',1X,&
             &'FIRE SURFACE  TOTAL    BYRAM    INTSY ',&
             &'CNPY CNPY  POTENTIAL MORTALITY POTEN. SMOKE',&
@@ -480,32 +516,21 @@ contains
             &4X,'S   M   S  M   M  ',&
             &'KG/M3  %BA  %BA  TOT CU VL  (T/H <2.5) ',&
             &2(' MOD %WT'),2X,'S   M   SML  LRG  DUF+LIT')
-       !: ACTUAL FORMAT STATEMENTS FOR CFIM MODEL
-       !  333   FORMAT (1X,I5,7X,' FLAME LENGTH (M)',2X,
-       !     &         'FIRE   ROS    FIRE    INTSY ',
-       !     &         'CNPY CNPY  POTENTIAL MORTALITY POTEN. SMOKE')
-       !  335   FORMAT (1X,I5,7X,' SURFACE    TOTAL  TYPE M/MIN  ',
-       !     &         'INTENSTY  CLASS BASE BULK  ',19('-'),1X,12('-'),
-       !     &         11X,'FUEL MODELS')
-       !  337   FORMAT (1X,I5,7X,10('-'),1X,7('-'),1X,4('-'),1X,6('-'),
-       !     &         1X,8('-'),2X,5('-'),'  HT DNSTY ',
-       !     &         ' SEV  MOD   SEV  MOD   SEV  MOD   ',31('-'))
-       !  340   FORMAT (1X,I5,1X,'YEAR   SEV   MOD SEV MOD S  M  S  M',
-       !     &         4X,'S   M   S  M   M  ',
-       !     &         'KG/M3  %BA  %BA  TOT CU VL  (T/H <2.5) ',
-       !     &         4(' MOD %WT'))
 
        !       FORMAT STATEMENTS FOR THE NEW HEADERS:
 
-       144 format (1X,I5,1X,'FIRE        WIND  TEMP ----- FUEL MOISTURE',&
+       144 format (1X,I5,1X,'FIRE        WIND   TEMP ------------- FUEL ',&
+            &'MOISTURE CONDITIONS (PERCENT) ---------------')
+       145 format (1X,I5,1X,'CONDITION   (MPH)   (F) 0-0.25"  0.25-1"  ',&
+            &' 1-3"     3"+   DUFF    LIVE WOODY   LIVE HERB')
+
+       1144 format (1X,I5,1X,'FIRE        WIND  TEMP ----- FUEL MOISTURE',&
             &' CONDITIONS (PERCENT) ------')
-       145 format (1X,I5,1X,'CONDITION (KM/H)   (C)   <0.6    .6-2.5 ',&
+       1145 format (1X,I5,1X,'CONDITION (KM/H)   (C)   <0.6    .6-2.5 ',&
             &'2.5-7.6    >7.6    DUFF  LIVE WOODY   LIVE HERB',&
             &'    BUI   DMC    DC')
 
-       146 format(1X,I5,1X,'SEVERE  ',3X,F5.1,3X,I3,2X,F5.0,5X,4(F5.0,3X),&
-            &2(4X,F5.0,3X),3(F4.0,2X))
-       147 format(1X,I5,1X,'MODERATE',3X,F5.1,3X,I3,2X,F5.0,5X,4(F5.0,3X),&
+       146 format(1X,I5,1X,A8,3X,F5.1,3X,I3,2X,F5.0,5X,4(F5.0,3X),&
             &2(4X,F5.0,3X),3(F4.0,2X))
 
        IPFPAS = IPFPAS + 1
@@ -516,24 +541,20 @@ contains
     !     BECAUSE CROWN FIRE IS NOT MODELLED AND DIFFERENT FUEL MODELS CAN BE
     !     CHOSEN FOR THE SEVERE AND MODERATE SCENARIOS
 
-    ! write the pot. table differently
-    if ((VARACD .eq. 'SN') .or. (VARACD .eq. 'CS')) then
+    if ((VARACD .eq. 'SN') .or. (VARACD .eq. 'CS')) then ! write the pot. table differently
        write (SNFMS,'(8I4)')&
             &(SFMOD(I),INT((SFWT(I)*100.)+0.5),I = 1,SNFMODS)
        write (SNFMM,'(8I4)')&
             &(FMOD(I),INT((FWT(I)*100.)+0.5),I = 1,NFMODS)
-       write (JPOTFL,51) IDPFLM, IYR, PFLAM(2)*FTtoM, PFLAM(4)*FTtoM,&
-            &INT(ACTCBH*FTtoM), CBD,INT(POKILL(1)*100.),&
-            &INT(POKILL(3)*100.),&
-            &INT(POVOLK(1)*FT3pACRtoM3pHA),INT(POVOLK(2)*FT3pACRtoM3pHA),&
-            &PSMOKE(1)*P2T*CONV,PSMOKE(2)*P2T*CONV,&
+       write (JPOTFL,51) IDPFLM, IYR, PFLAM(2), PFLAM(4),&
+            &ACTCBH, CBD,INT(POKILL(1)*100.),INT(POKILL(3)*100.),&
+            &INT(POVOLK(1)),INT(POVOLK(2)),PSMOKE(1)*P2T,PSMOKE(2)*P2T,&
             &SNFMS,TRIM(SNFMM)
        51 format (1X,I5,1X,I4,2(1X,F5.1),2X,I3,1X,F6.3,1X,2(2X,I3),1X,I5,&
             &1X,I6,2X,F4.2,1X,F5.2,2X,A,2X,A)
 
        !     CFIM FIRE MODEL ALSO WRITTEN DIFFERENTLY
-    else if (CFIM_ON) then
-
+    else if (USE_CFIM) then
        write (JPOTFL,69) IDPFLM, IYR, PFLAM(2)*FTtoM, PFLAM(4)*FTtoM,&
             &INT((PFLAM(1)*FTtoM)+.5), INT((PFLAM(3)*FTtoM)+.5),&
             &CFTYPE(1)(1:1),CFTYPE(3)(1:1),&
@@ -542,26 +563,23 @@ contains
             &INT(ACTCBH*FTtoM), CBD,&
             &INT(POKILL(1)*100.),INT(POKILL(3)*100.),&
             &INT(POVOLK(1)*FT3pACRtoM3pHA),INT(POVOLK(2)*FT3pACRtoM3pHA),&
-            &PSMOKE(1)*P2T*CONV,PSMOKE(2)*P2T*CONV,&
+            &PSMOKE(1)*P2T*SMOKE_UNIT,PSMOKE(2)*P2T*SMOKE_UNIT,&
             &(FMOD(I),INT((FWT(I)*100.)+0.5),I = 1,NFMODS)
        69 format (1X,I5,1X,I4,2(1X,F5.1),2(1X,I3),&
             &1X,A1,2X,A1,2(1X,F3.1),2(1X,I4),2(1X,I1),1X,I3,2X,F5.3,&
             &2(2X,I3),2X,I4,1X,I4,2X,F4.2,1X,F4.2,2X,8(1X,I3))
 
     else ! write like usual
-       write (JPOTFL,49) IDPFLM, IYR, PFLAM(2)*FTtoM, PFLAM(4)*FTtoM,&
-            &INT((PFLAM(1)*FTtoM)+.5), INT((PFLAM(3)*FTtoM)+.5),&
-            &CFTYPE(1)(1:1),&
-            &CFTYPE(3)(1:1),PTORCH(1), PTORCH(2),&
-            &OINIT1(1)*MItoKM, OACT1(1)*MItoKM,&
-            &INT(ACTCBH*FTtoM), CBD,&
-            &INT(POKILL(1)*100.),INT(POKILL(3)*100.),&
-            &INT(POVOLK(1)*FT3pACRtoM3pHA),INT(POVOLK(2)*FT3pACRtoM3pHA),&
-            &PSMOKE(1)*P2T*CONV,PSMOKE(2)*P2T*CONV,&
+       write (JPOTFL,merge(METRIC_ROW,US_ROW,CFG_LMETRICVAR)) IDPFLM, IYR,&
+            &PFLAM(2)*HEIGHT_UNIT, PFLAM(4)*HEIGHT_UNIT,&
+            &INT((PFLAM(1)*HEIGHT_UNIT)+.5), INT((PFLAM(3)*HEIGHT_UNIT)+.5),&
+            &CFTYPE(1)(1:1), CFTYPE(3)(1:1), PTORCH(1), PTORCH(2),&
+            &OINIT1(1)*SPEED_UNIT, OACT1(1)*SPEED_UNIT,&
+            &INT(ACTCBH*HEIGHT_UNIT), CBD,&
+            &INT(POKILL(1)*100.), INT(POKILL(3)*100.),&
+            &INT(POVOLK(1)*VOLUME_UNIT), INT(POVOLK(2)*VOLUME_UNIT),&
+            &PSMOKE(1)*P2T*SMOKE_UNIT, PSMOKE(2)*P2T*SMOKE_UNIT,&
             &(FMOD(I),INT((FWT(I)*100.)+0.5),I = 1,NFMODS)
-       49 format (1X,I5,1X,I4,2(1X,F5.1),2(1X,I3),&
-            &1X,A1,2X,A1,2(1X,F4.2),2(1X,F6.1),1X,I4,1X,F5.3,&
-            &2(2X,I3),1X,I5,1X,I6,2X,F4.2,1X,F4.2,2X,8(1X,I3))
     end if
 
     if (DEBUG) write(JOSTND,50) IYR,FMKOD,LARGE,SMALL,PERCOV,PFLAM(1),&
@@ -570,12 +588,13 @@ contains
     50 format(' FMPOFL SPEC: ',2I5,2F10.3,F6.1,F5.1,8(1X,I3))
 
     return
-  end subroutine FMPOFL_METRIC
+  end subroutine FMPOFL_FAMILY
 
-  subroutine FMPOFL_FMPTRH_METRIC(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
+  subroutine FMPOFL_FMPTRH_FAMILY(IYR,MXI,PRB,FLM1,FLM2,PTR1,PTR2)
     use RDPSRT_MOD, only: RDPSRT
     use RANN_MOD, only: RANN, RANNGET, RANNPUT
     use FMPOFL_MOD, only: FMPOFL_NPROB
+    use VARCFG_MOD, only: CFG_LMETRICVAR
     use ARRAYS_MOD, only: HT, ICR
     implicit none
 
@@ -611,6 +630,14 @@ contains
     real    :: PRB(MXI),CBH(MXI),RAN,MXNT1,MXNT2,FLM1,FLM2,AVHT,SSUM,P,PTR1,PTR2,CRIT,AVCBHT
 
     double precision :: Z,PT1,PT2,Q,PDF
+
+    logical :: CHKFLG
+
+    !     TOP HEIGHT USES THE FIRST 40 TREES PER ACRE, OR 100 PER HECTARE. BC AND
+    !     ON CUT THE LAST RECORD TO REACH TOP_SUM INSTEAD OF TOP_TPA (BUG 147).
+
+    real    :: TOP_TPA,TOP_SUM
+
     PTR1 = 0.
     PTR2 = 0.
     AVCBHT = -1.
@@ -634,14 +661,20 @@ contains
     !     COMPUTE THE TOP HEIGHT OF THE STAND...AND SET THE CRITICAL HEIGHT
     !     THAT THE FLM1S MUST REACH.
 
+    TOP_TPA = 40.0
+    TOP_SUM = 40.0
+    if (CFG_LMETRICVAR) then
+       TOP_TPA = 40.47
+       TOP_SUM = 40.57
+    end if
     AVHT = 0.
     SSUM = 0.
     do I = 1,MXI
        P = PRB(I)
-       if (SSUM+P.gt.40.47) P = 40.57-SSUM
+       if (SSUM+P.gt.TOP_TPA) P = TOP_SUM-SSUM
        SSUM = SSUM+P
        AVHT = AVHT+HT(I)*P
-       if (SSUM.ge.40.47) exit
+       if (SSUM.ge.TOP_TPA) exit
     end do
     if (SSUM.gt.0.) AVHT = AVHT/SSUM
     CRIT = MAX(5.,MIN(.5*AVHT,50.))
@@ -657,7 +690,14 @@ contains
        do II = 1,MXI
           I = INDX(II)
           call RANN(RAN)
-          if (PRB(I).gt.1000..or. RAN .gt. EXP(-PRB(I)*PSIZE)) then
+          CHKFLG = .false.
+          if (PRB(I).gt.1000.) then
+             CHKFLG = .true.
+          else if (RAN .gt. EXP(-PRB(I)*PSIZE)) then
+             CHKFLG = .true.
+          end if
+
+          if (CHKFLG) then
              NYES = NYES+1
              YES(NYES) = I
 
@@ -761,9 +801,9 @@ contains
     call RANNPUT(SAVES0)
 
     return
-  end subroutine FMPOFL_FMPTRH_METRIC
+  end subroutine FMPOFL_FMPTRH_FAMILY
 
-  subroutine FMPOFL_NPROB_METRIC(Z,P,Q,PDF)
+  subroutine FMPOFL_NPROB_FAMILY(Z,P,Q,PDF)
     implicit double precision (A-H,O-Z)
 
     !       P, Q = PROBABILITIES TO THE LEFT AND RIGHT OF Z
@@ -818,6 +858,6 @@ contains
     30 P = Q
     Q = 1.D0-P
     return
-  end subroutine FMPOFL_NPROB_METRIC
+  end subroutine FMPOFL_NPROB_FAMILY
 
-end module FMPOFL_METRIC_MOD
+end module FMPOFL_FAMILY_MOD

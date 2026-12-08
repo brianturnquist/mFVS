@@ -26,6 +26,7 @@ files and library of a tree built with Make.
 Bugs 105 and 122: fsql3_coltext, fsql3_colname and fsql3_errmsg must not read
 or write past a field that their text fills. The check compiles
 dbsqlite/fvsqlite3.c with AddressSanitizer.
+Bug 145: FVSSTAND must write a live record of 10,000 or more trees per acre.
 """
 
 from __future__ import annotations
@@ -166,6 +167,41 @@ TREEDATA        15.0
    1                   0101   011@SP@ 300      205
    2                   0101   016@SP@ 300      205
    3                   0101   011@SP@ 300      205
+-999
+PROCESS
+STOP
+"""
+
+DENSE_DRIVER = """program DENSE_CHECK
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  implicit none
+  character(len=80) :: LINE
+  integer :: KODE
+
+  call FVS_SELECT_VARIANT('@VARIANT@',KODE)
+  LINE = '--keywordfile=dense.key --stoppoint=1,1990'
+  call fvsSetCmdLine(LINE,len_trim(LINE),KODE)
+  call FVS(KODE)
+  flush(27)
+  open(10,file='dense.fst',status='old')
+  read(10,'(A)') LINE
+  read(10,'(A)') LINE
+  print '(A)', LINE(32:39)
+end program DENSE_CHECK
+"""
+# One small tree with a count of 99 on a plot of 1/130 acre: 12,870 trees per acre.
+DENSE_KEYWORDS = """STDIDENT
+DENSE
+DESIGN          40.0     130.0       5.0       1.0       0.0
+INVYEAR       1990.0
+NUMCYCLE         1.0
+FVSSTAND         0.0
+TREEFMT
+(T24,I4,T1,I4,T31,F2.0,I1,A3,F3.1,F2.1,T45,F3.0,T63,F3.0,T60,F3.1,T48,I1,
+T52,I2,T66,5I1,T54,7I1,T75,F3.0)
+TREEDATA        15.0
+   1                   0101   991@SP@ 001      006
 -999
 PROCESS
 STOP
@@ -542,6 +578,15 @@ def check_em_board_feet(tree: Path) -> None:
     print(f"PASS bug 97: {cases} EM board-foot volumes")
 
 
+def check_dense_record(tree: Path) -> None:
+    for variant, species, expected in (("ie", "DF", "12870.00"), ("sn", "LP", "12870.00")):
+        output = run_driver(tree, f"145 ({variant})", None, DENSE_DRIVER.replace("@VARIANT@", variant),
+                            files={"dense.key": DENSE_KEYWORDS.replace("@SP@", species)})
+        found = output.splitlines()[-1]
+        assert found == expected, f"bug 145: {variant} FVSSTAND record has {found} trees, not {expected}"
+    print("PASS bug 145: FVSSTAND record above 10,000 trees per acre")
+
+
 def check_coltext(tree: Path) -> None:
     source = tree / "dbsqlite"
     with tempfile.TemporaryDirectory(prefix="mfvs-coltext-") as name:
@@ -566,7 +611,7 @@ def main() -> None:
     tree = parser.parse_args().tree.resolve()
     failures = []
     for check in (check_decay, check_seedlings, check_addtrees, check_fuel_failsafe, check_transactions, check_new_trees, check_aspen, check_hemlock, check_red_spruce,
-                   check_em_board_feet, check_coltext):
+                   check_em_board_feet, check_coltext, check_dense_record):
         try:
             check(tree)
         except AssertionError as error:

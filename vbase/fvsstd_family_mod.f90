@@ -1,26 +1,26 @@
-!====================!
-!   vbase : fvsstd   !
-!====================!
-! VBASE $Id$
-! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
-! UT, WC, WS implementation of FVSSTD (MOD12 + SP10), renamed FVSSTD_VBASE.
-! Each of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/fvsstd_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module FVSSTD_VBASE_MOD
+!===============================================!
+!   Write the FVSSTAND post-processor's input   !
+!===============================================!
+! BC and ON write metric units. CS, LS, NE and SN report merchantable and sawlog
+! volume where the other U.S. variants report total and merchantable volume.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG03t).
+!   FVSSTD_METRIC  metric/vbase/fvsstd.f  BC, ON
+!   FVSSTD_VBASE  vbase/fvsstd.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
+module FVSSTD_FAMILY_MOD
   implicit none
   private
-  public :: FVSSTD_VBASE
+  public :: FVSSTD_FAMILY
 
 contains
 
-  subroutine FVSSTD_VBASE (IWHO)
+  subroutine FVSSTD_FAMILY (IWHO)
     use GRDTIM_MOD, only: GRDTIM
     use ISTLNB_MOD, only: ISTLNB
     use MYOPEN_MOD, only: MYOPEN
     use REVISE_MOD, only: REVISE
-    use FVSSTDREC_MOD, only: FVSSTDREC
-    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+    use VARCFG_MOD, only: CFG_LMETRICVAR, CFG_MAXSP, CFG_MAXTRE
     use BRATIO_MOD, only: BRATIO
     use EXMIST_MOD, only: MISGET
     use RCDSET_MOD, only: RCDSET
@@ -28,12 +28,13 @@ contains
     use SDICAL_MOD, only: SDICLS
     use FVSSTD_STATE_MOD, only: FSTOPEN, KOLIST
     use HTCAL_MOD, only: IHTG
+    use METRIC_MOD, only: FTTOM, ACRTOHA, FT2PACRTOM2PHA
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use VARCOM_MOD, only: PTBALT
     use WORKCM_MOD, only: WORK1
-    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
-         &IND1, ISP, ISPECL, ITRE, ITRUNC, NORMHT, PCT, PROB, WK2, WK3, YRDLOS, MCFV, SCFV
-    use PLOT_MOD, only: MGMID, NPLT, FIAJSP, NSP, IAGE, IFINT, IPTINV, ISISP, KODFOR, IPVEC, BA, &
+    use ARRAYS_MOD, only: CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IND1, ISP, PROB, &
+         &WK2, WK3
+    use PLOT_MOD, only: MGMID, NPLT, FIAJSP, IAGE, IFINT, IPTINV, ISISP, KODFOR, BA, &
          &FINT, GROSPC, SAMWT, SITEAR
     use CONTRL_MOD, only: VARACD, KWDFIL, LSTART, ICYC, IDG, IREC2, ITRN, JOSTND, ISCT, IY, &
          &FINTM
@@ -51,7 +52,8 @@ contains
     integer :: KODE,JYR,IP,ITPLAB,ITMFOR,IBA,IKNT,ISITE
     integer :: KAGE,ISPC,I1,I2,I3,IICR,IDMR,ICDF,IBDF,IPTBAL
     real    :: TEM(6),TEMSDI,STAGEA,STAGEB,XXWT,TEMBA,P,DP,CW,DGI
-    real    :: PDBHI,PHTI,DUMSDI,RTCUFV,RMCUFV,RPTOCFV,RMRCFV
+    real    :: PDBHI,PHTI,DUMSDI
+    real    :: AREA_UNIT,BA_UNIT,HEIGHT_UNIT   ! metric conversions; 1 in the U.S.
     dimension CLAB1(2)
     character(len=11) :: CISN
     character(len=8) :: TIM
@@ -64,7 +66,14 @@ contains
     data IDCMP1,IDCMP2/10000000,20000000/
     data CLAB1/'TREE','CUT '/
 
-    !  COMPUTE CURRENT SDI FOR PRINTING
+    AREA_UNIT = 1.0
+    BA_UNIT = 1.0
+    HEIGHT_UNIT = 1.0
+    if (CFG_LMETRICVAR) then
+       AREA_UNIT = ACRtoHA
+       BA_UNIT = FT2pACRtoM2pHA
+       HEIGHT_UNIT = FTtoM
+    end if
 
     do I = 1,6
        TEM(I) = 0.0
@@ -74,7 +83,7 @@ contains
 
     TEMSDI = 0.
     call SDICLS(0,0.,999.,1,TEMSDI,DUMSDI,STAGEA,STAGEB,0)
-    KSDI = INT(TEMSDI/GROSPC + 0.5)
+    KSDI = INT((TEMSDI/AREA_UNIT)/GROSPC + 0.5)
 
     !  SET OLD VOLUME VARIABLES TO ZERO IF THIS IS CYCLE 0
 
@@ -165,17 +174,17 @@ contains
        case default
           ITMFOR = KODFOR
        end select
-       IBA = NINT(BA/GROSPC)
+       IBA = NINT((BA*BA_UNIT)/GROSPC)
        if (IWHO.ne.1) then
           TEMBA = 0.
           do I = 1,ITRN
              TEMBA = TEMBA+0.0054542*DBH(I)*DBH(I)*PROB(I)
              40 continue
           end do
-          IBA = NINT(TEMBA/GROSPC)
+          IBA = NINT((TEMBA*BA_UNIT)/GROSPC)
        end if
        IKNT = ICYC+1
-       ISITE = IFIX(SITEAR(ISISP))
+       ISITE = IFIX(SITEAR(ISISP)*HEIGHT_UNIT)
        if (LSTART) then
           KAGE = IAGE
        else
@@ -241,7 +250,7 @@ contains
              IBDF = DEFECT(I)-((DEFECT(I)/100)*100)
              NCFDEF(I) = ICDF
              NBFDEF(I) = IBDF
-             IPTBAL = NINT(PTBALT(I))
+             IPTBAL = NINT(PTBALT(I)*BA_UNIT)
 
              !  CYCLE 0, PRINT INPUT DG ONLY
 
@@ -270,44 +279,8 @@ contains
                 PHTI = PHT(I)
              end if
              PHT(I) = 0.
-             !     USING REPORTED TOTAL AND MERCHANTABLE CUBIC FOOT VOLUMES TO MAINTAIN
-             !     HISTORIC DIFFERENCE BETWEEN EASTERN AND WESTERN VARIANT VOLUME REPORTING
-             if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-                  &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-                RTCUFV = MCFV(I)
-                RMCUFV = SCFV(I)
-                RPTOCFV = PMRCFV(I)
-                RMRCFV = PSCFV(I)
-             else
-                RTCUFV = CFV(I)
-                RMCUFV = MCFV(I)
-                RPTOCFV = PTOCFV(I)
-                RMRCFV = PMRCFV(I)
-             end if
 
-             if (P.lt.9999.9995.and. DP.lt.9999.9995) then
-                call FVSSTDREC(I,TID,P,DP,DGI,CW,IDMR,IPTBAL,ICDF,IBDF,&
-                     &PDBHI,PHTI,RTCUFV,RMCUFV,RPTOCFV,RMRCFV)
-                21 format(1X,A8,1X,I4,1X,A2,I3,2(1X,I2),1X,I3,1X,F8.3,1X,F8.3,&
-                     &1X,F5.1,1X,F5.2,1X,F5.1,1X,F4.1,1X,I2,1X,F4.1,1X,I2,&
-                     &1X,F6.2,1X,I5,1X,F6.1,1X,F6.1,1X,F7.1,1X,I2,1X,I2,&
-                     &1X,I3,&
-                     &1X,F5.1,1X,F5.1,1X,F6.1,1X,F6.1,1X,F7.1,1X,I2,1X,I2,&
-                     &1X,F7.5,1X,I5,1X,F6.0,1X,I8)
-             else
-                write(KOLIST,20) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
-                     &ISPECL(I),ITRE(I),P,DP,DBH(I),DGI     ,HT(I),HTG(I),ICR(I),CW,&
-                     &IDMR,PCT(I),IPTBAL,CFV(I),MCFV(I),SCFV(I),BFV(I),ICDF,IBDF,&
-                     &((ITRUNC(I)+5)/100),PDBHI,PHTI,&
-                     &RPTOCFV,RMRCFV,PMRBFV(I),NCFDEF(I),NBFDEF(I),&
-                     &YRDLOS(I),((NORMHT(I)+5)/100),ABIRTH(I),IPVEC(ITRE(I))
-                20 format(1X,A8,1X,I4,1X,A2,I3,2(1X,I2),1X,I3,1X,F8.2,1X,F8.2,&
-                     &1X,F5.1,1X,F5.2,1X,F5.1,1X,F4.1,1X,I2,1X,F4.1,1X,I2,&
-                     &1X,F6.2,1X,I5,1X,F6.1,1X,F6.1,1X,F7.1,1X,I2,1X,I2,&
-                     &1X,I3,&
-                     &1X,F5.1,1X,F5.1,1X,F6.1,1X,F6.1,1X,F7.1,1X,I2,1X,I2,&
-                     &1X,F7.5,1X,I5,1X,F6.0,1X,I8)
-             end if
+             call WRITE_RECORD(I,TID,P,DP,DGI,CW,IDMR,IPTBAL,ICDF,IBDF,PDBHI,PHTI)
              50 continue
           end do
           60 continue
@@ -337,7 +310,7 @@ contains
           IBDF = DEFECT(I)-((DEFECT(I)/100)*100)
           NCFDEF(I) = ICDF
           NBFDEF(I) = IBDF
-          IPTBAL = NINT(PTBALT(I))
+          IPTBAL = NINT(PTBALT(I)*BA_UNIT)
 
           !  CYCLE 0, PRINT INPUT DG ONLY, UNLESS DIRECTED TO PRINT ESTIMATES.
 
@@ -351,36 +324,7 @@ contains
           DP = P
           P = 0.
 
-          !     USING REPORTED TOTAL AND MERCHANTABLE CUBIC FOOT VOLUMES TO MAINTAIN
-          !     HISTORIC DIFFERENCE BETWEEN EASTERN AND WESTERN VARIANT VOLUME REPORTING
-          if (VARACD.eq.'CS' .or. VARACD.eq.'LS' .or.&
-               &VARACD.eq.'NE' .or. VARACD.eq.'SN') then
-             RTCUFV = MCFV(I)
-             RMCUFV = SCFV(I)
-             RPTOCFV = PMRCFV(I)
-             RMRCFV = PSCFV(I)
-          else
-             RTCUFV = CFV(I)
-             RMCUFV = MCFV(I)
-             RPTOCFV = PTOCFV(I)
-             RMRCFV = PMRCFV(I)
-          end if
-
-          if (P.lt.9999.9995.and. DP.lt.9999.9995) then
-             write(KOLIST,21) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
-                  &ISPECL(I),ITRE(I),P,DP,DBH(I),DGI     ,HT(I),HTG(I),ICR(I),CW,&
-                  &IDMR,PCT(I),IPTBAL,RTCUFV,RMCUFV,BFV(I),ICDF,IBDF,&
-                  &((ITRUNC(I)+5)/100),PDBHI,PHTI,&
-                  &RPTOCFV,RMRCFV,PMRBFV(I),NCFDEF(I),NBFDEF(I),&
-                  &YRDLOS(I),((NORMHT(I)+5)/100),ABIRTH(I),IPVEC(ITRE(I))
-          else
-             write(KOLIST,20) TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),&
-                  &ISPECL(I),ITRE(I),P,DP,DBH(I),DGI     ,HT(I),HTG(I),ICR(I),CW,&
-                  &IDMR,PCT(I),IPTBAL,RTCUFV,RMCUFV,BFV(I),ICDF,IBDF,&
-                  &((ITRUNC(I)+5)/100),PDBHI,PHTI,&
-                  &RPTOCFV,RMRCFV,PMRBFV(I),NCFDEF(I),NBFDEF(I),&
-                  &YRDLOS(I),((NORMHT(I)+5)/100),ABIRTH(I),IPVEC(ITRE(I))
-          end if
+          call WRITE_RECORD(I,TID,P,DP,DGI,CW,IDMR,IPTBAL,ICDF,IBDF,PDBHI,PHTI)
           150 continue
        end do
 
@@ -389,6 +333,86 @@ contains
 
     220 continue
     return
-  end subroutine FVSSTD_VBASE
+  end subroutine FVSSTD_FAMILY
 
-end module FVSSTD_VBASE_MOD
+  subroutine WRITE_RECORD(I,TID,P,DP,DGI,CW,IDMR,IPTBAL,ICDF,IBDF,PDBHI,PHTI)
+    use VARCFG_MOD, only: CFG_LMETRICVAR
+    use FVSSTD_STATE_MOD, only: KOLIST
+    use METRIC_MOD, only: INTOCM, FTTOM, ACRTOHA, FT3TOM3
+    use STDSTK_MOD, only: NBFDEF, NCFDEF, PMRBFV, PMRCFV, PTOCFV, PSCFV
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, DBH, HT, HTG, ICR, IMC, ISP, ISPECL, ITRE, ITRUNC, &
+         &MCFV, NORMHT, PCT, SCFV, WK1, YRDLOS
+    use PLOT_MOD, only: NSP, IPVEC
+    use CONTRL_MOD, only: VARACD
+    implicit none
+
+    ! Common blocks
+    include 'PRGPRM.f90'
+
+    ! Variables
+    integer, intent(in) :: I,IDMR,IPTBAL,ICDF,IBDF
+    character(len=8), intent(in) :: TID
+    real, intent(in) :: P,DP,DGI,CW,PDBHI,PHTI
+    integer :: ITOPHT,INORHT
+    real    :: RTCUFV,RMCUFV,RPTOCFV,RMRCFV
+    real    :: AREA_UNIT,DBH_UNIT,HEIGHT_UNIT,VOLUME_UNIT   ! metric conversions; 1 in the U.S.
+    character(len=4) :: DENSITY
+
+    AREA_UNIT = 1.0
+    DBH_UNIT = 1.0
+    HEIGHT_UNIT = 1.0
+    VOLUME_UNIT = 1.0
+    ITOPHT = (ITRUNC(I)+5)/100
+    INORHT = (NORMHT(I)+5)/100
+    if (CFG_LMETRICVAR) then
+       AREA_UNIT = ACRtoHA
+       DBH_UNIT = INtoCM
+       HEIGHT_UNIT = FTtoM
+       VOLUME_UNIT = FT3toM3
+       ITOPHT = NINT(FLOAT(ITRUNC(I)+5)*.01*FTtoM)
+       INORHT = NINT(FLOAT(NORMHT(I)+5)*.01*FTtoM)
+    end if
+
+    !     USING REPORTED TOTAL AND MERCHANTABLE CUBIC FOOT VOLUMES TO MAINTAIN
+    !     HISTORIC DIFFERENCE BETWEEN EASTERN AND WESTERN VARIANT VOLUME REPORTING
+
+    select case (VARACD)
+    case ('CS','LS','NE','SN')
+       RTCUFV = MCFV(I)
+       RMCUFV = SCFV(I)
+       RPTOCFV = PMRCFV(I)
+       RMRCFV = PSCFV(I)
+    case default
+       RTCUFV = CFV(I)
+       RMCUFV = MCFV(I)
+       if (CFG_LMETRICVAR) RMCUFV = WK1(I)
+       RPTOCFV = PTOCFV(I)
+       RMRCFV = PMRCFV(I)
+    end select
+
+    !     DENSE RECORDS KEEP TWO DECIMALS. THE LIMIT IS IN TREES PER ACRE, ALSO
+    !     FOR BC AND ON (BUG 146).
+
+    DENSITY = 'F8.2'
+    if (P.lt.9999.9995.and. DP.lt.9999.9995) DENSITY = 'F8.3'
+
+    !     ONTARIO'S ALTERNATE VOLUME METHODS DIVIDE BFV BY FT3toM3 IN VOLS TO
+    !     COMPENSATE FOR THE CONVERSION HERE.
+
+    write(KOLIST,'(1X,A8,1X,I4,1X,A2,I3,2(1X,I2),1X,I3,2(1X,'//DENSITY//'),&
+         &1X,F5.1,1X,F5.2,1X,F5.1,1X,F4.1,1X,I2,1X,F4.1,1X,I2,&
+         &1X,F6.2,1X,I5,1X,F6.1,1X,F6.1,1X,F7.1,1X,I2,1X,I2,&
+         &1X,I3,&
+         &1X,F5.1,1X,F5.1,1X,F6.1,1X,F6.1,1X,F7.1,1X,I2,1X,I2,&
+         &1X,F7.5,1X,I5,1X,F6.0,1X,I8)')&
+         &TID,I,NSP(ISP(I),1)(1:2),ISP(I),IMC(I),ISPECL(I),ITRE(I),&
+         &P/AREA_UNIT,DP/AREA_UNIT,DBH(I)*DBH_UNIT,DGI*DBH_UNIT,&
+         &HT(I)*HEIGHT_UNIT,HTG(I)*HEIGHT_UNIT,ICR(I),CW*HEIGHT_UNIT,&
+         &IDMR,PCT(I),IPTBAL,RTCUFV*VOLUME_UNIT,RMCUFV*VOLUME_UNIT,&
+         &BFV(I)*VOLUME_UNIT,ICDF,IBDF,ITOPHT,PDBHI*DBH_UNIT,&
+         &PHTI*HEIGHT_UNIT,RPTOCFV*VOLUME_UNIT,RMRCFV*VOLUME_UNIT,&
+         &PMRBFV(I)*VOLUME_UNIT,NCFDEF(I),NBFDEF(I),YRDLOS(I),INORHT,&
+         &ABIRTH(I),IPVEC(ITRE(I))
+  end subroutine WRITE_RECORD
+
+end module FVSSTD_FAMILY_MOD

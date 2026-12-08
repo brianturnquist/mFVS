@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 144 entries. The tasks below cover 98. The other 46 were
+FOUND_BUGS.md has 150 entries. The tasks below cover 104. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -459,6 +459,17 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   pairs match. **After the commit, set `CORRECTED_REFERENCE` to it.** That is the reference
   for phase 2.
 
+- [ ] **FIX10: defects found during the merges.**
+  - [x] 145 (U.S.): list three volumes for a dense live-tree record in FVSSTAND.
+  - [ ] 146 (BC, ON): choose the FVSSTAND format by trees per hectare.
+  - [ ] 147 (BC, ON): use 40.47 trees per acre for the torching top height.
+  - [ ] 148 (BC, ON): echo USECFIM's drought code as a real number. Do this before MRG03v.
+  - [ ] 149 (BC): find why USECFIM stops in the fire model.
+  - [ ] 150 (CS, NE): do not print an unset height increment in HTCALC's debug line.
+
+  *145 done 7 December 2026.* The run used to stop, so no other output changes. 146 to 150
+  are left for their own commits.
+
 ## Phase 2: finish the merges
 
 **Method.** Write one routine per family, with each variant's coefficients in
@@ -493,9 +504,18 @@ Each needs its FIX03 bug fixed first. These ten replace 19 files.
   - EM's BFVOL now calls FORMCL, which returns the form class it read directly before.
   - For MRG04p: CLSSTK is the same in all the CUTSTK files. Only AUTSTK differs.
 
-- [ ] **MRG03s: ESNUTR.** Two files into one, all defaults (100).
-- [ ] **MRG03t: FVSSTD.** Two files into one, all defaults (101).
-- [ ] **MRG03u: FMPOFL.** Two files into one, all defaults (102, 26, 116).
+- [x] **MRG03s: ESNUTR.** Two files into one, all defaults (100).
+- [x] **MRG03t: FVSSTD.** Two files into one, all defaults (101).
+- [x] **MRG03u: FMPOFL.** Two files into one, all defaults (102, 26, 116).
+
+  *MRG03s–u done 7 December 2026.* Seven files became three, and 1,550 fewer lines. All 24
+  defaults match `d5e0671e` with Make and CMake. All 16,008 state checkpoints, all merged
+  families, and the API, memory-table and donor checks pass. Temporary decks with FVSSTAND, POTFIRE
+  and debug output also match for all 24, as does ON's USECFIM report.
+  - FVSSTD needed bug 145 fixed first. It now includes FVSSTDREC, which only it called.
+  - In BC and ON, the message "FVSSTAND FILE DID NOT OPEN" loses its leading blank.
+  - FMPOFL keeps separate metric headers, because their columns differ.
+
 - [ ] **MRG03v: FMIN.** Two files into one, all defaults (103). It is the
   largest keyword reader left, so write its decks first, as for INITRE.
 - [ ] **MRG03w: TT CROWN.** Move it into the merged CROWN (104).

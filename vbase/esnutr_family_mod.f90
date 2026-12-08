@@ -1,21 +1,24 @@
 !==================================================!
 !   Coordinate regeneration and stand projection   !
 !==================================================!
-! ESTB $Id$
-! AK, CI, EM, IE, KT implementation of ESNUTR (SP09 + MOD14), renamed
-! ESNUTR_ESTB. Each of these variants' BINDIMPL routine binds it to the
-! dispatcher in dispatch/esnutr_mod.f90 when the program is loaded; callers use
-! the dispatcher. The bodies are unchanged.
-module ESNUTR_ESTB_MOD
+! Schedules sprouting and calls the establishment model. AK, CI, EM, IE and KT
+! use the full establishment model, which also has automatic tallies and
+! ingrowth. The other variants add only sprouts and scheduled trees.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206 (MRG03s).
+!   ESNUTR_ESTB  estb/esnutr.f  AK, CI, EM, IE, KT
+!   ESNUTR_STRP  strp/esnutr.f  BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS
+module ESNUTR_FAMILY_MOD
   implicit none
   private
-  public :: ESNUTR_ESTB
+  public :: ESNUTR_FAMILY
 
 contains
 
-  subroutine ESNUTR_ESTB
+  subroutine ESNUTR_FAMILY
     use RDPSRT_MOD, only: RDPSRT
-    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_MAXTRE, CFG_VARIANTCD
     use ESADDT_MOD, only: ESADDT
     use ESCPRS_MOD, only: ESCPRS
     use ESUCKR_MOD, only: ESUCKR
@@ -35,8 +38,6 @@ contains
     implicit none
 
     !     INTERFACE ROUTINE TO COUPLE THE REGEN MODEL AND PROGNOSIS.
-    !     AK, CI, EM, IE AND KT SHARE THIS CALLING SEQUENCE. THE BUILD'S
-    !     VARIANT INCLUDE FILES RETAIN THEIR OWN REGENERATION STATE.
 
     ! Common blocks
     include 'PRGPRM.f90'
@@ -46,6 +47,7 @@ contains
     integer :: IULIM,IG,IGSP,ITRGT,ISQ,KD,IST,NP1,NT,ITODO,KEEP,NPNATS
     real    :: XCUF,XTPA
     logical :: DEBUG,LONE
+    logical :: FULL_ESTAB   ! full establishment model
     real    :: PRMS(3)
 
     !  DATA STATEMENTS:
@@ -56,6 +58,7 @@ contains
     !     WAS A PARAMETER ON MAXTRE; IT FOLLOWS CFG_MAXTRE SINCE SP06.
 
     NCLAS = INT(real(CFG_MAXTRE) * 0.4)
+    FULL_ESTAB = any(CFG_VARIANTCD.eq.['AK','CI','EM','IE','KT'])
     LONE = .false.
 
     !     SET THE DEBUG OPTION
@@ -275,7 +278,7 @@ contains
 
     !     CALL FOR AUTAL: AUTOMATIC TALLIES.
 
-    if (LAUTAL) then
+    if (FULL_ESTAB.and.LAUTAL) then
 
        !        AUTAL: IF BETWEEN 'THRES1' TO 'THRES2' PERCENT OF STAND HAS
        !        BEEN REMOVED, THEN, SET UP ONE TALLY 1.
@@ -326,7 +329,7 @@ contains
     !     2. IF THE CURRENT YEAR IS GE THAN 39 YEARS PAST THE LAST DATE
     !        OF DISTURBANCE, OR THERE ARE NO TREES IN THE TREE LIST.
 
-    if (LINGRW) then
+    if (FULL_ESTAB.and.LINGRW) then
 
        !        CHECK TO SEE IF THERE ARE ANY TALLIES IN THE NEXT CYCLE.
        !        CALL OPCSET TO SET POINTERS TO THE NEXT CYCLE AND CALL OPFIND.
@@ -366,9 +369,10 @@ contains
     170 format ('IN ESNUTR: OPTS NPNATS=',I2)
     if (NPNATS.gt.0) then
 
-       !        CALL ESTAB WITH NTALLY=99 AND AN OLD DATE OF DISTURBANCE
+       !        CALL ESTAB WITH AN OLD DATE OF DISTURBANCE. NTALLY=99 SIGNALS
+       !        INGROWTH TO THE FULL ESTABLISHMENT MODEL.
 
-       NTALLY = 99
+       NTALLY = merge(99,1,FULL_ESTAB)
        IDSDAT = IY(ICYC+1)-20
        IDT = 0
        goto 200
@@ -409,9 +413,9 @@ contains
     !     ESTABLISH NEW TREES
 
     if (DEBUG) write (JOSTND,220) IDT,IDSDAT,IYRLRM,LONE,&
-         &NTALLY,KDT,ITRN,NTODO
+         &repeat(' ',merge(11,12,FULL_ESTAB)),NTALLY,KDT,ITRN,NTODO
     220 format('IN ESNUTR: CALLING ESTAB: IDT=',I5,'; IDSDAT=',I5,&
-         &'; IYRLRM=',I5,'; LONE=',L2/T12,'NTALLY=',I3,'; KDT=',&
+         &'; IYRLRM=',I5,'; LONE=',L2/A,'NTALLY=',I3,'; KDT=',&
          &I5,'; ITRN=',I5,'; NTODO=',I2)
 
     call ESTAB (KDT)
@@ -444,6 +448,6 @@ contains
     end if
     400 continue
     return
-  end subroutine ESNUTR_ESTB
+  end subroutine ESNUTR_FAMILY
 
-end module ESNUTR_ESTB_MOD
+end module ESNUTR_FAMILY_MOD

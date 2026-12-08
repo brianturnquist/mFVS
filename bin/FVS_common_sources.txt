@@ -184,8 +184,7 @@
 ../vbase/evpred_mod.f90
 ../vbase/evtstv_mod.f90
 ../vbase/fortyp_mod.f90
-../vbase/fvsstd_vbase_mod.f90
-../vbase/fvsstdrec_mod.f90
+../vbase/fvsstd_family_mod.f90
 ../vbase/gheads_mod.f90
 ../vbase/initrekeys_mod.f90
 ../vbase/initrevol_mod.f90
@@ -462,7 +461,7 @@
 ../ak/esadvh_ak_mod.f90
 ../ak/esdlay_ak_mod.f90
 ../ak/esnspe_ak_mod.f90
-../estb/esnutr_estb_mod.f90
+../vbase/esnutr_family_mod.f90
 ../ak/espadv_ak_mod.f90
 ../ak/esprep_ak_mod.f90
 ../ak/espsub_ak_mod.f90
@@ -713,7 +712,7 @@
 ../vbase/fmfout_family_mod.f90
 ../fire/vbase/fmpocr_mod.f90
 ../fire/vbase/fmpotcond_mod.f90
-../fire/vbase/fmpofl_vbase_mod.f90
+../vbase/fmpofl_family_mod.f90
 ../fire/vbase/fmr6fall_mod.f90
 ../fire/vbase/fmr6htls_mod.f90
 ../fire/vbase/fmr6sdcy_mod.f90
@@ -857,7 +856,6 @@
 ../canada/bc/vols_bc_mod.f90
 ../ie/findag_ie_mod.f90
 ../metric/vbase/disply_metric_mod.f90
-../metric/vbase/fvsstd_metric_mod.f90
 ../base/excov_stub_mod.f90
 ../base/execon_stub_mod.f90
 ../base/exfert_stub_mod.f90
@@ -868,7 +866,6 @@
 ../canada/newmist/dbsmisdm_mod.f90
 ../dbsqlite/dbsrd_mod.f90
 ../vstrp/essprt_vstrp_mod.f90
-../strp/esnutr_strp_mod.f90
 ../strp/esprep_strp_mod.f90
 ../estb/estime_estb_mod.f90
 ../strp/estab_strp_mod.f90
@@ -888,7 +885,6 @@
 ../canada/fire/bc/fmsvol_bc_mod.f90
 ../vbase/fmvinit_family_mod.f90
 ../fire/ie/fmcfmd_ie_mod.f90
-../metric/fire/vbase/fmpofl_metric_mod.f90
 ../metric/fire/base/fmin_metric_mod.f90
 ../metric/fire/base/fmsout_metric_mod.f90
 ../fire/cfim/cfim.cpp
