@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except six.** 173 to 176 are open (FIX19 to FIX21).
+**As of 8 December 2026, every entry is closed except six.** 173 to 175 and 177 are open (FIX19, FIX20 and FIX22).
 63 is a compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119
 is in official FVS only.
 
@@ -4671,7 +4671,25 @@ full run's lines. All other output matches.
 `MODE0` for white pine (WP) and redcedar (RC), and `H` for western juniper (WJ). EC's ESSUBH sets `MODE0` to 0.
 
 **Confirmation.** On bare ground with 300 WP per acre planted in 1991, the run stops in SMHTGF
-(`so/smhtgf_so_mod.f90:77`). RC stops it with one cycle but not with two or four. The SO decks plant
+(`so/smhtgf_so_mod.f90:77`). RC stops it in some runs, depending on the number of cycles and other input. The SO decks plant
 only species 2 and 10. Found while writing the check for 172.
 
-**Status.** Open (FIX21). Set `MODE0` and `H` to zero before the call.
+**Status.** Repaired 8 December 2026 (FIX21). ESSUBH sets `MODE0` and `H` to zero before the call. The
+heights match the equations, and no longer depend on the number of cycles or on debugging. With the
+default site, the 300 WP average 6.0 feet in the first tally. The other 31 species keep their tally heights
+when planted the same way.
+
+## 177. SO black oak growth depends on tree record 27
+
+**Variants.** SO, black oak (species 27) up to the small-tree size limit. Also in official FVS
+(`so/smhtgf.f:234` at `5d725206`).
+
+**Location.** `so/smhtgf_so_mod.f90`, `case(27)`. The basal area in larger trees uses `PCT(I)`. In this
+routine `I` is the species, so it reads the percentile of tree record 27. REGENT calls it for
+growth and calibration.
+
+**Confirmation.** In a list of 30 trees, an oak of 1 inch and 8 feet is record 30. Record 27 is
+a tree of another species. When that tree's diameter goes from 5 to 30 inches, the oak's potential
+10-year height growth goes from 0.6 to 10.1 feet. Found while fixing 176.
+
+**Status.** Open (FIX22). Pass the tree's own percentile to SMHTGF.

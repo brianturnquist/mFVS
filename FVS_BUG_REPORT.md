@@ -426,7 +426,7 @@ Use a numeric zero with the original habitat text when the value is outside the 
 
 ### 151. Planting white pine or redcedar can stop SO
 
-**Variants:** SO. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 176.
+**Variants:** SO. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 176.
 
 `so/essubh.f:85`. ESSUBH calls SMHTGF with `MODE0` and `H`, which it never sets. SMHTGF uses `MODE0` for
 species 1 and 18, and `H` for species 11. Planting species 1 on bare ground stops the run in mFVS.
@@ -792,6 +792,16 @@ biomass and carbon are calculated with it. The keyword guide says VOLEQNUM has n
 say Boise (402) and Sawtooth (414).
 
 **Suggested fix:** use `IFOR=2` and `IFOR=6`.
+
+### 152. SO black oak growth depends on tree record 27
+
+**Variants:** SO. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 177.
+
+`so/smhtgf.f:234`. The equation for species 27 uses `PCT(I)`, but `I` is the species number in this routine.
+Small black oaks therefore use the percentile of tree record 27. In one stand, changing that tree from 5 to
+30 inches raised a 1-inch oak's potential 10-year height growth from 0.6 to 10.1 feet.
+
+**Suggested fix:** pass the tree's own percentile from REGENT (`so/regent.f:360, 829`).
 
 ### 145. With FIAVBC, OC and OP apply defect differently from other western variants
 

@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 176 entries. The tasks below cover 130. The other 46 were
+FOUND_BUGS.md has 177 entries. The tasks below cover 131. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -559,7 +559,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   ESTAB bounds-checked, `NERegen` stops before the repair and completes after it, with the same listing as a
   normal build. The tally rows from `tests/parity/check_fix18.py` are the same before and after in all 24
   variants, and all 24 defaults match `345510a3` with Make and CMake. Writing the check turned up 176 (FIX21).
-  `CORRECTED_REFERENCE` stays at `d2c02a7f` until the repair is committed.
+  Committed as `e87fd2fe`, now `CORRECTED_REFERENCE`.
 
 - [ ] **FIX19: AK forest-code warning.**
   - [ ] 173 (AK): reset FORKOD's two flags on each call. Check a stand with an invalid
@@ -570,9 +570,19 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
     `check_restarts.py` test decks whose makefile builds their input.
   - [ ] 175 (BC, ON): keep the earlier lines of `CFIMdebug.txt`.
 
-- [ ] **FIX21: planted tree heights in SO.**
-  - [ ] 176 (SO): set `MODE0` and `H` before ESSUBH calls SMHTGF. Check planted white pine,
+- [x] **FIX21: planted tree heights in SO.**
+  - [x] 176 (SO): set `MODE0` and `H` before ESSUBH calls SMHTGF. Check planted white pine,
     western juniper and redcedar.
+
+  *Done 8 December 2026.* `tests/parity/check_fix21.py` fails at `345510a3` and passes after the repair. White
+  pine and redcedar no longer stop the run. The heights of the three species match their equations, and no
+  longer depend on the number of cycles or on debugging. The other 31 species keep their tally heights. All
+  24 defaults match `e87fd2fe` with Make and CMake. Reading SMHTGF turned up 177 (FIX22).
+  `CORRECTED_REFERENCE` stays at `e87fd2fe` (FIX18) until the repair is committed.
+
+- [ ] **FIX22: black oak growth in SO.**
+  - [ ] 177 (SO): use the tree's own percentile in SMHTGF. Check that a small black oak's growth
+    no longer depends on tree record 27.
 
 ## Phase 2: finish the merges
 

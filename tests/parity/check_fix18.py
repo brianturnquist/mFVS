@@ -24,7 +24,7 @@ METRIC = ("bc", "on")
 
 def tally(program: Path, variant: str) -> list[tuple]:
     """Plant two species on bare ground and return the tally rows."""
-    # Species 1 can stop SO (bug 176).
+    # Species 1 stopped SO before FIX21 (bug 176).
     deck = ["STDIDENT", "TALLY    FIX18", card("INVYEAR", 1990), card("NUMCYCLE", 1), "NOTREES",
             card("ESTAB", 1990), card("PLANT", 1991, 2, 300), card("PLANT", 1991, 3, 200), "END",
             "DATABASE", "DSNOUT", "case.db", "REGREPTS", "END", "PROCESS", "STOP", ""]
