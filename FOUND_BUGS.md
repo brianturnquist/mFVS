@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except nine.** 162 to 168 wait for FIX14. 63 is a
+**As of 8 December 2026, every entry is closed except eight.** 163 to 168 wait for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4476,7 +4476,9 @@ reports, to 1 inch for every stand. BC does not set it.
 
 **Confirmation.** MISTPRT without a value used 0 in the first stand. After a stand with `MISTPRT 5`, it used 5 cm.
 
-**Status.** Open (FIX14). Found in MRG04c.
+**Status.** Repaired 8 December 2026 (FIX14). MISIN0 resets the threshold to 1 inch for every stand,
+the value the U.S. variants use. With a blank MISTPRT field, the listing shows 2.5 cm both at the start
+of a run and after a stand that sets 5 cm.
 
 ## 163. ECON gets an unset tree number with ORGANON volumes
 

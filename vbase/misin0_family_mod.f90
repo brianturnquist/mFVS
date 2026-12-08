@@ -2,7 +2,6 @@
 !   Initialize mistletoe parameters   !
 !=====================================!
 ! BC also initializes its spatial spread model and biological control agents.
-! It keeps DMRMIN from the previous stand (bug 162).
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: 5d725206 (MRG04c).
@@ -94,7 +93,8 @@ contains
 
     !.... Mistletoe model initializations.
 
-    if (CFG_VARIANTCD.ne.'BC') DMRMIN = 1.0
+    ! Reset the report threshold in inches before reading this stand's keywords.
+    DMRMIN = 1.0
     PRTMIS = .false.
     FSTMIS = .true.
     FSTTBL = .true.

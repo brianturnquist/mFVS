@@ -1227,7 +1227,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Used in mFVS | 153 |
 | 138 | BC, ON | `metric/vbase/disply.f:153, 163` | After a thinning, the merchantable removal row prints its species shares with the species codes of the total volume. Use `IOSPMR` | mFVS | Used in mFVS | 160 |
 | 139 | ON | `metric/vbase/disply.f:166` | After a thinning, the net volume (NMV) total is the merchantable total. Use `OBFREM(7)`, and add `(OSPBR(I),IOSPBR(I),I=1,4)` to list the species | mFVS | Used in mFVS | 161 |
-| 140 | BC | `canada/newmist/misin0.f` | `DMRMIN` is not reset, so MISTPRT without a value uses 0 in the first stand and the previous stand's threshold later. Set `DMRMIN = 1.0`, as in `mistoe/misin0.f` | mFVS | Proposed | 162 |
+| 140 | BC | `canada/newmist/misin0.f` | `DMRMIN` is not reset, so MISTPRT without a value uses 0 in the first stand and the previous stand's threshold later. Set `DMRMIN = 1.0`, as in `mistoe/misin0.f` | mFVS | Used in mFVS | 162 |
 
 #### Entry 73: event-monitor units
 

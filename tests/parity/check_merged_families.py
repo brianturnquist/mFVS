@@ -401,9 +401,16 @@ def repair_misin(text: str) -> str:
     return replace_once(text, "format('End MISIN", "format(' End MISIN")
 
 
+def repair_misin0_bc(text: str) -> str:
+    """Bug 162: BC resets the minimum diameter before each stand."""
+    text = replace_once(text, "IMIST, DMMMLT,", "IMIST, DMRMIN, DMMMLT,")
+    return replace_once(text, "    PRTMIS = .false.", "    DMRMIN = 1.0\n    PRTMIS = .false.")
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
+    "canada/newmist/misin0_bc_mod.f90": repair_misin0_bc,
     "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
     "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
