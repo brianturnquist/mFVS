@@ -4,9 +4,10 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for AUTSTK and CLSSTK (MOD12 + SP10). Callers import
 ! the names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant table binds at selection: _CR
-! (CR); _CS (CS); _IE (AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN,
-! SO, TT, UT, WC, WS); _LS (LS); _NE (NE); _ON (ON). No legacy external symbol
+! goes to the implementation that the variant table binds at selection:
+! _FAMILY (vbase/cutstk_family_mod.f90) for CS, LS and ON; _CR (CR); _IE (AK,
+! BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS); _NE
+! (NE). No legacy external symbol
 ! remains: CUTQFA's CLSSTK calls, the last external callers, were corrected for
 ! bug 78. Bug 99 removed the zero-argument CUTSTK, which nothing called.
 module CUTSTK_MOD

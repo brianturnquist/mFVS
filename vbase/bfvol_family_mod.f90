@@ -1,22 +1,22 @@
 !=================================!
 !   Board-foot volume of a tree   !
 !=================================!
-! IE, BM, NC and SO add the Behre top-wood volume to the
+! BM, EM, IE, NC and SO add the Behre top-wood volume to the
 ! equation forms (METHB 1 and 6) from their D2HBRK and COFBVS tables;
 ! NC uses the ten-argument LOGS. UT and WC use the equations alone,
-! and WC keeps zero volume at zero. EM retains its own worker
-! until the uninitialized volume in bug 97 is resolved.
+! and WC keeps zero volume at zero.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365 (MRG01).
 !   BFVOL_BM  bm/bfvol.f  BM
+!   BFVOL_EM  em/bfvol.f  EM
 !   BFVOL_IE  ie/bfvol.f  IE
 !   BFVOL_NC  nc/bfvol.f  NC
 !   BFVOL_SO  so/bfvol.f  SO
 !   BFVOL_UT  ut/bfvol.f  TT, UT
 !   BFVOL_WC  wc/bfvol.f  AK, CA, CR, OC, OP, PN, WC
 module BFVOL_FAMILY_MOD
-  use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_IE, MAXSP_NC, MAXSP_SO
+  use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_EM, MAXSP_IE, MAXSP_NC, MAXSP_SO
   implicit none
   private
   public :: BFVOL_FAMILY
@@ -38,6 +38,21 @@ module BFVOL_FAMILY_MOD
        &0.01031, 0.008423, 0.008423, 0.009523, 0.009523, 0.009523,&
        &0.01031, 0.009523, 0.009523, 0.008423, 0.009523, 0.009523,&
        &0.009523, 0.009523, 0.009523, 0.009523, 0.008423, 0.009523/
+
+  ! EM Behre transition D2H and coefficients (formerly BFVOL_EM).
+  ! LM, LL, RM, AS and PB (4, 5, 6, 12, 17) use IE's LM, AF, JU, AS and AS.
+  ! GA, CW, BA, PW, NC and OH (11, 13-16, 19) use IE's CO.
+  real :: BFVOL_D2HBRK_EM(MAXSP_EM),BFVOL_COFBVS_EM(MAXSP_EM)
+  data BFVOL_D2HBRK_EM(1:MAXSP_EM)/&
+       &16917.1, 19231.8, 15763.5, 14883.9, 19425.9, 14883.9,&
+       &4567.8,  6024.9, 19425.9, 14034.0, 14883.9, 14883.9,&
+       &14883.9, 14883.9, 14883.9, 14883.9, 14883.9, 14883.9,&
+       &14883.9/
+  data BFVOL_COFBVS_EM(1:MAXSP_EM)/&
+       &0.01031, 0.008423, 0.008423, 0.009523, 0.009523, 0.009523,&
+       &0.01031, 0.009523, 0.009523, 0.008423, 0.009523, 0.009523,&
+       &0.009523, 0.009523, 0.009523, 0.009523, 0.009523, 0.009523,&
+       &0.009523/
 
   ! IE Behre transition D2H and coefficients (formerly BFVOL_IE).
   real :: BFVOL_D2HBRK_IE(MAXSP_IE),BFVOL_COFBVS_IE(MAXSP_IE)
@@ -94,6 +109,9 @@ contains
     select case (CFG_VARIANTCD)
     case ('BM')
       call BOARD_FEET(BFVOL_D2HBRK_BM,BFVOL_COFBVS_BM,BFVOL_HDRATM,&
+           &.true.,.false.,.false.)
+    case ('EM')
+      call BOARD_FEET(BFVOL_D2HBRK_EM,BFVOL_COFBVS_EM,BFVOL_HDRATM,&
            &.true.,.false.,.false.)
     case ('IE')
       call BOARD_FEET(BFVOL_D2HBRK_IE,BFVOL_COFBVS_IE,BFVOL_HDRATM,&

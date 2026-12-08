@@ -478,9 +478,21 @@ component tables pass. The old files are deleted.
 
 Each needs its FIX03 bug fixed first. These ten replace 19 files.
 
-- [ ] **MRG03p: ESUCKR.** Three files into one, for all 24 defaults (29).
-- [ ] **MRG03q: EM BFVOL.** Move it into the merged BFVOL (97).
-- [ ] **MRG03r: CUTSTK for CS, LS and ON** (99).
+- [x] **MRG03p: ESUCKR.** Three files into one, for all 24 defaults (29).
+- [x] **MRG03q: EM BFVOL.** Move it into the merged BFVOL (97).
+- [x] **MRG03r: CUTSTK for CS, LS and ON** (99).
+
+  *MRG03p–r done 7 December 2026.* Seven files are gone. All 24 defaults match
+  `476be7a3`, now `CORRECTED_REFERENCE`, with Make and CMake. All 16,008 state
+  checkpoints, all 36 merged families, and the API, memory-table and donor checks
+  pass. Only NE has a THINAUTO deck, so temporary CS, LS and ON decks were compared too.
+  - ESUCKR now resets the same values of a new sprout in every variant. BC and ON
+    used to skip 13 that they never output, such as biomass and cull.
+  - ESUCKR keeps one debug difference: AK, CI, EM, IE and KT print the number of cut
+    records in two columns, so 100 or more shows as `**`.
+  - EM's BFVOL now calls FORMCL, which returns the form class it read directly before.
+  - For MRG04p: CLSSTK is the same in all the CUTSTK files. Only AUTSTK differs.
+
 - [ ] **MRG03s: ESNUTR.** Two files into one, all defaults (100).
 - [ ] **MRG03t: FVSSTD.** Two files into one, all defaults (101).
 - [ ] **MRG03u: FMPOFL.** Two files into one, all defaults (102, 26, 116).

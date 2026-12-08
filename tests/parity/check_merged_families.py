@@ -44,8 +44,12 @@ sys.dont_write_bytecode = True
 # The individually verified MRG03 batches replace disjoint originals
 # from the committed tree at the start of MRG03.
 MRG03_REFERENCE = "69c50936f48dbe64faeda3656771cd30dff0aaa6"
+# The merges that waited for bug fixes (COMPLETION_PLAN.md, phase 2) start here.
+PHASE2_REFERENCE = "476be7a3229799111ab2e69074a5a3a04816e7c2"
 # Family -> (module source, pre-merge revision).
 FAMILIES = {
+    "CUTSTK": ("vbase/cutstk_family_mod.f90", PHASE2_REFERENCE),
+    "ESUCKR": ("vbase/esuckr_family_mod.f90", PHASE2_REFERENCE),
     "FMCBA": ("vbase/fmcba_family_mod.f90", MRG03_REFERENCE),
     "CROWN": ("vbase/crown_family_mod.f90", MRG03_REFERENCE),
     "INITRE": ("vbase/initre_family_mod.f90", MRG03_REFERENCE),
@@ -84,6 +88,8 @@ FAMILIES = {
 CUBRDS_ARRAYS = ["CFVEQS", "CFVEQL", "ICTRAN", "CTRAN", "BFVEQS", "BFVEQL", "IBTRAN", "BTRAN"]
 # ESINIT and its former ENTRY point share one family module but two SP15 fields.
 DISPATCH_FIELDS = {
+    "CUTSTK": ("AUTSTK", "CLSSTK"),
+    "ESUCKR": ("ESUCKR",),
     "FMCBA": ("FMCBA", "SNGCOE", "PNFGS", "PNWET"),
     "CROWN": ("CROWN", "CRCONS"),
     "INITRE": ("INITRE",),
@@ -235,6 +241,18 @@ def repair_grinit(text: str) -> str:
     return replace_once(text, "use ORGANON_MOD, only: ", "use ORGANON_MOD, only: CR2, DGRO, HGRO, MORTEXP, ")
 
 
+def repair_bfvol_em(text: str) -> str:
+    """Bug 97: methods 2 and 7 have no top wood. Not a fix: EM binds FORMCL_BASE,
+    which returns FRMCLS(ISPC), so the merged routine's FORMCL call replaces the
+    assignment. bfvol_static checks the binding."""
+    allen = "    if (METHB(ISPC).eq.2.or. METHB(ISPC).eq.7) go to 15\n"
+    text = replace_once(text, allen, "    VT = 0.0\n" + allen)
+    text = replace_once(text, "    FC = FRMCLS(ISPC)\n", "    call FORMCL(ISPC,IFOR,D,FC)\n")
+    return replace_once(text, "    use CONTRL_MOD, only: JOSTND, METHB, FRMCLS\n",
+                        "    use FORMCL_MOD, only: FORMCL\n    use PLOT_MOD, only: IFOR\n"
+                        "    use CONTRL_MOD, only: JOSTND, METHB\n")
+
+
 def repair_dbsfmpf(text: str) -> str:
     """Bug 66: the stand ID may hold an apostrophe."""
     text, count = re.subn(r"TRIM\(NPLT\)", "SQL_TEXT(NPLT)", text)
@@ -261,6 +279,7 @@ REPAIRS = {
     "canada/fire/bc/fmcroww_bc_mod.f90": repair_fmcroww,
     "fire/base/fmcroww_base_mod.f90": repair_fmcroww,
     "ut/crown_ut_mod.f90": repair_crown_ut,
+    "em/bfvol_em_mod.f90": repair_bfvol_em,
     "oc/grinit_oc_mod.f90": repair_grinit,
     "op/grinit_op_mod.f90": repair_grinit,
     **{f"{v}/maical_{v}_mod.f90": repair_maical for v in ("em", "ie", "so", "ut")},
@@ -3289,7 +3308,7 @@ end program CHECK_FMSFALL
     return sources, driver
 
 BFVOL_FLAGS = {  # TOP_WOOD, NC_LOGS, KEEP_ZERO
-    "BM": (True, False, False), "IE": (True, False, False), "NC": (True, True, False),
+    "BM": (True, False, False), "EM": (True, False, False), "IE": (True, False, False), "NC": (True, True, False),
     "SO": (True, False, False), "UT": (False, False, False), "WC": (False, False, True)}
 
 
@@ -3329,6 +3348,11 @@ def bfvol_static(tables, revision: str, work: Path) -> list[str]:
     begin, stop = module.index("select case (CFG_VARIANTCD)"), module.index("end select")
     if list(map(squeeze, module[begin:stop + 1])) != list(map(squeeze, cases)):
         errors.append("BFVOL: changed variant dispatch (check 3)")
+    rows = default_rows((ROOT / "base/variant_defaults_mod.f90").read_text(), work, "new_defaults.f90")
+    form = list(map(squeeze, file_statements(work, "formcl_base_mod.f90", (ROOT / "base/formcl_base_mod.f90").read_text())))
+    body = form[form.index("RDANUW=D"):form.index("return")]
+    if rows["EM"]["FORMCL"] != "FORMCL_BASE" or body != ["RDANUW=D", "IDANUW=IFOR", "FC=FRMCLS(ISPC)"]:
+        errors.append("BFVOL_EM: FORMCL no longer returns FRMCLS(ISPC) (check 3)")
     return errors
 
 
@@ -7238,6 +7262,533 @@ end program CHECK_FMCBA
     return sources, driver
 
 
+ESUCKR_UNITS = """\
+FULL_ESTAB = any(CFG_VARIANTCD.eq.['AK','CI','EM','IE','KT'])
+if (CFG_LMETRICVAR) then
+MARGIN = ' '
+AREA_LABEL = '/HA'
+AREA_UNIT = ACRtoHA
+HEIGHT_UNIT = FTtoM
+else
+MARGIN = ''
+AREA_LABEL = '/ACRE'
+AREA_UNIT = 1.0
+HEIGHT_UNIT = 1.0
+end if
+""".splitlines()
+
+
+# BC and ON's original did not reset these values of a new record. No BC or ON
+# routine fills them, except CULL and WDLDSTEM from a tree database, and no BC
+# or ON output shows those two.
+ESUCKR_UNUSED = ("ABVGRD_BIO ABVGRD_CARB CARB_FRAC CUBSAW_BIO CUBSAW_CARB CULL FOLI_BIO FOLI_CARB MERCH_BIO "
+                 "MERCH_CARB PSCFV SCFV WDLDSTEM").split()
+
+
+def esuckr_static(tables, revision: str, work: Path) -> list[str]:
+    """Fix the two selectors and fold the margin, label and unit variables into the originals' text.
+
+    x/1.0 and x*1.0 return x exactly, so the U.S. variants need no separate report.
+    """
+    errors = []
+    module = file_statements(work, "esuckr_family_mod.f90", (ROOT / FAMILIES["ESUCKR"][0]).read_text())
+    first = squeeze("call DBCHK(DEBUG,'ESUCKR',6,ICYC)")
+    code = list(map(squeeze, module))
+    start = code.index(first)
+    units = list(map(squeeze, ESUCKR_UNITS))
+    if code[start - len(units):start] != units:
+        errors.append("ESUCKR: changed selectors or units (check 3)")
+
+    def split(body: list[str]) -> tuple[list[str], list[str]]:
+        """The constant resets of the new record, sorted, and the other statements."""
+        resets = [s for s in body if re.fullmatch(r"\w+\(ITRN\)=0(\.0?)?", s)]
+        return [s for s in body if s not in resets], sorted(re.sub(r"=0\.0?$", "=0.", s) for s in resets)
+
+    for table, original, variants in tables:
+        metric, full = table == "METRIC", table == "ESTB"
+        served = {"AK", "CI", "EM", "IE", "KT"} if full else {"BC", "ON"} if metric else None
+        if served and set(variants) != served:
+            errors.append(f"ESUCKR_{table}: header variants differ from the selectors (check 3)")
+        source = list(map(squeeze, file_statements(work, f"old/{original}", git_show(revision, original))))
+        body, resets = split(source[source.index(first):source.index(squeeze(f"end subroutine ESUCKR_{table}"))])
+        projected = resolve_flags(code[start:code.index(squeeze("end subroutine ESUCKR_FAMILY"))],
+                                  {"CFG_LMETRICVAR": metric, "FULL_ESTAB": full})
+        # Each variant writes one of the two option lines.
+        line = projected.index("if(DEBUG)then")
+        assert projected[line + 2] == "endif"
+        projected[line:line + 3] = [f"if(DEBUG){projected[line + 1]}".replace("(JOSTND,4)", "(JOSTND,5)")]
+        options = [s for s in projected if s.startswith("format(") and "OPTSNTODO" in s.replace(" ", "")]
+        assert len(options) == 2
+        projected.remove(options[1 if full else 0])
+        text = "\n".join(projected)
+        margin = " " if metric else ""
+        for old, new in ((")MARGIN,MARGIN,", ")"), (")MARGIN,", ")"), ("format(A,'", f"format('{margin}"),
+                         ("/,A,'", f"/,'{margin}"), ("MARGIN//'", f"'{margin}"), (",AREA_LABEL", ""),
+                         ("'SPECIES  ',A5,'  HEIGHT'", f"'SPECIES  {'/HA  ' if metric else '/ACRE'}  HEIGHT'"),
+                         ("/AREA_UNIT", "/ACRtoHA" if metric else ""), ("*HEIGHT_UNIT", "*FTtoM" if metric else "")):
+            assert old in text, old
+            text = text.replace(old, new)
+        projected, kept = split(text.split("\n"))
+        if [s.replace("WTAVEHT=0.0", "WTAVEHT=0.") for s in body] != \
+                [s.replace("WTAVEHT=0.0", "WTAVEHT=0.") for s in projected]:
+            errors.append(f"ESUCKR_{table}: projected statements differ from the original (check 3)")
+        if metric:
+            resets = sorted(resets + [f"{n}(ITRN)={'0' if n == 'WDLDSTEM' else '0.'}" for n in ESUCKR_UNUSED])
+        if resets != kept:
+            errors.append(f"ESUCKR_{table}: a new record resets other values than the original's (check 3)")
+    return errors
+
+
+ESUCKR_FIXTURES = """\
+module PROBE_LOG_MOD
+  ! Fixture: collaborator calls append their arguments' bits.
+  implicit none
+  integer :: NLOG = 0, CALL_LOG(200000), NTODO_SET = 0, ROOM = 0
+  logical :: DEBUG_ON = .false.
+  real :: PRM_SET(5,4)
+contains
+  subroutine RECORD(WORDS)
+    integer, intent(in) :: WORDS(:)
+    CALL_LOG(NLOG + 1:NLOG + size(WORDS)) = WORDS
+    NLOG = NLOG + size(WORDS)
+  end subroutine RECORD
+end module PROBE_LOG_MOD
+
+module DBCHK_MOD
+  use PROBE_LOG_MOD, only: DEBUG_ON
+  implicit none
+contains
+  subroutine DBCHK(DEBUG, NAME, NUMBER, CYCLE)
+    logical :: DEBUG
+    character(len=*) :: NAME
+    integer :: NUMBER, CYCLE
+    if (NAME /= 'ESUCKR' .or. NUMBER /= 6) error stop 2
+    DEBUG = DEBUG_ON
+  end subroutine DBCHK
+end module DBCHK_MOD
+
+module OPFIND_MOD
+  use PROBE_LOG_MOD, only: RECORD, NTODO_SET, PRM_SET
+  implicit none
+contains
+  subroutine OPFIND(NMYA, MYACTS, NTODO)
+    integer :: NMYA, MYACTS(*), NTODO
+    call RECORD([11, NMYA, MYACTS(1)])
+    NTODO = NTODO_SET
+  end subroutine OPFIND
+  subroutine OPGET(I, NPARMS, IDATE, IACTK, NP, PRM)
+    integer :: I, NPARMS, IDATE, IACTK, NP
+    real :: PRM(*)
+    call RECORD([12, I, NPARMS])
+    IDATE = 2000 + I; IACTK = 450; NP = 5
+    PRM(1:5) = PRM_SET(:,I)
+  end subroutine OPGET
+  subroutine OPDONE(I, IDATE)
+    integer :: I, IDATE
+    call RECORD([13, I, IDATE])
+  end subroutine OPDONE
+end module OPFIND_MOD
+
+module DBSSPRT_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  implicit none
+contains
+  subroutine DBSSPRT(CSP, TPASUM, HTAVE, TPATOT, WTHTAVE, TOT, IYEAR)
+    character(len=3) :: CSP
+    real :: TPASUM, HTAVE, TPATOT, WTHTAVE
+    integer :: TOT, IYEAR
+    call RECORD([21, ichar(CSP(1:1)), ichar(CSP(2:2)), ichar(CSP(3:3)), transfer(TPASUM, 0), transfer(HTAVE, 0), &
+                 transfer(TPATOT, 0), transfer(WTHTAVE, 0), TOT, IYEAR])
+  end subroutine DBSSPRT
+end module DBSSPRT_MOD
+
+module EXRD_MOD
+  use PROBE_LOG_MOD, only: RECORD, ROOM
+  implicit none
+contains
+  subroutine RDESCP(MAXIMUM, MXRR)
+    integer :: MAXIMUM, MXRR
+    call RECORD([31, MAXIMUM])
+    MXRR = ROOM
+  end subroutine RDESCP
+end module EXRD_MOD
+
+module EXMIST_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  implicit none
+contains
+  subroutine MISPUTZ(ITREE, IRATE)
+    integer :: ITREE, IRATE
+    call RECORD([32, ITREE, IRATE])
+  end subroutine MISPUTZ
+end module EXMIST_MOD
+
+module ESNEWT_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  implicit none
+contains
+  subroutine ESNEWT(I)
+    integer, intent(in) :: I
+    call RECORD([33, I])
+  end subroutine ESNEWT
+end module ESNEWT_MOD
+
+module ESCPRS_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  use CONTRL_MOD, only: ITRN
+  implicit none
+contains
+  subroutine ESCPRS(ITRGT, DEBUG)
+    integer :: ITRGT
+    logical :: DEBUG
+    call RECORD([34, ITRGT, merge(1, 0, DEBUG)])
+    ITRN = min(ITRN, ITRGT)
+  end subroutine ESCPRS
+end module ESCPRS_MOD
+
+module ESSIZE_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  use ARRAYS_MOD, only: DBH, HT, ICR, PROB
+  use CONTRL_MOD, only: ITRN
+  implicit none
+contains
+  subroutine ESSIZE(ISSP, ISHAG, PREM, SMULT, HMULT, DEBUG)
+    integer :: ISSP, ISHAG
+    real :: PREM, SMULT, HMULT
+    logical :: DEBUG
+    call RECORD([35, ISSP, ISHAG, transfer(PREM, 0), transfer(SMULT, 0), transfer(HMULT, 0)])
+    HT(ITRN) = (1.7 + 0.13 * ISSP + 0.37 * ISHAG) * HMULT
+    DBH(ITRN) = 0.1 + 0.01 * ISSP
+    ICR(ITRN) = 70
+    PROB(ITRN) = PREM * SMULT
+  end subroutine ESSIZE
+end module ESSIZE_MOD
+
+module CWCALC_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  implicit none
+contains
+  subroutine CWCALC(ISPC, P, D, H, CR, IICR, CW, IWHO, JOSTND)
+    integer :: ISPC, IICR, IWHO, JOSTND
+    real :: P, D, H, CR, CW
+    call RECORD([36, ISPC, transfer(P, 0), transfer(D, 0), transfer(H, 0), transfer(CR, 0), IICR, IWHO])
+    CW = 0.5 * H
+  end subroutine CWCALC
+end module CWCALC_MOD
+
+module ESSPRT_MOD
+  use PROBE_LOG_MOD, only: RECORD
+  implicit none
+  interface ESSPRT
+    module procedure ESSPRT_ARGS4, ESSPRT_ARGS5
+  end interface ESSPRT
+contains
+  subroutine NSPREC(VAR, ISPC, NMSPRC, DSTMP)
+    character(len=2) :: VAR
+    integer :: ISPC, NMSPRC
+    real :: DSTMP
+    call RECORD([41, ichar(VAR(1:1)), ichar(VAR(2:2)), ISPC, NMSPRC, transfer(DSTMP, 0)])
+    NMSPRC = 1 + mod(ISPC, 3)
+  end subroutine NSPREC
+  subroutine ESASID(VAR, INDXAS)
+    character(len=2) :: VAR
+    integer :: INDXAS
+    call RECORD([42, INDXAS])
+    INDXAS = 4
+  end subroutine ESASID
+  subroutine ASSPTN(ISHAG, ASBAR, ASTPAR, PREM, TREES)
+    integer :: ISHAG
+    real :: ASBAR, ASTPAR, PREM, TREES
+    call RECORD([43, ISHAG, transfer([ASBAR, ASTPAR, PREM, TREES], [0])])
+    TREES = 3.3 * PREM
+  end subroutine ASSPTN
+  subroutine ESSPRT_ARGS4(VAR, ISPC, PREM, DSTMP)
+    character(len=2) :: VAR
+    integer :: ISPC
+    real :: PREM, DSTMP
+    call RECORD([44, ISPC, transfer(PREM, 0), transfer(DSTMP, 0)])
+    PREM = merge(0.0, PREM * 0.7, ISPC == 5)
+  end subroutine ESSPRT_ARGS4
+  subroutine ESSPRT_ARGS5(VAR, ISPC, NSPT, PREM, DSTMP)
+    character(len=2) :: VAR
+    integer :: ISPC, NSPT
+    real :: PREM, DSTMP
+    call RECORD([45, ISPC, NSPT, transfer(PREM, 0), transfer(DSTMP, 0)])
+    PREM = merge(0.0, PREM * 0.9, ISPC == 5)
+  end subroutine ESSPRT_ARGS5
+end module ESSPRT_MOD
+"""
+
+
+def esuckr_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    sources = [ESUCKR_FIXTURES, *(git_show(revision, original) for _, original, _ in tables)]
+    imports = "\n".join(f"  use ESUCKR_{t}_MOD, only: ESUCKR_{t}" for t, _, _ in tables)
+    calls = "\n".join(f"  call COMPARE(ESUCKR_{t}, '{v}', NSPSPE_{v}, {'.true.' if t == 'METRIC' else '.false.'})"
+                      for t, _, variants in tables for v in variants)
+    # Every record value that a sprout can change.
+    reals = ("ABIRTH BFV CFV CRWDTH DBH DG HT HTG OLDPCT OLDRN PCT PROB WK1 WK2 WK4 ZRAND MCFV SCFV CULL ABVGRD_BIO "
+             "MERCH_BIO CUBSAW_BIO ABVGRD_CARB MERCH_CARB CUBSAW_CARB CARB_FRAC FOLI_BIO FOLI_CARB PDBH PHT PMRBFV "
+             "PMRCFV PTOCFV PSCFV PTBALT").split()
+    integers = "DEFECT ICR IDTREE IMC ISP ISPECL ITRE ITRUNC NORMHT DECAYCD WDLDSTEM IESTAT NBFDEF NCFDEF".split()
+    poison = "\n".join([*(f"    {n} = -7.25" for n in reals), *(f"    {n} = -7" for n in integers), "    if (CFG_LMETRICVAR) then",
+                        *(f"      {n} = 0" for n in ESUCKR_UNUSED), "    end if"])
+    dump = "\n".join([*(f"    BITS = [BITS, transfer({n}(:SHOWN), [0])]" for n in reals),
+                      *(f"    BITS = [BITS, {n}(:SHOWN)]" for n in integers)])
+    driver = f"""\
+program CHECK_ESUCKR
+  use VARCFG_MOD, only: CFG_VARIANTCD, CFG_LMETRICVAR, CFG_MAXTRE, CFG_NSPSPE
+  use NATIVE_EXTENTS_MOD
+  use PROBE_LOG_MOD, only: NLOG, CALL_LOG, NTODO_SET, PRM_SET, ROOM, DEBUG_ON
+  use ESHOOT_MOD, only: ISHOOT, JSHAGE, ASBAR, ASTPAR, DSTUMP, PRBREM
+  use ESCOMN_MOD, only: ISPSPE
+  use ESHAP_MOD, only: IPRINT, ITRNRM, JOREGT
+  use ESTREE_MOD, only: IESTAT
+  use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
+  use VARCOM_MOD, only: PTBALT
+  use ARRAYS_MOD
+  use PLOT_MOD, only: MGMID, NPLT, NSP
+  use CONTRL_MOD, only: VARACD, ICYC, ITRN, JOSTND, ISPGRP, IY
+  use ESUCKR_FAMILY_MOD, only: ESUCKR_FAMILY
+{imports}
+  implicit none
+  integer, parameter :: SHOWN = 600
+  integer :: CALLS = 0, SPROUTS = 0, FAILED = 0
+
+{calls}
+  print '(a,i0,a,i0,a,i0)', 'ESUCKR calls ', CALLS, ' sprouts ', SPROUTS, ' failures ', FAILED
+  if (FAILED /= 0) error stop 1
+
+contains
+
+{read_back_source()}
+  subroutine SET_STATE(CASE)
+    integer, intent(in) :: CASE
+    integer :: I, S
+{poison}
+    ICYC = 2; IY = [(1990 + 10 * I, I = 0, size(IY) - 1)]
+    MGMID = 'MGMT'; NPLT = 'PLOT-ID-WITH-26-CHARACTERS'
+    ISPSPE = 0
+    do I = 1, CFG_NSPSPE
+      ISPSPE(I) = I + 1
+    end do
+    do I = 1, size(NSP, 1)
+      NSP(I,:) = achar(65 + mod(I, 26)) // achar(65 + mod(I / 3, 26)) // '1'
+    end do
+    ISPGRP = 0
+    ISPGRP(2,1:4) = [3, 3, 5, 99]
+    ASBAR = 41.5; ASTPAR = 310.25
+    IPRINT = merge(1, 0, btest(CASE, 1))
+    ! No sprouts, a short list, and one that needs more than two digits.
+    ITRNRM = merge(130, 12, btest(CASE, 2))
+    if (CASE == 64) ITRNRM = 0
+    ROOM = merge(60, 5000, btest(CASE, 3))
+    ITRN = 20
+    NTODO_SET = merge(3, 0, btest(CASE, 4))
+    ! All species, a species group and one species, in different stump sizes.
+    PRM_SET = 0.0
+    PRM_SET(:,1) = [0.0, 0.6, 1.3, 0.0, 12.0]
+    PRM_SET(:,2) = [-2.0, 1.4, 0.8, 6.0, 99.0]
+    PRM_SET(:,3) = [4.0, 0.0, 1.0, 3.0, 99.0]
+    ! SPROUT with no multiplier for any stump: nothing sprouts (bug 29).
+    if (CASE == 66) PRM_SET(:,1:3) = spread([0.0, 0.0, 1.0, 0.0, 999.0], 2, 3)
+    if (CASE == 66) NTODO_SET = 3
+    do I = 1, size(ISHOOT)
+      S = 1 + mod(I * 5, CFG_NSPSPE)
+      if (CASE == 65 .and. I == 7) S = 900
+      ISHOOT(I) = mod(I, 8) * 10000000 + S * 10000 + 1 + mod(I, 9)
+      JSHAGE(I) = 1 + mod(I, 10)
+      DSTUMP(I) = 0.7 * mod(I * 3, 31)
+      PRBREM(I) = merge(0.0005, 0.3 * mod(I, 17) + 0.11, mod(I, 11) == 3)
+    end do
+  end subroutine SET_STATE
+
+  subroutine RUN(SPROUT, CASE, BITS, TEXT)
+    external :: SPROUT
+    integer, intent(in) :: CASE
+    integer, allocatable, intent(out) :: BITS(:)
+    character(len=:), allocatable, intent(out) :: TEXT
+    call SET_STATE(CASE)
+    NLOG = 0
+    open(newunit=JOSTND, file='listing.txt', status='replace')
+    open(newunit=JOREGT, file='regen.txt', status='replace')
+    call SPROUT()
+    close(JOSTND)
+    close(JOREGT)
+    BITS = [NLOG, CALL_LOG(:NLOG), ITRN, ITRNRM]
+{dump}
+    TEXT = READ_BACK('listing.txt') // '|' // READ_BACK('regen.txt')
+  end subroutine RUN
+
+  subroutine COMPARE(OLD, VARIANT, NATIVE_SPROUTERS, METRIC)
+    external :: OLD
+    character(len=2), intent(in) :: VARIANT
+    integer, intent(in) :: NATIVE_SPROUTERS
+    logical, intent(in) :: METRIC
+    integer, allocatable :: OLD_BITS(:), NEW_BITS(:)
+    character(len=:), allocatable :: OLD_TEXT, NEW_TEXT
+    integer :: CASE
+    CFG_VARIANTCD = VARIANT; VARACD = VARIANT; CFG_LMETRICVAR = METRIC
+    CFG_NSPSPE = NATIVE_SPROUTERS; CFG_MAXTRE = 3000
+    do CASE = 0, 66
+      DEBUG_ON = btest(CASE, 0) .or. CASE >= 64
+      call RUN(OLD, CASE, OLD_BITS, OLD_TEXT)
+      call RUN(ESUCKR_FAMILY, CASE, NEW_BITS, NEW_TEXT)
+      CALLS = CALLS + 1
+      SPROUTS = SPROUTS + ITRN - 20
+      if (size(OLD_BITS) /= size(NEW_BITS) .or. len(OLD_TEXT) /= len(NEW_TEXT) .or. OLD_TEXT /= NEW_TEXT) then
+        print *, 'ESUCKR ', VARIANT, CASE, ': calls or reports differ'
+        FAILED = FAILED + 1
+      else if (any(OLD_BITS /= NEW_BITS)) then
+        print *, 'ESUCKR ', VARIANT, CASE, ': state differs'
+        FAILED = FAILED + 1
+      end if
+    end do
+  end subroutine COMPARE
+
+end program CHECK_ESUCKR
+"""
+    return sources, driver
+
+
+def cutstk_static(tables, revision: str, work: Path) -> list[str]:
+    """Compare the tables and both routines. CS has five stocking categories.
+
+    Its sixth has no species, so its basal area is zero and it adds 0.0*1.0
+    to a sum of nonnegative areas times TPA.
+    """
+    errors = []
+    module = list(map(squeeze, file_statements(work, "cutstk_family_mod.f90", (ROOT / FAMILIES["CUTSTK"][0]).read_text())))
+
+    def part(code: list[str], first: str, last: str) -> list[str]:
+        start = code.index(squeeze(first))
+        return code[start:code.index(squeeze(last), start)]
+
+    def values(code: list[str], name: str) -> list[str]:
+        data, = [s for s in code if re.match(rf"data{name}(\(1:MAXSP_TABLE\))?/", s)]
+        return [value for item in data.split("/")[1].split(",") for count, _, value in [item.rpartition("*")]
+                for _ in range(int(count or 1))]
+
+    stocking = part(module, "do I = 1,NCAT", "end subroutine NORMAL_STOCKING")
+    classes = part(module, "CSTOCK = 0.0", "end subroutine CLSSTK_FAMILY")
+    if "integer,parameter::NCAT=6" not in module:
+        errors.append("CUTSTK: changed number of stocking categories (check 3)")
+    for table, original, _ in tables:
+        source = list(map(squeeze, file_statements(work, f"old/{original}", git_show(revision, original))))
+        bank = "CS" if table == "CS" else "LS"
+        for name in ("A1", "A2", "A3"):
+            if values(module, f"{name}_{bank}") != values(source, name) + ["0."] * (table == "CS"):
+                errors.append(f"CUTSTK_{table}: {name} differs from the original (check 1)")
+        species = values(source, "JJSP")
+        merged = values(module, f"JJSP_{bank}")
+        if merged[:len(species)] != species or len(merged) != {"CS": 96, "LS": 72}[bank]:
+            errors.append(f"CUTSTK_{table}: JJSP differs from the original (check 1)")
+        count = "5" if table == "CS" else "6"
+        projected = [s.replace("doI=1,NCAT", f"doI=1,{count}") for s in stocking]
+        if table == "CS":
+            projected = [s.replace("+BASP(6)*TPRED(6)", "") for s in projected]
+        if part(source, f"do I = 1,{count}", f"entry CLSSTK_{table}(CSTOCK,JTYP,JSPCUT,DL,DU,HL,HU,JPNUM)") != projected:
+            errors.append(f"AUTSTK_{table}: projected statements differ from the original (check 3)")
+        if part(source, "CSTOCK = 0.0", f"end subroutine AUTSTK_{table}") != classes:
+            errors.append(f"CLSSTK_{table}: statements differ from the original (check 3)")
+    cases = ["select case (CFG_VARIANTCD)", "case ('CS')", "call NORMAL_STOCKING(JJSP_CS,A1_CS,A2_CS,A3_CS,FSTOCK)",
+             "case ('LS','ON')", "call NORMAL_STOCKING(JJSP_LS,A1_LS,A2_LS,A3_LS,FSTOCK)",
+             "case default", "call DISPATCH_UNBOUND('AUTSTK_FAMILY')"]
+    if part(module, cases[0], "end select") != list(map(squeeze, cases)):
+        errors.append("CUTSTK: changed variant dispatch (check 3)")
+    return errors
+
+
+def cutstk_probe(tables, revision: str, work: Path) -> tuple[list[str], str]:
+    sources = [git_show(revision, original) for _, original, _ in tables]
+    imports = "\n".join(f"  use CUTSTK_{t}_MOD, only: AUTSTK_{t}, CLSSTK_{t}" for t, _, _ in tables)
+    calls = "\n".join(f"  call COMPARE(AUTSTK_{t}, CLSSTK_{t}, '{v}', MAXSP_{v})" for t, _, variants in tables for v in variants)
+    driver = f"""\
+program CHECK_CUTSTK
+  use VARCFG_MOD, only: CFG_VARIANTCD
+  use DISPATCH_MOD, only: UNBOUND_CALLS
+  use NATIVE_EXTENTS_MOD
+  use ARRAYS_MOD, only: DBH, HT, ISP, ITRE, PROB, WK4
+  use PLOT_MOD, only: NONSTK, PI, RMSQD
+  use CONTRL_MOD, only: LEAVESP, ITRN, ISPGRP
+  use CUTSTK_FAMILY_MOD, only: AUTSTK_FAMILY, CLSSTK_FAMILY
+{imports}
+  implicit none
+  integer :: CALLS = 0, FAILED = 0
+  real :: FSTOCK
+
+{calls}
+  CFG_VARIANTCD = 'NE'
+  FSTOCK = -1.0
+  call AUTSTK_FAMILY(FSTOCK)
+  if (UNBOUND_CALLS /= 1 .or. FSTOCK /= -1.0) FAILED = FAILED + 1
+  print '(a,i0,a,i0)', 'CUTSTK calls ', CALLS, ' failures ', FAILED
+  if (FAILED /= 0) error stop 1
+
+contains
+
+  subroutine CHECK(OLD, NEW, LABEL)
+    real, intent(in) :: OLD, NEW
+    character(len=*), intent(in) :: LABEL
+    CALLS = CALLS + 1
+    if (transfer(OLD, 0) /= transfer(NEW, 0)) then
+      FAILED = FAILED + 1
+      print *, LABEL, ' ', CFG_VARIANTCD, OLD, NEW
+    end if
+  end subroutine CHECK
+
+  subroutine COMPARE(OLD_AUTSTK, OLD_CLSSTK, VARIANT, NATIVE_SPECIES)
+    external :: OLD_AUTSTK, OLD_CLSSTK
+    character(len=2), intent(in) :: VARIANT
+    integer, intent(in) :: NATIVE_SPECIES
+    real, parameter :: LIMITS(2,3) = reshape([0.0, 999.0, 5.0, 12.0, 8.5, 60.0], [2, 3])
+    real :: OLD, NEW
+    integer :: I, J, K, M, T, S, P
+    CFG_VARIANTCD = VARIANT
+    PI = 11.0; NONSTK = 2
+    ISPGRP = 0
+    ISPGRP(1,1:4) = [3, 2, 9, NATIVE_SPECIES]
+    LEAVESP = .false.
+    LEAVESP(3) = .true.
+    ! One stand of each species, then mixed stands of every size up to 400 trees.
+    do M = 1, NATIVE_SPECIES + 400
+      ITRN = merge(5, M - NATIVE_SPECIES, M <= NATIVE_SPECIES)
+      do I = 1, ITRN
+        ISP(I) = merge(M, 1 + mod(I * 7 + M, NATIVE_SPECIES), M <= NATIVE_SPECIES)
+        ! Half units, so that some trees are exactly on a class limit.
+        DBH(I) = 0.5 + 0.5 * mod(I * 13 + M, 83)
+        HT(I) = 4.5 + 0.5 * mod(I * 11 + M, 171)
+        PROB(I) = 0.21 + 1.7 * mod(I * 3 + M, 19)
+        WK4(I) = 0.8 * PROB(I)
+        ITRE(I) = 1 + mod(I, 4)
+      end do
+      RMSQD = 0.5 + 0.29 * mod(M, 101)
+      OLD = -1.0; NEW = -2.0
+      call OLD_AUTSTK(OLD)
+      call AUTSTK_FAMILY(NEW)
+      call CHECK(OLD, NEW, 'AUTSTK')
+      if (mod(M, 5) /= 0) cycle
+      do T = 1, 2
+        do S = -1, NATIVE_SPECIES
+          do P = 0, 2
+            do J = 1, 3
+              do K = 1, 3
+                OLD = -1.0; NEW = -2.0
+                call OLD_CLSSTK(OLD, T, S, LIMITS(1,J), LIMITS(2,J), LIMITS(1,K), LIMITS(2,K), P)
+                call CLSSTK_FAMILY(NEW, T, S, LIMITS(1,J), LIMITS(2,J), LIMITS(1,K), LIMITS(2,K), P)
+                call CHECK(OLD, NEW, 'CLSSTK')
+              end do
+            end do
+          end do
+        end do
+      end do
+    end do
+  end subroutine COMPARE
+
+end program CHECK_CUTSTK
+"""
+    return sources, driver
+
+
 FIXTURES = """\
 module VARCFG_MOD
   ! Fixture: the probe sets the selected variant directly.
@@ -7556,6 +8107,8 @@ end program CHECK_{family}
 
 
 STATIC_CHECKS = {
+    "CUTSTK": cutstk_static,
+    "ESUCKR": esuckr_static,
     "FMCBA": fmcba_static,
     "CROWN": crown_static,
     "INITRE": initre_static,
@@ -7592,6 +8145,8 @@ STATIC_CHECKS = {
     "FMCROW": fmcrow_static,
 }
 PROBES = {
+    "CUTSTK": cutstk_probe,
+    "ESUCKR": esuckr_probe,
     "FMCBA": fmcba_probe,
     "CROWN": crown_probe,
     "FMVINIT": fmvinit_probe,
@@ -7656,6 +8211,20 @@ PROBE_INCLUDES = {
 }
 FIRE_PROPERTIES = ("base/native_extents_mod.f90", "fire/base/fmprop_mod.f90")
 PROBE_DEPENDENCIES = {
+    "CUTSTK": ("base/native_extents_mod.f90", "base/arrays_mod.f90", "base/plot_mod.f90", "base/contrl_mod.f90"),
+    "ESUCKR": (
+        "base/native_extents_mod.f90",
+        "base/metric_mod.f90",
+        "base/arrays_mod.f90",
+        "base/contrl_mod.f90",
+        "base/escomn_mod.f90",
+        "base/eshap_mod.f90",
+        "base/eshoot_mod.f90",
+        "base/estree_mod.f90",
+        "base/plot_mod.f90",
+        "base/stdstk_mod.f90",
+        "base/varcom_mod.f90",
+    ),
     "FMCBA": (
         "base/native_extents_mod.f90",
         "base/algslp_mod.f90",

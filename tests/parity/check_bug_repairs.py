@@ -90,14 +90,16 @@ int main(void)
 
 
 BFVOL_DRIVER = """program BFVOL_CHECK
-  use BFVOL_EM_MOD, only: BFVOL_EM
+  use BFVOL_FAMILY_MOD, only: BFVOL_FAMILY
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
   use CONTRL_MOD, only: METHB
   use VOLSTD_MOD, only: BFVEQL, BFVEQS, BTRAN, IBTRAN
   implicit none
-  integer :: METHOD,I,N
+  integer :: METHOD,I,N,KODE
   real :: D,H,VOLUME,EXPECTED
   logical :: TOPKILL
 
+  call FVS_SELECT_VARIANT('em',KODE)
   N = 0
   BTRAN(1) = 20.5
   IBTRAN(1) = 0
@@ -110,7 +112,7 @@ BFVOL_DRIVER = """program BFVOL_CHECK
       H = 60.
       EXPECTED = 5.+.01*(D*D*H)
       if (D.ge.BTRAN(1)) EXPECTED = 7.+.02*(D*D*H)
-      call BFVOL_EM(1,D,H,D*D*H,VOLUME,.false.,.false.,.9,0.,0,TOPKILL)
+      call BFVOL_FAMILY(1,D,H,D*D*H,VOLUME,.false.,.false.,.9,0.,0,TOPKILL)
       if (.not.abs(VOLUME-EXPECTED).le.1.e-5*EXPECTED) then
         write(*,*) 'method',METHOD,' volume',VOLUME,' expected',EXPECTED
         stop 1
@@ -535,8 +537,8 @@ def check_fuel_failsafe(tree: Path) -> None:
 
 
 def check_em_board_feet(tree: Path) -> None:
-    """Compare BFVOL_EM, with its unset locals made NaN, with its user equation."""
-    cases = run_driver(tree, "97", "em/bfvol_em_mod.f90", BFVOL_DRIVER, "-finit-real=nan")
+    """Compare EM's BFVOL, with its unset locals made NaN, with its user equation."""
+    cases = run_driver(tree, "97", "vbase/bfvol_family_mod.f90", BFVOL_DRIVER, "-finit-real=nan")
     print(f"PASS bug 97: {cases} EM board-foot volumes")
 
 

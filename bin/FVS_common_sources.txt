@@ -490,7 +490,7 @@
 ../estb/estump_mod.f90
 ../estb/essize_mod.f90
 ../estb/esnewt_mod.f90
-../estb/esuckr_estb_mod.f90
+../vbase/esuckr_family_mod.f90
 ../pg/chget_mod.f90
 ../pg/chput_mod.f90
 ../pg/cvget_pg_mod.f90
@@ -872,7 +872,6 @@
 ../strp/esprep_strp_mod.f90
 ../estb/estime_estb_mod.f90
 ../strp/estab_strp_mod.f90
-../metric/strp/esuckr_metric_mod.f90
 ../volume/voleqdef_bc_mod.f90
 ../clim/base/clin_base_mod.f90
 ../clim/base/clauestb_base_mod.f90
@@ -1038,7 +1037,6 @@
 ../em/logs_em_mod.f90
 ../ut/dgfasp_mod.f90
 ../vbase/essubh_family_mod.f90
-../strp/esuckr_strp_mod.f90
 ../fire/bm/fmcfmd_bm_mod.f90
 ../rd/rdblk1bm_mod.f90
 ../ca/bratio_ca_mod.f90
@@ -1122,7 +1120,7 @@
 ../cs/balmod_cs_mod.f90
 ../vbase/newstand_mod.f90
 ../vbase/crown_family_mod.f90
-../cs/cutstk_cs_mod.f90
+../vbase/cutstk_family_mod.f90
 ../cs/findag_cs_mod.f90
 ../cs/forkod_cs_mod.f90
 ../cs/htdbh_cs_mod.f90
@@ -1159,7 +1157,6 @@
 ../ec/smhtgf_ec_mod.f90
 ../fire/ec/fmcfmd_ec_mod.f90
 ../rd/rdblk1ec_mod.f90
-../em/bfvol_em_mod.f90
 ../em/ccfcal_em_mod.f90
 ../em/dubscr_em_mod.f90
 ../em/findag_em_mod.f90
@@ -1210,7 +1207,6 @@
 ../rd/rdblk1_mod.f90
 ../ls/balmod_ls_mod.f90
 ../ls/bratio_ls_mod.f90
-../ls/cutstk_ls_mod.f90
 ../ls/forkod_ls_mod.f90
 ../ls/habtyp_ls_mod.f90
 ../vbase/htdbh_ls_mod.f90
@@ -1272,7 +1268,6 @@
 ../organon/woodqual.f90
 ../canada/on/balmod_on_mod.f90
 ../canada/on/bratio_on_mod.f90
-../canada/on/cutstk_on_mod.f90
 ../canada/on/dgbnd_on_mod.f90
 ../canada/on/dunn_on_mod.f90
 ../canada/on/findag_on_mod.f90

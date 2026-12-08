@@ -312,11 +312,11 @@ implementation is chosen when the variant is selected. Routines marked
 | Family | Implementation: variants |
 |---|---|
 | `ASSPTN` | `ASSPTN_VESTB`: AK, CI, EM, IE, KT; `ASSPTN_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `AUTSTK` | `AUTSTK_CR`: CR; `AUTSTK_CS`: CS; `AUTSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `AUTSTK_LS`: LS; `AUTSTK_NE`: NE; `AUTSTK_ON`: ON |
+| `AUTSTK` | `AUTSTK_CR`: CR; `AUTSTK_FAMILY`: CS, LS, ON; `AUTSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `AUTSTK_NE`: NE |
 | `BADIST` | `BADIST_CR`: CR, EM, IE, TT, UT; `BADIST_NE`: NE; `unbound`: AK, BC, BM, CA, CI, CS, EC, KT, LS, NC, OC, ON, OP, PN, SN, SO, WC, WS |
 | `BALMOD_ARGS3` | `BALMOD_NE`: NE; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `BALMOD_ARGS6` | `BALMOD_CS`: CS; `BALMOD_LS`: LS; `BALMOD_ON`: ON; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
-| `BFVOL` | `BFVOL_EM`: EM; `BFVOL_FAMILY`: AK, BM, CA, CR, IE, NC, OC, OP, PN, SO, TT, UT, WC; `BFVOL_LS`: CS, LS, NE, ON, SN; `BFVOL_VBASE`: CI, EC, KT, WS; `unbound`: BC |
+| `BFVOL` | `BFVOL_FAMILY`: AK, BM, CA, CR, EM, IE, NC, OC, OP, PN, SO, TT, UT, WC; `BFVOL_LS`: CS, LS, NE, ON, SN; `BFVOL_VBASE`: CI, EC, KT, WS; `unbound`: BC |
 | `BRATIO` | `BRATIO_AK`: AK; `BRATIO_BM`: BM; `BRATIO_CA`: CA, OC; `BRATIO_CI`: CI; `BRATIO_CR`: CR; `BRATIO_EC`: EC; `BRATIO_KT`: CS, KT, NE; `BRATIO_LS`: LS; `BRATIO_NC`: NC; `BRATIO_ON`: ON; `BRATIO_PN`: OP, PN; `BRATIO_SN`: SN; `BRATIO_SO`: SO; `BRATIO_TT`: TT; `BRATIO_UT`: UT; `BRATIO_VBASE`: BC, EM, IE; `BRATIO_WC`: WC; `BRATIO_WS`: WS |
 | `CCFCAL` | `CCFCAL_AK`: AK; `CCFCAL_BC`: BC; `CCFCAL_BM`: BM; `CCFCAL_CA`: CA, OC; `CCFCAL_CI`: CI; `CCFCAL_CR`: CR; `CCFCAL_EC`: EC; `CCFCAL_EM`: EM; `CCFCAL_IE`: IE; `CCFCAL_KT`: KT; `CCFCAL_LS`: CS, LS, NE, ON, SN; `CCFCAL_NC`: NC; `CCFCAL_PN`: OP, PN; `CCFCAL_SO`: SO; `CCFCAL_TT`: TT; `CCFCAL_UT`: UT; `CCFCAL_WC`: WC; `CCFCAL_WS`: WS |
 | `CFTOPK` | `CFTOPK_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -333,7 +333,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `CLPUT` | `CLPUT_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLPUT_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLSETACTV` | `CLSETACTV_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLSETACTV_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLSPVIAB` | `CLSPVIAB_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLSPVIAB_STUB`: AK, CS, LS, NE, ON, SN |
-| `CLSSTK` | `CLSSTK_CR`: CR; `CLSSTK_CS`: CS; `CLSSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `CLSSTK_LS`: LS; `CLSSTK_NE`: NE; `CLSSTK_ON`: ON |
+| `CLSSTK` | `CLSSTK_CR`: CR; `CLSSTK_FAMILY`: CS, LS, ON; `CLSSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `CLSSTK_NE`: NE |
 | `CRCONS` | `CRCONS_AK`: AK; `CRCONS_BC`: BC; `CRCONS_CI`: CI; `CRCONS_CR`: CR; `CRCONS_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC; `CRCONS_IE`: IE; `CRCONS_TT`: TT; `CRCONS_WS`: WS |
 | `CROWN` | `CROWN_AK`: AK; `CROWN_BC`: BC; `CROWN_CI`: CI; `CROWN_CR`: CR; `CROWN_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC; `CROWN_IE`: IE; `CROWN_TT`: TT; `CROWN_WS`: WS |
 | `CVBROW` | `CVBROW_STUB`: BC, CS, LS, NE, ON, SN; `CVBROW_VCOVR`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS |
@@ -406,7 +406,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `ESTOCK_ARGS6` | `ESTOCK_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESTPP_ARGS2` | `ESTPP_ESTB`: CI, EM, IE, KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESTPP_ARGS5` | `ESTPP_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `ESUCKR` | `ESUCKR_ESTB`: AK, CI, EM, IE, KT; `ESUCKR_METRIC`: BC, ON; `ESUCKR_STRP`: BM, CA, CR, CS, EC, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
+| `ESUCKR` | `ESUCKR_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESXCSH_ARGS5` | `ESXCSH_AK`: AK; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `ESXCSH_ARGS6` | `ESXCSH_CI`: CI; `ESXCSH_EM`: EM; `ESXCSH_IE`: IE; `ESXCSH_KT`: KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FFERT` | `FFERT_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FFERT_STUB`: BC, ON |

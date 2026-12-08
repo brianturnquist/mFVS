@@ -18,7 +18,6 @@ module VARIANT_DEFAULTS_MOD
   use BALMOD_NE_MOD, only: BALMOD_NE
   use BALMOD_ON_MOD, only: BALMOD_ON
   use BFVOL_FAMILY_MOD, only: BFVOL_FAMILY
-  use BFVOL_EM_MOD, only: BFVOL_EM
   use BFVOL_LS_MOD, only: BFVOL_LS
   use BFVOL_MOD, only: BFVOL_BIND, BFVOL_IFACE
   use BFVOL_VBASE_MOD, only: BFVOL_VBASE
@@ -84,12 +83,10 @@ module VARIANT_DEFAULTS_MOD
   use CROWN_TT_MOD, only: CRCONS_TT, CROWN_TT
   use CROWN_WS_MOD, only: CRCONS_WS, CROWN_WS
   use CUTSTK_CR_MOD, only: AUTSTK_CR, CLSSTK_CR
-  use CUTSTK_CS_MOD, only: AUTSTK_CS, CLSSTK_CS
+  use CUTSTK_FAMILY_MOD, only: AUTSTK_FAMILY, CLSSTK_FAMILY
   use CUTSTK_IE_MOD, only: AUTSTK_IE, CLSSTK_IE
-  use CUTSTK_LS_MOD, only: AUTSTK_LS, CLSSTK_LS
   use CUTSTK_MOD, only: AUTSTK_BIND, AUTSTK_IFACE, CLSSTK_BIND, CLSSTK_IFACE
   use CUTSTK_NE_MOD, only: AUTSTK_NE, CLSSTK_NE
-  use CUTSTK_ON_MOD, only: AUTSTK_ON, CLSSTK_ON
   use CVBROW_VCOVR_MOD, only: CVBROW_VCOVR
   use CVCNOP_COVR_MOD, only: CVCNOP_COVR
   use CVGET_PG_MOD, only: CVGET_PG
@@ -231,10 +228,8 @@ module VARIANT_DEFAULTS_MOD
   use ESTPP_AK_MOD, only: ESTPP_AK
   use ESTPP_ESTB_MOD, only: ESTPP_ESTB
   use ESTPP_MOD, only: ESTPP_ARGS2_BIND, ESTPP_ARGS2_IFACE, ESTPP_ARGS5_BIND, ESTPP_ARGS5_IFACE
-  use ESUCKR_ESTB_MOD, only: ESUCKR_ESTB
-  use ESUCKR_METRIC_MOD, only: ESUCKR_METRIC
+  use ESUCKR_FAMILY_MOD, only: ESUCKR_FAMILY
   use ESUCKR_MOD, only: ESUCKR_BIND, ESUCKR_IFACE
-  use ESUCKR_STRP_MOD, only: ESUCKR_STRP
   use ESXCSH_AK_MOD, only: ESXCSH_AK
   use ESXCSH_CI_MOD, only: ESXCSH_CI
   use ESXCSH_EM_MOD, only: ESXCSH_EM
@@ -1029,7 +1024,7 @@ contains
            &ESTIME_ARGS0=ESTIME_AK, &
            &ESTOCK_ARGS6=ESTOCK_AK, &
            &ESTPP_ARGS5=ESTPP_AK, &
-           &ESUCKR=ESUCKR_ESTB, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS5=ESXCSH_AK, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -1200,7 +1195,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_METRIC, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_STUB, &
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_IE, &
@@ -1365,7 +1360,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_BM, &
@@ -1538,7 +1533,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_CA, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CA, &
@@ -1722,7 +1717,7 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_ESTB, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_CI, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -1895,7 +1890,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CR, &
@@ -2002,7 +1997,7 @@ contains
            &fertilization=.true., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_CS, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BALMOD_ARGS6=BALMOD_CS, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_KT, &
@@ -2021,7 +2016,7 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_CS, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_STUB, &
@@ -2066,7 +2061,7 @@ contains
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
            &ESTAB=ESTAB_LS, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CS, &
@@ -2238,7 +2233,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_EC, &
@@ -2350,7 +2345,7 @@ contains
            &ASSPTN=ASSPTN_VESTB, &
            &AUTSTK=AUTSTK_IE, &
            &BADIST=BADIST_CR, &
-           &BFVOL=BFVOL_EM, &
+           &BFVOL=BFVOL_FAMILY, &
            &BRATIO=BRATIO_VBASE, &
            &CCFCAL=CCFCAL_EM, &
            &CFTOPK=CFTOPK_FAMILY, &
@@ -2421,7 +2416,7 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_ESTB, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_EM, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2604,7 +2599,7 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_ESTB, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_IE, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2784,7 +2779,7 @@ contains
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
-           &ESUCKR=ESUCKR_ESTB, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &ESXCSH_ARGS6=ESXCSH_KT, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
@@ -2891,7 +2886,7 @@ contains
            &fertilization=.true., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.false., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_LS, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BALMOD_ARGS6=BALMOD_LS, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_LS, &
@@ -2910,7 +2905,7 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_LS, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_STUB, &
@@ -2955,7 +2950,7 @@ contains
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
            &ESTAB=ESTAB_LS, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CS, &
@@ -3127,7 +3122,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NC, &
@@ -3301,7 +3296,7 @@ contains
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
            &ESTAB=ESTAB_LS, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_NE, &
@@ -3473,7 +3468,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_CA, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CA, &
@@ -3584,7 +3579,7 @@ contains
            &fertilization=.false., mistletoe=.false., organon=.false., &
            &root_disease=.false., canadian_fire=.true., &
            &ASSPTN=ASSPTN_VSTRP, &
-           &AUTSTK=AUTSTK_ON, &
+           &AUTSTK=AUTSTK_FAMILY, &
            &BALMOD_ARGS6=BALMOD_ON, &
            &BFVOL=BFVOL_LS, &
            &BRATIO=BRATIO_ON, &
@@ -3603,7 +3598,7 @@ contains
            &CLPUT=CLPUT_STUB, &
            &CLSETACTV=CLSETACTV_STUB, &
            &CLSPVIAB=CLSPVIAB_STUB, &
-           &CLSSTK=CLSSTK_ON, &
+           &CLSSTK=CLSSTK_FAMILY, &
            &CRCONS=CRCONS_FAMILY, &
            &CROWN=CROWN_FAMILY, &
            &CVBROW=CVBROW_STUB, &
@@ -3648,7 +3643,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_METRIC, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_STUB, &
            &FFIN=FFIN_STUB, &
            &FINDAG=FINDAG_ON, &
@@ -3819,7 +3814,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_WC, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
@@ -3994,7 +3989,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_WC, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
@@ -4168,7 +4163,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_SN, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_SN, &
@@ -4340,7 +4335,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_SO, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_SO, &
@@ -4514,7 +4509,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_TT, &
@@ -4688,7 +4683,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_UT, &
@@ -4860,7 +4855,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_WC, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WC, &
@@ -5034,7 +5029,7 @@ contains
            &ESSUBH_ARGS9=ESSUBH_WS, &
            &ESTAB=ESTAB_STRP, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
-           &ESUCKR=ESUCKR_STRP, &
+           &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_WS, &
