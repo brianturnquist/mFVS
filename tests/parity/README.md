@@ -359,6 +359,14 @@ reasons in `UNREACHABLE`. The full check takes about three minutes. The
 static check projects the entire shared parser onto each original,
 including all keyword handlers and report formats.
 
+FMIN and DBSSTANDIN (MRG03v and MRG03x) are checked in the same way. Generated
+fire keyword decks and SQLite stand tables go to the original and merged
+routines, which take turns in the library's dispatcher:
+
+```sh
+python3 -B tests/parity/check_reader_families.py /path/to/build/bin
+```
+
 ## State images (MOD25, FIX01)
 
 ```sh

@@ -6,8 +6,8 @@
 ! Callers import the names from this module, so the compiler checks their
 ! arguments. Each call goes to the implementation that the variant table binds
 ! at selection. Implementations: FMCBA_FAMILY (vbase/fmcba_family_mod.f90) for
-! AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, ON, OP, PN, TT, UT, WC and
-! WS; FMCBA_CA (CA, OC); FMCBA_NE (NE); FMCBA_SN (SN); FMCBA_SO (SO).
+! AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC
+! and WS; FMCBA_CA (CA, OC); FMCBA_SN (SN); FMCBA_SO (SO).
 ! dispatch/fmcba_ext.f90 keeps the legacy external symbols (FMCBA, SNGCOE,
 ! PNFGS, PNWET) for callers outside the model.
 module FMCBA_MOD

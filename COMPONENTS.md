@@ -74,7 +74,7 @@ dispatched routine.
 | PN | `BRATIO_PN` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_WC` |
 | SN | `BRATIO_SN` | `CWCALC_LS` | `HTDBH_SN` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFSN` | `HTGF_SN` |
 | SO | `BRATIO_SO` | `CWCALC_VIE` | `HTDBH_SO` | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_SO` | `FMVINIT_SO` + `FMSFALL_SO` | `DGFSO` | `HTGF_SO` |
-| TT | `BRATIO_TT` | `CWCALC_VIE` | none | `CROWN_TT` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_TT` |
+| TT | `BRATIO_TT` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_TT` |
 | UT | `BRATIO_UT` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_UT` |
 | WC | `BRATIO_WC` | `CWCALC_VIE` | `HTDBH_WC` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_WC` |
 | WS | `BRATIO_WS` | `CWCALC_VIE` | `HTDBH_WS` | `CROWN_WS` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFWS` | `HTGF_WS` |
@@ -223,9 +223,8 @@ references and record why their results differ.
 | `CROWN_BC` | BC | [canada/bc/crown_bc_mod.f90](canada/bc/crown_bc_mod.f90) |
 | `CROWN_CI` | CI | [ci/crown_ci_mod.f90](ci/crown_ci_mod.f90) |
 | `CROWN_CR` | CR | [cr/crown_cr_mod.f90](cr/crown_cr_mod.f90) |
-| `CROWN_FAMILY` | BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC | [vbase/crown_family_mod.f90](vbase/crown_family_mod.f90) |
+| `CROWN_FAMILY` | BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC | [vbase/crown_family_mod.f90](vbase/crown_family_mod.f90) |
 | `CROWN_IE` | IE | [ie/crown_ie_mod.f90](ie/crown_ie_mod.f90) |
-| `CROWN_TT` | TT | [tt/crown_tt_mod.f90](tt/crown_tt_mod.f90) |
 | `CROWN_WS` | WS | [ws/crown_ws_mod.f90](ws/crown_ws_mod.f90) |
 | `CWCALC_LS` | CS, LS, NE, ON, SN | [vbase/cwcalc_ls_mod.f90](vbase/cwcalc_ls_mod.f90) |
 | `CWCALC_VIE` | AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS | [vie/cwcalc_vie_mod.f90](vie/cwcalc_vie_mod.f90) |
@@ -334,8 +333,8 @@ implementation is chosen when the variant is selected. Routines marked
 | `CLSETACTV` | `CLSETACTV_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLSETACTV_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLSPVIAB` | `CLSPVIAB_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLSPVIAB_STUB`: AK, CS, LS, NE, ON, SN |
 | `CLSSTK` | `CLSSTK_CR`: CR; `CLSSTK_FAMILY`: CS, LS, ON; `CLSSTK_IE`: AK, BC, BM, CA, CI, EC, EM, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS; `CLSSTK_NE`: NE |
-| `CRCONS` | `CRCONS_AK`: AK; `CRCONS_BC`: BC; `CRCONS_CI`: CI; `CRCONS_CR`: CR; `CRCONS_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC; `CRCONS_IE`: IE; `CRCONS_TT`: TT; `CRCONS_WS`: WS |
-| `CROWN` | `CROWN_AK`: AK; `CROWN_BC`: BC; `CROWN_CI`: CI; `CROWN_CR`: CR; `CROWN_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC; `CROWN_IE`: IE; `CROWN_TT`: TT; `CROWN_WS`: WS |
+| `CRCONS` | `CRCONS_AK`: AK; `CRCONS_BC`: BC; `CRCONS_CI`: CI; `CRCONS_CR`: CR; `CRCONS_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC; `CRCONS_IE`: IE; `CRCONS_WS`: WS |
+| `CROWN` | `CROWN_AK`: AK; `CROWN_BC`: BC; `CROWN_CI`: CI; `CROWN_CR`: CR; `CROWN_FAMILY`: BM, CA, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC; `CROWN_IE`: IE; `CROWN_WS`: WS |
 | `CVBROW` | `CVBROW_STUB`: BC, CS, LS, NE, ON, SN; `CVBROW_VCOVR`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS |
 | `CVCNOP` | `CVCNOP_COVR`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CVCNOP_STUB`: BC, CS, LS, NE, ON, SN |
 | `CVGET` | `CVGET_PG`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CVGET_STUB`: BC, CS, LS, NE, ON, SN |
@@ -347,7 +346,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `CVPUT` | `CVPUT_PG`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CVPUT_STUB`: BC, CS, LS, NE, ON, SN |
 | `CWCALC` | `CWCALC_LS`: CS, LS, NE, ON, SN; `CWCALC_VIE`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS |
 | `DBSFMPF` | `DBSFMPF_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `DBSSTANDIN` | `DBSSTANDIN_METRIC`: BC, ON; `DBSSTANDIN_VDBSQLITE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
+| `DBSSTANDIN` | `DBSSTANDIN_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY2` | `DBSSUMRY2_METRIC`: BC, ON; `DBSSUMRY2_VDBSQLITE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY_ARGS28` | `DBSSUMRY_METRIC`: BC, ON; `unbound`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `DBSSUMRY_ARGS30` | `DBSSUMRY_VDBSQLITE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `unbound`: BC, ON |
@@ -413,17 +412,17 @@ implementation is chosen when the variant is selected. Routines marked
 | `FFIN` | `FFIN_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FFIN_STUB`: BC, ON |
 | `FINDAG` | `FINDAG_AK`: AK; `FINDAG_BM`: BM; `FINDAG_CA`: CA, OC; `FINDAG_CI`: CI; `FINDAG_CR`: CR; `FINDAG_CS`: CS, LS; `FINDAG_EC`: EC; `FINDAG_EM`: EM; `FINDAG_IE`: BC, IE; `FINDAG_KT`: KT; `FINDAG_NC`: NC; `FINDAG_NE`: NE; `FINDAG_ON`: ON; `FINDAG_SN`: SN; `FINDAG_SO`: SO; `FINDAG_TT`: TT; `FINDAG_UT`: UT; `FINDAG_WC`: OP, PN, WC; `FINDAG_WS`: WS |
 | `FMCANC` | `FMCANC_BC`: BC, ON; `FMCANC_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMCBA` | `FMCBA_CA`: CA, OC; `FMCBA_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, ON, OP, PN, TT, UT, WC, WS; `FMCBA_NE`: NE; `FMCBA_SN`: SN; `FMCBA_SO`: SO |
+| `FMCBA` | `FMCBA_CA`: CA, OC; `FMCBA_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC, WS; `FMCBA_SN`: SN; `FMCBA_SO`: SO |
 | `FMCFIM` | `FMCFIM_BC`: BC, ON; `FMCFIM_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMCFMD` | `FMCFMD_AK`: AK, NE; `FMCFMD_BASE`: OP, PN, WC; `FMCFMD_BM`: BM; `FMCFMD_CA`: CA, OC; `FMCFMD_CI`: CI; `FMCFMD_CS`: CS, SN; `FMCFMD_EC`: EC; `FMCFMD_EM`: EM; `FMCFMD_IE`: BC, IE, KT; `FMCFMD_LS`: LS, ON; `FMCFMD_NC`: NC; `FMCFMD_SO`: SO; `FMCFMD_VUT`: CR, TT, UT; `FMCFMD_WS`: WS |
 | `FMCONS` | `FMCONS_BC`: BC, ON; `FMCONS_IE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, TT, UT, WC, WS; `FMCONS_SO`: SO |
 | `FMCROW` | `FMCROW_BASE`: KT, NC; `FMCROW_FAMILY`: AK, BC, BM, CA, CI, CR, EC, EM, IE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMCROW_VBASE`: CS, LS, NE, ON |
 | `FMCROWW` | `FMCROWW_FAMILY`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `unbound`: CS, LS, NE, ON, SN |
 | `FMFOUT` | `FMFOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `FMIN` | `FMIN_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMIN_METRIC`: BC, ON |
-| `FMKEY` | `FMKEY_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMKEY_METRIC`: BC, ON |
-| `FMKEYDMP` | `FMKEYDMP_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMKEYDMP_METRIC`: BC, ON |
-| `FMKEYRDR` | `FMKEYRDR_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FMKEYRDR_METRIC`: BC, ON |
+| `FMIN` | `FMIN_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
+| `FMKEY` | `FMKEY_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
+| `FMKEYDMP` | `FMKEYDMP_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
+| `FMKEYRDR` | `FMKEYRDR_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMPOFL` | `FMPOFL_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMPOFL_FMPTRH` | `FMPOFL_FMPTRH_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMPOFL_NPROB` | `FMPOFL_NPROB_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -528,7 +527,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `SMHTGF_ARGS8` | `SMHTGF_BM`: BM; `unbound`: AK, BC, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS8_EC` | `SMHTGF_EC`: EC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SMHTGF_ARGS9` | `SMHTGF_SO`: SO; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS |
-| `SNGCOE` | `SNGCOE_CA`: CA, OC; `SNGCOE_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, ON, OP, PN, TT, UT, WC, WS; `SNGCOE_NE`: NE; `SNGCOE_SN`: SN; `SNGCOE_SO`: SO |
+| `SNGCOE` | `SNGCOE_CA`: CA, OC; `SNGCOE_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC, WS; `SNGCOE_SN`: SN; `SNGCOE_SO`: SO |
 | `SPCTRN` | `SPCTRN_BC`: BC; `SPCTRN_ON`: ON; `SPCTRN_VIE`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `SPCTRN_VLS`: CS, LS, NE, SN |
 | `SPRTHT` | `SPRTHT_VESTB`: AK, CI, EM, IE, KT; `SPRTHT_VSTRP`: BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `SUMOUT` | `SUMOUT_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |

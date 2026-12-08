@@ -9,8 +9,8 @@
 ! the tree pass, the keywords and the decay classes. The initial loadings
 ! use one of these forms:
 !
-!   FUELS_BY_FOREST_TYPE  CS, LS and ON: FIA forest type, and the stand size
-!                         class in LS and ON
+!   FUELS_BY_FOREST_TYPE  CS, LS, NE and ON: FIA forest type, and the stand
+!                         size class in LS, NE and ON
 !   FUELS_BY_COVER_TYPE   AK, BC, BM, CI, CR, EC, EM, IE, KT, OP, PN, TT, UT
 !                         and WC: cover species, interpolated between
 !                         initiating (10% cover) and established (60% cover)
@@ -27,8 +27,7 @@
 ! CIPVG, CIS9B, ECMOIST, EMMD and NIFMHAB return the habitat classes of CI,
 ! EC, EM and IE to FMCFMD. PNFGS and PNWET do so for OP, PN and WC.
 !
-! CA, OC, SN and SO keep their own implementations. So does NE, which can
-! read past its fuel table (bug 111).
+! CA, OC, SN and SO keep their own implementations.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365 (MRG01).
@@ -42,6 +41,7 @@
 !   FMCBA_EM   fire/em/fmcba.f  EM
 !   FMCBA_LS   fire/ls/fmcba.f  LS, ON
 !   FMCBA_NC   fire/nc/fmcba.f  NC
+!   FMCBA_NE   fire/ne/fmcba.f  NE
 !   FMCBA_PN   fire/pn/fmcba.f  OP, PN
 !   FMCBA_TT   fire/tt/fmcba.f  TT
 !   FMCBA_UT   fire/ut/fmcba.f  UT
@@ -145,6 +145,57 @@ module FMCBA_FAMILY_MOD
        &0.12,0.70,2.51,1.04,2.41,2.70,0.0,0.0,0.0,0.53,6.58,& ! aspen - birch (900), sz cl 2
        &0.13,0.52,1.69,0.77,1.80,0.66,0.0,0.0,0.0,1.04,9.55,& ! aspen - birch (900), sz cl 3
        &0.07,0.32,0.34,0.19,0.63,0.00,0.0,0.0,0.0,0.00,0.36/ ! nonstocked (999)
+
+  ! NE
+  real, save :: FULIV_NE(2,1), FUINI_NE(MXFLCL,31)
+
+  !  CURRENTLY THE HERB AND SHRUB VALUES ARE ESTIMATED VERY CRUDELY FROM
+  !  THE FOLLOWING PUBLICATION:
+
+  !  Chojnacky, D.C., R.A. Mickler, L.S. Heath, and C.W. Woodall.  2004.
+  !  Estimates of down woody material in eastern US forests.
+  !  Environmental Management 33(1): S44-S55.
+
+  !  THIS NEEDS TO BE IMPROVED ONCE THE NORTHEAST PHOTOSERIES IS RELEASED.
+
+  !                  herbs, shrubs
+  data FULIV_NE /0.31, 0.31/ ! all types get these loadings
+
+  !  CURRENTLY, THE INITIAL DEAD SURFACE FUEL LOADINGS ARE ESTIMATED
+  !  FROM FIA FOREST TYPE AND SIZE CLASS (based on FIA plot fuels data from the northeast)
+
+  !                  <.25 to1  1-3  3-6  6-12  12-20 20-35 35-50 >50  Lit  Duf
+  data FUINI_NE /0.81,1.19,1.66,0.73,2.24,2.01,0.0,0.0,0.0,3.06,11.20,& ! white / red / jack pine (100), sz cl 1
+       &0.81,1.19,1.66,0.73,2.24,2.01,0.0,0.0,0.0,3.06,11.20,& ! white / red / jack pine (100), sz cl 2
+       &0.81,1.19,1.66,0.73,2.24,2.01,0.0,0.0,0.0,3.06,11.20,& ! white / red / jack pine (100), sz cl 3
+       &0.37,0.59,1.85,0.82,2.47,5.40,0.0,0.0,0.0,3.36,48.56,& ! spruce - fir (120), sz cl 1
+       &0.50,0.68,1.77,1.52,3.17,1.64,0.0,0.0,0.0,1.91,22.14,& ! spruce - fir (120), sz cl 2
+       &0.31,0.65,1.55,1.45,2.82,1.08,0.0,0.0,0.0,1.57,25.87,& ! spruce - fir (120), sz cl 3
+       &0.21,1.08,7.32,0.53,0.57,0.00,0.0,0.0,0.0,4.21,13.94,& ! loblolly - shortleaf pine (160), sz cl 1
+       &0.21,1.08,7.32,0.53,0.57,0.00,0.0,0.0,0.0,4.21,13.94,& ! loblolly - shortleaf pine (160), sz cl 2
+       &0.21,1.08,7.32,0.53,0.57,0.00,0.0,0.0,0.0,4.21,13.94,& ! loblolly - shortleaf pine (160), sz cl 3
+       &0.34,0.50,0.56,0.08,0.00,0.00,0.0,0.0,0.0,0.60, 8.11,& ! exotic softwoods (380), sz cl 1
+       &0.34,0.50,0.56,0.08,0.00,0.00,0.0,0.0,0.0,0.60, 8.11,& ! exotic softwoods (380), sz cl 2
+       &0.34,0.50,0.56,0.08,0.00,0.00,0.0,0.0,0.0,0.60, 8.11,& ! exotic softwoods (380), sz cl 3
+       &0.23,0.82,2.55,0.83,2.11,1.20,0.0,0.0,0.0,4.06,22.63,& ! oak - pine (400), sz cl 1
+       &0.26,0.84,1.15,0.49,0.50,4.64,0.0,0.0,0.0,3.12,17.56,& ! oak - pine (400), sz cl 2
+       &0.26,0.84,1.15,0.49,0.50,4.64,0.0,0.0,0.0,3.12,17.56,& ! oak - pine (400), sz cl 3
+       &0.31,0.72,2.09,0.86,1.49,2.34,0.0,0.0,0.0,2.01, 7.64,& ! oak - hickory (500), sz cl 1
+       &0.32,1.13,2.51,0.53,0.98,0.52,0.0,0.0,0.0,1.75, 7.31,& ! oak - hickory (500), sz cl 2
+       &0.17,0.77,1.43,0.45,0.54,0.06,0.0,0.0,0.0,1.35, 3.43,& ! oak - hickory (500), sz cl 3
+       &0.32,0.75,1.31,0.64,2.10,0.98,0.0,0.0,0.0,1.07,15.21,& ! oak - gum - cypress (600), sz cl 1
+       &0.32,0.75,1.31,0.64,2.10,0.98,0.0,0.0,0.0,1.07,15.21,& ! oak - gum - cypress (600), sz cl 2
+       &0.32,0.75,1.31,0.64,2.10,0.98,0.0,0.0,0.0,1.07,15.21,& ! oak - gum - cypress (600), sz cl 3
+       &0.17,0.68,1.65,0.57,1.20,1.66,0.0,0.0,0.0,0.70, 5.83,& ! elm - ash - cottonwood (700), sz cl 1
+       &0.17,0.68,1.65,0.57,1.20,1.66,0.0,0.0,0.0,0.70, 5.83,& ! elm - ash - cottonwood (700), sz cl 2
+       &0.22,2.15,0.85,0.03,0.05,0.21,0.0,0.0,0.0,0.36, 1.38,& ! elm - ash - cottonwood (700), sz cl 3
+       &0.39,0.90,2.88,0.95,2.25,1.96,0.0,0.0,0.0,2.39,13.75,& ! maple - beech - birch (800), sz cl 1
+       &0.37,1.03,2.61,0.91,1.46,1.57,0.0,0.0,0.0,2.28,16.74,& ! maple - beech - birch (800), sz cl 2
+       &0.33,0.73,1.25,0.54,0.92,1.99,0.0,0.0,0.0,1.71, 8.27,& ! maple - beech - birch (800), sz cl 3
+       &0.48,1.66,2.80,0.87,1.70,2.97,0.0,0.0,0.0,2.72,19.61,& ! aspen - birch (900), sz cl 1
+       &0.48,1.66,2.80,0.87,1.70,2.97,0.0,0.0,0.0,2.72,19.61,& ! aspen - birch (900), sz cl 2
+       &0.52,0.76,2.57,1.15,0.94,0.34,0.0,0.0,0.0,1.34,10.36,& ! aspen - birch (900), sz cl 3
+       &0.33,1.08,1.47,0.24,0.49,0.53,0.0,0.0,0.0,1.01, 1.07 / ! nonstocked (999)
 
   ! Number of vegetation codes. These must match the dimensions of the
   ! vegetation code arrays in each HABTYP (ICITYP in CI). CR has one set
@@ -2915,7 +2966,7 @@ contains
     case ('CS')
        !  CS DOES NOT SAVE ITS SPECIES BASAL AREAS IN FMTBA.
        call FUELS_BY_FOREST_TYPE(IYR,ISWTCH,DEBUG,TBA)
-    case ('LS','ON')
+    case ('LS','NE','ON')
        call FUELS_BY_FOREST_TYPE(IYR,ISWTCH,DEBUG,FMTBA)
     case ('AK')
        call FUELS_BY_COVER_TYPE(IYR,ISWTCH,DEBUG,FMTBA,FULIVE_AK,FULIVI_AK)
@@ -2973,6 +3024,7 @@ contains
     use VARCFG_MOD, only: CFG_VARIANTCD
     use FMSNFT_MOD, only: FMSNFT
     use FMLSFT_MOD, only: FMLSFT
+    use FMNEFT_MOD, only: FMNEFT
     use FMCOM_MOD, only: COVTYP, FLIVE, OLDCOVTYP, PERCOV
     use PLOT_MOD, only: IFORTP, ISZCL
     use CONTRL_MOD, only: JOSTND, IY
@@ -2993,7 +3045,8 @@ contains
     !  DETERMINE FFE FOREST TYPE FROM FIA FOR. TYPE AND
     !  LOAD LIVE FUELS AS A FUNCTION OF FOREST TYPE
 
-    if (CFG_VARIANTCD .eq. 'CS') then
+    select case (CFG_VARIANTCD)
+    case ('CS')
        call FMSNFT(IFFEFT)
        select case (IFFEFT)
        case(3,4,5)
@@ -3008,7 +3061,12 @@ contains
        do I = 1,2
           FLIVE(I) = FULIV_CS(I, FTLIVEFU)
        end do
-    else
+    case ('NE')
+       call FMNEFT(IFFEFT)
+       do I = 1,2
+          FLIVE(I) = FULIV_NE(I, 1)
+       end do
+    case default
        call FMLSFT(IFFEFT)
        ISIZE = 3
        if (ISZCL.eq.1 .or. ISZCL.eq.2) ISIZE = ISZCL
@@ -3023,23 +3081,26 @@ contains
        do I = 1,2
           FLIVE(I) = FULIV_LS(I, FTLIVEFU)
        end do
-    end if
+    end select
 
     call FIND_COVER(TBA,TOTBA)
     if (DEBUG) write(JOSTND,*) 'PERCOV = ',PERCOV
 
     !   IF THERE ARE NO TREES (COVTYP=0) IN CYCLE 1,
-    !   SET COVTYP TO A DEFAULT RED OAK (CS) OR RED PINE (LS, ON)
-    !   COVER. AFTER THE FIRST CYCLE, USE THE PREVIOUS COVER TYPE
-    !   IF NO COVER IS PRESENT.
+    !   SET COVTYP TO A DEFAULT RED OAK (CS), BALSAM FIR (NE) OR RED
+    !   PINE (LS, ON) COVER. AFTER THE FIRST CYCLE, USE THE PREVIOUS
+    !   COVER TYPE IF NO COVER IS PRESENT.
 
     if (COVTYP .eq.0) then
        if (IYR .eq. IY(1)) then
-          if (CFG_VARIANTCD .eq. 'CS') then
+          select case (CFG_VARIANTCD)
+          case ('CS')
              call DEFAULT_COVER(48,'BASAL AREA','RED OAK')
-          else
+          case ('NE')
+             call DEFAULT_COVER(1,'BASAL AREA','BALSAM FIR')
+          case default
              call DEFAULT_COVER(3,'BASAL AREA','RED PINE')
-          end if
+          end select
        else
           COVTYP = OLDCOVTYP
        end if
@@ -3053,7 +3114,8 @@ contains
 
        !  LOAD DEAD FUELS AS A FUNCTION OF FOREST TYPE.
 
-       if (CFG_VARIANTCD .eq. 'CS') then
+       select case (CFG_VARIANTCD)
+       case ('CS')
           select case (IFORTP)
           case(101:168)
              FTDEADFU = 1 !pines
@@ -3076,7 +3138,14 @@ contains
              STFUEL(ISZ,2) = FUINI_CS(ISZ,FTDEADFU)
              STFUEL(ISZ,1) = 0
           end do
-       else
+       case ('NE')
+          FTDEADFU = (IFFEFT-1)*3 + ISZCL
+          if (IFFEFT .eq.11.or. ISZCL .eq.5) FTDEADFU = 31 ! for non-stocked
+          do ISZ = 1,MXFLCL
+             STFUEL(ISZ,2) = FUINI_NE(ISZ,FTDEADFU)
+             STFUEL(ISZ,1) = 0
+          end do
+       case default
           select case (IFFEFT)
           case(1) ! white / red pine
              FTDEADFU = ISIZE
@@ -3103,7 +3172,7 @@ contains
              STFUEL(ISZ,2) = FUINI_LS(ISZ,FTDEADFU)
              STFUEL(ISZ,1) = 0
           end do
-       end if
+       end select
 
        call USER_FUELS(IYR,ISWTCH,STFUEL)
        call DIVIDE_FUELS(TBA,TOTBA,STFUEL)

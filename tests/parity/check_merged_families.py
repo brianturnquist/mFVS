@@ -46,8 +46,12 @@ sys.dont_write_bytecode = True
 MRG03_REFERENCE = "69c50936f48dbe64faeda3656771cd30dff0aaa6"
 # The merges that waited for bug fixes (COMPLETION_PLAN.md, phase 2) start here.
 PHASE2_REFERENCE = "476be7a3229799111ab2e69074a5a3a04816e7c2"
+# MRG03v and MRG03x start after FIX10.
+MRG03V_REFERENCE = "7c60599e7c607895cae561a2c232b5b8f559f6dd"
 # Family -> (module source, pre-merge revision).
 FAMILIES = {
+    "FMIN": ("vbase/fmin_family_mod.f90", MRG03V_REFERENCE),
+    "DBSSTANDIN": ("vbase/dbsstandin_family_mod.f90", MRG03V_REFERENCE),
     "ESNUTR": ("vbase/esnutr_family_mod.f90", PHASE2_REFERENCE),
     "FMPOFL": ("vbase/fmpofl_family_mod.f90", PHASE2_REFERENCE),
     "FVSSTD": ("vbase/fvsstd_family_mod.f90", PHASE2_REFERENCE),
@@ -91,6 +95,8 @@ FAMILIES = {
 CUBRDS_ARRAYS = ["CFVEQS", "CFVEQL", "ICTRAN", "CTRAN", "BFVEQS", "BFVEQL", "IBTRAN", "BTRAN"]
 # ESINIT and its former ENTRY point share one family module but two SP15 fields.
 DISPATCH_FIELDS = {
+    "FMIN": ("FMIN", "FMKEY", "FMKEYDMP", "FMKEYRDR"),
+    "DBSSTANDIN": ("DBSSTANDIN",),
     "ESNUTR": ("ESNUTR",),
     "FMPOFL": ("FMPOFL", "FMPOFL_FMPTRH", "FMPOFL_NPROB"),
     "FVSSTD": ("FVSSTD",),
@@ -295,9 +301,29 @@ def repair_dbsfmpf(text: str) -> str:
     return re.sub(r"(?m)^(module \w+)$", r"\1\n  use DB_TEXT_MOD, only: SQL_TEXT", text, count=1)
 
 
+def repair_fmin_metric(text: str) -> str:
+    """Bug 153: FMORTMLT's echo format lacked a comma, which stopped the program."""
+    return replace_once(text, "F10.2'; SPECIES= '", "F10.2,'; SPECIES= '")
+
+
+def repair_crown_tt(text: str) -> str:
+    """Bug 104: load the dead tree's point first. Bug 109: the debug line prints H."""
+    text = replace_once(text, "          TPCCF = PCCF(IITRE)\n          IITRE = ITRE(I)\n",
+                        "          IITRE = ITRE(I)\n          TPCCF = PCCF(IITRE)\n")
+    return replace_once(text, "&I,HF,BA,CL,ICRI", "&I,H,BA,CL,ICRI")
+
+
+def repair_fmcba_ne(text: str) -> str:
+    """Bug 111: size class 5 is nonstocked."""
+    return replace_once(text, "if (IFFEFT .eq.11) FTDEADFU", "if (IFFEFT .eq.11.or. ISZCL .eq.5) FTDEADFU")
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
+    "metric/fire/base/fmin_metric_mod.f90": repair_fmin_metric,
+    "tt/crown_tt_mod.f90": repair_crown_tt,
+    "fire/ne/fmcba_ne_mod.f90": repair_fmcba_ne,
     "mistoe/misint_ca_mod.f90": repair_misint,
     "mistoe/misint_ws_mod.f90": repair_misint,
     "fire/vbase/fmfout_vbase_mod.f90": repair_fmfout,
@@ -6198,15 +6224,6 @@ class FlatCode:
     def simplify(self) -> list[str]:
         """Canonical statements, with each GO TO naming the row it reaches."""
         self.drop(lambda code: code != "continue")
-        # A case that leaves the construct to skip the code after it is the
-        # case of an original construct whose default is that code.
-        for index in range(len(self.rows) - 1, 0, -1):
-            before, code = self.rows[index - 1][1], self.rows[index][1]
-            if code == "endselect" and (m := re.fullmatch(r"goto(.*)", before)):
-                target = next(i for i, (labels, _) in enumerate(self.rows) if m[1] in labels)
-                self.rows.insert(target, [self.rows[target][0] - {m[1]}, "endselect"])
-                self.rows[target + 1][0] = {m[1]}
-                self.rows[index - 1:index + 1] = [[set(), "casedefault"]]
         changed = True
         while changed:
             changed = False
@@ -6285,6 +6302,35 @@ def crown_common(text: str) -> str:
     return text.replace("CRNMLT(ISPC).eq.1.0", "CRNMLT(ISPC).eq.1")
 
 
+def crown_woodland_original(code: FlatCode, table: str) -> None:
+    """TT and UT: write the species cases as the tests of WOODLAND_SPECIES."""
+    if table == "TT":
+        # Ponderosa pine: the basal area maximum replaces the SDI ratio.
+        rows = [c for _, c in code.rows]
+        at = rows.index("selectcase(ISPC)")
+        ratio = ["RELSDI=SDIAC/SDIDEF({0})", "else", "RELSDI=1.0", "endif"]
+        assert rows[at + 1:at + 17] == [
+            "case(10)", "if(BAMAX.gt.0.)then", "RELSDI=BA/BAMAX", "elseif(SDIDEF(10).gt.0.)then",
+            *(r.format("10") for r in ratio), "casedefault", "if(SDIDEF(ISPC).gt.0.)then",
+            *(r.format("ISPC") for r in ratio), "endselect", "if(RELSDI.gt.1.5)RELSDI=1.5"], rows[at:at + 18]
+        code.rows[at:at + 16] = [*code.rows[at + 10:at + 15],
+                                 [set(), "if(ISPC.eq.10.and.BAMAX.gt.0.)RELSDI=BA/BAMAX"]]
+        code.edit(lambda s: s.replace("ISPC.eq.15.or.ISPC.eq.18", "any(ISPC.eq.[15,18])"))
+        for row in code.rows:
+            row[1] = row[1].replace("= ',/,1X,I5,F8.2", "= ',/,' ',I5,F8.2")
+    while "selectcase(ISPC)" in (rows := [c for _, c in code.rows]):
+        parts, close = code.branches(rows.index("selectcase(ISPC)"))
+        assert len(parts) == 3 and rows[parts[2][0]] == "casedefault"
+        species = []
+        for item in rows[parts[1][0]][5:-1].split(","):
+            first, _, last = item.partition(":")
+            species += range(int(first), int(last or first) + 1)
+        code.rows[parts[2][0]][1], code.rows[close][1] = "else", "endif"
+        code.rows[parts[0][0]:parts[0][0] + 2] = [[code.rows[parts[0][0]][0],
+                                                  f"if(any(ISPC.eq.[{','.join(map(str, species))}]))then"]]
+    code.edit(lambda s: s.replace("ISPC.eq.18.or.ISPC.eq.19.or.ISPC.eq.22", "any(ISPC.eq.[18,19,22])"))
+
+
 def crown_original(table: str, variant: str, source: dict) -> list[str]:
     code = FlatCode(source["procedures"][f"CROWN_{table}"][1], variant)
     if variant in CROWN_PLOT_DENSITY:
@@ -6297,6 +6343,8 @@ def crown_original(table: str, variant: str, source: dict) -> list[str]:
         code.rows[parts[2][0]][1], code.rows[close][1] = "else", "endif"
         code.rows[start:start + 2] = [[set(), f"if({cases[1]})then"]]
     code.resolve()
+    if table in ("TT", "UT"):
+        crown_woodland_original(code, table)
     if table == "PN":
         # WC's equations were rows 18-33 of the bank: the data check splits it.
         mapped = "IMAPWC(ISPC)+IBANK" if variant == "WC" else "IMAP(ISPC)"
@@ -6350,6 +6398,22 @@ def crown_projection(variant: str, module: dict) -> list[str]:
 
     code.edit(lambda t: re.sub(rf"\b({CROWN_TABLES})_([A-Z][A-Z])\b", table, t))
     code.edit(lambda t: re.sub("|".join(CROWN_SETTINGS), lambda m: CROWN_SETTINGS[m[0]], t))
+    # WOODLAND_SPECIES sets three tests that depend only on the species.
+    tests = dict(re.fullmatch(r"(WOODLAND|DUBBED|COTTONWOOD)=(.*)", c).groups() for _, c in code.rows
+                 if re.match(r"(WOODLAND|DUBBED|COTTONWOOD)=", c))
+    if tests:
+        code.drop(lambda c: not re.match(r"(WOODLAND|DUBBED|COTTONWOOD)=", c))
+        code.edit(lambda t: re.sub(r"if\((WOODLAND|DUBBED|COTTONWOOD)\)", lambda m: f"if({tests[m[1]]})", t))
+        code.resolve()
+        code.drop(lambda c: c != "continue")
+    if variant == "TT":
+        # A dubbed TT tree is a cottonwood, so the inner test is always true.
+        test = f"if({tests['DUBBED']})then"
+        for index in range(len(code.rows) - 2, 0, -1):
+            before = [c for _, c in code.rows[max(0, index - 2):index]]
+            if code.rows[index][1] == test and test in before:
+                parts, close = code.branches(index)
+                code.rows[index:close + 1] = code.rows[parts[0][1]:parts[0][2]]
     if variant in CROWN_PLOT_DENSITY:
         test, = {c[8:] for _, c in code.rows if c.startswith("REDWOOD=")}
         code.drop(lambda c: not c.startswith("REDWOOD="))
@@ -6594,7 +6658,7 @@ program CHECK_CROWN
   use NATIVE_EXTENTS_MOD
   use ARRAYS_MOD, only: DBH, DG, HT, HTG, ICR, IND, IND1, ISP, ITRE, ITRUNC, NORMHT, OLDPCT, PCT
   use PLOT_MOD, only: BA, FINT, ITYPE, OLDBA, ORMSQD, PI, RELDEN, RELDM1, SDIAC, SDIDEF, TPROB
-  use CONTRL_MOD, only: DGSD, ICYC, IREC2, ISCT, ISPGRP, ITRN, JOSTND, LSTART
+  use CONTRL_MOD, only: BAMAX, DGSD, ICYC, IREC2, ISCT, ISPGRP, ITRN, JOSTND, LSTART
   use PDEN_MOD, only: PCCF, PTPA
   use VARCOM_MOD, only: PTBAA, XMAXPT
   use OUTCOM_MOD, only: ONTREM
@@ -6673,6 +6737,7 @@ contains
     RELDM1 = 50.0 + 300.0*U()
     if (VARIANT == 'EM' .and. mod(CASE, 11) == 0) RELDEN = 5.0
     SDIAC = 900.0*U()
+    BAMAX = merge(0.0, 100.0 + 200.0*SDIAC/900.0, mod(CASE, 2) == 0)
     ORMSQD = 1.0 + 20.0*U()
     FINT = real(5*PICK(2))
     DGSD = merge(0.0, 2.0, U() < 0.3)
@@ -7181,6 +7246,8 @@ contains
     ! each CR region. A bare opening year uses the vegetation code.
     IFORTP = mod(CASE, 1000)
     ISZCL = CLASSES(1 + (CASE - 1)/1000)
+    ! STKVAL always sets a size class. NE's row depends on it.
+    if (VARIANT == 'NE' .and. ISZCL == 0) ISZCL = 3
     ISTCL = PICK(5)
     ATAVH = 70.0*U()
     ITYPE = mod(CASE, 380) - 1
@@ -9268,6 +9335,7 @@ PROBE_DEPENDENCIES = {
         "fire/base/fmfcom_mod.f90",
         "fire/base/fmsnft_mod.f90",
         "fire/ls/fmlsft_mod.f90",
+        "fire/ne/fmneft_mod.f90",
     ),
     "CROWN": (
         "base/native_extents_mod.f90",
@@ -9488,6 +9556,10 @@ def run_probe(family: str, tables, revision: str, work: Path) -> list[str]:
     return errors
 
 
+# Compared inside a live library, not by a static check and a probe.
+LIVE_READERS = ("FMIN", "DBSSTANDIN")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     parser.add_argument("--family", choices=sorted(FAMILIES), nargs="+", default=sorted(FAMILIES))
@@ -9500,6 +9572,10 @@ def main() -> None:
             source, revision = FAMILIES[family]
             tables = provenance(family, source)
             found = check_callers(family, tables, revision, work)
+            if family in LIVE_READERS:
+                print(f"{family}: callers {'PASS' if not found else 'FAIL'}; check_reader_families.py compares the code")
+                errors += found
+                continue
             found += STATIC_CHECKS[family](tables, revision, work)
             print(f"{family}: {len(tables)} tables for {sum(len(t[2]) for t in tables)} variants; "
                   f"transcription and folding {'PASS' if not found else 'FAIL'}")

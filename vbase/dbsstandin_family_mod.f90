@@ -1,25 +1,82 @@
-!============================!
-!   vdbsqlite : dbsstandin   !
-!============================!
-! VDBSQLITE $Id$
-! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
-! UT, WC, WS implementation of DBSSTANDIN (MOD12 + SP10), renamed
-! DBSSTANDIN_VDBSQLITE. Each of these variants' BINDIMPL routine binds it to
-! the dispatcher in dispatch/dbsstandin_mod.f90 when the program is loaded;
-! callers use the dispatcher. The bodies are unchanged.
-module DBSSTANDIN_VDBSQLITE_MOD
+!=======================================!
+!   Read stand data from the database   !
+!=======================================!
+! DBSSTANDIN runs a STANDSQL query and stores the stand data of its first
+! record. Fuel loadings become scheduled fire model activities.
+! BC and ON read and print metric units, name the fuel columns after metric
+! sizes and read whole numbers of years for the growth measurement periods.
+! They ignore STDORGCD. BC takes its BEC zone from ECOREGION.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206.
+!   DBSSTANDIN_METRIC     metric/vdbsqlite/dbsstandin.f  BC, ON
+!   DBSSTANDIN_VDBSQLITE  vdbsqlite/dbsstandin.f  AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
+module DBSSTANDIN_FAMILY_MOD
+  use UNITS_MOD, only: IF_METRIC, UNIT_TEXT
   implicit none
   private
-  public :: DBSSTANDIN_VDBSQLITE
+  public :: DBSSTANDIN_FAMILY
+
+  ! Fuel columns: 12 hard fuels, in the order of the FUELINIT activity's
+  ! parameters, then 9 soft fuels, in the order of FUELSOFT's. The listing
+  ! prints the second name, which is also a column name except for fuel 1.
+  integer, parameter :: NHARD = 12, NFUEL = 21
+  character(len=15), parameter :: COLUMN_US(NFUEL) = (/&
+       &'FUEL_0_1       ','FUEL_1_3       ','FUEL_3_6       ','FUEL_6_12      ','FUEL_12_20     ',&
+       &'FUEL_LITTER    ','FUEL_DUFF      ','FUEL_0_25      ','FUEL_25_1      ','FUEL_20_35     ',&
+       &'FUEL_35_50     ','FUEL_GT_50     ','FUEL_0_25_S    ','FUEL_25_1_S    ','FUEL_1_3_S     ',&
+       &'FUEL_3_6_S     ','FUEL_6_12_S    ','FUEL_12_20_S   ','FUEL_20_35_S   ','FUEL_35_50_S   ',&
+       &'FUEL_GT_50_S   '/)
+  character(len=15), parameter :: LISTED_US(NFUEL) = (/&
+       &'FUEL_0_1_H     ','FUEL_1_3_H     ','FUEL_3_6_H     ','FUEL_6_12_H    ','FUEL_12_20_H   ',&
+       &'FUEL_LITTER    ','FUEL_DUFF      ','FUEL_0_25_H    ','FUEL_25_1_H    ','FUEL_20_35_H   ',&
+       &'FUEL_35_50_H   ','FUEL_GT_50_H   ','FUEL_0_25_S    ','FUEL_25_1_S    ','FUEL_1_3_S     ',&
+       &'FUEL_3_6_S     ','FUEL_6_12_S    ','FUEL_12_20_S   ','FUEL_20_35_S   ','FUEL_35_50_S   ',&
+       &'FUEL_GT_50_S   '/)
+  character(len=15), parameter :: COLUMN_METRIC(NFUEL) = (/&
+       &'FUEL_0_25      ','FUEL_25_76     ','FUEL_76_152    ','FUEL_152_305   ','FUEL_305_508   ',&
+       &'FUEL_LITTER    ','FUEL_DUFF      ','FUEL_0_06      ','FUEL_06_25     ','FUEL_508_889   ',&
+       &'FUEL_889_1270  ','FUEL_GT_1270   ','FUEL_0_06_S    ','FUEL_06_25_S   ','FUEL_25_76_S   ',&
+       &'FUEL_76_152_S  ','FUEL_152_305_S ','FUEL_305_508_S ','FUEL_508_889_S ','FUEL_889_1270_S',&
+       &'FUEL_GT_1270_S '/)
+  character(len=15), parameter :: LISTED_METRIC(NFUEL) = (/&
+       &'FUEL_0_25_H    ','FUEL_25_76_H   ','FUEL_76_152_H  ','FUEL_152_305_H ','FUEL_305_508_H ',&
+       &'FUEL_LITTER    ','FUEL_DUFF      ','FUEL_0_06_H    ','FUEL_06_25_H   ','FUEL_508_889_H ',&
+       &'FUEL_889_1270_H','FUEL_GT_1270_H ','FUEL_0_06_S    ','FUEL_06_25_S   ','FUEL_25_76_S   ',&
+       &'FUEL_76_152_S  ','FUEL_152_305_S ','FUEL_305_508_S ','FUEL_508_889_S ','FUEL_889_1270_S',&
+       &'FUEL_GT_1270_S '/)
 
 contains
 
-  subroutine DBSSTANDIN_VDBSQLITE(SQLSTR,LKECHO)
+  ! Number of the fuel in a database column, or 0.
+
+  pure function FUEL_NUMBER(NAME) result(K)
+    character(len=*), intent(in) :: NAME
+    integer :: K
+
+    do K = 1,NFUEL
+       if (NAME .eq. UNIT_TEXT(COLUMN_US(K),COLUMN_METRIC(K))) return
+       if (K.gt.1 .and. NAME .eq. LISTED(K)) return
+    end do
+    K = 0
+    if (NAME .eq. UNIT_TEXT('FUEL_GT_12','FUEL_GT_305')) K = 5
+  end function FUEL_NUMBER
+
+  ! Name of a fuel in the listing.
+
+  pure function LISTED(K)
+    integer, intent(in) :: K
+    character(len=15) :: LISTED
+
+    LISTED = UNIT_TEXT(LISTED_US(K),LISTED_METRIC(K))
+  end function LISTED
+
+  subroutine DBSSTANDIN_FAMILY(SQLSTR,LKECHO)
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_LMETRICVAR
     use DBSCASE_MOD, only: DBSCASE
     use DBSOPEN_MOD, only: DBSOPEN
     use UPCASE_MOD, only: UPCASE
     use DBSSTANDDESIGN_MOD, only: DBSSTANDDESIGN_READ,DBSSTANDDESIGN
-    use VARCFG_MOD, only: CFG_MAXSP
     use DUNN_MOD, only: DUNN
     use FORKOD_MOD, only: FORKOD
     use HABTYP_MOD, only: HABTYP
@@ -31,6 +88,9 @@ contains
     use DB_STATE_MOD, only: IINDBREF
     use HTCAL_MOD, only: IFINTH, IHTG, FINTH
     use VARCOM_MOD, only: LBAMAX, LFLAGV
+    use METRIC_MOD, only: MTOFT, FTTOM, HATOACR, ACRTOHA, TMTOTI, TITOTM, M2PHATOFT2PACR, &
+         &FT2PACRTOM2PHA
+    use BCPLOT_MOD, only: BEC
     use PLOT_MOD, only: ECOREG, CPVREF, NPLT, DBCN, FIAJSP, NSP, PLNJSP, IAGE, ICNTY, IFINT, &
          &IFORTP, IMODTY, IPHREG, IPTINV, ISISP, ISTATE, KODFOR, KODTYP, NONSTK, ISTDORG, ASPECT, &
          &BAF, BRK, ELEV, FINT, FPA, GROSPC, SAMWT, SLOPE, TLAT, TLONG, SDIDEF, SITEAR
@@ -65,8 +125,9 @@ contains
     character(LEN = *) :: SQLSTR
     character(LEN = MxMsg) :: Msg
     character(len=10) :: KARD2
-    character(LEN = 10) :: CHAB
-    character(LEN = 10) :: CECOREG
+    character(len=20) :: KARD12
+    character(LEN = 11) :: CHAB
+    character(LEN = 30) :: CECOREG
     character(LEN = 15) :: CFotoCode
     character(LEN = LEN(DBCN)+1) :: TMP_DBCN
     character(LEN = LEN(NPLT)+1) :: CSTAND
@@ -79,19 +140,20 @@ contains
     equivalence (RSTANDDATA,ISTANDDATA)
     integer :: J,I,KODE,FKOD,NUMPVREF,IXTMP,IXF,iRet
     integer :: ColNumber,NameLen,ColumnCount
+    integer :: K,LENHAB,LENECO
+    real    :: FUEL(NFUEL)
+    logical :: LFUEL(NFUEL)
     logical :: LFMLK,LFMYES,LKECHO,LFMD,LFOTO,LFOTO2,LFMYES2
 
     integer :: fsql3_prepare,fsql3_step,fsql3_finalize,fsql3_errmsg,fsql3_colname,fsql3_colcnt,&
          &fsql3_colint,fsql3_coltext
     real*4  :: fsql3_colreal
 
-    integer :: IY_LI,Lat_LI,Long_LI,Location_LI,Habitat_LI,Age_LI,Aspect_LI,Slope_LI,MaxSDI_LI,Elev_LI,&
-         &Basal_LI,PlotArea_LI,BPDBH_LI,NumPlots_LI,NonStock_LI,SamWt_LI,Stock_LI,DGT_LI,DGM_LI,HTT_LI,HTM_LI,&
-         &SiteSp_LI,SiteIndx_LI,Mort_LI,MaxB_LI,Model_LI,PhysioR_LI,ForType_LI,Stand_LI,DBCN_LI,Region_LI,&
-         &Forest_LI,District_LI,Compartment_LI,Ecoregion_LI,ElevFT_LI,State_LI,Connty_LI,Fuel0_LI,Fuel1_LI,&
-         &Fuel3_LI,Fuel6_LI,Fuel12_LI,FuelLt_LI,FuelDf_LI,FuelModel_LI,Fuel025_LI,Fuel251_LI,Fuel20_LI,&
-         &Fuel35_LI,Fuel50_LI,FotoRef_LI,FotoCode_LI,PvRefCode_LI,FuelS025_LI,FuelS251_LI,FuelS1_LI,FuelS3_LI,&
-         &FuelS6_LI,FuelS12_LI,FuelS20_LI,FuelS35_LI,FuelS50_LI,StdOrgCd_LI
+    integer :: IY_LI,Lat_LI,Long_LI,Location_LI,Habitat_LI,Age_LI,Aspect_LI,Slope_LI,MaxSDI_LI,Elev_LI,Basal_LI,&
+         &PlotArea_LI,BPDBH_LI,NumPlots_LI,NonStock_LI,SamWt_LI,Stock_LI,DGT_LI,DGM_LI,HTT_LI,HTM_LI,SiteSp_LI,&
+         &SiteIndx_LI,Mort_LI,MaxB_LI,Model_LI,PhysioR_LI,ForType_LI,Stand_LI,DBCN_LI,Region_LI,Forest_LI,&
+         &District_LI,Compartment_LI,Ecoregion_LI,ElevFT_LI,State_LI,Connty_LI,FuelModel_LI,FotoRef_LI,&
+         &FotoCode_LI,PvRefCode_LI,StdOrgCd_LI
 
     data PHOTOREF / 'Fischer INT-96                      ',&
          &'Fischer INT-97                      ',&
@@ -126,6 +188,16 @@ contains
          &'Blank GTR-NC-77                     ',&
          &'Popp and Lundquist RMRS-GTR-172     ' /
 
+    ! Text lengths read from HABITAT and ECOREGION
+
+    LENHAB = 10
+    LENECO = 10
+    if (CFG_LMETRICVAR) then
+       LENHAB = 11
+       LENECO = 30
+    end if
+
+    LFUEL = .false.
     IY_LI = NullInt
     Lat_LI = NullInt
     Long_LI = NullInt
@@ -164,31 +236,10 @@ contains
     ElevFT_LI = NullInt
     State_LI = NullInt
     Connty_LI = NullInt
-    Fuel0_LI = NullInt
-    Fuel1_LI = NullInt
-    Fuel3_LI = NullInt
-    Fuel6_LI = NullInt
-    Fuel12_LI = NullInt
-    FuelLt_LI = NullInt
-    FuelDf_LI = NullInt
-    Fuel025_LI = NullInt
-    Fuel251_LI = NullInt
     FuelModel_LI = NullInt
     PvRefCode_LI = NullInt
     FotoRef_LI = NullInt
     FotoCode_LI = NullInt
-    Fuel20_LI = NullInt
-    Fuel35_LI = NullInt
-    Fuel50_LI = NullInt
-    FuelS025_LI = NullInt
-    FuelS251_LI = NullInt
-    FuelS1_LI = NullInt
-    FuelS3_LI = NullInt
-    FuelS6_LI = NullInt
-    FuelS12_LI = NullInt
-    FuelS20_LI = NullInt
-    FuelS35_LI = NullInt
-    FuelS50_LI = NullInt
     StdOrgCd_LI = NullInt
 
     if (LKECHO)write(JOSTND,'(/T12,''STAND-LEVEL DATA BASE READ:'')')
@@ -213,7 +264,7 @@ contains
 
     !     Stand data is ready for processing. Create Cases record so that any
     !     warnings or errors can be written to error table.
-    call DBSCASE(1)
+    if (.not.CFG_LMETRICVAR) call DBSCASE(1)
 
     !     GET NUMBER OF COLUMNS RETURNED
 
@@ -268,10 +319,10 @@ contains
 
        case('ECOREGION')
           iRet = fsql3_coltext (IinDBref,ColNumber,CECOREG,&
-               &LEN(CECOREG),NullChar)
-          if (iRet.lt.LEN(CECOREG)) CECOREG((iRet+1):) = ' '
-          if (CECOREG .ne. NullChar&
-               &.and. LEN_TRIM(ADJUSTL(CECOREG)) .gt.0) Ecoregion_LI = 1
+               &LENECO,NullChar)
+          CECOREG((MIN(iRet,LENECO)+1):) = ' '
+          if (CECOREG .ne. NullChar .and. (CFG_LMETRICVAR .or.&
+               &LEN_TRIM(ADJUSTL(CECOREG)) .gt.0)) Ecoregion_LI = 1
 
        case('LOCATION')
           ISTANDDATA(4) = fsql3_colint(IinDBref,ColNumber,NullInt)
@@ -279,8 +330,8 @@ contains
 
        case('HABITAT','PV_CODE')
           iRet = fsql3_coltext (IinDBref,ColNumber,CHAB,&
-               &LEN(CHAB),NullChar)
-          if (iRet.lt.LEN(CHAB)) CHAB((iRet+1):) = ' '
+               &LENHAB,NullChar)
+          CHAB((MIN(iRet,LENHAB)+1):) = ' '
           if (CHAB .ne. ' ') Habitat_LI = 1
 
        case('PV_REF_CODE')
@@ -302,6 +353,7 @@ contains
        case('ELEVATION')
           RSTANDDATA(9) = fsql3_colreal(IinDBref,ColNumber,NullReal)
           if (RSTANDDATA(9) .ne. NullReal) Elev_LI = 1
+          RSTANDDATA(9) = IF_METRIC(RSTANDDATA(9),MtoFt,100.)
 
        case('ELEVFT')
           RSTANDDATA(33) = fsql3_colreal(IinDBref,ColNumber,NullReal)
@@ -340,20 +392,35 @@ contains
           if (ISTANDDATA(17) .ne. NullInt) DGT_LI = 1
 
        case('DG_MEASURE')
-          RSTANDDATA(18) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(18) .ne. NullReal) DGM_LI = 1
+          if (CFG_LMETRICVAR) then
+             ISTANDDATA(18) = fsql3_colint(IinDBref,ColNumber,NullInt)
+             if (ISTANDDATA(18) .ne. NullInt) DGM_LI = 1
+          else
+             RSTANDDATA(18) = fsql3_colreal(IinDBref,ColNumber,NullReal)
+             if (RSTANDDATA(18) .ne. NullReal) DGM_LI = 1
+          end if
 
        case('HTG_TRANS')
           ISTANDDATA(19) = fsql3_colint(IinDBref,ColNumber,NullInt)
           if (ISTANDDATA(19) .ne. NullInt) HTT_LI = 1
 
        case('HTG_MEASURE')
-          RSTANDDATA(20) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(20) .ne. NullReal) HTM_LI = 1
+          if (CFG_LMETRICVAR) then
+             ISTANDDATA(20) = fsql3_colint(IinDBref,ColNumber,NullInt)
+             if (ISTANDDATA(20) .ne. NullInt) HTM_LI = 1
+          else
+             RSTANDDATA(20) = fsql3_colreal(IinDBref,ColNumber,NullReal)
+             if (RSTANDDATA(20) .ne. NullReal) HTM_LI = 1
+          end if
 
        case('MORT_MEASURE')
-          RSTANDDATA(21) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(21) .ne. NullReal) Mort_LI = 1
+          if (CFG_LMETRICVAR) then
+             ISTANDDATA(21) = fsql3_colint(IinDBref,ColNumber,NullInt)
+             if (ISTANDDATA(21) .ne. NullInt) Mort_LI = 1
+          else
+             RSTANDDATA(21) = fsql3_colreal(IinDBref,ColNumber,NullReal)
+             if (RSTANDDATA(21) .ne. NullReal) Mort_LI = 1
+          end if
 
        case('SITE_SPECIES')
           iRet = fsql3_coltext (IinDBref,ColNumber,CSITECODE,&
@@ -364,14 +431,17 @@ contains
        case('SITE_INDEX')
           RSTANDDATA(35) = fsql3_colreal(IinDBref,ColNumber,NullReal)
           if (RSTANDDATA(35) .ne. NullReal) SiteIndx_LI = 1
+          RSTANDDATA(35) = IF_METRIC(RSTANDDATA(35),MtoFt)
 
        case('MAX_BA')
           RSTANDDATA(22) = fsql3_colreal(IinDBref,ColNumber,NullReal)
           if (RSTANDDATA(22) .ne. NullReal) MaxB_LI = 1
+          RSTANDDATA(22) = IF_METRIC(RSTANDDATA(22),M2pHAtoFT2pACR)
 
        case('MAX_SDI')
           RSTANDDATA(36) = fsql3_colreal(IinDBref,ColNumber,NullReal)
           if (RSTANDDATA(36) .ne. NullReal) MaxSDI_LI = 1
+          RSTANDDATA(36) = IF_METRIC(RSTANDDATA(36),1.0,HAtoACR)
 
        case('MODEL_TYPE')
           ISTANDDATA(25) = fsql3_colint(IinDBref,ColNumber,NullInt)
@@ -393,70 +463,6 @@ contains
           ISTANDDATA(38) = fsql3_colint(IinDBref,ColNumber,NullInt)
           if (ISTANDDATA(38) .ne. NullInt) Connty_LI = 1
 
-       case('FUEL_0_1')
-          RSTANDDATA(39) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(39) .ne. NullReal) Fuel0_LI = 1
-       case('FUEL_1_3','FUEL_1_3_H')
-          RSTANDDATA(40) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(40) .ne. NullReal) Fuel1_LI = 1
-       case('FUEL_3_6','FUEL_3_6_H')
-          RSTANDDATA(41) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(41) .ne. NullReal) Fuel3_LI = 1
-       case('FUEL_6_12','FUEL_6_12_H')
-          RSTANDDATA(42) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(42) .ne. NullReal) Fuel6_LI = 1
-       case('FUEL_GT_12','FUEL_12_20','FUEL_12_20_H')
-          RSTANDDATA(43) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(43) .ne. NullReal) Fuel12_LI = 1
-       case('FUEL_LITTER')
-          RSTANDDATA(44) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(44) .ne. NullReal) FuelLt_LI = 1
-       case('FUEL_DUFF')
-          RSTANDDATA(45) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(45) .ne. NullReal) FuelDf_LI = 1
-       case('FUEL_0_25','FUEL_0_25_H')
-          RSTANDDATA(46) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(46) .ne. NullReal) Fuel025_LI = 1
-       case('FUEL_25_1','FUEL_25_1_H')
-          RSTANDDATA(47) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(47) .ne. NullReal) Fuel251_LI = 1
-       case('FUEL_20_35','FUEL_20_35_H')
-          RSTANDDATA(48) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(48) .ne. NullReal) Fuel20_LI = 1
-       case('FUEL_35_50','FUEL_35_50_H')
-          RSTANDDATA(49) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(49) .ne. NullReal) Fuel35_LI = 1
-       case('FUEL_GT_50','FUEL_GT_50_H')
-          RSTANDDATA(50) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(50) .ne. NullReal) Fuel50_LI = 1
-       case('FUEL_0_25_S')
-          RSTANDDATA(55) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(55) .ne. NullReal) FuelS025_LI = 1
-       case('FUEL_25_1_S')
-          RSTANDDATA(56) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(56) .ne. NullReal) FuelS251_LI = 1
-       case('FUEL_1_3_S')
-          RSTANDDATA(57) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(57) .ne. NullReal) FuelS1_LI = 1
-       case('FUEL_3_6_S')
-          RSTANDDATA(58) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(58) .ne. NullReal) FuelS3_LI = 1
-       case('FUEL_6_12_S')
-          RSTANDDATA(59) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(59) .ne. NullReal) FuelS6_LI = 1
-       case('FUEL_12_20_S')
-          RSTANDDATA(60) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(60) .ne. NullReal) FuelS12_LI = 1
-       case('FUEL_20_35_S')
-          RSTANDDATA(61) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(61) .ne. NullReal) FuelS20_LI = 1
-       case('FUEL_35_50_S')
-          RSTANDDATA(62) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(62) .ne. NullReal) FuelS35_LI = 1
-       case('FUEL_GT_50_S')
-          RSTANDDATA(63) = fsql3_colreal(IinDBref,ColNumber,NullReal)
-          if (RSTANDDATA(63) .ne. NullReal) FuelS50_LI = 1
-
        case('FUEL_MODEL')
           ISTANDDATA(51) = fsql3_colint(IinDBref,ColNumber,NullInt)
           if (ISTANDDATA(51) .ne. NullInt) FuelModel_LI = 1
@@ -471,6 +477,13 @@ contains
        case('STDORGCD')
           ISTANDDATA(64) = fsql3_colint(IinDBref,ColNumber,NullInt)
           if (ISTANDDATA(64) .ne. NullInt) StdOrgCd_LI = 1
+       case default
+          K = FUEL_NUMBER(ColName)
+          if (K.gt.0) then
+             FUEL(K) = fsql3_colreal(IinDBref,ColNumber,NullReal)
+             if (FUEL(K) .ne. NullReal) LFUEL(K) = .true.
+             FUEL(K) = IF_METRIC(FUEL(K),TMtoTI,HAtoACR)
+          end if
 
        end select
 
@@ -592,10 +605,10 @@ contains
           call HABTYP (KARD2,ARRAY2)
           if (ICL5.le.0) ICL5 = KODTYP
           if (KODTYP.ne.ICL5) then
-             if (LKECHO)write (JOSTND,50) ADJUSTR(CHAB),KODTYP
+             if (LKECHO)write (JOSTND,50) ADJUSTR(CHAB(:LENHAB)),KODTYP
              if (LKECHO)write (JOSTND,62) ADJUSTR(CPVREF)
           else
-             if (LKECHO)write (JOSTND,50) ADJUSTR(CHAB)
+             if (LKECHO)write (JOSTND,50) ADJUSTR(CHAB(:LENHAB))
              if (LKECHO)write (JOSTND,62) ADJUSTR(CPVREF)
           end if
           50 format (T12,'HABITAT/PV_CODE:',T29,A:&
@@ -606,7 +619,7 @@ contains
 
     if (Ecoregion_LI.gt.0) then
        CECOREG = ADJUSTL(CECOREG)
-       ECOREG = CECOREG(:4)
+       if (.not.CFG_LMETRICVAR) ECOREG = CECOREG(:4)
        if (VARACD.eq.'SN') then
           read (CECOREG,'(I10)',ERR = 41)  ISTANDDATA(54)
           goto 46
@@ -620,12 +633,24 @@ contains
           call HABTYP (KARD2,ARRAY2)
           if (ICL5.le.0) ICL5 = KODTYP
           if (KODTYP.ne.ICL5) then
-             if (LKECHO)write (JOSTND,51) ADJUSTR(CECOREG),KODTYP
+             if (LKECHO)write (JOSTND,51) ADJUSTR(CECOREG(:LENECO)),KODTYP
           else
-             if (LKECHO)write (JOSTND,51) ADJUSTR(CECOREG)
+             if (LKECHO)write (JOSTND,51) ADJUSTR(CECOREG(:LENECO))
           end if
           51 format (T12,'ECOLOGICAL UNIT:',T29,A:&
                &' CONVERTED TO CODE: ',I4)
+       else if (VARACD.eq.'BC') then
+          KODTYP = 0
+          ICL5 = 0
+          KARD12 = ADJUSTL(CECOREG(:LEN(CECOREG)))
+          call HABTYP (KARD12,0.)
+          CECOREG = TRIM(BEC%Region)// '-' //TRIM(BEC%PrettyName)
+          J = 20-LEN(TRIM(CECOREG))
+          do i = 1, j
+             CECOREG = ' ' // TRIM(CECOREG)
+          end do
+          if (LKECHO)write(JOSTND,39) TRIM(CECOREG)
+          39 format (T12,'BEC:',T20,A)
        end if
     end if
 
@@ -644,7 +669,8 @@ contains
     if (Elev_LI.ne.NullInt .and.&
          &ElevFT_LI.eq.NullInt) then
        if (RSTANDDATA(9).gt.0)ELEV = RSTANDDATA(9)
-       if (LKECHO)write(JOSTND,'(T12,''ELEVATION: '',T34,F6.1)') ELEV
+       if (LKECHO)write(JOSTND,'(T12,''ELEVATION: '',T34,F6.1)')&
+            &IF_METRIC(IF_METRIC(ELEV,FTtoM),100.)
     end if
     if (ElevFT_LI.ne.NullInt ) then
        if (RSTANDDATA(33).gt.0.)ELEV = RSTANDDATA(33)*.01
@@ -686,26 +712,45 @@ contains
        if (LKECHO)write(JOSTND,'(T12,''DG_TRANS: '',T34,I6)') IDG
     end if
     if (DGM_LI.ne.NullInt) then
-       if (RSTANDDATA(18).gt.0.)FINT = RSTANDDATA(18)
-       IFINT = IFIX(FINT)
-       if (LKECHO)write(JOSTND,'(T12,''DG_MEASURE: '',T36,F4.1)') FINT
+       if (CFG_LMETRICVAR) then
+          if (ISTANDDATA(18).gt.0.)IFINT = ISTANDDATA(18)
+          FINT = FLOAT(IFINT)
+          if (LKECHO)write(JOSTND,'(T12,''DG_MEASURE: '',T34,I6)') IFINT
+       else
+          if (RSTANDDATA(18).gt.0.)FINT = RSTANDDATA(18)
+          IFINT = IFIX(FINT)
+          if (LKECHO)write(JOSTND,'(T12,''DG_MEASURE: '',T36,F4.1)') FINT
+       end if
     end if
     if (HTT_LI.ne.NullInt) then
        IHTG = ISTANDDATA(19)
        if (LKECHO)write(JOSTND,'(T12,''HTG_TRANS: '',T34,I6)') IHTG
     end if
     if (HTM_LI.ne.NullInt) then
-       if (RSTANDDATA(20).gt.0.)FINTH = RSTANDDATA(20)
-       IFINTH = IFIX(FINTH)
-       if (LKECHO)write(JOSTND,'(T12,''HTG_MEASURE: '',T36,F4.1)')&
-            &FINTH
+       if (CFG_LMETRICVAR) then
+          if (ISTANDDATA(20).gt.0.)IFINTH = ISTANDDATA(20)
+          FINTH = FLOAT(IFINTH)
+          if (LKECHO)write(JOSTND,'(T12,''HTG_MEASURE: '',T34,I6)') IFINTH
+       else
+          if (RSTANDDATA(20).gt.0.)FINTH = RSTANDDATA(20)
+          IFINTH = IFIX(FINTH)
+          if (LKECHO)write(JOSTND,'(T12,''HTG_MEASURE: '',T36,F4.1)')&
+               &FINTH
+       end if
     end if
     if (Mort_LI.ne.NullInt) then
-       FINTM = RSTANDDATA(21)
+       if (CFG_LMETRICVAR) then
+          FINTM = FLOAT(ISTANDDATA(21))
+          if (FINTM.le.0.)FINTM = 5.
+          if (LKECHO)write(JOSTND,'(T12,''MORT_MEASURE: '',T34,I6)')&
+               &IFIX(FINTM)
+       else
+          FINTM = RSTANDDATA(21)
 
-       if (FINTM.le.0.)FINTM = 5.
-       if (LKECHO)write(JOSTND,'(T12,''MORT_MEASURE: '',T36,F4.1)')&
-            &FINTM
+          if (FINTM.le.0.)FINTM = 5.
+          if (LKECHO)write(JOSTND,'(T12,''MORT_MEASURE: '',T36,F4.1)')&
+               &FINTM
+       end if
     end if
 
     !     SITE SPECIES CODE PROCESSING
@@ -771,7 +816,7 @@ contains
              CSITECODE = NSP(ISISP,1)(1:2)
           end if
        end if
-       if (LKECHO)write(JOSTND,30) RSTANDDATA(35),TRIM(CSITECODE)
+       if (LKECHO)write(JOSTND,30) IF_METRIC(RSTANDDATA(35),FTtoM),TRIM(CSITECODE)
        30 format (T12,'SITE_INDEX: ',T34,F6.1,' FOR SPECIES: ',A)
 
     end if
@@ -779,13 +824,15 @@ contains
     if (MaxB_LI.ne.NullInt) then
        BAMAX = RSTANDDATA(22)
        if (BAMAX.gt.0.)LBAMAX = .true.
-       if (LKECHO)write(JOSTND,'(T12,''MAX_BA: '',T34,F6.1)') BAMAX
+       if (LKECHO)write(JOSTND,'(T12,''MAX_BA: '',T34,F6.1)')&
+            &IF_METRIC(BAMAX,FT2pACRtoM2pHA)
     end if
     if (MaxSDI_LI.ne.NullInt) then
        do I = 1,CFG_MAXSP
           SDIDEF(I) = RSTANDDATA(36)
        end do
-       if (LKECHO)write(JOSTND,'(T12,''MAX_SDI: '',T34,F6.1)')SDIDEF(1)
+       if (LKECHO)write(JOSTND,'(T12,''MAX_SDI: '',T34,F6.1)')&
+            &IF_METRIC(SDIDEF(1),1.0,ACRtoHA)
     end if
     if (Model_LI.ne.NullInt) then
        IMODTY = ISTANDDATA(25)
@@ -830,158 +877,18 @@ contains
 
     !     FUEL LOAD PARAMETERS
 
-    LFMYES = .false.
-    if (Fuel0_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_0_1_H: '',T32,F8.3)')&
-            &RSTANDDATA(39)
-    else
-       RSTANDDATA(39) = -1.
-    end if
-    if (Fuel1_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_1_3_H: '',T32,F8.3)')&
-            &RSTANDDATA(40)
-    else
-       RSTANDDATA(40) = -1.
-    end if
-    if (Fuel3_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_3_6_H: '',T32,F8.3)')&
-            &RSTANDDATA(41)
-    else
-       RSTANDDATA(41) = -1.
-    end if
-    if (Fuel6_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_6_12_H: '',T32,F8.3)')&
-            &RSTANDDATA(42)
-    else
-       RSTANDDATA(42) = -1.
-    end if
-    if (Fuel12_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_12_20_H: '',T32,F8.3)')&
-            &RSTANDDATA(43)
-    else
-       RSTANDDATA(43) = -1.
-    end if
-    if (FuelLt_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_LITTER: '',T32,F8.3)')&
-            &RSTANDDATA(44)
-    else
-       RSTANDDATA(44) = -1.
-    end if
-    if (FuelDf_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_DUFF: '',T32,F8.3)')&
-            &RSTANDDATA(45)
-    else
-       RSTANDDATA(45) = -1.
-    end if
-    if (Fuel025_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_0_25_H: '',T32,F8.3)')&
-            &RSTANDDATA(46)
-    else
-       RSTANDDATA(46) = -1.
-    end if
-    if (Fuel251_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_25_1_H: '',T32,F8.3)')&
-            &RSTANDDATA(47)
-    else
-       RSTANDDATA(47) = -1.
-    end if
-    if (Fuel20_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_20_35_H: '',T32,F8.3)')&
-            &RSTANDDATA(48)
-    else
-       RSTANDDATA(48) = -1.
-    end if
-    if (Fuel35_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_35_50_H: '',T32,F8.3)')&
-            &RSTANDDATA(49)
-    else
-       RSTANDDATA(49) = -1.
-    end if
-    if (Fuel50_LI.ne.NullInt) then
-       LFMYES = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_GT_50_H: '',T32,F8.3)')&
-            &RSTANDDATA(50)
-    else
-       RSTANDDATA(50) = -1.
-    end if
+    do K = 1,NFUEL
+       if (.not.LFUEL(K)) then
+          FUEL(K) = -1.
+       else if (LKECHO) then
+          write(JOSTND,'(T12,A,'': '',T32,F8.3)') TRIM(LISTED(K)),&
+               &IF_METRIC(FUEL(K),TItoTM,ACRtoHA)
+       end if
+    end do
+    LFMYES = any(LFUEL(:NHARD))
+    LFMYES2 = any(LFUEL(NHARD+1:))
 
-    LFMYES2 = .false.
-    if (FuelS025_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_0_25_S: '',T32,F8.3)')&
-            &RSTANDDATA(55)
-    else
-       RSTANDDATA(55) = -1.
-    end if
-    if (FuelS251_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_25_1_S: '',T32,F8.3)')&
-            &RSTANDDATA(56)
-    else
-       RSTANDDATA(56) = -1.
-    end if
-    if (FuelS1_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_1_3_S: '',T32,F8.3)')&
-            &RSTANDDATA(57)
-    else
-       RSTANDDATA(57) = -1.
-    end if
-    if (FuelS3_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_3_6_S: '',T32,F8.3)')&
-            &RSTANDDATA(58)
-    else
-       RSTANDDATA(58) = -1.
-    end if
-    if (FuelS6_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_6_12_S: '',T32,F8.3)')&
-            &RSTANDDATA(59)
-    else
-       RSTANDDATA(59) = -1.
-    end if
-    if (FuelS12_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_12_20_S: '',T32,F8.3)')&
-            &RSTANDDATA(60)
-    else
-       RSTANDDATA(60) = -1.
-    end if
-    if (FuelS20_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_20_35_S: '',T32,F8.3)')&
-            &RSTANDDATA(61)
-    else
-       RSTANDDATA(61) = -1.
-    end if
-    if (FuelS35_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_35_50_S: '',T32,F8.3)')&
-            &RSTANDDATA(62)
-    else
-       RSTANDDATA(62) = -1.
-    end if
-    if (FuelS50_LI.ne.NullInt) then
-       LFMYES2 = .true.
-       if (LKECHO)write(JOSTND,'(T12,''FUEL_GT_50_S: '',T32,F8.3)')&
-            &RSTANDDATA(63)
-    else
-       RSTANDDATA(63) = -1.
-    end if
-
-    if (StdOrgCd_LI.ne.NullInt) ISTDORG = ISTANDDATA(64)
+    if (StdOrgCd_LI.ne.NullInt .and. .not.CFG_LMETRICVAR) ISTDORG = ISTANDDATA(64)
 
     !     FUEL MODEL
 
@@ -1055,11 +962,11 @@ contains
             &  ''REFERENCE OR PHOTO CODE, FUELS PHOTO DATA IGNORED.'')')
     end if
 
-    if (LFMLK.and.LFMYES) call OPNEW(I,1,2521,12,RSTANDDATA(39))
+    if (LFMLK.and.LFMYES) call OPNEW(I,1,2521,12,FUEL)
     if (LFMYES.and..not. LFMLK) write(JOSTND,&
          &'(T12,''FIRE MODEL NOT LINKED, FUELS DATA IGNORED.'')')
 
-    if (LFMLK.and.LFMYES2) call OPNEW(I,1,2553,9,RSTANDDATA(55))
+    if (LFMLK.and.LFMYES2) call OPNEW(I,1,2553,9,FUEL(NHARD+1))
     if (LFMYES2.and..not. LFMLK) write(JOSTND,&
          &'(T12,''FIRE MODEL NOT LINKED, SOFT FUELS DATA IGNORED.'')')
 
@@ -1077,6 +984,6 @@ contains
     if (LKECHO)write(JOSTND,'(T12,''END OF DATA BASE READ.'')')
 
     return
-  end subroutine DBSSTANDIN_VDBSQLITE
+  end subroutine DBSSTANDIN_FAMILY
 
-end module DBSSTANDIN_VDBSQLITE_MOD
+end module DBSSTANDIN_FAMILY_MOD

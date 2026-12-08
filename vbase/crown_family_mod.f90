@@ -10,7 +10,7 @@
 ! these equation forms:
 !
 !   LIVE_BASAL_AREA     CS, LS, NE and ON: stand basal area and diameter
-!   LIVE_STAND_DENSITY  BM, EC, SN, SO and UT: a Weibull distribution of
+!   LIVE_STAND_DENSITY  BM, EC, SN, SO, TT and UT: a Weibull distribution of
 !                       crown ratios set by the relative stand density
 !   LIVE_PLOT_DENSITY   CA, NC, OC, OP, PN and WC: the same distribution,
 !                       with redwood and giant sequoia from the density
@@ -19,7 +19,7 @@
 !                       intercepts. Most EM species use the Weibull or
 !                       crown-length equations of other variants.
 !
-! AK, BC, CI, CR, IE, TT and WS keep their own implementations.
+! AK, BC, CI, CR, IE and WS keep their own implementations.
 !
 ! Upstream provenance (USDAForestService/ForestVegetationSimulator).
 ! Last reconciled upstream commit: c2105365 (MRG01).
@@ -36,11 +36,12 @@
 !   CROWN_PN  pn/crown.f         OP, PN, WC | vbase/crown_pn_mod.f90
 !   CROWN_SN  sn/crown.f         SN
 !   CROWN_SO  so/crown.f         SO
+!   CROWN_TT  tt/crown.f         TT
 !   CROWN_UT  ut/crown.f         UT
 ! OC, OP and WC also replace oc/crown.f, op/crown.f and wc/crown.f.
 module CROWN_FAMILY_MOD
   use NATIVE_EXTENTS_MOD, only: MAXSP_BM, MAXSP_CA, MAXSP_CS, MAXSP_EC, MAXSP_EM, MAXSP_KT, MAXSP_LS, MAXSP_NC, &
-       &MAXSP_NE, MAXSP_ON, MAXSP_PN, MAXSP_SN, MAXSP_SO, MAXSP_UT, MAXSP_WC
+       &MAXSP_NE, MAXSP_ON, MAXSP_PN, MAXSP_SN, MAXSP_SO, MAXSP_TT, MAXSP_UT, MAXSP_WC
   implicit none
   private
   public :: CROWN_FAMILY, CRCONS_FAMILY, CRMULT, CRDLOW, CRDHI, ICRFLG
@@ -50,7 +51,7 @@ module CROWN_FAMILY_MOD
   ! CRNMULT settings by species: multiplier, diameter limits and the flag
   ! that ends the multiplier after the inventory crowns are dubbed. They
   ! persist between calls and stands. A process runs one variant, so the
-  ! variants can share the storage, as do the separate BC, CI, CR, IE, TT and
+  ! variants can share the storage, as do the separate BC, CI, CR, IE and
   ! WS routines. AK keeps its own copy in CRCOEF_MOD. Restart files hold them.
   real, save    :: CRMULT(MAXSP) = 1.0, CRDLOW(MAXSP) = 0.0, CRDHI(MAXSP) = 99.0
   integer, save :: ICRFLG(MAXSP) = 0
@@ -59,7 +60,7 @@ module CROWN_FAMILY_MOD
   real, save :: CRNEW(MAXTRE)
 
   ! Reported when debugging: the basal-area term in LS and ON, and the
-  ! height after growth of the last live woodland tree in UT.
+  ! height after growth of the last live woodland tree in TT and UT.
   real, save :: DEN, HF
 
   ! Diameter rank of each record (1=SMALL, ITRN=LARGE).
@@ -394,6 +395,65 @@ module CROWN_FAMILY_MOD
        &-0.01604, -0.00636, -0.01604, -0.01516, -0.01604,&
        &-0.01604, -0.02247, -0.01604, -0.01604, -0.01604,&
        &-0.01604,  0.00000, -0.01604/
+
+  ! SPECIES ORDER FOR TETONS VARIANT:
+
+  !  1=WB,  2=LM,  3=DF,  4=PM,  5=BS,  6=AS,  7=LP,  8=ES,  9=AF, 10=PP,
+  ! 11=UJ, 12=RM, 13=BI, 14=MM, 15=NC, 16=MC, 17=OS, 18=OH
+
+  ! VARIANT EXPANSION:
+  ! BS USES ES EQUATIONS FROM TT
+  ! PM USES PI (COMMON PINYON) EQUATIONS FROM UT
+  ! PP USES PP EQUATIONS FROM CI
+  ! UJ AND RM USE WJ (WESTERN JUNIPER) EQUATIONS FROM UT
+  ! BI USES BM (BIGLEAF MAPLE) EQUATIONS FROM SO
+  ! MM USES MM EQUATIONS FROM IE
+  ! NC AND OH USE NC (NARROWLEAF COTTONWOOD) EQUATIONS FROM CR
+  ! MC USES MC (CURL-LEAF MTN-MAHOGANY) EQUATIONS FROM SO
+  ! OS USES OT (OTHER SP.) EQUATIONS FROM TT
+  real, save, dimension(MAXSP_TT) :: WEIBA_TT, WEIBB0_TT, WEIBB1_TT, WEIBC0_TT, WEIBC1_TT, C0_TT, C1_TT
+  ! WEIBULL 'A' PARAMETER BY SPECIES
+  data WEIBA_TT/&
+       &1.0,      1.0,      1.0,      0.0,      1.0,&
+       &0.0,      0.0,      1.0,      1.0,      0.0,&
+       &0.0,      0.0,      0.0,      0.0,      0.0,&
+       &0.0,      1.0,      0.0/
+  ! WEIBULL 'B' PARAMETER EQUATION CONSTANT COEFFICIENT
+  data WEIBB0_TT/&
+       &-0.82631, -0.82631, -0.24217,      0.0, -0.90648,&
+       &-0.08414,  0.17162, -0.90648, -0.89553,  0.24916,&
+       &0.0,      0.0, -0.23830, -0.08414,      0.0,&
+       &-0.23830, -0.26595,      0.0/
+  ! WEIBULL 'B' PARAMETER EQUATION SLOPE COEFFICIENT
+  data WEIBB1_TT/&
+       &1.06217,  1.06217,  0.96529,      0.0,  1.08122,&
+       &1.14765,  1.07338,  1.08122,  1.07728,  1.04831,&
+       &0.0,      0.0,  1.18016,  1.14765,      0.0,&
+       &1.18016,  0.98326,      0.0/
+  ! WEIBULL 'C' PARAMETER EQUATION CONSTANT COEFFICIENT
+  data WEIBC0_TT/&
+       &3.31429,  3.31429, -7.94832,      0.0,  3.48889,&
+       &2.77500,  3.15000,  3.48889,  1.74621,     4.36,&
+       &0.0,      0.0,     3.04,  2.77500,      0.0,&
+       &3.04, -7.00555,      0.0/
+  ! WEIBULL 'C' PARAMETER EQUATION SLOPE COEFFICIENT
+  data WEIBC1_TT/&
+       &0.0,      0.0,  1.93832,      0.0,      0.0,&
+       &0.0,      0.0,      0.0,  0.29052,      0.0,&
+       &0.0,      0.0,      0.0,      0.0,      0.0,&
+       &0.0,  1.60411,      0.0/
+  ! CR=F(SDI) EQUATION CONSTANT COEFFICIENT
+  data C0_TT/&
+       &6.19911,  6.19911,  7.46296,      0.0,  6.81087,&
+       &4.01678,  6.00567,  6.81087,  7.65751,  6.41166,&
+       &0.0,      0.0,  4.62512,  4.01678,      0.0,&
+       &4.62512,  7.92810,      0.0/
+  ! CR=F(SDI) EQUATION SLOPE COEFFICIENT
+  data C1_TT/&
+       &-.02216, -0.02216, -0.02944,      0.0, -0.01037,&
+       &-0.01516, -0.03520, -0.01037, -0.03513, -0.02041,&
+       &0.0,      0.0, -0.01604, -0.01516,      0.0,&
+       &-0.01604, -0.06298,      0.0/
 
   ! SPECIES ORDER FOR UTAH VARIANT:
   
@@ -952,6 +1012,7 @@ contains
     real    :: H,TPCCF,TPCT
     real    :: PRD,QMDPLT
     logical :: CRVAR,EMVAR,LPIJU,NIVAR,UTTVAR
+    logical :: WOODLAND,DUBBED,COTTONWOOD
 
     ! Check whether debugging is enabled
     call DBCHK (DEBUG,'CROWN',5,ICYC)
@@ -1004,7 +1065,7 @@ contains
     select case (CFG_VARIANTCD)
     case ('CS','LS','NE','ON')
        call LIVE_BASAL_AREA(DEBUG)
-    case ('BM','EC','SN','SO','UT')
+    case ('BM','EC','SN','SO','TT','UT')
        call LOAD_RANKS(DEBUG)
        call LIVE_STAND_DENSITY(DEBUG)
     case ('CA','NC','OC','OP','PN','WC')
@@ -1061,21 +1122,21 @@ contains
              call DUBSCR(ISPC,D,H,CR,TPCT,TPCCF)
              ICRI = INT(CR*100.0 + 0.5)
           end if
-       case ('UT')
+       case ('TT','UT')
           H = HT(I)
-          select case(ISPC)
-          case(17:19,22)
-             call WOODLAND_LENGTH(ISPC.eq.18.or. ISPC.eq.19.or. ISPC.eq.22,H,CL)
+          call WOODLAND_SPECIES(ISPC,WOODLAND,DUBBED,COTTONWOOD)
+          if (DUBBED) then
+             call WOODLAND_LENGTH(COTTONWOOD,H,CL)
              ICRI = INT((CL/H)*100. + 0.5)
              if (DEBUG)write(JOSTND,*)' I,H,BA,CL,ICRI= ',&
                   &I,H,BA,CL,ICRI
-          case default
+          else
              TPCT = PCT(I)
              IITRE = ITRE(I)
              TPCCF = PCCF(IITRE)
              call DUBSCR (ISPC,D,H,CR,TPCT,TPCCF)
              ICRI = INT(CR*100.0 + 0.5)
-          end select
+          end if
        case ('BM','EC','SO')
           H = HT(I)
           TPCT = PCT(I)
@@ -1095,7 +1156,7 @@ contains
 
     80 continue
     select case (CFG_VARIANTCD)
-    case ('EM','UT')
+    case ('EM','TT','UT')
        if (DEBUG)write(JOSTND,9110)ITRN,(ICR(JJ),JJ = 1,ITRN)
        9110 format(/' LEAVING CROWN 9010 FORMAT ITRN,ICR= ',I10,/,&
             &43(1H ,32I4,/))
@@ -1240,7 +1301,7 @@ contains
     if (DEBUG) then
        FMT9004 = "(' CRMAX=',F10.2,' CRLN=',F10.2,' ICRI=',I10,' I=',I5,' CRNEW=',F10.2,' CHG=',F10.3)"
        FMT9030 = "(' IN CROWN 9030 I,ITRUNC,NORMHT,HN,HD,ICRI,CL = ',3I5,2F10.3,I5,F10.3)"
-       if (CFG_VARIANTCD .eq. 'UT') then
+       if (CFG_VARIANTCD .eq. 'TT' .or. CFG_VARIANTCD .eq. 'UT') then
           FMT9004 = "(/' CRMAX=',F10.2,' CRLN=',F10.2,' ICRI=',I10,' I=',I5,' CRNEW=',F10.2,' CHG=',F10.3)"
           FMT9030 = "(/'  IN CROWN 9030 I,ITRUNC,NORMHT,HN,HD,ICRI,CL = ',3I5,2F10.3,I5,F10.3)"
        end if
@@ -1286,7 +1347,7 @@ contains
 
     ! IF NEW CROWN EXCEEDS MAX POSSIBLE LIMIT IT TO MAX POSSIBLE
 
-    if (CFG_VARIANTCD .eq. 'UT') then
+    if (CFG_VARIANTCD .eq. 'TT' .or. CFG_VARIANTCD .eq. 'UT') then
        if (ICRI.lt.10.and. CRMULT(ISPC).eq.1.0)ICRI = INT(CRMAX+0.5)
        if (real(ICRI).gt.CRMAX) ICRI = INT(CRMAX+0.5)
     else
@@ -1473,7 +1534,8 @@ contains
 
   subroutine WEIBULL_PARAMETERS(ISPC,RELSDI,ACRNEW,A,B,C)
     use VARCFG_MOD, only: CFG_VARIANTCD
-    use PLOT_MOD, only: SDIAC, SDIDEF
+    use PLOT_MOD, only: BA, SDIAC, SDIDEF
+    use CONTRL_MOD, only: BAMAX
     implicit none
 
     integer, intent(in) :: ISPC
@@ -1484,7 +1546,16 @@ contains
     else
        RELSDI = 1.0
     end if
+
+    ! TT's ponderosa pine uses the basal area maximum when there is one.
+
+    if (CFG_VARIANTCD .eq. 'TT') then
+       if (ISPC.eq.10.and. BAMAX.gt.0.) RELSDI = BA / BAMAX
+    end if
     if (RELSDI .gt.1.5)RELSDI = 1.5
+    if (CFG_VARIANTCD .eq. 'TT') then
+       if (ISPC.eq.17.and. RELSDI.gt.1.0) RELSDI = 1.0
+    end if
     if (CFG_VARIANTCD .eq. 'UT') then
        if ((ISPC.eq.5.or. ISPC.eq.23) .and. RELSDI.gt.1.0) RELSDI = 1.0
     end if
@@ -1503,6 +1574,8 @@ contains
        call EVALUATE(IMAP_PN(ISPC),C0_PN,C1_PN,WEIBA_PN,WEIBB0_PN,WEIBB1_PN,WEIBC0_PN,WEIBC1_PN)
     case ('SO')
        call EVALUATE(ISPC,C0_SO,C1_SO,WEIBA_SO,WEIBB0_SO,WEIBB1_SO,WEIBC0_SO,WEIBC1_SO)
+    case ('TT')
+       call EVALUATE(ISPC,C0_TT,C1_TT,WEIBA_TT,WEIBB0_TT,WEIBB1_TT,WEIBC0_TT,WEIBC1_TT)
     case ('UT')
        call EVALUATE(ISPC,C0_UT,C1_UT,WEIBA_UT,WEIBB0_UT,WEIBB1_UT,WEIBC0_UT,WEIBC1_UT)
     case ('WC')
@@ -1517,6 +1590,12 @@ contains
        end if
     case ('EM','UT')
        if (B .lt.1.0) B = 1.0
+    case ('TT')
+       if (ISPC .eq.10) then
+          if (B .lt.3.0) B = 3.0
+       else
+          if (B .lt.1.0) B = 1.0
+       end if
     case default
        if (B .lt.3.0) B = 3.0
     end select
@@ -1636,9 +1715,36 @@ contains
     if (CL .gt. HF) CL = HF
   end subroutine WOODLAND_LENGTH
 
-  ! Live trees of BM, EC, SN, SO and UT. DUBSCR dubs inventory trees below
-  ! 1 inch, except in SN. UT uses the woodland crown lengths for pinyon,
-  ! juniper, oak and cottonwood.
+  ! TT and UT species that use the woodland crown lengths (WOODLAND), those
+  ! that also use them for small inventory trees and dead trees (DUBBED), and
+  ! those with the cottonwood equation.
+
+  subroutine WOODLAND_SPECIES(ISPC,WOODLAND,DUBBED,COTTONWOOD)
+    use VARCFG_MOD, only: CFG_VARIANTCD
+    implicit none
+
+    integer, intent(in)  :: ISPC
+    logical, intent(out) :: WOODLAND,DUBBED,COTTONWOOD
+
+    select case (CFG_VARIANTCD)
+    case ('TT')
+       WOODLAND = any(ISPC.eq.[4,11,12,15,18])
+       DUBBED = any(ISPC.eq.[15,18])
+       COTTONWOOD = any(ISPC.eq.[15,18])
+    case ('UT')
+       WOODLAND = any(ISPC.eq.[11,12,13,14,15,16,17,18,19,22,24])
+       DUBBED = any(ISPC.eq.[17,18,19,22])
+       COTTONWOOD = any(ISPC.eq.[18,19,22])
+    case default
+       WOODLAND = .false.
+       DUBBED = .false.
+       COTTONWOOD = .false.
+    end select
+  end subroutine WOODLAND_SPECIES
+
+  ! Live trees of BM, EC, SN, SO, TT and UT. DUBSCR dubs inventory trees
+  ! below 1 inch, except in SN. TT and UT use the woodland crown lengths for
+  ! pinyon, juniper, oak and cottonwood.
 
   subroutine LIVE_STAND_DENSITY(DEBUG)
     use VARCFG_MOD, only: CFG_VARIANTCD, CFG_MAXSP
@@ -1654,6 +1760,7 @@ contains
     integer :: I,I1,I2,I3,ICRI,IITRE,IMCREQ,ISPC
     real    :: A,ACRNEW,B,C,CL,CR,D,H,RELSDI,TPCCF,TPCT,X
     real    :: CHG
+    logical :: WOODLAND,DUBBED,COTTONWOOD
 
     ! Each variant keeps the layout of its debug report.
 
@@ -1675,7 +1782,7 @@ contains
     case ('SO')
        FMT9001 = "(' IN CROWN 9001 ISPC,SDIAC,ORMSQD,RELSDI,ACRNEW,A,B,','C,SDIDEF = '/"//&
             &"1X,I5,F8.2,F8.4,F8.2,F8.2,4F10.4)"
-    case ('UT')
+    case ('TT','UT')
        FMT35 = "(/' ICR(',I4,') WAS CALCULATED ELSEWHERE AND IS ',I4)"
        FMT9001 = "(/' IN CROWN 9001 WRITE ISPC,SDIAC,ORMSQD,RELSDI,ACRNEW,A,B C,SDIDEF = ',/,"//&
             &"' ',I5,F8.2,F8.4,F8.2,F8.2,4F10.4)"
@@ -1688,6 +1795,7 @@ contains
        I1 = ISCT(ISPC,1)
        if (I1.eq.0) go to 70
        I2 = ISCT(ISPC,2)
+       call WOODLAND_SPECIES(ISPC,WOODLAND,DUBBED,COTTONWOOD)
        if (CFG_VARIANTCD .eq. 'SN') then
           call SN_WEIBULL_PARAMETERS(ISPC,RELSDI,ACRNEW,A,B,C,IMCREQ)
           if (DEBUG) write(JOSTND,FMT9001) ISPC,SDIAC,ORMSQD,RELSDI,&
@@ -1726,40 +1834,36 @@ contains
              if (D.lt.1.0.and. LSTART) go to 58
           end if
 
-          !  PINYON, JUNIPER, AND OAK FROM CR VARIANT
+          !  PINYON, JUNIPER, OAK AND COTTONWOOD FROM CR VARIANT
 
-          if (CFG_VARIANTCD .eq. 'UT') then
-             select case(ISPC)
-             case(11:19,22,24)
-                HF = H + HTG(I)
-                call WOODLAND_LENGTH(ISPC.eq.18.or. ISPC.eq.19.or. ISPC.eq.22,HF,CL)
-                CRNEW(I) = (CL/HF)*100.
-                if (DEBUG)write(JOSTND,*)' I,HF,BA,CL,CRNEW= ',&
-                     &I,HF,BA,CL,CRNEW(I)
-                go to 50
-             end select
+          if (WOODLAND) then
+             HF = H + HTG(I)
+             call WOODLAND_LENGTH(COTTONWOOD,HF,CL)
+             CRNEW(I) = (CL/HF)*100.
+             if (DEBUG)write(JOSTND,*)' I,HF,BA,CL,CRNEW= ',&
+                  &I,HF,BA,CL,CRNEW(I)
+          else
+
+             !  CALCULATE THE PREDICTED CURRENT CROWN RATIO
+
+             call RANKED_POSITION(I,RELSDI,X)
+             if (CFG_VARIANTCD .eq. 'SN') then
+                if (DEBUG) write(JOSTND,*)' IN CROWN ACRNEW, A,B,C', ACRNEW, A,B,C
+             end if
+             if (X .lt..05) X = .05
+             if (X .gt..95) X = .95
+             CRNEW(I) = A + B*((-1.0*ALOG(1-X))**(1.0/C))
+
+             !  WRITE DEBUG INFO IF DESIRED
+
+             if (DEBUG)write(JOSTND,FMT9002) I,X,CRNEW(I),ICR(I)
+
+             ! SN's mean crown ratio is already a percentage.
+
+             if (CFG_VARIANTCD .ne. 'SN') then
+                CRNEW(I) = CRNEW(I)*10.0
+             end if
           end if
-
-          !  CALCULATE THE PREDICTED CURRENT CROWN RATIO
-
-          call RANKED_POSITION(I,RELSDI,X)
-          if (CFG_VARIANTCD .eq. 'SN') then
-             if (DEBUG) write(JOSTND,*)' IN CROWN ACRNEW, A,B,C', ACRNEW, A,B,C
-          end if
-          if (X .lt..05) X = .05
-          if (X .gt..95) X = .95
-          CRNEW(I) = A + B*((-1.0*ALOG(1-X))**(1.0/C))
-
-          !  WRITE DEBUG INFO IF DESIRED
-
-          if (DEBUG)write(JOSTND,FMT9002) I,X,CRNEW(I),ICR(I)
-
-          ! SN's mean crown ratio is already a percentage.
-
-          if (CFG_VARIANTCD .ne. 'SN') then
-             CRNEW(I) = CRNEW(I)*10.0
-          end if
-          50 continue
           call CHANGE_CROWN_RATIO(I,ISPC,DEBUG,.false.,CHG,ICRI)
           go to 59
 
@@ -1768,27 +1872,23 @@ contains
 
           58 continue
           if (ICR(I) .ne.0) go to 60
-          if (CFG_VARIANTCD .eq. 'UT') then
-             select case(ISPC)
-             case(17:19,22)
-                HF = H + HTG(I)
-                call WOODLAND_LENGTH(ISPC.eq.18.or. ISPC.eq.19.or. ISPC.eq.22,HF,CL)
-                ICRI = INT((CL/HF)*100. + 0.5)
-                if (DEBUG)write(JOSTND,*)' I,HF,BA,CL,CRNEW= ',&
-                     &I,HF,BA,CL,CRNEW(I)
-                go to 57
-             end select
-          end if
-          TPCT = PCT(I)
-          TPCCF = PCCF(IITRE)
-          call DUBSCR(ISPC,D,H,CR,TPCT,TPCCF)
-          if (CFG_VARIANTCD .eq. 'SO') then
-             if (DEBUG) write(JOSTND,*) 'RETURN FORM DUBSCR IN CROWN'
+          if (DUBBED) then
+             HF = H + HTG(I)
+             call WOODLAND_LENGTH(COTTONWOOD,HF,CL)
+             ICRI = INT((CL/HF)*100. + 0.5)
+             if (DEBUG)write(JOSTND,*)' I,HF,BA,CL,CRNEW= ',&
+                  &I,HF,BA,CL,CRNEW(I)
           else
-             if (DEBUG) write(JOSTND,*) 'RETURN FROM DUBSCR IN CROWN'
+             TPCT = PCT(I)
+             TPCCF = PCCF(IITRE)
+             call DUBSCR(ISPC,D,H,CR,TPCT,TPCCF)
+             if (CFG_VARIANTCD .eq. 'SO') then
+                if (DEBUG) write(JOSTND,*) 'RETURN FORM DUBSCR IN CROWN'
+             else
+                if (DEBUG) write(JOSTND,*) 'RETURN FROM DUBSCR IN CROWN'
+             end if
+             ICRI = INT(CR*100.0+0.5)
           end if
-          ICRI = INT(CR*100.0+0.5)
-          57 continue
           if (DBH(I).ge.CRDLOW(ISPC) .and. DBH(I).le.CRDHI(ISPC))&
                &ICRI = INT(real(ICRI) * CRMULT(ISPC))
 

@@ -42,7 +42,7 @@ ORIGINAL = "c210536536d81fd9b46dccb9a571f0de1e55e944"
 # original F77 source, original label). MOD12 + SP10 moved BECSET, BC's SITSET
 # and the shared MORTS into modules, SP11 + MOD14 the metric FMIN, FMFOUT and
 # FMPOFL, and SP08 + MOD14 the climate CLIN and BC's metric MISPRT, which
-# shifted their lines. FMFOUT, FMPOFL and MISPRT have since been merged. The line picks
+# shifted their lines. FMIN, FMFOUT, FMPOFL and MISPRT have since been merged. The line picks
 # the right statement where a consolidated file holds more than one FORMAT with the label.
 FORMATS = [
     ("canada/bc/becset_mod.f90", "31", 1241, "canada/bc/becset.f", "31"),
@@ -52,7 +52,7 @@ FORMATS = [
     ("canada/bc/sitset_bc_mod.f90", "57", 262, "canada/bc/sitset.f", "57"),
     ("clim/base/clin_base_mod.f90", "9106", 113, "metric/clim/clin.f", "106"),
     ("fire/base/fmsrecord_mod.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
-    ("metric/fire/base/fmin_metric_mod.f90", "5610", 1371, "metric/fire/base/fmin.f", "5610"),
+    ("vbase/fmin_family_mod.f90", "5610", 1397, "metric/fire/base/fmin.f", "5610"),
     ("vbase/fmfout_family_mod.f90", "318", 417, "metric/fire/vbase/fmfout.f", "318"),
     ("vbase/fmpofl_family_mod.f90", "132", 464, "metric/fire/vbase/fmpofl.f", "132"),
     ("vbase/misprt_family_mod.f90", "2905", 1128, "metric/newmist/misprt.f", "905"),

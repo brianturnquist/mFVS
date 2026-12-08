@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 152 entries. The tasks below cover 106. The other 46 were
+FOUND_BUGS.md has 155 entries. The tasks below cover 109. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -476,6 +476,11 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   **After the commit, set `CORRECTED_REFERENCE` to it,** because two of the new decks crash
   older builds.
 
+- [ ] **FIX11: defects found in MRG03v.**
+  - [ ] 153 (BC, ON): apply FMORTMLT's multiplier and diameter limits.
+  - [ ] 154: do not stop on SNAGINIT with a species group.
+  - [ ] 155: do not stop when SNAGBRK's second period is not longer than the first.
+
 ## Phase 2: finish the merges
 
 **Method.** Write one routine per family, with each variant's coefficients in
@@ -522,11 +527,22 @@ Each needs its FIX03 bug fixed first. These ten replace 19 files.
   - In BC and ON, the message "FVSSTAND FILE DID NOT OPEN" loses its leading blank.
   - FMPOFL keeps separate metric headers, because their columns differ.
 
-- [ ] **MRG03v: FMIN.** Two files into one, all defaults (103). It is the
+- [x] **MRG03v: FMIN.** Two files into one, all defaults (103). It is the
   largest keyword reader left, so write its decks first, as for INITRE.
-- [ ] **MRG03w: TT CROWN.** Move it into the merged CROWN (104).
-- [ ] **MRG03x: DBSSTANDIN.** Two files into one, all defaults (105).
-- [ ] **MRG03y: NE FMCBA.** Move it into the merged FMCBA (111).
+- [x] **MRG03w: TT CROWN.** Move it into the merged CROWN (104).
+- [x] **MRG03x: DBSSTANDIN.** Two files into one, all defaults (105).
+- [x] **MRG03y: NE FMCBA.** Move it into the merged FMCBA (111).
+
+  *MRG03v–y done 8 December 2026.* Six files are gone, replaced by two. All 24 defaults match
+  `7c60599e`, now `CORRECTED_REFERENCE`, with Make and CMake. All 16,117 state checkpoints, all
+  merged families, and the API, memory-table and donor checks pass.
+  - `check_reader_families.py` gives generated fire keywords and SQLite stand tables (2,400
+    cases) to the old and new FMIN and DBSSTANDIN in a live library. Output and storage match.
+  - The new `base/units_mod.f90` chooses U.S. or metric values and text. MRG04b can use it.
+  - DBSSTANDIN reads its 21 fuel columns from a table. The metric fuel names and whole-year
+    measurement periods are kept.
+  - FMORTMLT stopped BC and ON when echoed. The merged format has the missing comma. The rest of
+    bug 153 is kept for FIX11.
 
 ### MRG04: the remaining families
 

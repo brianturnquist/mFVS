@@ -3471,7 +3471,7 @@ table these variants use, has no fire-type column.
 **Variants.** Both the imperial and metric fire keyword readers.
 
 **Location.** `fire/base/fmin_base_mod.f90` and
-`metric/fire/base/fmin_metric_mod.f90`. Both set LOK true before checking
+`metric/fire/base/fmin_metric_mod.f90`, now `vbase/fmin_family_mod.f90`. Both set LOK true before checking
 field 2. If this field is blank, neither branch sets IFMD or clears LOK.
 Omitted fuel parameters then read SURFVL and FMLOAD with the unset IFMD.
 PRMS(1) is still the missing-value sentinel of −1.
@@ -4342,3 +4342,41 @@ square root of intensity plus wind cubed, so fuels too wet to burn and no wind g
 **Confirmation.** `IEFix10` stopped in FMPOFL.
 
 **Status.** Repaired 7 December 2026 (FIX10). Scorch height is zero when there is no intensity.
+
+## 153. FMORTMLT does not work in BC and ON
+
+**Variants.** BC and ON. Also in official FVS (`metric/fire/base/fmin.f:2534-2552`).
+
+**Location.** `vbase/fmin_family_mod.f90`, option 54. The metric reader scheduled a multiplier of 1.0 for
+all diameters, whatever the user entered. It converted the diameter limits only when they were blank, and
+it rejected the keyword unless both were given. A comma was also missing in the format that echoes the keyword.
+
+**Confirmation.** With both limits, BC stopped with "Missing comma between descriptors". With NOECHO it
+scheduled 1.0 instead of 0.5. Without limits it gave FVS04. IE accepts all three.
+
+**Status.** Partly repaired 8 December 2026. The merged format (MRG03v) has the comma, so BC and ON no
+longer stop. The multiplier and limits are still ignored.
+
+## 154. SNAGINIT with a species group stops the run
+
+**Variants.** All 24. Also in official FVS (`fire/base/fmin.f`, option 22).
+
+**Location.** `fire/base/fminkeys_mod.f90`, FMKSNAGINIT. A group gives a negative species number, which
+FMSNAG uses as an array index.
+
+**Confirmation.** IE and BC decks with SNAGINIT for a group stopped with a segmentation fault. The same
+record for species 1 ran.
+
+**Status.** Open.
+
+## 155. SNAGBRK stops when the second period is not longer than the first
+
+**Variants.** All 24. Also in official FVS (`fire/base/fmin.f:540`).
+
+**Location.** `fire/base/fminkeys_mod.f90`, FMKSNAGBRK. If the years to 30 percent height are not more than
+the years to 50 percent, they are set 0.001 year later. `(0.3/0.5)**1000` then underflows, and underflow
+stops the run.
+
+**Confirmation.** IE and BC stopped with 10 years for both. With 10 and 30 years they ran.
+
+**Status.** Open.

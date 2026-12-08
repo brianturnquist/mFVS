@@ -1,20 +1,42 @@
-!======================!
-!   fire/base : fmin   !
-!======================!
-! AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT,
-! UT, WC, WS implementation of FMIN, FMKEY, FMKEYDMP, FMKEYRDR (SP11 + MOD14),
-! renamed FMIN_BASE, FMKEY_BASE, FMKEYDMP_BASE, FMKEYRDR_BASE. Each of these
-! variants' BINDIMPL routine binds them to the dispatcher in
-! dispatch/fmin_mod.f90 when the program is loaded; callers use the dispatcher.
-! The bodies are unchanged.
-module FMIN_BASE_MOD
+!==============================!
+!   Read fire model keywords   !
+!==============================!
+! FMIN reads the keywords between FMIN and END. FMKEY returns a keyword's name,
+! FMKEYDMP lists a rejected record and FMKEYRDR reads the next record. The
+! handlers that were already shared are in fire/base/fminkeys_mod.f90.
+! BC and ON read and print metric units, and have two more keywords, USECFIM
+! and CFIMCALC.
+!
+! Upstream provenance (USDAForestService/ForestVegetationSimulator).
+! Last reconciled upstream commit: 5d725206.
+!   FMIN_BASE    fire/base/fmin.f         AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS
+!   FMIN_METRIC  metric/fire/base/fmin.f  BC, ON
+module FMIN_FAMILY_MOD
+  use UNITS_MOD, only: IF_METRIC, UNIT_TEXT
   implicit none
   private
-  public :: FMIN_BASE, FMKEY_BASE, FMKEYDMP_BASE, FMKEYRDR_BASE
+  public :: FMIN_FAMILY, FMKEY_FAMILY, FMKEYDMP_FAMILY, FMKEYRDR_FAMILY
+
+  ! The U.S. variants use the first 54 keywords.
+  integer, parameter :: KWCNT = 56, KWCNT_US = 54
+  character(len=8), parameter :: TABLE(KWCNT) = (/&
+       &'SALVSP  ','END     ','SVIMAGES','BURNREPT','MOISTURE',&
+       &'SIMFIRE ','FLAMEADJ','POTFIRE ','SNAGFALL','SNAGBRK ',&
+       &'SNAGDCAY','SNAGOUT ','SNAGCLAS','LANDOUT ','FUELOUT ',&
+       &'FUELDCAY','DUFFPROD','MOREOUT ','FUELPOOL','SALVAGE ',&
+       &'FUELINIT','SNAGINIT','PILEBURN','SNAGPBN ','FUELTRET',&
+       &'STATFUEL','FUELREPT','MORTREPT','FUELMULT','POTFMOIS',&
+       &'SNAGSUM ','MORTCLAS','DROUGHT ','FUELMOVE','POTFWIND',&
+       &'POTFTEMP','SNAGPSFT','FUELMODL','DEFULMOD','CANCALC ',&
+       &'POTFSEAS','POTFPAB ','SOILHEAT','CARBREPT','CARBCUT ',&
+       &'CARBCALC','CANFPROF','FUELFOTO','FIRECALC','FMODLIST',&
+       &'DWDVLOUT','DWDCVOUT','FUELSOFT','FMORTMLT','USECFIM ',&
+       &'CFIMCALC'/)
 
 contains
 
-  subroutine FMIN_BASE (ICALL,NSP,LKECHO)
+  subroutine FMIN_FAMILY (ICALL,NSP,LKECHO)
+    use VARCFG_MOD, only: CFG_LMETRICVAR
     use CMDLINE_MOD, only: fvsGetRtnCode
     use KEYDMP_MOD, only: KEYDMP
     use FNDKEY_MOD, only: FNDKEY
@@ -35,16 +57,17 @@ contains
     use OPNEWC_MOD, only: OPNEWC
     use OPNEW_MOD, only: OPNEW
     use SPDECD_MOD, only: SPDECD
+    use METRIC_MOD, only: CMTOIN, MTOFT, INTOCM, FTTOM, HATOACR, FT2TOM2, ACRTOHA, TMTOTI, &
+         &LBTOKG, TITOTM, MITOKM, KMTOMI, FTOC1, FTOC2, CTOF1, CTOF2
     use FMCOM_MOD, only: CANMHT, CBHCUT, FOLMC, NFMSVPX, ICANSP, ICBHMT, ISNGSM, JCOUT, JLOUT, &
          &LANHED, LFMON, LDYNFM, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, SNPRCL
-    use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, LOWDBH, MOISEX, PLSIZ, POTSEAS, POTPAB, SURFVL
+    use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, LOWDBH, MOISEX, PLSIZ, POTSEAS, POTPAB, SURFVL, &
+         &CFIM_ON, CFIM_BD, CFIM_DC, CFIM_INPUT
     use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
     integer :: IKEXIT
-
-    ! FIRE-BASE
 
     !     FIRE - FIRE & SNAG MODEL
 
@@ -61,13 +84,8 @@ contains
     include 'FMPARM.f90'
 
     ! Variables
-    integer :: KWCNT
-    parameter (KWCNT = 54)
-
     character(len=4) :: NSP(MAXSP,3)
-    character(len=8) :: TABLE(KWCNT)
     character(len=8) :: KEYWRD
-    character(len=8) :: PASKEY
     character(len=10) :: KARD(12)
     character(len=10) :: APRMS(13)
     character(len=40) :: PHOTOREF(32)
@@ -79,19 +97,6 @@ contains
     real    :: YRS50(2),YRS30(2)
     real    :: PRMS(13)
     real    :: ARRAY(12)
-
-    data TABLE /&
-         &'SALVSP  ','END     ','SVIMAGES','BURNREPT','MOISTURE',&
-         &'SIMFIRE ','FLAMEADJ','POTFIRE ','SNAGFALL','SNAGBRK ',&
-         &'SNAGDCAY','SNAGOUT ','SNAGCLAS','LANDOUT ','FUELOUT ',&
-         &'FUELDCAY','DUFFPROD','MOREOUT ','FUELPOOL','SALVAGE ',&
-         &'FUELINIT','SNAGINIT','PILEBURN','SNAGPBN ','FUELTRET',&
-         &'STATFUEL','FUELREPT','MORTREPT','FUELMULT','POTFMOIS',&
-         &'SNAGSUM', 'MORTCLAS','DROUGHT ','FUELMOVE','POTFWIND',&
-         &'POTFTEMP','SNAGPSFT','FUELMODL','DEFULMOD','CANCALC ',&
-         &'POTFSEAS','POTFPAB ','SOILHEAT','CARBREPT','CARBCUT ',&
-         &'CARBCALC','CANFPROF','FUELFOTO','FIRECALC','FMODLIST',&
-         &'DWDVLOUT','DWDCVOUT','FUELSOFT','FMORTMLT'/
 
     data PHOTOREF / 'Fischer INT-96                      ',&
          &'Fischer INT-97                      ',&
@@ -126,8 +131,9 @@ contains
          &'Blank GTR-NC-77                     ',&
          &'Popp and Lundquist RMRS-GTR-172     ' /
 
-    integer :: KODE,IPRMPT,NUMBER,MYACT,II,JSP,IHEAD,ICHNG,ICLS,IDEC,ID,I,IFIRE,IARRY,KEY
-    real    :: DKMULT,X,XSUM
+    integer :: KODE,IPRMPT,NUMBER,MYACT,II,JSP,IHEAD,ICHNG,ICLS,IDEC,ID,I,IFIRE,IARRY
+    real    :: DKMULT,X,XSUM,TEMP
+    character(len=12) :: SIZES(3)
 
     !     **********          EXECUTION BEGINS          **********
 
@@ -158,7 +164,7 @@ contains
     call ERRGRO (.true.,6)
     goto 10
     30 continue
-    call FNDKEY (NUMBER,KEYWRD,TABLE,KWCNT,KODE,.false.,JOSTND)
+    call FNDKEY (NUMBER,KEYWRD,TABLE,merge(KWCNT,KWCNT_US,CFG_LMETRICVAR),KODE,.false.,JOSTND)
 
     !     RETURN KODES 0=NO ERROR,1=KEYWORD NOT FOUND,2=MISSPELLING.
 
@@ -181,7 +187,7 @@ contains
          &2100,2200,2300,2400,2500,2600,2700,2800,2900,3000,&
          &3100,3200,3300,3400,3500,3600,3700,3800,3900,4000,&
          &4100,4200,4300,4400,4500,4600,4700,4800,4900,5000,&
-         &5100,5200,5300,5400), NUMBER
+         &5100,5200,5300,5400,5500,5600), NUMBER
 
     100 continue
     !                        OPTION NUMBER 1 -- SALVSP
@@ -263,9 +269,12 @@ contains
     PRMS(5) = 100.0
     PRMS(6) = 1
 
-    if (LNOTBK(2)) PRMS(1) = ARRAY(2)
+    if (LNOTBK(2)) PRMS(1) = IF_METRIC(ARRAY(2),KMtoMI)
     if (LNOTBK(3)) PRMS(2) = ARRAY(3)
-    if (LNOTBK(4)) PRMS(3) = ARRAY(4)
+    if (LNOTBK(4)) then
+       PRMS(3) = ARRAY(4)
+       if (CFG_LMETRICVAR) PRMS(3) = ARRAY(4) * CtoF1 + CtoF2
+    end if
     if (LNOTBK(5)) PRMS(4) = ARRAY(5)
     if (LNOTBK(6)) PRMS(5) = ARRAY(6)
     if (LNOTBK(7)) PRMS(6) = ARRAY(7)
@@ -276,14 +285,17 @@ contains
     if (PRMS(6) .lt.1) PRMS(6) = 1
     if (PRMS(6) .gt.4) PRMS(6) = 4
 
-    if (LKECHO)write(JOSTND,610) KEYWRD, IDT, PRMS(1), PRMS(2),&
-         &PRMS(3), PRMS(4), PRMS(5), PRMS(6)
+    TEMP = PRMS(3)
+    if (CFG_LMETRICVAR) TEMP = PRMS(3)*FtoC1+FtoC2
+    if (LKECHO)write(JOSTND,610) KEYWRD, IDT, IF_METRIC(PRMS(1),MItoKM),&
+         &UNIT_TEXT('MPH.','KM/HR'), PRMS(2), TEMP, UNIT_TEXT('F','C'),&
+         &PRMS(4), PRMS(5), PRMS(6)
 
     610 format(/A8,T12,'FIRE CONDITIONS IN DATE/CYCLE ',&
-         &I4,' WILL BE: WIND: ',F5.1,' MPH.'&
+         &I4,' WILL BE: WIND: ',F5.1,1X,A&
          &/T12,'FUEL MOISTURE VALUES WILL USE THE ',&
          &'PRESET MOISTURE CONDITION ',F3.0&
-         &/T12,'TEMPERATURE: ',F5.0,' DEGREES F.'&
+         &/T12,'TEMPERATURE: ',F5.0,' DEGREES ',A,'.'&
          &/T12,'MORTALITY CODE: ',F2.0,' (0 = TURN OFF FFE MORTALITY',&
          &', 1 = FFE ESTIMATES MORTALITY)'&
          &/T12,'PERCENTAGE OF THE STAND BURNED: ',F6.1&
@@ -331,10 +343,10 @@ contains
     PRMS(4) = -1.0
 
     if (LNOTBK(2)) PRMS(1) = ARRAY(2)
-    if (LNOTBK(3)) PRMS(2) = ARRAY(3)
+    if (LNOTBK(3)) PRMS(2) = IF_METRIC(ARRAY(3),MtoFT)
     if (LNOTBK(4)) PRMS(3) = ARRAY(4)
     if (LNOTBK(5)) then
-       PRMS(4) = ARRAY(5)
+       PRMS(4) = IF_METRIC(ARRAY(5),MtoFT)
        NPARMS = 4
     end if
 
@@ -346,9 +358,10 @@ contains
     if (PRMS(3) .gt.100.0) PRMS(3) = 100.
 
     if (PRMS(2) .gt.0.0) then
-       if (LKECHO)write(JOSTND,717) KEYWRD, IDT, PRMS(2)
+       if (LKECHO)write(JOSTND,717) KEYWRD, IDT, IF_METRIC(PRMS(2),FTtoM),&
+            &UNIT_TEXT('FT.','M.')
        717 format (/A8,T12,'IN DATE/CYCLE ', I4,&
-            &' FLAME LENGTH WILL BE: ',F6.1,' FT.')
+            &' FLAME LENGTH WILL BE: ',F6.1,1X,A)
     else
        if (LKECHO)write(JOSTND,719) KEYWRD, IDT, PRMS(1)
        719 format (/A8,T12,'IN DATE/CYCLE ', I4,&
@@ -363,8 +376,8 @@ contains
        722 format (T12,F5.1,' % OF THE CROWN WILL UNDERGO CROWNING.')
     end if
     if (NPARMS.ge.4) then
-       if (LKECHO)write(JOSTND,723) PRMS(4)
-       723 format (T12,'SCORCH HEIGHT =',F10.2)
+       if (LKECHO)write(JOSTND,723) IF_METRIC(PRMS(4),FTtoM), UNIT_TEXT('',' M.')
+       723 format (T12,'SCORCH HEIGHT =',F10.2,A)
     end if
 
     call OPNEW(KODE,IDT,MYACT,NPARMS,PRMS)
@@ -405,7 +418,7 @@ contains
     ICHNG = 0
     do ICLS = 1,6
        if (LNOTBK(ICLS)) then
-          SNPRCL(ICLS) = ARRAY(ICLS)
+          SNPRCL(ICLS) = IF_METRIC(ARRAY(ICLS),CMtoIN)
           ICHNG = ICLS
           if (SNPRCL(ICLS) .gt.36.0.and. SNPRCL(ICLS) .ne.999.0)&
                &SNPRCL(ICLS) = 36.0
@@ -419,10 +432,11 @@ contains
        end do
     end if
 
-    if (LKECHO)write(JOSTND,1350) KEYWRD,(ICLS,SNPRCL(ICLS),ICLS = 1,6)
+    if (LKECHO)write(JOSTND,1350) KEYWRD,UNIT_TEXT('INCHES','CM')
     1350 format (/A8,'   THE LOWER BOUNDARY FOR EACH DBH CLASS FOR ',&
-         &'PRINTING THE SNAG OUTPUT (IN INCHES): ',&
-         &/T12,6('CLASS',I2,'=',F4.1:'; '))
+         &'PRINTING THE SNAG OUTPUT (IN ',A,'): ')
+    if (LKECHO)write(JOSTND,"(T12,6('CLASS',I2,'=',"//UNIT_TEXT('F4.1','F7.1')//":'; '))")&
+         &(ICLS,IF_METRIC(SNPRCL(ICLS),INtoCM),ICLS = 1,6)
     goto 10
     1400 continue
     !                        OPTION NUMBER 14 -- LANDOUT
@@ -449,8 +463,8 @@ contains
     if (LNOTBK(1)) JLOUT(1) = IFIX(ARRAY(1))
     if (LNOTBK(2)) JLOUT(2) = IFIX(ARRAY(2))
     if (LNOTBK(3)) JLOUT(3) = IFIX(ARRAY(3))
-    if (LNOTBK(4)) PLSIZ(1) = IFIX(ARRAY(4))
-    if (LNOTBK(5)) PLSIZ(2) = IFIX(ARRAY(5))
+    if (LNOTBK(4)) PLSIZ(1) = IFIX(IF_METRIC(ARRAY(4),MtoFT))
+    if (LNOTBK(5)) PLSIZ(2) = IFIX(IF_METRIC(ARRAY(5),MtoFT))
     if (LNOTBK(6)) IHEAD = IFIX(ARRAY(6))
     if (IHEAD .ne.0) LANHED = .false.
 
@@ -462,15 +476,15 @@ contains
        if ((JLOUT(1).gt.0).and.LKECHO)write(JOSTND,1420) JLOUT(1)
        if ((JLOUT(2).gt.0).and.LKECHO)write(JOSTND,1430) JLOUT(2)
        if ((JLOUT(3).gt.0).and.LKECHO)write(JOSTND,1440) JLOUT(3),&
-            &PLSIZ(1), PLSIZ(2)
+            &PLSIZ(1), UNIT_TEXT('FEET','M'), PLSIZ(2), UNIT_TEXT('FEET','M')
 
        1420 format(T17,'LOADING CATEGORIES FOR FUEL AND SNAGS, UNIT: ',I3)
        1430 format(T17,'PERCENT OF LANDSCAPE USING EACH FUEL MODEL, ',&
             &'UNIT: ',I3)
        1440 format(T17,'FIRE EFFECTS & POTENTIAL FLAME LENGTH INFO, ',&
             &'UNIT: ',I3,/T17,'THE AREA WILL BE GROUPED INTO ',&
-            &'FLAME LENGTHS THAT ARE ABOVE OR BELOW ',I3,' FEET',&
-            &' AND ABOVE ',I3,' FEET.')
+            &'FLAME LENGTHS THAT ARE ABOVE OR BELOW ',I3,1X,A,&
+            &' AND ABOVE ',I3,1X,A,'.')
 
        if ((.not.LANHED).and.LKECHO)write(JOSTND,1450)
        1450 format(T12,'TABLE HEADINGS WILL NOT BE PRINTED.')
@@ -552,8 +566,8 @@ contains
     PRMS(5) = 0.9
     PRMS(6) = 0.0
 
-    if (LNOTBK(2)) PRMS(1) = ARRAY(2)
-    if (LNOTBK(3)) PRMS(2) = ARRAY(3)
+    if (LNOTBK(2)) PRMS(1) = IF_METRIC(ARRAY(2),CMtoIN)
+    if (LNOTBK(3)) PRMS(2) = IF_METRIC(ARRAY(3),CMtoIN)
     if (LNOTBK(4)) PRMS(3) = ARRAY(4)
     if (LNOTBK(5)) PRMS(4) = ARRAY(5)
     if (LNOTBK(6)) PRMS(5) = ARRAY(6)
@@ -566,10 +580,11 @@ contains
     PRMS(5) = MIN(1.0,MAX(0.0,PRMS(5)))
     PRMS(6) = MIN(1.0,MAX(0.0,PRMS(6)))
 
-    if (LKECHO)write(JOSTND,2010) KEYWRD, IDT,(PRMS(I),I = 1,3)
+    if (LKECHO)write(JOSTND,2010) KEYWRD, IDT,&
+         &IF_METRIC(PRMS(1),INtoCM), IF_METRIC(PRMS(2),INtoCM), UNIT_TEXT('INCHES','CM'), PRMS(3)
     2010 format(/A8,'   IN DATE/CYCLE ', I4,' THE PROPORTION OF SNAGS ',&
          &'THAT ARE BETWEEN ',F4.0,' AND ',F4.0,/T12,&
-         &'INCHES DBH AND HAVE BEEN DEAD LESS THAN ',F4.0,' YEARS ',&
+         &A,' DBH AND HAVE BEEN DEAD LESS THAN ',F4.0,' YEARS ',&
          &'AND ARE ')
 
     if (PRMS(4) .eq.1.0) then
@@ -617,8 +632,8 @@ contains
     if (LNOTBK(1)) PBSOFT = ARRAY(1)
     if (LNOTBK(2)) PBSMAL = ARRAY(2)
     if (LNOTBK(3)) PBTIME = ARRAY(3)
-    if (LNOTBK(4)) PBSIZE = ARRAY(4)
-    if (LNOTBK(5)) PBSCOR = ARRAY(5)
+    if (LNOTBK(4)) PBSIZE = IF_METRIC(ARRAY(4),CMtoIN)
+    if (LNOTBK(5)) PBSCOR = IF_METRIC(ARRAY(5),MtoFT)
 
     if (PBSOFT .lt.0.0) PBSOFT = 0.0
     if (PBSOFT .gt.1.0) PBSOFT = 1.0
@@ -628,12 +643,12 @@ contains
     if (PBSIZE .lt.0.0) PBSIZE = 0.0
     if (PBSCOR .lt.0.0) PBSCOR = 0.0
 
-    if (LKECHO)write(JOSTND,2420) KEYWRD,PBSOFT,PBSMAL,PBTIME,PBSIZE,&
-         &PBSCOR
+    if (LKECHO)write(JOSTND,2420) KEYWRD,PBSOFT,PBSMAL,PBTIME,&
+         &IF_METRIC(PBSIZE,INtoCM),UNIT_TEXT('INCHES','CM'),IF_METRIC(PBSCOR,FTtoM)
     2420 format(/A8,'   THE PROPORTIONS OF SOFT OR SMALL SNAGS TO ',&
          &'FALL AFTER A BURN ARE (RESPECTIVELY): ',F4.2,F5.2,&
          &/T12,'THE NUMBER OF YEARS IN WHICH THEY FALL IS: ',F4.0,&
-         &' SMALL SNAGS ARE THOSE LESS THAN: ',F4.0,' INCHES DBH.',&
+         &' SMALL SNAGS ARE THOSE LESS THAN: ',F4.0,1X,A,' DBH.',&
          &/T12,'THE THRESHOLD SCORCH HEIGHT FOR THE POST-BURN ',&
          &'FALLING IS: ',F5.1)
 
@@ -701,12 +716,12 @@ contains
     !     SET-UP THE SIZE CLASSES FOR REPORTING FIRE-BASED MORTALITY
 
     do IARRY = 1,7
-       if (LNOTBK(IARRY)) LOWDBH(IARRY) = ARRAY(IARRY)
+       if (LNOTBK(IARRY)) LOWDBH(IARRY) = IF_METRIC(ARRAY(IARRY),CMtoIN)
        3210 continue
     end do
 
     if (LKECHO)write(JOSTND,3250) KEYWRD,&
-         &(IARRY, LOWDBH(IARRY),IARRY = 1,7)
+         &(IARRY, IF_METRIC(LOWDBH(IARRY),INtoCM),IARRY = 1,7)
     3250 format (/A8,'   THE LOWER BOUND OF EACH SIZE CLASS USED ',&
          &'IN THE MORTALITY REPORT IS:',&
          &/T12,7('CLASS',I2,'=',F4.1:'; '))
@@ -760,11 +775,11 @@ contains
     !     *SOURCE* CWD POOL - MUST HAVE A VALID ENTRY (0,1-11)
     !     DEFAULT 6 (>12")
     !       0 = IMPORTED (EXPORTED IN *TARGET* CONTEXT)
-    !       1 = <0.25"
-    !       2 =  0.25 TO   1"
-    !       3 =  1    TO   3"
-    !       4 =  3    TO   6"
-    !       5 =  6    TO  12"
+    !       1 = <0.25"         (<0.6 CM)
+    !       2 =  0.25 TO   1"  ( 0.6 TO  2.5 CM)
+    !       3 =  1    TO   3"  ( 2.5 TO  7.6 CM)
+    !       4 =  3    TO   6"  ( 7.6 TO 15.2 CM)
+    !       5 =  6    TO  12"  (15.2 TO 30.5 CM)
     !       6 =  12   TO  20"
     !       7 =  20   TO  35"
     !       8 =  35   TO  50"
@@ -797,12 +812,12 @@ contains
 
     if (INT(PRMS(1)) .eq. INT(PRMS(2))) II = II + 1
 
-    !     AMOUNT TO MOVE (TONS/ACRE) - MUST BE >=0
+    !     AMOUNT TO MOVE (TONS/ACRE OR TONNES/HA) - MUST BE >=0
 
     PRMS(3) = 0.0
     if (LNOTBK(4)) then
        if (ARRAY(4) .ge.0.0) then
-          PRMS(3) = ARRAY(4)
+          PRMS(3) = IF_METRIC(ARRAY(4),TMtoTI,HAtoACR)
        else
           II = II + 1
        end if
@@ -819,23 +834,23 @@ contains
        end if
     end if
 
-    !     RESIDUAL AMOUNT (TONS/ACRE) - MUST BE >=0
+    !     RESIDUAL AMOUNT (TONS/ACRE OR TONNES/HA) - MUST BE >=0
 
     PRMS(5) = 9999.0
     if (LNOTBK(6)) then
        if (ARRAY(6) .ge.0.0) then
-          PRMS(5) = ARRAY(6)
+          PRMS(5) = IF_METRIC(ARRAY(6),TMtoTI,HAtoACR)
        else
           II = II + 1
        end if
     end if
 
-    !     TARGET AMOUNT (TONS/ACRE): UNSET= 0.0; ELSE >=0
+    !     TARGET AMOUNT (TONS/ACRE OR TONNES/HA): UNSET= 0.0; ELSE >=0
 
     PRMS(6) = 0.0
     if (LNOTBK(7)) then
        if (ARRAY(7) .ge.0.0) then
-          PRMS(6) = ARRAY(7)
+          PRMS(6) = IF_METRIC(ARRAY(7),TMtoTI,HAtoACR)
        else
           II = II + 1
        end if
@@ -848,14 +863,17 @@ contains
             &'CATEGORY',I3,' WILL BE MOVED TO',/T12,'SIZE CATEGORY ',&
             &I2,'. WHICHEVER OF THE FOLLOWING 4 CRITERIA',/T12,&
             &'MOVES THE MOST FUEL, WILL BE USED:')
-       if (LKECHO)write(JOSTND, 3406) PRMS(3)
+       if (LKECHO)write(JOSTND, 3406) UNIT_TEXT('TONS/ACRE','TONNES/HA'),&
+            &IF_METRIC(PRMS(3),TItoTM,ACRtoHA)
        if (LKECHO)write(JOSTND, 3407) PRMS(4)
-       if (LKECHO)write(JOSTND, 3408) PRMS(5)
-       if (LKECHO)write(JOSTND, 3409) PRMS(6)
-       3406 format(T12,'TONS/ACRE MOVED FROM SOURCE CATEGORY:    ',F12.3)
+       if (LKECHO)write(JOSTND, 3408) UNIT_TEXT('TONS/ACRE','TONNES/HA'),&
+            &IF_METRIC(PRMS(5),TItoTM,ACRtoHA)
+       if (LKECHO)write(JOSTND, 3409) UNIT_TEXT('TONS/ACRE','TONNES/HA'),&
+            &IF_METRIC(PRMS(6),TItoTM,ACRtoHA)
+       3406 format(T12,A,' MOVED FROM SOURCE CATEGORY:    ',F12.3)
        3407 format(T12,'PROPORTION MOVED FROM SOURCE CATEGORY:   ',F12.3)
-       3408 format(T12,'TONS/ACRE REMAINING IN SOURCE CATEGORY:  ',F12.3)
-       3409 format(T12,'FINAL TONS/ACRE IN TARGET CATEGORY:      ',F12.3)
+       3408 format(T12,A,' REMAINING IN SOURCE CATEGORY:  ',F12.3)
+       3409 format(T12,'FINAL ',A,' IN TARGET CATEGORY:      ',F12.3)
        call OPNEW(KODE,IDT,MYACT,NPARMS,PRMS)
     else
        call FMKEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
@@ -957,7 +975,7 @@ contains
 
        do I = 2,4
           if (LNOTBK(I+1)) then
-             PRMS(I) = ARRAY(I+1)
+             PRMS(I) = IF_METRIC(ARRAY(I+1),1.0,MtoFT)
           else
              PRMS(I) = SURFVL(IFMD,1,I-1)
           end if
@@ -965,14 +983,14 @@ contains
 
        I = 5
        if (LNOTBK(I+1)) then
-          PRMS(I) = ARRAY(I+1)
+          PRMS(I) = IF_METRIC(ARRAY(I+1),1.0,MtoFT)
        else
           PRMS(I) = SURFVL(IFMD,2,1)
        end if
 
        I = 6
        if (LNOTBK(I+1)) then
-          PRMS(I) = ARRAY(I+1)
+          PRMS(I) = IF_METRIC(ARRAY(I+1),FT2toM2,LBtoKG)
        else
           PRMS(I) = FMLOAD(IFMD,1,1)
        end if
@@ -980,17 +998,23 @@ contains
        do I = 7,8
           if (PRMS(I) .lt.0.0) then
              PRMS(I) = FMLOAD(IFMD,1,I-5)
+          else
+             PRMS(I) = IF_METRIC(PRMS(I),FT2toM2,LBtoKG)
           end if
        end do
 
        I = 9
        if (PRMS(I) .lt.0.0) then
           PRMS(I) = FMLOAD(IFMD,2,1)
+       else
+          PRMS(I) = IF_METRIC(PRMS(I),FT2toM2,LBtoKG)
        end if
 
        I = 10
        if (PRMS(I) .lt.0.0) then
           PRMS(I) = FMDEP(IFMD)
+       else
+          PRMS(I) = IF_METRIC(PRMS(I),MtoFT)
        end if
 
        I = 11
@@ -1001,11 +1025,15 @@ contains
        I = 12
        if (PRMS(I) .lt.0.0) then
           PRMS(I) = SURFVL(IFMD,2,2)
+       else
+          PRMS(I) = IF_METRIC(PRMS(I),1.0,MtoFT)
        end if
 
        I = 13
        if (PRMS(I) .lt.0.0) then
           PRMS(I) = FMLOAD(IFMD,2,2)
+       else
+          PRMS(I) = IF_METRIC(PRMS(I),FT2toM2,LBtoKG)
        end if
 
     end if
@@ -1040,21 +1068,24 @@ contains
          &LOK = .false.
 
     if (LOK) then
+       SIZES = (/'    (<0.25")','   (0.25-1")','      (1-3")'/)
+       if (CFG_LMETRICVAR) SIZES = (/'    (<0.6cm)',' (0.6-2.5cm)',' (2.5-7.6cm)'/)
        if (LKECHO)write(JOSTND,3910) KEYWRD,IDT,INT(PRMS(1)),&
-            &(PRMS(I),I = 2,5),PRMS(12),(PRMS(I),I = 6,9),PRMS(13),&
-            &PRMS(10),PRMS(11)
+            &UNIT_TEXT('',' (/M)'),&
+            &(SIZES(I-1),IF_METRIC(PRMS(I),1.0,FTtoM),I = 2,4),&
+            &IF_METRIC(PRMS(5),1.0,FTtoM),IF_METRIC(PRMS(12),1.0,FTtoM),&
+            &UNIT_TEXT('',' (KG/SQ M)'),&
+            &(SIZES(I-5),IF_METRIC(PRMS(I),LBtoKG,FT2toM2),I = 6,8),&
+            &IF_METRIC(PRMS(9),LBtoKG,FT2toM2),IF_METRIC(PRMS(13),LBtoKG,FT2toM2),&
+            &IF_METRIC(PRMS(10),FTtoM),PRMS(11)
        3910 format(/A8,'   IN DATE/CYCLE ',I4,' THE VALUES FOR FUEL',&
             &' MODEL', I3,' WILL BE: ',&
-            &/T12, 'SURFACE TO VOL RATIO:',&
-            &/T14, '    (<0.25") = ', F6.0,&
-            &/T14, '   (0.25-1") = ', F6.0,&
-            &/T14, '      (1-3") = ', F6.0,&
+            &/T12, 'SURFACE TO VOL RATIO',A,':',&
+            &3(/T14, A,' = ', F6.0),&
             &/T14, '(LIVE WOODY) = ', F6.0,&
             &/T14, ' (LIVE HERB) = ', F6.0,&
-            &/T12,'FUEL LOADING:',&
-            &/T14, '    (<0.25") = ', F7.4,&
-            &/T14, '   (0.25-1") = ', F7.4,&
-            &/T14, '      (1-3") = ', F7.4,&
+            &/T12,'FUEL LOADING',A,':',&
+            &3(/T14, A,' = ', F7.4),&
             &/T14, '(LIVE WOODY) = ', F7.4,&
             &/T14, ' (LIVE HERB) = ', F7.4,&
             &/T12,'DEPTH = ', F6.3,&
@@ -1073,7 +1104,7 @@ contains
     !                        OPTION NUMBER 40 -- CANCALC
 
     !     SET OPTIONS FOR CALCULATION OF CANOPY BASE HEIGHT AND CANOPY BULK
-    !     DENSITY.
+    !     DENSITY (KG/M3 IN EVERY VARIANT).
 
     if (ICALL .eq.2) then
        write(JOSTND,4004) KEYWRD
@@ -1083,16 +1114,16 @@ contains
     end if
 
     if (LNOTBK(1)) ICBHMT = IFIX(ARRAY(1))
-    if (LNOTBK(2)) CANMHT = ARRAY(2)
+    if (LNOTBK(2)) CANMHT = IF_METRIC(ARRAY(2),MtoFT)
     if (LNOTBK(3)) ICANSP = IFIX(ARRAY(3))
     if (LNOTBK(4)) CBHCUT = ARRAY(4)
     if (LNOTBK(5)) FOLMC = ARRAY(5)
 
-    if (LKECHO)write(JOSTND,4010) KEYWRD, ICBHMT, CANMHT, ICANSP,&
-         &CBHCUT, FOLMC
+    if (LKECHO)write(JOSTND,4010) KEYWRD, ICBHMT, UNIT_TEXT('ATLEAST','AT LEAST'),&
+         &IF_METRIC(CANMHT,FTtoM), UNIT_TEXT('FT','M'), ICANSP, CBHCUT, FOLMC
     4010 format(/A8,T12,'CALCULATION OF CANOPY BASE HEIGHT AND CANOPY ',&
          &'BULK DENSITY WILL USE METHOD ',I1,',',/T12,'TREES ',&
-         &'ATLEAST ',F5.1,' FT TALL, SPECIES CATEGORY ',I1,&
+         &A,1X,F5.1,1X,A,' TALL, SPECIES CATEGORY ',I1,&
          &', A CUTOFF VALUE OF ',F5.1,',',/T12,'AND A FMC OF ',F5.1)
 
     goto 10
@@ -1217,16 +1248,28 @@ contains
          &ARRAY,KARD)
     if (JSP.eq.-999) goto 10
     ARRAY(3) = JSP
-    if (.not.LNOTBK(4)) ARRAY(4) = 0.0
-    if (.not.LNOTBK(5)) ARRAY(5) = 999.0
+
+    ! BC and ON schedule a multiplier of 1.0 for all sizes, and reject the
+    ! keyword without diameter limits (bug 153).
+
+    if (CFG_LMETRICVAR) then
+       PRMS(1) = 1.0
+       PRMS(2) = JSP
+       PRMS(3) = 0.0
+       PRMS(4) = 999.0
+    else
+       if (.not.LNOTBK(4)) ARRAY(4) = 0.0
+       if (.not.LNOTBK(5)) ARRAY(5) = 999.0
+       PRMS(1:4) = ARRAY(2:5)
+    end if
     if (ARRAY(4).ge.ARRAY(5)) then
        call ERRGRO (.true.,4)
        call KEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD)
     else
-       call OPNEW (KODE,IDT,MYACT,4,ARRAY(2))
+       call OPNEW (KODE,IDT,MYACT,4,PRMS)
        if (KODE.gt.0) goto 10
        if (LKECHO)write(JOSTND,5410) KEYWRD,IDT,ARRAY(2),&
-            &KARD(3)(1:3),JSP,ARRAY(4),ARRAY(5)
+            &KARD(3)(1:3),JSP,IF_METRIC(ARRAY(4),INtoCM),IF_METRIC(ARRAY(5),INtoCM)
        5410 format(/A8,'   DATE/CYCLE=',I5,&
             &'; FIRE-CAUSED MORTALITY MULTIPLIER=',F10.2,'; SPECIES= ',A,&
             &' (CODE= ',I3,')',/T12,'ONLY TREES GREATER THAN OR EQUAL TO',&
@@ -1234,15 +1277,142 @@ contains
     end if
     goto 10
 
-    !.... Special entry to retrieve keywords.
+    5500 continue
 
-    entry FMKEY_BASE (KEY,PASKEY)
+    !                        OPTION NUMBER 55 -- USECFIM
+
+    !     THIS KEYWORD TELLS THE MODEL TO USE THE CFIM FIRE CALCULATIONS INSTEAD
+    !     OF THE DEFAULT FFE FIRE CALCULATIONS
+
+    if (ICALL .eq.2) then
+       write(JOSTND,5504) KEYWRD
+       5504 format(/A8,'   KEYWORD IS A STAND-LEVEL KEYWORD ONLY',&
+            &' AND CANNOT BE INCLUDED WITH THE LANDSCAPE-LEVEL KEYWORDS')
+       goto 10
+    end if
+
+    NPARMS = 7
+    !     BULK DENSITY
+    PRMS(1) = 80.0
+    !     DROUGHT CODE
+    PRMS(2) = 300
+    !     fuel_density(kg/m^3)---rho_surf                   398.0
+    PRMS(3) = 398.0
+    !     surface_area_to_volume_ratio(1/m)---sigma_surf   3092.0
+    PRMS(4) = 3092
+    !     surface_area_to_volume_ratio(1/m)---sigma_can    5401.0
+    PRMS(5) = 5401.0
+    !     canopy_fuel_particle_diameter(m)---diameter     0.00074
+    PRMS(6) = 0.00074
+    !     canopy_fuel_particle_length(m)---length            0.10
+    PRMS(7) = 0.10
+
+    IDT = 1
+    if (LNOTBK(1)) PRMS(1) = ARRAY(1)
+    if (LNOTBK(2)) PRMS(2) = ARRAY(2)
+    if (LNOTBK(3)) PRMS(3) = ARRAY(3)
+    if (LNOTBK(4)) PRMS(4) = ARRAY(4)
+    if (LNOTBK(5)) PRMS(5) = ARRAY(5)
+    if (LNOTBK(6)) PRMS(6) = ARRAY(6)
+    if (LNOTBK(7)) PRMS(7) = ARRAY(7)
+
+    do I = 1,NPARMS
+       if (PRMS(I) .lt.0) PRMS(I) = 0
+    end do
+
+    CFIM_ON = .true.
+
+    !           BULK DENSITY
+    CFIM_BD = PRMS(1)
+
+    !           DROUGHT CODE
+    CFIM_DC = PRMS(2)
+
+    !           fuel_density(kg/m^3)---rho_surf                 398.0
+    CFIM_INPUT(17) = PRMS(3)
+
+    !           surface_area_to_volume_ratio(1/m)---sigma_surf          3092.0
+    CFIM_INPUT(16) = PRMS(4)
+
+    !           surface_area_to_volume_ratio(1/m)---sigma_can               5401.0
+    CFIM_INPUT(19) = PRMS(5)
+
+    !           canopy_fuel_particle_diameter(m)---diameter             0.00074
+    CFIM_INPUT(21) = PRMS(6)
+
+    !           canopy_fuel_particle_length(m)---length             0.10
+    CFIM_INPUT(23) = PRMS(7)
+
+    if (LKECHO)write(JOSTND,5510) KEYWRD,(PRMS(I),I = 1,7)
+    5510 format(/A8,'   THE CFIM MODEL WILL BE USED FOR FIRE ',&
+         &'CALCULATIONS.', /T12,&
+         &'BULK DENSITY=',F4.0, '; DROUGHT CODE=',F5.0/T12,&
+         &'FUEL DENS(KG/M3)=',F5.1,&
+         &'; SAV SURF=',F5.0,'; SAV CANOPY=',F5.0/T12,&
+         &'CAN. PARTICLE DIAM (M)=',F7.5,&
+         &'; CAN. PARTICLE LENGTH(M)=',F7.3)
+
+    goto 10
+
+    5600 continue
+
+    !                        OPTION NUMBER 56 -- CFIMCALC
+
+    !     THIS KEYWORD SETS SOME PARAMETERS THAT CONTROL THE MINI-SIMULATION
+    !     INSIDE THE CFIM MODEL.
+
+    if (ICALL .eq.2) then
+       write(JOSTND,5605) KEYWRD
+       5605 format(/A8,'   KEYWORD IS A STAND-LEVEL KEYWORD ONLY',&
+            &' AND CANNOT BE INCLUDED WITH THE LANDSCAPE-LEVEL KEYWORDS')
+       goto 10
+    end if
+
+    NPARMS = 3
+    !     time_step(s)---tstep                      1
+    PRMS(1) = 1.0
+    !     iterations---iters                        150
+    PRMS(2) = 150.0
+    !     x_starting_position(m)---xstart                   8.0
+    PRMS(3) = 8.0
+
+    IDT = 1
+    if (LNOTBK(1)) PRMS(1) = ARRAY(1)
+    if (LNOTBK(2)) PRMS(2) = ARRAY(2)
+    if (LNOTBK(3)) PRMS(3) = ARRAY(3)
+
+    !     time_step(s)---tstep                      1
+    if (PRMS(1) .lt.1) PRMS(1) = 1
+    CFIM_INPUT(7) = PRMS(1)
+
+    !     iterations---iters                        150
+    if (PRMS(2) .lt.1) PRMS(2) = 1
+    CFIM_INPUT(8) = PRMS(2)
+
+    !     x_starting_position(m)---xstart                   8.0
+    if (PRMS(3) .lt.1) PRMS(3) = 1
+    CFIM_INPUT(9) = PRMS(3)
+
+    if (LKECHO)write(JOSTND,5610) KEYWRD,(PRMS(I),I = 1,3)
+    5610 format(/A8,'   THE INTERNAL CFIM FIRE CALCULATION WILL USE THE',&
+         &' FOLLOWING PARAMETERS:', /T13,&
+         &'TIME STEP=',F3.0,' ITERATIONS=',F5.0,' START POS=',F5.0)
+
+    goto 10
+  end subroutine FMIN_FAMILY
+
+  ! Return the name of a keyword.
+
+  subroutine FMKEY_FAMILY (KEY,PASKEY)
+    implicit none
+
+    integer :: KEY
+    character(len=8) :: PASKEY
+
     PASKEY = TABLE(KEY)
-    return
+  end subroutine FMKEY_FAMILY
 
-  end subroutine FMIN_BASE
-
-  subroutine FMKEYDMP_BASE (IOUT,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
+  subroutine FMKEYDMP_FAMILY (IOUT,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
     implicit none
 
     !  **FMKEYDMP DATE OF LAST REVISION:   08/03/05
@@ -1255,16 +1425,16 @@ contains
 
     !  THIS CODE ASSUMES NVALS IS LESS THAN OR EQUAL TO 12.
 
-    write (IOUT,70) IRECNT,KEYWRD,(ARRAY(I),I = 1,NVALS)
-    write (IOUT,71) (KARD(I),I = 1,NVALS)
-    70 format (/'CARD NUM =',I8,'; KEYWORD FIELD = ''',A8,''''/&
-         &'     NUMBERS=',12F13.7)
-    71 format ('     CHARS  =',12('''',A10,'''':','))
+    write (IOUT,70) UNIT_TEXT('',' '),IRECNT,KEYWRD,UNIT_TEXT('',' '),(ARRAY(I),I = 1,NVALS)
+    write (IOUT,71) UNIT_TEXT('',' '),(KARD(I),I = 1,NVALS)
+    70 format (/A,'CARD NUM =',I8,'; KEYWORD FIELD = ''',A8,''''/&
+         &A,'     NUMBERS=',12F13.7)
+    71 format (A,'     CHARS  =',12('''',A10,'''':','))
 
     return
-  end subroutine FMKEYDMP_BASE
+  end subroutine FMKEYDMP_FAMILY
 
-  subroutine FMKEYRDR_BASE (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK,&
+  subroutine FMKEYRDR_FAMILY (INUNIT,IOUT,LDEBUG,KEYWRD,LNOTBK,&
        &ARRAY,IRECNT,KODE,KARD,LFLAG,NVALS)
     use ISTLNB_MOD, only: ISTLNB
     use UPCASE_MOD, only: UPCASE
@@ -1428,6 +1598,6 @@ contains
 
     if ( LDEBUG ) call FMKEYDMP (IOUT,IRECNT,KEYWRD,ARRAY,KARD,NVALS)
     return
-  end subroutine FMKEYRDR_BASE
+  end subroutine FMKEYRDR_FAMILY
 
-end module FMIN_BASE_MOD
+end module FMIN_FAMILY_MOD
