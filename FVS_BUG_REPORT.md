@@ -780,15 +780,23 @@ with FVS19.
 
 ### 112. One stand can change the next
 
-**Variants:** as listed. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 127, 128, 130.
+**Variants:** as listed. **Evidence:** mFVS. **Fix:** Used in mFVS.
+**mFVS:** 127, 128, 130, 138.
 
-- OP: when ORGANON predicts no growth, the growth, mortality and crown arrays still
-  hold the previous stand's values. A planted stand had 33 trees per acre instead of 16.
+- OC, OP: ORGANON rejects every even-aged stand up to 6 years old (`SERROR(6)`) and sets no
+  results. FVS then uses what is in the growth, mortality and crown arrays: zeros, or the
+  previous stand's values. In OP, a stand planted with 300 trees per acre had 16 after 15
+  years, or 33 after another stand. A run of ten cycles crashed.
+- All: CLIMDATA does not clear `ATTR_LABELS`. A stand whose climate data has fewer
+  attributes than the stand before stops the run.
+- All: in a stand's first cycle, DBHDIST returns the previous stand's accretion and mortality.
 - All: CRNMULT settings continue into later stands.
 - All: new trees keep the old crown size (`OLDHT`, `OLDCRL`, `OLDCRW`) of the tree that
   had their record before, which slightly changes fuels.
 
-**Suggested fix:** reset these values when a stand or tree record starts.
+**Suggested fix:** reset these values when a stand or tree record starts. When EXECUTE
+returns `IERROR=1`, use FVS growth, as for stands without a major ORGANON species
+(`NBIG6=0`).
 
 ### 113. Root-disease merchantable volume comes from a work array
 
@@ -1045,6 +1053,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Used in mFVS | 120 |
 | 107 | BC, ON | `canada/bc/vols.f:221`, `canada/on/vols.f:317` | Merchantable volume is zero in summaries and removals, because shared code now reads `MCFV` and these routines set only `WK1`. Set `MCFV(I)=WK1(I)` after the defect correction, and zero `MCFV` for new trees in `metric/strp/estab.f` and `esuckr.f` | mFVS | Used in mFVS | 125 |
 | 117 | BC, ON | `metric/dbsqlite/dbsmis.f:450` | `FVS_DM_Stnd_Sum_Metric` gets one row per stand. DBSMIS2 runs `Commit;` without a `Begin;`, and the error turns the table off. Remove the Commit | mFVS | Used in mFVS | 66 |
+| 118 | BC | `canada/newmist/misputz.f:103-119` | MISPUT copies mistletoe infections from `DMKLDG`, which nothing fills, so tripled, compressed and moved records lose them. Fill it in MISGET | mFVS | Proposed | 139 |
 
 #### Entry 73: event-monitor units
 

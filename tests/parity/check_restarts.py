@@ -30,9 +30,6 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-# One stand changes the next in the uninterrupted run (bugs 128 and 129), so
-# stopping the stands together changes these outputs.
-CARRIED_OVER = {"op-OPFix04": r"OPFix04\.(out|sum|db)", "bc-YSM-SkyRanch": r"FVS_DM_TreeList_Metric"}
 MASK = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|\d\d-\d\d-\d{4}|\d\d:\d\d:\d\d")
 RUN_COLUMNS = {"caseid", "rundatetime"}
 
@@ -122,8 +119,6 @@ def check(program: Path, key: Path, points: list[int], fraction: float, work: Pa
         if ended < 0 <= status:
             problems.append(f"point {point}, {year}: the resumed run crashed")
         for name in sorted(set(expected) | set(found)):
-            if re.search(CARRIED_OVER.get(deck, "(?!)"), name):
-                continue
             lost, added = (a - b for a, b in ((expected.get(name, Counter()), found.get(name, Counter())),
                                              (found.get(name, Counter()), expected.get(name, Counter()))))
             if lost or added:

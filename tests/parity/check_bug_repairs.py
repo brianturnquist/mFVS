@@ -10,6 +10,8 @@ Bug 8: an ADDTREES activity with one parameter and no reply from its program
 must use that parameter and delete the empty reply file. The check adds the
 activity itself, because no keyword can. ESADDT is compiled with its unset integers made 1.
 Bug 14: FMMODSEL must return fuel model 8 when no model has any weight.
+Bug 127: new trees must not keep the crown, merchantable height or age flag of the
+tree that had their record before.
 Bugs 66 and 137: the database writers must leave a caller's transaction open and
 release every statement that they prepare.
 Bug 82: an aspen's stem volume must come from the tree's own species. No
@@ -252,6 +254,54 @@ TRANSACTION_DRIVER = """program TRANSACTION_CHECK
 end program TRANSACTION_CHECK
 """
 
+NEWTREE_DRIVER = """program NEWTREE_CHECK
+  use FVS_CONTROL_MOD, only: fvsSetCmdLine
+  use VARIANT_SELECTION_MOD, only: FVS_SELECT_VARIANT
+  use ARRAYS_MOD, only: HT2TD, LBIRTH
+  use CONTRL_MOD, only: ICYC, ITRN
+  use FMCOM_MOD, only: CROWNW, GROW, OLDCRL, OLDCRW, OLDHT
+  implicit none
+  character(len=80) :: LINE
+  integer :: KODE,I
+
+  call FVS_SELECT_VARIANT('@VARIANT@',KODE)
+  LINE = '--keywordfile=new.key'
+  call fvsSetCmdLine(LINE,len_trim(LINE),KODE)
+  call fvsSetStoppointCodes(1,-1)
+  do while (ICYC.lt.2)
+     call FVS(KODE)
+     if (KODE.ne.0) stop 1
+     if (ICYC.ne.1.or.ITRN.ne.0) cycle
+     ! Values left by earlier trees.
+     HT2TD = 7.
+     LBIRTH = .true.
+     CROWNW = 7.
+     GROW = -7
+     OLDCRL = 7.
+     OLDCRW = 7.
+     OLDHT = 7.
+  end do
+  if (ITRN.eq.0) stop 2
+  do I = 1,ITRN
+     if (any(HT2TD(I,:).ne.0.).or.LBIRTH(I).or.CROWNW(I,1).eq.7..or.GROW(I).ne.1.or.OLDCRL(I).ne.0..or.&
+          &any(OLDCRW(I,:).ne.0.).or.OLDHT(I).ne.0.) stop 3
+  end do
+end program NEWTREE_CHECK
+"""
+NEWTREE_KEYWORDS = """STDIDENT
+NEW
+INVYEAR       1990.0
+NUMCYCLE         2.0
+NOTREES
+FMIN
+END
+ESTAB         1990.0
+PLANT         1992.0         3     300.0
+END
+PROCESS
+STOP
+"""
+
 ESADDT_DRIVER = """program ESADDT_CHECK
   use ESADDT_MOD, only: ESADDT
   use FVS_CONTROL_MOD, only: fvsSetCmdLine
@@ -457,6 +507,13 @@ def check_transactions(tree: Path) -> None:
     print("PASS bugs 66 and 137: 11 database writers inside a caller's transaction")
 
 
+def check_new_trees(tree: Path) -> None:
+    variants = ("ak", "bc", "ie", "ls", "ne")  # one for each establishment routine, and BC
+    for variant in variants:
+        run_driver(tree, f"127 ({variant})", None, NEWTREE_DRIVER.replace("@VARIANT@", variant), files={"new.key": NEWTREE_KEYWORDS})
+    print(f"PASS bug 127: planted trees in {len(variants)} variants")
+
+
 def check_aspen(tree: Path) -> None:
     run_driver(tree, "82", "vbase/fmcroww_family_mod.f90", ASPEN_DRIVER, files={"addt.key": ESADDT_KEYWORDS})
     print("PASS bug 82: aspen crown weights use the tree's own species")
@@ -506,7 +563,7 @@ def main() -> None:
     parser.add_argument("tree", type=Path, help="source tree with a finished Make build in its bin folder")
     tree = parser.parse_args().tree.resolve()
     failures = []
-    for check in (check_decay, check_seedlings, check_addtrees, check_fuel_failsafe, check_transactions, check_aspen, check_hemlock, check_red_spruce,
+    for check in (check_decay, check_seedlings, check_addtrees, check_fuel_failsafe, check_transactions, check_new_trees, check_aspen, check_hemlock, check_red_spruce,
                    check_em_board_feet, check_coltext):
         try:
             check(tree)

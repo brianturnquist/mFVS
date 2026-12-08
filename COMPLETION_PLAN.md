@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 137 entries. The tasks below cover 91. The other 46 were
+FOUND_BUGS.md has 139 entries. The tasks below cover 93. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -376,15 +376,45 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
 
   Stand IDs are escaped rather than bound: the result is the same, and no parameter is
   renumbered. Apostrophes in run titles are still replaced by blanks. 58 needed no
-  change, because the compiler crash is gone. 137 was found during this task. After the
-  commit, set `CORRECTED_REFERENCE` to it.
+  change, because the compiler crash is gone. 137 was found during this task.
+  `CORRECTED_REFERENCE` has been FIX08's commit, `0061f999`, since FIX08a began.
 
-- [ ] **FIX08a: stop one stand or tree from changing the next.** These change
+- [x] **FIX08a: stop one stand or tree from changing the next.** These change
   results.
-  - [ ] 127: start new trees without an old crown or merchantable height.
-  - [ ] 128 (OP): reset ORGANON's growth, mortality and crown arrays.
-  - [ ] 129 (BC): reset the mistletoe values listed for the inventory year.
-  - [ ] 130: reset CRNMULT settings when a stand starts.
+  - [x] 127: start new trees without an old crown or merchantable height.
+  - [x] 128 (OP, OC): reset ORGANON's growth, mortality and crown arrays, and use FVS
+    growth when ORGANON rejects a stand.
+  - [x] 129 (BC): reset the mistletoe values listed for the inventory year.
+  - [x] 130: reset CRNMULT settings when a stand starts.
+  - [x] 138: reset the other values that a stand left to the next.
+
+  *Done 7 December 2026.* Each deck now gives the same results alone as after any other
+  deck of its variant: 780 pairs match. With the old program, 90 of 773 differed. The
+  new `check_stand_order.py` makes this comparison. Resumed runs match full runs for all
+  114 decks that can be tested, without the two exceptions of FIX07.
+
+  On the existing decks, 19 defaults match `0061f999` exactly. Restart files differ in
+  IE, OC and ON. BC changes only listed values for the inventory year, and OP changes the
+  planted stand. Two new decks (`IEFix08a` and `OPFix08a`) and `check_bug_repairs.py`
+  (127) cover the fixes.
+
+  | Bug | Variants | Before | After |
+  |---|---|---|---|
+  | 127 | All | New trees keep the crown and age flag of an earlier tree | Cleared; no deck changes |
+  | 128 | OP | Planted stand in 2005: 16 trees/acre alone, 33 after another stand | 283 |
+  | 128 | OP | The same stand, ten cycles: crash | 6,812 cubic feet/acre in 2040 |
+  | 129 | BC | Inventory-year crown break points from the stand before | 0 |
+  | 130 | All | IE stand after one with CRNMULT, 2060: 9,903 cubic feet/acre | 9,888, as alone |
+  | 138 | All | Climate data with fewer attributes than the stand before: crash | Runs |
+
+  128 needed more than the planned reset. ORGANON rejects every even-aged stand up to 6
+  years old, and FVS used the empty result. With the reset alone, OP runs that had
+  survived on the previous stand's values would have crashed. TREEDATA still reads the last unit
+  used when it names none, as intended. 139 is new and open. After the commit,
+  set `CORRECTED_REFERENCE` to it.
+
+- [ ] **FIX08b: keep mistletoe infections when records move.** This changes results.
+  - [ ] 139 (BC): copy infections to tripled, compressed and moved records.
 
 - [ ] **FIX09: close the phase.**
   - Confirm that every entry in FOUND_BUGS.md is repaired or has a recorded

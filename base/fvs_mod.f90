@@ -24,6 +24,7 @@ contains
     use VARCFG_MOD, only: CFG_MAXTP1, VARIANT_SELECTED, FVS_NO_VARIANT
     use FVSSTD_MOD, only: FVSSTD
     use DISPLY_MOD, only: DISPLY
+    use NEWSTAND_MOD, only: NEWSTAND
     use INITRE_MOD, only: INITRE
     use EXCOV_MOD, only: CVGO, CVBROW, CVCNOP, CVOUT
     use EXECON_MOD, only: ECSETP
@@ -135,6 +136,7 @@ contains
 
     !     INITIATE THE PROGNOSIS
 
+    call NEWSTAND
     call INITRE
     call fvsGetRtnCode(IRTNCD)
     if (IRTNCD.ne.0) return

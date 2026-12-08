@@ -3938,8 +3938,10 @@ merged in November 2026. Official FVS is not affected.
 **Variants.** All. Also in official FVS.
 
 **Location.** The establishment and sprouting routines do not reset `OLDHT`,
-`OLDCRL` and `OLDCRW`, which FMSDIT uses to find how far a crown has lifted. AK alone
-resets `HT2TD`, the merchantable heights in the database tree lists.
+`OLDCRL` and `OLDCRW`, which FMSDIT uses to find how far a crown has lifted. They also
+keep `GROW` and `CROWNW` (a crown burned by a fire) and `LBIRTH` (whether an age was
+input). Sprouts, and some trees from ESTAB, keep `HT2TD`, the merchantable heights in the
+database tree lists.
 
 **Effect.** A new tree can drop crown litter that belongs to an earlier tree. In the
 IE decks this changes fuels in about the sixth digit. A new tree without volume can be
@@ -3948,12 +3950,14 @@ listed with the merchantable height of an earlier tree.
 **Confirmation.** A restart used to clear these values, so resumed runs differed from
 full runs. Writing the old values back removed the difference.
 
-**Status.** Open. Found in FIX07. Restart files keep the old values, so that a resumed
-run matches the full run. A repair changes results slightly.
+**Status.** Repaired 7 December 2026 (FIX08a). `ESNEWT` (`estb/esnewt_mod.f90`) clears them
+whenever a tree record starts. No existing deck changes its results. Filling the unused
+records with other values no longer changes any deck, and `check_bug_repairs.py` covers
+five variants.
 
 ## 128. OP uses the previous stand's ORGANON growth
 
-**Variants.** OP. OC was not tested. Also in official FVS, by its source.
+**Variants.** OP and OC. Also in official FVS, by its source.
 
 **Location.** `DGRO`, `HGRO`, `MORTEXP` and `CR2` in `ORGANON_MOD` are not reset
 between stands.
@@ -3962,7 +3966,15 @@ between stands.
 predicts no growth for it. Run alone, it has 16 trees per acre in 2005. After the first
 stand, it has 33. Copying these four arrays into the single run gives 33 too.
 
-**Status.** Open. Found in FIX07. A repair changes results.
+**Cause.** ORGANON does not predict zero growth here. It rejects the stand and sets no
+results. It does so for every even-aged stand up to 6 years old (`SERROR(6)`), which
+DGDRIV's debug output calls "ERROR IGNORED". Alone, the planted stand stops growing,
+and a run of ten cycles crashes with the logarithm of zero.
+
+**Status.** Repaired 7 December 2026 (FIX08a). When ORGANON rejects a stand, FVS grows its trees for
+that cycle, as it already did for stands without a major ORGANON species. GRINIT also
+clears the four arrays. The planted stand now has 283 trees per acre in 2005.
+`OPFix08a` runs it for ten cycles.
 
 ## 129. BC's mistletoe tree list starts with the previous stand's values
 
@@ -3974,7 +3986,8 @@ for the inventory year, before the model has set them for the new stand.
 **Confirmation.** In `YSM-SkyRanch`, crown break points and new infections in
 `FVS_DM_TreeList_Metric` depend on the stand that ran before. No other table changes.
 
-**Status.** Open. Found in FIX07.
+**Status.** Repaired 7 December 2026 (FIX08a). DMINIT clears them for each stand, so they are zero in
+the inventory year. MISPUTZ clears a new tree's `NEWSPR` and `NEWINT`.
 
 ## 130. CRNMULT settings continue into later stands
 
@@ -3985,7 +3998,9 @@ for the inventory year, before the model has set them for the new stand.
 **Confirmation.** In IE, a stand without CRNMULT has 6,714 cubic feet per acre in 2060.
 After a stand that uses CRNMULT, it has 6,711.
 
-**Status.** Open. Found in FIX07. A repair changes results.
+**Status.** Repaired 7 December 2026 (FIX08a). `NEWSTAND` (`vbase/newstand_mod.f90`) restores the
+defaults before each new stand. In `IEFix08a`, the second stand has 9,888 cubic feet per
+acre in 2060, as when run alone, instead of 9,903.
 
 ## 131. Restart files omit other state
 
@@ -4103,3 +4118,40 @@ bug 65.
 
 **Status.** Repaired 7 December 2026 (FIX08), when it was found. `check_bug_repairs.py`
 covers it.
+
+## 138. Other values continue into the next stand
+
+**Variants.** All. Also in official FVS, by its source.
+
+**Location and effect.**
+
+- `clim/base/clin_base_mod.f90`: CLIMDATA did not clear the attribute names. If a stand's
+  climate data had fewer attributes than the stand before, the run stopped with a read error.
+- `OACC` and `OMORT`: in a stand's first cycle, `DBHDIST(1,n)` and `DBHDIST(2,n)` returned
+  the accretion and mortality distributions of the stand before.
+- `HTG` and `WORK1`: tree lists gave dead inventory trees the growth of the tree that had
+  their record in the stand before.
+- `LBIRTH`: ORGANON tree input never sets it, so a tree list could show an age that was
+  not input.
+
+**Confirmation.** Each deck was run after every other deck of its variant. `Clim` stopped
+after `climate`. `BCLimit` listed 23 dead trees with the wrong height growth. The last
+item is by source.
+
+**Status.** Repaired 7 December 2026 (FIX08a), when it was found. CLIMDATA clears the
+names, and `NEWSTAND` clears the rest. `check_stand_order.py` repeats the comparison.
+
+## 139. BC's spatial mistletoe model loses infections when records move
+
+**Variants.** BC with `NEWSPRED`. Also in official FVS, by its source.
+
+**Location.** `canada/newmist/misputz_bc_mod.f90`. MISPUT copies a tree's infections and
+crown break points from `DMKLDG`, but no routine ever fills `DMKLDG`. Triples therefore
+start without infections. So do compressed records and records that TREMOV moves.
+
+**Confirmation.** `BCRestart` has 138 infected trees/ha in 2033 with NOTRIPLE. Without
+NOTRIPLE it has 47.
+
+**Status.** Open. Found in FIX08a. MISGET would have to fill `DMKLDG`, as its comment in
+DMCOM intends. TREMOV reads two trees before it writes either, so one buffer is not
+enough there. A repair changes results.

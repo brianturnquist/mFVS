@@ -469,7 +469,8 @@ contains
     use GGCOM_MOD, only: AGERNG, BAINIT, DSTAG, SEEDS, TPAT, BARK1, BARK2, BAU, BCLAS, TBA, TCLAS
     use ORGANON_MOD, only: LORGANON, LORGPREP, LORGVOLS, BHAGE, STAGE, VERSION, INDS, IORG, PTNO, SPECIES, TREENO,&
        &TWARNING, USER, BABT, CFSH, CFTD, CFTDHW, LOGLL, LOGML, LOGSH, LOGTA, LOGTD, MSDI_1, MSDI_2, OAHT, OCC,&
-       &SITE_1, SITE_2, ACALIB, BART, CR1, DBH1, EXPAN1, HT1OR, MGEXP, PN, RVARS, SCR1B, STOR, YSF, YST
+       &SITE_1, SITE_2, ACALIB, BART, CR1, CR2, DBH1, DGRO, EXPAN1, HGRO, HT1OR, MGEXP, MORTEXP, PN, RVARS, SCR1B, STOR,&
+       &YSF, YST
     use SNCOM_MOD, only: ISEFOR, KODIST
     use TWIGCOM_MOD, only: EBAU
     implicit none
@@ -1029,6 +1030,11 @@ contains
           MGEXP(I) = 0.0
           USER(I) = 0
           TWARNING(I) = 0
+          ! CROWN can read these before ORGANON has run for the stand.
+          DGRO(I) = 0.0
+          HGRO(I) = 0.0
+          MORTEXP(I) = 0.0
+          CR2(I) = 0.0
        end do
        CFTD = 0.0 ! SOFTWOODS CF TOP DIAMETER, IN INCHES.
        CFSH = 0.0 ! SOFTWOODS CF STUMP HEIGHT, IN FEET.

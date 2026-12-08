@@ -489,6 +489,7 @@
 ../estb/esrann_mod.f90
 ../estb/estump_mod.f90
 ../estb/essize_mod.f90
+../estb/esnewt_mod.f90
 ../estb/esuckr_estb_mod.f90
 ../pg/chget_mod.f90
 ../pg/chput_mod.f90
@@ -1118,6 +1119,7 @@
 ../mistoe/misint_cr_mod.f90
 ../rd/rdblk1cr_mod.f90
 ../cs/balmod_cs_mod.f90
+../vbase/newstand_mod.f90
 ../vbase/crown_family_mod.f90
 ../cs/cutstk_cs_mod.f90
 ../cs/findag_cs_mod.f90

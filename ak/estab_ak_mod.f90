@@ -58,7 +58,8 @@ contains
     use PDEN_MOD, only: REGNBK, BAAA, OVER, PTPAA
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use VARCOM_MOD, only: PTBAA, PTBALT
-    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HT2TD, HTG, ICR, IDTREE, &
+    use ESNEWT_MOD, only: ESNEWT
+    use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, &
          &IMC, ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, WK6, &
          &ZRAND, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, &
          &ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
@@ -2081,6 +2082,7 @@ contains
                 if (ESPROB(N).lt.0.00011) go to 199
                 if (NOTE(N).ne.1) go to 199
                 ITRN = ITRN+1
+                call ESNEWT(ITRN)
                 IMC(ITRN) = 1
                 ISP(ITRN) = I
                 ITRE(ITRN) = NNID
@@ -2104,8 +2106,6 @@ contains
                 DEFECT(ITRN) = 0
                 ISPECL(ITRN) = 0
                 NORMHT(ITRN) = 0
-                HT2TD(ITRN,1) = 0.
-                HT2TD(ITRN,2) = 0.
                 !     PROB IS STAND TPA REPRESENTED BY TREE RECORD
                 PROB(ITRN) = (ESPROB(N)*EXPAND) /DUPNPT
                 DBH(ITRN) = 0.1
@@ -2200,6 +2200,7 @@ contains
                 !     FOR EACH RECORD.
                 do II = 1,IBRKUP
                    ITRN = ITRN+1
+                   call ESNEWT(ITRN)
                    HHT = SUMHTS(I)/EXCESS(I)
                    IMC(ITRN) = 2
                    ISP(ITRN) = I
@@ -2300,6 +2301,7 @@ contains
                 TTOTTP = TTOTTP+FTEMP
                 do II = 1,IBRKUP
                    ITRN = ITRN+1
+                   call ESNEWT(ITRN)
                    HHT = HEIGHT(ITPP+JJ)
                    IMC(ITRN) = 1
                    if (NOTE(ITPP+JJ).ne.1.and.STOADJ.gt.0.0) IMC(ITRN) = 2

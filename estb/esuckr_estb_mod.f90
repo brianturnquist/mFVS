@@ -30,6 +30,7 @@ contains
     use ESTREE_MOD, only: IESTAT
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use VARCOM_MOD, only: PTBALT
+    use ESNEWT_MOD, only: ESNEWT
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HTG, ICR, IDTREE, IMC, &
          &ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, ZRAND, &
          &MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, ABVGRD_CARB, &
@@ -256,6 +257,7 @@ contains
           call ESCPRS (ITRGT,DEBUG)
           100 continue
           ITRN = ITRN+1
+          call ESNEWT(ITRN)
           IMC(ITRN) = 2
           ISP(ITRN) = ISSP
           ITRE(ITRN) = IPLOT

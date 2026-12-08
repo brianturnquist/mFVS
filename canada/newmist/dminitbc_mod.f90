@@ -19,7 +19,7 @@ contains
     use DMCOM_MOD, only: CRTHRD, ACTIVE, DEAD_BC, MESH, MXTHRX, SQM2AC, PIE, MAXBC, NTDN, DCDN, &
          &NEWMOD, ZPDN, DMDMR, DMRATE, DMOPQM, DMOPAQ, DMLTRX, DMLTNP, DMKTUN, DMETUN, DMSTUN, &
          &DMITUN, DMFLWR, DMCAP, DMDETH, DMCLMP, DMALPH, DMBETA, DMRDFF, SF, DMINF, DMINF_BC, &
-         &CRAREA, DSTNCE
+         &CRAREA, DSTNCE, BRKPNT, PBRKPT, NEWSPR, NEWINT
     implicit none
 
     ! **DMINIT--NI  DATE OF LAST REVISION: 02/22/96
@@ -155,6 +155,13 @@ contains
           end do
        end do
     end do
+
+    !.... The tree list for the inventory year writes these before the model sets them.
+
+    BRKPNT = 0.0
+    PBRKPT = 0.0
+    NEWSPR = 0.0
+    NEWINT = 0.0
 
     do i = 1, CFG_MAXTRE
        do j = 1, CRTHRD

@@ -136,6 +136,7 @@ contains
     NATTRS = 0
     NYEARS = 0
     INDXSPECIES = 0
+    ATTR_LABELS = ' ' ! A shorter header leaves the rest unread.
     read (IREAD,'(A)',end = 80) CLIMATE_NAME
     IRECNT = IRECNT+1
     CLIMATE_NAME = ADJUSTL(CLIMATE_NAME)

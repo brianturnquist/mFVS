@@ -17,7 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use MISCOM_MOD, only: IMIST
     use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MAXBC, DMRATE, DMINF, DMINF_BC, &
-         &BRKPNT, PBRKPT, DMKLDG
+         &BRKPNT, PBRKPT, DMKLDG, NEWSPR, NEWINT
     use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
@@ -81,6 +81,8 @@ contains
        PBRKPT(ITREE,I) = 0.0
     end do
     do I = 1,CRTHRD
+       NEWSPR(ITREE,I) = 0.0
+       NEWINT(ITREE,I) = 0.0
        do J = 1,DEAD_BC
           DMINF(ITREE,I,J) = 0.0
        end do

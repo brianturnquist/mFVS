@@ -228,6 +228,13 @@ def repair_maical(text: str) -> str:
     return replace_once(replace_once(text, default, ""), call, call + default)
 
 
+def repair_grinit(text: str) -> str:
+    """Bug 128: clear ORGANON's results for each stand."""
+    text, count = re.subn(r"( +)(TWARNING\(I\) *= *0)\n", r"\1\2\n\1DGRO(I) = 0.0\n\1HGRO(I) = 0.0\n\1MORTEXP(I) = 0.0\n\1CR2(I) = 0.0\n", text)
+    assert count == 1
+    return replace_once(text, "use ORGANON_MOD, only: ", "use ORGANON_MOD, only: CR2, DGRO, HGRO, MORTEXP, ")
+
+
 def repair_dbsfmpf(text: str) -> str:
     """Bug 66: the stand ID may hold an apostrophe."""
     text, count = re.subn(r"TRIM\(NPLT\)", "SQL_TEXT(NPLT)", text)
@@ -254,6 +261,8 @@ REPAIRS = {
     "canada/fire/bc/fmcroww_bc_mod.f90": repair_fmcroww,
     "fire/base/fmcroww_base_mod.f90": repair_fmcroww,
     "ut/crown_ut_mod.f90": repair_crown_ut,
+    "oc/grinit_oc_mod.f90": repair_grinit,
+    "op/grinit_op_mod.f90": repair_grinit,
     **{f"{v}/maical_{v}_mod.f90": repair_maical for v in ("em", "ie", "so", "ut")},
     "metric/vdbsqlite/dbsfmpf_metric_mod.f90": repair_dbsfmpf,
     "vdbsqlite/dbsfmpf_vdbsqlite_mod.f90": repair_dbsfmpf,

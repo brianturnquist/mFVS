@@ -477,7 +477,7 @@ pre-repair build all four deck checks fail.
 python3 -B tests/parity/check_bug_repairs.py /path/to/built/tree
 ```
 
-These direct checks cover bugs 2, 3, 8, 14, 66, 82, 90, 96, 97, 105, 122 and 137, which
+These direct checks cover bugs 2, 3, 8, 14, 66, 82, 90, 96, 97, 105, 122, 127 and 137, which
 depend on unset or neighbouring memory or which no known deck shows. The tree needs a finished Make build. The check uses GNU
 Fortran and AddressSanitizer (Apple's `clang` on macOS, otherwise `gcc`).
 
@@ -492,6 +492,17 @@ Each deck runs straight through, then stops and resumes in a new process. Both r
 must write the same lines and database rows. The full check covers seven stop points
 and takes about four minutes. If stored fields change, also raise `STOP_FORMAT` in
 `base/fvs_control_mod.f90`.
+
+## Stand-order check
+
+```sh
+python3 -B tests/parity/check_stand_order.py /path/to/built/tree
+```
+
+Each deck runs alone, and then after every other deck of its variant in one keyword
+file. Its summary and database rows must not change. If they do, some state needs a
+reset in `vbase/newstand_mod.f90` or where its owner starts a stand. `--variants` limits
+the check.
 
 ## Focused NVEL correctness repairs
 

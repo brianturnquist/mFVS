@@ -582,6 +582,17 @@ contains
 
        !  END OF THE ERROR CHECK FOR THE GROWTH CYCLE
 
+       ! ORGANON SETS NO RESULTS WHEN IT REJECTS A STAND, FOR EXAMPLE AN EVEN-AGED
+       ! STAND UP TO 6 YEARS OLD. USE FVS ESTIMATES, AS FOR A STAND WITHOUT "BIG 6" TREES.
+
+       if (IERROR.eq.1) then
+          do I = 1,ITRN
+             IORG(I) = 0
+             MORTEXP(I) = 0.
+          end do
+          go to 261
+       end if
+
        if (DEBUG) then
           do J = 1,30
              write(JOSTND,135) ICYC, J, STOR(J)
