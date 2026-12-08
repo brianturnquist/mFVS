@@ -509,15 +509,22 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   m3/ha, as in the summary. The existing decks cover both bugs. The direct DISPLY check passes. Committed as
   `df5f76d6`, now `CORRECTED_REFERENCE`.
 
-- [ ] **FIX14: defects found in MRG04c–e.**
-  - [ ] 162 (BC): reset the mistletoe DBH threshold for every stand.
-  - [ ] 163 (OC, OP): pass ECON the tree number with ORGANON volumes.
-  - [ ] 164 (CI): send Duck Valley to Boise and Fort Hall to Sawtooth.
-  - [ ] 165 (NC): do not repeat the warning about the vegetation reference code.
-  - [ ] 166 (CA, NC, OC, SO, TT, UT, WS): reject negative habitat numbers.
-  - [ ] 167 (OP): keep ORGANON's board-foot volume from underflowing.
-  - [ ] 168 (OC, OP or the other western variants): **needs your decision.** With FIAVBC, OC and OP apply
-    board-foot defect to sawlog cubic volume and leave out cubic defect. The others do the opposite.
+- [x] **FIX14: defects found in MRG04c–e.**
+  - [x] 162 (BC): reset the mistletoe DBH threshold for every stand.
+  - [x] 163 (OC, OP): pass ECON the tree number with ORGANON volumes.
+  - [x] 164 (CI): send Duck Valley to Boise and Fort Hall to Sawtooth.
+  - [x] 165 (NC): do not repeat the warning about the vegetation reference code.
+  - [x] 166 (CA, NC, OC, SO, TT, UT, WS): reject negative habitat numbers.
+  - [x] 167 (OP): keep ORGANON's board-foot volume from underflowing.
+  - [x] 168 (OC, OP): use the common western FIAVBC rules. Apply cubic-foot defect to merchantable
+    cubic volume and keep board-foot defect out of sawlog cubic volume.
+
+  *Done 8 December 2026.* All seven checks in `tests/parity/check_fix14.py` fail before the repairs
+  and pass in both builds. All 24 defaults were compared with `b9147a24` using Make and CMake.
+  The 23 other variants match exactly. In BC, the threshold resets from 0 to 2.5 cm in the listings,
+  mistletoe report values change, and two restart files record the new threshold. In `BCLimit`,
+  the reported aspen mean DMR in 2028 goes from 0.0 to 0.1. The MISIN reader and the VOLS, FORKOD
+  and HABTYP direct checks pass. The last repair commit, `12424a35`, is now `CORRECTED_REFERENCE`.
 
 ## Phase 2: finish the merges
 
