@@ -1699,8 +1699,9 @@ contains
        222 continue
     end do
     if (TCROP1.gt.0.0) WTAVEHT = WTAVEHT/TCROP1
-    call DBSTALLY(SUMPRB,NTALLY,FINAL,TOTTPA(I),&
-         &TOTPCT(I),BESTPA(I),BESPCT(I),AVEHT(I),PASTPA(I),PASPCT(I),KDT,&
+    ! The total row uses the totals. The species values are placeholders.
+    call DBSTALLY(SUMPRB,NTALLY,FINAL,TOTTPA(1),&
+         &TOTPCT(1),BESTPA(1),BESPCT(1),AVEHT(1),PASTPA(1),PASPCT(1),KDT,&
          &WTAVEHT,2,TTOTTP,TCROP1,TCROP2)
     write(JOREGT,6026) TTOTTP,TCROP1,TCROP2
     6026 format(T14,5('-'),T30,5('-'),T54,5('-'),/,T12,F7.0,T28,F7.0,&

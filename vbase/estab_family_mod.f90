@@ -912,6 +912,7 @@ contains
        222 continue
     end do
     if (TCROP1.gt.0.0) WTAVEHT = WTAVEHT/TCROP1
+    ! The total row uses the totals. The species values are placeholders.
     if (CFG_LMETRICVAR) then
        call DBSTALLY(SUMPRB,NTALLY,FINAL,&
             &TOTTPA(1)  / ACRtoHA,&
@@ -931,8 +932,8 @@ contains
             &TCROP1 / ACRtoHA,&
             &TCROP2 / ACRtoHA
     else
-       call DBSTALLY(SUMPRB,NTALLY,FINAL,TOTTPA(I),&
-            &TOTPCT(I),BESTPA(I),BESPCT(I),AVEHT(I),PASTPA(I),PASPCT(I),KDT,&
+       call DBSTALLY(SUMPRB,NTALLY,FINAL,TOTTPA(1),&
+            &TOTPCT(1),BESTPA(1),BESPCT(1),AVEHT(1),PASTPA(1),PASPCT(1),KDT,&
             &WTAVEHT,2,TTOTTP,TCROP1,TCROP2)
        write(JOREGT,6026) TTOTTP,TCROP1,TCROP2
     end if

@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except six.** 172 to 175 are open (FIX18 to FIX20).
+**As of 8 December 2026, every entry is closed except six.** 173 to 176 are open (FIX19 to FIX21).
 63 is a compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119
 is in official FVS only.
 
@@ -4605,23 +4605,25 @@ different unset values across runs.
 the NVB equation name and the NVEL lookup still reports its own status. The focused check runs
 SN with both volume options and checks that debug output is absent when debugging is off.
 
-## 172. The partial establishment total passes species indices past the tally loop
+## 172. The establishment total passes species indices past the tally loop
 
-**Variants.** U.S. partial establishment, reproduced in NE. The same calls
-are in official FVS at `5d725206` (`ls/estab.f:789` and `strp/estab.f:786`).
+**Variants.** All U.S. variants, reproduced in NE. The same calls are in official FVS at `5d725206`
+(`ls/estab.f:789`, `strp/estab.f:786`, `estb/estab.f:1598` and `ak/estab.f:2426`).
 
 **Location.** The final U.S. DBSTALLY call in ESTAB uses `I` after the
 `do I = 1,CFG_MAXSP` loop. It passes seven elements at `CFG_MAXSP + 1`.
-NE uses all 108 slots, so index 109 is outside the arrays. In other U.S.
-partial-model variants that index is past the initialized species.
+NE uses all 108 slots, so index 109 is outside the arrays. In the other U.S.
+variants, including the full models in AK, CI, EM, IE and KT, that index is
+past the initialized species.
 
 **Confirmation.** With just ESTAB compiled with `-fcheck=bounds`, the existing
 `NERegen.key` deck stopped at `TOTTPA(109)` in the old LS implementation.
 The normal build completes. DBSTALLY uses the supplied totals instead of
 the per-species arguments for this call.
 
-**Status.** Open (FIX18). Use valid arguments for the total row and preserve
-its counts, weighted height and percentages.
+**Status.** Repaired 8 December 2026 (FIX18). The three ESTAB routines pass the first species' values,
+as the metric call already did. The tally rows do not change in any variant, and NE runs with bounds
+checking.
 
 ## 173. AK warns about an invalid forest code only until a valid one is read
 
@@ -4660,3 +4662,16 @@ point 2 in 2023, its total volume in 2028 is 892 m3/ha instead of 889. The 50 cm
 full run's lines. All other output matches.
 
 **Status.** Open (FIX20). Open the file for appending when the run is a restart.
+
+## 176. SO calculates planted tree heights with unset arguments
+
+**Variants.** SO. Also in official FVS (`so/essubh.f:85` at `5d725206`).
+
+**Location.** `so/essubh_so_mod.f90` calls SMHTGF with `MODE0` and `H`, which it never sets. SMHTGF uses
+`MODE0` for white pine (WP) and redcedar (RC), and `H` for western juniper (WJ). EC's ESSUBH sets `MODE0` to 0.
+
+**Confirmation.** On bare ground with 300 WP per acre planted in 1991, the run stops in SMHTGF
+(`so/smhtgf_so_mod.f90:77`). RC stops it with one cycle but not with two or four. The SO decks plant
+only species 2 and 10. Found while writing the check for 172.
+
+**Status.** Open (FIX21). Set `MODE0` and `H` to zero before the call.

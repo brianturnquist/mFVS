@@ -424,6 +424,15 @@ An out-of-range value such as `1.0E+30` or `-1.0E+30` can stop the run.
 **Suggested fix:** check the range before converting in both keyword handlers and in the habitat decoders.
 Use a numeric zero with the original habitat text when the value is outside the integer range.
 
+### 151. Planting white pine or redcedar can stop SO
+
+**Variants:** SO. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 176.
+
+`so/essubh.f:85`. ESSUBH calls SMHTGF with `MODE0` and `H`, which it never sets. SMHTGF uses `MODE0` for
+species 1 and 18, and `H` for species 11. Planting species 1 on bare ground stops the run in mFVS.
+
+**Suggested fix:** set `MODE0=0` and `H=0.` before the call. `ec/essubh.f:63` already sets `MODE0`.
+
 ### 15. Reading continues after an invalid COMPUTE name
 
 **Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 76.
@@ -1077,12 +1086,12 @@ use `IGL`, but it is saved in restart files.
 
 **Suggested fix:** add `DATA KFOR/4*1/`.
 
-### 149. Partial ESTAB passes an out-of-bounds species index to DBSTALLY
+### 149. ESTAB passes an out-of-bounds species index to DBSTALLY
 
-**Variants:** U.S. partial establishment, reproduced in NE. **Evidence:** mFVS.
-**Fix:** Proposed. **mFVS:** 172.
+**Variants:** U.S. variants, reproduced in NE. **Evidence:** mFVS.
+**Fix:** Used in mFVS. **mFVS:** 172.
 
-In `ls/estab.f:789` and `strp/estab.f:786`, the final call to DBSTALLY passes
+In `ls/estab.f:789`, `strp/estab.f:786`, `estb/estab.f:1598` and `ak/estab.f:2426`, the final call to DBSTALLY passes
 species fields indexed by the counter from the completed `DO 222` loop. NE
 tries to pass index 109 from 108-element arrays. mFVS reproduces the stop
 with bounds checking on the NE regeneration deck. The total row uses
