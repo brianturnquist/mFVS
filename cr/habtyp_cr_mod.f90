@@ -362,11 +362,11 @@ contains
           200 continue
        end do
 
-       !  KODFOR IS ZERO AND NO MATCH WAS FOUND, TREAT IT AS A SEQUENCE NUMBER.
+       !  IF NO CODE MATCHES, ACCEPT A SEQUENCE NUMBER IN THE REGION'S LIST.
 
        if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
        IHB = HABITAT_NUMBER(ARRAY2)
-       if (IHB.le.NR2.and. IR2.eq.1) then
+       if (IHB.gt.0.and. IHB.le.NR2.and. IR2.eq.1) then
           KODTYP = IHB
           ITYPE = IHB
        else if ((IHB.gt.NR2.and. IHB.le.LIMIT) .and. IR3.eq.1) then

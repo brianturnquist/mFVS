@@ -407,7 +407,7 @@ exponential term is too small to change PP1 at that point.
 
 ### 148. CR accepts negative Region 2 habitat list positions
 
-**Variants:** CR. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 170.
+**Variants:** CR. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 170.
 
 `cr/habtyp.f:360, 375`. The Region 2 fallback accepts negative sequence numbers because it checks only
 the upper bound. With forest 201 and habitat -40, it indexes `R2HABT` below the lower bound.

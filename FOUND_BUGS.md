@@ -1,7 +1,7 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except three.** 170 waits for FIX16. 63 is a compiler limit
-on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one test method,
+and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4582,5 +4582,7 @@ sequence number is at most `NR2`. It then uses a negative number as the subscrip
 **Confirmation.** In CR, STDINFO with forest 201 and habitat -40 prints a habitat with code -40 and gives
 no unknown-habitat warning. UT takes the unknown-habitat path for -40 after FIX14.
 
-**Status.** Open (FIX16). Require a positive sequence number in the Region 2 list, as in the other habitat
-decoders repaired for bug 166.
+**Status.** Repaired 8 December 2026 (FIX16). A Region 2 sequence number must be positive and within
+the list. With forest 201 and habitat -40, STDINFO now issues FVS14 and reports UNKNOWN (code 0).
+SETSITE warns and keeps the stand habitat when the override is invalid. Named codes and the valid
+Region 2 and Region 3 sequence numbers still resolve.
