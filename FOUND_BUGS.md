@@ -4603,3 +4603,21 @@ different unset values across runs.
 **Status.** Repaired 8 December 2026 (FIX17). With SITSET debugging enabled, method 10 reports
 the NVB equation name and the NVEL lookup still reports its own status. The focused check runs
 SN with both volume options and checks that debug output is absent when debugging is off.
+
+## 172. The partial establishment total passes species indices past the tally loop
+
+**Variants.** U.S. partial establishment, reproduced in NE. The same calls
+are in official FVS at `5d725206` (`ls/estab.f:789` and `strp/estab.f:786`).
+
+**Location.** The final U.S. DBSTALLY call in ESTAB uses `I` after the
+`do I = 1,CFG_MAXSP` loop. It passes seven elements at `CFG_MAXSP + 1`.
+NE uses all 108 slots, so index 109 is outside the arrays. In other U.S.
+partial-model variants that index is past the initialized species.
+
+**Confirmation.** With just ESTAB compiled with `-fcheck=bounds`, the existing
+`NERegen.key` deck stopped at `TOTTPA(109)` in the old LS implementation.
+The normal build completes. DBSTALLY uses the supplied totals instead of
+the per-species arguments for this call.
+
+**Status.** Open (FIX18). Use valid arguments for the total row and preserve
+its counts, weighted height and percentages.

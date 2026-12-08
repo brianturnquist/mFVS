@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 171 entries. The tasks below cover 125. The other 46 were
+FOUND_BUGS.md has 172 entries. The tasks below cover 126. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -549,6 +549,11 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   The FIAVBC debug deck loses 90 status fields. Its other output and both control runs match.
   All 24 defaults match `e4b9a203` and the previous corrected reference in both builds.
   The repair commit, `d2c02a7f`, is now `CORRECTED_REFERENCE`.
+
+- [ ] **FIX18: partial establishment tally array bounds.**
+  - [ ] 172 (U.S. partial establishment; NE reproduced): pass only valid arguments
+    to the all-species DBSTALLY call. Check the NE regeneration deck with bounds
+    checking and compare the U.S. and metric regeneration reports.
 
 ## Phase 2: finish the merges
 

@@ -1077,6 +1077,17 @@ use `IGL`, but it is saved in restart files.
 
 **Suggested fix:** add `DATA KFOR/4*1/`.
 
+### 149. Partial ESTAB passes an out-of-bounds species index to DBSTALLY
+
+**Variants:** U.S. partial establishment, reproduced in NE. **Evidence:** mFVS.
+**Fix:** Proposed. **mFVS:** 172.
+
+In `ls/estab.f:789` and `strp/estab.f:786`, the final call to DBSTALLY passes
+species fields indexed by the counter from the completed `DO 222` loop. NE
+tries to pass index 109 from 108-element arrays. mFVS reproduces the stop
+with bounds checking on the NE regeneration deck. The total row uses
+separate totals, so its unused per-species arguments can be valid placeholders.
+
 ---
 
 ## Part 5. National Volume Estimator Library
