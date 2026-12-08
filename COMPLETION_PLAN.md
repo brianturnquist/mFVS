@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 155 entries. The tasks below cover 109. The other 46 were
+FOUND_BUGS.md has 158 entries. The tasks below cover 112. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -476,10 +476,19 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   **After the commit, set `CORRECTED_REFERENCE` to it,** because two of the new decks crash
   older builds.
 
-- [ ] **FIX11: defects found in MRG03v.**
-  - [ ] 153 (BC, ON): apply FMORTMLT's multiplier and diameter limits.
-  - [ ] 154: do not stop on SNAGINIT with a species group.
-  - [ ] 155: do not stop when SNAGBRK's second period is not longer than the first.
+- [x] **FIX11: defects found in MRG03v.**
+  - [x] 153 (BC, ON): apply FMORTMLT's multiplier and diameter limits.
+  - [x] 154: do not stop on SNAGINIT with a species group.
+  - [x] 155: do not stop when SNAGBRK's second period is not longer than the first.
+  - [x] 156: apply SNAGFALL, SNAGBRK, SNAGDCAY, FUELPOOL and SNAGPSFT to a species group.
+  - [x] 157: apply FMORTMLT to a species group.
+  - [x] 158 (U.S.): use 1.0 for a blank FMORTMLT multiplier.
+
+  *Done 8 December 2026.* No existing deck changes: all 24 defaults match `530ee108` with Make and
+  CMake, and all 16,117 state checkpoints and 912 generated fire keyword cases match. 156 to 158 were
+  found while fixing 153 and 154. New decks `IEFix11` and `BCFix11` cover all six. In `IEFix11`, a species
+  group and its three species give the same results. In `BCFix11`, FMORTMLT's fields and PARMS do.
+  **After the commit, set `CORRECTED_REFERENCE` to it,** because the new decks crash older builds.
 
 ## Phase 2: finish the merges
 

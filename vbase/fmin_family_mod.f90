@@ -63,7 +63,7 @@ contains
          &LANHED, LFMON, LDYNFM, PBSCOR, PBSOFT, PBSIZE, PBSMAL, PBTIME, SNPRCL
     use FMFCOM_MOD, only: FMDEP, FMLOAD, IDBRN, LOWDBH, MOISEX, PLSIZ, POTSEAS, POTPAB, SURFVL, &
          &CFIM_ON, CFIM_BD, CFIM_DC, CFIM_INPUT
-    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND
+    use CONTRL_MOD, only: LFLAG, ICYC, IREAD, IRECNT, JOSTND, ISPGRP
     implicit none
 
     ! Exit taken by a shared keyword handler (0: next keyword)
@@ -1249,27 +1249,22 @@ contains
     if (JSP.eq.-999) goto 10
     ARRAY(3) = JSP
 
-    ! BC and ON schedule a multiplier of 1.0 for all sizes, and reject the
-    ! keyword without diameter limits (bug 153).
-
-    if (CFG_LMETRICVAR) then
-       PRMS(1) = 1.0
-       PRMS(2) = JSP
-       PRMS(3) = 0.0
-       PRMS(4) = 999.0
-    else
-       if (.not.LNOTBK(4)) ARRAY(4) = 0.0
-       if (.not.LNOTBK(5)) ARRAY(5) = 999.0
-       PRMS(1:4) = ARRAY(2:5)
-    end if
+    if (.not.LNOTBK(2)) ARRAY(2) = 1.0
+    if (.not.LNOTBK(4)) ARRAY(4) = 0.0
+    if (.not.LNOTBK(5)) ARRAY(5) = 999.0
+    PRMS(1:2) = ARRAY(2:3)
+    PRMS(3) = IF_METRIC(ARRAY(4),CMtoIN)
+    PRMS(4) = IF_METRIC(ARRAY(5),CMtoIN)
     if (ARRAY(4).ge.ARRAY(5)) then
        call ERRGRO (.true.,4)
        call KEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD)
     else
        call OPNEW (KODE,IDT,MYACT,4,PRMS)
        if (KODE.gt.0) goto 10
+       ILEN = 3
+       if (JSP.lt.0) ILEN = ISPGRP(-JSP,92)
        if (LKECHO)write(JOSTND,5410) KEYWRD,IDT,ARRAY(2),&
-            &KARD(3)(1:3),JSP,IF_METRIC(ARRAY(4),INtoCM),IF_METRIC(ARRAY(5),INtoCM)
+            &KARD(3)(1:ILEN),JSP,ARRAY(4),ARRAY(5)
        5410 format(/A8,'   DATE/CYCLE=',I5,&
             &'; FIRE-CAUSED MORTALITY MULTIPLIER=',F10.2,'; SPECIES= ',A,&
             &' (CODE= ',I3,')',/T12,'ONLY TREES GREATER THAN OR EQUAL TO',&

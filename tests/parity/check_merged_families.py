@@ -301,9 +301,29 @@ def repair_dbsfmpf(text: str) -> str:
     return re.sub(r"(?m)^(module \w+)$", r"\1\n  use DB_TEXT_MOD, only: SQL_TEXT", text, count=1)
 
 
+def repair_fmin(text: str) -> str:
+    """FMORTMLT. Bug 157: print the whole name of a species group. Bug 158: the multiplier is 1.0 by default."""
+    text = replace_once(text, "IRECNT, JOSTND\n", "IRECNT, JOSTND, ISPGRP\n")
+    text = replace_once(text, "    ARRAY(3) = JSP\n", "    ARRAY(3) = JSP\n    if (.not.LNOTBK(2)) ARRAY(2) = 1.0\n")
+    echo = "       if (LKECHO)write(JOSTND,5410)"
+    text = replace_once(text, echo, "       ILEN = 3\n       if (JSP.lt.0) ILEN = ISPGRP(-JSP,92)\n" + echo)
+    return replace_once(text, "&KARD(3)(1:3),JSP,ARRAY(4)", "&KARD(3)(1:ILEN),JSP,ARRAY(4)")
+
+
 def repair_fmin_metric(text: str) -> str:
-    """Bug 153: FMORTMLT's echo format lacked a comma, which stopped the program."""
-    return replace_once(text, "F10.2'; SPECIES= '", "F10.2,'; SPECIES= '")
+    """Bug 153: FMORTMLT uses its multiplier and limits, and its echo format has the missing comma."""
+    text = replace_once(repair_fmin(text), "F10.2'; SPECIES= '", "F10.2,'; SPECIES= '")
+    start = text.index("    NPARMS = 4\n    PRMS(1) = 1.0\n    PRMS(2) = JSP\n")
+    stop = text.index("    if (ARRAY(4).ge.ARRAY(5)) then\n", start)
+    text = text[:start] + """\
+    if (.not.LNOTBK(4)) ARRAY(4) = 0.0
+    if (.not.LNOTBK(5)) ARRAY(5) = 999.0
+    PRMS(1) = ARRAY(2)
+    PRMS(2) = JSP
+    PRMS(3) = ARRAY(4) * CMtoIN
+    PRMS(4) = ARRAY(5) * CMtoIN
+""" + text[stop:]
+    return replace_once(text, "JSP,ARRAY(4)*INtoCM,ARRAY(5)*INtoCM", "JSP,ARRAY(4),ARRAY(5)")
 
 
 def repair_crown_tt(text: str) -> str:
@@ -321,6 +341,7 @@ def repair_fmcba_ne(text: str) -> str:
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
+    "fire/base/fmin_base_mod.f90": repair_fmin,
     "metric/fire/base/fmin_metric_mod.f90": repair_fmin_metric,
     "tt/crown_tt_mod.f90": repair_crown_tt,
     "fire/ne/fmcba_ne_mod.f90": repair_fmcba_ne,

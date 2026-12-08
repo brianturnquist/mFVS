@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 7 December 2026, every entry is closed except two.** 63 is a compiler limit on one
+**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one
 test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4354,8 +4354,9 @@ it rejected the keyword unless both were given. A comma was also missing in the 
 **Confirmation.** With both limits, BC stopped with "Missing comma between descriptors". With NOECHO it
 scheduled 1.0 instead of 0.5. Without limits it gave FVS04. IE accepts all three.
 
-**Status.** Partly repaired 8 December 2026. The merged format (MRG03v) has the comma, so BC and ON no
-longer stop. The multiplier and limits are still ignored.
+**Status.** Repaired 8 December 2026. The merged format (MRG03v) has the comma. FIX11 uses the multiplier
+and the limits, which are in centimeters, and gives blank limits the U.S. defaults. In `BCFix11`, fields and
+PARMS now give the same results.
 
 ## 154. SNAGINIT with a species group stops the run
 
@@ -4367,7 +4368,8 @@ FMSNAG uses as an array index.
 **Confirmation.** IE and BC decks with SNAGINIT for a group stopped with a segmentation fault. The same
 record for species 1 ran.
 
-**Status.** Open.
+**Status.** Repaired 8 December 2026 (FIX11). The FFE guide asks for one species, so SNAGINIT rejects a group
+with FVS04 and the run continues. `IEFix11` and `BCFix11` cover it.
 
 ## 155. SNAGBRK stops when the second period is not longer than the first
 
@@ -4377,6 +4379,48 @@ record for species 1 ran.
 the years to 50 percent, they are set 0.001 year later. `(0.3/0.5)**1000` then underflows, and underflow
 stops the run.
 
-**Confirmation.** IE and BC stopped with 10 years for both. With 10 and 30 years they ran.
+**Confirmation.** IE and BC stopped with 10 years for both. With 10 and 30 years they ran. They also
+stopped when only a short second period was given, because the default first period is longer.
 
-**Status.** Open.
+**Status.** Repaired 8 December 2026 (FIX11). The second period lasts at least one year, as the first does, so
+10 and 10 give the same result as 10 and 11. When all species are set, one species' adjusted period no
+longer carries over to the next. Results that ran before can change only if the first period is blank and the
+second is less than a year longer. `IEFix11` and `BCFix11` cover it.
+
+## 156. Five fire keywords write outside their arrays for a species group
+
+**Variants.** All 24. Also in official FVS (`fire/base/fmin.f:471, 532, 637, 970, 1680`).
+
+**Location.** `fire/base/fminkeys_mod.f90`: SNAGFALL, SNAGBRK, SNAGDCAY, FUELPOOL and SNAGPSFT. A group
+gives a negative species number, which they use as an array index. The group's species keep their old values,
+and other data is overwritten.
+
+**Confirmation.** In IE and BC, SNAGFALL, SNAGBRK, SNAGDCAY and SNAGPSFT for a group changed nothing in the
+reports. The same values for each species did.
+
+**Status.** Repaired 8 December 2026 (FIX11). The keyword applies to each species in the group, as the keyword
+guide says. In `IEFix11`, a group and its three species give the same results.
+
+## 157. FMORTMLT ignores a species group
+
+**Variants.** All 24. Also in official FVS (`fire/base/fmmain.f:84`).
+
+**Location.** `fire/base/fmmain_mod.f90`. It compares each tree's species with the group's negative number, so
+no tree matches. The keyword's echo also cut the group's name to three letters.
+
+**Confirmation.** An IE multiplier of 0.3 for a group of three species changed nothing. For each species, basal
+area 20 years after the fire was 151 instead of 120 square feet per acre.
+
+**Status.** Repaired 8 December 2026 (FIX11). `IEFix11` and `BCFix11` cover it.
+
+## 158. FMORTMLT without a multiplier prevents all fire mortality
+
+**Variants.** The 22 U.S. variants. Also in official FVS (`fire/base/fmin.f:2506`).
+
+**Location.** `vbase/fmin_family_mod.f90`, option 54. A blank multiplier is used as 0. The FFE guide gives 1.0 as the
+default.
+
+**Confirmation.** In IE, a blank multiplier gave the same results as 0.
+
+**Status.** Repaired 8 December 2026 (FIX11). A blank multiplier is 1.0. An entered 0 still prevents
+mortality. `IEFix11` covers it.

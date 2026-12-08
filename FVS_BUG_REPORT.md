@@ -342,20 +342,31 @@ moistures show it.
 
 ### 132. SNAGINIT with a species group crashes
 
-**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** None yet. **mFVS:** 154.
+**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 154.
 
 `fire/base/fmin.f`, option 22. A group gives a negative species number, which FMSNAG uses as an array index.
 
-**Suggested fix:** schedule the snags for one species of the group, or reject groups with FVS04.
+**Suggested fix:** reject groups with FVS04. The FFE guide asks for one species.
 
 ### 133. SNAGBRK crashes when the second period is not longer than the first
 
-**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** None yet. **mFVS:** 155.
+**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 155.
 
 `fire/base/fmin.f:540, 582`, `metric/fire/base/fmin.f:540, 582`. `YRS30` is set 0.001 year after `YRS50`, and
 `(0.3/0.5)**1000` underflows. Builds that trap underflow stop. SNAGBRK with 10 years for both shows it.
 
-**Suggested fix:** use a difference of at least one year.
+**Suggested fix:** use a difference of at least one year. In the loop over all species, start each species from
+the years entered, not from the value adjusted for the species before.
+
+### 134. Five fire keywords write outside their arrays for a species group
+
+**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 156.
+
+`fire/base/fmin.f:471, 532, 637, 970, 1680` and the same statements in `metric/fire/base/fmin.f`. SNAGFALL, SNAGBRK,
+SNAGDCAY, FUELPOOL and SNAGPSFT use a group's negative number as an array index. The group's species do not change,
+and other data is overwritten.
+
+**Suggested fix:** when `JSP` is negative, loop over `ISPGRP(-JSP,2)` to `ISPGRP(-JSP,ISPGRP(-JSP,1)+1)`.
 
 ### 123. FVSSTAND stops on a dense live-tree record
 
@@ -699,6 +710,23 @@ and OP reports 0 for both.
 
 **Suggested fix:** use `CUBSAW_CARB(I) = 0`, and add `SCFV(I) = SCF` after `IF(LFIANVB) THEN`
 on line 343.
+
+### 135. FMORTMLT ignores a species group
+
+**Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 157.
+
+`fire/base/fmmain.f:84`. Each tree's species is compared with the group's negative number, so the multiplier applies
+to no tree.
+
+**Suggested fix:** when `IDSP` is negative, look for `ISP(I)` in `ISPGRP(-IDSP,...)`, as FMSALV does.
+
+### 136. FMORTMLT without a multiplier prevents all fire mortality
+
+**Variants:** U.S. variants. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 158.
+
+`fire/base/fmin.f:2506`. A blank field 2 is used as 0. The FFE guide gives 1.0 as the default.
+
+**Suggested fix:** add `IF(.NOT.LNOTBK(2)) ARRAY(2)=1.0` before line 2501.
 
 ### 128. Height calibration uses another tree's growth
 
@@ -1135,7 +1163,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 126 | BC, ON | `metric/fire/base/fmin.f:2628` | USECFIM stops the run when keywords are echoed, because the real drought code has an `I3` field. Use `F5.0` | mFVS | Used in mFVS | 148 |
 | 127 | BC, ON | `fire/cfim/cfim.cpp`, `canada/fire/bc/fmcons.f:256` | USECFIM divides zero by zero when there is no surface fuel, wind or trees, for example after a fire has burned the fuel. Skip the plume model in these cases, and do not let `FFC` go below zero | mFVS | Used in mFVS | 149 |
 | 129 | BC, ON | `fire/cfim/cfim.cpp` | USECFIM seeds its random numbers from the clock and keeps `x2` from earlier stands, so identical runs can differ. Fix the seed and reset `x2` on each call | mFVS | Used in mFVS | 151 |
-| 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Comma used in mFVS | 153 |
+| 131 | BC, ON | `metric/fire/base/fmin.f:2534-2552` | FMORTMLT schedules a multiplier of 1.0 for all diameters, rejects the keyword without both diameter limits, and stops when it is echoed, because format 5410 lacks a comma after `F10.2`. Add the comma, set `PRMS(1)=ARRAY(2)`, convert the limits when they are given, and apply the U.S. defaults | mFVS | Used in mFVS | 153 |
 
 #### Entry 73: event-monitor units
 

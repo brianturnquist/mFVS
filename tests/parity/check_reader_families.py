@@ -164,7 +164,7 @@ FIELDS = (None, None, None, 0, 1, 2, 3, 5, 11, 12, 14, 0.5, 0.9, 25.4, 40, 60, 7
 
 
 # Handlers in fire/base/fminkeys_mod.f90 that stop on extreme values. Both versions share them.
-ORDINARY = {"SNAGBRK": (1, 10, 5, 30, 15), "FUELDCAY": (1, 0.1), "FUELMULT": (1.2, None, 0.8), "PILEBURN": (1, 1, 70, 10, 80),
+ORDINARY = {"FUELDCAY": (1, 0.1), "FUELMULT": (1.2, None, 0.8), "PILEBURN": (1, 1, 70, 10, 80),
             "POTFWIND": (30, 10), "POTFTEMP": (30, 20), "DUFFPROD": (1, 0.02)}
 
 

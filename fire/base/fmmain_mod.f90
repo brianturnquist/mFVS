@@ -38,7 +38,7 @@ contains
          &IFMYR1, IFMYR2, LFMON, NYRS
     use FMFCOM_MOD, only: BURNED, BURNLV, BURNCR, PBRNCR, SMOKE
     use ARRAYS_MOD, only: DBH, ICR, ISP, PROB
-    use CONTRL_MOD, only: LFIRE, ICYC, ITRN, JOSTND, IY
+    use CONTRL_MOD, only: LFIRE, ICYC, ITRN, JOSTND, NSPGRP, ISPGRP, IY
     implicit none
 
     !     THIS ROUTINE IS THE 'MAIN' FIRE ROUTINE. IT LOOPS OVER
@@ -112,7 +112,11 @@ contains
           call OPDONE(ITODO,IY(ICYC))
           IDSP = IFIX(PRMS(2))
           do I = 1,ITRN
-             if (IDSP .ne.0.and. ISP(I) .ne. IDSP) cycle
+             if (IDSP .gt.0.and. ISP(I) .ne. IDSP) cycle
+             if (IDSP .lt.0) then
+                if (-IDSP .gt. NSPGRP) cycle
+                if (.not.any(ISPGRP(-IDSP,2:ISPGRP(-IDSP,1)+1) .eq. ISP(I))) cycle
+             end if
              if (DBH(I).ge.PRMS(3) .and. DBH(I).lt.PRMS(4))&
                   &FMORTMLT(I) = PRMS(1)
           end do

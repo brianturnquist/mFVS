@@ -52,7 +52,7 @@ FORMATS = [
     ("canada/bc/sitset_bc_mod.f90", "57", 262, "canada/bc/sitset.f", "57"),
     ("clim/base/clin_base_mod.f90", "9106", 113, "metric/clim/clin.f", "106"),
     ("fire/base/fmsrecord_mod.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
-    ("vbase/fmin_family_mod.f90", "5610", 1397, "metric/fire/base/fmin.f", "5610"),
+    ("vbase/fmin_family_mod.f90", "5610", 1392, "metric/fire/base/fmin.f", "5610"),
     ("vbase/fmfout_family_mod.f90", "318", 417, "metric/fire/vbase/fmfout.f", "318"),
     ("vbase/fmpofl_family_mod.f90", "132", 464, "metric/fire/vbase/fmpofl.f", "132"),
     ("vbase/misprt_family_mod.f90", "2905", 1128, "metric/newmist/misprt.f", "905"),

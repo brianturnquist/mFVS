@@ -36,6 +36,34 @@ module FMINKEYS_MOD
 
 contains
 
+  ! The species that a decoded species field stands for: all of them (0), the
+  ! members of a group (negative), or one.
+
+  pure function FIELD_SPECIES(JSP) result(SPECIES)
+    use CONTRL_MOD, only: ISPGRP
+    integer, intent(in) :: JSP
+    integer, allocatable :: SPECIES(:)
+    integer :: I
+
+    if (JSP .gt.0) then
+       SPECIES = [JSP]
+    else if (JSP .eq.0) then
+       SPECIES = [(I, I = 1,CFG_MAXSP)]
+    else
+       SPECIES = ISPGRP(-JSP,2:ISPGRP(-JSP,1)+1)
+    end if
+  end function FIELD_SPECIES
+
+  ! The number of characters of the species field to print.
+
+  pure integer function NAME_LENGTH(JSP)
+    use CONTRL_MOD, only: ISPGRP
+    integer, intent(in) :: JSP
+
+    NAME_LENGTH = 3
+    if (JSP .lt.0) NAME_LENGTH = ISPGRP(-JSP,92)
+  end function NAME_LENGTH
+
   subroutine FMKSALVSP(ICALL,KEYWRD,MYACT,IDT,LNOTBK,ARRAY,IPRMPT,KARD,NVALS,KODE,&
        &IRTNCD,NPARMS,PRMS,JSP,NSP,ILEN,LKECHO,IKEXIT)
     use CMDLINE_MOD, only: fvsGetRtnCode
@@ -268,6 +296,8 @@ contains
     character(len=10) :: KARD(12)
     logical :: LNOTBK(12)
     logical :: LKECHO
+    integer, allocatable :: SPECIES(:)
+    integer :: I,K
 
     !     SET THE NEW FALL RATE PARAMETERS FOR THE SNAG MODEL.
     !        NOTE THAT MORE THAN ONE SUPPLEMENTAL RECORD IS REQUIRED
@@ -277,28 +307,18 @@ contains
     call SPDECD (1,JSP,NSP(1,1),JOSTND,IRECNT,KEYWRD,&
          &ARRAY,KARD)
     if (JSP .eq. -999) return
-    if (JSP .ne.0 ) then
+    SPECIES = FIELD_SPECIES(JSP)
+    if (size(SPECIES) .eq.0) return
+    do I = 1,size(SPECIES)
+       K = SPECIES(I)
+       if (LNOTBK(2)) FALLX(K) = ARRAY(2)
+       if (FALLX(K) .lt.0.001) FALLX(K) = 0.001
+       if (LNOTBK(3)) ALLDWN(K) = ARRAY(3)
+       if (ALLDWN(K) .lt.0.0) ALLDWN(K) = 0.0
+    end do
 
-       if (LNOTBK(2)) FALLX(JSP) = ARRAY(2)
-       if (FALLX(JSP) .lt.0.001) FALLX(JSP) = 0.001
-
-       if (LNOTBK(3)) ALLDWN(JSP) = ARRAY(3)
-       if (ALLDWN(JSP) .lt.0.0) ALLDWN(JSP) = 0.0
-
-    else
-
-       do JSP = 1,CFG_MAXSP
-          if (LNOTBK(2)) FALLX(JSP) = ARRAY(2)
-          if (FALLX(JSP) .lt.0.001) FALLX(JSP) = 0.001
-          if (LNOTBK(3)) ALLDWN(JSP) = ARRAY(3)
-          if (ALLDWN(JSP) .lt.0.0) ALLDWN(JSP) = 0.0
-       end do
-       JSP = 1
-
-    end if
-
-    if (LKECHO)write(JOSTND,915) KEYWRD, KARD(1)(1:3), FALLX(JSP),&
-         &ALLDWN(JSP)
+    if (LKECHO)write(JOSTND,915) KEYWRD, KARD(1)(1:NAME_LENGTH(JSP)),&
+         &FALLX(SPECIES(1)), ALLDWN(SPECIES(1))
     915 format(/A8,'   FOR SPECIES ',A,&
          &', THE RATE-OF-FALL CORRECTION MULTIPLIER IS: ',F6.3,&
          &/T12,'THE SNAG AGE BY WHICH THE LAST 5% FALL: ',&
@@ -323,6 +343,9 @@ contains
     real :: YRS30(2)
     logical :: LNOTBK(12)
     logical :: LKECHO
+    integer, allocatable :: SPECIES(:)
+    integer :: I,K
+    real :: PERIOD,YEARS(2)
 
     !     THIS KEYWORD USED TO BE USED TO SET THE "HEIGHT-LOSS CORRECTION FACTOR"
     !     FOR EACH SPECIES, AND (FOR ALL SPECIES) THE PROPORTION OF SNAGS THAT ARE
@@ -353,94 +376,56 @@ contains
     YRS30(2) = INT(ARRAY(5))
     if (YRS30(2) .lt.1) YRS30(2) = 1
 
-    if (JSP .ne.0 ) then
+    !     THE SECOND PERIOD LASTS AT LEAST A YEAR, AS THE FIRST DOES (BUG 155).
+
+    YEARS = YRS30
+    SPECIES = FIELD_SPECIES(JSP)
+    if (size(SPECIES) .eq.0) return
+    do I = 1,size(SPECIES)
+       K = SPECIES(I)
+
        !        DO THE CALCULATIONS FOR INITIALLY HARD SNAGS
        if (LNOTBK(2)) then
-          HTX(JSP,1) = (1. - 0.5**(1./YRS50(1))) / HTR1
-       else if (HTX(JSP,1) .ne.0.0) then
-          YRS50(1) = LOG(0.5) / LOG(1.-MIN(0.9,HTX(JSP,1)*HTR1))
+          HTX(K,1) = (1. - 0.5**(1./YRS50(1))) / HTR1
+       else if (HTX(K,1) .ne.0.0) then
+          YRS50(1) = LOG(0.5) / LOG(1.-MIN(0.9,HTX(K,1)*HTR1))
        else
           YRS50(1) = 999
        end if
        if (LNOTBK(4)) then
-          if (YRS30(1) .le. YRS50(1)) YRS30(1) = YRS50(1) + 0.001
-          HTX(JSP,2) = (1. - (0.3/0.5)**(1./(YRS30(1)-YRS50(1))))&
-               &/ HTR2
-       else if (HTX(JSP,2) .ne.0.0) then
+          PERIOD = MAX(1.0,YEARS(1) - YRS50(1))
+          YRS30(1) = MAX(YEARS(1),YRS50(1) + 1.0)
+          HTX(K,2) = (1. - (0.3/0.5)**(1./PERIOD)) / HTR2
+       else if (HTX(K,2) .ne.0.0) then
           YRS30(1) = YRS50(1) + LOG(0.3/0.5) /&
-               &LOG(1.-MIN(0.9,HTX(JSP,2)*HTR2))
+               &LOG(1.-MIN(0.9,HTX(K,2)*HTR2))
        else
           YRS30(1) = 999
        end if
 
        !        AND INITIALLY SOFT SNAGS
        if (LNOTBK(3)) then
-          HTX(JSP,3) = (1. - 0.5**(1./YRS50(2))) / (HTR1*HTXSFT)
-       else if (HTX(JSP,3) .ne.0.0.and. HTXSFT .ne.0.0) then
+          HTX(K,3) = (1. - 0.5**(1./YRS50(2))) / (HTR1*HTXSFT)
+       else if (HTX(K,3) .ne.0.0.and. HTXSFT .ne.0.0) then
           YRS50(2) = LOG(0.5) /&
-               &LOG(1.-MIN(0.9,HTX(JSP,3)*HTR1*HTXSFT))
+               &LOG(1.-MIN(0.9,HTX(K,3)*HTR1*HTXSFT))
        else
           YRS50(2) = 999
        end if
        if (LNOTBK(5)) then
-          if (YRS30(2) .le. YRS50(2)) YRS30(2) = YRS50(2) + 0.001
-          HTX(JSP,4) = (1. - (0.3/0.5)**(1./(YRS30(2)-YRS50(2))))&
-               &/ (HTR2*HTXSFT)
-       else if (HTX(JSP,4) .ne.0.0.and. HTXSFT .ne.0.0) then
+          PERIOD = MAX(1.0,YEARS(2) - YRS50(2))
+          YRS30(2) = MAX(YEARS(2),YRS50(2) + 1.0)
+          HTX(K,4) = (1. - (0.3/0.5)**(1./PERIOD)) / (HTR2*HTXSFT)
+       else if (HTX(K,4) .ne.0.0.and. HTXSFT .ne.0.0) then
           YRS30(2) = YRS50(2) + LOG(0.3/0.5) /&
-               &LOG(1.-MIN(0.9,HTX(JSP,4)*HTR2*HTXSFT))
+               &LOG(1.-MIN(0.9,HTX(K,4)*HTR2*HTXSFT))
        else
           YRS30(2) = 999
        end if
+    end do
 
-    else
-       do JSP = 1,CFG_MAXSP
-          !           DO THE CALCULATIONS FOR INITIALLY HARD SNAGS
-          if (LNOTBK(2)) then
-             HTX(JSP,1) = (1. - 0.5**(1./YRS50(1))) / HTR1
-          else if (HTX(JSP,1) .ne.0.0) then
-             YRS50(1) = LOG(0.5) / LOG(1.-MIN(0.9,HTX(JSP,1)*HTR1))
-          else
-             YRS50(1) = 999
-          end if
-          if (LNOTBK(4)) then
-             if (YRS30(1) .le. YRS50(1)) YRS30(1) = YRS50(1) + 0.001
-             HTX(JSP,2) = (1. - (0.3/0.5)**(1./(YRS30(1)-YRS50(1))))&
-                  &/ HTR2
-          else if (HTX(JSP,2) .ne.0.0) then
-             YRS30(1) = YRS50(1) + LOG(0.3/0.5) /&
-                  &LOG(1.-MIN(0.9,HTX(JSP,2)*HTR2))
-          else
-             YRS30(1) = 999
-          end if
-
-          !           AND INITIALLY SOFT SNAGS
-          if (LNOTBK(3)) then
-             HTX(JSP,3) = (1. - 0.5**(1./YRS50(2))) / (HTR1*HTXSFT)
-          else if (HTX(JSP,3) .ne.0.0.and. HTXSFT .ne.0.0) then
-             YRS50(2) = LOG(0.5) /&
-                  &LOG(1.-MIN(0.9,HTX(JSP,3)*HTR1*HTXSFT))
-          else
-             YRS50(2) = 999
-          end if
-          if (LNOTBK(5)) then
-             if (YRS30(2) .le. YRS50(2)) YRS30(2) = YRS50(2) + 0.001
-             HTX(JSP,4) = (1. - (0.3/0.5)**(1./(YRS30(2)-YRS50(2))))&
-                  &/ (HTR2*HTXSFT)
-          else if (HTX(JSP,4) .ne.0.0.and. HTXSFT .ne.0.0) then
-             YRS30(2) = YRS50(2) + LOG(0.3/0.5) /&
-                  &LOG(1.-MIN(.9,HTX(JSP,4)*HTR2*HTXSFT))
-          else
-             YRS30(2) = 999
-          end if
-
-       end do
-       JSP = 1
-
-    end if
-
-    if (LKECHO)write(JOSTND,1005) KEYWRD, KARD(1)(1:3), INT(YRS50(1)),&
-         &INT(YRS50(2)),INT(YRS30(1)), INT(YRS30(2))
+    if (LKECHO)write(JOSTND,1005) KEYWRD, KARD(1)(1:NAME_LENGTH(JSP)),&
+         &INT(YRS50(1)),INT(YRS50(2)),INT(YRS30(1)), INT(YRS30(2))
     1005 format(/A8,'   FOR SPECIES ',A,&
          &', THE YEARS TO 50% HT LOSS FOR INITIALLY HARD SNAGS IS: ',&
          &I4,/T12,' AND FOR INITIALLY SOFT SNAGS IS: ',I4,/T12,&
@@ -464,6 +449,8 @@ contains
     character(len=10) :: KARD(12)
     logical :: LNOTBK(12)
     logical :: LKECHO
+    integer, allocatable :: SPECIES(:)
+    integer :: I,K
 
     !     SET THE NEW DECAY RATE PARAMETERS FOR THE MODEL
 
@@ -471,21 +458,16 @@ contains
     call SPDECD (1,JSP,NSP(1,1),JOSTND,IRECNT,KEYWRD,&
          &ARRAY,KARD)
     if (JSP .eq. -999) return
-    if (JSP .ne.0 ) then
+    SPECIES = FIELD_SPECIES(JSP)
+    if (size(SPECIES) .eq.0) return
+    do I = 1,size(SPECIES)
+       K = SPECIES(I)
+       if (LNOTBK(2)) DECAYX(K) = ARRAY(2)
+       if (DECAYX(K) .lt.0.0) DECAYX(K) = 0.0
+    end do
 
-       if (LNOTBK(2)) DECAYX(JSP) = ARRAY(2)
-       if (DECAYX(JSP) .lt.0.0) DECAYX(JSP) = 0.0
-    else
-
-       do JSP = 1,CFG_MAXSP
-          if (LNOTBK(2)) DECAYX(JSP) = ARRAY(2)
-          if (DECAYX(JSP) .lt.0.0) DECAYX(JSP) = 0.0
-       end do
-       JSP = 1
-
-    end if
-
-    if (LKECHO)write(JOSTND,1115) KEYWRD, KARD(1)(1:3), DECAYX(JSP)
+    if (LKECHO)write(JOSTND,1115) KEYWRD, KARD(1)(1:NAME_LENGTH(JSP)),&
+         &DECAYX(SPECIES(1))
     1115 format(/A8,'   FOR SPECIES ',A,&
          &', THE RATE-OF-DECAY CORRECTION MULTIPLIER IS:',F5.3)
   end subroutine FMKSNAGDCAY
@@ -568,6 +550,8 @@ contains
     logical :: LNOTBK(12)
     integer :: IDEC
     logical :: LKECHO
+    integer, allocatable :: SPECIES(:)
+    integer :: I
 
     !     SET THE FUEL DECAY POOL THAT EACH SPECIES BELONGS TO.
 
@@ -578,16 +562,14 @@ contains
     IDEC = INT(ARRAY(2))
     if (IDEC .lt.1.or. IDEC .gt.4) return
 
-    if (JSP .ne.0) then
-       DKRCLS(JSP) = IDEC
-    else
-       do JSP = 1,CFG_MAXSP
-          DKRCLS(JSP) = IDEC
-       end do
-       JSP = 1
-    end if
+    SPECIES = FIELD_SPECIES(JSP)
+    if (size(SPECIES) .eq.0) return
+    do I = 1,size(SPECIES)
+       DKRCLS(SPECIES(I)) = IDEC
+    end do
 
-    if (LKECHO)write(JOSTND,1905) KEYWRD, KARD(1)(1:3), DKRCLS(JSP)
+    if (LKECHO)write(JOSTND,1905) KEYWRD, KARD(1)(1:NAME_LENGTH(JSP)),&
+         &IDEC
     1905 format(/A8,'   FOR SPECIES ',A,', THE FUEL DECAY CLASS ',&
          &' HAS BEEN CHANGED TO:',I1)
   end subroutine FMKFUELPOOL
@@ -820,6 +802,8 @@ contains
     character(len=10) :: KARD(12)
     logical :: LNOTBK(12)
     logical :: LKECHO
+    integer, allocatable :: SPECIES(:)
+    integer :: I,K
 
     !     SET THE PROPORTION OF EACH SPECIES THAT IS INITIALLY SOFT
     !        NOTE THE TWO CHANGES: THIS USED TO BE PART OF THE SNAGBRK KEYWORD
@@ -829,22 +813,15 @@ contains
     call SPDECD (1,JSP,NSP(1,1),JOSTND,IRECNT,KEYWRD,&
          &ARRAY,KARD)
     if (JSP .eq. -999) return
-    if (JSP .ne.0 ) then
-       if (LNOTBK(2)) then
-          PSOFT(JSP) = ARRAY(2)
-          if (PSOFT(JSP) .lt.0.0) PSOFT(JSP) = 0.0
-          if (PSOFT(JSP) .gt.1.0) PSOFT(JSP) = 1.0
-       end if
-    else
-       do JSP = 1,CFG_MAXSP
-          if (LNOTBK(2)) PSOFT(JSP) = ARRAY(2)
-          if (PSOFT(JSP) .lt.0.0) PSOFT(JSP) = 0.0
-          if (PSOFT(JSP) .gt.1.0) PSOFT(JSP) = 1.0
-       end do
-       JSP = 1
-    end if
+    SPECIES = FIELD_SPECIES(JSP)
+    if (size(SPECIES) .eq.0) return
+    do I = 1,size(SPECIES)
+       K = SPECIES(I)
+       if (LNOTBK(2)) PSOFT(K) = MIN(1.0,MAX(0.0,ARRAY(2)))
+    end do
 
-    if (LKECHO)write(JOSTND,3705) KEYWRD, KARD(1)(1:3), PSOFT(JSP)
+    if (LKECHO)write(JOSTND,3705) KEYWRD, KARD(1)(1:NAME_LENGTH(JSP)),&
+         &PSOFT(SPECIES(1))
     3705 format(/A8,'   FOR SPECIES ',A,&
          &', THE PROPORTION OF SNAGS THAT ARE SOFT AT ',&
          &'THE TIME THEY ARE CREATED:',F4.2)
@@ -1579,6 +1556,8 @@ contains
   subroutine FMKSNAGINIT(NSP,KEYWRD,KARD,LNOTBK,LKECHO,NPARMS,IDT,ICALL,PRMS,ARRAY,KODE,&
        &MYACT,JSP,I)
     use OPNEW_MOD, only: OPNEW
+    use ERRGRO_MOD, only: ERRGRO
+    use KEYDMP_MOD, only: KEYDMP
     use SPDECD_MOD, only: SPDECD
     use METRIC_MOD, only: CMTOIN, MTOFT, HATOACR
     use CONTRL_MOD, only: IRECNT, JOSTND
@@ -1624,6 +1603,14 @@ contains
     call SPDECD (1,JSP,NSP(1,1),JOSTND,IRECNT,KEYWRD,&
          &ARRAY,KARD)
     if (JSP.eq.0.or. JSP.eq.-999) return
+
+    !     A SNAG HAS ONE SPECIES, SO A GROUP IS AN ERROR.
+
+    if (JSP.lt.0) then
+       call KEYDMP (JOSTND,IRECNT,KEYWRD,ARRAY,KARD)
+       call ERRGRO (.true.,4)
+       return
+    end if
     PRMS(1) = JSP
     if (LNOTBK(2)) PRMS(2) = ARRAY(2)
     if (LNOTBK(3)) PRMS(3) = ARRAY(3)
