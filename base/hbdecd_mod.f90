@@ -8,9 +8,22 @@
 module HBDECD_MOD
   implicit none
   private
-  public :: HBDECD
+  public :: HBDECD, HABITAT_NUMBER
 
 contains
+
+  pure integer function HABITAT_NUMBER(VALUE) result(NUMBER)
+    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+    implicit none
+    real, intent(in) :: VALUE
+    double precision, parameter :: LIMIT = DBLE(HUGE(0)) + 1.0D0
+
+    ! Zero leaves the habitat text available for a name lookup. Compare in
+    ! double precision so the upper integer boundary is exact.
+    NUMBER = 0
+    if (.not.ieee_is_finite(VALUE)) return
+    if (DBLE(VALUE).ge.-LIMIT.and. DBLE(VALUE).lt.LIMIT) NUMBER = INT(VALUE)
+  end function HABITAT_NUMBER
 
   subroutine HBDECD (IHB,CNHB,MAXHB,ARRAY2,KARD2)
     use UPCASE_MOD, only: UPCASE
@@ -33,7 +46,7 @@ contains
     character(len=8) :: TEMP
     real    :: ARRAY2
 
-    IHB = IFIX(ARRAY2)
+    IHB = HABITAT_NUMBER(ARRAY2)
 
     !  IF IHB IS OUT OF RANGE, SET FLAG TO LOAD DEFAULT CODE.
 
@@ -95,7 +108,6 @@ contains
           KARD2 = TEMP
           ARRAY2 = FLOAT(IHB)
        else
-          IHB = IFIX(ARRAY2)
           KARD2 = CNHB(IHB)(1:8)
        end if
     else

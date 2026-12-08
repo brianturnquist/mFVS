@@ -15,7 +15,7 @@ contains
   subroutine HABTYP_SN (KARD2,ARRAY2)
     use DBCHK_MOD, only: DBCHK
     use ERRGRO_MOD, only: ERRGRO
-    use HBDECD_MOD, only: HBDECD
+    use HBDECD_MOD, only: HBDECD, HABITAT_NUMBER
     use VARCOM_MOD, only: PCOM
     use PLOT_MOD, only: ITYPE, KODFOR, KODTYP
     use CONTRL_MOD, only: LSTART, ICL5, ICYC, JOSTND
@@ -129,7 +129,7 @@ contains
 
     20 continue
     if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
-    IHB = IFIX(ARRAY2)
+    IHB = HABITAT_NUMBER(ARRAY2)
     if (IHB.gt.0.and. IHB.le.NPA) then
        KODTYP = IHB
        ITYPE = IHB

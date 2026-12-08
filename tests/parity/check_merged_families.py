@@ -196,7 +196,12 @@ def repair_fmfout(text: str) -> str:
 
 def repair_initre(text: str) -> str:
     """Bug 107: VOLUME and BFVOLUME apply at once and are never scheduled.
-    Bug 106: SETPTHIN's point group and format. Bug 108: no group inside a group."""
+    Bug 106: SETPTHIN's point group and format. Bug 108: no group inside a group.
+    Bug 169: range-check the habitat fields in STDINFO and SETSITE."""
+    text = replace_once(text, "use HABTYP_MOD, only: HABTYP", "use HABTYP_MOD, only: HABTYP\n"
+                        "    use HBDECD_MOD, only: HABITAT_NUMBER")
+    text, count = re.subn(r"KODTYP = IFIX\(ARRAY\(2\)\)", "KODTYP = HABITAT_NUMBER(ARRAY(2))", text)
+    assert count == 2
     text = replace_once(text, "IPTGRP(ITHNPN,52)", "IPTGRP(-ITHNPN,52)")
     text = text.replace("I3' TARGETED FOR THIS CUT", "I3,' TARGETED FOR THIS CUT")
     failed = ("          if (IS.eq.-999) then ! species decode failed, don't keep the species\n"
@@ -425,11 +430,16 @@ def repair_forkod_ci(text: str) -> str:
 
 
 def repair_habtyp(text: str) -> str:
-    """Bugs 165 and 166: use the second-pass mark and reject negative list positions."""
+    """Bugs 165, 166 and 169: repair the second-pass check and habitat index bounds."""
     text = text.replace("PCOM.ne.'2NDPASS '", "PCOMX.ne.'2NDPASS '")
-    text, count = re.subn(r"if \(IHB.le.(NR[45])", r"if (IHB.gt.0.and. IHB.le.\1", text)
+    if "use HBDECD_MOD, only: HBDECD" in text:
+        text = replace_once(text, "use HBDECD_MOD, only: HBDECD", "use HBDECD_MOD, only: HBDECD, HABITAT_NUMBER")
+    else:
+        text = replace_once(text, "use CRDECD_MOD, only: CRDECD", "use CRDECD_MOD, only: CRDECD\n"
+                            "    use HBDECD_MOD, only: HABITAT_NUMBER")
+    text, count = re.subn(r"IHB = (?:IFIX|INT)\(ARRAY2\)", "IHB = HABITAT_NUMBER(ARRAY2)", text)
     assert count == 1
-    return text
+    return re.sub(r"if \(IHB\.le\.(NR[45])", r"if (IHB.gt.0.and. IHB.le.\1", text)
 
 
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
@@ -438,7 +448,7 @@ REPAIRS = {
     "canada/newmist/misin0_bc_mod.f90": repair_misin0_bc,
     "organon/vols_organon_mod.f90": repair_vols_organon,
     "ci/forkod_ci_mod.f90": repair_forkod_ci,
-    **{f"{v}/habtyp_{v}_mod.f90": repair_habtyp for v in ("ca", "nc", "so", "ut", "ws")},
+    **{f"{v}/habtyp_{v}_mod.f90": repair_habtyp for v in ("bm", "ca", "ec", "ls", "nc", "pn", "so", "ut", "wc", "ws")},
     "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
     "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
@@ -8972,6 +8982,12 @@ end module CODES_MOD
     if (any(VARIANT == ['CA','NC','OC','SO','TT','UT','WS']) .and. mod(CASE, 17) == 0) then
       KARD2 = '       -40'
       ARRAY2 = -40.0
+      CPVREF = ' '
+    end if
+    if (mod(CASE, 19) == 0) then
+      ARRAY2 = merge(1.e30, -1.e30, mod(CASE, 2) == 0)
+      write(KARD2, '(es10.2)') ARRAY2
+      KODTYP = 0
       CPVREF = ' '
     end if""",
                       "KODTYP, ITYPE, ICL5, transfer(KARD2 // PCOM // PCOMX // '  ', [0])", "KARD2,ARRAY2",

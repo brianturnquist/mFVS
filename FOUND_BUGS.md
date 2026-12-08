@@ -1,7 +1,7 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except three.** 169 waits for FIX15. 63 is a compiler limit
-on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
+**As of 8 December 2026, every entry is closed except two.** 63 is a compiler limit on one test method,
+and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
 
@@ -4566,5 +4566,8 @@ OP and PN checks exercise each defect separately.
 **Confirmation.** In UT, `-1.0E+30` and `1.0E+30` in field 2 of either keyword stopped the GNU Make build.
 STDINFO also stopped before FIX14.
 
-**Status.** Open (FIX15). Check the numeric range before converting it to an integer, including the
-fallback conversion in HABTYP. Preserve lookup of habitat names.
+**Status.** Repaired 8 December 2026 (FIX15). STDINFO, SETSITE and the habitat decoders share a bounded
+conversion. A value outside the integer range follows the usual habitat lookup with its original text.
+In UT, both extremes now get FVS14 and STDINFO uses the unknown habitat. SETSITE keeps the stand
+habitat when the override does not resolve. UT habitat 41970 still resolves to code 40 by name or
+sequence number, and SN still resolves its named ecological units.

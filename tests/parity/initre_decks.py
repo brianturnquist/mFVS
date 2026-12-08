@@ -154,6 +154,8 @@ def management_decks(variant, species):
     records = (species + 7) // 8
     decks["stand"] = [*HEAD, "NOTREES", *stand_cards()]
     decks["stand-info"] = [*HEAD, *stand_info(), "NOTREES"]
+    decks["habitat-range"] = [*HEAD, "NOTREES", card("STDINFO", None, "1.0E+30"),
+                              card("SETSITE", 1, "-1.0E+30")]
     decks["stand-defaults"] = ["NOTREES"]
     decks["stand-identity"] = ["STDIDENT", "", "STDIDENT", "A" * 40 + " TITLE", "STDIDENT", "   ID  TITLE", "NOTREES"]
     for name, design, trees in (("trees", card("DESIGN", 40, 0.01, 7, 2), TREES + SITE_TREES),

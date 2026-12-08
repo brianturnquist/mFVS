@@ -407,12 +407,13 @@ exponential term is too small to change PP1 at that point.
 
 ### 147. A habitat number outside integer range stops keyword input
 
-**Variants:** U.S. variants share the reader. **Evidence:** mFVS (UT). **Fix:** Proposed. **mFVS:** 169.
+**Variants:** U.S. variants share the reader. **Evidence:** mFVS (UT). **Fix:** Used in mFVS. **mFVS:** 169.
 
 `vbase/initre.f:897, 5711`. STDINFO and SETSITE convert field 2 with IFIX before calling HABTYP.
 An out-of-range value such as `1.0E+30` or `-1.0E+30` can stop the run.
 
-**Suggested fix:** check the range before converting. Preserve the lookup path for habitat names.
+**Suggested fix:** check the range before converting in both keyword handlers and in the habitat decoders.
+Use a numeric zero with the original habitat text when the value is outside the integer range.
 
 ### 15. Reading continues after an invalid COMPUTE name
 

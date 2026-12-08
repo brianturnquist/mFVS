@@ -55,6 +55,7 @@ contains
     use FORKOD_MOD, only: FORKOD
     use GRINIT_MOD, only: GRINIT
     use HABTYP_MOD, only: HABTYP
+    use HBDECD_MOD, only: HABITAT_NUMBER
     use SITSET_MOD, only: SITSET
     use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
     use FMIN_MOD, only: FMIN
@@ -1068,7 +1069,7 @@ contains
        CPVREF = '          '
     end if
     if (lnotbk(2)) then
-       KODTYP = IFIX(ARRAY(2))
+       KODTYP = HABITAT_NUMBER(ARRAY(2))
        ICL5 = KODTYP
        select case(SCHEMA)
        case(SCHEMA_US,SCHEMA_ON)
@@ -5549,7 +5550,7 @@ contains
        IDUM2 = ITYPE
        IDUM3 = KODTYP
        PVRDUM = CPVREF
-       KODTYP = IFIX(ARRAY(2))
+       KODTYP = HABITAT_NUMBER(ARRAY(2))
        ICL5 = KODTYP
        CPVREF = '          '
        TPCOM = PCOM

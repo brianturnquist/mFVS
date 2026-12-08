@@ -14,6 +14,7 @@ contains
 
   subroutine HABTYP_CR (KARD2,ARRAY2)
     use CRDECD_MOD, only: CRDECD
+    use HBDECD_MOD, only: HABITAT_NUMBER
     use PVREF2_MOD, only: PVREF2
     use PVREF3_MOD, only: PVREF3
     use DBCHK_MOD, only: DBCHK
@@ -364,7 +365,7 @@ contains
        !  KODFOR IS ZERO AND NO MATCH WAS FOUND, TREAT IT AS A SEQUENCE NUMBER.
 
        if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
-       IHB = IFIX(ARRAY2)
+       IHB = HABITAT_NUMBER(ARRAY2)
        if (IHB.le.NR2.and. IR2.eq.1) then
           KODTYP = IHB
           ITYPE = IHB

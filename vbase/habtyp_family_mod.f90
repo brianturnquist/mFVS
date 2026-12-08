@@ -362,7 +362,7 @@ contains
     use PVREF5_MOD, only: PVREF5
     use ERRGRO_MOD, only: ERRGRO
     use PVREF6_MOD, only: PVREF6
-    use HBDECD_MOD, only: HBDECD
+    use HBDECD_MOD, only: HBDECD, HABITAT_NUMBER
     use VARCOM_MOD, only: PCOM, PCOMX
     use PLOT_MOD, only: CPVREF, ITYPE, KODFOR, KODTYP
     use CONTRL_MOD, only: LSTART, ICL5, JOSTND
@@ -457,7 +457,7 @@ contains
        !  NO MATCH WAS FOUND, TREAT IT AS A SEQUENCE NUMBER.
 
        if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
-       IHB = INT(ARRAY2)
+       IHB = HABITAT_NUMBER(ARRAY2)
        if (IHB.gt.0.and. IHB.le.NR5.and. LR5) then
           KODTYP = IHB
           ITYPE = IHB
@@ -516,6 +516,7 @@ contains
     use PVREF4_MOD, only: PVREF4
     use PVREF5_MOD, only: PVREF5
     use CRDECD_MOD, only: CRDECD
+    use HBDECD_MOD, only: HABITAT_NUMBER
     use ERRGRO_MOD, only: ERRGRO
     use VARCOM_MOD, only: PCOM, PCOMX
     use PLOT_MOD, only: CPVREF, ITYPE, KODFOR, KODTYP
@@ -576,7 +577,7 @@ contains
 
     if (KODTYP .eq.0) then
        if (DEBUG)write(JOSTND,*)'EXAMINING FOR INDEX, ARRAY2= ',ARRAY2
-       IHB = INT(ARRAY2)
+       IHB = HABITAT_NUMBER(ARRAY2)
        if (IHB.gt.0.and. IHB.le.NHAB) then
           KODTYP = IHB
           ITYPE = IHB
