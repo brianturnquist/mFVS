@@ -952,11 +952,17 @@ new name is the old path, so one command shows both periods.
   *Done 8 December 2026.* Git lists all ten as exact renames. All 24 defaults match `6df5f6e1` with Make and
   CMake, the library exports the same symbols, and the API check passes. Until NAM05, one inventory test
   fails because it names `base/cmdline.f90`.
-- [ ] **NAM04: rename every `_mod.f90` file outside NVEL.** Use one script that
+- [x] **NAM04: rename every `_mod.f90` file outside NVEL.** Use one script that
   first checks that all names are unique, ignoring case and including NVEL.
   Update only `bin/FVS_common_sources.txt`. Build, confirm that
   `git diff --cached -M100% --summary` lists only exact renames, then
   **commit**. Test tools that name files will fail until NAM05.
+
+  *Done 8 December 2026.* Git lists all 1,034 as exact renames. Each file takes its module's name, with
+  `voleqdef_dispatch.f90` the only exception. All 24 defaults match `6c8dfea9` with Make and CMake. An
+  existing Make build updates in one run, and the library exports the same symbols. The API check from
+  `6c8dfea9` passes. The current one fails until NAM05, as do many of the inventory tests and the variant
+  similarity report test, because they name old files.
 - [ ] **NAM05: update references to the old names.** First change the ten
   wrappers' old paths to `_ext.f90`. After NAM04 those paths exist again as the
   module files, so a stale reference would look right. They are in the matching
