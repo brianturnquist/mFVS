@@ -18,6 +18,7 @@ contains
     use EXORGANON_MOD, only: ORGTRIP
     use EXRD_MOD, only: RDTRIP
     use EXMIST_MOD, only: MISGET, MISPUT
+    use DMMOVE_MOD, only: DMCOPY
     use EXBRUS_MOD, only: BRTRIP
     use SVTRIP_MOD, only: SVTRIP
     use ESTREE_MOD, only: IESTAT
@@ -100,12 +101,12 @@ contains
        ABVGRD_BIO(ITFN) = ABVGRD_BIO(I)
        MERCH_BIO(ITFN) = MERCH_BIO(I)
        CUBSAW_BIO(ITFN) = CUBSAW_BIO(I)
-       FOLI_BIO(ITRN) = FOLI_BIO(I)
-       ABVGRD_CARB(ITRN) = ABVGRD_CARB(I)
-       MERCH_CARB(ITRN) = MERCH_CARB(I)
-       CUBSAW_CARB(ITRN) = CUBSAW_CARB(I)
-       FOLI_CARB(ITRN) = FOLI_CARB(I)
-       CARB_FRAC(ITRN) = CARB_FRAC(I)
+       FOLI_BIO(ITFN) = FOLI_BIO(I)
+       ABVGRD_CARB(ITFN) = ABVGRD_CARB(I)
+       MERCH_CARB(ITFN) = MERCH_CARB(I)
+       CUBSAW_CARB(ITFN) = CUBSAW_CARB(I)
+       FOLI_CARB(ITFN) = FOLI_CARB(I)
+       CARB_FRAC(ITFN) = CARB_FRAC(I)
 
        !  START ORGANON
 
@@ -117,6 +118,7 @@ contains
 
        call MISGET(I,IDMR)
        call MISPUT(ITFN,IDMR)
+       call DMCOPY(I,ITFN)
 
        call RDTRIP (ITFN,I,WEIGHT)
        call BRTRIP (ITFN,I,WEIGHT)

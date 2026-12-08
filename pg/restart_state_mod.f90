@@ -164,12 +164,17 @@ contains
            &LDETAIL, NTDN, DCDN, ZPDN, DMDMR, DMRATE, DMRDMX, DMOPQM, DMOPAQ, DMOPQ2, DMLTRX, &
            &DMLTNP, DMKTUN, DMETUN, DMSTUN, DMITUN, DMFLWR, DMCAP, DMDETH, DMSURV, DMCLMP, &
            &DMALPH, DMBETA, DMRDFF, SF, NEWSPR, NEWINT, DMINF, DMINF_BC, SHADE, LIGHT, BRKPNT, &
-           &PBRKPT, CRAREA, DSTNCE, DMKLDG
+           &PBRKPT, CRAREA, DSTNCE
       use DMRANN_MOD, only: DMS0, DMSS
       logical :: FLAGS(4)
       integer :: I,J,K
       real    :: SCALARS(7)
 
+      !     WORDS OF A REMOVED BUFFER, KEPT SO THAT STOP_FORMAT DOES NOT CHANGE.
+
+      real    :: UNUSED(2*BPCNT + CRTHRD*DEAD_BC + CRTHRD*ACTIVE*MAXBC)
+
+      UNUSED = 0.0
       if (LPUT) then
          FLAGS = [LDETAIL,NTDN,DCDN,ZPDN]
          SCALARS = [DMOPQM,DMCLMP,DMALPH,DMBETA,DMSS,transfer(DMS0,[0.0])]
@@ -204,7 +209,7 @@ contains
       call XR(LIGHT,MXHT)
       call XR(CRAREA,MXTHRX)
       call XR(DSTNCE,MXTHRX)
-      call XR(DMKLDG,size(DMKLDG))
+      call XR(UNUSED,size(UNUSED))
 
       call XR(DMOPAQ,CFG_MAXSP)
       call XR(DMOPQ2,CFG_MAXSP)

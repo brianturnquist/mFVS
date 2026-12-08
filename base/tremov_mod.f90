@@ -14,6 +14,7 @@ contains
 
   subroutine TREMOV (IREC1,IREC2)
     use EXMIST_MOD, only: MISGET, MISPUT
+    use DMMOVE_MOD, only: DMSWAP
     use ESTREE_MOD, only: IESTAT
     use STDSTK_MOD, only: NBFDEF, NCFDEF, PDBH, PHT, PMRBFV, PMRCFV, PTOCFV, PSCFV
     use ARRAYS_MOD, only: ABIRTH, BFV, CFV, CRWDTH, DBH, DEFECT, DG, HT, HT2TD, HTG, ICR, IDTREE, &
@@ -197,6 +198,7 @@ contains
     call MISGET(IREC1,JDMR)
     call MISPUT(IREC2,JDMR)
     call MISPUT(IREC1,IDMR)
+    call DMSWAP(IREC1,IREC2)
 
     return
   end subroutine TREMOV

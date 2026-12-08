@@ -1,5 +1,11 @@
 # Found Bugs
 
+**As of 7 December 2026, every entry is closed except two.** 63 is a compiler limit on one
+test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in
+official FVS only.
+
+The notes below, and the older text of each entry, describe the code when they were written.
+
 For repaired entries, the reproduction and suggested-fix text records the
 pre-repair behavior; the dated status and repair paragraph give the current
 outcome. The focused 17 November pass covers sections 9, 20, 30, 31, 38,
@@ -234,8 +240,8 @@ unexplained problems:
 
 Those earlier discrepancies have not been fully traced. The current BC
 comparison above supersedes that older input-stage observation. The ON
-summary-stride and fresh-schema defects are now recorded in sections 30–31
-and remain unfixed.
+summary-stride and fresh-schema defects are recorded in sections 30–31
+and were repaired later.
 
 ---
 
@@ -336,7 +342,7 @@ during C10 on 14 November 2026.
 
 Both patterns are already present in original F77 `c2105365:estb/esaddt.f` (IPYR assignment/use around lines 58–59/129; IKEEP READ/cleanup around 184/190–194) and its STRP twin. C10's tests cover configured two-parameter exports, successful local regeneration responses, no pending requests and the unsupported-method branch. They do not establish safe error recovery. The executable body was preserved after resolving the species-index parameter.
 
-Later work should trace OPGET's parameter-count contract and the unit/IKEEP lifecycle, reproduce a reachable case, and measure the effect before selecting defaults or cleanup changes. Keep any correction separate from original-F77 parity work. Bug 3's species-bin defects also remain unfixed.
+Later work should trace OPGET's parameter-count contract and the unit/IKEEP lifecycle, reproduce a reachable case, and measure the effect before selecting defaults or cleanup changes. Keep any correction separate from original-F77 parity work. Bug 3's species-bin defects were repaired in FIX05.
 
 ---
 
@@ -525,7 +531,7 @@ that diagnostic field, with an ORGANON error-path test.
 **Location:** KT height-dubbing branches in `vbase/cratet.f90`
 **Status:** confirmed by source tracing in current code and original F77
 `c2105365:kt/cratet.f`. **IERRCK was repaired by R03 (R03b) on 17 November
-2026; the XN diagnostic read remains.**
+2026, and the XN diagnostic by FIX08.**
 
 `IERRCK` is assigned only the value 1 when `STEP1 <= 0`, but is read in the
 small-tree fallback test when the discriminant is positive as well. There
@@ -658,7 +664,7 @@ reproduced with a two-line test program. Not in `c2105365`; introduced when
 the files were converted to free form. M05a and M07a remove the first two
 files below, restoring six FORMATs to their original F77 text. Direct
 DBSIN/FMDOUT comparisons confirm the exercised messages. The other thirteen
-FORMATs remain unfixed. The full regression decks cannot reach these
+FORMATs were left for SP19. The full regression decks cannot reach these
 messages because BC/ON stop at keyword input (bug 5).
 
 **Repaired in SP19 on 19 November 2026:** the remaining 14 breaks in 13
@@ -754,7 +760,7 @@ trees, which matches the confidence limits.
 **Location:** the metric branch in `fire/base/fmdout.f90` with
 `fire/base/fmfuelreq_mod.f90`, called by option 15 in both FMIN readers.
 **Status:** found 15 November 2026 during the M07 audit by reading the
-source; present in `c2105365`. Unfixed. M07a preserves this rule in the
+source; present in `c2105365`. M07a preserves this rule in the
 shared routine; direct drivers exercise it, while Canadian integrated
 simulation acceptance remains limited by bug 5. M08d/M08e subsequently
 extract the DWDCVOUT/FUELOUT requests without changing these contracts.
@@ -903,7 +909,7 @@ parts in a million. `BCFix06` has trees at every limit from 5 to 50 cm.
 `canada/newmist/dmcycl.f90` as the application consumer.
 **Status:** found during M12. All three defects are present in
 `c2105365:metric/newmist/misin.f`; DMCYCL's original consumer also selects
-activity 2010. Unfixed. M12a repairs BC's separate field-width defect (bug 5)
+activity 2010. M12a repairs BC's separate field-width defect (bug 5)
 and preserves these biocontrol handlers.
 
 **Repaired in SP19 on 19 November 2026:** the DMBCI echo passes `ISPL`, DMBCA
@@ -1256,7 +1262,7 @@ for the pre-loop FIXMORT diagnostic; OP/PN/WC for the Pacific diagnostics.
 `vbase/morts.f90`, FIXMRT and MORPAC.
 **Status:** reproduced during L01–L03 on 15 November 2026. The same reads
 are present in pinned original F77 (`c2105365`). **AK's control-flow defect
-was repaired by R03 (R03c) on 17 November 2026; the diagnostic reads remain.**
+was repaired by R03 (R03c) on 17 November 2026, and the diagnostic reads by FIX08.**
 
 AK assigns KBIG and KPOINT only inside the scheduled FIXMORT activity loop,
 then tests them outside that loop. With no scheduled activity they, and the
@@ -1516,7 +1522,7 @@ fuel-candidate weights; integrated fire-output impact was not measured.
 cover. In `ONFix05`, its fire uses fuel model 9 instead of 8, as natural white
 pine does, and the flame length rises from 0.4 to 0.6 metres. The understory
 counts of white pine and conifers still leave out the planted species (69 to
-72). That is a separate model decision.
+72). Bug 143 covers them.
 
 **Suggested fix:** review the plantation-species treatment in the crown
 cover and understory tests, then include the appropriate native aliases
@@ -3917,7 +3923,7 @@ file exactly. `YSM-SkyRanch.sum` differs from its saved file in 5 of 375 lines, 
 up to 3 trees or 1 m of height, instead of 339. `Hardwood.sum.save` was updated.
 
 ON's mean annual increment uses merchantable volume, as EVTSTV does for every
-variant, but DISPLY still uses total volume for the last row. That needs a decision.
+variant, but DISPLY still used total volume for the last row. Bug 144 covers it.
 
 ## 126. BC and ON tree, cut and treatment list tables have cut-off names
 
@@ -4152,6 +4158,77 @@ start without infections. So do compressed records and records that TREMOV moves
 **Confirmation.** `BCRestart` has 138 infected trees/ha in 2033 with NOTRIPLE. Without
 NOTRIPLE it has 47.
 
-**Status.** Open. Found in FIX08a. MISGET would have to fill `DMKLDG`, as its comment in
-DMCOM intends. TREMOV reads two trees before it writes either, so one buffer is not
-enough there. A repair changes results.
+**Status.** Repaired 7 December 2026 (FIX08b). `DMMOVE_MOD` copies or exchanges the
+infections wherever TRIPLE, COMPRS and TREMOV move a rating, and `DMKLDG` is gone. Filling
+`DMKLDG` in MISGET would not have been enough: MISPUTZ runs the same code, so new trees
+would have taken the infections of the last tree read. A compressed record has an average
+height, so it starts without previous break points, as DMNTRD expects. In `BCFix08b`, 116
+trees/ha are infected in 2033 instead of 47, and the infections survive the compression in
+2043. The restart file keeps the unused words of `DMKLDG`, so its format does not change.
+
+## 140. Tripling copies biomass and carbon to the wrong record
+
+**Variants.** All. Also in official FVS (`base/triple.f:94-99`).
+
+**Location.** `base/triple_mod.f90`. Foliage biomass, the four carbon values and the carbon
+fraction went to record `ITRN`, the last tree before tripling, instead of the new record
+`ITFN`.
+
+**Confirmation.** By source. No result changes, because VOLS recalculates these values for
+every tree before they are used.
+
+**Status.** Repaired 7 December 2026 (FIX08b), when it was found.
+
+## 141. ORGANON variants lose sawlog volume and carbon with FIAVBC
+
+**Variants.** OC and OP with FIAVBC. Also in official FVS, by its source
+(`organon/vols.f:343, 359`).
+
+**Location.** `organon/vols_organon_mod.f90`. VOLS cleared sawlog carbon for all trees
+(`CUBSAW_CARB = 0`) each time it calculated one, and never stored the sawlog cubic volume.
+
+**Confirmation.** `OPFix08b` uses the same inventory as PN and WC, which report 597 cubic
+feet and 4.0 tons of sawlog carbon per acre in 1990. OP reported 0 for both.
+
+**Status.** Repaired 7 December 2026 (FIX08b), when it was found. OP now reports 597 and 4.0.
+
+## 142. A FIAVBC stand leaves its sawlog volume to the next stand
+
+**Variants.** All western U.S. variants. Also in official FVS, by its source.
+
+**Location.** Without FIAVBC, western VOLS never sets `SCFV`, so each record kept the value of
+the tree that had it in the stand before.
+
+**Confirmation.** A PN stand reports no sawlog cubic volume when run alone. After a FIAVBC
+stand it reported 18,578 cubic feet per acre.
+
+**Status.** Repaired 7 December 2026 (FIX08b), when it was found. `NEWSTAND` clears `SCFV`
+and the biomass and carbon values. `OPFix08b` covers it.
+
+## 143. ON leaves planted conifers out of its understory counts
+
+**Variants.** ON. Also in official FVS (`canada/fire/on/fmcfmd.f:179, 181`).
+
+**Location.** `fire/vbase/fmcfmd_ls_mod.f90`. The counts of understory conifers and of white
+pine, which help choose the fuel model, left out planted jack pine, white pine, white spruce
+and black spruce (69 to 72).
+
+**Confirmation.** `ONFix09` compares natural and planted understories. Under red pine, natural
+white pine gave fuel model 146 and planted white pine 9. Under aspen, natural white spruce
+gave 164 and planted white spruce 8.
+
+**Status.** Repaired 7 December 2026 (FIX09), as the user decided. Planted trees now count as
+natural ones do, and each pair uses the same fuel models. Noted under bug 43.
+
+## 144. ON's last mean annual increment mixes total and merchantable volume
+
+**Variants.** ON. Also in official FVS (`metric/vbase/disply.f:520`).
+
+**Location.** `metric/vbase/disply_metric_mod.f90`. In the last summary row, DISPLY added total
+standing volume to merchantable removals. EVTSTV uses merchantable volume for every other
+row, and the U.S. DISPLY for the last row too.
+
+**Confirmation.** The last row of `ONExtStubs` had 2.1 m3/ha/year.
+
+**Status.** Repaired 7 December 2026 (FIX09), as the user decided. It is now 1.9. On the
+existing decks, nothing else changes. Noted under bug 125.

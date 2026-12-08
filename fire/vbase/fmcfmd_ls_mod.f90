@@ -5,7 +5,7 @@
 ! LS, ON implementation of FMCFMD (SP11 + MOD14), renamed FMCFMD_LS. Each of
 ! these variants' BINDIMPL routine binds it to the dispatcher in
 ! dispatch/fmcfmd_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
+! dispatcher.
 module FMCFMD_LS_MOD
   use VARCFG_MOD, only: CFG_VARIANTCD
   implicit none
@@ -176,9 +176,9 @@ contains
        if ((ISP(I) .eq.8) .and. (DBH(I) .ge.1) .and.&
             &(DBH(I) .le.3)) BFCOUNT = BFCOUNT + FMPROB(I)
        if (DBH(I) .le.2) SMCOUNT = SMCOUNT + FMPROB(I)
-       if ((ISP(I) .le.14) .and. (DBH(I) .ge.1) .and.&
+       if ((LSSPECIES(ISP(I),.false.) .le.14) .and. (DBH(I) .ge.1) .and.&
             &(DBH(I) .le.3)) CONCOUNT = CONCOUNT + FMPROB(I)
-       if ((ISP(I) .eq.8) .or. (ISP(I) .eq.5)) then
+       if ((ISP(I) .eq.8) .or. (LSSPECIES(ISP(I),.false.) .eq.5)) then
           if ((DBH(I) .ge.1) .and. (DBH(I) .le.3)) then
              BFWPCNT = BFWPCNT + FMPROB(I)
           end if
@@ -632,7 +632,7 @@ contains
 
   contains
 
-    !  ON'S FOUR ADDITIONAL CONIFERS SHARE THE LS COVER-GROUP CASES.
+    !  ON'S FOUR PLANTED CONIFERS SHARE THE LS COVER-GROUP AND UNDERSTORY CASES.
     !  ONLY WHITE PINE IS ALIASED IN THE RED/WHITE PINE BASAL-AREA
     !  SELECTION. OTHER SPECIES TESTS RETAIN THEIR NATIVE INDICES.
 

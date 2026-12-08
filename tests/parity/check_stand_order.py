@@ -10,7 +10,8 @@ compared, because its messages give keyword record numbers.
 Between the decks, the check closes the tree file, and TREEDATA names its unit:
 a later stand otherwise reads the last unit used, as intended. DELOTAB turns off
 the sample-tree table. Decks with very large tables follow only a few others. A
-pair is skipped if the first deck ends the run, as some test decks must.
+pair is skipped if the first deck ends the run, as some test decks must. Decks
+whose input database is built by the makefile are left out.
 """
 
 from __future__ import annotations
@@ -42,6 +43,12 @@ def stands(key: Path) -> str:
 
 def outputs(text: str) -> set[str]:
     return {name.strip() for name in re.findall(r"(?mi)^DSNOUT[^\n]*\n([^\n]+)", text)}
+
+
+def has_input(key: Path) -> bool:
+    """Whether the deck's input databases exist."""
+    names = re.findall(r"(?mi)^DSNIN[^\n]*\n([^\n]+)", key.read_text(errors="replace").replace("\r", ""))
+    return all((key.parent / name.strip()).is_file() for name in names)
 
 
 def run(tree: Path, key: Path, text: str, results: set[str], written: set[str]) -> tuple[list[str], dict]:
@@ -96,7 +103,7 @@ def main() -> None:
     tree = options.tree.resolve()
     jobs = []
     for folder in sorted({path for variant in options.variants for path in (tree / "tests").glob(f"FVS{variant}")}):
-        keys = [key for key in sorted(folder.glob("*.key")) if not SKIP.search(key.stem)]
+        keys = [key for key in sorted(folder.glob("*.key")) if not SKIP.search(key.stem) and has_input(key)]
         jobs += [(tree, key, [first for first in keys if not LARGE.search(first.stem)
                               and (not LARGE.search(key.stem) or BEFORE_LARGE.search(first.stem))]) for key in keys]
     with ProcessPoolExecutor() as pool:

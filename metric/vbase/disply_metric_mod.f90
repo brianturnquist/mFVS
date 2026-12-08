@@ -523,13 +523,7 @@ contains
 
     if (MAIFLG .eq.0) then
        if (IOSUM(2,IKNT).gt.0.) then
-          if ((VARACD .eq. 'CS') .or. (VARACD .eq. 'LS') .or.&
-               &(VARACD .eq. 'NE') .or. (VARACD .eq. 'SN') .or.&
-               &(VARACD .eq. 'ON')) then
-             BCYMAI(IKNT) = (IOSUM(4,IKNT)+TOTREM)/IOSUM(2,IKNT)
-          else
-             BCYMAI(IKNT) = (IOSUM(5,IKNT)+TOTREM)/IOSUM(2,IKNT)
-          end if
+          BCYMAI(IKNT) = (IOSUM(5,IKNT)+TOTREM)/IOSUM(2,IKNT)
        else
           BCYMAI(IKNT) = 0.
        end if

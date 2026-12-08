@@ -996,6 +996,7 @@
 ../canada/newmist/dmfinf_mod.f90
 ../canada/newmist/dmfshd_mod.f90
 ../canada/newmist/dmmdmr_mod.f90
+../canada/newmist/dmmove_mod.f90
 ../canada/newmist/dmmtrx_mod.f90
 ../canada/newmist/dmnac_mod.f90
 ../canada/newmist/dmnb_mod.f90

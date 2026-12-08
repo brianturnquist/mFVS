@@ -5,7 +5,7 @@
 ! BC implementation of MISPUTZ, MISPUT (SP08 + MOD14), renamed MISPUTZ_BC,
 ! MISPUT_BC. The BC BINDIMPL routine binds them to the dispatcher in
 ! dispatch/exmist_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
+! dispatcher.
 module MISPUTZ_BC_MOD
   implicit none
   private
@@ -17,7 +17,7 @@ contains
     use DBCHK_MOD, only: DBCHK
     use MISCOM_MOD, only: IMIST
     use DMCOM_MOD, only: CRTHRD, BPCNT, ACTIVE, DEAD_BC, MAXBC, DMRATE, DMINF, DMINF_BC, &
-         &BRKPNT, PBRKPT, DMKLDG, NEWSPR, NEWINT
+         &BRKPNT, PBRKPT, NEWSPR, NEWINT
     use CONTRL_MOD, only: ICYC, JOSTND
     implicit none
 
@@ -28,7 +28,8 @@ contains
     !  current tree record to the value passed in IDMR, and zeros
     !  elements in 3 DM arrays.
     !     Entry point MISPUT omits zeroing DM arrays, and is the same
-    !  as the previous (before Sept. 1993) MISPUT code.
+    !  as the previous (before Sept. 1993) MISPUT code. DMCOPY and DMSWAP
+    !  move the infections when tree records move (bug 139).
 
     !  Call list definitions:
     !     ITREE:  (I) Current tree record number.
@@ -43,7 +44,6 @@ contains
     !     BRKPNT: From DMCOM;
     !     CRTHRD: From DMCOM; parameter.
     !     DMINF:  From DMCOM;
-    !     DMKLDG: From DMCOM;
     !     ICYC:   From CONTRL; cycle index number.
     !     IMIST:  From MISCOM; array containing tree record DMR's.
     !     JOSTND: From CONTRL; unit number of stand output.
@@ -63,7 +63,7 @@ contains
 
     ! Variables
     logical :: DEBUG
-    integer :: I,J,K,KCOUNT,ITREE,IDMR
+    integer :: I,J,K,ITREE,IDMR
 
     !.... Data statements.
 
@@ -112,30 +112,6 @@ contains
 
        IMIST(ITREE) = IDMR
        DMRATE(ITREE) = IDMR
-       KCOUNT = 0
-
-       do I = 1,BPCNT
-          KCOUNT = KCOUNT + 1
-          BRKPNT(ITREE,I) = DMKLDG(KCOUNT)
-          KCOUNT = KCOUNT + 1
-          PBRKPT(ITREE,I) = DMKLDG(KCOUNT)
-       end do
-
-       do I = 1,CRTHRD
-          do J = 1,DEAD_BC
-             KCOUNT = KCOUNT + 1
-             DMINF(ITREE,I,J) = DMKLDG(KCOUNT)
-          end do
-       end do
-
-       do I = 1,CRTHRD
-          do J = 1,ACTIVE
-             do K = 1,MAXBC
-                KCOUNT = KCOUNT + 1
-                DMINF_BC(ITREE,I,J,K) = DMKLDG(KCOUNT)
-             end do
-          end do
-       end do
 
     else
 

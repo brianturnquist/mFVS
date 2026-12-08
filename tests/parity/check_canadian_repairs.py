@@ -42,8 +42,8 @@ ORIGINAL = "c210536536d81fd9b46dccb9a571f0de1e55e944"
 # original F77 source, original label). MOD12 + SP10 moved BECSET, BC's SITSET
 # and the shared MORTS into modules, SP11 + MOD14 the metric FMIN, FMFOUT and
 # FMPOFL, and SP08 + MOD14 the climate CLIN and BC's metric MISPRT, which
-# shifted their lines. The line picks the right statement where
-# a consolidated file holds more than one FORMAT with the label.
+# shifted their lines. FMFOUT and MISPRT have since been merged. The line picks
+# the right statement where a consolidated file holds more than one FORMAT with the label.
 FORMATS = [
     ("canada/bc/becset_mod.f90", "31", 1241, "canada/bc/becset.f", "31"),
     ("canada/bc/becset_mod.f90", "34", 1253, "canada/bc/becset.f", "34"),
@@ -53,9 +53,9 @@ FORMATS = [
     ("clim/base/clin_base_mod.f90", "9106", 113, "metric/clim/clin.f", "106"),
     ("fire/base/fmsrecord_mod.f90", "201", 84, "metric/fire/base/fmsout.f", "200"),
     ("metric/fire/base/fmin_metric_mod.f90", "5610", 1371, "metric/fire/base/fmin.f", "5610"),
-    ("metric/fire/vbase/fmfout_metric_mod.f90", "318", 345, "metric/fire/vbase/fmfout.f", "318"),
+    ("vbase/fmfout_family_mod.f90", "318", 417, "metric/fire/vbase/fmfout.f", "318"),
     ("metric/fire/vbase/fmpofl_metric_mod.f90", "132", 433, "metric/fire/vbase/fmpofl.f", "132"),
-    ("metric/newmist/misprt_bc_mod.f90", "905", 944, "metric/newmist/misprt.f", "905"),
+    ("vbase/misprt_family_mod.f90", "2905", 1128, "metric/newmist/misprt.f", "905"),
     ("vbase/morts_vbase_mod.f90", "351", 3181, "canada/on/morts.f", "351"),
 ]
 
@@ -187,7 +187,7 @@ def check_decks(tree: Path) -> list[str]:
         run_deck(program, "bc", bc, "BCBiocontrol")
         listing = (bc / "BCBiocontrol.out").read_text(encoding="latin1")
         echoed = re.search(r"Host species: PL\s+\(CODE=\s*\d+\)", listing)
-        applied = re.search(r"\*UNKNOWN\s+2024\s+DONE IN 2024", listing)
+        applied = re.search(r"DMBCA\s+2024\s+DONE IN 2024", listing)
         results.append(("PASS" if echoed else "FAIL") + " bug 28: DMBCI echoes the host species code")
         results.append(("PASS" if applied else "FAIL") + " bug 28: DMBCA's activity 2010 is applied by DMCYCL")
 

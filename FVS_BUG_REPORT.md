@@ -649,6 +649,29 @@ count reads as almost zero. With method 3, a stand's volume was 0 instead of
 
 **Suggested fix:** declare `NUMLOG` INTEGER.
 
+### 119. OC and OP lose sawlog volume and carbon with FIAVBC
+
+**Variants:** OC, OP. **Evidence:** mFVS (OP). **Fix:** Used in mFVS.
+**mFVS:** 141.
+
+In `organon/vols.f:359`, `CUBSAW_CARB = 0` has no index, so each tree clears the sawlog
+carbon of all trees. VOLS also never copies `SCF` to `SCFV(I)`, as `ie/vols.f:208` does.
+For one inventory, PN and WC report 597 cubic feet and 4.0 tons of sawlog carbon per acre,
+and OP reports 0 for both.
+
+**Suggested fix:** use `CUBSAW_CARB(I) = 0`, and add `SCFV(I) = SCF` after `IF(LFIANVB) THEN`
+on line 343.
+
+### 120. Tripling copies biomass and carbon to the wrong record
+
+**Variants:** All. **Evidence:** Source. **Fix:** Used in mFVS.
+**mFVS:** 140.
+
+`base/triple.f:94-99` stores six values in record `ITRN` instead of `ITFN`. VOLS
+recalculates them before they are used, so results do not change.
+
+**Suggested fix:** use `ITFN`.
+
 ---
 
 ## Part 3. Restart files
@@ -781,7 +804,7 @@ with FVS19.
 ### 112. One stand can change the next
 
 **Variants:** as listed. **Evidence:** mFVS. **Fix:** Used in mFVS.
-**mFVS:** 127, 128, 130, 138.
+**mFVS:** 127, 128, 130, 138, 142.
 
 - OC, OP: ORGANON rejects every even-aged stand up to 6 years old (`SERROR(6)`) and sets no
   results. FVS then uses what is in the growth, mortality and crown arrays: zeros, or the
@@ -791,6 +814,8 @@ with FVS19.
   attributes than the stand before stops the run.
 - All: in a stand's first cycle, DBHDIST returns the previous stand's accretion and mortality.
 - All: CRNMULT settings continue into later stands.
+- Western variants: without FIAVBC, VOLS never sets `SCFV`. A PN stand that follows a FIAVBC
+  stand reported 18,578 cubic feet per acre of sawlog volume instead of 0.
 - All: new trees keep the old crown size (`OLDHT`, `OLDCRL`, `OLDCRW`) of the tree that
   had their record before, which slightly changes fuels.
 
@@ -1033,6 +1058,7 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 69 | BC | `mistoe/mspppt.f` | The restart file omits the NISI mistletoe state (`DMCOM`), so a resumed run uses the older model. Save `NEWMOD`, the random-number state and other carried values | mFVS | Used in mFVS | 93 |
 | 70 | ON | `pg/putstd.f` | The restart file omits `IBASP`, the basal area class for which MORTS last chose its coefficients. A resumed Hardwood test had 706 trees per hectare in 2024 instead of 719. Save `IBASP` | mFVS | Used in mFVS | 70 |
 | 71 | BC | `canada/bc/becset.f:1537, 1676` | The output lists height-growth breakpoints, but nothing calls SEILTHG, which applies them. Remove the listing, as mFVS does, or apply them | mFVS | Used in mFVS | 113 |
+| 121 | ON | `canada/fire/on/fmcfmd.f:179, 181` | Planted conifers (69-72) are left out of the understory conifer count, and planted white pine (70) out of the fir and pine count. Count them as natural trees | mFVS | Used in mFVS | 143 |
 
 ### Units, reports and keywords
 
@@ -1053,7 +1079,8 @@ and the run ends with STOP 20. All three BC and ON test decks fail this way.
 | 106 | ON | `metric/fire/vbase/fmpofl.f:157` | Potential fires use no fuel model in years without a fire, so flame lengths are zero. Add `'ON'` to the CASE list, as `fire/vbase/fmburn.f` does | mFVS | Used in mFVS | 120 |
 | 107 | BC, ON | `canada/bc/vols.f:221`, `canada/on/vols.f:317` | Merchantable volume is zero in summaries and removals, because shared code now reads `MCFV` and these routines set only `WK1`. Set `MCFV(I)=WK1(I)` after the defect correction, and zero `MCFV` for new trees in `metric/strp/estab.f` and `esuckr.f` | mFVS | Used in mFVS | 125 |
 | 117 | BC, ON | `metric/dbsqlite/dbsmis.f:450` | `FVS_DM_Stnd_Sum_Metric` gets one row per stand. DBSMIS2 runs `Commit;` without a `Begin;`, and the error turns the table off. Remove the Commit | mFVS | Used in mFVS | 66 |
-| 118 | BC | `canada/newmist/misputz.f:103-119` | MISPUT copies mistletoe infections from `DMKLDG`, which nothing fills, so tripled, compressed and moved records lose them. Fill it in MISGET | mFVS | Proposed | 139 |
+| 118 | BC | `canada/newmist/misputz.f:103-119` | MISPUT copies mistletoe infections from `DMKLDG`, which nothing fills, so tripled, compressed and moved records lose them. Copy the arrays directly in TRIPLE and COMPRS, and exchange them in TREMOV. Filling `DMKLDG` in MISGET is not enough, because MISPUTZ falls through to MISPUT and would infect new trees | mFVS | Used in mFVS | 139 |
+| 122 | ON | `metric/vbase/disply.f:520` | The last mean annual increment adds total standing volume to merchantable removals. Use `IOSUM(5,IKNT)`, as for the other rows | mFVS | Used in mFVS | 144 |
 
 #### Entry 73: event-monitor units
 

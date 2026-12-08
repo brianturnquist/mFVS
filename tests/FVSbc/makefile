@@ -1,6 +1,6 @@
 # $Id: makefile 734 2013-03-22 22:39:10Z ncrookston.fs@gmail.com $
 
-all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06 BCFix08
+all : StandStructure YSM-SkyRanch BCRestart BCVolume BCVoleqnumInvalid BCBiocontrol BCLimit BCExtStubs BCStubOnly BCFire BCFix03 BCFix06 BCFix08 BCFix08b
 
 StandStructure :
 	@echo "Test StandStructure (4 stands)"
@@ -212,6 +212,12 @@ BCFix08 :
 	sqlite3 BCFix08In.db "ATTACH 'FVS-BC.YSM-SkyRanch.db' AS s; CREATE TABLE FVS_StandInit AS SELECT * FROM s.FVS_StandInit WHERE Stand_ID = 'YSM029-264'; CREATE TABLE FVS_TreeInit AS SELECT * FROM s.FVS_TreeInit WHERE Stand_ID = 'YSM029-264'; UPDATE FVS_StandInit SET Stand_ID = 'O''Brien'; UPDATE FVS_TreeInit SET Stand_ID = 'O''Brien';"
 	-../../bin/FVS --variant=bc --keywordfile=BCFix08.key
 	@echo "Test BCFix08 ended"
+
+BCFix08b :
+	@echo "Test BCFix08b (FIX08b: bug 139)"
+	rm -f BCFix08b.db BCFix08b.out BCFix08b.sum
+	-../../bin/FVS --variant=bc --keywordfile=BCFix08b.key
+	@echo "Test BCFix08b ended"
 
 clean:
 # Do nothing, no rule

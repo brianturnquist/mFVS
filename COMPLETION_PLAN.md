@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 139 entries. The tasks below cover 93. The other 46 were
+FOUND_BUGS.md has 144 entries. The tasks below cover 98. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -261,8 +261,8 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   82, 90 and 96 changed no projection. No species uses the crown equation of 82,
   and no NE keyword selects the volume method of 96. Fixing 90 removed the last
   named COMMON block outside NVEL. 115 matters only when NOHTDREG calibrates the
-  height-diameter curve. After 43, ON's understory counts still leave out planted
-  species, which needs its own decision. `CORRECTED_REFERENCE` has been FIX05's
+  height-diameter curve. After 43, ON's understory counts still left out planted
+  species (143, FIX09). `CORRECTED_REFERENCE` has been FIX05's
   commit, `746b25b0`, since FIX06 began.
 
 - [x] **FIX06: fix BC and ON units, classes and reports.**
@@ -299,8 +299,8 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   introduced 126. With 125 fixed, `StandStructure.sum` matches its saved file again,
   and MINHARV can be met by merchantable volume, so thinnings that use it can now
   happen. Keyword files that test BC or ON event-monitor variables may need new
-  thresholds (21). ON's last mean annual increment still uses total volume, which
-  needs a decision. `CORRECTED_REFERENCE` has been FIX06's commit, `8f25241b`, since
+  thresholds (21). ON's last mean annual increment still used total volume
+  (144, FIX09). `CORRECTED_REFERENCE` has been FIX06's commit, `8f25241b`, since
   FIX07 began.
 
 - [x] **FIX07: fix restarts.** Diagnose all of these before changing the
@@ -410,13 +410,33 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   128 needed more than the planned reset. ORGANON rejects every even-aged stand up to 6
   years old, and FVS used the empty result. With the reset alone, OP runs that had
   survived on the previous stand's values would have crashed. TREEDATA still reads the last unit
-  used when it names none, as intended. 139 is new and open. After the commit,
-  set `CORRECTED_REFERENCE` to it.
+  used when it names none, as intended. 139 was found during this task.
+  `CORRECTED_REFERENCE` has been FIX08a's commit, `b39590a2`, since FIX08b began.
 
-- [ ] **FIX08b: keep mistletoe infections when records move.** This changes results.
-  - [ ] 139 (BC): copy infections to tripled, compressed and moved records.
+- [x] **FIX08b: keep mistletoe infections when records move.** This changes results.
+  - [x] 139 (BC): copy infections to tripled, compressed and moved records.
+  - [x] 140: copy biomass and carbon to the tripled record.
+  - [x] 141 (OC, OP): keep every tree's sawlog volume and carbon with FIAVBC.
+  - [x] 142 (western variants): clear the sawlog volume of the stand before.
 
-- [ ] **FIX09: close the phase.**
+  *Done 7 December 2026.* All 24 defaults match `b39590a2` on every existing deck, with
+  Make and CMake. Two new decks (`BCFix08b` and `OPFix08b`) cover 139, 141 and 142.
+  Resumed runs match full runs for all 115 decks that can be tested, and all 778
+  stand-order pairs match.
+
+  | Bug | Variants | Before | After |
+  |---|---|---|---|
+  | 139 | BC | `BCFix08b` in 2033: 47 infected trees/ha | 116 |
+  | 139 | BC | The same stand after compression, 2048: 0 | 407 |
+  | 141 | OP | Sawlog volume and carbon with FIAVBC: 0 | 597 cubic feet and 4.0 tons/acre, as in PN and WC |
+  | 142 | PN | Sawlog volume of a stand after a FIAVBC stand: 18,578 cubic feet/acre | 0, as alone |
+
+  140 changes no result. 140 to 142 were found during this task and are also in
+  official FVS. The restart format does not change.
+
+- [x] **FIX09: close the phase.**
+  - [x] 143 (ON): count planted conifers in the understory.
+  - [x] 144 (ON): use merchantable volume for the last mean annual increment.
   - Confirm that every entry in FOUND_BUGS.md is repaired or has a recorded
     reason to stay open. Two should stay open: 63 (a compiler limit on test
     coverage) and 85 (a Windows runtime defect with a workaround).
@@ -424,6 +444,20 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
     that bugs are not being fixed yet.
   - Run all 24 defaults with Make and CMake, the API and memory-table clients,
     and the donor checks. Set the reference commit for phase 2.
+
+  *Done 7 December 2026.* Every entry is closed except 63 and 85. The suite, the API and
+  memory-table clients (Python and R), the donor checks, the merged-family check and the
+  focused repair checks pass. `check_canadian_repairs.py` needed the new paths of two merged
+  files and the activity name from FIX08. `check_variant_defaults.py` still fails, as it
+  did before FIX02, because it compares bindings with SP14.
+
+  143 and 144 were decided after the other checks, which were then repeated for ON. On the
+  existing decks, only ON's last mean annual increment changes (2.1 to 1.9 m3/ha/year in
+  `ONExtStubs`). In the new `ONFix09`, planted white pine under red pine gives fuel model 146
+  instead of 9, and planted spruce under aspen 164 instead of 8, as natural trees do.
+  `check_stand_order.py` now leaves out decks whose input the makefile builds, and its 750
+  pairs match. **After the commit, set `CORRECTED_REFERENCE` to it.** That is the reference
+  for phase 2.
 
 ## Phase 2: finish the merges
 

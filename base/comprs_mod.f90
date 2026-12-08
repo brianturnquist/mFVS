@@ -21,6 +21,7 @@ contains
     use FMCMPR_MOD, only: FMCMPR
     use EXRD_MOD, only: RDCMPR
     use EXMIST_MOD, only: MISGET, MISPUT
+    use DMMOVE_MOD, only: DMCMPR
     use EXBRUS_MOD, only: BRCMPR
     use DBCHK_MOD, only: DBCHK
     use EIGEN_MOD, only: EIGEN
@@ -789,6 +790,7 @@ contains
 
        call MISGET(IREC,IDMR)
        call MISPUT(IREC1,IDMR)
+       call DMCMPR(IREC,IREC1)
 
        !     COMPUTE THE AVERAGE HT, NORMHT, AND ITRUNC FOR THE TREE CLASS.
        !     IF THE TREE CLASS IS NOT A "TRUNCATED" CLASS (LTRNK=FALSE),

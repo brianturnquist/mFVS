@@ -1,6 +1,6 @@
 # Contributing to mFVS
 
-Thank you for your interest in mFVS. Its goal is a modern Fortran version of the Forest Vegetation Simulator (FVS) that is easier to understand, fix and update, while producing the same results as the official model. Contributions of any size are welcome, from fixing a comment to merging a family of duplicated routines. If you are unsure about anything, open an issue and ask.
+Thank you for your interest in mFVS. Its goal is a modern Fortran version of the Forest Vegetation Simulator (FVS) that is easier to understand, fix and update, while producing the same results as the official model except where a documented bug fix changes them. Contributions of any size are welcome, from fixing a comment to merging a family of duplicated routines. If you are unsure about anything, open an issue and ask.
 
 Please read the [README](README.md) first. It explains the project's goals, its current status and how to build and test the code.
 
@@ -15,7 +15,7 @@ rounding-level arithmetic exception. The parity tools apply its real-square
 rewrite to the pinned original too, while keeping comparisons exact. This does
 not authorize other arithmetic changes; see the [parity guidance](tests/parity/README.md).
 
-**3. Record bugs instead of fixing them in passing.** If you find a defect while modernizing, add it to [FOUND_BUGS.md](FOUND_BUGS.md) rather than fixing it in the same change. Give its location, the affected variants, its effect, how you confirmed it and a suggested fix. Defects are being collected so they can be fixed deliberately once modernization is complete.
+**3. Record bugs instead of fixing them in passing.** If you find a defect while modernizing, add it to [FOUND_BUGS.md](FOUND_BUGS.md) rather than fixing it in the same change. Give its location, the affected variants, its effect, how you confirmed it and a suggested fix. Fix it in its own commit, with a test that fails before the fix. If official FVS has the defect too, add it to [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md).
 
 **4. One definition per routine.** Do not add per-variant copies of a routine. When variants differ, express the difference inside one shared routine (see [Variant-specific code](#variant-specific-code)), or put the differing values in data.
 
@@ -33,7 +33,8 @@ pre-change version (default HEAD). The pinned corrected reference is the
 last commit of the latest finished FIX task. Include the final comparison lines in the
 commit or pull request. [Parity guidance](tests/parity/README.md)
 
-At the original-F77 milestones, add `--reference original`. The manual
+`--reference original` compares with the original F77 program. Since the bug
+fixes of December 2026, some decks differ from it on purpose. The manual
 equivalent uses the archived sources:
 
 1. **Build the reference.** Check out upstream commit `c2105365` in a separate directory, initialize its submodule and build it:

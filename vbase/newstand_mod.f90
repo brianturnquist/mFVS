@@ -11,7 +11,8 @@ module NEWSTAND_MOD
 contains
 
   subroutine NEWSTAND
-    use ARRAYS_MOD, only: HTG, LBIRTH
+    use ARRAYS_MOD, only: HTG, LBIRTH, SCFV, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, FOLI_BIO, &
+         &ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_CARB, CARB_FRAC
     use CRCOEF_MOD, only: CRNMLT, DLOW, DHI, ICFLG
     use CROWN_FAMILY_MOD, only: CRMULT, CRDLOW, CRDHI, ICRFLG
     use OUTCOM_MOD, only: OACC, OMORT
@@ -38,6 +39,18 @@ contains
     ! The tree list takes the growth of dead inventory trees from these.
     HTG = 0.0
     WORK1 = 0.0
+
+    ! In western variants, VOLS sets these only with FIAVBC.
+    SCFV = 0.0
+    ABVGRD_BIO = 0.0
+    MERCH_BIO = 0.0
+    CUBSAW_BIO = 0.0
+    FOLI_BIO = 0.0
+    ABVGRD_CARB = 0.0
+    MERCH_CARB = 0.0
+    CUBSAW_CARB = 0.0
+    FOLI_CARB = 0.0
+    CARB_FRAC = 0.0
   end subroutine NEWSTAND
 
 end module NEWSTAND_MOD

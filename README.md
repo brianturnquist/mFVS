@@ -1,6 +1,6 @@
 # mFVS: a modern Fortran Forest Vegetation Simulator
 
-mFVS is a modernization of the [Forest Vegetation Simulator](https://www.fs.usda.gov/fvs/index.shtml) (FVS), the USDA Forest Service's individual-tree forest growth model. Its long-term goal is a version of FVS written in modern Fortran that is easier to understand, fix, update and build on, while producing the same results as the official model.
+mFVS is a modernization of the [Forest Vegetation Simulator](https://www.fs.usda.gov/fvs/index.shtml) (FVS), the USDA Forest Service's individual-tree forest growth model. Its long-term goal is a version of FVS written in modern Fortran that is easier to understand, fix, update and build on, while producing the same results as the official model except where a documented bug fix changes them.
 
 > **mFVS is an independent project** built from the public-domain FVS source code. It is not affiliated with, maintained by, or endorsed by the USDA Forest Service. For the official FVS software, releases, documentation, training and support, see the [USDA Forest Service FVS repository](https://github.com/USDAForestService/ForestVegetationSimulator) and the [FVS website](https://www.fs.usda.gov/fvs/index.shtml).
 
@@ -20,9 +20,9 @@ mFVS aims to make FVS:
 
 ## Same answers, cleaner code
 
-The guiding rule is that modernization must not change model results. Restructuring is checked against the verified single program SP17 (`3ecc8af7`, NVEL `2503c0de`), which matched the corrected per-variant reference `513a51c5` and the last per-variant programs, and against the immediate pre-change version. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
+The guiding rule is that modernization must not change model results. Restructuring is checked against the program as it was after the latest bug fixes, and against the immediate pre-change version. Until those fixes, the reference was the verified single program SP17 (`3ecc8af7`, NVEL `2503c0de`), which matched the corrected per-variant reference `513a51c5` and the last per-variant programs. The separate historical comparison uses upstream FVS commit [`c2105365`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/c2105365) (the 2027.1.0 release plus one README edit, 28 October 2026), the last commit before modernization began. R04's explicitly authorized rounding-level power rewrite is applied to that original reference too. The [parity guidance](tests/parity/README.md) gives exact identities, masks, restart rules and the intentional Canadian differences.
 
-Defects found along the way are deliberately *not* fixed during modernization, because a fix changes results and would mix model changes with code restructuring. Instead they are recorded in [FOUND_BUGS.md](FOUND_BUGS.md), to be fixed later as separate, documented changes.
+Defects found along the way were fixed separately in December 2026, because a fix can change results. mFVS therefore no longer matches official FVS in every case. [COMPLETION_PLAN.md](COMPLETION_PLAN.md) lists the results that changed, with examples before and after. [FOUND_BUGS.md](FOUND_BUGS.md) describes each defect and its repair, and [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md) reports those in official FVS to the Forest Service.
 
 ## Status
 
@@ -35,10 +35,13 @@ Defects found along the way are deliberately *not* fixed during modernization, b
   checked interfaces, and simulation state lives in owner modules. The
   NVEL, ORGANON, SQLite, FOFEM and CFIM library boundaries retain their own
   interfaces. [MOD27 inventory](MODULE_INVENTORY.md#mod27-acceptance-reconciliation)
-- **Verification.** All 24 variants match SP17, the earlier corrected
+- **Bug fixes: done.** Every recorded defect is repaired except two outside the model
+  code: a compiler limit on one test method (63) and a Windows runtime defect with a
+  workaround (85).
+- **Verification.** Before the bug fixes, all 24 variants matched SP17, the earlier corrected
   reference and the last per-variant programs on the current decks. The
-  final repairs were verified with GNU Make and CMake on macOS. The initial
-  acceptance review also ran both build paths on Linux. The 22 U.S. variants match
+  bug fixes were verified with GNU Make and CMake on macOS. The initial
+  acceptance review also ran both build paths on Linux. The 22 U.S. variants matched
   the historical F77 reference. The original BC and ON builds stop during
   keyword input. The suites exercise stop/restart, multiple stands, the
   extensions, the library API and the IE, BC and ON tree limits. Windows builds
@@ -48,9 +51,8 @@ Defects found along the way are deliberately *not* fixed during modernization, b
 
 Planned next steps:
 
-1. Fix the remaining recorded bugs as separate, documented model changes.
-2. Finish merging duplicated routines, including the remaining metric copies used by BC and ON.
-3. Remove `_mod` and `_family` from the source file names.
+1. Finish merging duplicated routines, including the remaining metric copies used by BC and ON.
+2. Remove `_mod` and `_family` from the source file names.
 
 The tasks are in [COMPLETION_PLAN.md](COMPLETION_PLAN.md).
 
@@ -247,7 +249,7 @@ The retirement decision is recorded under F25 at `411271c1:CLEANUP_FINDINGS.md`.
 
 ## Known issues
 
-Pre-existing defects found during modernization are listed in [FOUND_BUGS.md](FOUND_BUGS.md), with their locations, affected variants and suggested fixes.
+[FOUND_BUGS.md](FOUND_BUGS.md) lists the defects found during modernization and their repairs. Restart (`.stop`) files from before FIX07 (7 December 2026) are refused.
 
 ## Contributing
 

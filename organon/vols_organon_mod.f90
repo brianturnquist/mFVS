@@ -344,6 +344,7 @@ contains
        !      WK1(I)=VM
        MCFV(I) = MCF
        if (LFIANVB) then
+          SCFV(I) = SCF
           read(FIAJSP(ISPC),'(I4)')IFIASP
           do K = 1,2677
              if (WDBKWT(K,1).eq.IFIASP) then
@@ -359,7 +360,7 @@ contains
           MERCH_BIO(I) = 0
           MERCH_CARB(I) = 0
           CUBSAW_BIO(I) = 0
-          CUBSAW_CARB = 0
+          CUBSAW_CARB(I) = 0
 
           if (LIVEDEAD.eq.'L' .and. DECAYCD(I).gt.0) DECAYCD(I) = 0
           if (DECAYCD(I).gt.0) then

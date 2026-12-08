@@ -15,7 +15,7 @@ module DMCOM_MOD
        &DCDN, NEWMOD, ZPDN, DMDMR, DMRATE, SHD1, SHDPTR, DMRDMX, DMOPQM, DMOPAQ, DMOPQ2, &
        &DMLTRX, DMLTNP, DMKTUN, DMETUN, DMSTUN, DMITUN, DMFLWR, DMCAP, DMDETH, DMSURV, DMCLMP, &
        &DMALPH, DMBETA, DMRDFF, SF, NEWSPR, NEWINT, DMINF, DMINF_BC, SHADE, LIGHT, BRKPNT, &
-       &PBRKPT, CRAREA, DSTNCE, DMKLDG, BC
+       &PBRKPT, CRAREA, DSTNCE, BC
 
   !  **DMCOM  Date of last revision:  12/20/03
 
@@ -373,18 +373,6 @@ module DMCOM_MOD
   !                          (target tree) and the mid-point of each
   !                          sampling ring.
 
-  !  >> KLUDGE <<
-
-  !  Temporary (93 Oct 4) variable for MISGET and MISPUT
-
-  !     REAL    DMKLDG      A quick fix to allow a number of
-  !                          variables to be passed quickly to the
-  !                          MISGET and MISPUT routines: each
-  !                          treelist records breakpoints, previous
-  !                          breakpoints, and the infection levels
-  !                          of each life history stage in each
-  !                          crown third of the canopy.
-
   logical :: LDETAIL
   logical :: NTDn
   logical :: DCDn
@@ -429,8 +417,6 @@ module DMCOM_MOD
   real    :: PBrkPt(MAXTRE,BPCNT)
   real    :: CrArea(MXTHRX)
   real    :: Dstnce(MXTHRX)
-
-  real    :: DMKLDG(2*BPCNT + CRTHRD*DEAD_BC + CRTHRD*ACTIVE*MAXBC)
 
   ! Common block for random number generator.
 
