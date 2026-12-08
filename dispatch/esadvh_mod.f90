@@ -5,8 +5,8 @@
 ! Per-variant dispatcher for ESADVH (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: ESADVH_AK (AK); ESADVH_CI (CI); ESADVH_EM (EM); ESADVH_IE
-! (IE); ESADVH_KT (KT). ESADVH has implementations with different argument
+! Implementations: ESADVH_AK (AK); ESADVH_CI (CI); ESADVH_EM (EM);
+! ESADVH_FAMILY (IE, KT). ESADVH has implementations with different argument
 ! lists, so its name is a generic interface with one specific per argument list
 ! and no legacy external symbol; each variant binds only the specific its
 ! implementation has.

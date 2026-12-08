@@ -149,13 +149,11 @@ module VARIANT_DEFAULTS_MOD
   use ESADVH_AK_MOD, only: ESADVH_AK
   use ESADVH_CI_MOD, only: ESADVH_CI
   use ESADVH_EM_MOD, only: ESADVH_EM
-  use ESADVH_IE_MOD, only: ESADVH_IE
-  use ESADVH_KT_MOD, only: ESADVH_KT
+  use ESADVH_FAMILY_MOD, only: ESADVH_FAMILY
   use ESADVH_MOD, only: ESADVH_ARGS7_BIND, ESADVH_ARGS7_IFACE, ESADVH_ARGS9_BIND, ESADVH_ARGS9_IFACE
   use ESDLAY_AK_MOD, only: ESDLAY_AK
-  use ESDLAY_EM_MOD, only: ESDLAY_EM
+  use ESDLAY_FAMILY_MOD, only: ESDLAY_FAMILY
   use ESDLAY_MOD, only: ESDLAY_BIND, ESDLAY_IFACE
-  use ESDLAY_VBASE_MOD, only: ESDLAY_VBASE
   use ESFIXH_FAMILY_MOD, only: ESFIXH_FAMILY
   use ESFIXH_MOD, only: ESFIXH_BIND, ESFIXH_IFACE
   use ESGENT_FAMILY_MOD, only: ESGENT_FAMILY
@@ -182,12 +180,10 @@ module VARIANT_DEFAULTS_MOD
   use ESPREP_MOD, only: ESPREP_ARGS3_BIND, ESPREP_ARGS3_IFACE, ESPREP_ARGS4_BIND, ESPREP_ARGS4_IFACE
   use ESPREP_STRP_MOD, only: ESPREP_STRP
   use ESPSUB_AK_MOD, only: ESPSUB_AK
-  use ESPSUB_EM_MOD, only: ESPSUB_EM
-  use ESPSUB_ESTB_MOD, only: ESPSUB_ESTB
+  use ESPSUB_FAMILY_MOD, only: ESPSUB_FAMILY
   use ESPSUB_MOD, only: ESPSUB_ARGS0_BIND, ESPSUB_ARGS0_IFACE, ESPSUB_ARGS1_BIND, ESPSUB_ARGS1_IFACE
   use ESPXCS_AK_MOD, only: ESPXCS_AK
-  use ESPXCS_EM_MOD, only: ESPXCS_EM
-  use ESPXCS_ESTB_MOD, only: ESPXCS_ESTB
+  use ESPXCS_FAMILY_MOD, only: ESPXCS_FAMILY
   use ESPXCS_MOD, only: ESPXCS_ARGS0_BIND, ESPXCS_ARGS0_IFACE, ESPXCS_ARGS1_BIND, ESPXCS_ARGS1_IFACE
   use ESSPRT_MOD, only: ASSPTN_BIND, ASSPTN_IFACE, ESASID_BIND, ESASID_IFACE, ESSPRT_ARGS4_BIND, &
        &ESSPRT_ARGS4_IFACE, ESSPRT_ARGS5_BIND, ESSPRT_ARGS5_IFACE, NSPREC_BIND, NSPREC_IFACE, SPRTHT_BIND, &
@@ -207,9 +203,8 @@ module VARIANT_DEFAULTS_MOD
   use ESSUBH_WS_MOD, only: ESSUBH_WS
   use ESTAB_AK_MOD, only: ESTAB_AK
   use ESTAB_ESTB_MOD, only: ESTAB_ESTB
-  use ESTAB_LS_MOD, only: ESTAB_LS
+  use ESTAB_FAMILY_MOD, only: ESTAB_FAMILY
   use ESTAB_MOD, only: ESTAB_BIND, ESTAB_IFACE
-  use ESTAB_STRP_MOD, only: ESTAB_STRP
   use ESTIME_AK_MOD, only: ESTIME_AK
   use ESTIME_ESTB_MOD, only: ESTIME_ESTB
   use ESTIME_MOD, only: ESTIME_ARGS0_BIND, ESTIME_ARGS0_IFACE, ESTIME_ARGS2_BIND, ESTIME_ARGS2_IFACE
@@ -222,10 +217,7 @@ module VARIANT_DEFAULTS_MOD
   use ESUCKR_FAMILY_MOD, only: ESUCKR_FAMILY
   use ESUCKR_MOD, only: ESUCKR_BIND, ESUCKR_IFACE
   use ESXCSH_AK_MOD, only: ESXCSH_AK
-  use ESXCSH_CI_MOD, only: ESXCSH_CI
-  use ESXCSH_EM_MOD, only: ESXCSH_EM
-  use ESXCSH_IE_MOD, only: ESXCSH_IE
-  use ESXCSH_KT_MOD, only: ESXCSH_KT
+  use ESXCSH_FAMILY_MOD, only: ESXCSH_FAMILY
   use ESXCSH_MOD, only: ESXCSH_ARGS5_BIND, ESXCSH_ARGS5_IFACE, ESXCSH_ARGS6_BIND, ESXCSH_ARGS6_IFACE
   use EXCFIM_MOD, only: FMCANC_BIND, FMCANC_IFACE, FMCFIM_BIND, FMCFIM_IFACE
   use EXCFIM_STUB_MOD, only: FMCANC_STUB, FMCFIM_STUB
@@ -395,7 +387,7 @@ module VARIANT_DEFAULTS_MOD
   use HTGF_AK_MOD, only: HTCONS_AK, HTGF_AK
   use HTGF_BC_MOD, only: HTCONS_BC, HTGF_BC
   use HTGF_BM_MOD, only: HTCONS_BM, HTGF_BM
-  use HTGF_CA_MOD, only: HTCONS_CA, HTGF_CA
+  use HTGF_FAMILY_MOD, only: HTGF_CALIFORNIA, HTGF_PACIFIC, HTCONS_FAMILY
   use HTGF_CI_MOD, only: HTCONS_CI, HTGF_CI
   use HTGF_CR_MOD, only: HTCONS_CR, HTGF_CR
   use HTGF_EC_MOD, only: HTCONS_EC, HTGF_EC
@@ -405,14 +397,11 @@ module VARIANT_DEFAULTS_MOD
   use HTGF_LS_MOD, only: HTCONS_LS, HTGF_LS
   use HTGF_MOD, only: HTCONS_BIND, HTCONS_IFACE, HTGF_BIND, HTGF_IFACE
   use HTGF_NC_MOD, only: HTCONS_NC, HTGF_NC
-  use HTGF_OC_MOD, only: HTCONS_OC, HTGF_OC
   use HTGF_ON_MOD, only: HTCONS_ON, HTGF_ON
-  use HTGF_OP_MOD, only: HTCONS_OP, HTGF_OP
   use HTGF_SN_MOD, only: HTCONS_SN, HTGF_SN
   use HTGF_SO_MOD, only: HTCONS_SO, HTGF_SO
   use HTGF_TT_MOD, only: HTCONS_TT, HTGF_TT
   use HTGF_UT_MOD, only: HTCONS_UT, HTGF_UT
-  use HTGF_WC_MOD, only: HTCONS_WC, HTGF_WC
   use HTGF_WS_MOD, only: HTCONS_WS, HTGF_WS
   use INITRE_MOD, only: INITRE_BIND, INITRE_IFACE
   use INITRE_FAMILY_MOD, only: INITRE_FAMILY
@@ -1115,7 +1104,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_STUB, &
@@ -1280,7 +1269,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -1453,7 +1442,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_CA, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -1488,9 +1477,9 @@ contains
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_CA, &
-           &HTCONS=HTCONS_CA, &
+           &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_CA, &
-           &HTGF=HTGF_CA, &
+           &HTGF=HTGF_CALIFORNIA, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
@@ -1617,7 +1606,7 @@ contains
            &ECVOL=ECVOL_ECON, &
            &ESADVH_ARGS9=ESADVH_CI, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_VBASE, &
+           &ESDLAY=ESDLAY_FAMILY, &
            &ESEZCR=ESEZCR_FAMILY, &
            &ESFIXH=ESFIXH_FAMILY, &
            &ESGENT=ESGENT_FAMILY, &
@@ -1631,8 +1620,8 @@ contains
            &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_CI, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_ESTB, &
-           &ESPXCS_ARGS0=ESPXCS_ESTB, &
+           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
+           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
            &ESSUBH_ARGS9=ESSUBH_CI, &
            &ESTAB=ESTAB_ESTB, &
@@ -1640,7 +1629,7 @@ contains
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
-           &ESXCSH_ARGS6=ESXCSH_CI, &
+           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_CI, &
@@ -1810,7 +1799,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -1981,7 +1970,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
-           &ESTAB=ESTAB_LS, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -2153,7 +2142,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -2317,7 +2306,7 @@ contains
            &ECVOL=ECVOL_ECON, &
            &ESADVH_ARGS9=ESADVH_EM, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_EM, &
+           &ESDLAY=ESDLAY_FAMILY, &
            &ESEZCR=ESEZCR_FAMILY, &
            &ESGENT=ESGENT_FAMILY, &
            &ESIN=ESIN_FAMILY, &
@@ -2330,8 +2319,8 @@ contains
            &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_FAMILY, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_EM, &
-           &ESPXCS_ARGS0=ESPXCS_EM, &
+           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
+           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
            &ESSUBH_ARGS9=ESSUBH_EM, &
            &ESTAB=ESTAB_ESTB, &
@@ -2339,7 +2328,7 @@ contains
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
-           &ESXCSH_ARGS6=ESXCSH_EM, &
+           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_EM, &
@@ -2497,9 +2486,9 @@ contains
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
-           &ESADVH_ARGS9=ESADVH_IE, &
+           &ESADVH_ARGS9=ESADVH_FAMILY, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_VBASE, &
+           &ESDLAY=ESDLAY_FAMILY, &
            &ESEZCR=ESEZCR_FAMILY, &
            &ESFIXH=ESFIXH_FAMILY, &
            &ESGENT=ESGENT_FAMILY, &
@@ -2513,8 +2502,8 @@ contains
            &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_FAMILY, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_ESTB, &
-           &ESPXCS_ARGS0=ESPXCS_ESTB, &
+           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
+           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_ESTB, &
@@ -2522,7 +2511,7 @@ contains
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
-           &ESXCSH_ARGS6=ESXCSH_IE, &
+           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_IE, &
@@ -2678,9 +2667,9 @@ contains
            &ECSETP=ECSETP_ECON, &
            &ECSTATUS=ECSTATUS_ECON, &
            &ECVOL=ECVOL_ECON, &
-           &ESADVH_ARGS9=ESADVH_KT, &
+           &ESADVH_ARGS9=ESADVH_FAMILY, &
            &ESASID=ESASID_VESTB, &
-           &ESDLAY=ESDLAY_VBASE, &
+           &ESDLAY=ESDLAY_FAMILY, &
            &ESEZCR=ESEZCR_FAMILY, &
            &ESGENT=ESGENT_FAMILY, &
            &ESIN=ESIN_FAMILY, &
@@ -2693,8 +2682,8 @@ contains
            &ESOUT=ESOUT_FAMILY, &
            &ESPADV_ARGS0=ESPADV_FAMILY, &
            &ESPREP_ARGS4=ESPREP_ESTB, &
-           &ESPSUB_ARGS0=ESPSUB_ESTB, &
-           &ESPXCS_ARGS0=ESPXCS_ESTB, &
+           &ESPSUB_ARGS0=ESPSUB_FAMILY, &
+           &ESPXCS_ARGS0=ESPXCS_FAMILY, &
            &ESSPRT_ARGS5=ESSPRT_VESTB, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
            &ESTAB=ESTAB_ESTB, &
@@ -2702,7 +2691,7 @@ contains
            &ESTOCK_ARGS5=ESTOCK_ESTB, &
            &ESTPP_ARGS2=ESTPP_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
-           &ESXCSH_ARGS6=ESXCSH_KT, &
+           &ESXCSH_ARGS6=ESXCSH_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
            &FINDAG=FINDAG_KT, &
@@ -2870,7 +2859,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
-           &ESTAB=ESTAB_LS, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -3042,7 +3031,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -3216,7 +3205,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS11=ESSUBH_SITE_FAMILY, &
-           &ESTAB=ESTAB_LS, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -3388,7 +3377,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_CA, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -3423,9 +3412,9 @@ contains
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS7=HTCALC_CA, &
-           &HTCONS=HTCONS_OC, &
+           &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_CA, &
-           &HTGF=HTGF_OC, &
+           &HTGF=HTGF_CALIFORNIA, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
@@ -3563,7 +3552,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_STUB, &
@@ -3734,7 +3723,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -3768,9 +3757,9 @@ contains
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_FAMILY, &
-           &HTCONS=HTCONS_OP, &
+           &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_PN, &
-           &HTGF=HTGF_OP, &
+           &HTGF=HTGF_PACIFIC, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
@@ -3909,7 +3898,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -3943,9 +3932,9 @@ contains
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_FAMILY, &
-           &HTCONS=HTCONS_WC, &
+           &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_PN, &
-           &HTGF=HTGF_WC, &
+           &HTGF=HTGF_PACIFIC, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
@@ -4083,7 +4072,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_SN, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -4255,7 +4244,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_SO, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -4429,7 +4418,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -4603,7 +4592,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_FAMILY, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -4775,7 +4764,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WC, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
@@ -4809,9 +4798,9 @@ contains
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS6=HTCALC_FAMILY, &
-           &HTCONS=HTCONS_WC, &
+           &HTCONS=HTCONS_FAMILY, &
            &HTDBH=HTDBH_WC, &
-           &HTGF=HTGF_WC, &
+           &HTGF=HTGF_PACIFIC, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
@@ -4949,7 +4938,7 @@ contains
            &ESPREP_ARGS4=ESPREP_STRP, &
            &ESSPRT_ARGS4=ESSPRT_VSTRP, &
            &ESSUBH_ARGS9=ESSUBH_WS, &
-           &ESTAB=ESTAB_STRP, &
+           &ESTAB=ESTAB_FAMILY, &
            &ESTIME_ARGS2=ESTIME_ESTB, &
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &

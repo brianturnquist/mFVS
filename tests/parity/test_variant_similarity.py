@@ -95,6 +95,11 @@ class LiveReport(unittest.TestCase):
         self.assertEqual(merged["fmbiogrp"]["variants"], ["BC", "IE", "KT"])
         self.assertEqual(len(merged["fmcblk"]["variants"]), 24)
         self.assertEqual(len(merged["blkdat"]["variants"]), 23)
+        self.assertEqual(merged["htgf"]["variants"], ["CA", "OC", "OP", "PN", "WC"])
+        self.assertEqual(merged["esadvh"]["variants"], ["IE", "KT"])
+        for name in ("esdlay", "espsub", "espxcs", "esxcsh"):
+            self.assertEqual(merged[name]["variants"], ["CI", "EM", "IE", "KT"], name)
+        self.assertEqual(len(merged["estab"]["variants"]), 19)
         measured = self.report["families"] + self.report["singletons"]
         blkdat = next(m for m in self.report["singletons"] if m["family"] == "blkdat")
         self.assertEqual(blkdat["variants"], ["CR"])

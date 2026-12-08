@@ -4,12 +4,10 @@
 ! DISPATCH $Id$
 ! Per-variant dispatcher for HTGF, HTCONS (MOD12 + SP10). Callers import the
 ! names from this module, so the compiler checks their arguments. Each call
-! goes to the implementation that the variant table binds at selection. Implementations: HTGF_AK (AK); HTGF_BC (BC); HTGF_BM (BM); HTGF_CA
-! (CA); HTGF_CI (CI); HTGF_CR (CR); HTGF_EC (EC); HTGF_EM (EM); HTGF_IE (IE);
-! HTGF_KT (KT); HTGF_LS (CS, LS, NE); HTGF_NC (NC); HTGF_OC (OC); HTGF_ON
-! (ON); HTGF_OP (OP); HTGF_SN (SN); HTGF_SO (SO); HTGF_TT (TT); HTGF_UT (UT);
-! HTGF_WC (PN, WC); HTGF_WS (WS). dispatch/htgf_ext.f90 keeps the legacy
-! external symbols (HTGF, HTCONS) for callers outside the model.
+! goes to the implementation that the variant table binds at selection.
+! Implementations include HTGF_CALIFORNIA (CA, OC), HTGF_PACIFIC (OP, PN, WC),
+! and the separate native equations for the other variants. CA, OC, OP, PN
+! and WC share HTCONS_FAMILY. dispatch/htgf_ext.f90 keeps the legacy name.
 module HTGF_MOD
   implicit none
   private

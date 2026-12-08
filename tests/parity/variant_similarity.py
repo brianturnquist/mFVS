@@ -27,8 +27,9 @@ Variants served
   followed, since it names every implementation. Calls inside shared code that
   are guarded by a variant test are followed for every default, so a variant
   set may be larger than the one that runs, never smaller.
-  A family module with a default binding reports the variants that bind
-  it. Donor procedures imported by other defaults are optional.
+  A dispatched implementation reports the defaults that bind it. This
+  applies to merged and separate implementations alike. Other files report
+  reachability, which can include optional donor code and shared helpers.
 
 Normalization
   Each statement comes from module_inventory.statements(): comments and
@@ -234,13 +235,19 @@ def absent(own: tuple[str, ...], other: tuple[str, ...]) -> list[int]:
 def build_report(index: dict | None = None) -> dict:
     index = index or build_index()
     served = variants_served(index)
-    rows, _ = binding_report()
-    bound = {value.upper() for row in rows.values() for key, value in row.items() if key != "initialize"}
+    rows, fields = binding_report()
+    default_entries = {variant: {row[field].upper() for field in fields & row.keys()}
+                       for variant, row in rows.items()}
     initializers = {row["initialize"].upper() for row in rows.values()}
     defined = defaultdict(set)
     for unit in index["units"]:
         defined[unit["source"]].add(unit["name"])
         defined[unit["source"]].update(e["name"] for e in unit["entries"])
+
+    # A shared helper or optional donor can make a file reachable without
+    # binding its model. Report both merged and native models by their binding.
+    bound_variants = {path: {variant for variant, entries in default_entries.items() if names & entries}
+                      for path, names in defined.items()}
     initializer_calls = {d for u in index["units"] if u["name"].startswith("BLKINIT_")
                          for c in u["calls"] for d in c["definitions"]}
     initializer_files = {d.split(":", 1)[0] for d in initializer_calls}
@@ -262,10 +269,8 @@ def build_report(index: dict | None = None) -> dict:
             continue
         key, tag = family_key(path)
         if key.endswith("_family"):
-            defaults = {variant for variant, row in rows.items()
-                        if any(value.upper() in defined[path] for value in row.values())}
             merged.append({"family": key.removesuffix("_family"), "path": path,
-                           "variants": sorted(defaults or served.get(path, ()))})
+                           "variants": sorted(bound_variants.get(path) or served.get(path, ()))})
             continue
         if key.endswith("_stub") or path in wrappers:
             continue
@@ -299,9 +304,10 @@ def build_report(index: dict | None = None) -> dict:
         members = []
         for path in paths:
             logic, data, _ = source_statements(path)
-            members.append({"path": path, "variants": sorted(served.get(path, ())),
+            bound = bound_variants.get(path)
+            members.append({"path": path, "variants": sorted(bound or served.get(path, ())),
                             "logic": len(logic), "data": len(data),
-                            "role": ("dispatched" if defined[path] & bound else
+                            "role": ("dispatched" if bound else
                                      "initializer" if path in initializer_files or defined[path] & initializers
                                      else "helper")})
         if len(members) == 1:

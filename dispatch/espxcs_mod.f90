@@ -5,7 +5,7 @@
 ! Per-variant dispatcher for ESPXCS (SP09 + MOD14). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: ESPXCS_AK (AK); ESPXCS_EM (EM); ESPXCS_ESTB (CI, IE, KT).
+! Implementations: ESPXCS_AK (AK); ESPXCS_FAMILY (CI, EM, IE, KT).
 ! ESPXCS has implementations with different argument lists, so its name is a
 ! generic interface with one specific per argument list and no legacy external
 ! symbol; each variant binds only the specific its implementation has.

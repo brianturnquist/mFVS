@@ -739,10 +739,35 @@ six single files.
   at 16,430 checkpoints. Bindings, source inventory, generated component tables and API checks pass.
 
 - [x] MRG04i (nothing to merge)
-- [ ] MRG04j
+- [x] MRG04j
+
+  *Done 8 December 2026.* CA and OC share the California HTGF equations. OP, PN and WC share
+  the Pacific equations. Both groups share HTCONS. OC and OP retain their five-year models
+  and ORGANON path. The native shade coefficients and debug reports match. Direct checks
+  match in 20,892 calls, and all five variants match with HTGF debugging on.
+
 - [x] MRG04k (nothing to merge)
-- [ ] MRG04l
-- [ ] MRG04m
+- [x] MRG04l
+
+  *Done 8 December 2026.* IE and KT share ESADVH. CI, EM, IE and KT share ESDLAY, ESPSUB,
+  ESPXCS and ESXCSH, with their native species maps, fixed heights and budworm classes.
+  EM keeps its slot 4–6 rules and IE keeps its additional advance-height species.
+  Direct checks match in 121,664 calls.
+
+- [x] MRG04m
+
+  *Done 8 December 2026.* LS and STRP share the partial ESTAB driver for 19 variants. CS, LS
+  and NE keep their height routine and random-draw limits. BC and ON keep their metric
+  reports. All 19 focused regeneration decks match, including their debug listings and
+  SQLite output. The pre-existing tally array bounds defect is recorded as bug 172 (FIX18).
+
+  *MRG04j, l and m together:* 18 Fortran sources became seven, with 2,833 fewer lines.
+  All 24 defaults match `caead85a` and the corrected reference with Make and CMake.
+  State images match at 16,430 checkpoints. Bindings, source inventory, component
+  tables, 835 donor configurations, and API and memory-table checks pass. The
+  similarity report uses default bindings for dispatched routines, so optional
+  donors and shared helpers no longer inflate their variant lists.
+
 - [ ] MRG04n
 - [ ] MRG04o
 - [ ] MRG04p

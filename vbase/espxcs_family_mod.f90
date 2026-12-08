@@ -1,20 +1,17 @@
 !==========================================!
 !   Predict excess species probabilities   !
 !==========================================!
-! ESTB $Id$
-! CI, IE, KT implementation of ESPXCS (SP09 + MOD14), renamed ESPXCS_ESTB. Each
-! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/espxcs_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module ESPXCS_ESTB_MOD
+! CI, EM, IE and KT share the equations. EM uses the subalpine fir
+! equation for subalpine larch (slot 5) and sets slots 4 and 6 to zero.
+module ESPXCS_FAMILY_MOD
   implicit none
   private
-  public :: ESPXCS_ESTB
+  public :: ESPXCS_FAMILY
 
 contains
 
-  subroutine ESPXCS_ESTB
-    use VARCFG_MOD, only: CFG_MAXSP
+  subroutine ESPXCS_FAMILY
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, BAA, BAALN, BWAF, BWB4, ELEVSQ, REGT, SLO, &
          &TIME, XCOS, XSIN, OCURHT, OCURNF
     use ESCOM2_MOD, only: FHAB, FPRE, PXCS
@@ -23,11 +20,9 @@ contains
     use PLOT_MOD, only: ELEV
     implicit none
 
-    ! Common blocks
-    include 'PRGPRM.f90'
-
     ! Variables
     real    :: PN
+    integer :: ISPC, FIRST_AF
 
     !     PREDICT THE PROBABILITY OF EXCESS SPECIES
     !     P(EXCESS WWP)  3/24/87
@@ -57,30 +52,37 @@ contains
     if (OVER(3,NNID).gt.9.95) PN = PN +.7341939
     PXCS(3) = (1./(1.+EXP(-PN)))*XESMLT(3)*OCURHT(IHAB,3)*OCURNF(IFO,3)
 
-    !     P(EXCESS GRAND FIR).
+    if (CFG_VARIANTCD.eq.'EM') then
+       PXCS(4) = 0.0
+       PXCS(6) = 0.0
+       FIRST_AF = 5
+    else
+       FIRST_AF = 9
+       !     P(EXCESS GRAND FIR).
 
-    PN = -6.1448393 +FHAB(IHAB,4) +1.4774529*XCOS +.2616096*XSIN&
-         &-.4769181*SLO +FPRE(IPREP,4) -.0048863*BAA +.2789069*ELEV&
-         &-.0036567*ELEVSQ +.0582383*REGT +.0502622*BWAF&
-         &+.1356740*BAALN
-    if (OVER(4,NNID).gt.9.95) PN = PN+.4348936
-    if (IFO.eq.14.or.IFO.eq.16) PN = PN -0.5188152
-    if (IFO.eq.19.or.IFO.eq.20) PN = PN -0.7681130
-    PXCS(4) = (1./(1.+EXP(-PN)))*XESMLT(4)*OCURHT(IHAB,4)*OCURNF(IFO,4)
+       PN = -6.1448393 +FHAB(IHAB,4) +1.4774529*XCOS +.2616096*XSIN&
+            &-.4769181*SLO +FPRE(IPREP,4) -.0048863*BAA +.2789069*ELEV&
+            &-.0036567*ELEVSQ +.0582383*REGT +.0502622*BWAF&
+            &+.1356740*BAALN
+       if (OVER(4,NNID).gt.9.95) PN = PN+.4348936
+       if (IFO.eq.14.or.IFO.eq.16) PN = PN -0.5188152
+       if (IFO.eq.19.or.IFO.eq.20) PN = PN -0.7681130
+       PXCS(4) = (1./(1.+EXP(-PN)))*XESMLT(4)*OCURHT(IHAB,4)*OCURNF(IFO,4)
 
-    !     P(EXCESS W. HEMLOCK) 3/20/87
+       !     P(EXCESS W. HEMLOCK) 3/20/87
 
-    PN = -9.3195372 +4.3167849*XCOS -.9011113*XSIN -.1339375*SLO&
-         &+.3964820*ELEV -.0055853*ELEVSQ +.0896454*TIME +FPRE(IPREP,7)
-    if (OVER(5,NNID).gt.9.95) PN = PN +1.0252551
-    PXCS(5) = (1./(1.+EXP(-PN)))*XESMLT(5)*OCURHT(IHAB,5)*OCURNF(IFO,5)
+       PN = -9.3195372 +4.3167849*XCOS -.9011113*XSIN -.1339375*SLO&
+            &+.3964820*ELEV -.0055853*ELEVSQ +.0896454*TIME +FPRE(IPREP,7)
+       if (OVER(5,NNID).gt.9.95) PN = PN +1.0252551
+       PXCS(5) = (1./(1.+EXP(-PN)))*XESMLT(5)*OCURHT(IHAB,5)*OCURNF(IFO,5)
 
-    !     P(EXCESS WESTERN REDCEDAR). 3/26/87
+       !     P(EXCESS WESTERN REDCEDAR). 3/26/87
 
-    PN = -1.2917893 +1.9611115*XCOS -.0809641*XSIN  -.6731737*SLO&
-         &+ .0717763*TIME +FPRE(IPREP,6) +FHAB(IHAB,6)
-    if (OVER(6,NNID).gt.9.95) PN = PN +1.3999580
-    PXCS(6) = (1./(1.+EXP(-PN)))*XESMLT(6)*OCURHT(IHAB,6)*OCURNF(IFO,6)
+       PN = -1.2917893 +1.9611115*XCOS -.0809641*XSIN  -.6731737*SLO&
+            &+ .0717763*TIME +FPRE(IPREP,6) +FHAB(IHAB,6)
+       if (OVER(6,NNID).gt.9.95) PN = PN +1.3999580
+       PXCS(6) = (1./(1.+EXP(-PN)))*XESMLT(6)*OCURHT(IHAB,6)*OCURNF(IFO,6)
+    end if
 
     !     P(EXCESS LODGEPOLE PINE).
 
@@ -99,13 +101,15 @@ contains
 
     !     P(EXCESS SUBALPINE FIR).
 
-    PN = -7.4072008 +FHAB(IHAB,9) +1.0363630*XCOS +0.2825538*XSIN&
-         &-1.5201763*SLO +0.0569783*ELEV -0.1950940*BWB4&
-         &+FPRE(IPREP,9)
-    if (IFO.eq.3.or.IFO.eq.9.or.IFO.eq.10.or.IFO.eq.11.or.IFO.eq.12.&
-         &OR.IFO.eq.14.or.IFO.eq.16) PN = PN +1.2027771
-    if (OVER(9,NNID).gt.9.95) PN = PN +1.5097677
-    PXCS(9) = (1./(1.+EXP(-PN)))*XESMLT(9)*OCURHT(IHAB,9)*OCURNF(IFO,9)
+    do ISPC = FIRST_AF,9,4
+       PN = -7.4072008 +FHAB(IHAB,ISPC) +1.0363630*XCOS +0.2825538*XSIN&
+            &-1.5201763*SLO +0.0569783*ELEV -0.1950940*BWB4&
+            &+FPRE(IPREP,ISPC)
+       if (IFO.eq.3.or.IFO.eq.9.or.IFO.eq.10.or.IFO.eq.11.or.IFO.eq.12.&
+            &OR.IFO.eq.14.or.IFO.eq.16) PN = PN +1.2027771
+       if (OVER(ISPC,NNID).gt.9.95) PN = PN +1.5097677
+       PXCS(ISPC) = (1./(1.+EXP(-PN)))*XESMLT(ISPC)*OCURHT(IHAB,ISPC)*OCURNF(IFO,ISPC)
+    end do
 
     !     P(EXCESS PONDEROSA PINE) 3/26/87
 
@@ -114,12 +118,10 @@ contains
     PXCS(10) = (1.0/(1.0+EXP(-PN)))*XESMLT(10)*OCURHT(IHAB,10)&
          &*OCURNF(IFO,10)
 
-    !     THE FIRST TEN EQUATIONS ARE SHARED BY CI, IE AND KT. CLEAR THE
-    !     REMAINING SPECIES USING THE SELECTED VARIANT'S ARRAY DIMENSION:
-    !     CI HAS 19 SPECIES, IE HAS 23, AND KT HAS ONLY 11.
+    ! Clear the remaining species up to the active variant limit.
 
     PXCS(11:CFG_MAXSP) = 0.0
     return
-  end subroutine ESPXCS_ESTB
+  end subroutine ESPXCS_FAMILY
 
-end module ESPXCS_ESTB_MOD
+end module ESPXCS_FAMILY_MOD

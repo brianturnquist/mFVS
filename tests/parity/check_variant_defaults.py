@@ -79,7 +79,7 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
               for field in DISPATCH_FIELDS.get(family, ())
               for routine in (re.split("_ARGS|_LEN", field)[0],)
               for table, _, served in provenance(family, source) for variant in served}
-    # MRG04f–h groups that share only part of a dispatch family.
+    # MRG04 groups that share only part of a dispatch family.
     # Every binding of a replaced implementation moves to the listed entry.
     replacements = {
         "SITSET_CA": "SITSET_CALIFORNIA", "SITSET_OC": "SITSET_CALIFORNIA",
@@ -92,6 +92,18 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
         "HTDBH_CS": "HTDBH_EAST", "HTDBH_LS": "HTDBH_EAST", "HTDBH_NE": "HTDBH_EAST",
         "CCFCAL_TT": "CCFCAL_FAMILY", "CCFCAL_UT": "CCFCAL_FAMILY",
         "R6CRWD_BC": "R6CRWD_VSO",
+        # MRG04j, MRG04l and MRG04m.
+        "HTGF_CA": "HTGF_CALIFORNIA", "HTGF_OC": "HTGF_CALIFORNIA",
+        "HTGF_OP": "HTGF_PACIFIC", "HTGF_WC": "HTGF_PACIFIC",
+        "HTCONS_CA": "HTCONS_FAMILY", "HTCONS_OC": "HTCONS_FAMILY",
+        "HTCONS_OP": "HTCONS_FAMILY", "HTCONS_WC": "HTCONS_FAMILY",
+        "ESADVH_IE": "ESADVH_FAMILY", "ESADVH_KT": "ESADVH_FAMILY",
+        "ESDLAY_EM": "ESDLAY_FAMILY", "ESDLAY_VBASE": "ESDLAY_FAMILY",
+        "ESPSUB_EM": "ESPSUB_FAMILY", "ESPSUB_ESTB": "ESPSUB_FAMILY",
+        "ESPXCS_EM": "ESPXCS_FAMILY", "ESPXCS_ESTB": "ESPXCS_FAMILY",
+        "ESXCSH_CI": "ESXCSH_FAMILY", "ESXCSH_EM": "ESXCSH_FAMILY",
+        "ESXCSH_IE": "ESXCSH_FAMILY", "ESXCSH_KT": "ESXCSH_FAMILY",
+        "ESTAB_LS": "ESTAB_FAMILY", "ESTAB_STRP": "ESTAB_FAMILY",
     }
     for code, row in rows.items():
         lower = code.lower()

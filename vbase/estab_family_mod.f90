@@ -1,23 +1,21 @@
 !=========================================!
 !   Establish regeneration tree records   !
 !=========================================!
-! STRP $Id$
-! BC, BM, CA, CR, EC, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS implementation
-! of ESTAB (SP09 + MOD14), renamed ESTAB_STRP. Each of these variants' BINDIMPL
-! routine binds it to the dispatcher in dispatch/estab_mod.f90 when the program
-! is loaded; callers use the dispatcher. The bodies are unchanged.
-module ESTAB_STRP_MOD
+! Partial establishment (CS, LS, NE and the STRP variants). The Lake States
+! and Northeast keep their ESSUBH call and height-perturbation range. The
+! Canadian variants continue to use metric regeneration reports.
+module ESTAB_FAMILY_MOD
   use VARCFG_MOD, only: CFG_LMETRICVAR
   implicit none
   private
-  public :: ESTAB_STRP
+  public :: ESTAB_FAMILY
 
 contains
 
-  subroutine ESTAB_STRP (KDT)
+  subroutine ESTAB_FAMILY (KDT)
     use DBSSITEPREP_MOD, only: DBSSITEPREP
     use DBSTALLY_MOD, only: DBSTALLY
-    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS, CFG_MAXSP
+    use VARCFG_MOD, only: CFG_MAXPLT, CFG_MAXTRE, CFG_MXFRCDS, CFG_MAXSP, CFG_VARIANTCD
     use BACHLO_MOD, only: BACHLO
     use ESRANN_MOD, only: ESRANN, ESRNSD
     use CWCALC_MOD, only: CWCALC
@@ -51,7 +49,7 @@ contains
          &IMC, ISP, ISPECL, ITRE, ITRUNC, NORMHT, OLDPCT, OLDRN, PCT, PROB, WK1, WK2, WK4, WK6, &
          &ZRAND, MCFV, SCFV, CULL, DECAYCD, WDLDSTEM, ABVGRD_BIO, MERCH_BIO, CUBSAW_BIO, &
          &ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, CARB_FRAC, FOLI_BIO, FOLI_CARB
-    use PLOT_MOD, only: MGMID, NPLT, NSP, JSPINDEF, KODFOR, JSPIN, ASPECT, BA, ELEV, FINT
+    use PLOT_MOD, only: MGMID, NPLT, NSP, JSPINDEF, KODFOR, JSPIN, ASPECT, BA, ELEV, FINT, SITEAR
     use CONTRL_MOD, only: ICYC, ITRN, JOSTND, ISCT, IY
     implicit none
 
@@ -76,7 +74,7 @@ contains
     integer :: MYACTS(4)
     real    :: BESPCT(MAXSP),PASTPA(MAXSP),PASPCT(MAXSP),FIRST(2,MAXSP)
     integer :: NNPREP(4),ICODE(99)
-    real    :: HEIGHT(99),ESPROB(99),WTAVEHT
+    real    :: HEIGHT(99),ESPROB(99),WTAVEHT, SITEI
     integer :: IASEP(99),IPLANT(MAXSP),NEWTPP
     real    :: HTIMLT(99),AGEPL(99)
     integer :: L,K,IBRKUP,JJ,MXRR,ITP,ISHADE,IPNSPE,IDO,ITPP,IEVTYR
@@ -88,6 +86,7 @@ contains
     integer :: MYDO,IZERO,NP,IACTK,IPYEAR,NCOUNT,ISTART,IEND,ITYPEP
     integer :: IPOLD,NTIMES,IREP
     character(len=3) :: FINAL
+    logical :: LLS_GROUP
 
     data CBLANK/'  '/,CPREP/'NONE','MECH','BURN','ROAD'/,CTOPO/&
          &'BOTM','LOWR',' MID','UPPR','RIDG'/,MYTYPE/9*1,2*5,2*2,3*3,4,&
@@ -151,10 +150,13 @@ contains
     IDUP = INT(DUP+0.5)
     DUPNPT = FLONPT*DUP
 
+    ! CS, LS and NE use the Lake States form of the partial model.
+    LLS_GROUP = CFG_VARIANTCD.eq.'CS'.or.CFG_VARIANTCD.eq.'LS'.or.CFG_VARIANTCD.eq.'NE'
+
     !     CHANGE FOREST CODES
 
     ! CR stores 23 codes, but this lookup has always searched the first 20.
-    do I = 1,MIN(20,CFG_MXFRCDS)
+    do I = 1,MERGE(CFG_MXFRCDS,MIN(20,CFG_MXFRCDS),LLS_GROUP)
        if (KODFOR.ne.IFORCD(I)) go to 4
        IFO = IFORST(I)
        go to 5
@@ -514,10 +516,16 @@ contains
                 DILATE = FIRST(2,IPNSPE)
                 TMTIME = TIME
                 TIME = FINT
-                !     PROVIDE AN INITIAL VALUE OF HHT AS IT IS USED IN SOME VARIANTS PRIOR TO BEING SET
-                HHT = 1.
-                call ESSUBH (IPNSPE,HHT,EMSQR,DILATE,DELAY,ELEV,ISER,GENTIM,&
-                     &TRAGE)
+                if (LLS_GROUP) then
+                   SITEI = SITEAR(IPNSPE)
+                   call ESSUBH (IPNSPE,HHT,EMSQR,DILATE,DELAY,ELEV,ISER,GENTIM,&
+                        &TRAGE,SITEI,JOSTND)
+                else
+                   ! Some STRP height equations use HHT as an input.
+                   HHT = 1.
+                   call ESSUBH (IPNSPE,HHT,EMSQR,DILATE,DELAY,ELEV,ISER,GENTIM,&
+                        &TRAGE)
+                end if
                 TIME = TMTIME
                 if (TREEHT.ge.0.1) then
                    HHT = TREEHT
@@ -530,7 +538,12 @@ contains
                    if (HHT.lt.0.05) HHT = 0.05
                 else
                    162 RAN = BACHLO(0.5,0.25,ESRANN)
-                   if (RAN.lt.0.0.or. RAN.gt.1.5) go to 162
+                   ! Keep the native rejection limits and number of random draws.
+                   if (LLS_GROUP) then
+                      if (RAN.lt.-2.5.or. RAN.gt.2.5) go to 162
+                   else
+                      if (RAN.lt.0.0.or. RAN.gt.1.5) go to 162
+                   end if
                    HHT = HHT+RAN
                    HHT = HHT+HTADJ(IPNSPE)
                    if (HHT.lt.XMIN(IPNSPE) ) HHT = XMIN(IPNSPE)
@@ -731,8 +744,15 @@ contains
 
     !     ALL PLOTS ARE PROCESSED.
 
-    if (DEBUG) write (JOSTND,6030) ITRNIN,ITRN
-    6030 format(36('= '),/,'ITRNIN=',I6,'  ITRN=',I6)
+    if (DEBUG) then
+       if (LLS_GROUP) then
+          write (JOSTND,6031) ITRNIN,ITRN
+          6031 format(36('= '),/,' ITRNIN=',I6,'  ITRN=',I6)
+       else
+          write (JOSTND,6030) ITRNIN,ITRN
+          6030 format(36('= '),/,'ITRNIN=',I6,'  ITRN=',I6)
+       end if
+    end if
     if (NTODO.gt.0) then
        do ITODO = 1,NTODO
           call OPGET (ITODO,6,IPYEAR,IACTK,NP,PRMS)
@@ -952,6 +972,6 @@ contains
     KDTOLD = KDT
     MODE = 0
     return
-  end subroutine ESTAB_STRP
+  end subroutine ESTAB_FAMILY
 
-end module ESTAB_STRP_MOD
+end module ESTAB_FAMILY_MOD

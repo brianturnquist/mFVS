@@ -1,20 +1,17 @@
 !==============================================!
 !   Predict subsequent species probabilities   !
 !==============================================!
-! ESTB $Id$
-! CI, IE, KT implementation of ESPSUB (SP09 + MOD14), renamed ESPSUB_ESTB. Each
-! of these variants' BINDIMPL routine binds it to the dispatcher in
-! dispatch/espsub_mod.f90 when the program is loaded; callers use the
-! dispatcher. The bodies are unchanged.
-module ESPSUB_ESTB_MOD
+! CI, EM, IE and KT share the equations. EM uses the subalpine fir
+! equation for subalpine larch (slot 5) and sets slots 4 and 6 to zero.
+module ESPSUB_FAMILY_MOD
   implicit none
   private
-  public :: ESPSUB_ESTB
+  public :: ESPSUB_FAMILY
 
 contains
 
-  subroutine ESPSUB_ESTB
-    use VARCFG_MOD, only: CFG_MAXSP
+  subroutine ESPSUB_FAMILY
+    use VARCFG_MOD, only: CFG_MAXSP, CFG_VARIANTCD
     use ESCOMN_MOD, only: IHAB, IPHY, IPREP, NNID, BAA, BAALN, BWB4, ELEVSQ, SLO, SQBWAF, &
          &SQREGT, TIME, XCOS, XSIN, OCURHT, OCURNF
     use ESCOM2_MOD, only: DHAB, DPRE, PSUB
@@ -23,15 +20,13 @@ contains
     use PLOT_MOD, only: ELEV
     implicit none
 
-    ! Common blocks
-    include 'PRGPRM.f90'
-
     !     PREDICT THE PROBABILITY OF SUBSEQUENT SPECIES.
     !     PLANTING COEFFICIENTS NOT INCLUDED IN THIS SUBROUTINE.
     !     P(SUBSEQUENT WHITE PINE)  7/12/89
 
     ! Variables
     real    :: PN
+    integer :: ISPC, FIRST_AF
 
     PN = -2.4158523 +DHAB(IHAB,1) -.0190109*XCOS -1.3862606*XSIN&
          &-1.8366897*SLO +DPRE(IPREP,1) -.0096275*BAA&
@@ -64,35 +59,42 @@ contains
     PSUB(3) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,3)  *XESMLT(3)&
          &*OCURNF(IFO,3)
 
-    !     P(SUBSEQUENT GRAND FIR) 3/13/87
+    if (CFG_VARIANTCD.eq.'EM') then
+       PSUB(4) = 0.0
+       PSUB(6) = 0.0
+       FIRST_AF = 5
+    else
+       FIRST_AF = 9
+       !     P(SUBSEQUENT GRAND FIR) 3/13/87
 
-    PN = -4.2174864 +0.7765163*XCOS +0.8718039*XSIN -0.4550694*SLO&
-         &-.0045320*BAA +0.1369318*ELEV -.0017545*ELEVSQ +DHAB(IHAB,4)&
-         &+.555869*SQREGT -.249851*BWB4 +.412380*SQBWAF +DPRE(IPREP,4)
-    if (OVER(4,NNID).gt.9.95) PN = PN+0.2759684
-    if (IFO.eq.3.or.IFO.eq.10) PN = PN-1.8014250
-    if (IFO.eq.14.or.IFO.eq.16.or.IFO.eq.19.or.IFO.eq.20)&
-         &PN = PN -1.1073681
-    PSUB(4) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,4)  *XESMLT(4)&
-         &*OCURNF(IFO,4)
+       PN = -4.2174864 +0.7765163*XCOS +0.8718039*XSIN -0.4550694*SLO&
+            &-.0045320*BAA +0.1369318*ELEV -.0017545*ELEVSQ +DHAB(IHAB,4)&
+            &+.555869*SQREGT -.249851*BWB4 +.412380*SQBWAF +DPRE(IPREP,4)
+       if (OVER(4,NNID).gt.9.95) PN = PN+0.2759684
+       if (IFO.eq.3.or.IFO.eq.10) PN = PN-1.8014250
+       if (IFO.eq.14.or.IFO.eq.16.or.IFO.eq.19.or.IFO.eq.20)&
+            &PN = PN -1.1073681
+       PSUB(4) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,4)  *XESMLT(4)&
+            &*OCURNF(IFO,4)
 
-    !     P(SUBSEQUENT WESTERN HEMLOCK). 07/11/89
+       !     P(SUBSEQUENT WESTERN HEMLOCK). 07/11/89
 
-    PN = -12.3053122 +2.5642173*XCOS -0.4392772*XSIN -1.4051726*SLO&
-         &+DPRE(IPREP,5)&
-         &+0.4534289*ELEV -0.0058291*ELEVSQ +0.7455533*SQRT(TIME)
-    if (OVER(5,NNID).gt.9.95) PN = PN+0.7780439
-    PSUB(5) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,5)  *XESMLT(5)&
-         &*OCURNF(IFO,5)
+       PN = -12.3053122 +2.5642173*XCOS -0.4392772*XSIN -1.4051726*SLO&
+            &+DPRE(IPREP,5)&
+            &+0.4534289*ELEV -0.0058291*ELEVSQ +0.7455533*SQRT(TIME)
+       if (OVER(5,NNID).gt.9.95) PN = PN+0.7780439
+       PSUB(5) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,5)  *XESMLT(5)&
+            &*OCURNF(IFO,5)
 
-    !     P(SUBSEQUENT WESTERN REDCEDAR).
+       !     P(SUBSEQUENT WESTERN REDCEDAR).
 
-    PN = -3.6279063 +DHAB(IHAB,6) +1.5773680*XCOS +0.7379712*XSIN&
-         &-1.7963310*SLO +DPRE(IPREP,6) -.0039867*BAA -.0259884*ELEV&
-         &+0.9247357*SQRT(TIME)
-    if (OVER(6,NNID).gt.9.95) PN = PN +0.9973589
-    PSUB(6) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,6)  *XESMLT(6)&
-         &*OCURNF(IFO,6)
+       PN = -3.6279063 +DHAB(IHAB,6) +1.5773680*XCOS +0.7379712*XSIN&
+            &-1.7963310*SLO +DPRE(IPREP,6) -.0039867*BAA -.0259884*ELEV&
+            &+0.9247357*SQRT(TIME)
+       if (OVER(6,NNID).gt.9.95) PN = PN +0.9973589
+       PSUB(6) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,6)  *XESMLT(6)&
+            &*OCURNF(IFO,6)
+    end if
 
     !     P(SUBSEQUENT LODGEPOLE PINE).
 
@@ -124,13 +126,15 @@ contains
 
     !     P(SUBSEQUENT SUBALPINE FIR).
 
-    PN = -7.7326031 +DHAB(IHAB,9) +0.8712742*XCOS&
-         &+.4329470*XSIN -1.7512965*SLO -.0112333*BAA +.0526394*ELEV&
-         &+0.5499482*SQREGT +0.4826650*SQBWAF +DPRE(IPREP,9)
-    if (IFO.eq.14.or.IFO.eq.16) PN = PN +0.8137509
-    if (OVER(9,NNID).gt.9.95) PN = PN +0.5798956
-    PSUB(9) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,9)  *XESMLT(9)&
-         &*OCURNF(IFO,9)
+    do ISPC = FIRST_AF,9,4
+       PN = -7.7326031 +DHAB(IHAB,ISPC) +0.8712742*XCOS&
+            &+.4329470*XSIN -1.7512965*SLO -.0112333*BAA +.0526394*ELEV&
+            &+0.5499482*SQREGT +0.4826650*SQBWAF +DPRE(IPREP,ISPC)
+       if (IFO.eq.14.or.IFO.eq.16) PN = PN +0.8137509
+       if (OVER(ISPC,NNID).gt.9.95) PN = PN +0.5798956
+       PSUB(ISPC) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,ISPC)  *XESMLT(ISPC)&
+            &*OCURNF(IFO,ISPC)
+    end do
 
     !     P(SUBSEQUENT PONDEROSA PINE). 12/22/86
 
@@ -144,12 +148,10 @@ contains
     if (IPHY.eq.4.or.IPHY.eq.5) PN = PN +0.346372
     PSUB(10) = (1.0/(1.0+EXP(-PN))) * OCURHT(IHAB,10)*XESMLT(10)&
          &*OCURNF(IFO,10)
-    !     THE FIRST TEN EQUATIONS ARE SHARED BY CI, IE AND KT. CLEAR THE
-    !     REMAINING SPECIES USING THE SELECTED VARIANT'S ARRAY DIMENSION:
-    !     CI HAS 19 SPECIES, IE HAS 23, AND KT HAS ONLY 11.
+    ! Clear the remaining species up to the active variant limit.
 
     PSUB(11:CFG_MAXSP) = 0.0
     return
-  end subroutine ESPSUB_ESTB
+  end subroutine ESPSUB_FAMILY
 
-end module ESPSUB_ESTB_MOD
+end module ESPSUB_FAMILY_MOD

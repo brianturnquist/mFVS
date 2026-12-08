@@ -1035,7 +1035,6 @@
 ../vbase/dunn_vbase_mod.f90
 ../ca/findag_ca_mod.f90
 ../ca/htcalc_ca_mod.f90
-../ca/htgf_ca_mod.f90
 ../ca/pvref5_mod.f90
 ../ca/sichg_ca_mod.f90
 ../vbase/sitset_family_mod.f90
@@ -1069,7 +1068,6 @@
 ../vbase/espsub_family_mod.f90
 ../vbase/espxcs_family_mod.f90
 ../ci/essubh_ci_mod.f90
-../ci/esxcsh_ci_mod.f90
 ../vbase/esgent_family_mod.f90
 ../estb/esnspe_estb_mod.f90
 ../estb/esprep_estb_mod.f90
@@ -1118,7 +1116,6 @@
 ../nc/logs_nc_mod.f90
 ../vls/spctrn_vls_mod.f90
 ../base/exmist_stub_mod.f90
-../ls/estab_ls_mod.f90
 ../vbase/fmcba_family_mod.f90
 ../fire/vbase/fmcfmd_cs_mod.f90
 ../fire/vbase/fmcrow_vbase_mod.f90
@@ -1145,12 +1142,8 @@
 ../em/smdgf_em_mod.f90
 ../em/smhtgf_em_mod.f90
 ../em/esadvh_em_mod.f90
-../em/esdlay_em_mod.f90
 ../vbase/espadv_family_mod.f90
-../em/espsub_em_mod.f90
-../em/espxcs_em_mod.f90
 ../em/essubh_em_mod.f90
-../em/esxcsh_em_mod.f90
 ../fire/em/fmcfmd_em_mod.f90
 ../rd/rdblk1em_mod.f90
 ../ie/ccfcal_ie_mod.f90
@@ -1172,8 +1165,6 @@
 ../kt/ktfctr_mod.f90
 ../kt/sitset_kt_mod.f90
 ../kt/smhtrg_mod.f90
-../estb/esadvh_kt_mod.f90
-../estb/esxcsh_kt_mod.f90
 ../fire/base/fmcrow_base_mod.f90
 ../rd/rdblk1_mod.f90
 ../ls/balmod_ls_mod.f90
@@ -1241,7 +1232,6 @@
 ../canada/on/volont_mod.f90
 ../canada/on/vols_on_mod.f90
 ../base/exbgc_mod.f90
-../op/htgf_op_mod.f90
 ../op/sitset_op_mod.f90
 ../pn/ccfcal_pn_mod.f90
 ../vbase/htcalc_family_mod.f90
@@ -1251,7 +1241,6 @@
 ../wc/findag_wc_mod.f90
 ../wc/essubh_wc_mod.f90
 ../fire/base/fmcfmd_base_mod.f90
-../wc/htgf_wc_mod.f90
 ../rd/rdblk1pn_mod.f90
 ../sn/bratio_sn_mod.f90
 ../sn/dgbnd_sn_mod.f90
