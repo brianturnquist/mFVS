@@ -420,12 +420,18 @@ def repair_forkod_ci(text: str) -> str:
     return text
 
 
+def repair_habtyp(text: str) -> str:
+    """Bug 165: NC uses the second-pass mark in PCOMX."""
+    return text.replace("PCOM.ne.'2NDPASS '", "PCOMX.ne.'2NDPASS '")
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
     "canada/newmist/misin0_bc_mod.f90": repair_misin0_bc,
     "organon/vols_organon_mod.f90": repair_vols_organon,
     "ci/forkod_ci_mod.f90": repair_forkod_ci,
+    "nc/habtyp_nc_mod.f90": repair_habtyp,
     "sn/nbolt_sn_mod.f90": repair_nbolt_sn,
     "mistoe/misin_mistoe_mod.f90": repair_misin,
     "metric/vbase/disply_metric_mod.f90": repair_disply_metric,

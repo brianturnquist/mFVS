@@ -1038,7 +1038,7 @@ transaction. Double the apostrophes in stand IDs, or bind the IDs as parameters.
 
 ### 146. NC repeats a warning about the vegetation reference code
 
-**Variants:** NC. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 165.
+**Variants:** NC. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 165.
 
 `nc/habtyp.f:209-225`. CA and SO test `PCOMX` so that a second call does not repeat the warnings. NC tests `PCOM`, which
 never holds `2NDPASS`.

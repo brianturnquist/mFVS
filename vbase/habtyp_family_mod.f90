@@ -408,10 +408,9 @@ contains
           ICL5 = 0
        end if
 
-       !  NC TESTS PCOM, WHICH NEVER HOLDS THIS MARK (BUG 165).
+       !  PCOMX MARKS THE SECOND PASS AFTER AN UNKNOWN CODE WAS REPORTED.
 
        LAGAIN = PCOMX.eq.'2NDPASS '
-       if (CFG_VARIANTCD.eq.'NC') LAGAIN = PCOM.eq.'2NDPASS '
        if (.not.LAGAIN .and. KODTYP.le.0) call CHECK_PV(KARD2,LPVCOD,LPVREF,LPVXXX)
        if (LPVXXX) go to 300
     end if

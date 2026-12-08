@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except six.** 165 to 168 wait for FIX14. 63 is a
+**As of 8 December 2026, every entry is closed except five.** 166 to 168 wait for FIX14. 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4512,7 +4512,8 @@ tests `PCOM`, which never holds that mark.
 
 **Confirmation.** An unknown code and reference give three warnings in NC and two in CA. Results do not change.
 
-**Status.** Open (FIX14). Found in MRG04e.
+**Status.** Repaired 8 December 2026 (FIX14). NC uses the same second-pass mark in PCOMX as CA and SO.
+The unknown code and reference give one FVS33 warning and one FVS32 warning.
 
 ## 166. A negative habitat number reads outside the code list
 
