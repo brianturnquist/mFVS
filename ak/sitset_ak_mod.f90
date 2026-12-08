@@ -14,14 +14,12 @@ module SITSET_AK_MOD
 contains
 
   subroutine SITSET_AK
+    use SITE_VOLEQS_MOD, only: SITE_VOLEQS
     use VARCFG_MOD, only: CFG_MAXSP
-    use NVBEQDEF_MOD, only: NVBEQDEF
-    use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
-    use VOLEQDEF_MOD, only: VOLEQDEF
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
-    use PLOT_MOD, only: FIAJSP, JSP, NSP, ISISP, KODFOR, PMSDIU, SDIDEF, SITEAR
-    use CONTRL_MOD, only: LFIA, LFIANVB, JOSTND, METHB, METHC, BAMAX, DBHMIN, TOPD, SCFMIND, &
+    use PLOT_MOD, only: FIAJSP, NSP, ISISP, KODFOR, PMSDIU, SDIDEF, SITEAR
+    use CONTRL_MOD, only: LFIA, JOSTND, BAMAX, DBHMIN, TOPD, SCFMIND, &
          &SCFTOPD
     implicit none
 
@@ -103,13 +101,8 @@ contains
     !         OF SPROUT RECORDS.
 
     ! Variables
-    character(len=2) :: DIST
-    character(len=2) :: FORST
-    character(len=2) :: PROD
-    character(len=2) :: VAR
-    character(len=11) :: VOLEQ
 
-    integer :: ERRFLAG,I,IFIASP,INTFOR,IREGN,ISPC,J,JJ,K,MERCHCDS(2,17),MERCHCAT
+    integer :: I,ISPC,J,JJ,K,MERCHCDS(2,17),MERCHCAT
 
     real    :: TEM
 
@@ -284,54 +277,7 @@ contains
        end if
     end do
 
-    !  LOAD VOLUME EQUATION ARRAYS FOR ALL SPECIES
-
-    INTFOR = KODFOR - (KODFOR/100)*100
-    write(FORST,'(I2)')INTFOR
-    !     CHANGED CONDITION FROM .LT. TO .NE. IN ORDER TO DEAL WITH NEW
-    !     LOCATION CODES FOR STATE, BLM, TCC, AND TRIBAL LANDS
-    if (INTFOR.ne.10)FORST(1:1) = '0'
-    IREGN = KODFOR/100
-    DIST = '  '
-    PROD = '  '
-    VAR = 'AK'
-
-    !    BRITISH COLUMBIA, MAKAH INDIAN RESERVATION AND IREGN
-    !    81 ARE MAPPED TO THE TONGASS
-
-    !    LOCATION CODES 713, 720 AND IREGN 81 ARE MAPPED TO
-    !    THE CHUGACH
-
-    if ((KODFOR.eq.713).or.(KODFOR.eq.720).or.(IREGN.eq.74)) then
-       IREGN = 10
-       FORST = '04'
-    else if ((KODFOR.eq.703).or.(IREGN.eq.81)) then
-       IREGN = 10
-       FORST = '05'
-    end if
-    ! LOAD VOLUME ARRAYS USING VOLEQDEF
-    if (LFIANVB) call NVB_REGION_CHECK
-    do ISPC = 1,CFG_MAXSP
-       read(FIAJSP(ISPC),'(I4)')IFIASP
-       VOLEQ = '           '
-       if (((METHC(ISPC).eq.6).or.(METHC(ISPC).eq.9)).and. &
-            & (VEQNNC(ISPC).eq.'           ')) then
-          call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VOLEQ(11:11) = ' '
-          VEQNNC(ISPC) = VOLEQ
-
-       else if (METHC(ISPC).eq.10) then
-          if (JSP(ISPC).eq. 'LS') IFIASP = 94
-          call NVBEQDEF(IFIASP,VOLEQ)
-          VEQNNC(ISPC) = VOLEQ
-       end if
-       if (((METHB(ISPC).eq.6).or.(METHB(ISPC).eq.9)).and. &
-            & (VEQNNB(ISPC).eq.'           ')) then
-          VOLEQ = '           '
-          call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNB(ISPC) = VOLEQ
-       end if
-    end do
+    call SITE_VOLEQS('AK')
 
     !  IF FIA CODES WERE IN INPUT DATA, WRITE TRANSLATION TABLE
 

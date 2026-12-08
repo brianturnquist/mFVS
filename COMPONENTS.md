@@ -57,26 +57,26 @@ dispatched routine.
 | AK | `BRATIO_AK` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_AK` | `MORTS_AK` | `ESTAB_AK` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFAK` | `HTGF_AK` |
 | BC | `BRATIO_VBASE` | `CWCALC_VIE` | none | `CROWN_BC` | `MORBC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFBC` | `HTGF_BC` |
 | BM | `BRATIO_BM` | `CWCALC_VIE` | `HTDBH_BM` | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFBM` | `HTGF_BM` |
-| CA | `BRATIO_CA` | `CWCALC_VIE` | `HTDBH_CA` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_CA` |
+| CA | `BRATIO_PACIFIC` | `CWCALC_VIE` | `HTDBH_CA` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_CA` |
 | CI | `BRATIO_CI` | `CWCALC_VIE` | none | `CROWN_CI` | `MORPRG` | `ESTAB_ESTB` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFCI` | `HTGF_CI` |
-| CR | `BRATIO_CR` | `CWCALC_VIE` | none | `CROWN_CR` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFCR` | `HTGF_CR` |
-| CS | `BRATIO_KT` | `CWCALC_LS` | `HTDBH_CS` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_LS` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFCLS` | `HTGF_LS` |
+| CR | `BRATIO_ROCKIES` | `CWCALC_VIE` | none | `CROWN_CR` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFCR` | `HTGF_CR` |
+| CS | `BRATIO_KT` | `CWCALC_LS` | `HTDBH_EAST` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_LS` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFCLS` | `HTGF_LS` |
 | EC | `BRATIO_EC` | `CWCALC_VIE` | `HTDBH_EC` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFEC` | `HTGF_EC` |
 | EM | `BRATIO_VBASE` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_ESTB` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFIE` | `HTGF_EM` |
 | IE | `BRATIO_VBASE` | `CWCALC_VIE` | none | `CROWN_IE` | `MORPRG` | `ESTAB_ESTB` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFIE` | `HTGF_IE` |
 | KT | `BRATIO_KT` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORPRG` | `ESTAB_ESTB` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFKT` | `HTGF_KT` |
-| LS | `BRATIO_LS` | `CWCALC_LS` | `HTDBH_LS` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_LS` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFCLS` | `HTGF_LS` |
+| LS | `BRATIO_LS` | `CWCALC_LS` | `HTDBH_EAST` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_LS` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFCLS` | `HTGF_LS` |
 | NC | `BRATIO_NC` | `CWCALC_VIE` | `HTDBH_NC` | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFNC` | `HTGF_NC` |
-| NE | `BRATIO_KT` | `CWCALC_LS` | `HTDBH_NE` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_LS` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFNE` | `HTGF_LS` |
-| OC | `BRATIO_CA` | `CWCALC_VIE` | `HTDBH_CA` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_OC` |
-| ON | `BRATIO_ON` | `CWCALC_LS` | `HTDBH_LS` | `CROWN_FAMILY` | `MORON` + `VARMRT_ON` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFON` | `HTGF_ON` |
-| OP | `BRATIO_PN` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_OP` |
-| PN | `BRATIO_PN` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_WC` |
+| NE | `BRATIO_KT` | `CWCALC_LS` | `HTDBH_EAST` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_LS` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFNE` | `HTGF_LS` |
+| OC | `BRATIO_PACIFIC` | `CWCALC_VIE` | `HTDBH_CA` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_OC` |
+| ON | `BRATIO_ON` | `CWCALC_LS` | `HTDBH_EAST` | `CROWN_FAMILY` | `MORON` + `VARMRT_ON` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFON` | `HTGF_ON` |
+| OP | `BRATIO_PACIFIC` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_OP` |
+| PN | `BRATIO_PACIFIC` | `CWCALC_VIE` | `HTDBH_PN` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_WC` |
 | SN | `BRATIO_SN` | `CWCALC_LS` | `HTDBH_SN` | `CROWN_FAMILY` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFSN` | `HTGF_SN` |
 | SO | `BRATIO_SO` | `CWCALC_VIE` | `HTDBH_SO` | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_SO` | `FMVINIT_SO` + `FMSFALL_SO` | `DGFSO` | `HTGF_SO` |
-| TT | `BRATIO_TT` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_TT` |
-| UT | `BRATIO_UT` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_UT` |
-| WC | `BRATIO_WC` | `CWCALC_VIE` | `HTDBH_WC` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_WC` |
+| TT | `BRATIO_ROCKIES` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_TT` |
+| UT | `BRATIO_ROCKIES` | `CWCALC_VIE` | none | `CROWN_FAMILY` | `MORSDI` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_VUT` | `DGFTU` | `HTGF_UT` |
+| WC | `BRATIO_PACIFIC` | `CWCALC_VIE` | `HTDBH_WC` | `CROWN_FAMILY` | `MORPAC` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFPAC` | `HTGF_WC` |
 | WS | `BRATIO_WS` | `CWCALC_VIE` | `HTDBH_WS` | `CROWN_WS` | `MORSDI` + `VARMRT_FAMILY` | `ESTAB_STRP` | `FMVINIT_FAMILY` | `FMVINIT_FAMILY` + `FMSFALL_FAMILY` | `DGFWS` | `HTGF_WS` |
 <!-- END GENERATED: defaults -->
 
@@ -203,21 +203,17 @@ references and record why their results differ.
 |---|---|---|
 | `BRATIO_AK` | AK | [ak/bratio_ak_mod.f90](ak/bratio_ak_mod.f90) |
 | `BRATIO_BM` | BM | [bm/bratio_bm_mod.f90](bm/bratio_bm_mod.f90) |
-| `BRATIO_CA` | CA, OC | [ca/bratio_ca_mod.f90](ca/bratio_ca_mod.f90) |
 | `BRATIO_CI` | CI | [ci/bratio_ci_mod.f90](ci/bratio_ci_mod.f90) |
-| `BRATIO_CR` | CR | [cr/bratio_cr_mod.f90](cr/bratio_cr_mod.f90) |
 | `BRATIO_EC` | EC | [ec/bratio_ec_mod.f90](ec/bratio_ec_mod.f90) |
 | `BRATIO_KT` | CS, KT, NE | [kt/bratio_kt_mod.f90](kt/bratio_kt_mod.f90) |
 | `BRATIO_LS` | LS | [ls/bratio_ls_mod.f90](ls/bratio_ls_mod.f90) |
 | `BRATIO_NC` | NC | [nc/bratio_nc_mod.f90](nc/bratio_nc_mod.f90) |
 | `BRATIO_ON` | ON | [canada/on/bratio_on_mod.f90](canada/on/bratio_on_mod.f90) |
-| `BRATIO_PN` | OP, PN | [pn/bratio_pn_mod.f90](pn/bratio_pn_mod.f90) |
+| `BRATIO_PACIFIC` | CA, OC, OP, PN, WC | [vbase/bratio_family_mod.f90](vbase/bratio_family_mod.f90) |
+| `BRATIO_ROCKIES` | CR, TT, UT | [vbase/bratio_family_mod.f90](vbase/bratio_family_mod.f90) |
 | `BRATIO_SN` | SN | [sn/bratio_sn_mod.f90](sn/bratio_sn_mod.f90) |
 | `BRATIO_SO` | SO | [so/bratio_so_mod.f90](so/bratio_so_mod.f90) |
-| `BRATIO_TT` | TT | [tt/bratio_tt_mod.f90](tt/bratio_tt_mod.f90) |
-| `BRATIO_UT` | UT | [ut/bratio_ut_mod.f90](ut/bratio_ut_mod.f90) |
 | `BRATIO_VBASE` | BC, EM, IE | [vbase/bratio_vbase_mod.f90](vbase/bratio_vbase_mod.f90) |
-| `BRATIO_WC` | WC | [wc/bratio_wc_mod.f90](wc/bratio_wc_mod.f90) |
 | `BRATIO_WS` | WS | [ws/bratio_ws_mod.f90](ws/bratio_ws_mod.f90) |
 | `CROWN_AK` | AK | [ak/crown_ak_mod.f90](ak/crown_ak_mod.f90) |
 | `CROWN_BC` | BC | [canada/bc/crown_bc_mod.f90](canada/bc/crown_bc_mod.f90) |
@@ -254,18 +250,16 @@ references and record why their results differ.
 | `FMSFALL_VUT` | CR, TT, UT | [fire/vut/fmsfall_vut_mod.f90](fire/vut/fmsfall_vut_mod.f90) |
 | `FMVINIT_FAMILY` | AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, TT, UT, WC, WS | [vbase/fmvinit_family_mod.f90](vbase/fmvinit_family_mod.f90) |
 | `FMVINIT_SO` | SO | [fire/so/fmvinit_so_mod.f90](fire/so/fmvinit_so_mod.f90) |
-| `HTDBH_BM` | BM | [bm/htdbh_bm_mod.f90](bm/htdbh_bm_mod.f90) |
-| `HTDBH_CA` | CA, OC | [ca/htdbh_ca_mod.f90](ca/htdbh_ca_mod.f90) |
-| `HTDBH_CS` | CS | [cs/htdbh_cs_mod.f90](cs/htdbh_cs_mod.f90) |
-| `HTDBH_EC` | EC | [ec/htdbh_ec_mod.f90](ec/htdbh_ec_mod.f90) |
-| `HTDBH_LS` | LS, ON | [vbase/htdbh_ls_mod.f90](vbase/htdbh_ls_mod.f90) |
-| `HTDBH_NC` | NC | [nc/htdbh_nc_mod.f90](nc/htdbh_nc_mod.f90) |
-| `HTDBH_NE` | NE | [ne/htdbh_ne_mod.f90](ne/htdbh_ne_mod.f90) |
-| `HTDBH_PN` | AK, OP, PN | [pn/htdbh_pn_mod.f90](pn/htdbh_pn_mod.f90) |
+| `HTDBH_BM` | BM | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
+| `HTDBH_CA` | CA, OC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
+| `HTDBH_EAST` | CS, LS, NE, ON | [vbase/htdbh_east_family_mod.f90](vbase/htdbh_east_family_mod.f90) |
+| `HTDBH_EC` | EC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
+| `HTDBH_NC` | NC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
+| `HTDBH_PN` | AK, OP, PN | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
 | `HTDBH_SN` | SN | [sn/htdbh_sn_mod.f90](sn/htdbh_sn_mod.f90) |
-| `HTDBH_SO` | SO | [so/htdbh_so_mod.f90](so/htdbh_so_mod.f90) |
-| `HTDBH_WC` | WC | [wc/htdbh_wc_mod.f90](wc/htdbh_wc_mod.f90) |
-| `HTDBH_WS` | WS | [ws/htdbh_ws_mod.f90](ws/htdbh_ws_mod.f90) |
+| `HTDBH_SO` | SO | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
+| `HTDBH_WC` | WC | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
+| `HTDBH_WS` | WS | [vbase/htdbh_west_family_mod.f90](vbase/htdbh_west_family_mod.f90) |
 | `HTGF_AK` | AK | [ak/htgf_ak_mod.f90](ak/htgf_ak_mod.f90) |
 | `HTGF_BC` | BC | [canada/bc/htgf_bc_mod.f90](canada/bc/htgf_bc_mod.f90) |
 | `HTGF_BM` | BM | [bm/htgf_bm_mod.f90](bm/htgf_bm_mod.f90) |
@@ -316,8 +310,8 @@ implementation is chosen when the variant is selected. Routines marked
 | `BALMOD_ARGS3` | `BALMOD_NE`: NE; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `BALMOD_ARGS6` | `BALMOD_CS`: CS; `BALMOD_LS`: LS; `BALMOD_ON`: ON; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `BFVOL` | `BFVOL_FAMILY`: AK, BM, CA, CR, EM, IE, NC, OC, OP, PN, SO, TT, UT, WC; `BFVOL_LS`: CS, LS, NE, ON, SN; `BFVOL_VBASE`: CI, EC, KT, WS; `unbound`: BC |
-| `BRATIO` | `BRATIO_AK`: AK; `BRATIO_BM`: BM; `BRATIO_CA`: CA, OC; `BRATIO_CI`: CI; `BRATIO_CR`: CR; `BRATIO_EC`: EC; `BRATIO_KT`: CS, KT, NE; `BRATIO_LS`: LS; `BRATIO_NC`: NC; `BRATIO_ON`: ON; `BRATIO_PN`: OP, PN; `BRATIO_SN`: SN; `BRATIO_SO`: SO; `BRATIO_TT`: TT; `BRATIO_UT`: UT; `BRATIO_VBASE`: BC, EM, IE; `BRATIO_WC`: WC; `BRATIO_WS`: WS |
-| `CCFCAL` | `CCFCAL_AK`: AK; `CCFCAL_BC`: BC; `CCFCAL_BM`: BM; `CCFCAL_CA`: CA, OC; `CCFCAL_CI`: CI; `CCFCAL_CR`: CR; `CCFCAL_EC`: EC; `CCFCAL_EM`: EM; `CCFCAL_IE`: IE; `CCFCAL_KT`: KT; `CCFCAL_LS`: CS, LS, NE, ON, SN; `CCFCAL_NC`: NC; `CCFCAL_PN`: OP, PN; `CCFCAL_SO`: SO; `CCFCAL_TT`: TT; `CCFCAL_UT`: UT; `CCFCAL_WC`: WC; `CCFCAL_WS`: WS |
+| `BRATIO` | `BRATIO_AK`: AK; `BRATIO_BM`: BM; `BRATIO_CI`: CI; `BRATIO_EC`: EC; `BRATIO_KT`: CS, KT, NE; `BRATIO_LS`: LS; `BRATIO_NC`: NC; `BRATIO_ON`: ON; `BRATIO_PACIFIC`: CA, OC, OP, PN, WC; `BRATIO_ROCKIES`: CR, TT, UT; `BRATIO_SN`: SN; `BRATIO_SO`: SO; `BRATIO_VBASE`: BC, EM, IE; `BRATIO_WS`: WS |
+| `CCFCAL` | `CCFCAL_AK`: AK; `CCFCAL_BC`: BC; `CCFCAL_BM`: BM; `CCFCAL_CA`: CA, OC; `CCFCAL_CI`: CI; `CCFCAL_CR`: CR; `CCFCAL_EC`: EC; `CCFCAL_EM`: EM; `CCFCAL_FAMILY`: TT, UT; `CCFCAL_IE`: IE; `CCFCAL_KT`: KT; `CCFCAL_LS`: CS, LS, NE, ON, SN; `CCFCAL_NC`: NC; `CCFCAL_PN`: OP, PN; `CCFCAL_SO`: SO; `CCFCAL_WC`: WC; `CCFCAL_WS`: WS |
 | `CFTOPK` | `CFTOPK_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `CFVOL` | `CFVOL_BC`: BC; `CFVOL_FAMILY`: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CFVOL_LS`: CS, LS, NE, ON, SN |
 | `CLACTV` | `CLACTV_BASE`: BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; `CLACTV_STUB`: AK, CS, LS, NE, ON, SN |
@@ -410,7 +404,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `ESXCSH_ARGS6` | `ESXCSH_CI`: CI; `ESXCSH_EM`: EM; `ESXCSH_IE`: IE; `ESXCSH_KT`: KT; `unbound`: AK, BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FFERT` | `FFERT_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FFERT_STUB`: BC, ON |
 | `FFIN` | `FFIN_BASE`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS; `FFIN_STUB`: BC, ON |
-| `FINDAG` | `FINDAG_AK`: AK; `FINDAG_BM`: BM; `FINDAG_CA`: CA, OC; `FINDAG_CI`: CI; `FINDAG_CR`: CR; `FINDAG_CS`: CS, LS; `FINDAG_EC`: EC; `FINDAG_EM`: EM; `FINDAG_IE`: BC, IE; `FINDAG_KT`: KT; `FINDAG_NC`: NC; `FINDAG_NE`: NE; `FINDAG_ON`: ON; `FINDAG_SN`: SN; `FINDAG_SO`: SO; `FINDAG_TT`: TT; `FINDAG_UT`: UT; `FINDAG_WC`: OP, PN, WC; `FINDAG_WS`: WS |
+| `FINDAG` | `FINDAG_AK`: AK; `FINDAG_BM`: BM; `FINDAG_CA`: CA, OC; `FINDAG_CI`: CI; `FINDAG_CR`: CR; `FINDAG_CS`: CS, LS; `FINDAG_EC`: EC; `FINDAG_EM`: EM; `FINDAG_FAMILY`: TT, UT; `FINDAG_IE`: BC, IE; `FINDAG_KT`: KT; `FINDAG_NC`: NC; `FINDAG_NE`: NE; `FINDAG_ON`: ON; `FINDAG_SN`: SN; `FINDAG_SO`: SO; `FINDAG_WC`: OP, PN, WC; `FINDAG_WS`: WS |
 | `FMCANC` | `FMCANC_BC`: BC, ON; `FMCANC_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
 | `FMCBA` | `FMCBA_CA`: CA, OC; `FMCBA_FAMILY`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, TT, UT, WC, WS; `FMCBA_SN`: SN; `FMCBA_SO`: SO |
 | `FMCFIM` | `FMCFIM_BC`: BC, ON; `FMCFIM_STUB`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
@@ -444,11 +438,11 @@ implementation is chosen when the variant is selected. Routines marked
 | `HABTYP_LEN20` | `HABTYP_BC`: BC; `unbound`: AK, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `HTCALC_ARGS11` | `HTCALC_LS`: CS, LS, NE; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `HTCALC_ARGS14` | `HTCALC_ON`: ON; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, OP, PN, SN, SO, TT, UT, WC, WS |
-| `HTCALC_ARGS6` | `HTCALC_BM`: BM; `HTCALC_EC`: EC; `HTCALC_NC`: NC; `HTCALC_PN`: OP, PN; `HTCALC_WC`: WC; `unbound`: AK, BC, CA, CI, CR, CS, EM, IE, KT, LS, NE, OC, ON, SN, SO, TT, UT, WS |
+| `HTCALC_ARGS6` | `HTCALC_BM`: BM; `HTCALC_EC`: EC; `HTCALC_FAMILY`: OP, PN, WC; `HTCALC_NC`: NC; `unbound`: AK, BC, CA, CI, CR, CS, EM, IE, KT, LS, NE, OC, ON, SN, SO, TT, UT, WS |
 | `HTCALC_ARGS7` | `HTCALC_CA`: CA, OC; `HTCALC_SO`: SO; `HTCALC_WS`: WS; `unbound`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, SN, TT, UT, WC |
 | `HTCALC_ARGS8` | `HTCALC_AK`: AK; `HTCALC_SN`: SN; `unbound`: BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS |
 | `HTCONS` | `HTCONS_AK`: AK; `HTCONS_BC`: BC; `HTCONS_BM`: BM; `HTCONS_CA`: CA; `HTCONS_CI`: CI; `HTCONS_CR`: CR; `HTCONS_EC`: EC; `HTCONS_EM`: EM; `HTCONS_IE`: IE; `HTCONS_KT`: KT; `HTCONS_LS`: CS, LS, NE; `HTCONS_NC`: NC; `HTCONS_OC`: OC; `HTCONS_ON`: ON; `HTCONS_OP`: OP; `HTCONS_SN`: SN; `HTCONS_SO`: SO; `HTCONS_TT`: TT; `HTCONS_UT`: UT; `HTCONS_WC`: PN, WC; `HTCONS_WS`: WS |
-| `HTDBH` | `HTDBH_BM`: BM; `HTDBH_CA`: CA, OC; `HTDBH_CS`: CS; `HTDBH_EC`: EC; `HTDBH_LS`: LS, ON; `HTDBH_NC`: NC; `HTDBH_NE`: NE; `HTDBH_PN`: AK, OP, PN; `HTDBH_SN`: SN; `HTDBH_SO`: SO; `HTDBH_STUB`: BC, CI, CR, EM, IE, TT, UT; `HTDBH_WC`: WC; `HTDBH_WS`: WS; `unbound`: KT |
+| `HTDBH` | `HTDBH_BM`: BM; `HTDBH_CA`: CA, OC; `HTDBH_EAST`: CS, LS, NE, ON; `HTDBH_EC`: EC; `HTDBH_NC`: NC; `HTDBH_PN`: AK, OP, PN; `HTDBH_SN`: SN; `HTDBH_SO`: SO; `HTDBH_STUB`: BC, CI, CR, EM, IE, TT, UT; `HTDBH_WC`: WC; `HTDBH_WS`: WS; `unbound`: KT |
 | `HTGF` | `HTGF_AK`: AK; `HTGF_BC`: BC; `HTGF_BM`: BM; `HTGF_CA`: CA; `HTGF_CI`: CI; `HTGF_CR`: CR; `HTGF_EC`: EC; `HTGF_EM`: EM; `HTGF_IE`: IE; `HTGF_KT`: KT; `HTGF_LS`: CS, LS, NE; `HTGF_NC`: NC; `HTGF_OC`: OC; `HTGF_ON`: ON; `HTGF_OP`: OP; `HTGF_SN`: SN; `HTGF_SO`: SO; `HTGF_TT`: TT; `HTGF_UT`: UT; `HTGF_WC`: PN, WC; `HTGF_WS`: WS |
 | `INITRE` | `INITRE_FAMILY`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `LOGS_ARGS10` | `LOGS_NC`: CS, LS, NC, SN; `unbound`: AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NE, OC, ON, OP, PN, SO, TT, UT, WC, WS |
@@ -493,7 +487,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `PVREF1_ARGS6` | `PVREF1_IE`: IE; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `PVREF4_ARGS3` | `PVREF4_CI`: CI; `unbound`: AK, BC, BM, CA, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `PVREF4_ARGS4` | `PVREF4_UT`: TT, UT; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, WC, WS |
-| `R6CRWD` | `R6CRWD_BC`: BC; `R6CRWD_VSO`: AK, CA, EC, IE, KT, NC, OC, OP, PN, SO, WC; `unbound`: BM, CI, CR, CS, EM, LS, NE, ON, SN, TT, UT, WS |
+| `R6CRWD` | `R6CRWD_VSO`: AK, BC, CA, EC, IE, KT, NC, OC, OP, PN, SO, WC; `unbound`: BM, CI, CR, CS, EM, LS, NE, ON, SN, TT, UT, WS |
 | `RCON` | `RCON_EM`: EM; `RCON_IE`: AK, BC, BM, CA, CI, CR, CS, EC, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
 | `RDATV` | `RDATV_RD`: BC, BM, CI, CR, EC, EM, IE, KT, NC, PN, SO, TT, UT, WC, WS; `RDATV_STUB`: AK, CA, CS, LS, NE, OC, ON, OP, SN |
 | `RDCMPR` | `RDCMPR_RD`: BC, BM, CI, CR, EC, EM, IE, KT, NC, PN, SO, TT, UT, WC, WS; `RDCMPR_STUB`: AK, CA, CS, LS, NE, OC, ON, OP, SN |
@@ -518,7 +512,7 @@ implementation is chosen when the variant is selected. Routines marked
 | `RDTRP` | `RDTRP_RD`: BC, BM, CI, CR, EC, EM, IE, KT, NC, PN, SO, TT, UT, WC, WS; `RDTRP_STUB`: AK, CA, CS, LS, NE, OC, ON, OP, SN |
 | `SICHG_ARGS3` | `SICHG_CA`: CA, OC; `SICHG_FAMILY`: BM, EC, OP, PN, SO, WC, WS; `unbound`: AK, BC, CI, CR, CS, EM, IE, KT, LS, NC, NE, ON, SN, TT, UT |
 | `SICHG_ARGS4` | `SICHG_NC`: NC; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC, WS |
-| `SITSET` | `SITSET_AK`: AK; `SITSET_BC`: BC; `SITSET_BM`: BM; `SITSET_CA`: CA; `SITSET_CI`: CI; `SITSET_CR`: CR; `SITSET_CS`: CS; `SITSET_EC`: EC; `SITSET_EM`: EM; `SITSET_IE`: IE; `SITSET_KT`: KT; `SITSET_LS`: LS; `SITSET_NC`: NC; `SITSET_NE`: NE; `SITSET_OC`: OC; `SITSET_ON`: ON; `SITSET_OP`: OP; `SITSET_PN`: PN; `SITSET_SN`: SN; `SITSET_SO`: SO; `SITSET_TT`: TT; `SITSET_UT`: UT; `SITSET_WC`: WC; `SITSET_WS`: WS |
+| `SITSET` | `SITSET_AK`: AK; `SITSET_BC`: BC; `SITSET_BM`: BM; `SITSET_CALIFORNIA`: CA, OC; `SITSET_CI`: CI; `SITSET_CR`: CR; `SITSET_CS`: CS; `SITSET_EC`: EC; `SITSET_EM`: EM; `SITSET_IE`: IE; `SITSET_KT`: KT; `SITSET_LS`: LS; `SITSET_NC`: NC; `SITSET_NE`: NE; `SITSET_ON`: ON; `SITSET_OP`: OP; `SITSET_PACIFIC`: PN, WC; `SITSET_SN`: SN; `SITSET_SO`: SO; `SITSET_TETONS_UTAH`: TT, UT; `SITSET_WS`: WS |
 | `SMDGF` | `SMDGF_EM`: EM; `SMDGF_TT`: TT; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, UT, WC, WS |
 | `SMHTGF_ARGS10` | `SMHTGF_WS`: WS; `unbound`: AK, BC, BM, CA, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC |
 | `SMHTGF_ARGS11` | `SMHTGF_CA`: CA, OC; `unbound`: AK, BC, BM, CI, CR, CS, EC, EM, IE, KT, LS, NC, NE, ON, OP, PN, SN, SO, TT, UT, WC, WS |

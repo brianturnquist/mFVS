@@ -6,10 +6,9 @@
 ! this module, so the compiler checks their arguments. Each call goes to the
 ! implementation that the variant table binds at selection. SP23 can supply
 ! a donor equation, its species map and a donor forest index at run setup.
-! Implementations by suffix: _BM (BM); _CA (CA, OC); _CS (CS); _EC (EC); _NC
-! (NC); _NE (NE); _PN (AK, OP, PN); _SN (SN); _SO (SO); _LS (LS, ON); _WC (WC);
-! _WS (WS); the stubs (BC, CI, CR, EM, IE, TT, UT). dispatch/htdbh_ext.f90
-! keeps the legacy external symbol for callers outside the model.
+! HTDBH_EAST serves CS, LS, NE and ON. HTDBH_WEST_FAMILY_MOD provides the
+! western native and donor equations. SN retains its own implementation.
+! BC, CI, CR, EM, IE, TT and UT bind the stub.
 module HTDBH_MOD
   implicit none
   private

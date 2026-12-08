@@ -1,24 +1,21 @@
 !=======================================!
 !   Estimate tree age and site height   !
 !=======================================!
-! TT $Id$
-! TT implementation of FINDAG (MOD12 + SP10), renamed FINDAG_TT. The TT
-! BINDIMPL routine binds it to the dispatcher in dispatch/findag_mod.f90 when
-! the program is loaded; callers use the dispatcher. The bodies are unchanged.
-module FINDAG_TT_MOD
-  use NATIVE_EXTENTS_MOD, only: MAXSP_TABLE => MAXSP_TT
+! TT and UT share the iteration and use their own species-to-curve maps.
+! Source: tt/findag.f and ut/findag.f.
+module FINDAG_FAMILY_MOD
   implicit none
   private
-  public :: FINDAG_TT
+  public :: FINDAG_FAMILY
 
 contains
 
-  subroutine FINDAG_TT(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1,&
+  subroutine FINDAG_FAMILY(I,ISPC,D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1,&
        &HTMAX2,DEBUG)
     use FNDAG_MOD, only: FNDAG
     use GGCOM_MOD, only: AGERNG, BAU
     use PLOT_MOD, only: BA, SITEAR
-    use CONTRL_MOD, only: JOSTND
+    use CONTRL_MOD, only: JOSTND, VARACD
     implicit none
 
     !  THIS ROUTINE SET EFFECTIVE TREE AGE BASED ON INPUT VARIABLE(S)
@@ -44,34 +41,15 @@ contains
     real    :: BAUTBA,SITE,EFFAGE
     real    :: D1,D2,H,SITAGE,SITHT,AGMAX1,HTMAX1,HTMAX2
     real    :: AG,DIFF,HGUESS,SINDX,TOLER
-    real    :: AGMAX(MAXSP),HTMAX(MAXSP)
     real    :: RDANUW,OLDHG
+    integer :: CURVE
 
-    ! SPECIES ORDER FOR TETONS VARIANT:
-
-    !  1=WB,  2=LM,  3=DF,  4=PM,  5=BS,  6=AS,  7=LP,  8=ES,  9=AF, 10=PP,
-    ! 11=UJ, 12=RM, 13=BI, 14=MM, 15=NC, 16=MC, 17=OS, 18=OH
-
-    ! VARIANT EXPANSION:
-    ! BS USES ES EQUATIONS FROM TT
-    ! PM USES PI (COMMON PINYON) EQUATIONS FROM UT
-    ! PP USES PP EQUATIONS FROM CI
-    ! UJ AND RM USE WJ (WESTERN JUNIPER) EQUATIONS FROM UT
-    ! BI USES BM (BIGLEAF MAPLE) EQUATIONS FROM SO
-    ! MM USES MM EQUATIONS FROM IE
-    ! NC AND OH USE NC (NARROWLEAF COTTONWOOD) EQUATIONS FROM CR
-    ! MC USES MC (CURL-LEAF MTN-MAHOGANY) EQUATIONS FROM SO
-    ! OS USES OT (OTHER SP.) EQUATIONS FROM TT
-
-    !  DATA STATEMENTS
-
-    data AGMAX(1:MAXSP_TABLE)/&
-         &0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,&
-         &0.,   0., 100.,   0.,   0.,  50.,   0.,   0./
-
-    data HTMAX(1:MAXSP_TABLE)/&
-         &0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,&
-         &0.,   0., 100.,   0.,   0.,  20.,   0.,   0./
+    ! Age curve codes: 0 = size-independent age, 1 = aspen, 2 = CR
+    ! surrogates, 3 = bigleaf maple, 4 = curlleaf mountain-mahogany.
+    integer, parameter :: CURVE_TT(18) = [0,0,0,0,0,1,0,0,0,0,0,0,3,1,2,4,0,2]
+    integer, parameter :: CURVE_UT(24) = [0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,2,2,2,4,3,2,0,1]
+    real, parameter :: AGMAX(0:4) = [0.,0.,0.,100.,50.]
+    real, parameter :: HTMAX(0:4) = [0.,0.,0.,100.,20.]
 
     !  DUMMY ARGUMENT NOT USED WARNING SUPPRESSION SECTION
 
@@ -84,25 +62,29 @@ contains
 
     !  INITIALIZATIONS
 
-    AGMAX1 = AGMAX(ISPC)
-    HTMAX1 = HTMAX(ISPC)
-    AGERNG = 1000.
+    if (VARACD.eq.'TT') then
+       CURVE = CURVE_TT(ISPC)
+       AGERNG = 1000.
+    else
+       CURVE = CURVE_UT(ISPC)
+    end if
+    AGMAX1 = AGMAX(CURVE)
+    HTMAX1 = HTMAX(CURVE)
 
-    select case (ISPC)
+    select case (CURVE)
 
        !  COMPUTE AGE FOR ASPEN.
        !  EQUATIONS FORMULATED BY
        !  WAYNE SHEPPERD, ROCKY MTN FOREST EXP STATION, FT COLLINS, CO.
 
-    case(6,14)
+    case(1)
        SITAGE = (H*2.54*12.0/26.9825)**(1.0/1.1752)
        SITHT = H
 
        !  SPECIES USING SURROGATE EQUATIONS FROM CR VARIANT
        !  VIA UT VARIANT FOR TT
-       !  15 (NC), 18 (OH)
 
-    case(15,18)
+    case(2)
        ICLS = IFIX(D1+1.0)
        if (ICLS .gt.41) ICLS = 41
        BAUTBA = BAU(ICLS)/BA
@@ -116,7 +98,7 @@ contains
 
        !  MC AND BI USE LOGIC FROM THE SO VARIANT
 
-    case(13,16)
+    case(3,4)
        TOLER = 2.0
        SINDX = SITEAR(ISPC)
 
@@ -129,8 +111,13 @@ contains
        if (H .ge. HTMAX1) then
           SITAGE = AGMAX1 + (H - HTMAX1)/0.10
           SITHT = H
-          if (DEBUG)write(JOSTND,*)' I,ISPC,AGEMAX,H,HTMAX1= ',I,ISPC,&
-               &AGMAX1,H,HTMAX1
+          if (DEBUG) then
+             if (VARACD.eq.'TT') then
+                write(JOSTND,*)' I,ISPC,AGEMAX,H,HTMAX1= ',I,ISPC,AGMAX1,H,HTMAX1
+             else
+                write(JOSTND,*)' I,ISPC,AGMAX1,H,HTMAX1= ',I,ISPC,AGMAX1,H,HTMAX1
+             end if
+          end if
           go to 29
        end if
 
@@ -213,7 +200,7 @@ contains
     50 format(' LEAVING SUBROUTINE FINDAG')
 
     return
-  end subroutine FINDAG_TT
+  end subroutine FINDAG_FAMILY
     !**END OF CODE SEGMENT
 
-end module FINDAG_TT_MOD
+end module FINDAG_FAMILY_MOD

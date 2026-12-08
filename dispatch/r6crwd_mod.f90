@@ -5,9 +5,7 @@
 ! Per-variant dispatcher for R6CRWD (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: R6CRWD_BC (BC); R6CRWD_VSO (AK, CA, EC, IE, KT, NC, OC, OP,
-! PN, SO, WC). dispatch/r6crwd_ext.f90 keeps the legacy external symbols
-! (R6CRWD) for callers outside the model.
+! R6CRWD_VSO serves AK, BC, CA, EC, IE, KT, NC, OC, OP, PN, SO and WC.
 module R6CRWD_MOD
   implicit none
   private

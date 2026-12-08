@@ -1318,3 +1318,11 @@ These calls work today but are not valid Fortran. All are repaired in mFVS.
 | 102 | `tests/APImemTables/memtables_ctypes.py:342` | Column names are put in single quotes, so the test compares names instead of values. Use double quotes | Used in mFVS | 57 |
 | 103 | MORTS files that declare `BRATIO` without `EXTERNAL` | GNU Fortran 15 and 16 crashed on mFVS's MORTS with `-finit-real=snan`. The official files were not tested. Declare `REAL, EXTERNAL :: BRATIO`. mFVS now imports BRATIO from a module, which also avoids the crash | Proposed | 58 |
 | 104 | `fire/nc/fmcrow.f:71` | The comment says coast redwood uses equation 3, but the table uses 19, which looks right. Correct the comment | Proposed | 7 |
+
+### 105. SN's site-setup trace prints a stale status for NVB equations
+
+**Variants:** SN. **Evidence:** mFVS. **Fix:** Proposed. **mFVS:** 171.
+
+In `sn/sitset.f:644-647`, the method-10 trace prints `ERRFLAG` after `NVBEQDEF`, which has no
+status argument. The reported value is unset or left over from a prior NVEL lookup. Omit the
+NVEL status for method 10 and keep it on the NVEL lookup trace.

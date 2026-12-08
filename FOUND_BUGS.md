@@ -4586,3 +4586,19 @@ no unknown-habitat warning. UT takes the unknown-habitat path for -40 after FIX1
 the list. With forest 201 and habitat -40, STDINFO now issues FVS14 and reports UNKNOWN (code 0).
 SETSITE warns and keeps the stand habitat when the override is invalid. Named codes and the valid
 Region 2 and Region 3 sequence numbers still resolve.
+
+## 171. SN reports an unset or stale NVEL status for NVB equations
+
+**Variants.** SN with SITSET debugging enabled. The same write is in official FVS (`sn/sitset.f:644-647` at `5d725206`).
+
+**Location.** `sn/sitset_sn_mod.f90`, in the cubic-foot method-10 branch. `NVBEQDEF` returns the
+equation name and leaves `ERRFLAG` untouched. The debug write prints `ERRFLAG` anyway. If no NVEL
+lookup has run, the value is unset. Otherwise it belongs to an earlier lookup.
+
+**Confirmation.** A direct SN check put method 6 before method 10 and gave the NVEL lookup two
+different return statuses on separate runs. The method-10 trace repeated the earlier status in each
+run while the NVB equation name stayed the same. A method-10 trace before any NVEL lookup printed
+different unset values across runs.
+
+**Suggested fix.** Omit the NVEL status from the method-10 debug line. Leave the NVEL trace and the
+volume equation lookup as they are.

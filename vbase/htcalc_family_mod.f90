@@ -1,45 +1,66 @@
-!===============================================!
-!   Compute tree age height and height growth   !
-!===============================================!
-! WC $Id$
-! WC implementation of HTCALC (MOD12 + SP10), renamed HTCALC_WC. The WC
-! BINDIMPL routine binds it to the dispatcher in dispatch/htcalc_mod.f90 when
-! the program is loaded; callers use the dispatcher. The bodies are unchanged.
-module HTCALC_WC_MOD
+!=============================================!
+!   Compute potential height at a given age   !
+!=============================================!
+! OP, PN and WC share the height curves. WC uses different curves
+! for a few species and a different operation order for Pacific silver fir.
+! Source: pn/htcalc.f and wc/htcalc.f.
+module HTCALC_FAMILY_MOD
   implicit none
   private
-  public :: HTCALC_WC
+  public :: HTCALC_FAMILY
 
 contains
 
-  subroutine HTCALC_WC(SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG)
+  subroutine HTCALC_FAMILY(SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG)
+    use CONTRL_MOD, only: VARACD
     implicit none
 
     ! THIS ROUTINE CALCULATES A POTENTIAL HEIGHT GIVEN A SPECIES SITE AND
-    ! AGE; IT IS USED TO CALCULATE POTENTIAL HEIGHT AND SITE WHITE OAK IS NOT
+    ! AGE; IT IS USED TO CALCULATE POTENTIAL HEIGHT AND SITE, WHITE OAK IS NOT
     ! BASED DIRECTLY ON SI AND AGE, CALCULATED IN HTGF
 
     ! Variables
     logical :: DEBUG
-    integer :: ISPC,JOSTND
+    integer :: ISPC,JOSTND,CURVE
+    logical :: COASTAL
+    real    :: SM45,X2,X3,TERM,B,TERM2,B50,X1,Z,AZ,BZ
     real    :: HGUESS,AG,SINDX
-    real    :: SM45,X2,X3,TERM,B,TERM2,B50,X1,Z
 
     if (DEBUG)write(JOSTND,*)' IN HTCALC ISPC,SINDX,AG= ',&
          &ISPC,SINDX,AG
 
-    select case (ISPC)
+    ! GO TO A DIFFERENT POTENTIAL HEIGHT CURVE DEPENDING ON THE SPECIES
+
+    COASTAL = VARACD.eq.'WC'
+    CURVE = ISPC
+    if (COASTAL) then
+       select case (ISPC)
+       case(16,18)
+          CURVE = 17
+       case(6)
+          CURVE = 38
+       end select
+    end if
+
+    select case (CURVE)
 
        ! PACIFIC SILVER FIR - HOYER, PNW-418
        ! SPECIES: SF
 
     case(1)
        SM45 = SINDX-4.5
-       HGUESS = (SM45  *&
-            &(1.0 - EXP(-(0.0071839 + 0.0000571 * SM45 ) * AG))**&
-            &1.39005&
-            &/ (1.0 - EXP(-(0.0071839 + 0.0000571 * SM45 ) * 100.))**&
-            &1.39005) + 4.5
+       if (COASTAL) then
+          HGUESS = (SM45  *&
+               &(1.0 - EXP(-(0.0071839 + 0.0000571 * SM45 ) * AG))**&
+               &1.39005&
+               &/ (1.0 - EXP(-(0.0071839 + 0.0000571 * SM45 ) * 100.))**&
+               &1.39005) + 4.5
+       else
+          HGUESS = (1.0 - EXP(-(0.0071839 + 0.0000571 * SM45 ) * AG))**&
+               &1.39005 / (1.0 - EXP(-(0.0071839 + 0.0000571 * SM45 )&
+               &* 100.))**1.39005
+          HGUESS = HGUESS*SM45 + 4.5
+       end if
        if (DEBUG)write(JOSTND,*)' HTCALC SF SM45,HGUESS= ',SM45,HGUESS
 
        ! WHITE & GRAND FIR - COCHRAN, PNW-252
@@ -95,17 +116,16 @@ contains
        ! ARE PRESENTED IN METRIC (3.2808 ?)
        ! BECAUSE OF EXCESSIVE HT GROWTH -- APPROX 30-40 FT/CYCLE, TOOK OUT
        ! THE METRIC MULTIPLIER. DIXON 11-05-92
-       ! SPECIES: YC, DF, RW, RC, BM, WA, PB, GC, AS, CW, WJ, WB, KP, PY, DG,
-       !           HT, CH, WI, OT
+       ! SPECIES: YC, RW, BM, WA, PB, GC, AS, CW, WJ, WB, KP, PY, DG, HT, CH, WI, OT
 
-    case(8,16:18,21,23:27,29,31:37,39)
-       HGUESS = (SINDX - 4.5) / ( 0.6192 - 5.3394/(SINDX - 4.5)&
-            &+ 240.29*AG**(-1.4) +(3368.9/(SINDX - 4.5))*AG**(-1.4))
+    case(8,17,21,23:27,29,31:37,39)
+       HGUESS = (SINDX - 4.5) / ( 0.6192 - 5.3394/(SINDX - 4.5) +&
+            &240.29*AG**(-1.4) + (3368.9/(SINDX-4.5))*AG**(-1.4))
        HGUESS = HGUESS + 4.5
        if (DEBUG)write(JOSTND,*)' HTCALC MISC HGUESS= ',HGUESS
 
-       ! INCENSE CEDAR - BARRETT, PNW 232 (JEFFERY & PONDEROSA)
-       ! PONDEROSA PINE USE BARRETT
+       ! INCENSE CEDAR - BARRETT, PNW 232
+       ! PONDEROSA PINE AND JEFFERY PINE USE BARRETT
        ! SPECIES: IC, JP, PP
 
     case(9,12,15)
@@ -149,7 +169,7 @@ contains
     case(20)
        HGUESS = (22.8741 + 0.950234*SINDX)*(1.0 - EXP(-0.00206465*&
             &SQRT(SINDX)*AG))**(1.365566 + 2.045963/SINDX)
-       HGUESS = (HGUESS+ 1.37)*3.281
+       HGUESS = (HGUESS + 1.37)*3.281
        if (DEBUG)write(JOSTND,*)' HTCALC MH HGUESS= ',HGUESS
 
        ! RED ALDER - HARRINGTON, PNW-358
@@ -175,16 +195,36 @@ contains
        if (DEBUG)write(JOSTND,*)' HTCALC LL HGUESS= ',HGUESS
 
        ! DOUGLAS FIR -- KING, WEYERHAUSER FOR RPT #8, 1966
-       ! SPECIES: WO
+       ! SPECIES: DF, WO
 
-    case(28)
+    case(16,28)
        Z = 2500./(SINDX-4.5)
        HGUESS = (AG*AG/(-0.954038 + 0.109757*Z + (5.58178E-2 +&
             &7.92236E-3*Z)*AG +&
             &(-7.33819E-4 + 1.97693E-4*Z)*(AG*AG))) + 4.5
-       if (DEBUG)write(JOSTND,*)' HTCALC WO Z,HGUESS= ',Z,HGUESS
+       if (DEBUG) then
+          if (COASTAL) then
+             write(JOSTND,*)' HTCALC WO Z,HGUESS= ',Z,HGUESS
+          else
+             write(JOSTND,*)' HTCALC DF/WO Z,HGUESS= ',Z,HGUESS
+          end if
+       end if
 
-       ! BLANK SPECIES ISPC = 6 AND 38
+       ! SITKA SPRUCE -- FARR, RES PAP PNW-326
+       ! WESTERN RED CEDAR USE FARR
+       ! SPECIES: SS, RC
+
+    case(6,18)
+       AZ = -0.2050542 + 1.449615*ALOG(AG) - 0.01780992*ALOG(AG)**3. +&
+            &6.519748E-5*ALOG(AG)**5. - 1.095593E-23*ALOG(AG)**30.
+       BZ = -5.611879 + 2.418604*ALOG(AG) - 0.2593110*ALOG(AG)**2 +&
+            &1.351445E-4*ALOG(AG)**5.- 1.701139E-12*ALOG(AG)**16. +&
+            &7.964197E-27*ALOG(AG)**36.
+       HGUESS = 4.5 + EXP(AZ) - 86.43*EXP(BZ) + (SINDX-4.5)*EXP(BZ)
+       if (DEBUG)write(JOSTND,*)' HTCALC SS/RC AZ,BZ,HGUESS= ',&
+            &AZ,BZ,HGUESS
+
+       ! BLANK SPECIES ISPC = 38
        ! FUTURE SPECIES
 
     case default
@@ -196,6 +236,6 @@ contains
     if (DEBUG)write(JOSTND,*)' LEAVING HTCALC'
 
     return
-  end subroutine HTCALC_WC
+  end subroutine HTCALC_FAMILY
 
-end module HTCALC_WC_MOD
+end module HTCALC_FAMILY_MOD

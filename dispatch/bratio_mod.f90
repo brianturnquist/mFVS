@@ -6,12 +6,8 @@
 ! from this module, so the compiler checks their arguments. The variant
 ! table binds the base equation. SP22 can supply a donor and its species
 ! map when the run is set up.
-! Implementations: BRATIO_AK (AK); BRATIO_BM (BM); BRATIO_CA (CA, OC);
-! BRATIO_CI (CI); BRATIO_CR (CR); BRATIO_EC (EC); BRATIO_KT (CS, KT, NE);
-! BRATIO_LS (LS); BRATIO_NC (NC); BRATIO_ON (ON); BRATIO_PN (OP, PN);
-! BRATIO_SN (SN); BRATIO_SO (SO); BRATIO_TT (TT); BRATIO_UT (UT); BRATIO_VBASE
-! (BC, EM, IE); BRATIO_WC (WC); BRATIO_WS (WS). dispatch/bratio_ext.f90 keeps
-! the legacy external symbols (BRATIO) for callers outside the model.
+! BRATIO_PACIFIC serves CA, OC, OP, PN and WC. BRATIO_ROCKIES serves CR,
+! TT and UT. The other bindings are in the variant defaults table.
 module BRATIO_MOD
   implicit none
   private

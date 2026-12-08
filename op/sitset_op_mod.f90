@@ -13,20 +13,18 @@ module SITSET_OP_MOD
 contains
 
   subroutine SITSET_OP
+    use SITE_VOLEQS_MOD, only: SITE_VOLEQS
     use VARCFG_MOD, only: CFG_MAXSP
     use ECOCLS_MOD, only: ECOCLS
     use HTCALC_MOD, only: HTCALC
     use SICHG_MOD, only: SICHG
-    use NVBEQDEF_MOD, only: NVBEQDEF
-    use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
-    use VOLEQDEF_MOD, only: VOLEQDEF
     use DBCHK_MOD, only: DBCHK
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use VARCOM_MOD, only: PCOM
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFMIND, BFTOPD
     use ORGANON_MOD, only: ITEST, VERSION, INDS, MSDI_1, MSDI_2, MSDI_3, RVARS
-    use PLOT_MOD, only: FIAJSP, NSP, IAGE, IFOR, IMODTY, ISISP, KODFOR, PMSDIU, SDIDEF, SITEAR
-    use CONTRL_MOD, only: LFIA, LFIANVB, ICYC, JOSTND, METHB, METHC, BAMAX, DBHMIN, TOPD, &
+    use PLOT_MOD, only: FIAJSP, NSP, IAGE, IFOR, IMODTY, ISISP, PMSDIU, SDIDEF, SITEAR
+    use CONTRL_MOD, only: LFIA, ICYC, JOSTND, BAMAX, DBHMIN, TOPD, &
          &SCFMIND, SCFTOPD
     implicit none
 
@@ -40,17 +38,10 @@ contains
 
     ! Variables
     logical :: DEBUG
-    character(len=2) :: FORST
-    character(len=2) :: FORDUM
-    character(len=2) :: DIST
-    character(len=2) :: PROD
-    character(len=2) :: VAR
-    character(len=11) :: VOLEQ
     character(len=4) :: ASPEC
     character(len=26) :: LABEL
-    integer :: IFIASP,ERRFLAG
     integer :: NSISET,NSDSET,I,JSISP,INDEX,KNTECO,NTOHI,ISEQ,NUM
-    integer :: ISFLAG,ITOHI,ISPC,J,JJ,K,INTFOR,IREGN,IRDUM
+    integer :: ISFLAG,ITOHI,ISPC,J,JJ,K
     real    :: SIAGE(MAXSP)
     real    :: FORMAX,RSI,RSDI,AG,SINDX,SI
 
@@ -263,47 +254,7 @@ contains
        end do
     end select
 
-    !  LOAD VOLUME EQUATION ARRAYS FOR ALL SPECIES
-
-    INTFOR = KODFOR - (KODFOR/100)*100
-    write(FORST,'(I2)')INTFOR
-    if (INTFOR.lt.10)FORST(1:1) = '0'
-    IREGN = KODFOR/100
-    DIST = '  '
-    PROD = '  '
-    VAR = 'OP'
-
-    !  USE SPECIAL FORESTS FOR BIA LANDS
-    !  QUINAULT IR (FC=800 USES OLYMIC 609), ALSO IN INITRE VOLEQNUM PROCESS
-
-    if (IREGN.eq.8) then
-       IRDUM = 6
-       FORDUM = '09'
-    else
-       IRDUM = IREGN
-       FORDUM = FORST
-    end if
-
-    if (LFIANVB) call NVB_REGION_CHECK
-    do ISPC = 1,CFG_MAXSP
-       read(FIAJSP(ISPC),'(I4)')IFIASP
-       VOLEQ = '           '
-       if (((METHC(ISPC).eq.6).or.(METHC(ISPC).eq.9)).and.&
-            &(VEQNNC(ISPC).eq.'           ')) then
-          call VOLEQDEF(VAR,IRDUM,FORDUM,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNC(ISPC) = VOLEQ
-       else if (METHC(ISPC).eq.10) then
-          call NVBEQDEF(IFIASP, VOLEQ)
-          VEQNNC(ISPC) = VOLEQ
-       end if
-       if (VEQNNC(ISPC)(11:11) .eq. CHAR(0)) VEQNNC(ISPC)(11:11) = " "
-       if (((METHB(ISPC).eq.6).or.(METHB(ISPC).eq.9)).and.&
-            &(VEQNNB(ISPC).eq.'           ')) then
-          VOLEQ = '           '
-          call VOLEQDEF(VAR,IRDUM,FORDUM,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNB(ISPC) = VOLEQ
-       end if
-    end do
+    call SITE_VOLEQS('OP')
 
     !  IF FIA CODES WERE IN INPUT DATA, WRITE TRANSLATION TABLE
 

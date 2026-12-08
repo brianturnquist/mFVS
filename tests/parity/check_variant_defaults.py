@@ -79,6 +79,20 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
               for field in DISPATCH_FIELDS.get(family, ())
               for routine in (re.split("_ARGS|_LEN", field)[0],)
               for table, _, served in provenance(family, source) for variant in served}
+    # MRG04f–h groups that share only part of a dispatch family.
+    # Every binding of a replaced implementation moves to the listed entry.
+    replacements = {
+        "SITSET_CA": "SITSET_CALIFORNIA", "SITSET_OC": "SITSET_CALIFORNIA",
+        "SITSET_PN": "SITSET_PACIFIC", "SITSET_WC": "SITSET_PACIFIC",
+        "SITSET_TT": "SITSET_TETONS_UTAH", "SITSET_UT": "SITSET_TETONS_UTAH",
+        "FINDAG_TT": "FINDAG_FAMILY", "FINDAG_UT": "FINDAG_FAMILY",
+        "HTCALC_PN": "HTCALC_FAMILY", "HTCALC_WC": "HTCALC_FAMILY",
+        "BRATIO_CA": "BRATIO_PACIFIC", "BRATIO_PN": "BRATIO_PACIFIC", "BRATIO_WC": "BRATIO_PACIFIC",
+        "BRATIO_CR": "BRATIO_ROCKIES", "BRATIO_TT": "BRATIO_ROCKIES", "BRATIO_UT": "BRATIO_ROCKIES",
+        "HTDBH_CS": "HTDBH_EAST", "HTDBH_LS": "HTDBH_EAST", "HTDBH_NE": "HTDBH_EAST",
+        "CCFCAL_TT": "CCFCAL_FAMILY", "CCFCAL_UT": "CCFCAL_FAMILY",
+        "R6CRWD_BC": "R6CRWD_VSO",
+    }
     for code, row in rows.items():
         lower = code.lower()
         native = git(ROOT, "show", f"{SP14}:bin/FVS{lower}_sourceList.txt").removeprefix("../")
@@ -91,7 +105,7 @@ def check_table(rows: dict[str, dict[str, str]], fields: set[str]) -> None:
             expected.pop(name, None)
         # MRG02 onwards: a merged family replaces the implementations its
         # provenance header lists, for exactly the variants listed there.
-        expected = {key: merged.get((value, code), value) for key, value in expected.items()}
+        expected = {key: merged.get((value, code), replacements.get(value, value)) for key, value in expected.items()}
         assert {key: value for key, value in row.items() if key in fields} == expected, code
         assert row["initialize"] == f"BLKINIT_{code}", code
         for key, parameter in EXTENTS.items():

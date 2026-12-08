@@ -73,7 +73,7 @@ python3 -B tests/parity/check_suite.py --reference corrected --with-new-decks \
 
 ### Where each bug is
 
-FOUND_BUGS.md has 170 entries. The tasks below cover 124. The other 46 were
+FOUND_BUGS.md has 171 entries. The tasks below cover 125. The other 46 were
 repaired earlier or, for 119, never affected mFVS, so they have no task:
 
 > 1, 5, 9, 10, 11, 12, 13, 20, 22, 30, 31, 38, 40, 42, 44, 46, 47, 49, 50, 51,
@@ -542,6 +542,9 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   check passes with Make and CMake, and all 24 defaults match `312f4f41` in both builds.
   The repair commit, `5ee92bca`, is now `CORRECTED_REFERENCE`.
 
+- [ ] **FIX17: SN site-setup volume debug status.**
+  - [ ] 171 (SN): omit the NVEL status from the method-10 trace. Keep the status on the NVEL lookup trace.
+
 ## Phase 2: finish the merges
 
 **Method.** Write one routine per family, with each variant's coefficients in
@@ -668,10 +671,9 @@ six single files.
 | p | CUTSTK: IE and CR join the merged CUTSTK | NE CUTSTK, MORTS, ON VARMRT: different methods |
 | q | None | CR BLKDAT shares little with the merged loader |
 
-  For MRG04f: volume method 10 is now the same in every U.S. SITSET (FIX12), except that
-  AK uses the white spruce code for Lutz spruce.
-  13 files also clear a null character from the equation name. It never occurs, because VOLEQDEF returns 10
-  characters into a blank name, so the shared block can leave this out.
+  For MRG04f: FIX12 aligned volume method 10 in the U.S. SITSET routines. AK uses white spruce for
+  Lutz spruce, and SO uses curlleaf mountain-mahogany for birchleaf mountain-mahogany. Keep both
+  substitutions. Preserve the trailing NUL cleanup where it applies to a preloaded equation name.
 
 - [x] MRG04b
 
@@ -702,10 +704,30 @@ six single files.
   defaults match `df5f76d6` with Make and CMake, and so do all 16,430 state checkpoints. All merged
   families, and the API, memory-table and donor checks pass.
 
-- [ ] MRG04f
-- [ ] MRG04g
-- [ ] MRG04h (BRATIO, HTDBH and CWCALC supply component donors, so rerun the
-  donor checks)
+- [x] MRG04f
+
+  *Done 8 December 2026.* CA/OC, PN/WC and TT/UT share three site-setup routines. Eighteen variants
+  share the volume-equation loader. Alaska and Southern Oregon keep their method-10 species substitutions.
+  SN keeps its product codes and debug trace (171). The eastern method-5/8 and Canadian volume setups
+  stay separate. Direct checks match in 212 calls, including preloaded equation names and forest remaps.
+
+- [x] MRG04g
+
+  *Done 8 December 2026.* TT and UT share FINDAG. OP, PN and WC share HTCALC, with the native curve
+  choices and Pacific silver fir arithmetic. Direct checks match in 11,844 calls, including debug output.
+
+- [x] MRG04h
+
+  *Done 8 December 2026.* The Pacific and Rocky Mountain BRATIO groups share their equations. HTDBH
+  shares the eastern equations for CS, LS, NE and ON, and the western Curtis-Arney calculation for
+  BM, CA, EC, NC, PN, SO, WC and WS. Western donors still use their own entry points to choose coefficients.
+  TT and UT share CCFCAL. BC joins R6CRWD. The two CWCALC equation libraries stay separate.
+  Direct checks match in 124,814 calls, and all 835 component donor configurations pass.
+
+  *MRG04f–h together:* 30 Fortran sources became eight new files and an added BC table in R6CRWD.
+  All 24 defaults match `bc32f8d9` and the corrected reference with Make and CMake. State images match
+  at 16,430 checkpoints. Bindings, source inventory, generated component tables and API checks pass.
+
 - [x] MRG04i (nothing to merge)
 - [ ] MRG04j
 - [x] MRG04k (nothing to merge)

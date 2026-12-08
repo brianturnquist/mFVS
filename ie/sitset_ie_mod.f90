@@ -14,14 +14,12 @@ module SITSET_IE_MOD
 contains
 
   subroutine SITSET_IE
+    use SITE_VOLEQS_MOD, only: SITE_VOLEQS
     use VARCFG_MOD, only: CFG_MAXSP
-    use NVBEQDEF_MOD, only: NVBEQDEF
-    use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
-    use VOLEQDEF_MOD, only: VOLEQDEF
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use VOLSTD_MOD, only: VEQNNB, VEQNNC
-    use PLOT_MOD, only: FIAJSP, NSP, IFOR, ISISP, ITYPE, KODFOR, PMSDIU, SDIDEF, SITEAR
-    use CONTRL_MOD, only: LFIA, LFIANVB, JOSTND, METHB, METHC, BAMAX
+    use PLOT_MOD, only: FIAJSP, NSP, IFOR, ISISP, ITYPE, PMSDIU, SDIDEF, SITEAR
+    use CONTRL_MOD, only: LFIA, JOSTND, METHB, METHC, BAMAX
     implicit none
 
     !  THIS SUBROUTINE IS USED TO SET SIMULATION CONTROLLING VALUES
@@ -40,15 +38,9 @@ contains
     !  PI, JU USE COEFFICIENTS FROM UT
 
     ! Variables
-    character(len=2) :: FORST
-    character(len=2) :: DIST
-    character(len=2) :: PROD
-    character(len=2) :: VAR
-    character(len=11) :: VOLEQ
-    integer :: IFIASP,ERRFLAG
     real    :: BAMAXA(30)
     integer :: MAPSIT(30,MAXSP),MAPSS(30)
-    integer :: ISPC,I,J,JJ,K,INTFOR,IREGN
+    integer :: ISPC,I,J,JJ,K
 
     data BAMAXA/&
          &140.,220.,250.,310.,240.,270.,310.,310.,200.,310.,&
@@ -128,36 +120,7 @@ contains
        50 continue
     end do
 
-    !  LOAD VOLUME EQUATION ARRAYS FOR ALL SPECIES
-
-    INTFOR = KODFOR - (KODFOR/100)*100
-    write(FORST,'(I2)')INTFOR
-    if (INTFOR.lt.10)FORST(1:1) = '0'
-    IREGN = KODFOR/100
-    DIST = '  '
-    PROD = '  '
-    VAR = 'IE'
-
-    if (LFIANVB) call NVB_REGION_CHECK
-    do ISPC = 1,CFG_MAXSP
-       read(FIAJSP(ISPC),'(I4)')IFIASP
-       VOLEQ = '           '
-       if (((METHC(ISPC).eq.6).or.(METHC(ISPC).eq.9)).and.&
-            &(VEQNNC(ISPC).eq.'           ')) then
-          call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNC(ISPC) = VOLEQ
-       else if (METHC(ISPC).eq.10) then
-          call NVBEQDEF(IFIASP, VOLEQ)
-          VEQNNC(ISPC) = VOLEQ
-       end if
-       if (VEQNNC(ISPC)(11:11) .eq. CHAR(0)) VEQNNC(ISPC)(11:11) = " "
-       if (((METHB(ISPC).eq.6).or.(METHB(ISPC).eq.9)).and.&
-            &(VEQNNB(ISPC).eq.'           ')) then
-          VOLEQ = '           '
-          call VOLEQDEF(VAR,IREGN,FORST,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNB(ISPC) = VOLEQ
-       end if
-    end do
+    call SITE_VOLEQS('IE')
 
     !  IF FIA CODES WERE IN INPUT DATA, WRITE TRANSLATION TABLE
 

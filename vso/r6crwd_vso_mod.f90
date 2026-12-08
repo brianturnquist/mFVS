@@ -1,11 +1,8 @@
-!==================!
-!   vso : r6crwd   !
-!==================!
-! VSO $Id$
-! AK, CA, EC, IE, KT, NC, OC, OP, PN, SO, WC implementation of R6CRWD (MOD12 +
-! SP10), renamed R6CRWD_VSO. Each of these variants' BINDIMPL routine binds it
-! to the dispatcher in dispatch/r6crwd_mod.f90 when the program is loaded;
-! callers use the dispatcher. The bodies are unchanged.
+!============================================!
+!   Compute Region 6 and BC crown widths     !
+!============================================!
+! Each variant maps its native species to the shared Region 6 equations.
+! Source: vso/r6crwd.f and canada/bc/r6crwd.f.
 module R6CRWD_VSO_MOD
   implicit none
   private
@@ -94,6 +91,7 @@ contains
     ! Variables
     real    :: BG1(30),BG2(30),SM(30),CRWDTH,H,D
     integer :: ISPC,INDX
+    integer :: MAPBC(15)
     integer :: MAPSO(33),MAPEC(32),MAPNC(12),MAPWC(39),MAPNI(11),MAPCA(50),MAPIE(23),MAPAK(13),&
          &MAPOC(50),MAPOP(39)
 
@@ -112,6 +110,18 @@ contains
          &0.608,  0.331,  0.698,  0.207,  0.316,  0.533,  0.253,  0.468,&
          &0.255,  0.248,  0.298,  0.406,  0.385,  0.476,  0.407,  0.451,&
          &0.466,  0.815,  0.730,  0.601,  0.351,  0.140/
+
+    ! MAPPING FUNCTION FOR SPECIES IN THE --BC-- VARIANT
+    !  1=pw,  2=lw,  3=fd,  4=bg, 5=hw, 6=cw, 7=pl, 8=se, 9=bl, 10=pp,
+    ! 11=ep, 12=at, 13=ac, 14=oc(fd), 15=oh(ep)
+
+    ! ONLY ISPC=11,12,13,15 ARE USED
+    ! SURROGATES: RA(27) FOR AC - COTTONWOOD
+
+    data MAPBC/&
+         &22, 13,  1,  4, 14,&
+         &11, 19, 24,  5, 23,&
+         &28, 29, 27,  1, 28 /
 
     ! MAPPING FUNCTION FOR SPECIES IN THE --SO-- VARIANT
     ! 1=WP, 2=SP, 3=DF, 4=WF, 5=MH, 6=IC, 7=LP, 8=ES, 9=RF, 10=PP, 11=OT
@@ -255,6 +265,9 @@ contains
 
     case ('AK')
        INDX = MAPAK(ISPC)
+
+    case ('BC')
+       INDX = MAPBC(ISPC)
 
     case ('CA')
        INDX = MAPCA(ISPC)

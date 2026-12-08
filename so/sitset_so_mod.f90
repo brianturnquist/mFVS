@@ -14,20 +14,18 @@ module SITSET_SO_MOD
 contains
 
   subroutine SITSET_SO
+    use SITE_VOLEQS_MOD, only: SITE_VOLEQS
     use VARCFG_MOD, only: CFG_MAXSP
     use ECOCLS_MOD, only: ECOCLS
     use HTCALC_MOD, only: HTCALC
     use SICHG_MOD, only: SICHG
-    use NVBEQDEF_MOD, only: NVBEQDEF
-    use NVB_REGION_CHECK_MOD, only: NVB_REGION_CHECK
-    use VOLEQDEF_MOD, only: VOLEQDEF
     use DBCHK_MOD, only: DBCHK
     use SITERANGE_MOD, only: SITERANGE
     use GHEADS_MOD, only: FIAHEAD, VOLEQHEAD
     use VARCOM_MOD, only: PCOM
     use VOLSTD_MOD, only: VEQNNB, VEQNNC, BFTOPD
-    use PLOT_MOD, only: FIAJSP, NSP, IFOR, ISISP, KODFOR, PMSDIU, SDIDEF, SITEAR
-    use CONTRL_MOD, only: CALCSDI, LFIA, LZEIDE, LFIANVB, ICYC, JOSTND, METHB, METHC, BAMAX, &
+    use PLOT_MOD, only: FIAJSP, NSP, IFOR, ISISP, PMSDIU, SDIDEF, SITEAR
+    use CONTRL_MOD, only: CALCSDI, LFIA, LZEIDE, ICYC, JOSTND, METHB, METHC, BAMAX, &
          &TOPD, SCFTOPD
     implicit none
 
@@ -47,16 +45,9 @@ contains
 
     ! Variables
     logical :: DEBUG
-    character(len=2) :: FORST
-    character(len=2) :: FORDUM
-    character(len=2) :: DIST
-    character(len=2) :: PROD
-    character(len=2) :: VAR
-    character(len=11) :: VOLEQ
     character(len=4) :: ASPEC
-    integer :: IFIASP,TEMPSPCD,ERRFLAG
     integer :: NTOHI,NSISET,NSDSET,I,JSISP,INDEX,KNTECO,ISEQ,NUM,ISFLAG
-    integer :: ITOHI,ISPC,K,J,JJ,INTFOR,IREGN,IRDUM
+    integer :: ITOHI,ISPC,K,J,JJ
     real    :: SIAGE(MAXSP),SI(MAXSP),SLO,SHI,SLOSSP,SHISSP
     real    :: C6(MAXSP),C5(MAXSP)
     real    :: FORMAX,RSI,RSDI,TEM,SINDX,AG
@@ -324,56 +315,7 @@ contains
        50 continue
     end do
 
-    !  LOAD VOLUME EQUATION ARRAYS FOR ALL SPECIES
-
-    INTFOR = KODFOR - (KODFOR/100)*100
-    write(FORST,'(I2)')INTFOR
-    if (INTFOR.lt.10)FORST(1:1) = '0'
-    IREGN = KODFOR/100
-    DIST = '  '
-    PROD = '  '
-    VAR = 'SO'
-
-    !  USE R5 EQNS FOR INDUSTRY LANDS; R6 EQNS FOR WARM SPRINGS
-    !  HERE AND IN **INITRE** VOLEQNUM PROCESS
-    !    INDUSTRY (KODFOR=701) USES KLAMATH (KODFOR=505)
-    !    WARM SPRINGS (KODFOR=799) USES DESCHUTES (KODFOR=601)
-
-    if (IREGN.eq.7) then
-       select case (KODFOR)
-       case (701)
-          IRDUM = 5
-          FORDUM = '05'
-       case (799)
-          IRDUM = 6
-          FORDUM = '01'
-       end select
-    else
-       IRDUM = IREGN
-       FORDUM = FORST
-    end if
-
-    if (LFIANVB) call NVB_REGION_CHECK
-    do ISPC = 1,CFG_MAXSP
-       read(FIAJSP(ISPC),'(I4)')IFIASP
-       VOLEQ = '           '
-       if (((METHC(ISPC).eq.6).or.(METHC(ISPC).eq.9)).and.&
-            &(VEQNNC(ISPC).eq.'           ')) then
-          call VOLEQDEF(VAR,IRDUM,FORDUM,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNC(ISPC) = VOLEQ
-       else if (METHC(ISPC).eq.10) then
-          TEMPSPCD = IFIASP
-          if (IFIASP.eq.478) TEMPSPCD = 475
-          call NVBEQDEF(TEMPSPCD,VOLEQ)
-          VEQNNC(ISPC) = VOLEQ
-       end if
-       if (((METHB(ISPC).eq.6).or.(METHB(ISPC).eq.9)).and.&
-            &(VEQNNB(ISPC).eq.'           ')) then
-          VOLEQ = '           '
-          call VOLEQDEF(VAR,IRDUM,FORDUM,DIST,IFIASP,PROD,VOLEQ,ERRFLAG)
-          VEQNNB(ISPC) = VOLEQ
-       end if
-    end do
+    call SITE_VOLEQS('SO')
 
     !  IF FIA CODES WERE IN INPUT DATA, WRITE TRANSLATION TABLE
 

@@ -25,22 +25,17 @@ module VARIANT_DEFAULTS_MOD
   use BFVOL_VBASE_MOD, only: BFVOL_VBASE
   use BRATIO_AK_MOD, only: BRATIO_AK
   use BRATIO_BM_MOD, only: BRATIO_BM
-  use BRATIO_CA_MOD, only: BRATIO_CA
   use BRATIO_CI_MOD, only: BRATIO_CI
-  use BRATIO_CR_MOD, only: BRATIO_CR
   use BRATIO_EC_MOD, only: BRATIO_EC
+  use BRATIO_FAMILY_MOD, only: BRATIO_PACIFIC, BRATIO_ROCKIES
   use BRATIO_KT_MOD, only: BRATIO_KT
   use BRATIO_LS_MOD, only: BRATIO_LS
   use BRATIO_MOD, only: BRATIO_BIND, BRATIO_IFACE
   use BRATIO_NC_MOD, only: BRATIO_NC
   use BRATIO_ON_MOD, only: BRATIO_ON
-  use BRATIO_PN_MOD, only: BRATIO_PN
   use BRATIO_SN_MOD, only: BRATIO_SN
   use BRATIO_SO_MOD, only: BRATIO_SO
-  use BRATIO_TT_MOD, only: BRATIO_TT
-  use BRATIO_UT_MOD, only: BRATIO_UT
   use BRATIO_VBASE_MOD, only: BRATIO_VBASE
-  use BRATIO_WC_MOD, only: BRATIO_WC
   use BRATIO_WS_MOD, only: BRATIO_WS
   use CCFCAL_AK_MOD, only: CCFCAL_AK
   use CCFCAL_BC_MOD, only: CCFCAL_BC
@@ -50,6 +45,7 @@ module VARIANT_DEFAULTS_MOD
   use CCFCAL_CR_MOD, only: CCFCAL_CR
   use CCFCAL_EC_MOD, only: CCFCAL_EC
   use CCFCAL_EM_MOD, only: CCFCAL_EM
+  use CCFCAL_FAMILY_MOD, only: CCFCAL_FAMILY
   use CCFCAL_IE_MOD, only: CCFCAL_IE
   use CCFCAL_KT_MOD, only: CCFCAL_KT
   use CCFCAL_LS_MOD, only: CCFCAL_LS
@@ -57,8 +53,6 @@ module VARIANT_DEFAULTS_MOD
   use CCFCAL_NC_MOD, only: CCFCAL_NC
   use CCFCAL_PN_MOD, only: CCFCAL_PN
   use CCFCAL_SO_MOD, only: CCFCAL_SO
-  use CCFCAL_TT_MOD, only: CCFCAL_TT
-  use CCFCAL_UT_MOD, only: CCFCAL_UT
   use CCFCAL_WC_MOD, only: CCFCAL_WC
   use CCFCAL_WS_MOD, only: CCFCAL_WS
   use CFTOPK_FAMILY_MOD, only: CFTOPK_FAMILY
@@ -286,6 +280,7 @@ module VARIANT_DEFAULTS_MOD
   use FINDAG_CS_MOD, only: FINDAG_CS
   use FINDAG_EC_MOD, only: FINDAG_EC
   use FINDAG_EM_MOD, only: FINDAG_EM
+  use FINDAG_FAMILY_MOD, only: FINDAG_FAMILY
   use FINDAG_IE_MOD, only: FINDAG_IE
   use FINDAG_KT_MOD, only: FINDAG_KT
   use FINDAG_MOD, only: FINDAG_BIND, FINDAG_IFACE
@@ -294,8 +289,6 @@ module VARIANT_DEFAULTS_MOD
   use FINDAG_ON_MOD, only: FINDAG_ON
   use FINDAG_SN_MOD, only: FINDAG_SN
   use FINDAG_SO_MOD, only: FINDAG_SO
-  use FINDAG_TT_MOD, only: FINDAG_TT
-  use FINDAG_UT_MOD, only: FINDAG_UT
   use FINDAG_WC_MOD, only: FINDAG_WC
   use FINDAG_WS_MOD, only: FINDAG_WS
   use FMCANC_BC_MOD, only: FMCANC_BC
@@ -383,31 +376,22 @@ module VARIANT_DEFAULTS_MOD
   use HTCALC_BM_MOD, only: HTCALC_BM
   use HTCALC_CA_MOD, only: HTCALC_CA
   use HTCALC_EC_MOD, only: HTCALC_EC
+  use HTCALC_FAMILY_MOD, only: HTCALC_FAMILY
   use HTCALC_LS_MOD, only: HTCALC_LS
   use HTCALC_MOD, only: HTCALC_ARGS11_BIND, HTCALC_ARGS11_IFACE, HTCALC_ARGS14_BIND, HTCALC_ARGS14_IFACE, &
        &HTCALC_ARGS6_BIND, HTCALC_ARGS6_IFACE, HTCALC_ARGS7_BIND, HTCALC_ARGS7_IFACE, HTCALC_ARGS8_BIND, &
        &HTCALC_ARGS8_IFACE
   use HTCALC_NC_MOD, only: HTCALC_NC
   use HTCALC_ON_MOD, only: HTCALC_ON
-  use HTCALC_PN_MOD, only: HTCALC_PN
   use HTCALC_SN_MOD, only: HTCALC_SN
   use HTCALC_SO_MOD, only: HTCALC_SO
-  use HTCALC_WC_MOD, only: HTCALC_WC
   use HTCALC_WS_MOD, only: HTCALC_WS
-  use HTDBH_BM_MOD, only: HTDBH_BM
-  use HTDBH_CA_MOD, only: HTDBH_CA
-  use HTDBH_CS_MOD, only: HTDBH_CS
-  use HTDBH_EC_MOD, only: HTDBH_EC
-  use HTDBH_LS_MOD, only: HTDBH_LS
+  use HTDBH_EAST_FAMILY_MOD, only: HTDBH_EAST
   use HTDBH_MOD, only: HTDBH_BIND, HTDBH_IFACE
-  use HTDBH_NC_MOD, only: HTDBH_NC
-  use HTDBH_NE_MOD, only: HTDBH_NE
-  use HTDBH_PN_MOD, only: HTDBH_PN
   use HTDBH_SN_MOD, only: HTDBH_SN
-  use HTDBH_SO_MOD, only: HTDBH_SO
   use HTDBH_STUB_MOD, only: HTDBH_STUB
-  use HTDBH_WC_MOD, only: HTDBH_WC
-  use HTDBH_WS_MOD, only: HTDBH_WS
+  use HTDBH_WEST_FAMILY_MOD, only: HTDBH_BM, HTDBH_CA, HTDBH_EC, HTDBH_NC, &
+       &HTDBH_PN, HTDBH_SO, HTDBH_WC, HTDBH_WS
   use HTGF_AK_MOD, only: HTCONS_AK, HTGF_AK
   use HTGF_BC_MOD, only: HTCONS_BC, HTGF_BC
   use HTGF_BM_MOD, only: HTCONS_BM, HTGF_BM
@@ -474,7 +458,6 @@ module VARIANT_DEFAULTS_MOD
   use PVREF4_CI_MOD, only: PVREF4_CI
   use PVREF4_MOD, only: PVREF4_ARGS3_BIND, PVREF4_ARGS3_IFACE, PVREF4_ARGS4_BIND, PVREF4_ARGS4_IFACE
   use PVREF4_UT_MOD, only: PVREF4_UT
-  use R6CRWD_BC_MOD, only: R6CRWD_BC
   use R6CRWD_MOD, only: R6CRWD_BIND, R6CRWD_IFACE
   use R6CRWD_VSO_MOD, only: R6CRWD_VSO
   use RCON_EM_MOD, only: RCON_EM
@@ -507,27 +490,22 @@ module VARIANT_DEFAULTS_MOD
   use SITSET_AK_MOD, only: SITSET_AK
   use SITSET_BC_MOD, only: SITSET_BC
   use SITSET_BM_MOD, only: SITSET_BM
-  use SITSET_CA_MOD, only: SITSET_CA
   use SITSET_CI_MOD, only: SITSET_CI
   use SITSET_CR_MOD, only: SITSET_CR
   use SITSET_CS_MOD, only: SITSET_CS
   use SITSET_EC_MOD, only: SITSET_EC
   use SITSET_EM_MOD, only: SITSET_EM
+  use SITSET_FAMILY_MOD, only: SITSET_CALIFORNIA, SITSET_PACIFIC, SITSET_TETONS_UTAH
   use SITSET_IE_MOD, only: SITSET_IE
   use SITSET_KT_MOD, only: SITSET_KT
   use SITSET_LS_MOD, only: SITSET_LS
   use SITSET_MOD, only: SITSET_BIND, SITSET_IFACE
   use SITSET_NC_MOD, only: SITSET_NC
   use SITSET_NE_MOD, only: SITSET_NE
-  use SITSET_OC_MOD, only: SITSET_OC
   use SITSET_ON_MOD, only: SITSET_ON
   use SITSET_OP_MOD, only: SITSET_OP
-  use SITSET_PN_MOD, only: SITSET_PN
   use SITSET_SN_MOD, only: SITSET_SN
   use SITSET_SO_MOD, only: SITSET_SO
-  use SITSET_TT_MOD, only: SITSET_TT
-  use SITSET_UT_MOD, only: SITSET_UT
-  use SITSET_WC_MOD, only: SITSET_WC
   use SITSET_WS_MOD, only: SITSET_WS
   use SMDGF_EM_MOD, only: SMDGF_EM
   use SMDGF_MOD, only: SMDGF_BIND, SMDGF_IFACE
@@ -1201,7 +1179,7 @@ contains
            &ORGTAB=ORGTAB_STUB, &
            &ORGTRIP=ORGTRIP_STUB, &
            &ORIN=ORIN_STUB, &
-           &R6CRWD=R6CRWD_BC, &
+           &R6CRWD=R6CRWD_VSO, &
            &RCON=RCON_IE, &
            &RDATV=RDATV_RD, &
            &RDCMPR=RDCMPR_RD, &
@@ -1414,7 +1392,7 @@ contains
            &ASSPTN=ASSPTN_VSTRP, &
            &AUTSTK=AUTSTK_IE, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_CA, &
+           &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
@@ -1571,7 +1549,7 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SICHG_ARGS3=SICHG_CA, &
-           &SITSET=SITSET_CA, &
+           &SITSET=SITSET_CALIFORNIA, &
            &SMHTGF_ARGS11=SMHTGF_CA, &
            &SNGCOE=SNGCOE_CA, &
            &SPCTRN=SPCTRN_VIE, &
@@ -1772,7 +1750,7 @@ contains
            &AUTSTK=AUTSTK_CR, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_CR, &
+           &BRATIO=BRATIO_ROCKIES, &
            &CCFCAL=CCFCAL_CR, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
@@ -2037,7 +2015,7 @@ contains
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
-           &HTDBH=HTDBH_CS, &
+           &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS10=LOGS_NC, &
@@ -2926,7 +2904,7 @@ contains
            &HABTYP_LEN10=HABTYP_FAMILY, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
-           &HTDBH=HTDBH_LS, &
+           &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS10=LOGS_NC, &
@@ -3272,7 +3250,7 @@ contains
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS11=HTCALC_LS, &
            &HTCONS=HTCONS_LS, &
-           &HTDBH=HTDBH_NE, &
+           &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_LS, &
            &INITRE=INITRE_FAMILY, &
            &LOGS_ARGS7=LOGS_FAMILY, &
@@ -3349,7 +3327,7 @@ contains
            &ASSPTN=ASSPTN_VSTRP, &
            &AUTSTK=AUTSTK_IE, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_CA, &
+           &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_CA, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
@@ -3506,7 +3484,7 @@ contains
            &RDTRIP=RDTRIP_STUB, &
            &RDTRP=RDTRP_STUB, &
            &SICHG_ARGS3=SICHG_CA, &
-           &SITSET=SITSET_OC, &
+           &SITSET=SITSET_CALIFORNIA, &
            &SMHTGF_ARGS11=SMHTGF_CA, &
            &SNGCOE=SNGCOE_CA, &
            &SPCTRN=SPCTRN_VIE, &
@@ -3619,7 +3597,7 @@ contains
            &HABTYP_LEN10=HABTYP_AK, &
            &HTCALC_ARGS14=HTCALC_ON, &
            &HTCONS=HTCONS_ON, &
-           &HTDBH=HTDBH_LS, &
+           &HTDBH=HTDBH_EAST, &
            &HTGF=HTGF_ON, &
            &INITRE=INITRE_FAMILY, &
            &MAICAL=MAICAL_FAMILY, &
@@ -3695,7 +3673,7 @@ contains
            &ASSPTN=ASSPTN_VSTRP, &
            &AUTSTK=AUTSTK_IE, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_PN, &
+           &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
@@ -3789,7 +3767,7 @@ contains
            &GETORGV=GETORGV_ORGANON, &
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
-           &HTCALC_ARGS6=HTCALC_PN, &
+           &HTCALC_ARGS6=HTCALC_FAMILY, &
            &HTCONS=HTCONS_OP, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_OP, &
@@ -3870,7 +3848,7 @@ contains
            &ASSPTN=ASSPTN_VSTRP, &
            &AUTSTK=AUTSTK_IE, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_PN, &
+           &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_PN, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
@@ -3964,7 +3942,7 @@ contains
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
-           &HTCALC_ARGS6=HTCALC_PN, &
+           &HTCALC_ARGS6=HTCALC_FAMILY, &
            &HTCONS=HTCONS_WC, &
            &HTDBH=HTDBH_PN, &
            &HTGF=HTGF_WC, &
@@ -4028,7 +4006,7 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SICHG_ARGS3=SICHG_FAMILY, &
-           &SITSET=SITSET_PN, &
+           &SITSET=SITSET_PACIFIC, &
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
@@ -4391,8 +4369,8 @@ contains
            &AUTSTK=AUTSTK_IE, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_TT, &
-           &CCFCAL=CCFCAL_TT, &
+           &BRATIO=BRATIO_ROCKIES, &
+           &CCFCAL=CCFCAL_FAMILY, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
@@ -4456,7 +4434,7 @@ contains
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
-           &FINDAG=FINDAG_TT, &
+           &FINDAG=FINDAG_FAMILY, &
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
@@ -4545,7 +4523,7 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SITSET=SITSET_TT, &
+           &SITSET=SITSET_TETONS_UTAH, &
            &SMDGF=SMDGF_TT, &
            &SMHTGF_ARGS7=SMHTGF_TT, &
            &SNGCOE=SNGCOE_FAMILY, &
@@ -4565,8 +4543,8 @@ contains
            &AUTSTK=AUTSTK_IE, &
            &BADIST=BADIST_CR, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_UT, &
-           &CCFCAL=CCFCAL_UT, &
+           &BRATIO=BRATIO_ROCKIES, &
+           &CCFCAL=CCFCAL_FAMILY, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
            &CLACTV=CLACTV_BASE, &
@@ -4630,7 +4608,7 @@ contains
            &ESUCKR=ESUCKR_FAMILY, &
            &FFERT=FFERT_BASE, &
            &FFIN=FFIN_BASE, &
-           &FINDAG=FINDAG_UT, &
+           &FINDAG=FINDAG_FAMILY, &
            &FMCANC=FMCANC_STUB, &
            &FMCBA=FMCBA_FAMILY, &
            &FMCFIM=FMCFIM_STUB, &
@@ -4719,7 +4697,7 @@ contains
            &RDTRES=RDTRES_RD, &
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
-           &SITSET=SITSET_UT, &
+           &SITSET=SITSET_TETONS_UTAH, &
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &
@@ -4736,7 +4714,7 @@ contains
            &ASSPTN=ASSPTN_VSTRP, &
            &AUTSTK=AUTSTK_IE, &
            &BFVOL=BFVOL_FAMILY, &
-           &BRATIO=BRATIO_WC, &
+           &BRATIO=BRATIO_PACIFIC, &
            &CCFCAL=CCFCAL_WC, &
            &CFTOPK=CFTOPK_FAMILY, &
            &CFVOL=CFVOL_FAMILY, &
@@ -4830,7 +4808,7 @@ contains
            &GETORGV=GETORGV_STUB, &
            &GRINIT=GRINIT_FAMILY, &
            &HABTYP_LEN10=HABTYP_FAMILY, &
-           &HTCALC_ARGS6=HTCALC_WC, &
+           &HTCALC_ARGS6=HTCALC_FAMILY, &
            &HTCONS=HTCONS_WC, &
            &HTDBH=HTDBH_WC, &
            &HTGF=HTGF_WC, &
@@ -4894,7 +4872,7 @@ contains
            &RDTRIP=RDTRIP_RD, &
            &RDTRP=RDTRP_RD, &
            &SICHG_ARGS3=SICHG_FAMILY, &
-           &SITSET=SITSET_WC, &
+           &SITSET=SITSET_PACIFIC, &
            &SNGCOE=SNGCOE_FAMILY, &
            &SPCTRN=SPCTRN_VIE, &
            &SPRTHT=SPRTHT_VSTRP, &

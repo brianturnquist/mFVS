@@ -7,11 +7,9 @@
 ! the implementation that the variant table binds at selection.
 ! Implementations: HTCALC_AK (AK); HTCALC_BM (BM); HTCALC_CA (CA, OC);
 ! HTCALC_EC (EC); HTCALC_LS (CS, LS, NE); HTCALC_NC (NC); HTCALC_ON (ON);
-! HTCALC_PN (OP, PN); HTCALC_SN (SN); HTCALC_SO (SO); HTCALC_WC (WC);
-! HTCALC_WS (WS). HTCALC has implementations with different argument lists, so
-! its name is a generic interface with one specific per argument list and no
-! legacy external symbol; each variant binds only the specific its
-! implementation has.
+! HTCALC_FAMILY (OP, PN, WC); HTCALC_SN (SN); HTCALC_SO (SO); HTCALC_WS (WS).
+! The generic interface has one specific for each argument list. Each
+! variant binds the specific with its native argument list.
 module HTCALC_MOD
   implicit none
   private

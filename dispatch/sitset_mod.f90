@@ -5,13 +5,9 @@
 ! Per-variant dispatcher for SITSET (MOD12 + SP10). Callers import the names
 ! from this module, so the compiler checks their arguments. Each call goes to
 ! the implementation that the variant table binds at selection.
-! Implementations: SITSET_AK (AK); SITSET_BC (BC); SITSET_BM (BM); SITSET_CA
-! (CA); SITSET_CI (CI); SITSET_CR (CR); SITSET_CS (CS); SITSET_EC (EC);
-! SITSET_EM (EM); SITSET_IE (IE); SITSET_KT (KT); SITSET_LS (LS); SITSET_NC
-! (NC); SITSET_NE (NE); SITSET_OC (OC); SITSET_ON (ON); SITSET_OP (OP);
-! SITSET_PN (PN); SITSET_SN (SN); SITSET_SO (SO); SITSET_TT (TT); SITSET_UT
-! (UT); SITSET_WC (WC); SITSET_WS (WS). dispatch/sitset_ext.f90 keeps the
-! legacy external symbols (SITSET) for callers outside the model.
+! CA and OC share SITSET_CALIFORNIA, PN and WC share SITSET_PACIFIC,
+! and TT and UT share SITSET_TETONS_UTAH. The other variants keep their
+! native SITSET procedures.
 module SITSET_MOD
   implicit none
   private
