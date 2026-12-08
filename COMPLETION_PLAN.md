@@ -488,7 +488,7 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   CMake, and all 16,117 state checkpoints and 912 generated fire keyword cases match. 156 to 158 were
   found while fixing 153 and 154. New decks `IEFix11` and `BCFix11` cover all six. In `IEFix11`, a species
   group and its three species give the same results. In `BCFix11`, FMORTMLT's fields and PARMS do.
-  **After the commit, set `CORRECTED_REFERENCE` to it,** because the new decks crash older builds.
+  Committed as `14be73c2`, now `CORRECTED_REFERENCE`.
 
 ## Phase 2: finish the merges
 
@@ -565,7 +565,7 @@ Counts are from `variant_similarity.py` at `48de2325`. They still include the
 CUTSTK, BFVOL, CROWN and FMCBA files that MRG03 will merge, and leave out the
 six single files.
 
-- [ ] **MRG04a: screen every family.** Change no code. Rerun the inventory and
+- [x] **MRG04a: screen every family.** Change no code. Rerun the inventory and
   record "merge", "merge part" or "leave" for each family below. Subtasks with
   nothing to merge close here.
 
@@ -588,6 +588,38 @@ six single files.
 | MRG04p: mortality and stocking | MORTS, CUTSTK; ON VARMRT | 8 | 3,202 |
 | MRG04q: species defaults | CR BLKDAT | 1 | 82 |
 
+  *MRG04a done 8 December 2026 at `14be73c2`.* The inventory lists 61 families with 359 files. 28 families
+  and one of the six single files have something to merge: 116 files become 27 new modules or join an existing
+  one, which removes 89 files and about 5,000 executable statements. That is an estimate from aligning the
+  files statement by statement, before tables and variant selection are added. MRG04i, k and q close here.
+
+  A group is merged if it saves about 20 statements or more and its differences can be named: a table, a
+  species list, an equation form or a whole block. The differences in each chosen group were sampled in the
+  source, not read in full, so a subtask can still leave a group out.
+
+| Subtask | Merge | Leave, and why |
+|---|---|---|
+| b | FMSOUT and DISPLY, with `units_mod.f90` | DBSSUMRY: the metric tables have other names and columns |
+| c | MISIN and MISIN0: BC has the U.S. code plus its own keywords and biocontrol data | MISDAM saves 11 statements. MISPUTZ differs. CR MISINT has tables by model type |
+| d | CFVOL: IE, KT. VOLS: IE, ORGANON. LOGS: AK, KT, UT, WS and shared. FORMCL: all but base, as a table by forest. SN NBOLT joins the merged NBOLT | BFVOL, FVSVOL/VARVOL, VOLEQDEF, BC and ON VOLS, BC and LS CFVOL, EM and NC LOGS: different methods |
+| e | FORKOD: all but AK, BC, KT and SN, as tables of forest codes and default locations. HABTYP: BM, EC, LS, PN, WC; CA, NC, SO; UT, WS. SICHG: BM, EC, PN, SO, WC, WS | Other HABTYP, CA and NC SICHG, SPCTRN: different lookups. DUNN and PVREF4 are too small. IE PVREF1 returns other values |
+| f | First move the volume-equation block, nearly the same in 19 U.S. files, into one routine. Then SITSET: CA, OC; PN, WC; TT, UT | Site index and maximum SDI rules differ in the rest |
+| g | FINDAG: TT, UT. HTCALC: PN, WC | Other FINDAG, other HTCALC, FNDAG, MAICAL: different curves and age limits |
+| h | HTDBH: CS, LS, NE (same code); BM, CA, EC, NC, PN, SO, WC, WS, as coefficient tables by forest. BRATIO: CA, PN, WC; CR, TT, UT. CCFCAL: TT, UT. R6CRWD: add BC | SN HTDBH, other BRATIO and CCFCAL: different equations. CWCALC is two separate equation libraries |
+| i | None | SMHTGF, SMDGF, DGBND, RCON, BALMOD, BADIST: different equations, or under 20 statements saved. CI and TT SMHTGF share only one equation |
+| j | HTGF: CA, OC; OP, WC. They differ by the ORGANON block and 5-year growth | The other 17 mix several growth models by species |
+| k | None | CROWN: at least 16 differences per pair. DUBSCR: about one equation each, so branches would outweigh the saving |
+| l | ESADVH: IE, KT. ESDLAY: EM and shared. ESPSUB and ESPXCS: EM and shared, with separate equations for species 4 to 6. ESXCSH: CI, EM, IE, KT | All AK files, ESSUBH and the rest: different models or under 20 statements saved. ESSPRT is two lists of species rules with little in common |
+| m | ESTAB: LS and STRP | AK differs from the full model in 204 places |
+| n | FMCONS: IE, BC. BC only adds USECFIM | SO FMCONS, FMSFALL, FMCBA, FMCROW, FMSVOL: different methods. SO FMVINIT is not in table form |
+| o | FMCFMD: CA, NC, WS, with species groups as tables | The rest use different fuel-model rules |
+| p | CUTSTK: IE and CR join the merged CUTSTK | NE CUTSTK, MORTS, ON VARMRT: different methods |
+| q | None | CR BLKDAT shares little with the merged loader |
+
+  Two SITSET differences to settle in MRG04f, because they may be oversights. With volume method 10, AK,
+  BM, CA, CI and LS test for an equation already set, such as one the user entered, and keep it. Most others
+  replace it. Also, 13 files clear a null character from the equation name, and the others do not.
+
 - [ ] MRG04b
 - [ ] MRG04c
 - [ ] MRG04d
@@ -596,15 +628,15 @@ six single files.
 - [ ] MRG04g
 - [ ] MRG04h (BRATIO, HTDBH and CWCALC supply component donors, so rerun the
   donor checks)
-- [ ] MRG04i
+- [x] MRG04i (nothing to merge)
 - [ ] MRG04j
-- [ ] MRG04k
+- [x] MRG04k (nothing to merge)
 - [ ] MRG04l
 - [ ] MRG04m
 - [ ] MRG04n
 - [ ] MRG04o
 - [ ] MRG04p
-- [ ] MRG04q
+- [x] MRG04q (nothing to merge)
 - [ ] **MRG04r: close the phase.** Check that every family has a merge or a
   recorded reason. Run every check from empty caches, then retire
   `check_merged_families.py` (D13).
