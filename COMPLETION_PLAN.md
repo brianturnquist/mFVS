@@ -499,9 +499,15 @@ listed: 2, 6, 19, 28, 37, 60, 64, 66 and 82.
   inventory is 1,279 cubic feet per acre instead of 997. Committed as `98060fe4`, now
   `CORRECTED_REFERENCE`.
 
-- [ ] **FIX13: defects found in MRG04b.**
-  - [ ] 160 (BC, ON): label the merchantable volume removed with its own species.
-  - [ ] 161 (ON): print the net volume removed, and its species.
+- [x] **FIX13: defects found in MRG04b.**
+  - [x] 160 (BC, ON): label the merchantable volume removed with its own species.
+  - [x] 161 (ON): print the net volume removed, and its species.
+
+  *Done 8 December 2026.* With Make and CMake, the 22 U.S. defaults match `2ce239d8`. In BC and ON, only the
+  merchantable and net volume rows after a thinning change, in 12 listings. In `BCLimit`, 28 percent of the
+  merchantable volume removed is now `PL3`, not `AT1`. In `Hardwood`, the net volume removed is 37 instead of 84
+  m3/ha, as in the summary. The existing decks cover both bugs. The direct DISPLY check passes. **After the commit, set
+  `CORRECTED_REFERENCE` to it.**
 
 ## Phase 2: finish the merges
 
@@ -639,7 +645,7 @@ six single files.
   *Done 8 December 2026.* FMSOUT and DISPLY have one file each instead of two, and 786 fewer lines in all. All 24
   defaults match `98060fe4` with Make and CMake, and so do all 16,430 state checkpoints. Direct checks match in 3,000
   FMSOUT and 9,600 DISPLY calls. DISPLY no longer saves the stand density index with the sample trees, because
-  nothing read it. Bugs 160 and 161 are kept for FIX13.
+  nothing read it. Bugs 160 and 161 were kept for FIX13.
 
 - [ ] MRG04c
 - [ ] MRG04d

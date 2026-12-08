@@ -344,9 +344,20 @@ def repair_fmcba_ne(text: str) -> str:
     return replace_once(text, "if (IFFEFT .eq.11) FTDEADFU", "if (IFFEFT .eq.11.or. ISZCL .eq.5) FTDEADFU")
 
 
+def repair_disply_metric(text: str) -> str:
+    """After a thinning. Bug 160: label merchantable volume with its own species. Bug 161: ON's net volume."""
+    text = replace_once(text, "IONSP, IOSPAC, IOSPBV,", "IONSP, IOSPAC, IOSPBR, IOSPMR, OSPBR, IOSPBV,")
+    own, total = "(OSPMR(I),IOSPTV(I),I = 1,4)", "&OMCREM(7)*FT3pACRtoM3pHA"
+    assert text.count(own) == 2 and text.count(total) == 3
+    text = text.replace(own, "(OSPMR(I),IOSPMR(I),I = 1,4)")
+    return replace_once(text, total + "\n    end select", "&OBFREM(7)*FT3pACRtoM3pHA,&\n"
+                        "            &(OSPBR(I),IOSPBR(I),I = 1,4)\n    end select")
+
+
 # Model fixes made after the merges (FIX02 onward). The frozen originals get
 # the same fix, so that the checks still compare everything else.
 REPAIRS = {
+    "metric/vbase/disply_metric_mod.f90": repair_disply_metric,
     "fire/base/fmin_base_mod.f90": repair_fmin,
     "metric/fire/base/fmin_metric_mod.f90": repair_fmin_metric,
     "tt/crown_tt_mod.f90": repair_crown_tt,

@@ -137,17 +137,12 @@ contains
     write(JOSTND,9005) AT2
     9005 format(6X,A9)
     call WRITE_VOLUME(STD(1),OCVREM,OSPTV,IOSPTV)
-    if (CFG_LMETRICVAR) then
-
-       !  THE SPECIES ARE THOSE OF THE TOTAL VOLUME (BUG 160), AND ON'S NET
-       !  VOLUME IS THE MERCHANTABLE VOLUME (BUG 161).
-
-       call WRITE_VOLUME(STD(2),OMCREM,OSPMR,IOSPTV)
-       if (VARACD.eq.'ON') call WRITE_VOLUME(STD(4),[OBFREM(1:6),OMCREM(7)])
-    else
-       call WRITE_VOLUME(STD(2),OMCREM,OSPMR,IOSPMR)
+    call WRITE_VOLUME(STD(2),OMCREM,OSPMR,IOSPMR)
+    if (.not.CFG_LMETRICVAR) then
        call WRITE_VOLUME(STD(3),OSCREM,OSPSR,IOSPSR)
        call WRITE_VOLUME(STD(4),OBFREM,OSPBR,IOSPBR,' BDFT    ')
+    else if (VARACD.eq.'ON') then
+       call WRITE_VOLUME(STD(4),OBFREM,OSPBR,IOSPBR)
     end if
     write(JOSTND,9003)
     call DISPTREES(JOSTND,AT3,ONTRES,OSPRT,IOSPRT)
@@ -474,21 +469,16 @@ contains
 
     subroutine WRITE_VOLUME(LABEL,AMOUNT,SHARE,SPECIES,UNIT)
       character(len=14), intent(in) :: LABEL
-      real, intent(in) :: AMOUNT(7)
-      real, intent(in), optional :: SHARE(4)
-      character(len=3), intent(in), optional :: SPECIES(4)
+      real, intent(in) :: AMOUNT(7),SHARE(4)
+      character(len=3), intent(in) :: SPECIES(4)
       character(len=9), intent(in), optional :: UNIT
       character(len=9) :: UNIT_NAME
       integer :: K
 
       UNIT_NAME = UNIT_TEXT(' CUFT    ',' CU M    ')
       if (present(UNIT)) UNIT_NAME = UNIT
-      if (present(SHARE)) then
-         write(JOSTND,10) LABEL,AMOUNT(1:6)*DIAMETER,AMOUNT(7)*VOLUME,&
-              &UNIT_NAME,(SHARE(K),SPECIES(K),K = 1,4)
-      else
-         write(JOSTND,10) LABEL,AMOUNT(1:6)*DIAMETER,AMOUNT(7)*VOLUME,UNIT_NAME
-      end if
+      write(JOSTND,10) LABEL,AMOUNT(1:6)*DIAMETER,AMOUNT(7)*VOLUME,&
+           &UNIT_NAME,(SHARE(K),SPECIES(K),K = 1,4)
       10 format(8X,A10,5F7.1,F8.1,F9.0,A,3(F5.0,'% ',A3,','),F5.0,'% ',A3)
     end subroutine WRITE_VOLUME
 

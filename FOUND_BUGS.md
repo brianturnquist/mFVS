@@ -1,6 +1,6 @@
 # Found Bugs
 
-**As of 8 December 2026, every entry is closed except four.** 160 and 161 wait for FIX13. 63 is a
+**As of 8 December 2026, every entry is closed except two.** 63 is a
 compiler limit on one test method, and 85 is a defect in the Windows runtime, with a workaround. 119 is in official FVS only.
 
 The notes below, and the older text of each entry, describe the code when they were written.
@@ -4448,10 +4448,10 @@ five `Fix12` decks, both keyword orders give the same volumes, biomass and carbo
 (`OSPMR`) with the species codes of the total volume (`IOSPTV`). If the species rank differently by the two volumes,
 shares appear beside the wrong species.
 
-**Confirmation.** In `BCLimit`, the row lists `PL3` with 0 percent, copied from the row above, where the U.S.
-report shows `---`.
+**Confirmation.** In `BCLimit`, 28 percent of the merchantable volume removed was listed as `AT1`. It is `PL3`.
 
-**Status.** Open (FIX13). The merge (MRG04b) keeps it.
+**Status.** Repaired 8 December 2026 (FIX13). The row uses its own species codes (`IOSPMR`), as in the U.S. variants.
+`BCLimit` covers it.
 
 ## 161. ON's net volume removed is the merchantable volume
 
@@ -4463,4 +4463,6 @@ report shows `---`.
 **Confirmation.** In all ON test decks that thin, the NMV and GMV totals are equal. In `ONFix06`, every diameter of the
 NMV distribution but the last is 0, and the total is still 50 m3/ha.
 
-**Status.** Open (FIX13). The merge (MRG04b) keeps it.
+**Status.** Repaired 8 December 2026 (FIX13). The row prints `OBFREM` and its species. In `Hardwood`, the total is 37
+instead of 84 m3/ha. With a board-foot method other than 8, the row now shows board feet per hectare, still labeled
+`CU M`, as the current-stand row and the summary already did. VOLS scales them for this on purpose.
