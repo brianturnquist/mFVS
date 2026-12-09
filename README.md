@@ -33,7 +33,7 @@ The modernization is complete as of December 2026. New upstream changes are port
 - **Modules.** Model code outside the bundled libraries (NVEL, ORGANON, SQLite, FOFEM and CFIM) uses modules instead of common blocks, so the compiler checks calls between routines.
 - **Shared routines.** Many duplicated per-variant routines are merged into one. The [completion plan](https://github.com/brianturnquist/mFVS/blob/d5744975/COMPLETION_PLAN.md) explains why the others stay separate.
 - **Bug fixes.** All but two of the 177 recorded bugs are repaired. The two are in the GNU compiler and its Windows runtime, not in the model. [FOUND_BUGS.md](FOUND_BUGS.md)
-- **Testing.** On macOS, all 24 variants give the same results with GNU Make and CMake. Linux and Windows have not been retested since the bug fixes of December 2026. The last native Windows test was before model state moved into modules, earlier that month.
+- **Testing.** On macOS, all 24 variants give the same results with GNU Make and CMake. On Linux (Ubuntu 24.04, GNU Fortran 13.3) all 24 variants were built with GNU Make and the suite was run on 9 December 2026. The Inland Empire results match upstream F77 apart from the documented report changes, and the two Linux-only defects found then are repaired: source lines over 132 columns, and a crash in the CA, NC and OC fire code ([bug 178](FOUND_BUGS.md#repaired-bugs)). Windows has not been retested since the bug fixes of December 2026; the last native Windows test was before model state moved into modules, earlier that month.
 
 ## Variants
 
@@ -69,58 +69,6 @@ The executable and shared library use `bin/FVS_common_sources.txt` and the
 one `common/PRGPRM.f90`. GNU Make stages includes and writes objects and
 dependencies in `bin/FVS_buildDir`. It marks the version string `-dirty`
 when the checkout has uncommitted changes.
-
-Supply a two-letter `--variant=xx` on every executable run, including when
-resuming a restart. The code is case-insensitive. Library clients select
-before making simulation calls with `fvsSelectVariantC(code, &length, &status)`
-from `base/apisubsc.h`, where `length` is 2. Status 0 reports success. A
-selection holds for the lifetime of the library. Selecting the same variant
-again succeeds and preserves the current simulation state. Use a separate
-process to run another variant at the same time.
-
-Add `--component-config=FILE` to print the startup component report and
-the selected variant's native species mapping. An empty file reports all
-defaults. The option is also available through `fvsSetCmdLineC`, whose
-space-delimited command string requires a path without whitespace.
-[Selecting donors](COMPONENTS.md#selecting-donors)
-
-Run `FVS --species-crosswalk=IE,BC` to inspect the CSV mapping from
-Inland Empire species to British Columbia donor species. The table
-includes the native codes, donor index and match method for every row.
-For an unresolved row, the query accepts `--surrogate=BASE_INDEX:DONOR_CODE`
-or `--surrogate=BASE_INDEX:#DONOR_INDEX`.
-
-For a fresh research run, put `bark-ratio=BM` or `bark-ratio=KT` in the
-component configuration file. To resolve an unmapped row, add a
-`bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The line also accepts
-a numeric donor index after the colon.
-
-The same file can select donors for `height-diameter`, `crown-width`,
-`fire` and `snags`, for example `crown-width=BM`. Each component takes its
-own `COMPONENT-surrogate=BASE_INDEX:DONOR_CODE` lines. The BM, PN, SO and
-WC height-diameter equations also need a donor forest code, given as
-`height-diameter-location=616`. The other components remain fixed to the
-default variant. Donor selection is for research comparisons and rejects
-`--stoppoint` and `--restart`.
-
-[COMPONENTS.md](COMPONENTS.md) lists the equations each variant uses, the
-donors each base accepts and when a donor is a defensible research choice.
-
-### Migrating existing clients
-
-Replace a per-variant command such as `FVSie --keywordfile=stand.key` with
-`FVS --variant=ie --keywordfile=stand.key`. Apply the same variant argument
-when resuming a `.stop` file. Stop files from another variant, or from a version
-before 8 December 2026, are refused. Run those simulations again to their stop point. Load `FVS.so` on Unix or `FVS.dll` on Windows
-and select the legacy filename's two-letter code before using the library.
-R clients use `fvsLoad("FVS", bin = "path/to/bin")` followed by
-`.C("CfvsSelectVariant", "ie", 2L, 0L)` and check that the third value is zero.
-C clients call `fvsSelectVariantC` as shown above.
-
-On Windows, call `Sys.setlocale("LC_ALL", "C")` in R before loading the
-library. Under R's default locale, the GNU Fortran runtime linked into
-`FVS.dll` can end the R process on the first simulation call
-([bug 85](FOUND_BUGS.md#85-the-mingw-fortran-runtime-can-end-an-r-process)).
 
 ### Build options
 
@@ -184,6 +132,113 @@ selects another directory (not `bin/` itself). `FVS_RELEASE_LDFLAGS` replaces
 the stripping options, `-Wl,-S -Wl,-x` on macOS and `-Wl,--strip-debug`
 elsewhere. Keep the unstripped developer binaries for debugging: separate
 symbol files would need tools the original build never used.
+
+## Running mFVS
+
+mFVS runs keyword files the same way as the official per-variant programs, with one addition: every run
+names its variant. `FVS --help` prints the options.
+
+```sh
+FVS --variant=ie --keywordfile=stand.key                 # a run
+FVS --variant=ie --keywordfile=stand.key --stoppoint=2,2040,stand.stop
+FVS --variant=ie --restart=stand.stop                     # resume it
+FVS --version                                             # or --build-info, --help
+```
+
+| Option | Meaning |
+|---|---|
+| `--variant=XX` | Two-letter variant code, in any case (see [Variants](#variants)). Required for a run; without a valid one the program stops with exit code 1. |
+| `--keywordfile=FILE` | The keyword file to run. Without it, FVS asks for a file name on standard input, as official FVS does. |
+| `--stoppoint=CODE,YEAR[,FILE]` | Stop at a stop point and write the stop file `FILE`. |
+| `--restart=FILE` | Resume a stop file written by mFVS for the same variant. Stop files from official FVS, from another variant or from mFVS before 8 December 2026 are refused. |
+| `--component-config=FILE` | Take equation donors from `FILE` and print the component report ([below](#variants-donors-and-the-library)). |
+| `--species-crosswalk=BASE,DONOR` | Print the species mapping from one variant to another and exit. It must be the first argument; `--surrogate=INDEX:DONOR` options may follow. |
+| `--version`, `--build-info` | Print the version, or the full build details, and exit. Accepted in any position. |
+| `--help`, `-h` | Print the options and exit. |
+
+Options take the form `--name=value`. The program ignores arguments it does not recognize, so a
+misspelled option is not an error: check the spelling if FVS asks for a keyword file you gave it.
+
+Run the program outside its build folder. A run without a keyword file leaves the scratch files
+`fort.15` and `fort.16` in the current folder, and in `bin/` they would mark the next build `-dirty`.
+
+### Coming from official FVS
+
+Keyword files, tree data and input databases need no change, and the outputs keep their names: the
+main listing (`.out`), the summary file (`.sum`), the tree lists and the output database with its
+`FVS_*` tables. Exit codes keep their meaning (0 for a normal end, 10 when FVS wrote warnings, 20 and
+up for errors). Results are the same as official FVS except where a repaired defect changes them; the
+[repaired bugs](FOUND_BUGS.md#repaired-bugs) table names the variants and outputs each repair affects.
+Some report listings differ on purpose, for example where missing fire reports were restored, while
+the summary tables are unchanged where no repair applies.
+
+| | Official FVS | mFVS |
+|---|---|---|
+| Program and library | one per variant: `FVSie`, `FVSie.so` | one for all variants: `FVS`, `FVS.so` (`FVS.exe`, `FVS.dll` on Windows) |
+| Build | `make FVSie` | `make all`, or CMake |
+| Run | `FVSie --keywordfile=stand.key` | `FVS --variant=ie --keywordfile=stand.key` |
+| Version string | the release, e.g. `FS2026.3` | from Git, e.g. `2027.1.0-205-g20c747c7e`; the `.out` header names the variant as before |
+| Stop files | | official FVS stop files are refused; rerun those simulations to their stop point |
+| Library clients | load the variant's library | load `FVS.so` and select the variant first ([below](#migrating-existing-clients)) |
+| Optimization | none in the shipped makefile | `-O2 -ffp-contract=off` by default; `FVS_FOPT=-O0` builds without |
+| Tree records per stand | 3,000 in the U.S. variants, 4,000 in BC, 6,000 in ON | the same limits, from a storage of 6,000 |
+
+The optimized build and the shared code make runs faster. In one comparison on Linux, Inland Empire
+projections used about a quarter of the CPU time of FS2026.3, with identical summary output.
+
+### Variants, donors and the library
+
+Supply a two-letter `--variant=xx` on every executable run, including when
+resuming a restart. The code is case-insensitive. Library clients select
+before making simulation calls with `fvsSelectVariantC(code, &length, &status)`
+from `base/apisubsc.h`, where `length` is 2. Status 0 reports success. A
+selection holds for the lifetime of the library. Selecting the same variant
+again succeeds and preserves the current simulation state. Use a separate
+process to run another variant at the same time.
+
+Add `--component-config=FILE` to print the startup component report and
+the selected variant's native species mapping. An empty file reports all
+defaults. The option is also available through `fvsSetCmdLineC`, whose
+space-delimited command string requires a path without whitespace.
+[Selecting donors](COMPONENTS.md#selecting-donors)
+
+Run `FVS --species-crosswalk=IE,BC` to inspect the CSV mapping from
+Inland Empire species to British Columbia donor species. The table
+includes the native codes, donor index and match method for every row.
+For an unresolved row, the query accepts `--surrogate=BASE_INDEX:DONOR_CODE`
+or `--surrogate=BASE_INDEX:#DONOR_INDEX`.
+
+For a fresh research run, put `bark-ratio=BM` or `bark-ratio=KT` in the
+component configuration file. To resolve an unmapped row, add a
+`bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The line also accepts
+a numeric donor index after the colon.
+
+The same file can select donors for `height-diameter`, `crown-width`,
+`fire` and `snags`, for example `crown-width=BM`. Each component takes its
+own `COMPONENT-surrogate=BASE_INDEX:DONOR_CODE` lines. The BM, PN, SO and
+WC height-diameter equations also need a donor forest code, given as
+`height-diameter-location=616`. The other components remain fixed to the
+default variant. Donor selection is for research comparisons and rejects
+`--stoppoint` and `--restart`.
+
+[COMPONENTS.md](COMPONENTS.md) lists the equations each variant uses, the
+donors each base accepts and when a donor is a defensible research choice.
+
+### Migrating existing clients
+
+Replace a per-variant command such as `FVSie --keywordfile=stand.key` with
+`FVS --variant=ie --keywordfile=stand.key`. Apply the same variant argument
+when resuming a `.stop` file. Stop files from another variant, or from a version
+before 8 December 2026, are refused. Run those simulations again to their stop point. Load `FVS.so` on Unix or `FVS.dll` on Windows
+and select the legacy filename's two-letter code before using the library.
+R clients use `fvsLoad("FVS", bin = "path/to/bin")` followed by
+`.C("CfvsSelectVariant", "ie", 2L, 0L)` and check that the third value is zero.
+C clients call `fvsSelectVariantC` as shown above.
+
+On Windows, call `Sys.setlocale("LC_ALL", "C")` in R before loading the
+library. Under R's default locale, the GNU Fortran runtime linked into
+`FVS.dll` can end the R process on the first simulation call
+([bug 85](FOUND_BUGS.md#85-the-mingw-fortran-runtime-can-end-an-r-process)).
 
 ## Running the tests
 
