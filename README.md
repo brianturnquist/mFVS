@@ -16,7 +16,7 @@ mFVS aims to make FVS:
 
 - **easier to understand:** one definition of each routine, with variant differences stated where they occur, in readable modern Fortran;
 - **easier to fix and update:** a change made once applies to every variant that uses it, and the compiler checks procedure calls;
-- **easier to access and modify:** a standard open-source toolchain (gfortran and GNU make), clear build and test instructions, and documented known defects.
+- **easier to access and modify:** a standard open-source toolchain (gfortran and GNU make), and clear build and test instructions.
 
 ## Same answers, cleaner code
 
@@ -26,29 +26,14 @@ Defects found along the way were fixed separately in December 2026, because a fi
 
 ## Status
 
-*As of December 2026.*
+The modernization is complete as of December 2026. New upstream changes are ported as they appear; the [comparison guide](tests/parity/README.md) gives the steps.
 
-- **Free-form conversion: done.** All Fortran source compiled by the build has been converted from fixed-form `.f` to free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
-- **Consolidation: done.** By mid-November, 122 duplicate source files had been merged into single shared routines, removing about 21,000 lines of code. Later merges combined more of the per-variant copies. The [completion plan](https://github.com/brianturnquist/mFVS/blob/d5744975/COMPLETION_PLAN.md) gives the reasons that the remaining copies stay separate.
-- **File names: done.** Each file is named after its module, without `_MOD`. [Contributing.md](Contributing.md#how-the-build-works) gives the rule, and [FOUND_BUGS.md](FOUND_BUGS.md#old-file-names) explains how to translate an old name.
-- **Module migration and the single program are complete.** One `FVS` program and
-  library run all 24 variants as runtime defaults. Internal model calls use
-  checked interfaces, and simulation state lives in owner modules. The
-  NVEL, ORGANON, SQLite, FOFEM and CFIM library boundaries retain their own
-  interfaces.
-- **Bug fixes: done.** Every recorded defect is repaired except two outside the model
-  code: a compiler limit on one test method (63) and a Windows runtime defect with a
-  workaround (85).
-- **Verification.** Before the bug fixes, all 24 variants matched SP17, the earlier corrected
-  reference and the last per-variant programs on the current decks. The
-  bug fixes were verified with GNU Make and CMake on macOS. The initial
-  acceptance review also ran both build paths on Linux. The 22 U.S. variants matched
-  the historical F77 reference. The original BC and ON builds stop during
-  keyword input. The suites exercise stop/restart, multiple stands, the
-  extensions, the library API and the IE, BC and ON tree limits. Windows builds
-  were last run natively before the shared-state migration; MinGW
-  cross-builds still link. See [FOUND_BUGS.md](FOUND_BUGS.md) for repairs and
-  remaining coverage limits.
+- **Modern Fortran.** All compiled Fortran is free-form `.f90`, including the National Volume Estimator Library (NVEL) submodule.
+- **One program.** One `FVS` program and library run all 24 variants. Choose the variant when you start a run.
+- **Modules.** Model code outside the bundled libraries (NVEL, ORGANON, SQLite, FOFEM and CFIM) uses modules instead of common blocks, so the compiler checks calls between routines.
+- **Shared routines.** Many duplicated per-variant routines are merged into one. The [completion plan](https://github.com/brianturnquist/mFVS/blob/d5744975/COMPLETION_PLAN.md) explains why the others stay separate.
+- **Bug fixes.** All but two of the 177 recorded bugs are repaired. The two are in the GNU compiler and its Windows runtime, not in the model. [FOUND_BUGS.md](FOUND_BUGS.md)
+- **Testing.** On macOS, all 24 variants give the same results with GNU Make and CMake. Linux and Windows have not been retested since the bug fixes of December 2026. The last native Windows test was before model state moved into modules, earlier that month.
 
 ## Variants
 
@@ -107,7 +92,7 @@ or `--surrogate=BASE_INDEX:#DONOR_INDEX`.
 
 For a fresh research run, put `bark-ratio=BM` or `bark-ratio=KT` in the
 component configuration file. To resolve an unmapped row, add a
-`bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The pilot also accepts
+`bark-ratio-surrogate=BASE_INDEX:DONOR_CODE` line. The line also accepts
 a numeric donor index after the colon.
 
 The same file can select donors for `height-diameter`, `crown-width`,
@@ -126,7 +111,7 @@ donors each base accepts and when a donor is a defensible research choice.
 Replace a per-variant command such as `FVSie --keywordfile=stand.key` with
 `FVS --variant=ie --keywordfile=stand.key`. Apply the same variant argument
 when resuming a `.stop` file. Stop files from another variant, or from a version
-before 7 December 2026, are refused. Run those simulations again to their stop point. Load `FVS.so` on Unix or `FVS.dll` on Windows
+before 8 December 2026, are refused. Run those simulations again to their stop point. Load `FVS.so` on Unix or `FVS.dll` on Windows
 and select the legacy filename's two-letter code before using the library.
 R clients use `fvsLoad("FVS", bin = "path/to/bin")` followed by
 `.C("CfvsSelectVariant", "ie", 2L, 0L)` and check that the third value is zero.
@@ -135,7 +120,9 @@ C clients call `fvsSelectVariantC` as shown above.
 On Windows, call `Sys.setlocale("LC_ALL", "C")` in R before loading the
 library. Under R's default locale, the GNU Fortran runtime linked into
 `FVS.dll` can end the R process on the first simulation call
-([bug 85](FOUND_BUGS.md#85-the-mingw-libgfortran-can-abort-an-r-process-after-formatted-io)).
+([bug 85](FOUND_BUGS.md#85-the-mingw-fortran-runtime-can-end-an-r-process)).
+
+### Build options
 
 GNU Make uses Fortran `-O2 -ffp-contract=off`, keeping debug information and
 the existing floating-point traps. For unoptimized debugging, run
@@ -185,8 +172,7 @@ Empty and Debug configurations use the GNU Make Fortran optimization unless
 `FVS_OPTIMIZE_FORTRAN=OFF`. On Windows, use the Rtools compilers with a
 current CMake (Rtools' own CMake is too old) and add `-G "MSYS Makefiles"`
 when configuring, because CMake otherwise chooses Visual Studio where it
-is installed. The CMake build is qualified on macOS, Linux and Windows
-([SP16 in the earlier plan](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#phase-7-one-program)).
+is installed.
 Visual Studio with Intel Fortran is not supported.
 
 On Windows the makefile relies on the `OS` environment variable. If `make` reports that there is no rule for `FVS.exe`, add `OS=Windows_NT` to the command. If `gfortran` reports that it cannot create a temporary file, make sure `TMP` points to a writable directory.
@@ -219,7 +205,7 @@ last commit, and compares their outputs and exit codes. Add
 | `bin/` | Build recipes and model source list |
 | `base/`, `common/`, `vbase/` | Core model shared by all variants; `common/PRGPRM.f90` holds the storage sizes |
 | `ak/` … `ws/`, `canada/` | Variant-specific code; `canada/` holds BC and ON |
-| `metric/` | Metric-unit copies of routines for BC and ON that have not yet been merged |
+| `metric/` | The BC and ON summary table writer, whose tables differ from the U.S. ones |
 | `v*/` (e.g. `vestb/`, `vdbsqlite/`) | Versions of shared routines used by a subset of variants |
 | `fire/` | Fire and Fuels Extension |
 | `estb/`, `strp/` | Regeneration establishment |
@@ -243,7 +229,7 @@ The retirement decision is recorded under F25 at `411271c1:CLEANUP_FINDINGS.md`.
 
 ## Known issues
 
-[FOUND_BUGS.md](FOUND_BUGS.md) lists the defects found during modernization and their repairs. Restart (`.stop`) files from before FIX07 (7 December 2026) are refused.
+[FOUND_BUGS.md](FOUND_BUGS.md) lists the two open bugs and the repaired ones.
 
 ## Contributing
 

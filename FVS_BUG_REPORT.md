@@ -64,7 +64,7 @@ Some crashes happen because the makefile traps floating-point errors. A build
 without those traps continues with an undefined or infinite value.
 
 Keyword examples use 10-column fields. "mFVS" numbers refer to
-[FOUND_BUGS.md](https://github.com/brianturnquist/mFVS/blob/main/FOUND_BUGS.md),
+[FOUND_BUGS.md](https://github.com/brianturnquist/mFVS/blob/5c67c578/FOUND_BUGS.md),
 which has more detail.
 
 ---

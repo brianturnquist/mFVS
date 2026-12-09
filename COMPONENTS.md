@@ -10,7 +10,6 @@ substitution is a defensible research choice.
 For a particular run, `--component-config=FILE` prints the startup report.
 It lists every component, the variant that supplies it and the species
 mapping. An empty file reports the defaults.
-[Component configuration](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
 The tables were generated from the Fortran sources in December 2026. Update
 them by hand after changing a binding, a donor list or a variant guard in
@@ -19,8 +18,9 @@ the shared `DGF` or `MORTS` code.
 ## Components of each default
 
 Each cell names the routine that the default runs. A suffix usually names
-the variant where the code originated. `_VBASE`, `_BASE`, `_VIE`, `_LS`,
-`_ESTB` and `_STRP` mark code shared by several variants. Shared code
+the variant where the code originated. `_SHARED`, `_VBASE`, `_VIE`, `_LS`
+and `_ESTB`, and regional names such as `_PACIFIC`, mark code shared by
+several variants. Shared code
 selects coefficients, and sometimes equation branches, by the variant's
 own code and species index.
 
@@ -35,8 +35,8 @@ own code and species index.
   `MORPAC` the Pacific Northwest method. `MORBC` and `MORON` are the
   Canadian methods. Kernels contain further variant-specific branches.
 - **Establishment** is the full establishment model (`ESTAB_ESTB`), the
-  partial model for planting and sprouting (`ESTAB_STRP`), or the Lake
-  States or Alaska model.
+  Alaska model (`ESTAB_AK`), or the partial model for planting and
+  sprouting (`ESTAB_SHARED`).
 - **Fire tables** and **snag tables** come from the species rows that
   the fire model's variant initializer (`FMVINIT_`) sets. The snag column
   also names the snag-fall routine.
@@ -96,7 +96,6 @@ arguments and a stated location, and a direct check matches it with the
 donor's own result. Crown ratio, mortality, establishment, diameter growth
 and height growth process the whole tree list. They read the base's species
 groups, stand arrays and habitat codes, so none of them accepts a donor.
-[Qualification](https://github.com/brianturnquist/mFVS/blob/48de2325723647ed202e81fb82314ab0682df42c/MODERNIZATION_PLAN.md#conditional-follow-on-a-configurable-components-stage-b)
 
 | Component | Qualified donors | Location input | Bases without donors |
 |---|---|---|---|
@@ -182,11 +181,9 @@ tune a projection toward observations without independent validation.
 
 Changing the implementation a default binds, or the coefficients and table
 values it uses, changes the model for every user of that variant. Make
-such a change separately from Stage B work and document it as a model
-change: state the evidence, the affected variants and species, and the
-expected effect on projections. The regression suite compares every
-default with fixed references, so the change must also re-establish those
-references and record why their results differ.
+such a change in its own commit and document it as a model change: state
+the evidence, the affected variants and species, and the expected effect
+on projections. [Verifying a change](Contributing.md#verifying-a-change)
 
 ## Implementations and source files
 

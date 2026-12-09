@@ -1,18 +1,18 @@
 # Contributing to mFVS
 
-Thank you for your interest in mFVS. Its goal is a modern Fortran version of the Forest Vegetation Simulator (FVS) that is easier to understand, fix and update, while producing the same results as the official model except where a documented bug fix changes them. Contributions of any size are welcome, from fixing a comment to merging a family of duplicated routines. If you are unsure about anything, open an issue and ask.
+Thank you for your interest in mFVS. Its goal is a modern Fortran version of the Forest Vegetation Simulator (FVS) that is easier to understand, fix and update, while producing the same results as the official model except where a documented bug fix changes them. Contributions of any size are welcome, from fixing a comment to porting an upstream change. If you are unsure about anything, open an issue and ask.
 
 Please read the [README](README.md) first. It explains the project's goals, its current status and how to build and test the code.
 
 ## Ground rules
 
-**1. Modernization must not change results.** A change that restructures or cleans up code must leave model output unchanged for every variant. Show this by running the regression tests and comparing the output with a reference build (see [Verifying a change](#verifying-a-change)). A difference in output means the change is not yet correct, even if the new code looks right.
+**1. Restructuring must not change results.** A change that restructures or cleans up code must leave model output unchanged for every variant. Show this by running the regression tests and comparing the output with a reference build (see [Verifying a change](#verifying-a-change)). A difference in output means the change is not yet correct, even if the new code looks right.
 
 **2. Keep model changes separate.** Bug fixes and other changes that alter results are welcome, but each should be its own commit and pull request. It should explain what changes and why, and show the before and after results for the affected tests. Never combine one with restructuring, or the regression comparison can no longer separate the two.
 
 One rounding-level exception was authorized: real squares are written `X**2` rather than the F77 `X**2.`. The comparison tool makes the same change to its copy of F77.
 
-**3. Record bugs instead of fixing them in passing.** If you find a defect while modernizing, add it to [FOUND_BUGS.md](FOUND_BUGS.md) rather than fixing it in the same change. Give its location, the affected variants, its effect, how you confirmed it and a suggested fix. Fix it in its own commit, with a test that fails before the fix. If official FVS has the defect too, add it to [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md).
+**3. Record bugs instead of fixing them in passing.** If you find a defect while restructuring, add it to [FOUND_BUGS.md](FOUND_BUGS.md) rather than fixing it in the same change. Give the affected variants, its effect and how you confirmed it. Fix it in its own commit, with a test that fails before the fix. If official FVS has the defect too, add it to [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md).
 
 **4. One definition per routine.** Do not add per-variant copies of a routine. When variants differ, express the difference inside one shared routine (see [Variant-specific code](#variant-specific-code)), or put the differing values in data.
 
@@ -71,11 +71,11 @@ Write new and changed code in the style of the converted source:
 
 - free-form `.f90` source, with `implicit none` in every program unit;
 - declarations using `::`, one statement per line;
-- Fortran keywords in lower case; variable and routine names in upper case, kept from the legacy code for now;
+- Fortran keywords in lower case; variable and routine names in upper case, as in the legacy code;
 - two-space indentation and `!` comments;
 - a banner comment at the top of each file naming the routine and saying what it does.
 
-Prefer modules and explicit interfaces for new code, so that the compiler can check calls. Several bugs in [FOUND_BUGS.md](FOUND_BUGS.md) exist only because it could not.
+Prefer modules and explicit interfaces for new code, so that the compiler can check calls. Several bugs in [FOUND_BUGS.md](FOUND_BUGS.md) existed only because it could not.
 
 ## Variant-specific code
 
@@ -85,7 +85,7 @@ Shared routines select variant-specific behavior with three values:
 |---|---|---|
 | `VARACD` | `CONTRL_MOD`, set by `SET_VARIANT_CONFIG` and restored by `CHGET` | Most variant-specific branches, e.g. `if (VARACD .eq. 'OC') ...` or `select case (VARACD)` |
 | `CFG_VARIANTCD` | `VARCFG_MOD`, set once when the variant is selected | Code that can run before `GRINIT`, such as the first output header or file opening |
-| `CFG_LMETRICVAR` | `VARCFG_MOD`; `.true.` only for BC and ON | Choosing between metric and imperial units, instead of keeping a separate copy in `metric/` |
+| `CFG_LMETRICVAR` | `VARCFG_MOD`; `.true.` only for BC and ON | Choosing between metric and imperial units, instead of adding a separate metric copy |
 
 Active species, tree and plot limits are runtime values in `VARCFG_MOD`
 (`CFG_MAXSP`, `CFG_MAXTRE`, `CFG_MAXPLT`); the `PRGPRM` parameters are the
@@ -113,7 +113,7 @@ variant that the module serves.
 
 ## Commits and pull requests
 
-Keep commits small and focused, with messages that say what changed and why. In a pull request, describe the change, list the variants it affects and report how you verified it. Say which variants you compared against the reference and whether any output differed. For a model-changing fix, link the [FOUND_BUGS.md](FOUND_BUGS.md) entry it resolves, summarize how results change, and update or remove that entry.
+Keep commits small and focused, with messages that say what changed and why. In a pull request, describe the change, list the variants it affects and report how you verified it. Say which variants you compared against the reference and whether any output differed. For a model-changing fix, link the [FOUND_BUGS.md](FOUND_BUGS.md) entry it resolves, summarize how results change, and update that entry.
 
 ## Reporting problems
 

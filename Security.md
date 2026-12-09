@@ -14,7 +14,7 @@ FVS is a command-line simulation program, not a network service. It reads keywor
 
 - **External commands.** The ADDTREES keyword can run an external establishment model. The command it runs is taken from the keyword file and executed by the operating system.
 - **SQL.** Database keywords such as `StandSQL`, `TreeSQL`, `SQLIn` and `SQLOut` contain SQL statements that FVS executes against the input and output databases.
-- **Fixed-size arrays.** FVS stores data in fixed-size arrays. Unexpected input can cause out-of-bounds memory access; [FOUND_BUGS.md](FOUND_BUGS.md) records an example triggered by ordinary keyword input in the BC and ON variants.
+- **Fixed-size arrays.** FVS stores data in fixed-size arrays. Unexpected input can cause out-of-bounds memory access; [FOUND_BUGS.md](FOUND_BUGS.md) lists several cases that have been repaired, some triggered by ordinary keyword input. Others may remain.
 
 Run keyword files and databases only if they come from a source you trust, and review them as you would a script.
 
