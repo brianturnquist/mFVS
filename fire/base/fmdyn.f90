@@ -72,13 +72,18 @@ contains
     !     FMD:        DOMINANT FUEL MODEL (ASSIGNED ON RETURN)
 
     ! Variables
-    integer :: ICLSS
+    ! The point, the line tables and their length are read only. Callers pass named constants, and
+    ! fmcfmd_shared passes a section of one; without INTENT(IN) the section's temporary copy was
+    ! written back to read-only storage (bug 178).
+    integer, intent(in) :: ICLSS
     integer :: I,II,J,K,K2
-    integer :: IPTR,ITYP,FMD
+    integer, intent(in) :: IPTR,ITYP
+    integer :: FMD
     integer :: FMOD2,NBR(4),INDX(MXFMOD)
     integer :: EQMOD(ICLSS)
-    real    :: SM,LG
-    real    :: XPTS,XD,YD
+    real, intent(in) :: SM,LG
+    real, intent(in) :: XPTS
+    real    :: XD,YD
     real    :: PT(2),NPT(2),M1,M2,B1,B2,XP,YP,XWT
     real    :: EQWT,FWT2
     real    :: PRV(4),WT(4)

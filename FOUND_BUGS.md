@@ -7,7 +7,7 @@ from upstream FVS.
 The full notes, with locations, evidence and test results, are in Git history:
 [`5c67c578:FOUND_BUGS.md`](https://github.com/brianturnquist/mFVS/blob/5c67c578/FOUND_BUGS.md).
 
-**New bugs:** use the next number (178). Give the variants, what goes wrong and how you confirmed it. After the
+**New bugs:** use the next number (179). Give the variants, what goes wrong and how you confirmed it. After the
 repair, say what changed. If upstream FVS has the bug too, add it to [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md).
 
 ## Open
@@ -205,6 +205,7 @@ that mFVS introduced.
 | 175 | BC, ON | A resumed run overwrote `CFIMdebug.txt`. | It adds to the file. | 151 |
 | 176 | SO | Planted tree heights used unset arguments. | They are zero. | 153 |
 | 177 | SO | White oak growth depended on tree record 27. | Each tree uses its own percentile. `sot01` changes in two stands. | 152 |
+| 178 | CA, NC, OC | Since the fuel-model merge of 8 December 2026 (MRG04n), FMCFMD passed FMDYN a section of a named constant, and the temporary copy was written back to read-only storage: with GNU Fortran on Linux, runs that chose fire fuel models stopped with a segmentation fault. | FMDYN takes its read-only arguments as `INTENT(IN)`. Nothing is computed differently. |  |
 
 ## Old file names
 
