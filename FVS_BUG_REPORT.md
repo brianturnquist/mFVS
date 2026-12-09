@@ -2,11 +2,12 @@
 
 **For:** USFS FVS staff.
 **Source reviewed:** `ForestVegetationSimulator` `main` at `5d725206` (4 December 2026), with NVEL at `38548071`.
-**Report date:** 7 December 2026.
+**Report date:** 8 December 2026.
 
 These defects were found while converting FVS to free-form Fortran in
 [mFVS](https://github.com/brianturnquist/mFVS). Every entry was checked against
-the official source above. File and line numbers refer to it.
+the official source above, and many were then reproduced with the official
+programs (8 December 2026). File and line numbers refer to it.
 
 ## Start here
 
@@ -20,9 +21,9 @@ official program shows the problem.
 | [4](#4-op-crashes-when-organon-predicts-no-diameter-growth) | OP, OC | Zero ORGANON diameter growth takes the logarithm of zero | Run (OP) |
 | [16](#16-ak-applies-only-the-last-fixmort-in-a-cycle) | AK | Only the last FIXMORT in a cycle takes effect | Run |
 | [17](#17-ak-can-apply-mortality-when-no-fixmort-is-scheduled) | AK | Unset variables can apply FIXMORT mortality that nobody requested | mFVS |
-| [18](#18-ws-does-not-apply-its-upper-diameter-growth-limit) | WS | The upper limit on diameter growth is never applied | Routine |
-| [19](#19-op-pn-and-wc-store-calibration-counts-under-the-wrong-index) | OP, PN, WC | Calibration observation counts are stored under the wrong index | Routine |
-| [20](#20-tripled-records-skip-the-one-third-growth-limit) | CI, EM, IE, UT | Tripled records skip a growth limit | Source |
+| [18](#18-ws-does-not-apply-its-upper-diameter-growth-limit) | WS | The upper limit on diameter growth is never applied | Run |
+| [19](#19-op-pn-and-wc-store-calibration-counts-under-the-wrong-index) | OP, PN, WC | Calibration observation counts are stored under the wrong index | Run |
+| [20](#20-tripled-records-skip-the-one-third-growth-limit) | CI, EM, IE, UT | Tripled records skip a growth limit | Run |
 | [105](#105-every-simulated-fire-prints-a-soil-heating-report) | All | Every simulated fire prints a soil heating report, with or without SOILHEAT | Run |
 | [22](#22-em-can-overwrite-stand-basal-area-with-a-crown-ratio) | EM | A crown ratio can overwrite stand basal area | mFVS |
 | [38](#38-crnmult-settings-are-lost-after-a-restart) | All | CRNMULT settings are lost after a restart | Run (AK), mFVS |
@@ -271,7 +272,7 @@ reading TAB2.
 
 ### 13. Sprout report divides by zero when nothing sprouts
 
-**Variants:** AK, CI, EM, IE, KT, BC, ON. **Evidence:** mFVS (IE, ON).
+**Variants:** AK, CI, EM, IE, KT, BC, ON. **Evidence:** Run (IE), mFVS (ON).
 **Fix:** Used in mFVS. **mFVS:** 29.
 
 `estb/esuckr.f:374`, `metric/strp/esuckr.f:361`. `WTAVEHT/TPATOT` is 0/0.
@@ -311,7 +312,7 @@ upper case continues past the field and can change other memory.
 
 ### 115. A negative species number is accepted without a group
 
-**Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 123.
+**Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 123.
 
 `base/sgdecd.f:35-36`. Any negative number in a species field is taken as a
 species group, and `NAMGRP(-ISPC)` is read without checking that the group
@@ -332,7 +333,7 @@ the table and from the comment in `algcmp.f`.
 
 ### 130. A fire without intensity or wind crashes
 
-**Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 152.
+**Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 152.
 
 `fire/vbase/fmpofl.f:162`, `fire/vbase/fmburn.f:472`, `metric/fire/vbase/fmpofl.f:199`. With fuels too wet
 to burn and no wind, scorch height is 0/0. POTFWIND with zero speeds and POTFMOIS with 200% dead fuel
@@ -342,7 +343,7 @@ moistures show it.
 
 ### 132. SNAGINIT with a species group crashes
 
-**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 154.
+**Variants:** all. **Evidence:** Run (IE), mFVS (BC). **Fix:** Used in mFVS. **mFVS:** 154.
 
 `fire/base/fmin.f`, option 22. A group gives a negative species number, which FMSNAG uses as an array index.
 
@@ -350,7 +351,7 @@ moistures show it.
 
 ### 133. SNAGBRK crashes when the second period is not longer than the first
 
-**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 155.
+**Variants:** all. **Evidence:** Run (IE), mFVS (BC). **Fix:** Used in mFVS. **mFVS:** 155.
 
 `fire/base/fmin.f:540, 582`, `metric/fire/base/fmin.f:540, 582`. `YRS30` is set 0.001 year after `YRS50`, and
 `(0.3/0.5)**1000` underflows. Builds that trap underflow stop. SNAGBRK with 10 years for both shows it.
@@ -360,7 +361,7 @@ the years entered, not from the value adjusted for the species before.
 
 ### 134. Five fire keywords write outside their arrays for a species group
 
-**Variants:** all. **Evidence:** mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 156.
+**Variants:** all. **Evidence:** Run (IE, SNAGFALL), mFVS (IE, BC). **Fix:** Used in mFVS. **mFVS:** 156.
 
 `fire/base/fmin.f:471, 532, 637, 970, 1680` and the same statements in `metric/fire/base/fmin.f`. SNAGFALL, SNAGBRK,
 SNAGDCAY, FUELPOOL and SNAGPSFT use a group's negative number as an array index. The group's species do not change,
@@ -370,7 +371,7 @@ and other data is overwritten.
 
 ### 123. FVSSTAND stops on a dense live-tree record
 
-**Variants:** U.S. variants. **Evidence:** mFVS (IE, SN). **Fix:** Used in mFVS.
+**Variants:** U.S. variants. **Evidence:** Run (IE), mFVS (SN). **Fix:** Used in mFVS.
 **mFVS:** 145.
 
 `vbase/fvsstd.f:306`. For a live record of 10,000 or more trees per acre, the WRITE lists
@@ -379,17 +380,18 @@ and other data is overwritten.
 
 **Suggested fix:** list `RTCUFV,RMCUFV,BFV(I)`, as line 383 does.
 
-### 141. ORGVOLS with ECON crashes
+### 141. ORGVOLS with ECON uses an unset tree number
 
 **Variants:** OC, OP. **Evidence:** mFVS (OC). **Fix:** Used in mFVS. **mFVS:** 163.
 
 `organon/vols.f:290-291`. The ORGANON branch calls ECVOL with tree number `IT`, which only the other branches set.
+The effect depends on what is left in memory: mFVS crashed, but the official program completed the same test.
 
 **Suggested fix:** set `IT=I` at the start of the branch.
 
 ### 142. ORGVOLS can stop on a thin, tall tree
 
-**Variants:** OP, and by its source OC. **Evidence:** mFVS (OP). **Fix:** Used in mFVS. **mFVS:** 167.
+**Variants:** OP, and by its source OC. **Evidence:** Run (OP). **Fix:** Used in mFVS. **mFVS:** 167.
 
 `organon/voleqns.f:844`. `EXP(A3*(HABH/DOB)**2)` underflows, and the makefile traps underflow.
 
@@ -398,7 +400,7 @@ exponential term is too small to change PP1 at that point.
 
 ### 143. A negative habitat number reads outside the code list
 
-**Variants:** CA, NC, OC, SO, TT, UT, WS. **Evidence:** mFVS (UT). **Fix:** Used in mFVS. **mFVS:** 166.
+**Variants:** CA, NC, OC, SO, TT, UT, WS. **Evidence:** Run (CA), mFVS (UT). **Fix:** Used in mFVS. **mFVS:** 166.
 
 `ut/habtyp.f:215` and the same test in the other variants. A code that is not found is used as a list position if
 `IHB.LE.NR4`, so negative numbers are accepted.
@@ -407,7 +409,7 @@ exponential term is too small to change PP1 at that point.
 
 ### 148. CR accepts negative Region 2 habitat list positions
 
-**Variants:** CR. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 170.
+**Variants:** CR. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 170.
 
 `cr/habtyp.f:360, 375`. The Region 2 fallback accepts negative sequence numbers because it checks only
 the upper bound. With forest 201 and habitat -40, it indexes `R2HABT` below the lower bound.
@@ -416,7 +418,7 @@ the upper bound. With forest 201 and habitat -40, it indexes `R2HABT` below the 
 
 ### 147. A habitat number outside integer range stops keyword input
 
-**Variants:** U.S. variants share the reader. **Evidence:** mFVS (UT). **Fix:** Used in mFVS. **mFVS:** 169.
+**Variants:** U.S. variants share the reader. **Evidence:** Run (UT). **Fix:** Used in mFVS. **mFVS:** 169.
 
 `vbase/initre.f:897, 5711`. STDINFO and SETSITE convert field 2 with IFIX before calling HABTYP.
 An out-of-range value such as `1.0E+30` or `-1.0E+30` can stop the run.
@@ -426,7 +428,7 @@ Use a numeric zero with the original habitat text when the value is outside the 
 
 ### 153. Planting white pine or redcedar can stop SO
 
-**Variants:** SO. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 176.
+**Variants:** SO. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 176.
 
 `so/essubh.f:85`. ESSUBH calls SMHTGF with `MODE0` and `H`, which it never sets. SMHTGF uses `MODE0` for
 species 1 and 18, and `H` for species 11. Planting species 1 on bare ground stops the run in mFVS.
@@ -487,7 +489,7 @@ mortality from 12 to 59 cubic feet per acre per year.
 ### 18. WS does not apply its upper diameter-growth limit
 
 **Variants:** WS, species 1-3, 5-8, 11, 13, 18, 22, 24, 28-33, 40, 42, 43.
-**Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 35.
+**Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 35.
 
 `ws/dgf.f:761-779`. `WK2(I)=DDS` is stored before `DDS` is limited to `DDSMAX`,
 and is not stored again. In one test, WK2 was 5.206 against a limit of 4.915.
@@ -502,7 +504,7 @@ volume by 2090.
 
 ### 19. OP, PN and WC store calibration counts under the wrong index
 
-**Variants:** OP, PN, WC. **Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 33.
+**Variants:** OP, PN, WC. **Evidence:** Run (PN, WC). **Fix:** Used in mFVS. **mFVS:** 33.
 
 `op/dgf.f:543`, `pn/dgf.f:537`, `wc/dgf.f:522`. DGCONS stores `ATTEN(JSPC)`, by
 equation number. DGDRIV reads `ATTEN(ISPC)`, by species (`wc/dgdriv.f:364`).
@@ -518,7 +520,7 @@ by +5 percent in WC and -1 percent in PN.
 ### 20. Tripled records skip the one-third growth limit
 
 **Variants:** CI (species 17, 19), UT (17-19, 22), EM (11, 13-16, 19),
-IE (19, 22). **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 15.
+IE (19, 22). **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 15.
 
 The limit is tested on the parent record instead of the triple. CI and UT also
 write the result to the parent. CR, where the code came from, is correct.
@@ -561,7 +563,7 @@ position four.
 
 ### 23. TT uses the wrong point for dead-tree crown ratios
 
-**Variants:** TT. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 104.
+**Variants:** TT. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 104.
 
 `tt/crown.f:405-406`. `PCCF(IITRE)` is read before `IITRE` is set for the tree.
 The first tree uses an old or unset index, and later trees can use the previous
@@ -582,7 +584,7 @@ height of 15.7 feet instead of 19.9.
 
 ### 25. EC's small-tree diameter check compares a variable with itself
 
-**Variants:** EC, species 11, 13-15, 17-30 and 32. **Evidence:** mFVS.
+**Variants:** EC, species 11, 13-15, 17-30 and 32. **Evidence:** Run.
 **Fix:** Used in mFVS. **mFVS:** 115.
 
 `ec/regent.f:416-417`:
@@ -606,7 +608,7 @@ reached 1.8 inches, while a 2-foot hemlock reached 2.7. With SO's code, the
 
 ### 26. Redcedar height in CS and SN fuel selection is not weighted
 
-**Variants:** CS, SN. **Evidence:** Routine. **Fix:** Used in mFVS. **mFVS:** 41.
+**Variants:** CS, SN. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 41.
 
 `fire/cs/fmcfmd.f` and `fire/sn/fmcfmd.f`, lines 169-181. The code adds
 unweighted heights and divides by trees per acre. Fuel-model choice therefore
@@ -622,7 +624,7 @@ Use CS's guard, `IF (RCTPA .GT. 0)`, in SN too.
 
 ### 27. NE THINAUTO calculates implausible full stocking
 
-**Variants:** NE. **Evidence:** mFVS.
+**Variants:** NE. **Evidence:** Run.
 **Fix:** Used in mFVS. **mFVS:** 64.
 
 `ne/cutstk.f:71-115`:
@@ -633,7 +635,8 @@ Use CS's guard, `IF (RCTPA .GT. 0)`, in SN too.
 - Miscellaneous trees are distributed twice (lines 83 and 92).
 
 After zeroing the totals, one test stand still had a full stocking of 76,344
-trees per acre, so THINAUTO never thinned.
+trees per acre, so THINAUTO never thinned. The official program instead
+crashes at line 74 in another test, where it adds to the unset totals.
 
 **Suggested fix:** zero the totals, use `TPRED(4)` and `1.0/RSD`, and
 distribute miscellaneous trees once. A test stand of 849 trees per acre then had
@@ -652,7 +655,7 @@ because VOLUME replaces the method that counts bolts (1) with method 6.
 
 ### 29. CR's Black Hills crown setting carries over to later stands
 
-**Variants:** CR. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 98.
+**Variants:** CR. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 98.
 
 `fire/cr/fmcrow.f:106`. Forests 203 and 207 set `ISPMAP(13) = 25` in a saved
 table. Later stands in other forests keep it.
@@ -754,7 +757,7 @@ count reads as almost zero. With method 3, a stand's volume was 0 instead of
 
 ### 119. OC and OP lose sawlog volume and carbon with FIAVBC
 
-**Variants:** OC, OP. **Evidence:** mFVS (OP). **Fix:** Used in mFVS.
+**Variants:** OC, OP. **Evidence:** Run (OP). **Fix:** Used in mFVS.
 **mFVS:** 141.
 
 In `organon/vols.f:359`, `CUBSAW_CARB = 0` has no index, so each tree clears the sawlog
@@ -767,7 +770,7 @@ on line 343.
 
 ### 135. FMORTMLT ignores a species group
 
-**Variants:** all. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 157.
+**Variants:** all. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 157.
 
 `fire/base/fmmain.f:84`. Each tree's species is compared with the group's negative number, so the multiplier applies
 to no tree.
@@ -776,7 +779,7 @@ to no tree.
 
 ### 137. FIAVBC keeps an equation that VOLEQNUM entered first
 
-**Variants:** AK, BM, CA, CI, LS. **Evidence:** mFVS (all five). **Fix:** Used in mFVS. **mFVS:** 159.
+**Variants:** AK, BM, CA, CI, LS. **Evidence:** Run (all five). **Fix:** Used in mFVS. **mFVS:** 159.
 
 `ak/sitset.f:318`, `bm/sitset.f:281`, `ca/sitset.f:268`, `ci/sitset.f:201`, `ls/sitset.f:419`. For method 10, SITSET sets
 the FIA equation only if the species has none. If VOLEQNUM comes before FIAVBC, its equation stays, and FIA volume,
@@ -786,7 +789,7 @@ biomass and carbon are calculated with it. The keyword guide says VOLEQNUM has n
 
 ### 144. CI uses the wrong forest for two reservations
 
-**Variants:** CI. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 164.
+**Variants:** CI. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 164.
 
 `ci/forkod.f:56, 61`. Duck Valley (7721) and Fort Hall (8107) both get `IFOR=3`, Payette (406). The messages and comments
 say Boise (402) and Sawtooth (414).
@@ -795,7 +798,7 @@ say Boise (402) and Sawtooth (414).
 
 ### 152. SO white oak growth depends on tree record 27
 
-**Variants:** SO. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 177.
+**Variants:** SO. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 177.
 
 `so/smhtgf.f:234`. The equation for species 27 (`WO`) uses `PCT(I)`, but `I` is the species number in this routine.
 Small white oaks therefore use the percentile of tree record 27. In one stand, changing that tree from 5 to
@@ -805,7 +808,7 @@ Small white oaks therefore use the percentile of tree record 27. In one stand, c
 
 ### 145. With FIAVBC, OC and OP apply defect differently from other western variants
 
-**Variants:** western U.S. variants. **Evidence:** mFVS (OP, PN) for sawlog volume, source for the rest.
+**Variants:** western U.S. variants. **Evidence:** Run (OC), mFVS (OP, PN).
 **Fix:** Used in mFVS. **mFVS:** 168.
 
 `organon/vols.f:452, 537`, `ie/vols.f:424`. With FIAVBC, OC and OP reduce sawlog cubic volume by the board-foot defect and
@@ -816,7 +819,7 @@ and keep board-foot defect out of sawlog cubic volume.
 
 ### 136. FMORTMLT without a multiplier prevents all fire mortality
 
-**Variants:** U.S. variants. **Evidence:** mFVS (IE). **Fix:** Used in mFVS. **mFVS:** 158.
+**Variants:** U.S. variants. **Evidence:** Run (IE). **Fix:** Used in mFVS. **mFVS:** 158.
 
 `fire/base/fmin.f:2506`. A blank field 2 is used as 0. The FFE guide gives 1.0 as the default.
 
@@ -824,7 +827,7 @@ and keep board-foot defect out of sawlog cubic volume.
 
 ### 128. Height calibration uses another tree's growth
 
-**Variants:** CS, LS, NE, ON. **Evidence:** mFVS (LS). **Fix:** Used in mFVS.
+**Variants:** CS, LS, NE, ON. **Evidence:** Run (LS). **Fix:** Used in mFVS.
 **mFVS:** 150.
 
 `ls/htcalc.f:389`, `canada/on/htcalc.f:362`. For a tree within a foot of the maximum height for
@@ -939,7 +942,7 @@ flags for reopening.
 
 ### 109. A restart loses the reports of later stands
 
-**Variants:** all. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 135.
+**Variants:** all. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 135.
 
 `base/genrpt.f:96`, `vbase/sumout.f:104`. Stopped stands share one `_genrpt.txt` file
 and one `_RegenRpt.txt` file. The first stand to finish after the restart deletes
@@ -975,7 +978,7 @@ with FVS19.
 
 ### 112. One stand can change the next
 
-**Variants:** as listed. **Evidence:** mFVS. **Fix:** Used in mFVS.
+**Variants:** as listed. **Evidence:** Run (CRNMULT in IE, young stands in OP), otherwise mFVS. **Fix:** Used in mFVS.
 **mFVS:** 127, 128, 130, 138, 142.
 
 - OC, OP: ORGANON rejects every even-aged stand up to 6 years old (`SERROR(6)`) and sets no
@@ -997,7 +1000,7 @@ returns `IERROR=1`, use FVS growth, as for stands without a major ORGANON specie
 
 ### 113. Root-disease merchantable volume comes from a work array
 
-**Variants:** those in entry 41. **Evidence:** mFVS (IE). **Fix:** Used in mFVS.
+**Variants:** those in entry 41. **Evidence:** Run (IE). **Fix:** Used in mFVS.
 **mFVS:** 136.
 
 `rd/rdpr.f:213` reads `WK1`, which no longer holds merchantable volume.
@@ -1081,7 +1084,7 @@ transaction. Double the apostrophes in stand IDs, or bind the IDs as parameters.
 
 ### 146. NC repeats a warning about the vegetation reference code
 
-**Variants:** NC. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 165.
+**Variants:** NC. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 165.
 
 `nc/habtyp.f:209-225`. CA and SO test `PCOMX` so that a second call does not repeat the warnings. NC tests `PCOM`, which
 never holds `2NDPASS`.
@@ -1110,7 +1113,7 @@ separate totals, so its unused per-species arguments can be valid placeholders.
 
 ### 150. AK stops warning about invalid forest codes after a valid one
 
-**Variants:** AK, with more than one stand. **Evidence:** mFVS.
+**Variants:** AK, with more than one stand. **Evidence:** Run.
 **Fix:** Used in mFVS. **mFVS:** 173.
 
 `ak/forkod.f:71`. `FORFOUND` and `USEIGL` are initialized in the declaration, so
@@ -1129,7 +1132,7 @@ the same there at `7ce1fd5`.
 
 ### 47. R9HT and R9DIB underflow and stop eastern variants
 
-**Evidence:** Run (SN) for R9HT; mFVS for R9DIB. **Fix:** Tested here for R9HT;
+**Evidence:** Run (SN). **Fix:** Tested here for R9HT;
 used in mFVS for R9DIB. **mFVS:** 6.
 
 `r9clark.f:1286` evaluates `(1.0-17.3/totHt)**p`. Just above 17.3 feet with a
@@ -1365,7 +1368,7 @@ These calls work today but are not valid Fortran. All are repaired in mFVS.
 
 ### 154. SN's site-setup trace prints a stale status for NVB equations
 
-**Variants:** SN. **Evidence:** mFVS. **Fix:** Used in mFVS. **mFVS:** 171.
+**Variants:** SN. **Evidence:** Run. **Fix:** Used in mFVS. **mFVS:** 171.
 
 In `sn/sitset.f:644-647`, the method-10 trace prints `ERRFLAG` after `NVBEQDEF`, which has no
 status argument. The reported value is unset or left over from a prior NVEL lookup. Omit the
