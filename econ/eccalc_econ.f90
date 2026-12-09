@@ -73,12 +73,13 @@ contains
     character (len=26),intent(in) :: NPLT
     character (len=72),intent(in) :: ITITLE
 
-    integer,parameter  :: EV_DISCCOST = 30,EV_DISCREVN = 31,EV_FORSTVAL = 32,EV_HARVCOST = 33,& !Event Monitor variable codes defined in algkey.f and evtstv.f
-         &EV_HARVREVN = 34,EV_IRR = 35,EV_PCTCOST = 36,EV_PNV = 37,EC_RPRODVAL = 38,EV_SEV = 39,& !Event Monitor variable codes defined in algkey.f and evtstv.f
-         &EV_DISCRATE = 46,EV_UNDISCST = 47,EV_UNDISRVN = 48,EV_ECCUFT = 49,EV_ECBDFT = 50 !Event Monitor variable codes defined in algkey.f and evtstv.f
+    !Event Monitor variable codes defined in algkey.f and evtstv.f
+    integer,parameter  :: EV_DISCCOST = 30,EV_DISCREVN = 31,EV_FORSTVAL = 32,EV_HARVCOST = 33,&
+         &EV_HARVREVN = 34,EV_IRR = 35,EV_PCTCOST = 36,EV_PNV = 37,EC_RPRODVAL = 38,EV_SEV = 39,&
+         &EV_DISCRATE = 46,EV_UNDISCST = 47,EV_UNDISRVN = 48,EV_ECCUFT = 49,EV_ECBDFT = 50
     integer,parameter  :: FIX_PCT = 1,FIX_HRV = 2,VAR_PCT = 3,VAR_HRV = 4
     integer,intent(in) :: IY(MAXCY1),ICYC
-    integer             :: beginAnalYear,beginTime,dbOutput,endAnalYear,endTime,evntCnt,i,IACTK,IDT,& !Year is simulation year, time is investment period or number of years
+    integer             :: beginAnalYear,beginTime,dbOutput,endAnalYear,endTime,evntCnt,i,IACTK,IDT,&
          &IOUT,ISTAT,KODE,NTIMES,parmsCnt !Year is simulation year, time is investment period or number of years
 
     logical       :: isHarvestPct = .false.
@@ -111,7 +112,8 @@ contains
           isFirstEcon = .false.
           call EVSET4(EV_DISCRATE, discountRate) !Entry point in EVSET, register discount rate w/ Event Monitor
           call initializeSavedVariables()
-          if (.not. noOutputTables) call writeTableHeaders() !Options are no tables or no log/stock table, can't have log/stock table w/o summary table
+          !Options are no tables or no log/stock table, can't have log/stock table w/o summary table
+          if (.not. noOutputTables) call writeTableHeaders()
           startYear = econStartYear !Permits re-initiating investment period
           beginAnalYear = econStartYear
           endAnalYear = IY(ICYC+1) - 1 !IY(ICYC+1) = beginning year of next cycle
@@ -160,7 +162,8 @@ contains
     call OPFIND (1, econStart, evntCnt) !1=#event types, activity type, returns evntCnt=#found events
     if (evntCnt <= 0) return
     do i = 1, evntCnt !Read StrtEcon parameters from Event Monitor & handle its parameters
-       call OPGET (i, 3, IDT, IACTK, parmsCnt, strtParms) !Entry in OPFIND, 1=event #, 2=parms dimension, returns IDT, IACTK, parmsCnt, & parms
+       !Entry in OPFIND, 1=event #, 2=parms dimension, returns IDT, IACTK, parmsCnt, & parms
+       call OPGET (i, 3, IDT, IACTK, parmsCnt, strtParms)
        call OPDONE(i, IDT) !Entry in OPFIND, i=event id, IDT=date accomplished
     end do
     evntYear = IDT !IDT can be reset by later calls
@@ -389,7 +392,7 @@ contains
     integer :: bfValue,bfVolume,ft3Value,ft3Volume,tonsPerAcre,tpaCut,tpaValue
 
     logical :: done
-    logical :: forestValueCalculated,reprodValueCalculated,bcRatioCalculated,irrCalculated,& !These logicals used to assign nulls in database when value was not calculated
+    logical :: forestValueCalculated,reprodValueCalculated,bcRatioCalculated,irrCalculated,&
          &rrrCalculated,sevCalculated,sevInputUsed !These logicals used to assign nulls in database when value was not calculated
 
     real    :: amt,bfTotal,bfValueTotal,cost,diaMax,discSev,factor,ft3Total,ft3ValueTotal,pnv,price,&
@@ -421,8 +424,9 @@ contains
 
     !       Query for and accumulate any SPECCST keywords - need OPGET2 for w/in cycle accumulation
     do
+       !1=1st activity, 1=parms dimension, returns IDT, parmsCnt, parms, and KODE=0 if ok, else=1
        call OPGET2(SPEC_COST_ACTIVITY, IDT, beginAnalYear,&
-            &endAnalYear, 1, 1, parmsCnt, parms, KODE) !1=1st activity, 1=parms dimension, returns IDT, parmsCnt, parms, and KODE=0 if ok, else=1
+            &endAnalYear, 1, 1, parmsCnt, parms, KODE)
        if (KODE > 0) exit !Exit this do loop - no more special costs
        evntTime = IDT - startYear + 1
        undiscCost(evntTime) = undiscCost(evntTime) + parms(1) !parms(1)=special cost amount
@@ -435,8 +439,9 @@ contains
        ISQNUM = 0
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(SPEC_COST_ACTIVITY, startYear, endAnalYear,&
-               &ISQNUM, NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &ISQNUM, NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !Exit do loop - no more special costs
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(SPEC_COST_ACTIVITY, IDT, startYear,&
@@ -466,8 +471,9 @@ contains
        ISQNUM = 0
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(SPEC_REV_ACTIVITY, startYear, endAnalYear,&
-               &ISQNUM, NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &ISQNUM, NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !Exit this do loop - no more special costs
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(SPEC_REV_ACTIVITY, IDT, startYear,&
@@ -489,8 +495,9 @@ contains
        ISQNUM = 0
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(PLANT, beginAnalYear, endAnalYear, ISQNUM,&
-               &NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !No activity found
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(PLANT, IDT, beginAnalYear, endAnalYear,&
@@ -527,8 +534,9 @@ contains
        ISQNUM = 0
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(PLANT, startYear, endAnalYear, ISQNUM,&
-               &NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !Exit this do loop - no more special costs
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(PLANT, IDT, startYear, endAnalYear,&
@@ -562,8 +570,9 @@ contains
        ISQNUM = 0 !Activity occurrence id
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(MECH, beginAnalYear, endAnalYear, ISQNUM,&
-               &NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !KODE > 0 no activity found
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(MECH, IDT, beginAnalYear, endAnalYear,&
@@ -585,8 +594,9 @@ contains
        ISQNUM = 0
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(MECH, startYear, endAnalYear, ISQNUM,&
-               &NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !Exit this do loop - no more special costs
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(MECH, IDT, startYear, endAnalYear,&
@@ -606,8 +616,9 @@ contains
        ISQNUM = 0 !Activity occurrence id
        do
           ISQNUM = ISQNUM + 1
+          !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(BURN, beginAnalYear, endAnalYear, ISQNUM,&
-               &NTIMES, IDT, parmsCnt, ISTAT, KODE) !Returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !KODE > 0 no activity found
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(BURN, IDT, beginAnalYear, endAnalYear,&
@@ -629,8 +640,9 @@ contains
        ISQNUM = 0
        do
           ISQNUM = ISQNUM + 1
+          !returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
           call OPSTUS(BURN, startYear, endAnalYear, ISQNUM,&
-               &NTIMES, IDT, parmsCnt, ISTAT, KODE) !returns NTIMES=#events, IDT=yr scheduled, ISTAT=yr done, 0=not yet done, -1=deleted
+               &NTIMES, IDT, parmsCnt, ISTAT, KODE)
           if (KODE  > 0) exit !Exit this do loop - no more special costs
           if (ISTAT > 0) then !Activity accomplished
              call OPGET3(BURN, IDT, startYear, endAnalYear,&
@@ -735,7 +747,8 @@ contains
     !       Write Summary Table for this investment period
     call GETLUN(IOUT) !Returns logical unit number for writing output
     call getDbsEconStatus(dbOutput) !Returns DB output: 0=no output, 1=summary table, 2=summary & harvest table
-    if (dbOutput > 0.or. (.not. noOutputTables)) then !Options are no tables or no log/stock table, can't have log/stock table w/o summary table
+    !Options are no tables or no log/stock table, can't have log/stock table w/o summary table
+    if (dbOutput > 0.or. (.not. noOutputTables)) then
        call DBSECSUM(NPLT,beginAnalYear, endTime, pretend, costUndisc,&
             &revUndisc, costDisc, revDisc, pnv, irr,&
             &irrCalculated, bcRatio, bcRatioCalculated, rrr,&
@@ -812,7 +825,8 @@ contains
                    bfValue = -1; bfVolume = -1; ft3Value = -1 !-1 used in itoc & rtoc functions to separate 0 from blank
                    ft3Volume = -1; tpaCut = -1; tpaValue = -1
                    tonsPerAcre = -1
-                   time = beginAnalYear - econStartYear + 1 !Appreciation time from start of ECON, harvests @ end of first year of a cycle
+                   !Appreciation time from start of ECON, harvests @ end of first year of a cycle
+                   time = beginAnalYear - econStartYear + 1
                    price = calcAppreAmt(hrvRevPrice(i,j,kk),&
                         &hrvRevRate(i,j,kk,:),&
                         &hrvRevDur(i,j,kk,:),&
@@ -884,7 +898,8 @@ contains
           outChar(5) = itoc(nint(ft3ValueTotal))
           outChar(6) = itoc(nint(bfTotal))
           outChar(7) = itoc(nint(bfValueTotal))
-          write (outChar(8),'(i7)') nint(max(0.0, tpaValueTotal)& !Any of these three "total" variables may equal -1.0 (i.e., "empty")
+          !Any of these three "total" variables may equal -1.0 (i.e., "empty")
+          write (outChar(8),'(i7)') nint(max(0.0, tpaValueTotal)&
                &+ max(0.0, ft3ValueTotal) + max(0.0, bfValueTotal))
 
           !             Write totals, add 7 extra columns to tabs or GENRPT throws runtime error

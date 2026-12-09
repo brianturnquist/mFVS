@@ -60,7 +60,8 @@ contains
        call OPFIND (1, econStart, evntCnt) !1=#event types, activity type, returns evntCnt=#found events
        if (evntCnt > 0) then
           do i = 1, evntCnt !Get last ECON start specs for a given cycle
-             call OPGET (i, 3, IDT, IACTK, parmsCnt, strtParms) !Entry in OPFIND, 1=event #, 2=parms dimension, returns IDT, IACTK, parmsCnt, & parms
+             !Entry in OPFIND, 1=event #, 2=parms dimension, returns IDT, IACTK, parmsCnt, & parms
+             call OPGET (i, 3, IDT, IACTK, parmsCnt, strtParms)
              call OPDONE(i, IDT) !Entry in OPFIND, i=event id, IDT=date accomplished
           end do
           econStartYear = IDT
@@ -75,7 +76,8 @@ contains
     !    Capture all PRETEND activites to preserve even before ECON starts
     call OPFIND(1, pretend, evntCnt) !1=array size of pretend actions, returns evntCnt for this cycle
     do i = 1, evntCnt
-       call OPGET(i, 1, IDT, IACTK, parmsCnt, pretendDuration) !Entry in OPFIND, i=event #, 1=parms dimension, returns IDT, IACTK, parmsCnt, & parms
+       !Entry in OPFIND, i=event #, 1=parms dimension, returns IDT, IACTK, parmsCnt, & parms
+       call OPGET(i, 1, IDT, IACTK, parmsCnt, pretendDuration)
        if (IACTK == PRETEND_ACTIVITY) then
           if (IDT + beforeCuts > pretendEndYear)&
                &pretendStartYear = IDT + beforeCuts !Ensure continuation of PRETEND status across multiple keywords

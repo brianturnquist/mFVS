@@ -58,7 +58,7 @@ contains
 
     ! Variables
     character (len=5),dimension(2),parameter :: BOOLEAN(0:1) = (/'FALSE','TRUE '/)
-    character (len=8),dimension(5),parameter :: KEYWORD_TABLE = (/ 'PRETEND ','SEVSTART','SPECCST ',& !Names of keywords/activities recognized by Event Monitor
+    character (len=8),dimension(5),parameter :: KEYWORD_TABLE = (/ 'PRETEND ','SEVSTART','SPECCST ',&
          &'SPECRVN ','STRTECON'/) !Names of keywords/activities recognized by Event Monitor
 
     character (len=8)                :: KEYWRD,keyword
@@ -859,16 +859,18 @@ contains
             &             "ENTERED EXCEEDS MAXIMUM, RECORD", i4, " IGNORED.")')&
             &warn, KEYWRD, IRECNT
     case (revMaxKeyWds)
+       !NSP(i,1)(1:2) is character species code not including tree value class
        write(JOSTND,'(/a12, 1x, 1x, a8,"   KEYWORD IGNORED, ",     &
             &           "MAX # KEYWORDS EXCEEDED FOR THIS SPECIES: ", a,       &
             &           ", UNITS-OF-MEASURE: ", a, ", & DIAMETER CLASS:", f5.1,&
-            &           ", RECORD:", i4)')  warn, KEYWRD, NSP(i,1)(1:2),& !NSP(i,1)(1:2) is character species code not including tree value class
+            &           ", RECORD:", i4)')  warn, KEYWRD, NSP(i,1)(1:2),&
             &trim(UNITS_LABEL(units)), realFields(3), IRECNT
     case (revDuplicate)
+       !NSP(i,1)(1:2) is character species code not including tree value class
        write(JOSTND,'(/a12, 1x, 1x, a8, "   KEYWORD IGNORED, ",    &
             &            "VALUES PREVIOUSLY SET FOR THIS SPECIES: ", a,        &
             &            ", UNITS-OF-MEASURE: ", a, ", & DIAMETER CLASS:",     &
-            &            f5.1, ", RECORD:", i4)') warn, KEYWRD, NSP(i,1)(1:2),& !NSP(i,1)(1:2) is character species code not including tree value class
+            &            f5.1, ", RECORD:", i4)') warn, KEYWRD, NSP(i,1)(1:2),&
             &trim(UNITS_LABEL(units)), realFields(3), IRECNT
     case (lbsDupSp)
        write(JOSTND,'(/a12, 1x, a8, "   KEYWORD IGNORED, ",        &
