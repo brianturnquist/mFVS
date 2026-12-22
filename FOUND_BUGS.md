@@ -7,7 +7,7 @@ from upstream FVS.
 The full notes, with locations, evidence and test results, are in Git history:
 [`5c67c578:FOUND_BUGS.md`](https://github.com/brianturnquist/mFVS/blob/5c67c578/FOUND_BUGS.md).
 
-**New bugs:** use the next number (179). Give the variants, what goes wrong and how you confirmed it. After the
+**New bugs:** use the next number (180). Give the variants, what goes wrong and how you confirmed it. After the
 repair, say what changed. If upstream FVS has the bug too, add it to [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md).
 
 ## Open
@@ -206,6 +206,7 @@ that mFVS introduced.
 | 176 | SO | Planted tree heights used unset arguments. | They are zero. | 153 |
 | 177 | SO | White oak growth depended on tree record 27. | Each tree uses its own percentile. `sot01` changes in two stands. | 152 |
 | 178 | CA, NC, OC | Since the fuel-model merge of 8 December 2026 (MRG04n), FMCFMD passed FMDYN a section of a named constant, and the temporary copy was written back to read-only storage: with GNU Fortran on Linux, runs that chose fire fuel models stopped with a segmentation fault. | FMDYN takes its read-only arguments as `INTENT(IN)`. Nothing is computed differently. |  |
+| 179 | CS, LS, NE, SN | R9CUFT kept NVEL's 2023 underflow guard, which covers only bases below 0.005748 with p above 14. Trees a little more than 17.4 ft tall could still stop the run: in SN with its default equations, sweetgum up to 17.44 ft and elms up to 17.48 ft; with Region 9 equations, shagbark hickory up to 17.41 ft. A Region 8 Nuttall oak equation chosen with VOLEQNUM fails up to 17.59 ft. Found while porting NVEL release 20261210. A test program found 23,826 underflows in 235,200 R9CUFT calls. SN, at production commit `20c747c7`, stopped in R9CUFT for a 5-inch sweetgum 17.42 or 17.45 ft tall and an American elm 17.42 to 17.48 ft tall. | The range test of R9HT and R9DIB (bug 6), applied to each power and to its product with a length. In the same 235,200 calls every volume is unchanged, bit for bit. | 155 |
 
 ## Old file names
 

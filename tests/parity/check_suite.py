@@ -35,7 +35,7 @@ from compare_outputs import UUID, compare_directories
 from run_fvs import STATUS_PREFIX, crashed
 
 # The last upstream commit ported to mFVS. Update it after each port.
-UPSTREAM = "5d725206"
+UPSTREAM = "5fa2d247"
 ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = sys.platform == "win32"
 STATUS_LINE = re.compile(r"^(make.*Error \d+|STOP\b.*|Test .* ended)")

@@ -20,7 +20,7 @@ mFVS aims to make FVS:
 
 ## Same answers, cleaner code
 
-The guiding rule is that modernization must not change model results. Each restructuring step was compared with the version before it and with the original F77 program. The [comparison guide](tests/parity/README.md) explains how to compare mFVS with an earlier version or with upstream FVS, and how to port upstream changes. mFVS includes upstream changes up to [`5d725206`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/5d725206) (4 December 2026).
+The guiding rule is that modernization must not change model results. Each restructuring step was compared with the version before it and with the original F77 program. The [comparison guide](tests/parity/README.md) explains how to compare mFVS with an earlier version or with upstream FVS, and how to port upstream changes. mFVS includes upstream changes up to [`5fa2d247`](https://github.com/USDAForestService/ForestVegetationSimulator/commit/5fa2d247) (15 December 2026), with NVEL release 20261210.
 
 Defects found along the way were fixed separately in December 2026, because a fix can change results. mFVS therefore no longer matches official FVS in every case. The [completion plan](https://github.com/brianturnquist/mFVS/blob/d5744975/COMPLETION_PLAN.md) lists the results that changed, with examples before and after. [FOUND_BUGS.md](FOUND_BUGS.md) describes each defect and its repair, and [FVS_BUG_REPORT.md](FVS_BUG_REPORT.md) reports those in official FVS to the Forest Service.
 

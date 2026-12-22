@@ -32,7 +32,7 @@ later runs reuse them.
    ```sh
    git fetch upstream
    git -C volume/NVEL fetch upstream
-   git diff --stat 5d725206 upstream/main
+   git diff --stat 5fa2d247 upstream/main
    ```
 
 2. See which results the changes affect in F77:

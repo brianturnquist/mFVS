@@ -28,7 +28,7 @@ official program shows the problem.
 | [22](#22-em-can-overwrite-stand-basal-area-with-a-crown-ratio) | EM | A crown ratio can overwrite stand basal area | mFVS |
 | [38](#38-crnmult-settings-are-lost-after-a-restart) | All | CRNMULT settings are lost after a restart | Run (AK), mFVS |
 | [108](#108-restart-files-omit-other-state) | All | Restarts lose stump sprouts, plant community, reports and dead trees, which changes results | mFVS |
-| [47](#47-r9ht-and-r9dib-underflow-and-stop-eastern-variants) | CS, LS, NE, SN | An NVEL underflow stops an SN inventory stand, and stands with short sweetgum, elm or shagbark hickory | Run (SN), mFVS |
+| [47](#47-r9ht-and-r9dib-underflow-and-stop-eastern-variants), [155](#155-r9cufts-underflow-guard-leaves-gaps) | CS, LS, NE, SN | An NVEL underflow stops an SN inventory stand, and stands with short sweetgum, elm or shagbark hickory | Run (SN), mFVS |
 | [52](#52-bc-and-on-do-not-link), [53](#53-bc-and-on-cannot-read-keyword-files) | BC, ON | Neither variant links. Once linked, neither can read a keyword file | Run |
 
 ### Already fixed or reported
@@ -1200,6 +1200,58 @@ still used. `VOL(5)` varied between runs of the same program. FVS does not use
 `VOL(5)`.
 
 **Suggested fix:** set `NONSAW = 0`, if no defect is intended.
+
+### 155. R9CUFT's underflow guard leaves gaps
+
+**Evidence:** Routine, mFVS. **Fix:** Used in mFVS. **mFVS:** 179. Added 22 December 2026.
+
+Entry 47 says R9CUFT already has a guard. It does not cover every case. At
+NVEL `8ab71d4`, the version that FVS `5fa2d247` uses, `r9clark.f:1015` and
+`:1081` set the power to zero only when the base is below 0.005748 and `p` is
+above 14, which means trees less than 0.1 ft taller than 17.3 ft. The power
+leaves the single-precision range when `p*LOG(1-17.3/totHt)` falls below
+`LOG(TINY(1.0))`, about −87.3, and that does not match the guard.
+
+With SN's default equations (`811CLKE...`), elms (970, `p` = 19.2) underflow
+up to 17.48 ft and sweetgum (611, `p` = 18.0) up to 17.44 ft. In mFVS, which
+has the same statements, SN stopped in R9CUFT for a 5-inch sweetgum 17.42 or
+17.45 ft tall and an American elm 17.42 to 17.48 ft tall. Region 9 shagbark
+hickory (`p` = 17.1) underflows up to 17.41 ft. The Region 8 Nuttall oak
+equation (828, `p` = 21.0) underflows up to 17.59 ft, and the 4-inch and
+9-inch coefficient sets with `p` from 13.4 to 14 are never guarded.
+
+A test program called R9CUFT 235,200 times. The calls covered seven coefficient
+sets, three diameters, nine lower heights and four upper heights, with total
+heights from 0.0001 to 40 ft above 17.3 ft. With the makefile's trap flags,
+23,826 calls stop. NVEL `master` at `3d9780d` (17 December) replaces the
+guard with `totHt-17.3 .LE. 0.2 .AND. p .GT. 16`, and 15,531 calls still
+stop. They include Nuttall oak from 0.2 to 0.29 ft, and every set with `p` of
+16 or less close to 17.3 ft. The same height test was added to R9HT and R9DIB
+on 10 and 16 December. By the same arithmetic it leaves the same gaps there,
+and R9DIB's `(1-stemHt/TOTHT)**P` is still unguarded (Source, not run).
+
+**Suggested fix:** test the range of each power and of its product with the
+segment length, as in entry 47. In mFVS this changes no volume in any call
+where the old guard did not stop the run.
+
+```fortran
+C     BASE**P*XLEN, or zero when the result would underflow
+      REAL FUNCTION R9PTRM(BASE,P,XLEN)
+      REAL BASE,P,XLEN
+      DOUBLE PRECISION T
+      R9PTRM = 0.0
+      IF (BASE.GT.0.0 .AND. P.GT.0.0) THEN
+        T = P*DLOG(DBLE(BASE))
+        IF (XLEN.GT.0.0) T = T + MIN(0.0D0,DLOG(DBLE(XLEN)))
+        IF (T.LT.DLOG(DBLE(TINY(1.0)))) RETURN
+      ENDIF
+      R9PTRM = BASE**P*XLEN
+      RETURN
+      END
+```
+
+Then `Y = R9PTRM(1.0-17.3/totHt,p,1.0)`, and
+`V2 = T*(U2-L2)+Z*(R9PTRM(1-L2/totHt,p,totHt-L2)-R9PTRM(1-U2/totHt,p,totHt-U2))/(p+1)`.
 
 ---
 
